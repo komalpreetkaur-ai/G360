@@ -1,12 +1,87 @@
-import { useState } from 'react';
-import { LayoutGrid, Clock, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Clock, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight, Settings, LayoutGrid, Check, Calendar, UserCog, FileText, List } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+// Custom icons matching the platform logos in the user's shared image
+const GlocalHomeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0 text-text-primary">
+    <circle cx="12" cy="10" r="5" stroke="currentColor" />
+    <path d="M6 14c0 3 2.7 5 6 5s6-2 6-5" stroke="#FF5A1F" strokeLinecap="round" />
+  </svg>
+);
+
+const BamIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0 text-text-primary">
+    <path d="M6 3h6.5c2.2 0 3.8 1.2 3.8 3.2 0 1.5-.8 2.5-2 2.8 1.4.3 2.2 1.3 2.2 3 0 2.2-1.6 3.5-4 3.5H6V3zm3.5 3v3.5h2.5c.8 0 1.2-.4 1.2-1.8 0-1.2-.4-1.7-1.2-1.7H9.5zm0 6.5v3.5h3c.8 0 1.2-.4 1.2-1.8 0-1.2-.4-1.7-1.2-1.7h-3z" />
+  </svg>
+);
+
+const Mint360Icon = () => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+    <path d="M12 3L5 10l7 7 7-7-7-7z" stroke="#F59E0B" />
+    <path d="M12 7l4 4-4 4-4-4 4-4z" fill="#F59E0B" />
+  </svg>
+);
+
+const ContentXIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" className="w-5 h-5 shrink-0 text-text-primary">
+    <rect x="7" y="7" width="12" height="12" rx="2" stroke="currentColor" />
+    <path d="M3 14l3.5-3.5L10 14" stroke="#FF5A1F" strokeWidth="2.5" strokeLinecap="round" />
+  </svg>
+);
+
+const SocionixIcon = () => (
+  <svg viewBox="0 0 100 100" fill="#FF5A1F" className="w-5 h-5 shrink-0">
+    <circle cx="50" cy="15" r="7"/>
+    <circle cx="75" cy="25" r="6"/>
+    <circle cx="85" cy="50" r="7"/>
+    <circle cx="75" cy="75" r="6"/>
+    <circle cx="50" cy="85" r="7"/>
+    <circle cx="25" cy="75" r="6"/>
+    <circle cx="15" cy="50" r="7"/>
+    <circle cx="25" cy="25" r="6"/>
+
+    <circle cx="50" cy="30" r="6"/>
+    <circle cx="70" cy="50" r="6"/>
+    <circle cx="50" cy="70" r="6"/>
+    <circle cx="30" cy="50" r="6"/>
+    
+    <path d="M50 15 L50 30 M75 25 L64 36 M85 50 L70 50 M75 75 L64 64 M50 85 L50 70 M25 75 L36 64 M15 50 L30 50 M25 25 L36 36" stroke="#FF5A1F" strokeWidth="4" strokeLinecap="round"/>
+  </svg>
+);
+
+const GeoBizIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+    <circle cx="12" cy="9" r="4" stroke="#FF5A1F" />
+    <path d="M12 13c-3.3 0-6 2.7-6 6h12c0-3.3-2.7-6-6-6z" stroke="currentColor" />
+  </svg>
+);
+
+const TrendVizorIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0 text-text-primary">
+    <path d="M6 18V8h6" stroke="currentColor" strokeLinecap="round" />
+    <path d="M11 13l6-6m0 0h-4m4 0v4" stroke="#FF5A1F" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const CampnexIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+    <path d="M5 5l14 14 M19 5L5 19 M12 5v14 M5 12h14" strokeLinecap="round" />
+  </svg>
+);
+
 const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: number }) => (
-  <div className={`flex items-center justify-center transition-all ${collapsed ? 'w-fit mx-auto' : ''}`} style={{ transform: `scale(${scale})`, transformOrigin: 'left center' }}>
-    {!collapsed && <span className="text-[24px] font-extrabold text-[#2C2C2C] tracking-tight leading-none">S</span>}
-    <div className={`relative ${collapsed ? 'w-8 h-8' : 'w-[22px] h-[22px] mx-[1px]'} text-[#F97316] shrink-0`}>
-      <svg viewBox="0 0 100 100" fill="currentColor" className="w-full h-full drop-shadow-sm">
+  <div 
+    className={`flex items-center justify-center transition-all ${collapsed ? 'w-fit mx-auto' : ''}`} 
+    style={{ transform: `scale(${scale})`, transformOrigin: 'left center' }}
+  >
+    {!collapsed && (
+      <span className="text-[20px] font-black bg-gradient-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent tracking-tight leading-none mr-[1.5px]">
+        S
+      </span>
+    )}
+    <div className={`relative ${collapsed ? 'w-8 h-8' : 'w-[20px] h-[20px] mx-[1px]'} text-[#FF5A1F] hover:rotate-12 transition-transform duration-500 shrink-0`}>
+      <svg viewBox="0 0 100 100" fill="currentColor" className="w-full h-full filter drop-shadow-[0_2px_6px_rgba(255,90,31,0.3)]">
         <circle cx="50" cy="15" r="5"/>
         <circle cx="75" cy="25" r="4"/>
         <circle cx="85" cy="50" r="5"/>
@@ -28,117 +103,353 @@ const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: n
         <path d="M50 15 L50 30 M75 25 L64 36 M85 50 L70 50 M75 75 L64 64 M50 85 L50 70 M25 75 L36 64 M15 50 L30 50 M25 25 L36 36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
       </svg>
     </div>
-    {!collapsed && <span className="text-[24px] font-extrabold text-[#2C2C2C] tracking-[-0.02em] leading-none">CIONIX</span>}
+    {!collapsed && (
+      <span className="text-[20px] font-black bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent tracking-[-0.02em] leading-none">
+        CIONIX
+      </span>
+    )}
   </div>
 );
 
-export function Sidebar() {
+export function Sidebar({ 
+  activeId, 
+  setActiveId,
+  userProfile,
+  setUserProfile
+}: { 
+  activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'; 
+  setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs') => void; 
+  userProfile: 'publisher' | 'editor' | 'superadmin';
+  setUserProfile: (profile: 'publisher' | 'editor' | 'superadmin') => void;
+}) {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [activeId, setActiveId] = useState('recent');
+  const [selectedWorkspace, setSelectedWorkspace] = useState('Socionix');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+
+  const profileDetails = {
+    publisher: {
+      name: 'Komalpreet',
+      role: 'Publisher',
+      email: 'publisher@adglobal.com',
+      avatarColor: 'from-primary to-indigo-500',
+      initials: 'P'
+    },
+    editor: {
+      name: 'Komalpreet',
+      role: 'Editor',
+      email: 'editor@adglobal.com',
+      avatarColor: 'from-emerald-500 to-teal-600',
+      initials: 'E'
+    },
+    superadmin: {
+      name: 'Komalpreet',
+      role: 'Superadmin',
+      email: 'superadmin@adglobal.com',
+      avatarColor: 'from-amber-500 to-orange-600',
+      initials: 'S'
+    }
+  };
+
+  const allMenuItems = [
+    { id: 'recent', label: 'Recent Posts', icon: Clock },
+    { id: 'calendar', label: 'Calendar', icon: Calendar },
+    { id: 'accounts', label: 'Accounts', icon: UserCog },
+    { id: 'reports', label: 'Reports', icon: FileText },
+    { id: 'approvals', label: 'Approvals', icon: CalendarCheck },
+    { id: 'activity-logs', label: 'Activity Logs', icon: List }
+  ] as const;
+
+  type MenuTabId = typeof allMenuItems[number]['id'];
+
+  const menuByRole: Record<'publisher' | 'editor' | 'superadmin', readonly MenuTabId[]> = {
+    publisher: ['recent', 'approvals'],
+    editor: ['recent', 'approvals'],
+    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'approvals', 'activity-logs']
+  };
+
+  const platforms = [
+    { id: 'glocal-home', name: 'Glocal Home', icon: GlocalHomeIcon },
+    { id: 'bam', name: 'BAM', icon: BamIcon },
+    { id: 'mint-360', name: 'Mint360', icon: Mint360Icon },
+    { id: 'content-x', name: 'ContentX', icon: ContentXIcon },
+    { id: 'socionix', name: 'Socionix', icon: SocionixIcon },
+    { id: 'geo-biz', name: 'GeoBiz', icon: GeoBizIcon },
+    { id: 'trend-vizor', name: 'TrendVizor', icon: TrendVizorIcon },
+    { id: 'campnex', name: 'Campnex', icon: CampnexIcon },
+  ];
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setIsProfileMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSelectWorkspace = (name: string) => {
+    setSelectedWorkspace(name);
+    setIsDropdownOpen(false);
+  };
+
+  const SelectedIcon = platforms.find(p => p.name === selectedWorkspace)?.icon || SocionixIcon;
 
   return (
     <motion.div 
       initial={false}
-      animate={{ width: isCollapsed ? 88 : 288 }}
-      className="z-20 flex flex-col border-r border-[#E1E3E1] bg-[#FCFDFD] py-5 shrink-0 h-screen relative"
+      animate={{ width: isCollapsed ? 80 : 270 }}
+      className="z-40 flex flex-col border-r border-border-default/80 bg-white py-5 shrink-0 h-screen relative shadow-[4px_0_20px_rgba(0,0,0,0.03)] text-text-secondary font-sans"
     >
+      {/* Collapse Button */}
       <button 
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-[#E1E3E1] bg-white text-[#44474E] shadow-sm hover:text-[#0b57d0] hover:bg-[#F0F4F9] z-10 transition-all hover:scale-105"
+        className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-border-default bg-white text-text-tertiary hover:text-text-secondary shadow-md hover:bg-bg-surface-secondary z-10 transition-all hover:scale-110 cursor-pointer"
       >
-        {isCollapsed ? <ChevronRight size={16} strokeWidth={2.5} /> : <ChevronLeft size={16} strokeWidth={2.5} />}
+        {isCollapsed ? <ChevronRight size={14} strokeWidth={2.5} /> : <ChevronLeft size={14} strokeWidth={2.5} />}
       </button>
 
-      {/* Switch Platforms Area */}
-      <div className="px-4 mt-4 mb-6">
-        <button className={`flex items-center ${isCollapsed ? 'justify-center w-14 h-14 mx-auto rounded-full' : 'justify-between w-full h-16 px-4 rounded-[24px]'} bg-white border border-[#C7CFCF] outline-none focus:ring-2 focus:ring-[#0b57d0]/30 hover:bg-[#F0F4F9] transition-all shadow-sm group`}>
+      {/* 1. Static Logo Header */}
+      <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
+        <SocionixLogo collapsed={isCollapsed} scale={1.05} />
+      </div>
+
+      {/* 2. Switch platform dropdown */}
+      <div className="px-3 mb-5 shrink-0 relative" ref={dropdownRef}>
+        <button 
+          onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          className={`flex items-center ${
+            isCollapsed 
+              ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+              : 'justify-between w-full h-[60px] px-4 rounded-[18px]'
+          } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
+        >
           {isCollapsed ? (
-             <div className="flex items-center justify-center">
-                <SocionixLogo collapsed={true} scale={1} />
-             </div>
+            <SelectedIcon />
           ) : (
             <>
-              <div className="flex items-center gap-3">
-                <div className="flex flex-col items-start justify-center pt-0.5">
-                  <span className="text-[10px] font-bold text-[#747881] uppercase tracking-widest pl-[1px] mb-[2px]">Workspace</span>
-                  <SocionixLogo scale={0.7} />
+              <div className="flex flex-col items-start justify-center">
+                <span className="text-[8.5px] font-bold text-text-tertiary uppercase tracking-widest mb-[2px]">
+                  Workspace
+                </span>
+                <div className="flex items-center gap-2">
+                  <span className="scale-90 inline-block -ml-0.5"><SelectedIcon /></span>
+                  <span className="text-[13.5px] font-extrabold text-text-primary leading-tight">
+                    {selectedWorkspace}
+                  </span>
                 </div>
               </div>
-              <ChevronDown size={20} className="text-[#44474E] group-hover:text-[#0b57d0] transition-colors" />
+              <ChevronDown size={16} className={`text-text-tertiary group-hover:text-text-secondary transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </>
           )}
         </button>
+
+        <AnimatePresence>
+          {isDropdownOpen && (
+            <motion.div 
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-1 z-50 overflow-hidden flex flex-col ${
+                isCollapsed 
+                  ? 'left-full top-0 ml-3.5 w-52' 
+                  : 'top-full left-0 right-0 mt-1.5 w-full'
+              }`}
+            >
+              <div className="max-h-[320px] overflow-y-auto custom-scrollbar flex flex-col">
+                {platforms.map(platform => {
+                  const Icon = platform.icon;
+                  const isSelected = selectedWorkspace === platform.name;
+                  return (
+                    <div key={platform.id} className="flex flex-col w-full">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectWorkspace(platform.name)}
+                        className={`flex items-center gap-3 px-4.5 py-3 w-full text-[13.5px] font-bold transition-all text-left cursor-pointer ${
+                          isSelected 
+                            ? 'bg-primary-container/60 text-primary' 
+                            : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
+                        }`}
+                      >
+                        <Icon />
+                        <span className="flex-1 truncate">{platform.name}</span>
+                        {isSelected && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
+                      </button>
+                      <div className="border-b border-border-default/80 last:hidden" />
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      <div className="flex flex-col gap-1.5 px-3 flex-1 overflow-hidden">
-        <button
-          onClick={() => setActiveId('recent')}
-          className={`flex items-center ${isCollapsed ? 'justify-center w-14 h-14 mx-auto rounded-full' : 'w-full px-5 h-14 rounded-full gap-4'} transition-all duration-200 outline-none shrink-0 ${
-            activeId === 'recent' 
-              ? 'bg-[#C2E7FF] text-[#001D35]' 
-              : 'text-[#44474E] hover:bg-[#E1E3E1]/50'
-          }`}
-        >
-          <Clock size={24} strokeWidth={activeId === 'recent' ? 2.5 : 2} className={activeId === 'recent' ? 'text-[#001D35]' : 'text-[#44474E]'} />
-          <AnimatePresence mode="wait">
-            {!isCollapsed && (
-              <motion.span 
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                className={`text-[14px] whitespace-nowrap ${activeId === 'recent' ? 'font-bold' : 'font-medium'}`}
-              >
-                Recent Posts
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
+      {/* 3. Navigation Links */}
+      <div className="flex flex-col gap-2 px-2.5 flex-1 overflow-y-auto custom-scrollbar">
+        {menuByRole[userProfile].map((tabId) => {
+          const item = allMenuItems.find(i => i.id === tabId);
+          if (!item) return null;
+          const IconComponent = item.icon;
+          const isActive = activeId === tabId;
 
-        <button
-          onClick={() => setActiveId('approvals')}
-          className={`flex items-center ${isCollapsed ? 'justify-center w-14 h-14 mx-auto rounded-full' : 'w-full px-5 h-14 rounded-full gap-4'} transition-all duration-200 outline-none shrink-0 ${
-            activeId === 'approvals' 
-              ? 'bg-[#C2E7FF] text-[#001D35]' 
-              : 'text-[#44474E] hover:bg-[#E1E3E1]/50'
-          }`}
-        >
-          <CalendarCheck size={24} strokeWidth={activeId === 'approvals' ? 2.5 : 2} className={activeId === 'approvals' ? 'text-[#001D35]' : 'text-[#44474E]'} />
-          <AnimatePresence mode="wait">
-            {!isCollapsed && (
-              <motion.span 
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                className={`text-[14px] whitespace-nowrap ${activeId === 'approvals' ? 'font-bold' : 'font-medium'}`}
-              >
-                Approvals
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
+          return (
+            <button
+              key={tabId}
+              type="button"
+              onClick={() => setActiveId(tabId)}
+              className={`relative flex items-center group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                  : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                isActive 
+                  ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+              }`}
+            >
+              {isActive && (
+                <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+              )}
+
+              <IconComponent 
+                size={20} 
+                strokeWidth={isActive ? 2.5 : 2} 
+                className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                  isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                }`} 
+              />
+              
+              <AnimatePresence mode="wait">
+                {!isCollapsed && (
+                  <motion.span 
+                    initial={{ opacity: 0, width: 0 }}
+                    animate={{ opacity: 1, width: 'auto' }}
+                    exit={{ opacity: 0, width: 0 }}
+                    className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                      isActive ? 'font-semibold' : 'font-medium'
+                    }`}
+                  >
+                    {item.label}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+
+              {isCollapsed && (
+                <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  {item.label}
+                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                </div>
+              )}
+            </button>
+          );
+        })}
       </div>
+      {/* 4. Premium Profile Footer */}
+      <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
+        <div className="h-[1px] bg-bg-surface-secondary mx-2 my-1" />
 
-      <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-hidden">
-        <div className="h-[1px] bg-[#E1E3E1] mx-4 my-1"></div>
-
-        <button className={`flex items-center shrink-0 ${isCollapsed ? 'justify-center w-14 h-14 mx-auto' : 'w-full p-2 pr-4 h-[68px] rounded-[32px] gap-3'} transition-all duration-200 text-[#1F1F1F] hover:bg-[#E1E3E1]/30 outline-none mt-1`}>
-          <div className="flex items-center justify-center w-11 h-11 rounded-full bg-[#0b57d0] text-white font-bold text-[16px] shrink-0 shadow-sm">
-            K
+        <button 
+          type="button"
+          onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+          className={`flex items-center text-left shrink-0 ${
+            isCollapsed 
+              ? 'justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary transition-all cursor-pointer' 
+              : 'w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary/60 transition-colors cursor-pointer'
+          } outline-none mt-1`}
+        >
+          <div className="relative shrink-0">
+            <div className={`flex items-center justify-center w-9.5 h-9.5 rounded-full bg-gradient-to-tr ${profileDetails[userProfile].avatarColor} text-white font-extrabold text-[14px] shadow-sm select-none`}>
+              {profileDetails[userProfile].initials}
+            </div>
+            <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
           </div>
-          <AnimatePresence mode="wait">
-            {!isCollapsed && (
-              <motion.div 
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                className="flex flex-col items-start overflow-hidden whitespace-nowrap"
-              >
-                <span className="text-[14px] font-bold leading-tight">Komalpreet</span>
-                <span className="text-[12px] font-medium text-[#44474E] truncate w-full">komalpreet@adglobal.com</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
+
+          {!isCollapsed && (
+            <>
+              <div className="flex flex-col items-start overflow-hidden whitespace-nowrap">
+                <span className="text-[12.5px] font-bold text-text-primary leading-tight">
+                  {profileDetails[userProfile].name}
+                </span>
+                <span className="text-[9px] font-bold text-text-secondary bg-white border border-border-default px-1.5 py-0.5 rounded mt-0.5 uppercase tracking-wider">
+                  {profileDetails[userProfile].role}
+                </span>
+              </div>
+              <div className="text-text-tertiary ml-auto hover:text-text-secondary transition-colors">
+                <ChevronDown size={14} className={`transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180 text-primary' : ''}`} />
+              </div>
+            </>
+          )}
         </button>
+
+        <AnimatePresence>
+          {isProfileMenuOpen && (
+            <motion.div 
+              initial={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+              exit={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans ${
+                isCollapsed 
+                  ? 'left-full bottom-2 ml-3.5 w-56' 
+                  : 'bottom-full left-3 right-3 mb-2 w-[calc(100%-24px)]'
+              }`}
+            >
+              {/* Header */}
+              <div className="px-4 pb-2 pt-0.5 border-b border-border-default mb-1.5">
+                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
+                  Switch Profile
+                </span>
+              </div>
+
+              {/* Roles List */}
+              <div className="flex flex-col gap-0.5">
+                {(Object.keys(profileDetails) as Array<keyof typeof profileDetails>).map(roleKey => {
+                  const details = profileDetails[roleKey];
+                  const isSelected = userProfile === roleKey;
+                  return (
+                    <button
+                      key={roleKey}
+                      type="button"
+                      onClick={() => {
+                        setUserProfile(roleKey);
+                        setIsProfileMenuOpen(false);
+                      }}
+                      className={`flex items-center gap-3 px-4 py-2.5 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
+                        isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {/* Avatar initials */}
+                      <div className={`flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[12px] shrink-0`}>
+                        {details.initials}
+                      </div>
+
+                      <div className="flex flex-col flex-1 min-w-0">
+                        <span className={`text-[12.5px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
+                          {details.role}
+                        </span>
+                        <span className="text-[10.5px] text-text-tertiary truncate leading-normal">
+                          {details.email}
+                        </span>
+                      </div>
+
+                      {isSelected && (
+                        <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );

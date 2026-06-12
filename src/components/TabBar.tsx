@@ -1,29 +1,40 @@
 import { motion } from 'motion/react';
-import { useState } from 'react';
 
-export function TabBar() {
-  const [activeTab, setActiveTab] = useState('recent');
+interface TabBarProps {
+  activeTab: string;
+  onTabChange: (tabId: string) => void;
+  draftsCount?: number;
+}
+
+export function TabBar({ activeTab, onTabChange, draftsCount = 0 }: TabBarProps) {
   const tabs = [
     { id: 'recent', label: 'All Posts' },
     { id: 'published', label: 'Published' },
-    { id: 'scheduled', label: 'Scheduled' }
+    { id: 'scheduled', label: 'Scheduled' },
+    { id: 'drafts', label: 'Drafts', count: draftsCount },
   ];
 
   return (
-    <div className="flex border-b border-[#E1E3E1] bg-white px-8 shrink-0">
+    <div className="flex border-b border-border-default bg-white px-8 shrink-0">
       {tabs.map((tab) => (
         <button
           key={tab.id}
-          onClick={() => setActiveTab(tab.id)}
+          type="button"
+          onClick={() => onTabChange(tab.id)}
           className={`relative cursor-pointer py-3 px-1 mr-5 text-[14px] font-medium focus:outline-none transition-colors ${
-            activeTab === tab.id ? 'text-[#1D6FB8]' : 'text-[#44474E] hover:text-[#1D6FB8]'
+            activeTab === tab.id ? 'text-primary' : 'text-text-secondary hover:text-primary'
           }`}
         >
           {tab.label}
+          {'count' in tab && tab.count > 0 && (
+            <span className="ml-1.5 inline-flex items-center justify-center w-4 h-4 rounded-full bg-amber-100 text-amber-700 text-[9px] font-bold">
+              {tab.count}
+            </span>
+          )}
           {activeTab === tab.id && (
             <motion.div
               layoutId="tab-indicator"
-              className="absolute bottom-0 left-0 h-[3px] w-full rounded-t-[3px] bg-[#1D6FB8]"
+              className="absolute bottom-0 left-0 h-[3px] w-full rounded-t-[3px] bg-primary"
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
             />
           )}
@@ -32,3 +43,4 @@ export function TabBar() {
     </div>
   );
 }
+

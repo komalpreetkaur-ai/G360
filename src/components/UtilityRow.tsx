@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, ListFilter, ChevronDown, Check } from 'lucide-react';
+import { Calendar, ChevronDown, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -9,7 +9,6 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const options = ['All Time', 'Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'Custom Date'];
-  const [showCustom, setShowCustom] = useState(false);
   const [range, setRange] = useState<DateRange | undefined>();
 
   useEffect(() => {
@@ -22,10 +21,63 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const getRangeForPreset = (preset: string): DateRange | undefined => {
+    const now = new Date();
+    switch (preset) {
+      case 'Today':
+        return { from: now, to: now };
+      case 'Last 7 Days': {
+        const from = new Date();
+        from.setDate(now.getDate() - 7);
+        return { from, to: now };
+      }
+      case 'Last 30 Days': {
+        const from = new Date();
+        from.setDate(now.getDate() - 30);
+        return { from, to: now };
+      }
+      case 'Last 90 Days': {
+        const from = new Date();
+        from.setDate(now.getDate() - 90);
+        return { from, to: now };
+      }
+      case 'All Time':
+      default:
+        return undefined;
+    }
+  };
+
+  const getActivePreset = (): string => {
+    if (!range?.from) return 'All Time';
+    
+    const formatD = (d: Date) => format(d, 'yyyy-MM-dd');
+    const nowStr = formatD(new Date());
+    
+    const fromStr = formatD(range.from);
+    const toStr = range.to ? formatD(range.to) : '';
+    
+    if (fromStr === nowStr && toStr === nowStr) return 'Today';
+    
+    const d7 = new Date();
+    d7.setDate(new Date().getDate() - 7);
+    if (fromStr === formatD(d7) && toStr === nowStr) return 'Last 7 Days';
+    
+    const d30 = new Date();
+    d30.setDate(new Date().getDate() - 30);
+    if (fromStr === formatD(d30) && toStr === nowStr) return 'Last 30 Days';
+    
+    const d90 = new Date();
+    d90.setDate(new Date().getDate() - 90);
+    if (fromStr === formatD(d90) && toStr === nowStr) return 'Last 90 Days';
+    
+    return 'Custom Date';
+  };
+
+  const activePreset = getActivePreset();
+
   useEffect(() => {
     if (isOpen) {
       if (selected.startsWith('Custom:')) {
-        setShowCustom(true);
         const rangeStr = selected.replace('Custom: ', '');
         const [startStr, endStr] = rangeStr.split(' to ');
         if (startStr && endStr) {
@@ -35,8 +87,8 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
           });
         }
       } else {
-        setShowCustom(false);
-        setRange(undefined);
+        const calculated = getRangeForPreset(selected);
+        setRange(calculated);
       }
     }
   }, [isOpen, selected]);
@@ -49,39 +101,43 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
     }
   };
 
-  const isSelected = (option: string) => {
-    if (option === 'Custom Date' && selected.startsWith('Custom:')) return true;
-    return selected === option;
+  const handlePresetClick = (option: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (option === 'All Time') {
+      setRange(undefined);
+      onChange('All Time');
+      setIsOpen(false);
+    } else if (option === 'Custom Date') {
+      // Allow custom select on calendar
+    } else {
+      const calculated = getRangeForPreset(option);
+      setRange(calculated);
+      if (calculated?.from && calculated?.to) {
+        onChange(`Custom: ${format(calculated.from, 'yyyy-MM-dd')} to ${format(calculated.to, 'yyyy-MM-dd')}`);
+      }
+      setIsOpen(false);
+    }
   };
 
   const labelText = selected.startsWith('Custom:') ? selected.replace('Custom: ', '') : selected;
 
   const renderOptionList = () => (
-    <div className="flex flex-col gap-0.5 shrink-0">
+    <div className="flex flex-col gap-0.5 shrink-0 w-full">
       {options.map(option => {
-        const active = isSelected(option);
+        const active = activePreset === option;
         return (
           <button 
             key={option} 
             type="button"
-            className={`flex items-center justify-between px-4 py-2.5 cursor-pointer text-[13px] font-medium transition-all text-left focus:outline-none ${
+            className={`flex items-center justify-between py-3 cursor-pointer text-[13px] font-semibold transition-all text-left focus:outline-none ${
               active 
-                ? 'bg-[#E8F0FE] text-[#1D6FB8] border-l-4 border-[#1D6FB8] pl-3' 
-                : 'text-[#44474E] hover:bg-[#F1F3F5] border-l-4 border-transparent'
+                ? 'bg-primary-container/70 text-primary border-l-[4px] border-primary pl-3.5 pr-4' 
+                : 'text-text-secondary hover:bg-bg-surface-secondary border-l-[4px] border-transparent pl-4.5 pr-4'
             }`}
-            onClick={(e) => { 
-              e.stopPropagation(); 
-              if (option === 'Custom Date') {
-                setShowCustom(true);
-              } else {
-                onChange(option); 
-                setIsOpen(false); 
-                setShowCustom(false);
-              }
-            }}
+            onClick={(e) => handlePresetClick(option, e)}
           >
             <span>{option}</span>
-            {active && <Check className="w-3.5 h-3.5 text-[#1D6FB8]" strokeWidth={2.5} />}
+            {active && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
           </button>
         );
       })}
@@ -92,209 +148,237 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
     <div className="relative z-20" ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 text-[12px] font-semibold text-[#44474E] cursor-pointer hover:text-[#1D6FB8] transition-colors bg-white border border-[#E1E3E1] rounded-full px-4 py-2 hover:border-[#1D6FB8] shadow-sm focus:outline-none"
+        className="flex items-center gap-2.5 text-[12px] font-semibold text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none"
       >
-        <Calendar className="w-3.5 h-3.5 text-[#1D6FB8]" />
+        <Calendar className="w-4 h-4 text-primary" />
         <span>{labelText}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-[#74777F] transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#1D6FB8]' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: 6, scale: 0.97 }}
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.97 }}
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-[#E1E3E1] shadow-xl shadow-slate-900/15 rounded-[16px] z-50 overflow-hidden date-range-popover"
+            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[580px] sm:w-[610px]"
           >
-            {!showCustom ? (
-              <div className="w-56 py-2">
-                <div className="px-4 pb-2 text-[10px] font-bold text-[#74777F] uppercase tracking-wider">
-                  Select Period
-                </div>
-                {renderOptionList()}
+            {/* Left Side: Preset List */}
+            <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
+              <div className="px-4.5 pb-3.5 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                Preset Periods
               </div>
-            ) : (
-              <div className="flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-[#E1E3E1]">
-                {/* Left Side: Preset List */}
-                <div className="w-full md:w-52 bg-[#F8F9FA] py-4">
-                  <div className="px-4 pb-2 text-[10px] font-bold text-[#74777F] uppercase tracking-wider">
-                    Preset Periods
-                  </div>
-                  {renderOptionList()}
+              {renderOptionList()}
+            </div>
+
+            {/* Right Side: Calendar View */}
+            <div className="p-5 flex flex-col bg-white flex-1 relative max-h-[85vh] md:max-h-[660px] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+              
+              {/* Header with Title and Inputs */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
+                <div>
+                  <h4 className="text-[13.5px] font-extrabold text-text-primary">Select custom range</h4>
+                  <p className="text-[11px] text-text-tertiary font-medium mt-0.5">Pick a start and end date</p>
                 </div>
 
-                {/* Right Side: Dual Month Calendar View */}
-                <div className="p-5 flex flex-col bg-white" onClick={(e) => e.stopPropagation()}>
-                  {/* Select Range Subheader */}
-                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#F1F3F5]">
-                    <div>
-                      <h4 className="text-[14px] font-bold text-[#1C1B1F]">Select date range</h4>
-                      <p className="text-[11px] text-[#74777F]">Pick a custom start and end date</p>
+                {/* Date Input Boxes */}
+                <div className="flex items-center gap-1.5">
+                  <div className="flex flex-col gap-0.5">
+                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                      Start Date
+                    </label>
+                    <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[105px] h-8.5 ${
+                      range?.from 
+                        ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
+                        : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
+                    }`}>
+                      <Calendar className="w-3.5 h-3.5 text-primary-light shrink-0" />
+                      <span className="truncate">
+                        {range?.from ? format(range.from, 'yyyy-MM-dd') : 'Select'}
+                      </span>
                     </div>
-                    {range?.from && (
-                      <div className="bg-[#E8F0FE] border border-[#D0E2FF] rounded-[8px] px-3 py-1.5 flex items-center gap-2 text-[12px] font-medium text-[#1A73E8]">
-                        <span>{format(range.from, 'MMM dd, yyyy')}</span>
-                        <span className="text-[#A6C8FF] font-light">→</span>
-                        <span>{range.to ? format(range.to, 'MMM dd, yyyy') : 'Choose End'}</span>
-                      </div>
-                    )}
                   </div>
-
-                  <div className="custom-calendar-wrapper">
-                    <style>{`
-                      .custom-calendar-wrapper .rdp {
-                        margin: 0;
-                        font-family: inherit;
-                      }
-                      .custom-calendar-wrapper .rdp-months {
-                        display: flex;
-                        gap: 28px;
-                        justify-content: center;
-                      }
-                      .custom-calendar-wrapper .rdp-month {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 16px;
-                      }
-                      .custom-calendar-wrapper .rdp-month_caption {
-                        font-size: 13.5px;
-                        font-weight: 700;
-                        color: #1C1B1F;
-                        text-align: center;
-                        text-transform: capitalize;
-                        position: relative;
-                        margin-bottom: 2px;
-                      }
-                      .custom-calendar-wrapper .rdp-weekday {
-                        font-size: 11px;
-                        font-weight: 600;
-                        color: #74777F;
-                        width: 38px;
-                        height: 38px;
-                        text-align: center;
-                        text-transform: uppercase;
-                      }
-                      .custom-calendar-wrapper .rdp-day {
-                        width: 38px;
-                        height: 38px;
-                        padding: 0;
-                      }
-                      .custom-calendar-wrapper .rdp-day_button {
-                        font-size: 12.5px;
-                        font-weight: 500;
-                        color: #1C1B1F;
-                        width: 38px;
-                        height: 38px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        background: transparent;
-                        border: none;
-                        cursor: pointer;
-                        transition: all 120ms ease;
-                        position: relative;
-                        border-radius: 6px;
-                      }
-                      /* Interactive Range Connector style mapping */
-                      .custom-calendar-wrapper .rdp-range_middle,
-                      .custom-calendar-wrapper [class*="range_middle"] {
-                        background-color: #E8F0FE !important;
-                        color: #1A73E8 !important;
-                        border-radius: 0px !important;
-                      }
-                      .custom-calendar-wrapper .rdp-range_start,
-                      .custom-calendar-wrapper [class*="range_start"] {
-                        background-color: #1D6FB8 !important;
-                        color: white !important;
-                        border-radius: 0px !important;
-                        border-top-left-radius: 9999px !important;
-                        border-bottom-left-radius: 9999px !important;
-                        font-weight: 700 !important;
-                        z-index: 10;
-                      }
-                      .custom-calendar-wrapper .rdp-range_end,
-                      .custom-calendar-wrapper [class*="range_end"] {
-                        background-color: #1D6FB8 !important;
-                        color: white !important;
-                        border-radius: 0px !important;
-                        border-top-right-radius: 9999px !important;
-                        border-bottom-right-radius: 9999px !important;
-                        font-weight: 700 !important;
-                        z-index: 10;
-                      }
-                      /* Fallback for single selected element */
-                      .custom-calendar-wrapper .rdp-selectedDay,
-                      .custom-calendar-wrapper .rdp-selected,
-                      .custom-calendar-wrapper [class*="selected"] {
-                        background-color: #1D6FB8;
-                        color: white;
-                        font-weight: 700;
-                      }
-                      /* Hover effects */
-                      .custom-calendar-wrapper .rdp-day_button:hover:not(.rdp-range_start):not(.rdp-range_end):not(.rdp-range_middle) {
-                        background-color: #F1F3F5;
-                        color: #111;
-                        border-radius: 9999px;
-                      }
-                      /* Nav controls customization */
-                      .custom-calendar-wrapper .rdp-nav {
-                        position: absolute;
-                        right: 20px;
-                        top: 20px;
-                        display: flex;
-                        gap: 8px;
-                      }
-                      .custom-calendar-wrapper .rdp-button_next,
-                      .custom-calendar-wrapper .rdp-button_previous {
-                        position: static !important;
-                        width: 30px !important;
-                        height: 30px !important;
-                        display: flex !important;
-                        align-items: center !important;
-                        justify-content: center !important;
-                        background: white !important;
-                        border: 1px solid #E1E3E1 !important;
-                        border-radius: 8px !important;
-                        color: #44474E !important;
-                        cursor: pointer !important;
-                        transition: all 120ms ease !important;
-                      }
-                      .custom-calendar-wrapper .rdp-button_next:hover,
-                      .custom-calendar-wrapper .rdp-button_previous:hover {
-                        background: #F1F3F5 !important;
-                        color: #111 !important;
-                        border-color: #C4C7C5 !important;
-                      }
-                    `}</style>
-                    <DayPicker
-                      mode="range"
-                      selected={range}
-                      onSelect={setRange}
-                      numberOfMonths={2}
-                      pagedNavigation
-                      className="text-[13px]"
-                    />
-                  </div>
-                  <div className="flex justify-end w-full gap-3 mt-4 pt-4 border-t border-[#E1E3E1]">
-                    <button 
-                      onClick={() => { setShowCustom(false); setRange(undefined); }}
-                      className="px-4 py-2 rounded-[8px] text-[13px] font-semibold text-[#44474E] hover:bg-[#F1F3F5] transition-colors"
-                    >
-                      Cancel
-                    </button>
-                    <button 
-                      onClick={handleApplyCustom}
-                      disabled={!range?.from || !range?.to}
-                      className="bg-[#1D6FB8] disabled:bg-[#1D6FB8]/40 disabled:cursor-not-allowed text-white px-5 py-2 rounded-[8px] text-[13px] font-semibold hover:bg-blue-700 transition-colors shadow-sm"
-                    >
-                      Apply Range
-                    </button>
+                  
+                  <span className="text-slate-300 self-end mb-2.5 font-light text-[12px]">→</span>
+                  
+                  <div className="flex flex-col gap-0.5">
+                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                      End Date
+                    </label>
+                    <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[105px] h-8.5 ${
+                      range?.to 
+                        ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
+                        : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
+                    }`}>
+                      <Calendar className="w-3.5 h-3.5 text-primary-light shrink-0" />
+                      <span className="truncate">
+                        {range?.to ? format(range.to, 'yyyy-MM-dd') : 'Select'}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            )}
+
+              {/* Calendar Wrapper */}
+              <div className="custom-calendar-wrapper relative">
+                <style>{`
+                  .custom-calendar-wrapper .rdp {
+                    margin: 0;
+                    font-family: inherit;
+                  }
+                  /* Stack months vertically */
+                  .custom-calendar-wrapper .rdp-months {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                    justify-content: flex-start;
+                  }
+                  .custom-calendar-wrapper .rdp-month {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                  }
+                  /* Left-align month caption headers */
+                  .custom-calendar-wrapper .rdp-month_caption {
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    color: #334155;
+                    text-align: left;
+                    margin-left: 10px;
+                    margin-bottom: 2px;
+                    text-transform: capitalize;
+                  }
+                  .custom-calendar-wrapper .rdp-weekday {
+                    font-size: 10.5px;
+                    font-weight: 700;
+                    color: #94a3b8;
+                    width: 36px;
+                    height: 36px;
+                    text-align: center;
+                    text-transform: uppercase;
+                  }
+                  .custom-calendar-wrapper .rdp-day {
+                    width: 36px;
+                    height: 36px;
+                    padding: 0;
+                  }
+                  .custom-calendar-wrapper .rdp-day_button {
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: #334155;
+                    width: 36px;
+                    height: 36px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                    transition: all 120ms ease;
+                    position: relative;
+                    border-radius: 6px;
+                  }
+                  
+                  /* Range highlighting overrides */
+                  .custom-calendar-wrapper .rdp-range_middle,
+                  .custom-calendar-wrapper [class*="range_middle"] {
+                    background-color: #eff6ff !important;
+                    color: #1d4ed8 !important;
+                    border-radius: 0px !important;
+                  }
+                  .custom-calendar-wrapper .rdp-range_start,
+                  .custom-calendar-wrapper [class*="range_start"] {
+                    background-color: #1976D2 !important;
+                    color: white !important;
+                    border-radius: 9999px !important;
+                    font-weight: 700 !important;
+                    z-index: 10;
+                    box-shadow: 0 4px 10px rgba(29, 111, 184, 0.2);
+                  }
+                  .custom-calendar-wrapper .rdp-range_end,
+                  .custom-calendar-wrapper [class*="range_end"] {
+                    background-color: #1976D2 !important;
+                    color: white !important;
+                    border-radius: 9999px !important;
+                    font-weight: 700 !important;
+                    z-index: 10;
+                    box-shadow: 0 4px 10px rgba(29, 111, 184, 0.2);
+                  }
+                  .custom-calendar-wrapper .rdp-selectedDay,
+                  .custom-calendar-wrapper .rdp-selected,
+                  .custom-calendar-wrapper [class*="selected"] {
+                    background-color: #1976D2;
+                    color: white;
+                    font-weight: 700;
+                    border-radius: 9999px;
+                  }
+                  .custom-calendar-wrapper .rdp-day_button:hover:not(.rdp-range_start):not(.rdp-range_end):not(.rdp-range_middle) {
+                    background-color: #f1f5f9;
+                    color: #0f172a;
+                    border-radius: 9999px;
+                  }
+                  
+                  /* Absolutely position navigation arrows top right of first month header */
+                  .custom-calendar-wrapper .rdp-nav {
+                    position: absolute;
+                    right: 12px;
+                    top: -4px;
+                    display: flex;
+                    gap: 8px;
+                    z-index: 20;
+                  }
+                  .custom-calendar-wrapper .rdp-button_next,
+                  .custom-calendar-wrapper .rdp-button_previous {
+                    position: static !important;
+                    width: 28px !important;
+                    height: 28px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    background: white !important;
+                    border: 1px solid #e2e8f0 !important;
+                    border-radius: 8px !important;
+                    color: #1976D2 !important;
+                    cursor: pointer !important;
+                    transition: all 120ms ease !important;
+                  }
+                  .custom-calendar-wrapper .rdp-button_next:hover,
+                  .custom-calendar-wrapper .rdp-button_previous:hover {
+                    background: #f8fafc !important;
+                    color: #1d4ed8 !important;
+                    border-color: #cbd5e1 !important;
+                  }
+                `}</style>
+                <DayPicker
+                  mode="range"
+                  selected={range}
+                  onSelect={setRange}
+                  numberOfMonths={2}
+                  pagedNavigation
+                  className="text-[13px]"
+                />
+              </div>
+              
+              {/* Footer Actions */}
+              <div className="flex justify-end w-full gap-3 mt-5 pt-4 border-t border-border-default shrink-0">
+                <button 
+                  type="button"
+                  onClick={() => { setRange(undefined); setIsOpen(false); }}
+                  className="px-4.5 py-2 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="button"
+                  onClick={handleApplyCustom}
+                  disabled={!range?.from || !range?.to}
+                  className="bg-gradient-to-r from-primary to-primary disabled:from-slate-200 disabled:to-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5.5 py-2 rounded-xl text-[12.5px] font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-primary/10 cursor-pointer"
+                >
+                  Apply Range
+                </button>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -325,34 +409,34 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
     <div className="relative z-20" ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[12px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D6FB8] ${
+        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-semibold transition-all shadow-sm cursor-pointer focus:outline-none ${
           selected.length > 0 
-            ? 'border-[#1D6FB8] bg-[#DDE1FF] text-[#001466]' 
-            : 'border-[#E1E3E1] bg-[#F9FAFB] text-[#44474E] hover:bg-[#F1F3F5]'
+            ? 'border-primary bg-primary-container text-primary-dark shadow-sm' 
+            : 'border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-slate-300'
         }`}
       >
         {label}
         {selected.length > 0 && (
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#1D6FB8] text-white text-[10px]">
+          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary text-white text-[10px] font-bold">
             {selected.length}
           </span>
         )}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: 4, scale: 0.98 }}
+            initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-1.5 w-48 bg-white border border-[#E1E3E1] shadow-lg shadow-slate-900/5 rounded-[12px] py-1.5 z-50 overflow-hidden"
+            className="absolute top-full left-0 mt-1.5 w-48 bg-white border border-border-default shadow-xl shadow-slate-900/5 rounded-xl py-1.5 z-50 overflow-hidden"
           >
             {options.map(option => (
               <label 
                 key={option} 
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-[#F1F3F5] cursor-pointer text-[13px] text-[#1C1B1F] transition-colors"
+                className="flex items-center gap-2.5 px-3 py-2 hover:bg-bg-surface-secondary cursor-pointer text-[12.5px] font-medium text-text-secondary transition-colors select-none"
                 onClick={(e) => e.stopPropagation()}
               >
                 <input
@@ -361,17 +445,21 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
                   checked={selected.includes(option)}
                   onChange={() => toggleOption(option)}
                 />
-                <div className={`flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors ${selected.includes(option) ? 'bg-[#1D6FB8] border-[#1D6FB8]' : 'border-[#C4C7C5] bg-white group-hover:border-[#1D6FB8]'}`}>
-                  {selected.includes(option) && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+                <div className={`flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors ${
+                  selected.includes(option) 
+                    ? 'bg-primary border-primary' 
+                    : 'border-slate-300 bg-white peer-hover:border-primary'
+                }`}>
+                  {selected.includes(option) && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
                 </div>
-                {option}
+                <span>{option}</span>
               </label>
             ))}
             {selected.length > 0 && (
-              <div className="border-t border-[#E1E3E1] mt-1.5 pt-1.5 px-3 pb-1">
+              <div className="border-t border-border-default mt-1.5 pt-1.5 px-3 pb-1">
                 <button 
                   onClick={() => onChange([])}
-                  className="text-[12px] font-medium text-[#1D6FB8] hover:text-blue-800 transition-colors w-full text-left"
+                  className="text-[11.5px] font-bold text-primary hover:text-primary-dark transition-colors w-full text-left cursor-pointer"
                 >
                   Clear selection
                 </button>
@@ -406,10 +494,28 @@ export function UtilityRow({
     }
   };
 
+  const hasActiveFilters = 
+    currentFilters.postedBy.length > 0 || 
+    currentFilters.platform.length > 0 || 
+    currentFilters.postType.length > 0;
+
+  const handleClearFilters = () => {
+    if (onFilterChange) {
+      onFilterChange({
+        postedBy: [],
+        platform: [],
+        postType: [],
+        dateRange: currentFilters.dateRange
+      });
+    }
+  };
+
   return (
-    <div className="flex items-center justify-between bg-white px-8 py-2 border-b border-[#E1E3E1] shrink-0">
+    <div className="flex items-center justify-between bg-white px-8 py-3 border-b border-border-default shrink-0">
       <div className="flex items-center gap-3">
-        <span className="text-[11px] font-bold text-[#74777F] uppercase tracking-wider mr-2">Filters</span>
+        <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mr-2 select-none">
+          Filters
+        </span>
         <QuickFilter 
           label="Posted By" 
           options={['AGL', 'Brands', 'Dealer']} 
@@ -428,6 +534,15 @@ export function UtilityRow({
           selected={currentFilters.postType}
           onChange={(val) => handleChange('postType', val)}
         />
+        {hasActiveFilters && (
+          <button 
+            type="button" 
+            onClick={handleClearFilters}
+            className="text-[12px] font-bold text-primary hover:text-primary-dark transition-colors cursor-pointer ml-3 focus:outline-none"
+          >
+            Clear Filters
+          </button>
+        )}
       </div>
 
       <div className="flex items-center gap-6">

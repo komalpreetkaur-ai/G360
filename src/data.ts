@@ -1,17 +1,29 @@
 import { Post } from './types';
 
+// Helper to generate a date relative to today to prevent mock posts from expiring
+const getRelativeDateString = (daysAgo: number, timeStr: string) => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  const yyyy = date.getFullYear();
+  return `${mm}/${dd}/${yyyy}, ${timeStr}`;
+};
+
 export const mockPosts: Post[] = [
   {
     id: '1',
     accountName: 'Socionix',
-    date: '05/15/2026, 04:32 PM',
+    date: getRelativeDateString(2, '04:32 PM'),
     type: 'CAROUSEL',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=800',
     images: [
       'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=800',
       'https://images.unsplash.com/photo-1588698505501-c30f40ced050?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1558980838-8fa19fcb1d28?auto=format&fit=crop&q=80&w=800'
+      'https://images.unsplash.com/photo-1558980838-8fa19fcb1d28?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'
     ],
     caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted Enduro cross racing event that brought together biking enthusiasts. The event witnessed 100+ test rides, generating strong awareness. Riders shared highly positive feedback.',
     hashtags: ['#KTMAdventure', '#ADV390', '#ReadyToRace', '#EnduroExperience', '#RideTheExtreme'],
@@ -25,7 +37,7 @@ export const mockPosts: Post[] = [
       {
         id: 'o1',
         name: 'Kin Automotive Wynwood',
-        time: '05/15/2026, 04:35 PM',
+        time: getRelativeDateString(2, '04:35 PM'),
         code: 'U12382',
         zone: 'SOUTH',
         region: 'FLORIDA',
@@ -38,28 +50,43 @@ export const mockPosts: Post[] = [
   {
     id: '2',
     accountName: 'Meet Socionix',
-    date: '05/14/2026, 03:48 PM',
+    date: getRelativeDateString(3, '03:48 PM'),
     type: 'CAROUSEL',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1568910815124-7b9ebc7cb171?auto=format&fit=crop&q=80&w=800',
     images: [
       'https://images.unsplash.com/photo-1568910815124-7b9ebc7cb171?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1620059530419-74d6f0ac68a1?auto=format&fit=crop&q=80&w=800'
+      'https://images.unsplash.com/photo-1620059530419-74d6f0ac68a1?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=800'
     ],
     caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted event.',
     hashtags: ['#KTMAdventure', '#ADV390'],
     outletsCount: 1,
     category: 'Brands',
     postedBy: 'giriraj',
-    status: 'Published',
-    publishedCount: 1,
+    status: 'Pending',
+    publishedCount: 0,
     totalCount: 1,
-    outlets: []
+    outlets: [
+      {
+        id: 'o2',
+        name: 'North Automotive Westwood',
+        time: getRelativeDateString(3, '03:50 PM'),
+        code: 'N12162',
+        zone: 'WEST',
+        region: 'CALIFORNIA',
+        city: 'LOS ANGELES',
+        status: 'Pending',
+        platform: 'instagram'
+      }
+    ]
   },
   {
     id: '3',
     accountName: 'Socionix',
-    date: '05/14/2026, 03:35 PM',
+    date: getRelativeDateString(3, '03:35 PM'),
     type: 'IMAGE',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1571188654261-7557117d6928?auto=format&fit=crop&q=80&w=800',
@@ -76,7 +103,7 @@ export const mockPosts: Post[] = [
   {
     id: '4',
     accountName: 'Socionix Motors',
-    date: '05/13/2026, 11:20 AM',
+    date: getRelativeDateString(0, '11:20 AM'),
     type: 'VIDEO',
     platform: 'facebook',
     image: 'https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&q=80&w=800',
@@ -93,7 +120,7 @@ export const mockPosts: Post[] = [
   {
     id: '7',
     accountName: 'Socionix Life',
-    date: '05/10/2026, 04:30 PM',
+    date: getRelativeDateString(-1, '04:30 PM'),
     type: 'REEL',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&q=80&w=800',
@@ -110,7 +137,7 @@ export const mockPosts: Post[] = [
   {
     id: '8',
     accountName: 'Socionix Daily',
-    date: '05/10/2026, 10:15 AM',
+    date: getRelativeDateString(-2, '10:15 AM'),
     type: 'STORY',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800',
@@ -119,15 +146,27 @@ export const mockPosts: Post[] = [
     outletsCount: 1,
     category: 'Promotions',
     postedBy: 'admin',
-    status: 'Published',
-    publishedCount: 1,
+    status: 'Pending',
+    publishedCount: 0,
     totalCount: 1,
-    outlets: []
+    outlets: [
+      {
+        id: 'o8',
+        name: 'Vegas Motor Midtown',
+        time: getRelativeDateString(-2, '10:20 AM'),
+        code: 'V12746',
+        zone: 'WEST',
+        region: 'CALIFORNIA',
+        city: 'LAS VEGAS',
+        status: 'Pending',
+        platform: 'instagram'
+      }
+    ]
   },
   {
     id: '9',
     accountName: 'Socionix Design',
-    date: '05/09/2026, 02:00 PM',
+    date: getRelativeDateString(1, '02:00 PM'),
     type: 'COVER_IMAGE',
     platform: 'facebook',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200',

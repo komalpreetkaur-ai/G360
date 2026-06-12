@@ -8,19 +8,39 @@ import { PostCard } from './components/PostCard';
 import { PostCardSkeleton } from './components/PostCardSkeleton';
 import { DetailPanel } from './components/DetailPanel';
 import { CreateImagePost } from './components/CreateImagePost';
+import { ApprovalsView } from './components/ApprovalsView';
+import { CalendarView } from './components/CalendarView';
+import { AccountsView } from './components/AccountsView';
+import { ActivityLogView } from './components/ActivityLogView';
+import { EditPostModal } from './components/EditPostModal';
+import { DeleteConfirmModal } from './components/DeleteConfirmModal';
+import { DuplicateConfirmModal } from './components/DuplicateConfirmModal';
+import { Toast } from './components/Toast';
 import { mockPosts } from './data';
 import { Post } from './types';
-import { motion } from 'motion/react';
-import { FileHeart } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon } from 'lucide-react';
 
 export default function App() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
+  const [dashboardTab, setDashboardTab] = useState<string>('recent');
+  const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('publisher');
   const [filters, setFilters] = useState<{ postedBy: string[], platform: string[], postType: string[], dateRange: string }>({
     postedBy: [], platform: [], postType: [], dateRange: 'Last 30 Days'
   });
+
+  // Modal & Toast States
+  const [postToEdit, setPostToEdit] = useState<Post | null>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [postToDelete, setPostToDelete] = useState<Post | null>(null);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [postToDuplicate, setPostToDuplicate] = useState<Post | null>(null);
+  const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -46,7 +66,6 @@ export default function App() {
     }
 
     if (filters.postedBy.length > 0) {
-      // Mock data postedBy: 'admin' | 'user' | 'sarah'. AGL/Brands/Dealer don't match, so let's just make it a generic fallback check mapping 'admin' to 'AGL', etc. to demonstrate it works.
       const postedByMap: Record<string, string> = { 'admin': 'AGL', 'user': 'Brands', 'sarah': 'Dealer' };
       const mappedRole = postedByMap[post.postedBy] || post.postedBy;
       if (!filters.postedBy.includes(mappedRole)) {
@@ -57,7 +76,6 @@ export default function App() {
     if (filters.dateRange && filters.dateRange !== 'All Time') {
       const postDate = new Date(post.date);
       const now = new Date();
-      // Calculate start of 'today' for accurate "Today" comparison if needed, or simple diff:
       const timeDiff = now.getTime() - postDate.getTime();
       const daysDiff = timeDiff / (1000 * 3600 * 24);
       
@@ -83,18 +101,110 @@ export default function App() {
       }
     }
 
+    if (dashboardTab === 'published' && post.status !== 'Published') {
+      match = false;
+    }
+    if (dashboardTab === 'scheduled' && post.status !== 'Pending' && post.status !== 'Scheduled') {
+      match = false;
+    }
+    if (dashboardTab === 'drafts' && post.status !== 'Draft') {
+      match = false;
+    }
+    // In "All Posts" (recent) tab, hide drafts from the main feed
+    if (dashboardTab === 'recent' && post.status === 'Draft') {
+      match = false;
+    }
+
     return match;
   });
 
-  // Background dimension scaling logic when panel is open
+  // Action Handlers
+  const handleEditPost = (post: Post) => {
+    setPostToEdit(post);
+    setIsEditModalOpen(true);
+  };
+
+  const handleSaveEdit = (updatedPost: Post) => {
+    // When a post is edited, clear its duplicate status
+    const savedPost = { ...updatedPost, isClone: false };
+    
+    setPosts(prev => prev.map(p => p.id === savedPost.id ? savedPost : p));
+    if (selectedPost && selectedPost.id === savedPost.id) {
+      setSelectedPost(savedPost);
+    }
+    setToast({ message: 'Post updated successfully', type: 'success' });
+  };
+
+  const handleDuplicatePost = (post: Post) => {
+    setPostToDuplicate(post);
+    setIsDuplicateModalOpen(true);
+  };
+
+  const handleConfirmDuplicate = () => {
+    if (!postToDuplicate) return;
+    
+    const duplicated: Post = {
+      ...postToDuplicate,
+      id: `dup-${Date.now()}`,
+      accountName: postToDuplicate.accountName + ' (Copy)',
+      caption: postToDuplicate.caption + ' (Copy)',
+      isClone: true, // Mark it as duplicate/clone
+      date: new Date().toLocaleString('en-US', { 
+        month: '2-digit', 
+        day: '2-digit', 
+        year: 'numeric', 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        hour12: true 
+      })
+    };
+    
+    setPosts(prev => [duplicated, ...prev]);
+    setToast({ message: 'Post duplicated successfully', type: 'success' });
+    setPostToDuplicate(null);
+    setIsDuplicateModalOpen(false);
+  };
+
+  const handleDeletePostClick = (post: Post) => {
+    setPostToDelete(post);
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!postToDelete) return;
+    setPosts(prev => prev.filter(p => p.id !== postToDelete.id));
+    if (selectedPost && selectedPost.id === postToDelete.id) {
+      setSelectedPost(null);
+    }
+    setToast({ message: 'Post deleted successfully', type: 'success' });
+    setPostToDelete(null);
+    setIsDeleteModalOpen(false);
+  };
+
+  // Draft handling
+  const draftsCount = posts.filter(p => p.status === 'Draft').length;
+
+  const handleSaveDraft = (draft: import('./types').Post) => {
+    setPosts(prev => [draft, ...prev]);
+    setToast({ message: 'Draft saved to your dashboard!', type: 'success' });
+  };
+
   const mainScale = selectedPost ? 0.98 : 1;
 
   return (
-    <div className="flex h-screen bg-[#F1F3F5] text-[#1C1B1F] overflow-hidden">
-      <Sidebar />
+    <div className="flex h-screen bg-bg-page text-text-primary overflow-hidden">
+      <Sidebar 
+        activeId={activeTab} 
+        setActiveId={(tab) => {
+          setActiveTab(tab);
+          setCurrentView('dashboard');
+        }} 
+        userProfile={userProfile}
+        setUserProfile={setUserProfile}
+      />
       
       <motion.main 
-        className="relative flex-1 flex flex-col min-w-0 bg-[#F1F3F5] origin-right transition-transform"
+        className="relative flex-1 flex flex-col min-w-0 bg-bg-page origin-right transition-transform"
         animate={{ scale: mainScale }}
         transition={{ type: 'tween', ease: [0.34, 1.56, 0.64, 1], duration: 0.3 }}
       >
@@ -102,13 +212,44 @@ export default function App() {
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
         
-        {currentView === 'dashboard' ? (
+        {currentView === 'create-image-post' ? (
+          <CreateImagePost onBack={() => setCurrentView('dashboard')} onSaveDraft={handleSaveDraft} />
+        ) : activeTab === 'approvals' ? (
+          <ApprovalsView onCreatePost={setCurrentView} />
+        ) : activeTab === 'calendar' ? (
+          <CalendarView 
+            posts={posts} 
+            onCreatePost={setCurrentView}
+            onSelectPost={setSelectedPost}
+            onEditPost={handleEditPost}
+            onDeletePost={handleDeletePostClick}
+          />
+        ) : activeTab === 'accounts' ? (
+          <AccountsView setToast={setToast} />
+        ) : activeTab === 'reports' ? (
+          <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden">
+            <header className="h-[72px] px-8 flex items-center bg-white shrink-0 border-b border-border-default z-20 relative select-none">
+              <h1 className="text-[20px] font-medium tracking-tight">Reports</h1>
+            </header>
+            <div className="flex-1 overflow-y-auto p-8 select-none">
+              <div className="bg-white border border-border-default rounded-[20px] p-8 shadow-sm flex flex-col items-center justify-center py-24 text-text-tertiary">
+                <div className="w-16 h-16 rounded-2xl bg-primary-container border border-primary-light/10 flex items-center justify-center mb-4">
+                  <ReportsIcon className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-[15px] font-bold text-text-primary">Reports & Analytics</h3>
+                <p className="text-[12.5px] text-text-tertiary mt-1">Track aggregate impressions, clickthroughs, and brand engagement statistics.</p>
+              </div>
+            </div>
+          </div>
+        ) : activeTab === 'activity-logs' ? (
+          <ActivityLogView setToast={setToast} />
+        ) : (
           <>
             <Topbar onCreatePost={setCurrentView} />
             <div className="flex-1 overflow-y-auto">
+              <StatsStrip posts={posts} />
               <UtilityRow filters={filters} onFilterChange={setFilters} />
-              <StatsStrip />
-              <TabBar />
+              <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} />
               
               <div className="p-8">
                 {isLoading ? (
@@ -124,16 +265,19 @@ export default function App() {
                         key={post.id} 
                         post={post} 
                         onClick={() => setSelectedPost(post)} 
+                        onEdit={handleEditPost}
+                        onDuplicate={handleDuplicatePost}
+                        onDelete={handleDeletePostClick}
                       />
                     ))}
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center py-24 text-center">
-                    <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-5 outline outline-[8px] outline-slate-50">
-                      <FileHeart className="w-10 h-10 text-slate-400" />
+                    <div className="w-20 h-20 bg-bg-surface-secondary rounded-full flex items-center justify-center mb-5 outline outline-[8px] outline-slate-50">
+                      <FileHeart className="w-10 h-10 text-text-tertiary" />
                     </div>
-                    <h3 className="text-[18px] font-medium text-slate-900 mb-1.5">No posts yet</h3>
-                    <p className="text-[13px] text-slate-500 mb-6 max-w-sm">
+                    <h3 className="text-[18px] font-medium text-text-primary mb-1.5">No posts yet</h3>
+                    <p className="text-[13px] text-text-secondary mb-6 max-w-sm">
                       You haven't created any posts. Why not start now and engage your audience?
                     </p>
                     <button className="h-10 px-8 bg-primary text-white text-[14px] font-medium rounded-full hover:brightness-110 active:scale-[0.97] transition-all shadow-sm">
@@ -144,8 +288,6 @@ export default function App() {
               </div>
             </div>
           </>
-        ) : (
-          <CreateImagePost onBack={() => setCurrentView('dashboard')} />
         )}
       </motion.main>
 
@@ -153,7 +295,54 @@ export default function App() {
         post={selectedPost} 
         isOpen={!!selectedPost} 
         onClose={() => setSelectedPost(null)} 
+        onEdit={handleEditPost}
+        onDuplicate={handleDuplicatePost}
+        onDelete={handleDeletePostClick}
       />
+
+      {/* Edit Modal */}
+      <EditPostModal
+        post={postToEdit}
+        isOpen={isEditModalOpen}
+        onClose={() => {
+          setIsEditModalOpen(false);
+          setPostToEdit(null);
+        }}
+        onSave={handleSaveEdit}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <DeleteConfirmModal
+        post={postToDelete}
+        isOpen={isDeleteModalOpen}
+        onClose={() => {
+          setIsDeleteModalOpen(false);
+          setPostToDelete(null);
+        }}
+        onConfirm={handleConfirmDelete}
+      />
+
+      {/* Duplicate Confirmation Modal */}
+      <DuplicateConfirmModal
+        post={postToDuplicate}
+        isOpen={isDuplicateModalOpen}
+        onClose={() => {
+          setIsDuplicateModalOpen(false);
+          setPostToDuplicate(null);
+        }}
+        onConfirm={handleConfirmDuplicate}
+      />
+
+      {/* Toast Notifications */}
+      <AnimatePresence>
+        {toast && (
+          <Toast
+            message={toast.message}
+            type={toast.type}
+            onClose={() => setToast(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

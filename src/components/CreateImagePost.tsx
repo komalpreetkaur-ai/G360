@@ -1,31 +1,1002 @@
-import { useState } from 'react';
-import { ArrowLeft, Facebook, Instagram, Filter, Plus, Globe, ThumbsUp, MessageSquare, Share2, ChevronDown, Check, Image as ImageIcon, HelpCircle, Bookmark } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  ArrowLeft, Facebook, Instagram, Globe, ThumbsUp, MessageSquare, 
+  Share2, ChevronDown, Check, Image as ImageIcon, HelpCircle, 
+  Bookmark, Sparkles, Clock, Calendar, ChevronRight, Trash2, 
+  UploadCloud, CheckCircle2, Sun, Moon, Info, Play, Plus, ChevronLeft, X,
+  Search, FileEdit, Crop
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Toast } from './Toast';
+import { Post } from '../types';
+
+// Asynchronous Client-side Media Validator
+const validateMediaFile = (file: File, type: string, platforms: string[]): Promise<string | null> => {
+  return new Promise((resolve) => {
+    const ext = file.name.split('.').pop()?.toLowerCase() || '';
+    const sizeMB = file.size / (1024 * 1024);
+
+    // 1. Image Post
+    if (type === 'Image') {
+      if (file.type.startsWith('video/')) {
+        return resolve('Unsupported media type: Video uploads are rejected for image posts.');
+      }
+      const allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'bmp'];
+      if (!allowedExts.includes(ext)) {
+        return resolve('Unsupported media type: Valid formats are JPG, JPEG, PNG, WEBP, BMP.');
+      }
+      if (sizeMB > 10) {
+        return resolve('File size exceeded: Maximum size for image posts is 10 MB.');
+      }
+      return resolve(null);
+    }
+
+    // 2. Carousel Post
+    if (type === 'Carousel') {
+      if (file.type.startsWith('video/')) {
+        return resolve('Unsupported media type: Video uploads are rejected for carousel posts.');
+      }
+      const allowedExts = ['jpg', 'jpeg', 'png'];
+      if (!allowedExts.includes(ext)) {
+        return resolve('Unsupported media type: Valid formats for Carousel are JPG, JPEG, PNG.');
+      }
+      if (sizeMB > 8) {
+        return resolve('File size exceeded: Maximum size per carousel image is 8 MB.');
+      }
+
+      // Instagram Aspect Ratio validation
+      if (platforms.includes('instagram')) {
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        img.onload = () => {
+          window.URL.revokeObjectURL(img.src);
+          const ratio = img.width / img.height;
+          if (ratio < 0.8 || ratio > 1.91) {
+            return resolve('Aspect ratio invalid: Instagram Carousel aspect ratio must be between 0.8 and 1.91.');
+          }
+          resolve(null);
+        };
+        img.onerror = () => {
+          resolve('Invalid image file.');
+        };
+        return;
+      }
+      return resolve(null);
+    }
+
+    // 3. Video Post
+    if (type === 'Video') {
+      if (file.type.startsWith('image/')) {
+        return resolve('Unsupported media type: Image uploads are rejected for video posts.');
+      }
+      if (ext !== 'mp4') {
+        return resolve('Unsupported media type: Only MP4 format is supported for Video posts.');
+      }
+      if (sizeMB > 250) {
+        return resolve('File size exceeded: Maximum size for video posts is 250 MB.');
+      }
+      
+      // Duration Check
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.src = URL.createObjectURL(file);
+      video.onloadedmetadata = () => {
+        window.URL.revokeObjectURL(video.src);
+        if (video.duration > 1200) {
+          return resolve('Duration exceeded: Maximum video duration is 20 minutes.');
+        }
+        resolve(null);
+      };
+      video.onerror = () => {
+        resolve('Invalid video file.');
+      };
+      return;
+    }
+
+    // 4. Reels Post
+    if (type === 'Reel') {
+      if (file.type.startsWith('image/')) {
+        return resolve('Unsupported media type: Image uploads are rejected for Reels.');
+      }
+      const allowedExts = ['mp4', 'mov'];
+      if (!allowedExts.includes(ext)) {
+        return resolve('Unsupported media type: Only MP4 and MOV formats are supported for Reels.');
+      }
+      if (sizeMB > 1000) {
+        return resolve('File size exceeded: Maximum size for Reels is 1 GB (1000 MB).');
+      }
+      
+      // Duration Check
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.src = URL.createObjectURL(file);
+      video.onloadedmetadata = () => {
+        window.URL.revokeObjectURL(video.src);
+        if (video.duration < 3 || video.duration > 90) {
+          return resolve('Duration invalid: Reels duration must be between 3 and 90 seconds.');
+        }
+        resolve(null);
+      };
+      video.onerror = () => {
+        resolve('Invalid video file.');
+      };
+      return;
+    }
+
+    // 5. Story Post
+    if (type === 'Story') {
+      const isVideo = file.type.startsWith('video/');
+      if (isVideo) {
+        if (ext !== 'mp4') {
+          return resolve('Unsupported media type: Only MP4 format is supported for Story videos.');
+        }
+        if (sizeMB > 20) {
+          return resolve('File size exceeded: Maximum size for Story videos is 20 MB.');
+        }
+        
+        // Duration Check
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.src = URL.createObjectURL(file);
+        video.onloadedmetadata = () => {
+          window.URL.revokeObjectURL(video.src);
+          if (video.duration > 60) {
+            return resolve('Duration exceeded: Maximum Story video duration is 60 seconds.');
+          }
+          resolve(null);
+        };
+        video.onerror = () => {
+          resolve('Invalid video file.');
+        };
+        return;
+      } else {
+        const allowedExts = ['jpg', 'jpeg', 'png', 'bmp', 'gif', 'tiff'];
+        if (!allowedExts.includes(ext)) {
+          return resolve('Unsupported media type: Valid formats for Story images are JPEG, PNG, BMP, GIF, TIFF.');
+        }
+        if (sizeMB > 10) {
+          return resolve('File size exceeded: Maximum size for Story images is 10 MB.');
+        }
+        
+        // Resolution Check
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        img.onload = () => {
+          window.URL.revokeObjectURL(img.src);
+          if (img.width < 540 || img.height < 960 || img.width > 1080 || img.height > 1920) {
+            return resolve('Resolution invalid: Story image resolution must be between 540x960 and 1080x1920.');
+          }
+          resolve(null);
+        };
+        img.onerror = () => {
+          resolve('Invalid image file.');
+        };
+        return;
+      }
+    }
+
+    // 6. Cover Image Post
+    if (type === 'Cover Image') {
+      if (file.type.startsWith('video/')) {
+        return resolve('Unsupported media type: Video uploads are rejected for cover images.');
+      }
+      const allowedExts = ['jpg', 'jpeg', 'png'];
+      if (!allowedExts.includes(ext)) {
+        return resolve('Unsupported media type: Valid formats for Cover Images are JPG, JPEG, PNG.');
+      }
+      const sizeKB = file.size / 1024;
+      if (sizeKB < 10) {
+        return resolve('File size invalid: Minimum cover image size is 10 KB.');
+      }
+      if (sizeMB > 20) {
+        return resolve('File size exceeded: Maximum cover image size is 20 MB.');
+      }
+
+      // Dimension Check
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      img.onload = () => {
+        window.URL.revokeObjectURL(img.src);
+        if (img.width < 400 || img.width > 3000 || img.height < 150 || img.height > 1200) {
+          return resolve('Dimensions invalid: Cover Image width must be 400px–3000px, and height 150px–1200px.');
+        }
+        resolve(null);
+      };
+      img.onerror = () => {
+        resolve('Invalid image file.');
+      };
+      return;
+    }
+
+    return resolve(null);
+  });
+};
+
+interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface CustomSingleSelectProps {
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder?: string;
+  error?: string;
+}
+
+function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Option...', error }: CustomSingleSelectProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const selectedOption = options.find(opt => opt.value === value);
+
+  return (
+    <div className="relative w-full font-sans" ref={containerRef}>
+      <div 
+        onClick={() => setIsOpen(!isOpen)}
+        className={`w-full rounded-xl border bg-white px-4 py-3 pr-10 min-h-[48px] flex items-center justify-between cursor-pointer transition-all shadow-xs ${
+          isOpen 
+            ? 'border-[#3b82f6] ring-2 ring-[#3b82f6]/20' 
+            : error 
+              ? 'border-red-500 ring-2 ring-red-500/20' 
+              : 'border-border-default hover:border-border-emphasis'
+        }`}
+      >
+        <span className={`text-[14px] font-medium truncate ${selectedOption ? 'text-text-primary' : 'text-text-tertiary'}`}>
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <ChevronDown 
+          className={`h-5 w-5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} 
+        />
+      </div>
+
+      {isOpen && (
+        <div className="absolute left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fade-in">
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <div
+                key={opt.value}
+                onClick={() => {
+                  onChange(opt.value);
+                  setIsOpen(false);
+                }}
+                className={`px-4 py-3 text-[14px] font-medium cursor-pointer transition-colors flex items-center justify-between ${
+                  isSelected 
+                    ? 'bg-[#e9f2ff]/60 text-primary hover:bg-[#e9f2ff]' 
+                    : 'bg-white hover:bg-slate-50 text-text-primary'
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && (
+                  <Check className="w-4 h-4 text-primary" strokeWidth={2.5} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface FilterDropdownProps {
+  label: string;
+  options: string[];
+  selected: string[];
+  onChange: (selected: string[]) => void;
+  searchPlaceholder?: string;
+}
+
+function FilterDropdown({ label, options, selected, onChange, searchPlaceholder }: FilterDropdownProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+        setSearchQuery('');
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const filteredOptions = options.filter(opt =>
+    opt.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const handleSelectAll = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onChange([...new Set([...selected, ...filteredOptions])]);
+  };
+
+  const handleClearAll = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onChange(selected.filter(o => !filteredOptions.includes(o)));
+  };
+
+  const handleToggleOption = (option: string) => {
+    if (selected.includes(option)) {
+      onChange(selected.filter(o => o !== option));
+    } else {
+      onChange([...selected, option]);
+    }
+  };
+
+  const hasSelections = selected.length > 0;
+  const isFloating = isOpen || hasSelections;
+
+  return (
+    <div className="relative w-full font-sans animate-fade-in" ref={containerRef}>
+      {/* Dropdown Trigger */}
+      <div 
+        onClick={() => setIsOpen(!isOpen)}
+        className={`relative flex items-center justify-between h-[46px] w-full border rounded-lg px-3.5 cursor-pointer select-none transition-all ${
+          isOpen 
+            ? 'border-primary ring-1 ring-primary/30' 
+            : hasSelections 
+              ? 'border-slate-300 bg-white' 
+              : 'border-slate-300 bg-white hover:border-slate-400'
+        }`}
+      >
+        {/* Floating Label */}
+        <span 
+          className={`absolute left-3 transition-all duration-200 pointer-events-none ${
+            isFloating 
+              ? 'text-[11px] -top-2.5 px-1.5 bg-white font-semibold ' + (isOpen ? 'text-primary' : 'text-text-secondary')
+              : 'text-[13px] top-1/2 -translate-y-1/2 text-text-tertiary'
+          }`}
+        >
+          {label}
+        </span>
+
+        {/* Selected text */}
+        <span className="text-[13px] font-semibold text-text-secondary truncate pr-6 mt-0.5 leading-none">
+          {!isOpen && hasSelections 
+            ? selected.join(', ') 
+            : ''}
+        </span>
+
+        {/* Arrow Icon */}
+        <span className="text-text-tertiary">
+          <ChevronDown size={16} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        </span>
+      </div>
+
+      {/* Dropdown Options Popover */}
+      {isOpen && (
+        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-border-default shadow-xl rounded-xl py-2 z-30 max-h-[280px] overflow-y-auto flex flex-col">
+          {/* Optional Search Box */}
+          {searchPlaceholder && (
+            <div className="px-3 pb-2 pt-1">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full h-8.5 px-3 border border-border-default rounded-lg bg-white text-[12px] font-medium placeholder-slate-400 text-text-secondary focus:outline-none focus:border-primary transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          )}
+
+          {/* Header Action Row */}
+          <div className="flex items-center justify-between px-3.5 pb-2 pt-1 text-[11px] font-bold tracking-wide">
+            <button 
+              type="button" 
+              onClick={handleSelectAll}
+              className="text-primary hover:underline cursor-pointer"
+            >
+              Select All
+            </button>
+            <button 
+              type="button" 
+              onClick={handleClearAll}
+              className="text-text-tertiary hover:text-text-secondary cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <div className="border-b border-border-default my-1" />
+
+          {/* Options List */}
+          <div className="flex flex-col">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map(option => {
+                const isChecked = selected.includes(option);
+                return (
+                  <div 
+                    key={option}
+                    onClick={() => handleToggleOption(option)}
+                    className="flex items-center gap-3 px-3.5 py-2 hover:bg-bg-surface-secondary cursor-pointer select-none text-[12.5px] font-medium text-text-secondary transition-colors"
+                  >
+                    <div className={`flex items-center justify-center w-[16px] h-[16px] rounded border transition-colors ${
+                      isChecked 
+                        ? 'bg-primary border-primary' 
+                        : 'border-slate-300 bg-white'
+                    }`}>
+                      {isChecked && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
+                    </div>
+                    <span>{option}</span>
+                  </div>
+                );
+              })
+            ) : (
+              <span className="px-3.5 py-3 text-center text-text-tertiary text-[11.5px] font-medium">
+                No results found
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface OutletItem {
+  id: string;
+  name: string;
+  category: 'Premium' | 'Non Premium' | 'Bike Zone';
+  channel: string;
+  zone: string;
+  region: string;
+  city: string;
+}
+
+const OUTLETS_LIST: OutletItem[] = [
+  { id: '1', name: 'Kin Automotive Allentown - C12382', category: 'Premium', channel: 'NADA', zone: 'NORTH', region: 'PENNSYLVANIA', city: 'ALLENTOWN' },
+  { id: '2', name: 'Highway Motor Lincoln Park - C12426', category: 'Non Premium', channel: 'NADA', zone: 'WEST', region: 'MICHIGAN', city: 'LINCOLN PARK' },
+  { id: '3', name: 'Highway Motors Mesa - 12426', category: 'Bike Zone', channel: 'NADA', zone: 'SOUTH', region: 'ARIZONA', city: 'MESA' },
+  { id: '4', name: 'North Automotive Ballantyne - J12162', category: 'Premium', channel: 'NADA', zone: 'EAST', region: 'NORTH CAROLINA', city: 'BALLANTYNE' },
+  { id: '5', name: 'Vegas Motor Midtown - C12746', category: 'Non Premium', channel: 'NADA', zone: 'SOUTH', region: 'NEVADA', city: 'MIDTOWN' },
+];
 
 interface CreateImagePostProps {
   onBack: () => void;
+  onSaveDraft?: (draft: Post) => void;
 }
 
-export function CreateImagePost({ onBack }: CreateImagePostProps) {
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['facebook']);
-  const [title, setTitle] = useState('');
-  const [caption, setCaption] = useState('');
-  const [publishType, setPublishType] = useState('publish-now');
-  const [isFocusedTitle, setIsFocusedTitle] = useState(false);
-  const [isFocusedCaption, setIsFocusedCaption] = useState(false);
-  const [selectedRatio, setSelectedRatio] = useState<string>('4:5');
-  const [previewPlatform, setPreviewPlatform] = useState<'facebook' | 'instagram'>('facebook');
+export function CreateImagePost({ onBack, onSaveDraft }: CreateImagePostProps) {
+  // Accordion Stepper state — multi-collapsible (any step can be open/closed independently)
+  const [expandedSteps, setExpandedSteps] = useState<number[]>([1]);
+  const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]);
+  const openStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev : [...prev, n]);
 
-  const togglePlatform = (p: string) => {
-    setSelectedPlatforms(prev => {
-      const next = prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p];
-      if (next.length > 0 && !next.includes(previewPlatform)) {
-        setPreviewPlatform(next[0] as 'facebook' | 'instagram');
+  // Form States
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['facebook']);
+  const [selectedOutletNames, setSelectedOutletNames] = useState<string[]>([]);
+  const [isOutletFilterOpen, setIsOutletFilterOpen] = useState(false);
+  const [selectedOutletCategories, setSelectedOutletCategories] = useState<string[]>([]);
+  const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
+  const [selectedZones, setSelectedZones] = useState<string[]>([]);
+  const [selectedRegions, setSelectedRegions] = useState<string[]>([]);
+  const [selectedCities, setSelectedCities] = useState<string[]>([]);
+  
+  // Advanced Filter Search States
+  const [channelSearch, setChannelSearch] = useState('');
+  const [zoneSearch, setZoneSearch] = useState('');
+  const [regionSearch, setRegionSearch] = useState('');
+  const [citySearch, setCitySearch] = useState('');
+  
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
+    category: true,
+    channel: false,
+    zone: false,
+    region: false,
+    city: false
+  });
+
+  const toggleSection = (sec: string) => {
+    setExpandedSections(prev => ({ ...prev, [sec]: !prev[sec] }));
+  };
+
+  const toggleFilter = (type: 'category' | 'channel' | 'zone' | 'region' | 'city', value: string, allOptions: string[]) => {
+    const stateMap = {
+      category: [selectedOutletCategories, setSelectedOutletCategories],
+      channel: [selectedChannels, setSelectedChannels],
+      zone: [selectedZones, setSelectedZones],
+      region: [selectedRegions, setSelectedRegions],
+      city: [selectedCities, setSelectedCities]
+    } as const;
+
+    const [current, setter] = stateMap[type];
+    const isAllKey = value === 'All' || value === 'Select All';
+
+    if (isAllKey) {
+      if (current.includes(value)) {
+        setter([]);
+      } else {
+        setter([value, ...allOptions]);
+      }
+    } else {
+      setter(prev => {
+        let next = prev.includes(value) ? prev.filter(x => x !== value) : [...prev, value];
+        const allKey = type === 'category' ? 'All' : 'Select All';
+        if (prev.includes(value) && next.includes(allKey)) {
+          next = next.filter(x => x !== allKey);
+        }
+        const allChecked = allOptions.every(o => next.includes(o));
+        if (allChecked && !next.includes(allKey)) {
+          next = [allKey, ...next];
+        }
+        return next;
+      });
+    }
+  };
+
+  const getFilteredOutlets = () => {
+    return OUTLETS_LIST.filter(outlet => {
+      const categoryMatch = selectedOutletCategories.length === 0 || 
+                            selectedOutletCategories.includes('All') || 
+                            selectedOutletCategories.includes(outlet.category);
+      const channelMatch = selectedChannels.length === 0 || 
+                           selectedChannels.includes('Select All') || 
+                           selectedChannels.includes(outlet.channel);
+      const zoneMatch = selectedZones.length === 0 || 
+                        selectedZones.includes('Select All') || 
+                        selectedZones.includes(outlet.zone);
+      const regionMatch = selectedRegions.length === 0 || 
+                          selectedRegions.includes('Select All') || 
+                          selectedRegions.includes(outlet.region);
+      const cityMatch = selectedCities.length === 0 || 
+                        selectedCities.includes('Select All') || 
+                        selectedCities.includes(outlet.city);
+      return categoryMatch && channelMatch && zoneMatch && regionMatch && cityMatch;
+    });
+  };
+
+  const isOutletFiltered = 
+    selectedOutletCategories.length > 0 || 
+    selectedChannels.length > 0 ||
+    selectedZones.length > 0 ||
+    selectedRegions.length > 0 ||
+    selectedCities.length > 0;
+
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (isOutletFiltered) {
+      const filtered = getFilteredOutlets();
+      setSelectedOutletNames(filtered.map(o => o.name));
+      if (filtered.length === OUTLETS_LIST.length) {
+        setShowTagsBelow(true);
+      } else {
+        setShowTagsBelow(false);
+      }
+    } else {
+      setSelectedOutletNames([]);
+      setShowTagsBelow(false);
+    }
+  }, [selectedOutletCategories, selectedChannels, selectedZones, selectedRegions, selectedCities]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOutletDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const toggleOutletSelection = (name: string) => {
+    setSelectedOutletNames(prev => {
+      const next = prev.includes(name) 
+        ? prev.filter(x => x !== name) 
+        : [...prev, name];
+      if (next.length === OUTLETS_LIST.length) {
+        setShowTagsBelow(true);
+      } else if (next.length === 0) {
+        setShowTagsBelow(false);
       }
       return next;
     });
-  }
+  };
 
+  const toggleSelectAllOutlets = () => {
+    if (selectedOutletNames.length === OUTLETS_LIST.length) {
+      setSelectedOutletNames([]);
+      setShowTagsBelow(false);
+    } else {
+      setSelectedOutletNames(OUTLETS_LIST.map(o => o.name));
+      setShowTagsBelow(true);
+    }
+    setIsOutletDropdownOpen(false);
+  };
+
+  const getOutletInputText = () => {
+    if (selectedOutletNames.length === 0) return '';
+    if (selectedOutletNames.length === OUTLETS_LIST.length) return 'All Outlets';
+    return selectedOutletNames.join(', ');
+  };
+
+  const handleOutletInputFocus = () => {
+    setIsOutletDropdownOpen(true);
+    setOutletSearchQuery('');
+  };
+
+  const handleApplyFilters = () => {
+    setIsOutletFilterOpen(false);
+  };
+
+  const handleClearFilters = () => {
+    setSelectedOutletCategories([]);
+    setSelectedChannels([]);
+    setSelectedZones([]);
+    setSelectedRegions([]);
+    setSelectedCities([]);
+    setSelectedOutletNames([]);
+    setShowTagsBelow(false);
+    setChannelSearch('');
+    setZoneSearch('');
+    setRegionSearch('');
+    setCitySearch('');
+  };
+
+  const [postType, setPostType] = useState<string>('Image');
+  const [title, setTitle] = useState('');
+  const [caption, setCaption] = useState('');
+  const [selectedRatio, setSelectedRatio] = useState<string>('4:5');
+  const [publishType, setPublishType] = useState<'publish-now' | 'schedule'>('publish-now');
+  const [scheduleTime, setScheduleTime] = useState('2026-06-10T19:00');
+  const [selectedAccount, setSelectedAccount] = useState<string>('');
+  const [category, setCategory] = useState<string>('');
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
+
+  // Media Upload States (Images array for Carousel, single video URL for Video/Reel)
+  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const [uploadedVideo, setUploadedVideo] = useState<string | null>(null);
+  const [activeCarouselIndex, setActiveCarouselIndex] = useState<number>(0);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Post Details (Step 3 new fields)
+  const [isPlaceholderOpen, setIsPlaceholderOpen] = useState(false);
+  const captionRef = useRef<HTMLTextAreaElement>(null);
+
+  // Image/Video cropping states
+  const [cropQueue, setCropQueue] = useState<{ src: string; file: File; type: 'image' | 'video' }[]>([]);
+  const [currentCropQueueIndex, setCurrentCropQueueIndex] = useState<number>(0);
+  const [cropModalOpen, setCropModalOpen] = useState(false);
+  const [isEditingCropIndex, setIsEditingCropIndex] = useState<number | null>(null);
+  const [videoCrop, setVideoCrop] = useState<{ zoom: number; pctX: number; pctY: number } | null>(null);
+
+  // Custom Outlet Dropdown states
+  const [isOutletDropdownOpen, setIsOutletDropdownOpen] = useState(false);
+  const [outletSearchQuery, setOutletSearchQuery] = useState('');
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isExpandedTags, setIsExpandedTags] = useState(false);
+  const [selectedOutletsModalOpen, setSelectedOutletsModalOpen] = useState(false);
+  const [showTagsBelow, setShowTagsBelow] = useState(false);
+  const isInitialMount = useRef(true);
+
+  const PLACEHOLDERS = [
+    { label: 'TRADE_NAME', value: '{{TRADE_NAME}}' },
+    { label: 'WEBSITE_URL', value: '{{WEBSITE_URL}}' },
+  ];
+
+  const insertPlaceholder = (placeholder: string) => {
+    const el = captionRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? caption.length;
+    const end = el.selectionEnd ?? caption.length;
+    const newCaption = caption.slice(0, start) + placeholder + caption.slice(end);
+    setCaption(newCaption);
+    setIsPlaceholderOpen(false);
+    setTimeout(() => {
+      el.focus();
+      const pos = start + placeholder.length;
+      el.setSelectionRange(pos, pos);
+    }, 0);
+  };
+
+  // Live Device Preview States
+  const [previewPlatform, setPreviewPlatform] = useState<'facebook' | 'instagram'>('facebook');
+  const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light');
+  const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
+
+  const validateStep1 = () => {
+    const errors: Record<string, string> = {};
+    if (selectedPlatforms.length === 0) {
+      errors.platform = 'Platform not selected';
+    }
+    if (!selectedAccount) {
+      errors.account = 'Account not selected';
+    }
+    if (!category) {
+      errors.category = 'Category not selected';
+    }
+    return errors;
+  };
+
+  const validateStep2 = () => {
+    const errors: Record<string, string> = {};
+    const hasImages = uploadedImages.length > 0;
+    const hasVideo = !!uploadedVideo;
+    
+    if (postType === 'Video' || postType === 'Reel') {
+      if (!hasVideo) {
+        errors.media = 'Media file missing';
+      }
+    } else if (postType === 'Story') {
+      if (!hasImages && !hasVideo) {
+        errors.media = 'Media file missing';
+      }
+    } else {
+      if (!hasImages) {
+        errors.media = 'Media file missing';
+      }
+    }
+
+    if (!errors.media) {
+      if (postType === 'Carousel') {
+        if (uploadedImages.length > 10) {
+          errors.media = 'File count exceeds allowed limit';
+        }
+      } else if (postType === 'Video' || postType === 'Reel' || postType === 'Image' || postType === 'Cover Image' || postType === 'Story') {
+        if (postType === 'Story') {
+          if ((hasImages ? 1 : 0) + (hasVideo ? 1 : 0) > 1) {
+            errors.media = 'File count exceeds allowed limit';
+          }
+        } else if (postType === 'Video' || postType === 'Reel') {
+          // handled by selection
+        } else {
+          if (uploadedImages.length > 1) {
+            errors.media = 'File count exceeds allowed limit';
+          }
+        }
+      }
+    }
+    return errors;
+  };
+
+  const validateStep3 = () => {
+    const errors: Record<string, string> = {};
+    const trimmedTitle = title.trim();
+    const trimmedCaption = caption.trim();
+
+    if (postType !== 'Cover Image') {
+      if (!trimmedTitle) {
+        errors.title = 'Post title is required.';
+      } else if (trimmedTitle.length < 3 || trimmedTitle.length > 100) {
+        errors.title = 'Title must be between 3 and 100 characters.';
+      }
+
+      if (!trimmedCaption) {
+        errors.caption = 'Caption is required.';
+      }
+    }
+
+    if (trimmedCaption) {
+      const maxLen = postType === 'Reel' ? 220 : 2300;
+      if (trimmedCaption.length > maxLen) {
+        errors.caption = 'Caption exceeds configured limit';
+      }
+    }
+    return errors;
+  };
+
+  const validateStep4 = () => {
+    const errors: Record<string, string> = {};
+    if (publishType === 'schedule') {
+      if (!scheduleTime) {
+        errors.schedule = 'Required schedule fields not provided';
+      } else {
+        const parts = scheduleTime.split('T');
+        if (parts.length < 2 || !parts[0] || !parts[1]) {
+          errors.schedule = 'Required schedule fields not provided';
+        }
+      }
+    }
+    return errors;
+  };
+
+  const validateForm = () => {
+    return {
+      ...validateStep1(),
+      ...validateStep2(),
+      ...validateStep3(),
+      ...validateStep4(),
+    };
+  };
+
+
+
+  const getFormatSpecs = () => {
+    switch (postType) {
+      case 'Image':
+        return {
+          formats: 'JPG, JPEG, PNG, WEBP, BMP',
+          size: 'Max 10 MB',
+          dimensions: 'Recommended: 1080 × 1350 px (or 1080 × 1080 px)',
+          extra: 'Max 1 Image'
+        };
+      case 'Carousel':
+        return {
+          formats: 'JPG, JPEG, PNG',
+          size: 'Max 8 MB per image',
+          dimensions: 'Recommended: 1080 × 1350 px (Aspect ratio: 0.8 to 1.91)',
+          extra: 'Max 10 Images'
+        };
+      case 'Video':
+        return {
+          formats: 'MP4',
+          size: 'Max 250 MB',
+          dimensions: 'Max Duration: 20 Minutes',
+          extra: 'Max 1 Video file'
+        };
+      case 'Reel':
+        return {
+          formats: 'MP4, MOV',
+          size: 'Max 1 GB (1000 MB)',
+          dimensions: 'Duration: 3 - 90 Seconds • Recommended: 1080 × 1920 px',
+          extra: 'Max 1 Video file'
+        };
+      case 'Story':
+        return {
+          formats: 'JPEG, PNG, BMP, GIF, TIFF, MP4',
+          size: 'Max 10 MB (Image) / 20 MB (Video)',
+          dimensions: 'Resolution: 540×960 to 1080×1920 px • Max Duration: 60 Seconds',
+          extra: 'Max 1 Media file'
+        };
+      case 'Cover Image':
+        return {
+          formats: 'JPG, JPEG, PNG',
+          size: '10 KB to 20 MB',
+          dimensions: 'Width: 400px–3000px, Height: 150px–1200px',
+          extra: 'Max 1 Image file'
+        };
+      default:
+        return null;
+    }
+  };
+
+  // File Upload Handlers
+  const startCroppingForFiles = async (files: File[]) => {
+    const queueItems: { src: string; file: File; type: 'image' | 'video' }[] = [];
+    for (const file of files) {
+      const isVideoFile = file.type.startsWith('video/') || file.name.endsWith('.mp4') || file.name.endsWith('.mov');
+      const src = isVideoFile 
+        ? URL.createObjectURL(file) 
+        : await new Promise<string>((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result as string);
+            reader.readAsDataURL(file);
+          });
+      queueItems.push({ src, file, type: isVideoFile ? 'video' : 'image' });
+    }
+    setCropQueue(queueItems);
+    setCurrentCropQueueIndex(0);
+    setIsEditingCropIndex(null);
+    setCropModalOpen(true);
+  };
+
+  const handleCropSave = (croppedDataUrl: string, cropParams?: { zoom: number; pctX: number; pctY: number }) => {
+    const isVideoItem = cropQueue[currentCropQueueIndex]?.type === 'video';
+    
+    if (isVideoItem) {
+      if (cropParams) {
+        setVideoCrop(cropParams);
+      }
+      setUploadedVideo(croppedDataUrl);
+      setUploadedImages([]);
+      setCropModalOpen(false);
+    } else {
+      setUploadedVideo(null);
+      if (isEditingCropIndex !== null) {
+        // Editing an existing image
+        setUploadedImages(prev => {
+          const copy = [...prev];
+          copy[isEditingCropIndex] = croppedDataUrl;
+          return copy;
+        });
+        setCropModalOpen(false);
+        setIsEditingCropIndex(null);
+      } else {
+        // Adding new files from crop queue
+        const isCarousel = postType === 'Carousel';
+        if (isCarousel) {
+          setUploadedImages(prev => [...prev, croppedDataUrl]);
+        } else {
+          setUploadedImages([croppedDataUrl]);
+        }
+        
+        if (currentCropQueueIndex + 1 < cropQueue.length) {
+          setCurrentCropQueueIndex(prev => prev + 1);
+        } else {
+          setCropModalOpen(false);
+          setCropQueue([]);
+          setCurrentCropQueueIndex(0);
+        }
+      }
+    }
+  };
+
+  const processUploadedFiles = async (files: FileList) => {
+    // Clear previous media errors
+    setFormErrors(prev => ({ ...prev, media: '' }));
+
+    if (postType === 'Video' || postType === 'Reel') {
+      const file = files[0];
+      if (!file) return;
+      
+      const error = await validateMediaFile(file, postType, selectedPlatforms);
+      if (error) {
+        setToast({ message: error, type: 'error' });
+        setFormErrors(prev => ({ ...prev, media: error }));
+        return;
+      }
+      
+      // Start crop queue flow for video
+      startCroppingForFiles([file]);
+    } else {
+      const filesArr = Array.from(files);
+      const isCarousel = postType === 'Carousel';
+      
+      if (isCarousel) {
+        // Check carousel maximum file count limit (10 images)
+        if (uploadedImages.length + filesArr.length > 10) {
+          const errMsg = 'Too many files selected: Maximum 10 images allowed.';
+          setToast({ message: errMsg, type: 'error' });
+          setFormErrors(prev => ({ ...prev, media: errMsg }));
+          return;
+        }
+      }
+
+      // Validate all files
+      const validatedFiles: File[] = [];
+      for (const file of filesArr) {
+        const error = await validateMediaFile(file, postType, selectedPlatforms);
+        if (error) {
+          setToast({ message: error, type: 'error' });
+          setFormErrors(prev => ({ ...prev, media: error }));
+          return;
+        }
+        validatedFiles.push(file);
+      }
+
+      // Start crop queue flow
+      startCroppingForFiles(validatedFiles);
+      setUploadedVideo(null);
+      setActiveCarouselIndex(0);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files) return;
+    processUploadedFiles(files);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const files = e.dataTransfer.files;
+    if (!files) return;
+    processUploadedFiles(files);
+  };
+
+  // Helper limits
   const MAX_IG_CHARS = 2200;
   const HOOK_LIMIT = 125;
   const MAX_HASHTAGS = 30;
@@ -36,454 +1007,2370 @@ export function CreateImagePost({ onBack }: CreateImagePostProps) {
   
   const isOverHashtagLimit = currentHashtags > MAX_HASHTAGS;
   const isOverCharLimit = selectedPlatforms.includes('instagram') && currentChars > MAX_IG_CHARS;
-  const isPublishDisabled = isOverHashtagLimit || isOverCharLimit || selectedPlatforms.length === 0;
+  const isPublishDisabled = isOverHashtagLimit || isOverCharLimit || selectedPlatforms.length === 0 || !title.trim();
 
   const Ratios = [
-    { id: '4:5', label: 'Vertical', tooltip: '1080×1350 px (Best for Mobile)' },
-    { id: '3:4', label: 'Grid', tooltip: '1080×1440 px (Profile Native)' },
-    { id: '1:1', label: 'Square', tooltip: '1080×1080 px (Universal)' },
-    { id: '9:16', label: 'Story/Reel', tooltip: '1080×1920 px (Full-screen)' },
-    { id: '1.91:1', label: 'Landscape', tooltip: '1080×566 px (Wide)' },
+    { id: '4:5', label: 'Vertical', tooltip: '1080×1350 px (Best for Instagram Mobile Feed)' },
+    { id: '3:4', label: 'Portrait', tooltip: '1080×1440 px (Profile Native Aspect)' },
+    { id: '1:1', label: 'Square', tooltip: '1080×1080 px (Universal Social Standard)' },
+    { id: '9:16', label: 'Full Screen', tooltip: '1080×1920 px (Instagram Story / Reels)' },
+    { id: '1.91:1', label: 'Landscape', tooltip: '1080×566 px (Wide Format Desktop)' },
   ];
+
+  const togglePlatform = (p: string) => {
+    setSelectedPlatforms(prev => {
+      const next = prev.includes(p) ? prev.filter(x => x !== p) : [...prev, p];
+      if (next.length > 0 && !next.includes(previewPlatform)) {
+        setPreviewPlatform(next[0] as 'facebook' | 'instagram');
+      }
+      if (next.length > 0) {
+        setFormErrors(errors => {
+          const copy = { ...errors };
+          delete copy.platform;
+          return copy;
+        });
+      }
+      return next;
+    });
+  };
+
+  const handleSaveDraft = () => {
+    const draftPost: Post = {
+      id: `draft-${Date.now()}`,
+      accountName: selectedAccount || 'Draft Account',
+      date: new Date().toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
+      type: (postType.toUpperCase().replace(' ', '_') as Post['type']) || 'IMAGE',
+      platform: (selectedPlatforms[0] as Post['platform']) || 'facebook',
+      image: uploadedImages[0] || 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800',
+      images: uploadedImages.length > 1 ? uploadedImages : undefined,
+      caption: caption || '(No caption yet)',
+      hashtags: caption.match(/(?:^|\s)(#[a-zA-Z0-9_]+)/g)?.map(h => h.trim()) || [],
+      outletsCount: selectedOutletNames.length,
+      category: category || 'Uncategorised',
+      postedBy: 'Super Admin',
+      status: 'Draft',
+      publishedCount: 0,
+      totalCount: selectedOutletNames.length,
+      outlets: [],
+    };
+    if (onSaveDraft) {
+      onSaveDraft(draftPost);
+    }
+    setToast({ message: 'Draft saved! You can find it in the Drafts tab.', type: 'success' });
+    setTimeout(() => onBack(), 1600);
+  };
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      className="flex-1 overflow-auto bg-[#F4F7F9] flex flex-col z-20"
+      exit={{ opacity: 0, y: 15 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="flex-1 overflow-hidden bg-bg-page flex flex-col h-full"
     >
-      {/* Header */}
-      <header className="flex h-[80px] shrink-0 items-center justify-between px-8 pt-4 pb-2">
+      {/* Sticky Header with Frosted Glass Effect */}
+      <header className="sticky top-0 z-30 flex h-[76px] shrink-0 items-center justify-between px-8 bg-white/80 backdrop-blur-md border-b border-border-default">
         <div className="flex items-center gap-4">
           <button 
             onClick={onBack}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-105 hover:shadow-md active:scale-95 text-[#4A4D54]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-border-default shadow-sm transition-all hover:scale-105 hover:shadow-md hover:border-border-emphasis active:scale-95 text-text-secondary cursor-pointer"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[22px] font-semibold tracking-tight text-[#1A1C20] leading-none">Create Post</h1>
-            <span className="text-[13px] text-[#747881] mt-1 block">Image Post</span>
+            <h1 className="text-[20px] font-semibold tracking-tight text-text-primary leading-none">Create Content</h1>
+            <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>
           </div>
         </div>
         
         <div className="flex items-center gap-3">
-           <button 
-             onClick={onBack}
-             className="px-5 py-2.5 rounded-full text-[14px] font-medium text-[#4A4D54] hover:bg-slate-200/50 transition-colors"
-           >
-             Cancel
-           </button>
-           <button 
-             disabled={isPublishDisabled}
-             className={`px-6 py-2.5 rounded-full text-[14px] font-medium transition-all text-white ${
-                isPublishDisabled 
-                ? 'bg-[#CFD4DC] cursor-not-allowed shadow-none' 
-                : 'bg-[#1A73E8] shadow-md shadow-blue-500/20 hover:bg-[#1557B0] hover:shadow-lg active:scale-95'
-             }`}
-           >
-             {publishType === 'schedule' ? 'Schedule' : 'Publish'}
-           </button>
+          <button 
+            onClick={onBack}
+            className="px-5 py-2.5 rounded-full text-[14px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          {/* Save as Draft */}
+          <button
+            onClick={handleSaveDraft}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-[14px] font-medium border border-border-emphasis bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-all cursor-pointer shadow-sm"
+          >
+            <FileEdit className="w-4 h-4" />
+            Save Draft
+          </button>
+          <button 
+            onClick={() => {
+              const errs = validateForm();
+              setFormErrors(errs);
+              if (Object.keys(errs).length === 0) {
+                setToast({ message: publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!', type: 'success' });
+                setTimeout(() => {
+                  onBack();
+                }, 1500);
+              } else {
+                setToast({ message: 'Please correct the highlighted errors before publishing.', type: 'error' });
+                // Automatically expand the first step with an error
+                if (errs.platform || errs.account || errs.category) {
+                  openStep(1);
+                } else if (errs.media) {
+                  openStep(2);
+                } else if (errs.title || errs.caption) {
+                  openStep(3);
+                } else if (errs.schedule) {
+                  openStep(4);
+                }
+              }
+            }}
+            className={`px-6 py-2.5 rounded-full text-[14px] font-medium transition-all flex items-center gap-2 cursor-pointer bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary-dark hover:shadow-lg active:scale-95`}
+          >
+            {publishType === 'schedule' ? (
+              <>
+                <Clock className="w-4 h-4" />
+                Schedule Post
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                Publish Now
+              </>
+            )}
+          </button>
         </div>
       </header>
 
-      <div className="flex flex-1 p-8 pt-4 gap-8 items-start">
-        {/* Right Column - Publishing & Preview */}
-        <div className="flex w-[380px] flex-col gap-6 shrink-0 h-full">
-          
-          {/* Publishing Card */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#E8ECEF]">
-            <h2 className="mb-4 text-[15px] font-medium text-[#1A1C20]">Publishing Options</h2>
+      {/* Main Workspace Split Layout */}
+      <div className="flex flex-1 overflow-hidden">
+        
+        {/* Left Side - Stepper Forms (Scrollable) */}
+        <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+          <div className="max-w-3xl mx-auto flex gap-6">
             
-            <div className="flex flex-col gap-3">
-              <label 
-                className={`flex cursor-pointer items-center justify-between rounded-2xl border-2 p-4 transition-all ${
-                  publishType === 'publish-now' ? 'border-blue-500 bg-blue-50/50' : 'border-[#E8ECEF] hover:bg-[#F4F7F9]'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${publishType === 'publish-now' ? 'border-blue-500' : 'border-[#CFD4DC]'}`}>
-                    {publishType === 'publish-now' && <div className="h-2.5 w-2.5 rounded-full bg-blue-500" />}
-                  </div>
-                  <span className={`text-[14px] font-medium ${publishType === 'publish-now' ? 'text-blue-900' : 'text-[#4A4D54]'}`}>Publish Now</span>
+            {/* Step Indicators Sidebar */}
+            <div className="hidden lg:flex flex-col items-center py-4 shrink-0">
+              {[1, 2, 3, 4].map((step, idx) => (
+                <div key={step} className="flex flex-col items-center">
+                  <button 
+                    onClick={() => toggleStep(step)}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-semibold border-2 transition-all cursor-pointer ${
+                      expandedSteps.includes(step) 
+                      ? 'border-primary bg-primary text-white shadow-sm ring-4 ring-primary-container' 
+                      : 'border-border-emphasis bg-white text-text-tertiary hover:border-primary hover:text-primary'
+                    }`}
+                  >
+                    {step}
+                  </button>
+                  {idx < 3 && (
+                    <div className="w-[2px] h-16 my-1 bg-border-default" />
+                  )}
                 </div>
-              </label>
+              ))}
+            </div>
 
-              <label 
-                className={`flex flex-col gap-3 cursor-pointer rounded-2xl border-2 p-4 transition-all ${
-                  publishType === 'schedule' ? 'border-blue-500 bg-blue-50/50' : 'border-[#E8ECEF] hover:bg-[#F4F7F9]'
-                }`}
-              >
-                <div className="flex items-center justify-between" onClick={() => setPublishType('schedule')}>
-                  <div className="flex items-center gap-3">
-                    <div className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${publishType === 'schedule' ? 'border-blue-500' : 'border-[#CFD4DC]'}`}>
-                      {publishType === 'schedule' && <div className="h-2.5 w-2.5 rounded-full bg-blue-500" />}
+            {/* Stepper Accordion Cards */}
+            <div className="flex-1 flex flex-col gap-4">
+              
+              {/* Step 1: Destination & Channels */}
+              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+                <button 
+                  onClick={() => toggleStep(1)}
+                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 1</span>
+                    <div>
+                      <h3 className="font-semibold text-text-primary text-[16px]">Destination & Channels</h3>
+                      <p className="text-[12px] text-text-tertiary mt-0.5">
+                        {selectedPlatforms.length > 0 
+                          ? `Publishing to: ${selectedPlatforms.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')} • ${postType}` 
+                          : 'Select where this post will go'}
+                      </p>
                     </div>
-                    <span className={`text-[14px] font-medium ${publishType === 'schedule' ? 'text-blue-900' : 'text-[#4A4D54]'}`}>Schedule Content</span>
                   </div>
-                </div>
+                  <ChevronDown className={`w-5 h-5 text-text-tertiary transition-transform duration-300 ${expandedSteps.includes(1) ? 'rotate-180 text-primary' : ''}`} />
+                </button>
 
-                <AnimatePresence>
-                  {publishType === 'schedule' && (
+                <AnimatePresence initial={false}>
+                  {expandedSteps.includes(1) && (
                     <motion.div 
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden pl-8"
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden border-t border-border-default"
                     >
-                      <input 
-                        type="datetime-local" 
-                        className="w-full mt-2 rounded-xl border-none bg-white p-3 text-[13px] shadow-sm outline-none ring-1 ring-[#CFD4DC] focus:ring-2 focus:ring-blue-500 transition-all font-medium text-[#2C313B]"
-                        defaultValue={"2026-06-09T10:00"}
-                      />
+                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                        
+                        {/* Platform Selectors */}
+                        <div>
+                          <label className="text-[13px] font-semibold text-text-secondary block mb-3">Platform Selection <span className="text-red-500">*</span></label>
+                          <div className={`flex gap-4 p-1.5 rounded-2xl transition-all ${formErrors.platform ? 'border-2 border-red-500 bg-red-50/20' : ''}`}>
+                            {/* Facebook toggle card */}
+                            <button
+                              onClick={() => togglePlatform('facebook')}
+                              className={`relative flex-1 flex flex-col items-start p-4 rounded-2xl border-2 transition-all text-left group cursor-pointer ${
+                                selectedPlatforms.includes('facebook') 
+                                ? 'border-[#1877F2] bg-[#1877F2]/5 shadow-sm' 
+                                : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between w-full mb-3">
+                                <div className={`p-2.5 rounded-xl transition-colors ${
+                                  selectedPlatforms.includes('facebook') ? 'bg-[#1877F2] text-white' : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
+                                }`}>
+                                  <Facebook className="w-5 h-5" />
+                                </div>
+                                {selectedPlatforms.includes('facebook') && (
+                                  <div className="h-5 w-5 bg-[#1877F2] text-white rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                                    <Check className="h-3 w-3" strokeWidth={3} />
+                                  </div>
+                                )}
+                              </div>
+                              <span className="font-semibold text-text-primary text-[14px]">Facebook</span>
+                              <span className="text-[11px] text-text-tertiary mt-0.5">Publish to company pages & groups</span>
+                            </button>
+
+                            {/* Instagram toggle card */}
+                            <button
+                              onClick={() => togglePlatform('instagram')}
+                              className={`relative flex-1 flex flex-col items-start p-4 rounded-2xl border-2 transition-all text-left group cursor-pointer ${
+                                selectedPlatforms.includes('instagram') 
+                                ? 'border-[#E1306C] bg-[#E1306C]/5 shadow-sm' 
+                                : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between w-full mb-3">
+                                <div className={`p-2.5 rounded-xl transition-colors ${
+                                  selectedPlatforms.includes('instagram') ? 'bg-gradient-to-tr from-[#F56040] to-[#E1306C] text-white' : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
+                                }`}>
+                                  <Instagram className="w-5 h-5" />
+                                </div>
+                                {selectedPlatforms.includes('instagram') && (
+                                  <div className="h-5 w-5 bg-[#E1306C] text-white rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                                    <Check className="h-3 w-3" strokeWidth={3} />
+                                  </div>
+                                )}
+                              </div>
+                              <span className="font-semibold text-text-primary text-[14px]">Instagram</span>
+                              <span className="text-[11px] text-text-tertiary mt-0.5">Publish to professional & creator feeds</span>
+                            </button>
+                          </div>
+                          {formErrors.platform && (
+                            <span className="text-[12px] text-red-500 font-semibold mt-1.5 block">{formErrors.platform}</span>
+                          )}
+                        </div>
+
+                        {/* Publishing Outlet (Single Full-Width Section with Custom Search Dropdown) */}
+                        <div className="flex flex-col gap-2 mb-5">
+                          <label className="text-[13px] font-semibold text-text-secondary">Select Outlet</label>
+                          <div className="flex gap-2 items-start">
+                            <div className="relative flex-1" ref={dropdownRef}>
+                              {(() => {
+                                const isSelectAllSelected = selectedOutletNames.length === OUTLETS_LIST.length;
+                                return (
+                                  <>
+                                    {/* Wrapper to align absolute dropdown menu directly below the input field */}
+                                    <div className="relative">
+                                      <div 
+                                        onClick={() => setIsOutletDropdownOpen(true)}
+                                        className={`w-full rounded-xl border bg-white px-4 py-2.5 pr-16 min-h-[48px] flex flex-wrap items-center gap-2 cursor-pointer transition-all shadow-xs ${
+                                          isOutletDropdownOpen 
+                                            ? 'border-[#3b82f6] ring-2 ring-[#3b82f6]/20' 
+                                            : 'border-border-default hover:border-border-emphasis'
+                                        }`}
+                                      >
+                                        {!showTagsBelow && selectedOutletNames.slice(0, 3).map((name) => (
+                                          <div 
+                                            key={name}
+                                            className="flex items-center gap-1.5 bg-slate-100 text-text-primary px-2.5 py-1 rounded-lg text-xs font-semibold select-none border border-slate-200"
+                                          >
+                                            <span className="truncate max-w-[200px]">{name}</span>
+                                            <button
+                                              type="button"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                toggleOutletSelection(name);
+                                              }}
+                                              className="hover:bg-slate-200 rounded-full p-0.5 transition-colors text-text-tertiary hover:text-text-secondary focus:outline-none cursor-pointer"
+                                            >
+                                              <X className="w-3 h-3" />
+                                            </button>
+                                          </div>
+                                        ))}
+
+                                        <input
+                                          type="text"
+                                          placeholder={
+                                            selectedOutletNames.length === 0 
+                                              ? "Select Outlets" 
+                                              : (showTagsBelow 
+                                                  ? (isSelectAllSelected ? "All Outlets" : `${selectedOutletNames.length} Outlets Selected`) 
+                                                  : "")
+                                          }
+                                          value={outletSearchQuery}
+                                          onChange={e => setOutletSearchQuery(e.target.value)}
+                                          onFocus={() => setIsOutletDropdownOpen(true)}
+                                          className="flex-1 min-w-[120px] bg-transparent outline-none border-none py-1 text-[14px] text-text-primary font-medium focus:ring-0 focus:outline-none"
+                                        />
+
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                                          {selectedOutletNames.length > 0 && (
+                                            <button
+                                              type="button"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                setSelectedOutletNames([]);
+                                                setShowTagsBelow(false);
+                                                setOutletSearchQuery('');
+                                              }}
+                                              className="p-1 rounded-full hover:bg-slate-100 text-text-tertiary hover:text-text-secondary cursor-pointer transition-colors focus:outline-none"
+                                              title="Clear all selections"
+                                            >
+                                              <X className="w-4 h-4" />
+                                            </button>
+                                          )}
+                                          <div className="h-4 w-px bg-slate-200" />
+                                          <ChevronDown 
+                                            className={`h-5 w-5 text-text-tertiary pointer-events-none transition-transform duration-200 ${
+                                              isOutletDropdownOpen ? 'rotate-180 text-primary' : ''
+                                            }`} 
+                                          />
+                                        </div>
+                                      </div>
+
+                                      {isOutletDropdownOpen && (
+                                        <div className="absolute left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[300px] overflow-y-auto animate-fade-in">
+                                          {/* Select All option */}
+                                          <div
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              toggleSelectAllOutlets();
+                                            }}
+                                            className={`px-4 py-3.5 text-[14px] font-medium cursor-pointer transition-colors ${
+                                              selectedOutletNames.length === OUTLETS_LIST.length
+                                                ? 'bg-[#e9f2ff] text-primary hover:bg-[#dce9ff]'
+                                                : 'bg-white hover:bg-slate-50 text-text-primary'
+                                            } border-b border-border-default/50 flex items-center justify-between`}
+                                          >
+                                            <span>Select All</span>
+                                            {selectedOutletNames.length === OUTLETS_LIST.length && (
+                                              <Check className="w-4 h-4 text-primary" strokeWidth={2.5} />
+                                            )}
+                                          </div>
+
+                                          {/* Individual Outlet options */}
+                                          {OUTLETS_LIST.filter(outlet => 
+                                            outlet.name.toLowerCase().includes(outletSearchQuery.toLowerCase())
+                                          ).length > 0 ? (
+                                            OUTLETS_LIST.filter(outlet => 
+                                              outlet.name.toLowerCase().includes(outletSearchQuery.toLowerCase())
+                                            ).map((outlet) => {
+                                              const isSelected = selectedOutletNames.includes(outlet.name);
+                                              return (
+                                                <div
+                                                  key={outlet.id}
+                                                  onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    toggleOutletSelection(outlet.name);
+                                                  }}
+                                                  className={`px-4 py-3 text-[14px] font-medium cursor-pointer transition-colors flex items-center justify-between ${
+                                                    isSelected 
+                                                      ? 'bg-[#e9f2ff]/60 text-primary hover:bg-[#e9f2ff]' 
+                                                      : 'bg-white hover:bg-slate-50 text-text-primary'
+                                                  }`}
+                                                >
+                                                  <span className="truncate">{outlet.name}</span>
+                                                  {isSelected && (
+                                                    <Check className="w-4 h-4 text-primary" strokeWidth={2.5} />
+                                                  )}
+                                                </div>
+                                              );
+                                            })
+                                          ) : (
+                                            <div className="px-4 py-3 text-[14px] text-text-tertiary italic text-center">
+                                              No outlets match search query
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+
+                                    {/* Selected tags below input when Select All is active */}
+                                    {showTagsBelow && (
+                                      <div className="mt-2.5 flex flex-wrap gap-2 bg-slate-50/50 p-2.5 rounded-xl border border-slate-100/80 animate-fade-in">
+                                        {selectedOutletNames.slice(0, 3).map((name) => (
+                                          <div 
+                                            key={name}
+                                            className="flex items-center gap-1.5 bg-slate-100 text-text-primary px-2.5 py-1 rounded-lg text-xs font-semibold select-none border border-slate-200 shadow-xs"
+                                          >
+                                            <span className="truncate max-w-[250px]">{name}</span>
+                                            <button
+                                              type="button"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                toggleOutletSelection(name);
+                                              }}
+                                              className="hover:bg-slate-200 rounded-full p-0.5 transition-colors text-text-tertiary hover:text-text-secondary focus:outline-none cursor-pointer"
+                                            >
+                                              <X className="w-3 h-3" />
+                                            </button>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+
+                                    {selectedOutletNames.length > 3 && (
+                                      <div className="flex justify-end mt-1 px-1">
+                                        <button
+                                          type="button"
+                                          onClick={() => setSelectedOutletsModalOpen(true)}
+                                          className="text-[12px] font-bold text-primary hover:text-primary-dark hover:underline transition-colors cursor-pointer focus:outline-none"
+                                        >
+                                          More ({selectedOutletNames.length - 3})
+                                        </button>
+                                      </div>
+                                    )}
+                                  </>
+                                );
+                              })()}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setIsOutletFilterOpen(true)}
+                              className="h-[48px] px-4 rounded-xl border border-border-default bg-white hover:bg-slate-50 text-text-secondary hover:text-text-primary flex items-center justify-center gap-1.5 transition-all text-xs font-semibold cursor-pointer shadow-xs shrink-0"
+                              title="Advanced filters"
+                            >
+                              <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                              Filter
+                            </button>
+                            {isOutletFiltered && (
+                              <button
+                                type="button"
+                                onClick={handleClearFilters}
+                                className="h-[48px] text-[12px] font-bold text-primary hover:text-primary-dark transition-colors cursor-pointer shrink-0 focus:outline-none"
+                              >
+                                Clear Filters
+                              </button>
+                            )}
+                          </div>
+                          <span className="text-[11px] text-text-tertiary">Select which franchise location publishes this. Click 'Filter' for advanced targeting.</span>
+                        </div>
+
+                        {/* Content Format & Social Account Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                          
+                          {/* Post Type Selection - Emojis removed as requested */}
+                          <div className="flex flex-col gap-2">
+                            <label className="text-[13px] font-semibold text-text-secondary">Post Type</label>
+                            <CustomSingleSelect
+                              value={postType}
+                              onChange={val => {
+                                setPostType(val);
+                                // Reset uploaded media when format changes to prevent type mismatches
+                                setUploadedImages([]);
+                                setUploadedVideo(null);
+                                setActiveCarouselIndex(0);
+                                
+                                // Update ratio automatically if story or reel is selected
+                                if (val === 'Story' || val === 'Reel') {
+                                  setSelectedRatio('9:16');
+                                } else if (val === 'Carousel' || val === 'Image') {
+                                  setSelectedRatio('4:5');
+                                } else if (val === 'Cover Image') {
+                                  setSelectedRatio('1.91:1');
+                                } else if (val === 'Video') {
+                                  setSelectedRatio('16:9');
+                                }
+                                setVideoCrop(null);
+                              }}
+                              options={[
+                                { value: 'Image', label: 'Standard Image Post' },
+                                { value: 'Carousel', label: 'Carousel Post (Multi-Image)' },
+                                { value: 'Video', label: 'Video Post' },
+                                { value: 'Story', label: 'Mobile Story Post' },
+                                { value: 'Reel', label: 'Instagram Reel' },
+                                { value: 'Cover Image', label: 'Cover Image Post' }
+                              ]}
+                              placeholder="Select Post Type"
+                            />
+                            <span className="text-[11px] text-text-tertiary">Layout template adjustments will adapt to this.</span>
+                          </div>
+
+                          {/* Social Account Select */}
+                          <div className="flex flex-col gap-2">
+                            <label className="text-[13px] font-semibold text-text-secondary">Social Account <span className="text-red-500">*</span></label>
+                            <CustomSingleSelect
+                              value={selectedAccount}
+                              onChange={val => {
+                                setSelectedAccount(val);
+                                if (val) {
+                                  setFormErrors(prev => {
+                                    const copy = { ...prev };
+                                    delete copy.account;
+                                    return copy;
+                                  });
+                                }
+                              }}
+                              options={[
+                                { value: 'Glocal Global (Main)', label: 'Glocal Global (Main)' },
+                                { value: 'Glocal Wynwood', label: 'Glocal Wynwood' },
+                                { value: 'Glocal Lincoln Park', label: 'Glocal Lincoln Park' },
+                                { value: 'Glocal Showroom', label: 'Glocal Showroom' }
+                              ]}
+                              placeholder="Select Social Account..."
+                              error={formErrors.account}
+                            />
+                            {formErrors.account ? (
+                              <span className="text-[11px] text-red-500 font-semibold">{formErrors.account}</span>
+                            ) : (
+                              <span className="text-[11px] text-text-tertiary">Select which profile/handle to post onto.</span>
+                            )}
+                          </div>
+
+                        </div>
+
+                        {/* Content Category Select */}
+                        <div className="flex flex-col gap-2">
+                          <label className="text-[13px] font-semibold text-text-secondary">Select Category <span className="text-red-500">*</span></label>
+                          <div className="w-full md:w-[350px]">
+                            <CustomSingleSelect
+                              value={category}
+                              onChange={val => {
+                                setCategory(val);
+                                if (val) {
+                                  setFormErrors(prev => {
+                                    const copy = { ...prev };
+                                    delete copy.category;
+                                    return copy;
+                                  });
+                                }
+                              }}
+                              options={[
+                                { value: 'Promotional', label: 'Promotional' },
+                                { value: 'Product Launch', label: 'Product Launch' },
+                                { value: 'Educational', label: 'Educational' },
+                                { value: 'Behind the Scenes', label: 'Behind the Scenes' },
+                                { value: 'Community', label: 'Community' }
+                              ]}
+                              placeholder="Select Content Category..."
+                              error={formErrors.category}
+                            />
+                          </div>
+                          {formErrors.category ? (
+                            <span className="text-[11px] text-red-500 font-semibold">{formErrors.category}</span>
+                          ) : (
+                            <span className="text-[11px] text-text-tertiary">Select a campaign or tag category.</span>
+                          )}
+                        </div>
+
+                        {/* Continue Button */}
+                        <div className="flex justify-end pt-2 border-t border-border-default">
+                          <button 
+                            onClick={() => {
+                              const step1Errs = validateStep1();
+                              setFormErrors(prev => ({ ...prev, ...step1Errs }));
+                              if (Object.keys(step1Errs).length === 0) {
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.platform;
+                                  delete copy.account;
+                                  delete copy.category;
+                                  return copy;
+                                });
+                                openStep(2);
+                              } else {
+                                const firstErr = Object.values(step1Errs)[0];
+                                setToast({ message: firstErr, type: 'error' });
+                              }
+                            }}
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                          >
+                            Continue to Media
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </label>
-            </div>
-          </div>
-
-          {/* Phone Mockup Preview */}
-          <div className="relative mx-auto mt-2 flex w-[320px] shrink-0 flex-col overflow-hidden rounded-[38px] border-[10px] border-[#1A1C20] bg-white shadow-2xl h-[650px] max-h-full">
-            {/* Phone Notch / Dynamic Island */}
-            <div className="absolute left-1/2 top-0 z-20 h-[24px] w-[120px] -translate-x-1/2 rounded-b-[16px] bg-[#1A1C20]"></div>
-            
-            <div className="bg-[#F8F9FA] px-4 pb-2.5 pt-8 border-b border-[#E8ECEF] flex items-center justify-between z-10">
-              <span className="text-[11px] font-bold tracking-widest text-[#747881] uppercase">Live Mockup</span>
-              
-              <div className="flex items-center gap-1 bg-[#E8ECEF] p-1 rounded-lg">
-                <button 
-                  onClick={() => setPreviewPlatform('facebook')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold transition-colors outline-none ${previewPlatform === 'facebook' ? 'bg-white text-blue-700 shadow-sm' : 'text-[#747881] hover:text-[#4A4D54]'}`}
-                >
-                  <Facebook className="w-3.5 h-3.5" />
-                  FB
-                </button>
-                <button 
-                  onClick={() => setPreviewPlatform('instagram')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold transition-colors outline-none ${previewPlatform === 'instagram' ? 'bg-white text-pink-600 shadow-sm' : 'text-[#747881] hover:text-[#4A4D54]'}`}
-                >
-                  <Instagram className="w-3.5 h-3.5" />
-                  IG
-                </button>
               </div>
-            </div>
-            
-            <div className="flex-1 flex flex-col overflow-y-auto custom-scrollbar overflow-x-hidden relative bg-white">
-              {/* Header */}
-              <div className="p-4 pb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className={`h-9 w-9 rounded-full flex items-center justify-center font-bold text-[14px] shadow-inner ${previewPlatform === 'facebook' ? 'bg-blue-100 text-[#1A73E8]' : 'bg-gradient-to-tr from-amber-200 via-pink-500 to-fuchsia-600 text-white'}`}>
-                    {previewPlatform === 'facebook' ? 'U' : 'IG'}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[13px] font-semibold text-[#1A1C20] leading-tight">
-                      {previewPlatform === 'facebook' ? 'Facebook Page' : 'instagram_user'}
-                    </span>
-                    <div className="flex items-center gap-1 text-[11px] text-[#747881] mt-0.5">
-                      <span>Just now</span>
-                      {previewPlatform === 'facebook' && <Globe className="h-2.5 w-2.5" />}
+
+              {/* Step 2: Media Studio */}
+              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+                <button 
+                  onClick={() => toggleStep(2)}
+                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 2</span>
+                    <div>
+                      <h3 className="font-semibold text-text-primary text-[16px]">Media Studio</h3>
+                      <p className="text-[12px] text-text-tertiary mt-0.5">
+                        {postType === 'Video' || postType === 'Reel' 
+                          ? (uploadedVideo ? 'Video ready' : 'No video uploaded')
+                          : (uploadedImages.length > 0 ? `${uploadedImages.length} image(s) loaded` : 'No images uploaded')}
+                      </p>
                     </div>
                   </div>
-                </div>
-                <button className="text-[18px] font-bold text-[#4A4D54]">⋮</button>
-              </div>
-              
-              {/* Facebook Title (if FB) */}
-              {title && previewPlatform === 'facebook' && (
-                <div className="px-4 pb-2">
-                  <h3 className="font-semibold text-[14px] text-[#1A1C20]">{title}</h3>
-                </div>
-              )}
+                  <ChevronDown className={`w-5 h-5 text-text-tertiary transition-transform duration-300 ${expandedSteps.includes(2) ? 'rotate-180 text-primary' : ''}`} />
+                </button>
 
-              {/* Instagram specific layout - Image usually comes first on IG, but text first on FB */}
-              {previewPlatform === 'facebook' && (
-                <div className="px-4 pb-3">
-                  {caption ? (
-                    <div className="text-[13px] text-[#2C313B] whitespace-pre-wrap leading-relaxed">
-                      {currentChars > HOOK_LIMIT ? (
-                        <span>
-                          {caption.substring(0, HOOK_LIMIT)}... <span className="text-[#747881] cursor-pointer font-medium hover:underline">more</span>
-                        </span>
-                      ) : caption}
-                    </div>
-                  ) : (
-                    <p className="text-[13px] text-[#A0A4AE] italic">Caption will appear here...</p>
+                <AnimatePresence initial={false}>
+                  {expandedSteps.includes(2) && (
+                    <motion.div 
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden border-t border-border-default"
+                    >
+                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                        
+                        {/* Interactive Drag & Drop Upload Zone (Curated Unsplash Visual Asset Library removed) */}
+                        <div className="w-full">
+                          
+                          <div className="flex flex-col gap-1.5 mb-3">
+                            <label className="text-[13px] font-semibold text-text-secondary">
+                              {postType === 'Video' || postType === 'Reel' 
+                                ? 'Upload Video File' 
+                                : postType === 'Carousel' 
+                                  ? 'Upload Multiple Images (Gallery)' 
+                                  : 'Upload Single Image'} <span className="text-red-500">*</span>
+                            </label>
+                            {getFormatSpecs() && (
+                              <div className="bg-slate-50 border border-slate-200/60 rounded-xl p-3 flex flex-col gap-1 text-[11px] text-text-secondary">
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold text-[11px]">Supported Formats:</span>
+                                  <span className="font-medium text-text-primary text-[11px] bg-slate-200/50 px-1.5 py-0.5 rounded">{getFormatSpecs()?.formats}</span>
+                                </div>
+                                <div className="flex items-center justify-between mt-0.5">
+                                  <span className="font-semibold text-[11px]">File Size:</span>
+                                  <span className="font-medium text-text-primary text-[11px]">{getFormatSpecs()?.size}</span>
+                                </div>
+                                <div className="flex items-center justify-between mt-0.5">
+                                  <span className="font-semibold text-[11px]">Dimensions / Limits:</span>
+                                  <span className="font-medium text-text-primary text-[11px] text-right">{getFormatSpecs()?.dimensions}</span>
+                                </div>
+                                <div className="flex items-center justify-between mt-0.5 border-t border-slate-200/40 pt-1">
+                                  <span className="font-semibold text-[11px]">Restrictions:</span>
+                                  <span className="font-medium text-primary text-[11px]">{getFormatSpecs()?.extra}</span>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          <input 
+                            type="file" 
+                            ref={fileInputRef} 
+                            onChange={handleFileChange} 
+                            accept={
+                              postType === 'Video' || postType === 'Reel' 
+                                ? 'video/*' 
+                                : postType === 'Story' 
+                                  ? 'image/*,video/*' 
+                                  : 'image/*'
+                            } 
+                            multiple={postType === 'Carousel'}
+                            className="hidden" 
+                          />
+
+                          {/* Carousel Mode Image Grid */}
+                          {postType === 'Carousel' && uploadedImages.length > 0 ? (
+                            <div className="flex flex-col gap-4">
+                              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                                {uploadedImages.map((img, idx) => (
+                                  <div 
+                                    key={idx} 
+                                    className="group relative h-[120px] rounded-xl overflow-hidden border border-border-default bg-slate-50 shadow-sm"
+                                  >
+                                    <img src={img} alt={`Carousel item ${idx + 1}`} className="w-full h-full object-cover" />
+                                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                      <button 
+                                        type="button"
+                                        onClick={() => {
+                                          setCropQueue([{ src: img, file: new File([], `carousel-${idx}.jpg`), type: 'image' }]);
+                                          setCurrentCropQueueIndex(0);
+                                          setIsEditingCropIndex(idx);
+                                          setCropModalOpen(true);
+                                        }}
+                                        className="p-1.5 rounded-full bg-white text-text-primary hover:bg-slate-100 transition-colors cursor-pointer"
+                                        title="Crop image"
+                                      >
+                                        <Crop className="w-4 h-4" />
+                                      </button>
+                                      <button 
+                                        type="button"
+                                        onClick={() => {
+                                          setUploadedImages(prev => prev.filter((_, i) => i !== idx));
+                                          if (activeCarouselIndex >= uploadedImages.length - 1) {
+                                            setActiveCarouselIndex(Math.max(0, uploadedImages.length - 2));
+                                          }
+                                        }}
+                                        className="p-1.5 rounded-full bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer"
+                                        title="Delete image"
+                                      >
+                                        <Trash2 className="w-4 h-4" />
+                                      </button>
+                                    </div>
+                                    <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                      {idx + 1}
+                                    </div>
+                                  </div>
+                                ))}
+                                
+                                {/* Add Card */}
+                                <button
+                                  onClick={() => fileInputRef.current?.click()}
+                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-emphasis bg-white transition-all hover:border-primary hover:bg-primary/5 text-text-secondary hover:text-primary shadow-sm"
+                                >
+                                  <Plus className="w-6 h-6" />
+                                  <span className="text-[11px] font-bold">Add Image</span>
+                                </button>
+                              </div>
+                              <span className="text-[11px] text-text-tertiary">Uploaded {uploadedImages.length} images. Click 'Add Image' to add more.</span>
+                            </div>
+                          ) : (
+                            /* Single Image / Video drag-and-drop or active card preview */
+                            <div>
+                              {(uploadedImages.length > 0 || uploadedVideo) ? (
+                                /* Active Loaded preview state */
+                                <div className="relative rounded-2xl border border-border-default overflow-hidden bg-slate-50 p-4 flex flex-col md:flex-row items-center gap-5 shadow-sm">
+                                  <div className="w-full md:w-[260px] h-[160px] rounded-xl overflow-hidden border border-border-emphasis bg-black flex items-center justify-center shrink-0 relative">
+                                    {uploadedVideo ? (
+                                      <div className="w-full h-full overflow-hidden relative flex items-center justify-center">
+                                        <video 
+                                          src={uploadedVideo || ''} 
+                                          controls 
+                                          className="w-full h-full object-cover transition-all" 
+                                          style={videoCrop ? { 
+                                            transform: `scale(${videoCrop.zoom}) translate(${videoCrop.pctX * 100}%, ${videoCrop.pctY * 100}%)`,
+                                            transformOrigin: 'center'
+                                          } : undefined}
+                                        />
+                                      </div>
+                                    ) : (
+                                      <img src={uploadedImages[0]} alt="Uploaded preview" className="w-full h-full object-cover" />
+                                    )}
+                                  </div>
+                                  <div className="flex flex-col items-start gap-2">
+                                    <h4 className="font-semibold text-text-primary text-[14px]">
+                                      {uploadedVideo ? 'Video File Uploaded' : 'Image File Uploaded'}
+                                    </h4>
+                                    <p className="text-[11px] text-text-tertiary">
+                                      File ready. You can change this asset or delete it to upload a different file.
+                                    </p>
+                                    <div className="flex gap-2 mt-2">
+                                      {uploadedVideo ? (
+                                        <button 
+                                          type="button"
+                                          onClick={() => {
+                                            setCropQueue([{ src: uploadedVideo, file: new File([], 'existing.mp4'), type: 'video' }]);
+                                            setCurrentCropQueueIndex(0);
+                                            setIsEditingCropIndex(0);
+                                            setCropModalOpen(true);
+                                          }}
+                                          className="px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                                        >
+                                          <Crop className="w-3.5 h-3.5" />
+                                          Crop Video
+                                        </button>
+                                      ) : uploadedImages.length > 0 ? (
+                                        <button 
+                                          type="button"
+                                          onClick={() => {
+                                            setCropQueue([{ src: uploadedImages[0], file: new File([], 'existing.jpg'), type: 'image' }]);
+                                            setCurrentCropQueueIndex(0);
+                                            setIsEditingCropIndex(0);
+                                            setCropModalOpen(true);
+                                          }}
+                                          className="px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                                        >
+                                          <Crop className="w-3.5 h-3.5" />
+                                          Crop Image
+                                        </button>
+                                      ) : null}
+                                      <button 
+                                        type="button"
+                                        onClick={() => fileInputRef.current?.click()}
+                                        className="px-4 py-2 bg-white border border-border-default rounded-xl text-xs font-semibold text-text-secondary hover:border-border-emphasis hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
+                                      >
+                                        Replace File
+                                      </button>
+                                      <button 
+                                        onClick={() => {
+                                          setUploadedImages([]);
+                                          setUploadedVideo(null);
+                                          setFormErrors(prev => {
+                                            const copy = { ...prev };
+                                            delete copy.media;
+                                            return copy;
+                                          });
+                                        }}
+                                        className="px-4 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-semibold hover:bg-red-100 transition-all cursor-pointer flex items-center gap-1.5"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                        Delete
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ) : (
+                                /* Upload Box Empty State */
+                                <div 
+                                  onDragOver={handleDragOver}
+                                  onDrop={handleDrop}
+                                  onClick={() => fileInputRef.current?.click()}
+                                  className={`group relative flex h-[240px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed bg-white transition-all hover:border-primary hover:bg-primary/5 overflow-hidden shadow-inner ${
+                                    formErrors.media ? 'border-red-500 bg-red-50/20' : 'border-border-emphasis'
+                                  }`}
+                                >
+                                  <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary mb-2 transition-transform group-hover:scale-110">
+                                    <UploadCloud className="w-6 h-6" />
+                                  </div>
+                                  <span className="font-semibold text-text-primary text-[14px]">
+                                    {postType === 'Video' || postType === 'Reel' ? 'Drag & Drop Video Here' : 'Drag & Drop Image Here'}
+                                  </span>
+                                  <span className="text-[11px] text-text-tertiary mt-1">
+                                    {postType === 'Video' || postType === 'Reel' ? 'Or click to browse video files' : 'Or click to browse from files'}
+                                  </span>
+
+                                  {/* Story/Reel overlay guidelines */}
+                                  {selectedRatio === '9:16' && (
+                                    <div className="absolute inset-x-0 bottom-0 top-0 pointer-events-none z-10 flex flex-col justify-between p-3">
+                                      <div className="border border-red-500/20 bg-red-500/5 text-[9px] text-red-600 font-bold uppercase tracking-widest text-center py-1 rounded">
+                                        Safe Header (Instagram Story Overlay)
+                                      </div>
+                                      <div className="border border-red-500/20 bg-red-500/5 text-[9px] text-red-600 font-bold uppercase tracking-widest text-center py-1 rounded">
+                                        Safe Footer (Profile & Actions Overlay)
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              {formErrors.media && (
+                                <span className="text-[12px] text-red-500 font-semibold mt-1.5 block">{formErrors.media}</span>
+                              )}
+                            </div>
+                          )}
+
+                        </div>
+
+                        {/* Continue Button */}
+                        <div className="flex justify-between items-center pt-2 border-t border-border-default">
+                          <button 
+                            onClick={() => openStep(1)}
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                          >
+                            Back to Channels
+                          </button>
+                          <button 
+                            onClick={() => {
+                              const step2Errs = validateStep2();
+                              setFormErrors(prev => ({ ...prev, ...step2Errs }));
+                              if (Object.keys(step2Errs).length === 0) {
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.media;
+                                  return copy;
+                                });
+                                openStep(3);
+                              } else {
+                                const firstErr = Object.values(step2Errs)[0];
+                                setToast({ message: firstErr, type: 'error' });
+                              }
+                            }}
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                          >
+                            Continue to Content
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                      </div>
+                    </motion.div>
                   )}
-                </div>
-              )}
-              
-              <div 
-                className="bg-[#FAFBFF] w-full flex items-center justify-center border-y border-[#E8ECEF] overflow-hidden relative"
-                style={{
-                  aspectRatio: selectedRatio.replace(':', '/')
-                }}
-              >
-                <div className="absolute inset-0 bg-blue-50/20 z-0" />
-                <ImageIcon className="h-10 w-10 text-[#CFD4DC] relative z-10" />
-                
-                {selectedRatio === '9:16' && previewPlatform === 'instagram' && (
-                   <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 pointer-events-none z-20 flex flex-col justify-between p-4">
-                      {/* Top UI Elements */}
-                      <div className="flex items-center justify-between w-full">
-                        <div className="h-1 bg-white/20 rounded-full w-full mb-3 flex gap-1">
-                          <div className="h-full bg-white w-1/4 rounded-full shadow-[0_0_2px_rgba(0,0,0,0.5)]" />
-                        </div>
-                      </div>
-                      
-                      {/* Right action bar & bottom info */}
-                      <div className="flex justify-between items-end w-full pb-4">
-                        <div className="flex flex-col text-white w-3/4 gap-2">
-                           <div className="flex items-center gap-2">
-                             <div className="w-8 h-8 rounded-full bg-white/20 border border-white/50 backdrop-blur-sm" />
-                             <span className="text-sm font-semibold drop-shadow-md">instagram_user</span>
-                           </div>
-                           <p className="text-[12px] drop-shadow-md line-clamp-2">{caption || "Caption will appear here..."}</p>
-                           <div className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm w-fit text-[11px] font-medium flex items-center gap-1 border border-white/30">
-                             🎵 Original Audio
-                           </div>
-                        </div>
-                        <div className="flex flex-col items-center gap-4 text-white pb-6">
-                           <div className="flex flex-col items-center gap-1"><ThumbsUp className="w-6 h-6 fill-white drop-shadow-md" /> <span className="text-xs font-medium">1.2k</span></div>
-                           <div className="flex flex-col items-center gap-1"><MessageSquare className="w-6 h-6 fill-white drop-shadow-md" /> <span className="text-xs font-medium">48</span></div>
-                           <div className="flex flex-col items-center gap-1"><Share2 className="w-6 h-6 drop-shadow-md text-white" /> <span className="text-xs font-medium">Share</span></div>
-                           <div className="w-6 h-6 rounded border border-white mt-2 bg-white/20 backdrop-blur-sm" />
-                        </div>
-                      </div>
-                   </div>
-                )}
+                </AnimatePresence>
               </div>
 
-              {/* Instagram specific layout - Text comes after image */}
-              {previewPlatform === 'instagram' && selectedRatio !== '9:16' && (
-                <div className="flex flex-col gap-2 mt-3 px-4 pb-2">
-                   <div className="flex items-center justify-between">
-                     <div className="flex items-center gap-4">
-                       <ThumbsUp className="h-5 w-5 text-[#1A1C20] hover:text-pink-600 transition-colors" strokeWidth={1.5} />
-                       <MessageSquare className="h-5 w-5 text-[#1A1C20]" strokeWidth={1.5} />
-                       <Share2 className="h-5 w-5 text-[#1A1C20]" strokeWidth={1.5} />
-                     </div>
-                     <Bookmark className="h-5 w-5 text-[#1A1C20]" strokeWidth={1.5} />
-                   </div>
-                   <span className="text-[13px] font-semibold text-[#1A1C20]">0 likes</span>
-                   
-                   <div className="text-[13px] text-[#2C313B] whitespace-pre-wrap leading-relaxed mt-1">
-                      <span className="font-semibold mr-1.5">instagram_user</span>
-                      {caption ? (
-                        currentChars > HOOK_LIMIT ? (
-                          <span>
-                            {caption.substring(0, HOOK_LIMIT)}... <span className="text-[#747881] cursor-pointer font-medium hover:opacity-80">more</span>
-                          </span>
-                        ) : caption
-                      ) : (
-                        <span className="text-[#A0A4AE] italic font-normal">Caption will appear here...</span>
-                      )}
+              {/* Step 3: Content & Copywriter */}
+              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+                <button 
+                  onClick={() => toggleStep(3)}
+                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 3</span>
+                    <div>
+                      <h3 className="font-semibold text-text-primary text-[16px]">Content & Copywriter</h3>
+                      <p className="text-[12px] text-text-tertiary mt-0.5">
+                        {title ? `Title: ${title.substring(0, 30)}${title.length > 30 ? '...' : ''}` : 'Draft post details and customize content'}
+                      </p>
                     </div>
-                </div>
-              )}
-              
-              {/* Facebook actions */}
-              {previewPlatform === 'facebook' && (
-                <div className="flex items-center justify-between border-t border-[#E8ECEF] pt-3 px-4 mt-3 pb-8">
-                  <button className="flex flex-1 items-center justify-center gap-2 text-[12px] font-medium text-[#747881] hover:bg-[#F0F2F5] transition-colors py-1.5 rounded-lg">
-                    <ThumbsUp className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                    Like
-                  </button>
-                  <button className="flex flex-1 items-center justify-center gap-2 text-[12px] font-medium text-[#747881] hover:bg-[#F0F2F5] transition-colors py-1.5 rounded-lg">
-                    <MessageSquare className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                    Comment
-                  </button>
-                  <button className="flex flex-1 items-center justify-center gap-2 text-[12px] font-medium text-[#747881] hover:bg-[#F0F2F5] transition-colors py-1.5 rounded-lg">
-                    <Share2 className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                    Share
-                  </button>
-                </div>
-              )}
-              
-              {/* Fake Home Indicator for iPhone mockup */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-1/3 h-1 bg-[#CFD4DC] rounded-full"></div>
+                  </div>
+                  <ChevronDown className={`w-5 h-5 text-text-tertiary transition-transform duration-300 ${expandedSteps.includes(3) ? 'rotate-180 text-primary' : ''}`} />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {expandedSteps.includes(3) && (
+                    <motion.div 
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden border-t border-border-default"
+                    >
+                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+
+                        {/* Post Request Title — matches existing field style */}
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[13px] font-semibold text-text-secondary">
+                            Post Request Title{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
+                          </label>
+                          <input
+                            type="text"
+                            value={title}
+                            onChange={e => {
+                              setTitle(e.target.value);
+                              const trimmed = e.target.value.trim();
+                              if (postType === 'Cover Image' || (trimmed.length >= 3 && trimmed.length <= 100)) {
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.title;
+                                  return copy;
+                                });
+                              }
+                            }}
+                            placeholder="Enter a post request title..."
+                            className={`w-full rounded-xl border bg-white px-4 py-3 text-[14px] text-text-primary font-medium outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
+                              formErrors.title ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
+                            }`}
+                          />
+                          {formErrors.title && (
+                            <span className="text-[11px] text-red-500 font-semibold">{formErrors.title}</span>
+                          )}
+                        </div>
+
+                        {/* Caption & Hashtags with Placeholder dropdown — matches existing field style */}
+                        <div className="flex flex-col gap-1.5 relative">
+                          <div className="flex items-center justify-between">
+                            <label className="text-[13px] font-semibold text-text-secondary">
+                              Caption &amp; Hashtags{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
+                            </label>
+                            {/* Placeholder dropdown button */}
+                            <div className="relative">
+                              <button
+                                type="button"
+                                onClick={() => setIsPlaceholderOpen(p => !p)}
+                                className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border-default bg-white text-[11px] font-bold text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-colors cursor-pointer shadow-sm"
+                              >
+                                <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
+                                Placeholder
+                                <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isPlaceholderOpen ? 'rotate-180' : ''}`} />
+                              </button>
+                              <AnimatePresence>
+                                {isPlaceholderOpen && (
+                                  <motion.div
+                                    initial={{ opacity: 0, y: 4, scale: 0.97 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                    exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                                    transition={{ duration: 0.14, ease: 'easeOut' }}
+                                    className="absolute right-0 top-full mt-1.5 w-52 bg-white border border-border-default shadow-xl shadow-slate-900/8 rounded-xl py-1.5 z-50 overflow-hidden"
+                                  >
+                                    <div className="px-3 pb-1.5 pt-0.5">
+                                      <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Insert placeholder</span>
+                                    </div>
+                                    {PLACEHOLDERS.map(ph => (
+                                      <button
+                                        key={ph.value}
+                                        type="button"
+                                        onClick={() => insertPlaceholder(ph.value)}
+                                        className="w-full text-left flex items-center justify-between px-3 py-2 hover:bg-bg-surface-secondary transition-colors cursor-pointer group"
+                                      >
+                                        <span className="text-[12.5px] font-medium text-text-secondary group-hover:text-text-primary">{ph.label}</span>
+                                        <span className="text-[10.5px] font-mono text-text-tertiary bg-slate-100 px-1.5 py-0.5 rounded">{ph.value}</span>
+                                      </button>
+                                    ))}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          </div>
+                          <textarea
+                            ref={captionRef}
+                            value={caption}
+                            onChange={e => {
+                              setCaption(e.target.value);
+                              const trimmed = e.target.value.trim();
+                              const maxLen = postType === 'Reel' ? 220 : 2300;
+                              if (postType === 'Cover Image' || (trimmed.length > 0 && trimmed.length <= maxLen)) {
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.caption;
+                                  return copy;
+                                });
+                              }
+                            }}
+                            placeholder="Type caption copy, call-to-actions, or #hashtags here..."
+                            className={`w-full h-[150px] resize-none rounded-xl border bg-white px-4 py-3 text-[14px] text-text-primary outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
+                              formErrors.caption ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
+                            }`}
+                          />
+                          
+                          {/* Form status badges */}
+                          <div className="flex flex-wrap items-center justify-between gap-3 mt-1.5">
+                            <div className="flex items-center gap-4 flex-wrap">
+                              {/* Character Limit */}
+                              <div className="flex flex-col">
+                                <span className={`text-[11px] font-semibold ${isOverCharLimit ? 'text-red-500 font-bold' : 'text-text-tertiary'}`}>
+                                  Chars: {currentChars} / {selectedPlatforms.includes('instagram') ? MAX_IG_CHARS : 'Unlimited'}
+                                </span>
+                              </div>
+                              {/* Hashtags Counter */}
+                              <div className="flex flex-col">
+                                <span className={`text-[11px] font-semibold ${isOverHashtagLimit ? 'text-red-500 font-bold' : 'text-text-tertiary'}`}>
+                                  Hashtags: {currentHashtags} / {MAX_HASHTAGS}
+                                </span>
+                              </div>
+                              {/* Hook warning */}
+                              <div className="flex items-center gap-1">
+                                <span className={`text-[11px] font-semibold ${currentChars > HOOK_LIMIT ? 'text-amber-600' : 'text-text-tertiary'}`}>
+                                  Hook: {Math.min(currentChars, HOOK_LIMIT)} / {HOOK_LIMIT}
+                                </span>
+                                {currentChars > HOOK_LIMIT && (
+                                  <div className="group relative">
+                                    <Info className="w-3.5 h-3.5 text-amber-500 cursor-pointer" />
+                                    <div className="absolute left-1/2 -top-1 -translate-y-full -translate-x-1/2 w-[220px] bg-slate-800 text-white text-[10px] p-2 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20 shadow-lg pointer-events-none">
+                                      Texts exceeding {HOOK_LIMIT} characters are collapsed behind "more" on mobile feeds.
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            
+                            {/* Limits Error Alert */}
+                            {isOverHashtagLimit && (
+                              <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Over hashtag limit</span>
+                            )}
+                            {isOverCharLimit && (
+                              <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Over Instagram character limit</span>
+                            )}
+                          </div>
+
+                          {formErrors.caption && (
+                            <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.caption}</span>
+                          )}
+                        </div>
+
+                        {/* Continue Button */}
+                        <div className="flex justify-between items-center pt-2 border-t border-border-default">
+                          <button 
+                            onClick={() => openStep(2)}
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                          >
+                            Back to Media
+                          </button>
+                          <button 
+                            onClick={() => {
+                              const step3Errs = validateStep3();
+                              setFormErrors(prev => ({ ...prev, ...step3Errs }));
+                              if (Object.keys(step3Errs).length === 0) {
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.title;
+                                  delete copy.caption;
+                                  return copy;
+                                });
+                                openStep(4);
+                              } else {
+                                const firstErr = Object.values(step3Errs)[0];
+                                setToast({ message: firstErr, type: 'error' });
+                              }
+                            }}
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                          >
+                            Continue to Schedule
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Step 4: Scheduling & Launch */}
+              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+                <button 
+                  onClick={() => toggleStep(4)}
+                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 4</span>
+                    <div>
+                      <h3 className="font-semibold text-text-primary text-[16px]">Scheduling & Launch</h3>
+                      <p className="text-[12px] text-text-tertiary mt-0.5">
+                        {publishType === 'publish-now' ? 'Publish instantly upon review' : `Scheduled for ${scheduleTime.replace('T', ' ')}`}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronDown className={`w-5 h-5 text-text-tertiary transition-transform duration-300 ${expandedSteps.includes(4) ? 'rotate-180 text-primary' : ''}`} />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {expandedSteps.includes(4) && (
+                    <motion.div 
+                      initial={{ height: 0 }}
+                      animate={{ height: 'auto' }}
+                      exit={{ height: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden border-t border-border-default"
+                    >
+                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                        
+                        {/* Publishing Toggles */}
+                        <div>
+                          <label className="text-[13px] font-semibold text-text-secondary block mb-3">Publish Timing</label>
+                          <div className="flex gap-4">
+                            {/* Publish Now Option */}
+                            <button
+                              onClick={() => {
+                                setPublishType('publish-now');
+                                setFormErrors(prev => {
+                                  const copy = { ...prev };
+                                  delete copy.schedule;
+                                  return copy;
+                                });
+                              }}
+                              className={`flex-1 flex items-center justify-between p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                                publishType === 'publish-now' 
+                                ? 'border-primary bg-primary/5 shadow-sm font-semibold' 
+                                : 'border-border-default bg-white hover:border-border-emphasis'
+                              }`}
+                            >
+                              <div className="flex items-center gap-3">
+                                <div className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${publishType === 'publish-now' ? 'border-primary' : 'border-border-emphasis'}`}>
+                                  {publishType === 'publish-now' && <div className="h-2.5 w-2.5 rounded-full bg-primary" />}
+                                </div>
+                                <span className={`text-[14px] ${publishType === 'publish-now' ? 'text-primary' : 'text-text-secondary'}`}>Publish Now</span>
+                              </div>
+                              <CheckCircle2 className={`w-5 h-5 ${publishType === 'publish-now' ? 'text-primary' : 'text-text-tertiary'}`} />
+                            </button>
+
+                            {/* Schedule Content Option */}
+                            <button
+                              onClick={() => setPublishType('schedule')}
+                              className={`flex-1 flex items-center justify-between p-4 rounded-xl border-2 transition-all cursor-pointer ${
+                                publishType === 'schedule' 
+                                ? 'border-primary bg-primary/5 shadow-sm font-semibold' 
+                                : 'border-border-default bg-white hover:border-border-emphasis'
+                              }`}
+                            >
+                              <div className="flex items-center gap-3">
+                                <div className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${publishType === 'schedule' ? 'border-primary' : 'border-border-emphasis'}`}>
+                                  {publishType === 'schedule' && <div className="h-2.5 w-2.5 rounded-full bg-primary" />}
+                                </div>
+                                <span className={`text-[14px] ${publishType === 'schedule' ? 'text-primary' : 'text-text-secondary'}`}>Schedule Post</span>
+                              </div>
+                              <Clock className={`w-5 h-5 ${publishType === 'schedule' ? 'text-primary' : 'text-text-tertiary'}`} />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Calendar date picker with presets */}
+                        <AnimatePresence>
+                          {publishType === 'schedule' && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              className="overflow-hidden bg-white border border-border-default rounded-2xl p-4 flex flex-col gap-4 shadow-inner"
+                            >
+                              <div className="flex flex-col gap-1.5">
+                                <label className="text-[12px] font-bold text-text-secondary flex items-center gap-1.5">
+                                  <Calendar className="w-3.5 h-3.5 text-primary" />
+                                  Select Publication Date & Time <span className="text-red-500">*</span>
+                                </label>
+                                <input 
+                                  type="datetime-local" 
+                                  value={scheduleTime}
+                                  onChange={e => {
+                                    setScheduleTime(e.target.value);
+                                    if (e.target.value) {
+                                      setFormErrors(prev => {
+                                        const copy = { ...prev };
+                                        delete copy.schedule;
+                                        return copy;
+                                      });
+                                    }
+                                  }}
+                                  className={`w-full rounded-xl border bg-slate-50 p-3 text-[13px] shadow-sm outline-none focus:bg-white focus:border-primary transition-all font-semibold text-text-primary ${
+                                    formErrors.schedule ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
+                                  }`}
+                                />
+                                {formErrors.schedule && (
+                                  <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.schedule}</span>
+                                )}
+                              </div>
+
+                              {/* Presets Grid */}
+                              <div>
+                                <span className="text-[11px] font-bold text-text-tertiary block mb-2">QUICK SCHEDULE PRESETS</span>
+                                <div className="grid grid-cols-3 gap-2">
+                                  {[
+                                    { label: 'Tonight (7 PM)', time: '2026-06-10T19:00' },
+                                    { label: 'Tomorrow (9 AM)', time: '2026-06-11T09:00' },
+                                    { label: 'Next Monday (10 AM)', time: '2026-06-15T10:00' }
+                                  ].map(preset => (
+                                    <button
+                                      key={preset.label}
+                                      onClick={() => {
+                                        setScheduleTime(preset.time);
+                                        setFormErrors(prev => {
+                                          const copy = { ...prev };
+                                          delete copy.schedule;
+                                          return copy;
+                                        });
+                                      }}
+                                      className={`px-3 py-2 rounded-lg text-[11px] font-semibold border text-center transition-all cursor-pointer ${
+                                        scheduleTime === preset.time 
+                                        ? 'bg-primary/10 border-primary text-primary' 
+                                        : 'bg-white border-border-default text-text-secondary hover:bg-slate-50'
+                                      }`}
+                                    >
+                                      {preset.label}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+
+                        {/* Back Button */}
+                        <div className="flex justify-start pt-2 border-t border-border-default">
+                          <button 
+                            onClick={() => openStep(3)}
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                          >
+                            Back to Content
+                          </button>
+                        </div>
+
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
             </div>
+
           </div>
-          
         </div>
 
-        {/* Left Column - Form */}
-        <div className="flex-1 flex flex-col gap-6 max-w-3xl">
-          {/* Platforms Selection Card */}
-          <section className="bg-white rounded-3xl p-6 shadow-sm border border-[#E8ECEF]">
-            <h2 className="mb-4 text-[15px] font-medium text-[#1A1C20] flex items-center gap-2">
-              Select Platforms
-            </h2>
-            <div className="flex gap-4">
-              <button 
-                onClick={() => togglePlatform('facebook')}
-                className={`relative flex items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 ${
-                  selectedPlatforms.includes('facebook') 
-                  ? 'bg-blue-50 border-2 border-blue-500 shadow-sm' 
-                  : 'bg-[#F8F9FA] border-2 border-transparent hover:bg-slate-100'
-                }`}
-              >
-                <Facebook className={`h-6 w-6 ${selectedPlatforms.includes('facebook') ? 'text-blue-600' : 'text-[#747881]'}`} />
-                <span className={`text-[14px] font-medium ${selectedPlatforms.includes('facebook') ? 'text-blue-700' : 'text-[#4A4D54]'}`}>Facebook</span>
-                {selectedPlatforms.includes('facebook') && (
-                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -top-2 -right-2 h-5 w-5 bg-blue-500 rounded-full flex items-center justify-center border-2 border-white">
-                    <Check className="h-3 w-3 text-white" strokeWidth={3} />
-                  </motion.div>
-                )}
-              </button>
-              
-              <button 
-                onClick={() => togglePlatform('instagram')}
-                className={`relative flex items-center gap-3 px-6 py-3 rounded-2xl transition-all duration-300 ${
-                  selectedPlatforms.includes('instagram') 
-                  ? 'bg-pink-50 border-2 border-pink-500 shadow-sm' 
-                  : 'bg-[#F8F9FA] border-2 border-transparent hover:bg-slate-100'
-                }`}
-              >
-                <Instagram className={`h-6 w-6 ${selectedPlatforms.includes('instagram') ? 'text-pink-600' : 'text-[#747881]'}`} />
-                <span className={`text-[14px] font-medium ${selectedPlatforms.includes('instagram') ? 'text-pink-700' : 'text-[#4A4D54]'}`}>Instagram</span>
-                {selectedPlatforms.includes('instagram') && (
-                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -top-2 -right-2 h-5 w-5 bg-pink-500 rounded-full flex items-center justify-center border-2 border-white">
-                    <Check className="h-3 w-3 text-white" strokeWidth={3} />
-                  </motion.div>
-                )}
-              </button>
-            </div>
-            
-            <div className="mt-6 flex flex-col gap-2">
-              <label className="text-[13px] font-medium text-[#4A4D54]">Select Outlet</label>
-              <div className="relative w-[300px]">
-                <select className="w-full appearance-none rounded-xl border-none bg-[#F4F7F9] px-4 py-3 text-[14px] text-[#1A1C20] font-medium outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
-                  <option>All Outlets</option>
-                  <option>Main Branch</option>
-                </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#747881] pointer-events-none" />
-              </div>
-            </div>
-          </section>
+        {/* Right Side - Interactive Smartphone Mockup */}
+        <div className="hidden md:flex w-[460px] shrink-0 border-l border-border-default bg-[#F8F9FA] flex-col items-center justify-center relative p-6">
+          
+          {/* Creative Grid Background */}
+          <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />
 
-          {/* Media & Content Card */}
-          <section className="bg-white rounded-3xl p-6 shadow-sm border border-[#E8ECEF] flex flex-col gap-8">
+          {/* Theme & Platform Mockup Switcher controls */}
+          <div className="mb-4 bg-white/80 backdrop-blur-sm p-1.5 rounded-2xl flex items-center justify-between gap-4 border border-border-default shadow-sm z-10 w-[340px]">
             
-            {/* Image Upload */}
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <h2 className="text-[15px] font-medium text-[#1A1C20]">Media Upload</h2>
-                <div className="group relative">
-                  <HelpCircle className="h-4 w-4 text-[#747881] cursor-pointer" />
-                  <div className="absolute left-1/2 -top-2 -translate-y-full -translate-x-1/2 w-[260px] bg-[#2C313B] text-white text-[12px] p-3 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 pointer-events-none shadow-xl">
-                    JPG/PNG for images. MP4/MOV for video. Max sizes: Image (10MB), Video (100MB). Keep images under 1MB to prevent platform compression.
-                    <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-[#2C313B]"></div>
+            {/* Platform Tabs */}
+            <div className="flex bg-slate-100 p-0.5 rounded-xl">
+              <button 
+                onClick={() => setPreviewPlatform('facebook')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all outline-none cursor-pointer ${
+                  previewPlatform === 'facebook' 
+                  ? 'bg-white text-[#1877F2] shadow-sm font-extrabold' 
+                  : 'text-text-tertiary hover:text-text-secondary'
+                }`}
+              >
+                <Facebook className="w-3.5 h-3.5" />
+                FB Post
+              </button>
+              <button 
+                onClick={() => setPreviewPlatform('instagram')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all outline-none cursor-pointer ${
+                  previewPlatform === 'instagram' 
+                  ? 'bg-white text-[#E1306C] shadow-sm font-extrabold' 
+                  : 'text-text-tertiary hover:text-text-secondary'
+                }`}
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                IG Preview
+              </button>
+            </div>
+
+            {/* Dark Mode toggle button */}
+            <div className="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200/50">
+              <button 
+                onClick={() => setPreviewTheme('light')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  previewTheme === 'light' ? 'bg-white text-amber-500 shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
+                }`}
+                title="Light Mode"
+              >
+                <Sun className="w-3.5 h-3.5" />
+              </button>
+              <button 
+                onClick={() => setPreviewTheme('dark')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  previewTheme === 'dark' ? 'bg-white text-indigo-500 shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
+                }`}
+                title="Dark Mode"
+              >
+                <Moon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+          </div>
+
+          {/* Device Mockup Canvas wrapper */}
+          <div className="relative z-10 scale-[0.9] lg:scale-100 transition-transform origin-center">
+            
+            {/* Photorealistic Bezel */}
+            <div className="relative mx-auto flex w-[332px] shrink-0 flex-col overflow-hidden rounded-[42px] border-[11px] border-[#181A1F] bg-[#181A1F] shadow-2xl h-[660px] max-h-full">
+              
+              {/* Bezel reflections & screen glare effect */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 pointer-events-none z-30" />
+
+              {/* Dynamic Island Notch */}
+              <div className="absolute left-1/2 top-2 z-40 h-[26px] w-[90px] -translate-x-1/2 rounded-full bg-[#181A1F] flex items-center justify-between px-2.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-800 shadow-inner" />
+                <div className="w-1.5 h-1.5 rounded-full bg-indigo-950/80 shadow-inner" />
+              </div>
+
+              {/* Screen Body Container */}
+              <div className={`flex-1 flex flex-col overflow-hidden relative select-none ${
+                previewTheme === 'dark' ? 'bg-black text-[#F5F5F5]' : 'bg-white text-[#1D1D1D]'
+              }`}>
+                
+                {/* Status Bar */}
+                <div className="h-10 pt-5 px-6 flex justify-between items-center text-[10px] font-bold tracking-tight shrink-0 z-20">
+                  <span className={previewTheme === 'dark' ? 'text-white' : 'text-slate-900'}>15:46</span>
+                  <div className={`flex items-center gap-1.5 ${previewTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+                    <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.64 10.49 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                    <div className="w-4.5 h-2.5 border rounded-sm p-0.5 flex items-center"><div className="h-full w-full bg-current rounded-2xs" /></div>
                   </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2 mb-4 bg-[#F4F7F9] p-1.5 rounded-xl self-start overflow-x-auto custom-scrollbar">
-                {Ratios.map(ratio => (
-                  <button 
-                    key={ratio.id}
-                    onClick={() => setSelectedRatio(ratio.id)}
-                    title={ratio.tooltip}
-                    className={`px-4 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap outline-none ${
-                      selectedRatio === ratio.id 
-                      ? 'bg-white text-blue-700 shadow-sm border border-[#CFD4DC]/50' 
-                      : 'text-[#4A4D54] hover:bg-[#E8ECEF]'
-                    }`}
-                  >
-                    {ratio.label} ({ratio.id})
-                  </button>
-                ))}
-              </div>
+                {/* Live Feed Viewport */}
+                <div className="flex-1 flex flex-col overflow-y-auto custom-scrollbar relative">
+                  
+                  {/* Platform 1: Facebook Mockup */}
+                  {previewPlatform === 'facebook' && (
+                    <div className="flex flex-col flex-1">
+                      
+                      {/* FB Post Card */}
+                      <div className={`flex flex-col border-b ${
+                        previewTheme === 'dark' ? 'border-neutral-800 bg-neutral-900/50' : 'border-slate-100 bg-white'
+                      }`}>
+                        
+                        {/* Profile Info Header */}
+                        <div className="p-3.5 pb-2.5 flex items-center justify-between">
+                          <div className="flex items-center gap-2.5">
+                            <div className="h-9 w-9 rounded-full bg-[#1877F2] text-white flex items-center justify-center font-bold text-[14px] shadow-sm select-none">
+                              F
+                            </div>
+                            <div className="flex flex-col">
+                              <span className="text-[13px] font-semibold leading-tight flex items-center gap-1">
+                                {selectedOutletNames.length === 0 
+                                  ? 'No Outlets' 
+                                  : selectedOutletNames.length === OUTLETS_LIST.length 
+                                    ? 'All Outlets' 
+                                    : selectedOutletNames[0]}
+                              </span>
+                              <div className="flex items-center gap-1 text-[10px] text-text-tertiary mt-0.5">
+                                <span>Just now</span>
+                                <span className="text-text-tertiary font-bold">•</span>
+                                <Globe className="h-2.5 w-2.5 text-text-tertiary" />
+                              </div>
+                            </div>
+                          </div>
+                          <button className="text-text-secondary text-[16px] font-bold h-7 w-7 rounded-full flex items-center justify-center hover:bg-slate-100 active:scale-95 cursor-pointer">⋮</button>
+                        </div>
 
-              <div className="group relative flex h-[280px] w-full max-w-[400px] mx-auto cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-[#CFD4DC] bg-[#FAFBFF] transition-all hover:border-blue-400 hover:bg-blue-50/50 overflow-hidden">
-                <div className="flex h-14 w-14 items-center justify-center text-blue-600 transition-transform group-hover:scale-110 mb-1">
-                  <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
-                </div>
-                <div className="text-center px-4 relative z-10">
-                  <p className="text-[14px] font-medium text-[#2C313B]">Upload {selectedRatio === '9:16' ? 'Story/Reel' : 'Post'} Asset</p>
-                  <p className="text-[12px] text-[#747881] mt-1">{Ratios.find(r => r.id === selectedRatio)?.tooltip}</p>
-                </div>
+                        {/* Title (Only FB displays Title before body text) */}
+                        {title.trim() && (
+                          <div className="px-3.5 pb-1.5">
+                            <h3 className="font-bold text-[14px] leading-snug">{title}</h3>
+                          </div>
+                        )}
 
-                {selectedRatio === '9:16' && (
-                  <>
-                    <div className="absolute top-0 left-0 right-0 h-[250px] bg-red-500/5 border-b border-red-500/30 flex items-end justify-center pb-2 pointer-events-none">
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-red-600 bg-white/90 px-2 py-0.5 rounded shadow-sm border border-red-100">App Overlay Area</span>
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 h-[340px] max-h-[40%] bg-red-500/5 border-t border-red-500/30 flex items-start justify-center pt-2 pointer-events-none">
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-red-600 bg-white/90 px-2 py-0.5 rounded shadow-sm border border-red-100">Profile / Reply Area</span>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
+                        {/* Caption Area */}
+                        <div className="px-3.5 pb-3">
+                          {caption.trim() ? (
+                            <p className="text-[12.5px] leading-relaxed whitespace-pre-wrap">
+                              {!isCaptionExpanded && caption.length > HOOK_LIMIT ? (
+                                <>
+                                  {caption.substring(0, HOOK_LIMIT)}...
+                                  <button 
+                                    onClick={() => setIsCaptionExpanded(true)}
+                                    className="text-text-tertiary font-semibold hover:underline inline ml-1 cursor-pointer"
+                                  >
+                                    more
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  {caption}
+                                  {isCaptionExpanded && caption.length > HOOK_LIMIT && (
+                                    <button 
+                                      onClick={() => setIsCaptionExpanded(false)}
+                                      className="text-text-tertiary font-semibold hover:underline block mt-1 cursor-pointer"
+                                    >
+                                      Show less
+                                    </button>
+                                  )}
+                                </>
+                              )}
+                            </p>
+                          ) : (
+                            <p className="text-[12.5px] text-text-tertiary italic">Drafting caption...</p>
+                          )}
+                        </div>
 
-            {/* Typography Details */}
-            <div>
-              <h2 className="mb-4 text-[15px] font-medium text-[#1A1C20]">Post Details</h2>
-              
-              {/* Title Input - Modern M3 Filled */}
-              <div className={`relative mb-5 transition-all duration-300 rounded-t-xl border-b-2 bg-[#F4F7F9] ${isFocusedTitle ? 'border-b-blue-600 bg-blue-50/30' : 'border-b-[#CFD4DC]'}`}>
-                <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${isFocusedTitle || title ? 'top-2 text-[11px] text-blue-600' : 'top-4 text-[14px] text-[#747881]'}`}>
-                  Post Title
-                </label>
-                <input 
-                  type="text" 
-                  value={title}
-                  onChange={e => setTitle(e.target.value)}
-                  onFocus={() => setIsFocusedTitle(true)}
-                  onBlur={() => setIsFocusedTitle(false)}
-                  className="w-full bg-transparent px-4 pb-2 pt-6 text-[15px] text-[#1A1C20] placeholder-transparent outline-none"
-                  placeholder="Post Title"
-                />
-              </div>
+                        {/* FB Media Frame (Strict Aspect Ratio) */}
+                        <div 
+                          className={`w-full flex items-center justify-center overflow-hidden relative border-y ${
+                            previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-slate-100 bg-[#fafafa]'
+                          }`}
+                          style={{
+                            aspectRatio: selectedRatio.replace(':', '/')
+                          }}
+                        >
+                          {uploadedVideo ? (
+                            <div className="w-full h-full overflow-hidden relative flex items-center justify-center">
+                              <video 
+                                src={uploadedVideo} 
+                                controls 
+                                className="w-full h-full object-cover transition-all"
+                                style={videoCrop ? { 
+                                  transform: `scale(${videoCrop.zoom}) translate(${videoCrop.pctX * 100}%, ${videoCrop.pctY * 100}%)`,
+                                  transformOrigin: 'center'
+                                } : undefined}
+                              />
+                            </div>
+                          ) : (postType === 'Video' || postType === 'Reel') ? (
+                            <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                              <Play className="w-8 h-8 opacity-45" />
+                              <span className="text-[11px] font-semibold">Video Preview (Upload in Step 2)</span>
+                            </div>
+                          ) : postType === 'Carousel' ? (
+                            uploadedImages.length > 0 ? (
+                              <div className="relative w-full h-full group/nav">
+                                <img 
+                                  src={uploadedImages[activeCarouselIndex] || uploadedImages[0]} 
+                                  alt="Facebook Carousel preview" 
+                                  className="w-full h-full object-cover"
+                                />
+                                {uploadedImages.length > 1 && (
+                                  <>
+                                    <button 
+                                      onClick={() => setActiveCarouselIndex(prev => Math.max(0, prev - 1))}
+                                      disabled={activeCarouselIndex === 0}
+                                      className="absolute left-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-black/60 text-white disabled:opacity-0 transition-opacity cursor-pointer z-10"
+                                    >
+                                      <ChevronLeft className="w-4 h-4" />
+                                    </button>
+                                    <button 
+                                      onClick={() => setActiveCarouselIndex(prev => Math.min(uploadedImages.length - 1, prev + 1))}
+                                      disabled={activeCarouselIndex === uploadedImages.length - 1}
+                                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-black/60 text-white disabled:opacity-0 transition-opacity cursor-pointer z-10"
+                                    >
+                                      <ChevronRight className="w-4 h-4" />
+                                    </button>
+                                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-2 py-1 rounded-full">
+                                      {uploadedImages.map((_, i) => (
+                                        <div 
+                                          key={i} 
+                                          className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                            i === activeCarouselIndex ? 'bg-white' : 'bg-white/40'
+                                          }`} 
+                                        />
+                                      ))}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                                <ImageIcon className="w-8 h-8 opacity-45" />
+                                <span className="text-[11px] font-semibold">Gallery Preview (Upload in Step 2)</span>
+                              </div>
+                            )
+                          ) : (
+                            uploadedImages.length > 0 ? (
+                              <img 
+                                src={uploadedImages[0]} 
+                                alt="Facebook Single preview" 
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                                <ImageIcon className="w-8 h-8 opacity-45" />
+                                <span className="text-[11px] font-semibold">Image Preview (Upload in Step 2)</span>
+                              </div>
+                            )
+                          )}
+                        </div>
 
-              {/* Caption Input */}
-              <div className={`relative transition-all duration-300 rounded-t-xl border-b-2 bg-[#F4F7F9] ${isFocusedCaption ? 'border-b-blue-600 bg-blue-50/30' : 'border-b-[#CFD4DC]'}`}>
-                <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${isFocusedCaption || caption ? 'top-2 text-[11px] text-blue-600' : 'top-4 text-[14px] text-[#747881]'}`}>
-                  Caption & Hashtags
-                </label>
-                <textarea 
-                  value={caption}
-                  onChange={e => setCaption(e.target.value)}
-                  onFocus={() => setIsFocusedCaption(true)}
-                  onBlur={() => setIsFocusedCaption(false)}
-                  className="h-[140px] w-full resize-none bg-transparent px-4 pb-8 pt-6 text-[15px] text-[#1A1C20] placeholder-transparent outline-none"
-                  placeholder="Caption & Hashtags"
-                />
-                <div className="absolute bottom-2 right-2 left-4 flex justify-between items-end pb-1">
-                  <div className="flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className={`text-[11px] font-medium ${currentChars > HOOK_LIMIT ? 'text-amber-600' : 'text-[#747881]'}`}>
-                        Hook: {Math.min(currentChars, HOOK_LIMIT)}/{HOOK_LIMIT}
-                      </span>
-                      {currentChars > HOOK_LIMIT && (
-                        <span className="text-[10px] font-medium text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded shadow-sm">
-                          Truncates on mobile
-                        </span>
-                      )}
-                    </div>
-                    {selectedPlatforms.includes('instagram') && (
-                      <div className="flex items-center gap-3">
-                        <span className={`text-[11px] font-medium ${isOverCharLimit ? 'text-red-500' : 'text-[#747881]'}`}>
-                          IG Chars: {currentChars}/{MAX_IG_CHARS}
-                        </span>
-                        <span className={`text-[11px] font-medium ${isOverHashtagLimit ? 'text-red-500' : 'text-[#747881]'}`}>
-                          Hashtags: {currentHashtags}/{MAX_HASHTAGS}
-                        </span>
+                        {/* FB Post Stats bar */}
+                        <div className="px-3.5 py-2 flex items-center justify-between border-b border-border-default/50 text-[11px] text-text-tertiary font-medium">
+                          <div className="flex items-center gap-1.5">
+                            <div className="bg-[#1877F2] text-white p-0.5 rounded-full"><ThumbsUp className="w-2.5 h-2.5 fill-white" /></div>
+                            <span>15 likes</span>
+                          </div>
+                          <span>3 comments</span>
+                        </div>
+
+                        {/* FB Interaction buttons */}
+                        <div className="flex items-center justify-between border-t border-border-default/50 px-2 py-1 select-none">
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                            <ThumbsUp className="h-[15px] w-[15px]" strokeWidth={2} />
+                            Like
+                          </button>
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                            <MessageSquare className="h-[15px] w-[15px]" strokeWidth={2} />
+                            Comment
+                          </button>
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                            <Share2 className="h-[15px] w-[15px]" strokeWidth={2} />
+                            Share
+                          </button>
+                        </div>
+
                       </div>
-                    )}
-                  </div>
-                  <button className="rounded-full bg-white px-3 py-1.5 shadow-sm font-medium hover:bg-slate-50 transition-colors flex items-center gap-1.5 border border-[#E8ECEF] text-[12px] text-[#4A4D54]">
-                    ✨ AI Enhance
-                  </button>
+
+                    </div>
+                  )}
+
+                  {/* Platform 2: Instagram Mockup */}
+                  {previewPlatform === 'instagram' && (
+                    <div className="flex flex-col flex-1 h-full">
+                      
+                      {/* Case A: Story / Reels overlay (aspect-ratio 9:16 full-bleed) */}
+                      {(postType === 'Story' || postType === 'Reel' || selectedRatio === '9:16') ? (
+                        <div className="absolute inset-0 w-full h-full flex flex-col z-10 bg-black">
+                          
+                          {/* Background Full Media */}
+                          {uploadedVideo ? (
+                            <video 
+                              src={uploadedVideo} 
+                              loop 
+                              muted 
+                              autoPlay 
+                              playsInline 
+                              className="absolute inset-0 w-full h-full object-cover transition-all" 
+                              style={videoCrop ? { 
+                                transform: `scale(${videoCrop.zoom}) translate(${videoCrop.pctX * 100}%, ${videoCrop.pctY * 100}%)`,
+                                transformOrigin: 'center'
+                              } : undefined}
+                            />
+                          ) : uploadedImages.length > 0 ? (
+                            <img 
+                              src={uploadedImages[0]} 
+                              alt="IG Reels Background" 
+                              className="absolute inset-0 w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-tr from-fuchsia-950 via-slate-900 to-indigo-950 text-white/50 gap-2">
+                              {postType === 'Reel' || postType === 'Video' ? (
+                                <>
+                                  <Play className="w-10 h-10 opacity-30" />
+                                  <span className="text-xs font-semibold">Upload Reel Video in Step 2</span>
+                                </>
+                              ) : (
+                                <>
+                                  <ImageIcon className="w-10 h-10 opacity-30" />
+                                  <span className="text-xs font-semibold">Upload Story Image in Step 2</span>
+                                </>
+                              )}
+                            </div>
+                          )}
+                          
+                          {/* Full Screen Gradient overlay for UI visibility */}
+                          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70 pointer-events-none z-10" />
+
+                          {/* Instagram Story Top bar */}
+                          <div className="absolute top-10 left-0 right-0 z-20 px-3 flex flex-col gap-2">
+                            <div className="h-0.5 bg-white/35 rounded-full w-full flex gap-1">
+                              <div className="h-full bg-white w-2/5 rounded-full" />
+                            </div>
+                            
+                            {/* Profile Tag */}
+                            <div className="flex items-center justify-between w-full">
+                              <div className="flex items-center gap-2">
+                                <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#F56040] to-[#E1306C] p-0.5">
+                                  <div className="h-full w-full rounded-full border border-black bg-slate-200" />
+                                </div>
+                                <span className="text-white text-[12px] font-bold drop-shadow-md">instagram_user</span>
+                                <span className="text-white/70 text-[10px] drop-shadow-sm font-medium">10m</span>
+                              </div>
+                              <button className="text-white text-[18px] font-bold drop-shadow-md">⋮</button>
+                            </div>
+                          </div>
+
+                          {/* Reels Sidebar & bottom metadata overlays */}
+                          <div className="absolute bottom-4 left-0 right-0 z-20 px-4 flex justify-between items-end pb-3">
+                            
+                            {/* Left content description overlay */}
+                            <div className="flex flex-col text-white w-[78%] gap-2.5">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[12.5px] font-bold drop-shadow-md">instagram_user</span>
+                                <span className="px-2 py-0.5 bg-white/20 border border-white/20 backdrop-blur-md rounded text-[9px] font-bold uppercase tracking-wider">Follow</span>
+                              </div>
+                              
+                              {title.trim() && (
+                                <h4 className="font-bold text-[13px] text-white drop-shadow-sm line-clamp-1">{title}</h4>
+                              )}
+
+                              <p className="text-[12px] text-white/95 leading-normal drop-shadow-md line-clamp-3">
+                                {caption.trim() ? caption : 'Drafting copy details...'}
+                              </p>
+                              
+                              <div className="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md w-fit text-[10.5px] font-medium flex items-center gap-1 border border-white/10 text-white mt-1">
+                                <span className="animate-spin text-[10px]">🎵</span>
+                                <span className="truncate max-w-[130px]">Original Audio • instagram_user</span>
+                              </div>
+                            </div>
+
+                            {/* Right side floating action items */}
+                            <div className="flex flex-col items-center gap-4.5 text-white pr-1 pb-1">
+                              <div className="flex flex-col items-center gap-1 cursor-pointer">
+                                <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+                                  <ThumbsUp className="w-5 h-5 fill-white" />
+                                </div>
+                                <span className="text-[10px] font-semibold drop-shadow-md">1.4k</span>
+                              </div>
+                              <div className="flex flex-col items-center gap-1 cursor-pointer">
+                                <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+                                  <MessageSquare className="w-5 h-5 fill-white" stroke="white" />
+                                </div>
+                                <span className="text-[10px] font-semibold drop-shadow-md">48</span>
+                              </div>
+                              <div className="flex flex-col items-center gap-1 cursor-pointer">
+                                <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+                                  <Share2 className="w-5 h-5" />
+                                </div>
+                                <span className="text-[10px] font-semibold drop-shadow-md">Share</span>
+                              </div>
+                              <div className="w-8 h-8 rounded-lg border-2 border-white/80 overflow-hidden shadow-md mt-1 scale-95 cursor-pointer">
+                                {uploadedVideo ? (
+                                  <div className="w-full h-full bg-[#1e1e1e] flex items-center justify-center"><Play className="w-4 h-4 text-white" /></div>
+                                ) : uploadedImages.length > 0 ? (
+                                  <img src={uploadedImages[0]} alt="audio disc" className="w-full h-full object-cover animate-[spin_8s_linear_infinite]" />
+                                ) : (
+                                  <div className="w-full h-full bg-gradient-to-tr from-fuchsia-600 to-indigo-600 animate-[spin_8s_linear_infinite]" />
+                                )}
+                              </div>
+                            </div>
+
+                          </div>
+
+                        </div>
+                      ) : (
+                        // Case B: Standard IG Feed layout (aspect ratios 4:5, 1:1, 1.91:1)
+                        <div className="flex flex-col flex-1">
+                          
+                          {/* Profile header bar */}
+                          <div className="p-3.5 pb-2.5 flex items-center justify-between border-b border-border-default/25">
+                            <div className="flex items-center gap-2.5">
+                              <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-[#F56040] to-[#E1306C] p-0.5">
+                                <div className="h-full w-full rounded-full border border-white bg-slate-200" />
+                              </div>
+                              <div className="flex flex-col">
+                                <span className="text-[12.5px] font-bold leading-tight">instagram_user</span>
+                                <span className="text-[10px] text-text-tertiary">Wynwood, Miami</span>
+                              </div>
+                            </div>
+                            <button className="text-text-secondary text-[16px] font-bold cursor-pointer">⋮</button>
+                          </div>
+
+                          {/* Image / Video / Carousel Box */}
+                          <div 
+                            className={`w-full flex items-center justify-center overflow-hidden relative border-y ${
+                              previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-slate-100 bg-[#fafafa]'
+                            }`}
+                            style={{
+                              aspectRatio: selectedRatio.replace(':', '/')
+                            }}
+                          >
+                            {uploadedVideo ? (
+                              <div className="w-full h-full overflow-hidden relative flex items-center justify-center">
+                                <video 
+                                  src={uploadedVideo} 
+                                  controls 
+                                  className="w-full h-full object-cover transition-all"
+                                  style={videoCrop ? { 
+                                    transform: `scale(${videoCrop.zoom}) translate(${videoCrop.pctX * 100}%, ${videoCrop.pctY * 100}%)`,
+                                    transformOrigin: 'center'
+                                  } : undefined}
+                                />
+                              </div>
+                            ) : postType === 'Video' ? (
+                              <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                                <Play className="w-8 h-8 opacity-45" />
+                                <span className="text-[11px] font-semibold">Video Preview (Upload in Step 2)</span>
+                              </div>
+                            ) : postType === 'Carousel' ? (
+                              uploadedImages.length > 0 ? (
+                                <div className="relative w-full h-full group/nav">
+                                  <img 
+                                    src={uploadedImages[activeCarouselIndex] || uploadedImages[0]} 
+                                    alt="Instagram Carousel item" 
+                                    className="w-full h-full object-cover"
+                                  />
+                                  {uploadedImages.length > 1 && (
+                                    <>
+                                      <button 
+                                        onClick={() => setActiveCarouselIndex(prev => Math.max(0, prev - 1))}
+                                        disabled={activeCarouselIndex === 0}
+                                        className="absolute left-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-black/60 text-white disabled:opacity-0 transition-opacity cursor-pointer z-10"
+                                      >
+                                        <ChevronLeft className="w-4 h-4" />
+                                      </button>
+                                      <button 
+                                        onClick={() => setActiveCarouselIndex(prev => Math.min(uploadedImages.length - 1, prev + 1))}
+                                        disabled={activeCarouselIndex === uploadedImages.length - 1}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-black/60 text-white disabled:opacity-0 transition-opacity cursor-pointer z-10"
+                                      >
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </>
+                                  )}
+                                </div>
+                              ) : (
+                                <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                                  <ImageIcon className="w-8 h-8 opacity-45" />
+                                  <span className="text-[11px] font-semibold">Gallery Preview (Upload in Step 2)</span>
+                                </div>
+                              )
+                            ) : (
+                              uploadedImages.length > 0 ? (
+                                <img 
+                                  src={uploadedImages[0]} 
+                                  alt="Instagram single preview" 
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="flex flex-col items-center gap-2 text-text-tertiary">
+                                  <ImageIcon className="w-8 h-8 opacity-45" />
+                                  <span className="text-[11px] font-semibold">Image Preview (Upload in Step 2)</span>
+                                </div>
+                              )
+                            )}
+                          </div>
+
+                          {/* Action items bar */}
+                          <div className="px-3.5 py-2.5 flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                              <ThumbsUp className="h-[21px] w-[21px] cursor-pointer hover:scale-110 active:scale-95 transition-transform" strokeWidth={1.75} />
+                              <MessageSquare className="h-[21px] w-[21px] cursor-pointer hover:scale-110 active:scale-95 transition-transform" strokeWidth={1.75} />
+                              <Share2 className="h-[21px] w-[21px] cursor-pointer hover:scale-110 active:scale-95 transition-transform" strokeWidth={1.75} />
+                            </div>
+                            <Bookmark className="h-[21px] w-[21px] cursor-pointer hover:scale-110 active:scale-95 transition-transform" strokeWidth={1.75} />
+                          </div>
+
+                          {/* Dots indicator for carousel inside mockup */}
+                          {postType === 'Carousel' && uploadedImages.length > 1 && (
+                            <div className="flex justify-center gap-1 pb-1.5 -mt-1">
+                              {uploadedImages.map((_, i) => (
+                                <div 
+                                  key={i} 
+                                  className={`w-1 h-1 rounded-full ${
+                                    i === activeCarouselIndex 
+                                      ? 'bg-primary' 
+                                      : 'bg-text-tertiary/40'
+                                  }`} 
+                                />
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Likes description */}
+                          <div className="px-3.5 pb-1">
+                            <span className="text-[12px] font-bold">1,248 likes</span>
+                          </div>
+
+                          {/* Caption Copy Details */}
+                          <div className="px-3.5 pb-4 leading-normal">
+                            <p className="text-[12.5px] text-text-primary">
+                              <span className="font-bold mr-1.5">instagram_user</span>
+                              {caption.trim() ? (
+                                !isCaptionExpanded && caption.length > HOOK_LIMIT ? (
+                                  <>
+                                    {caption.substring(0, HOOK_LIMIT)}...
+                                    <button 
+                                      onClick={() => setIsCaptionExpanded(true)}
+                                      className="text-text-tertiary font-semibold hover:underline inline ml-1 cursor-pointer"
+                                    >
+                                      more
+                                    </button>
+                                  </>
+                                ) : (
+                                  <>
+                                    {caption}
+                                    {isCaptionExpanded && caption.length > HOOK_LIMIT && (
+                                      <button 
+                                        onClick={() => setIsCaptionExpanded(false)}
+                                        className="text-text-tertiary font-semibold hover:underline block mt-1 cursor-pointer"
+                                      >
+                                        Show less
+                                      </button>
+                                    )}
+                                  </>
+                                )
+                              ) : (
+                                <span className="text-text-tertiary italic font-normal">Drafting caption...</span>
+                              )}
+                            </p>
+                            <span className="text-[10px] text-text-tertiary uppercase tracking-tight mt-1.5 block">10 minutes ago</span>
+                          </div>
+
+                          {/* Fake Comments Input */}
+                          <div className="mt-auto border-t border-border-default/40 p-3 px-3.5 flex items-center justify-between text-[12px] text-text-tertiary">
+                            <span>Add a comment...</span>
+                            <span>❤️ 👏 🙌</span>
+                          </div>
+
+                        </div>
+                      )}
+
+                    </div>
+                  )}
+
                 </div>
+
+                {/* iPhone Home Indicator */}
+                <div className="h-5 flex items-center justify-center shrink-0 z-20 pb-1.5">
+                  <div className={`w-[110px] h-[4px] rounded-full ${previewTheme === 'dark' ? 'bg-white/45' : 'bg-black/35'}`} />
+                </div>
+
               </div>
+
             </div>
 
-          </section>
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Advanced Outlet Filters Drawer */}
+      <AnimatePresence>
+        {isOutletFilterOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOutletFilterOpen(false)}
+              className="fixed inset-0 z-50 bg-black/25 backdrop-blur-[2px] transition-opacity pointer-events-auto"
+            />
+            {/* Slide-over Drawer */}
+            <motion.div 
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 26, stiffness: 220 }}
+              className="fixed right-0 top-0 bottom-0 w-[360px] bg-white shadow-2xl z-50 flex flex-col pointer-events-auto border-l border-border-default font-sans"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0 bg-white">
+                <h3 className="text-[17px] font-bold text-text-primary">Filters</h3>
+                <button 
+                  onClick={() => setIsOutletFilterOpen(false)}
+                  className="p-1 rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-secondary transition-colors cursor-pointer"
+                >
+                  <X className="w-[18px] h-[18px]" />
+                </button>
+              </div>
+
+              {/* Scrollable Filters Content */}
+              <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 custom-scrollbar">
+                <FilterDropdown
+                  label="Outlet Category"
+                  options={['Premium', 'Non Premium', 'Bike Zone']}
+                  selected={selectedOutletCategories}
+                  onChange={setSelectedOutletCategories}
+                />
+                <FilterDropdown
+                  label="Channel"
+                  options={['NADA']}
+                  selected={selectedChannels}
+                  onChange={setSelectedChannels}
+                />
+                <FilterDropdown
+                  label="Zone"
+                  options={['EAST', 'NORTH', 'WEST', 'SOUTH']}
+                  selected={selectedZones}
+                  onChange={setSelectedZones}
+                />
+                <FilterDropdown
+                  label="Regions"
+                  options={['PENNSYLVANIA', 'MICHIGAN', 'ARIZONA', 'NORTH CAROLINA', 'NEVADA']}
+                  selected={selectedRegions}
+                  onChange={setSelectedRegions}
+                  searchPlaceholder="Search regions..."
+                />
+                <FilterDropdown
+                  label="Cities"
+                  options={['ALLENTOWN', 'LINCOLN PARK', 'MESA', 'BALLANTYNE', 'MIDTOWN']}
+                  selected={selectedCities}
+                  onChange={setSelectedCities}
+                  searchPlaceholder="Search cities..."
+                />
+              </div>
+
+              {/* Footer Actions */}
+              <div className="p-6 border-t border-border-default bg-white shrink-0 flex gap-4">
+                <button 
+                  type="button"
+                  onClick={handleApplyFilters}
+                  className="bg-primary hover:bg-primary-dark text-white font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide shadow-md shadow-primary/10 cursor-pointer active:scale-[0.98] transition-all"
+                >
+                  APPLY
+                </button>
+                <button 
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="border border-primary text-primary hover:bg-primary-container/50 font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide cursor-pointer active:scale-[0.98] transition-all"
+                >
+                  CLEAR
+                </button>
+              </div>
+
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Selected Outlets Popup Modal */}
+      {selectedOutletsModalOpen && (
+        <div 
+          onClick={() => setSelectedOutletsModalOpen(false)}
+          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[80vh]"
+          >
+            {/* Modal Header */}
+            <div className="flex h-14 items-center justify-between px-6 border-b border-border-default">
+              <span className="font-bold text-[15px] text-text-primary">Selected Outlets ({selectedOutletNames.length})</span>
+              <button 
+                type="button"
+                onClick={() => setSelectedOutletsModalOpen(false)}
+                className="p-1 rounded-full hover:bg-slate-100 transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 flex flex-col gap-4 bg-slate-50 overflow-y-auto max-h-[50vh]">
+              {selectedOutletNames.length > 0 ? (
+                <div className="flex flex-col gap-2">
+                  {selectedOutletNames.map((name) => (
+                    <div 
+                      key={name}
+                      className="flex items-center justify-between bg-white text-text-primary px-4 py-2.5 rounded-xl border border-slate-200 shadow-2xs"
+                    >
+                      <span className="text-xs font-semibold text-text-primary truncate max-w-[320px]">{name}</span>
+                      <button
+                        type="button"
+                        onClick={() => toggleOutletSelection(name)}
+                        className="bg-slate-100 hover:bg-red-50 text-text-tertiary hover:text-red-500 rounded-full p-1 transition-colors focus:outline-none cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-6 text-text-tertiary font-medium">
+                  No outlets selected
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-end px-6 py-4 border-t border-border-default bg-white">
+              <button
+                type="button"
+                onClick={() => setSelectedOutletsModalOpen(false)}
+                className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ImageCropperModal
+        isOpen={cropModalOpen}
+        imageSrc={cropQueue[currentCropQueueIndex]?.src || ''}
+        isVideo={cropQueue[currentCropQueueIndex]?.type === 'video'}
+        aspectRatio={selectedRatio}
+        title={
+          isEditingCropIndex !== null 
+            ? cropQueue[currentCropQueueIndex]?.type === 'video' ? 'Adjust Video Crop' : 'Adjust Image Crop' 
+            : cropQueue.length > 1 
+              ? `Crop Media (${currentCropQueueIndex + 1} of ${cropQueue.length})` 
+              : cropQueue[currentCropQueueIndex]?.type === 'video' ? 'Crop Uploaded Video' : 'Crop Uploaded Image'
+        }
+        onCancel={() => {
+          setCropModalOpen(false);
+          setCropQueue([]);
+          setCurrentCropQueueIndex(0);
+          setIsEditingCropIndex(null);
+        }}
+        onSave={handleCropSave}
+      />
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </motion.div>
+  );
+}
+
+// ==========================================
+// ImageCropperModal Component (Canvas-based)
+// ==========================================
+interface ImageCropperModalProps {
+  isOpen: boolean;
+  imageSrc: string;
+  isVideo: boolean;
+  aspectRatio: string;
+  title: string;
+  onCancel: () => void;
+  onSave: (croppedSrc: string, cropParams?: { zoom: number; pctX: number; pctY: number }) => void;
+}
+
+export function ImageCropperModal({
+  isOpen,
+  imageSrc,
+  isVideo,
+  aspectRatio,
+  title,
+  onCancel,
+  onSave,
+}: ImageCropperModalProps) {
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [imageSize, setImageSize] = useState({ w: 0, h: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [dragStartOffset, setDragStartOffset] = useState({ x: 0, y: 0 });
+
+  const imgRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Parse aspect ratio float
+  const ratio = (() => {
+    if (aspectRatio === '1.91:1') return 1.91;
+    const parts = aspectRatio.split(':');
+    if (parts.length === 2) {
+      const num = parseFloat(parts[0]);
+      const den = parseFloat(parts[1]);
+      if (num && den) return num / den;
+    }
+    return 1;
+  })();
+
+  // Calculate mask dimensions to fit in 340x340 box
+  const maxBoxSize = 340;
+  const maskW = ratio > 1 ? maxBoxSize : maxBoxSize * ratio;
+  const maskH = ratio > 1 ? maxBoxSize / ratio : maxBoxSize;
+
+  // Cover scale calculations
+  const R_img = imageSize.w / (imageSize.h || 1);
+  const S_fit = imageSize.w > 0 
+    ? (R_img > ratio ? maskH / imageSize.h : maskW / imageSize.w)
+    : 1;
+
+  const dispW = imageSize.w * S_fit * zoom;
+  const dispH = imageSize.h * S_fit * zoom;
+
+  const getConstrainedOffset = (x: number, y: number, currentZoom: number) => {
+    const activeDispW = imageSize.w * S_fit * currentZoom;
+    const activeDispH = imageSize.h * S_fit * currentZoom;
+    const maxX = Math.max(0, (activeDispW - maskW) / 2);
+    const maxY = Math.max(0, (activeDispH - maskH) / 2);
+    return {
+      x: Math.max(-maxX, Math.min(maxX, x)),
+      y: Math.max(-maxY, Math.min(maxY, y))
+    };
+  };
+
+  // Adjust offsets when zoom changes
+  useEffect(() => {
+    if (imageSize.w > 0) {
+      setOffset(prev => getConstrainedOffset(prev.x, prev.y, zoom));
+    }
+  }, [zoom, imageSize]);
+
+  // Reset states when image source changes
+  useEffect(() => {
+    setZoom(1);
+    setOffset({ x: 0, y: 0 });
+    setImageSize({ w: 0, h: 0 });
+  }, [imageSrc]);
+
+  // Load and cache handler for video/image metadata
+  useEffect(() => {
+    const img = imgRef.current;
+    const vid = videoRef.current;
+
+    const handleImgLoad = () => {
+      if (img && img.naturalWidth > 0) {
+        setImageSize({ w: img.naturalWidth, h: img.naturalHeight });
+      }
+    };
+
+    const handleVidLoad = () => {
+      if (vid && vid.videoWidth > 0) {
+        setImageSize({ w: vid.videoWidth, h: vid.videoHeight });
+      }
+    };
+
+    if (isVideo) {
+      if (vid) {
+        if (vid.readyState >= 1) {
+          handleVidLoad();
+        } else {
+          vid.addEventListener('loadedmetadata', handleVidLoad);
+        }
+      }
+    } else {
+      if (img) {
+        if (img.complete) {
+          handleImgLoad();
+        } else {
+          img.addEventListener('load', handleImgLoad);
+        }
+      }
+    }
+
+    return () => {
+      if (vid) vid.removeEventListener('loadedmetadata', handleVidLoad);
+      if (img) img.removeEventListener('load', handleImgLoad);
+    };
+  }, [imageSrc, isOpen, isVideo]);
+
+  // Pointer dragging handlers
+  const handlePointerDown = (e: React.MouseEvent | React.TouchEvent) => {
+    e.preventDefault();
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+    setIsDragging(true);
+    setDragStart({ x: clientX, y: clientY });
+    setDragStartOffset({ x: offset.x, y: offset.y });
+  };
+
+  useEffect(() => {
+    const handlePointerMove = (e: MouseEvent | TouchEvent) => {
+      if (!isDragging) return;
+      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+      const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+      const dx = clientX - dragStart.x;
+      const dy = clientY - dragStart.y;
+      const newOffset = getConstrainedOffset(dragStartOffset.x + dx, dragStartOffset.y + dy, zoom);
+      setOffset(newOffset);
+    };
+
+    const handlePointerUp = () => {
+      setIsDragging(false);
+    };
+
+    if (isDragging) {
+      window.addEventListener('mousemove', handlePointerMove);
+      window.addEventListener('mouseup', handlePointerUp);
+      window.addEventListener('touchmove', handlePointerMove);
+      window.addEventListener('touchend', handlePointerUp);
+    }
+
+    return () => {
+      window.removeEventListener('mousemove', handlePointerMove);
+      window.removeEventListener('mouseup', handlePointerUp);
+      window.removeEventListener('touchmove', handlePointerMove);
+      window.removeEventListener('touchend', handlePointerUp);
+    };
+  }, [isDragging, dragStart, dragStartOffset, zoom, imageSize]);
+
+  const handleCropSave = () => {
+    if (isVideo) {
+      onSave(imageSrc, {
+        zoom,
+        pctX: offset.x / maskW,
+        pctY: offset.y / maskH,
+      });
+    } else {
+      const img = imgRef.current;
+      if (!img || imageSize.w === 0) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = Math.round(1080 / ratio);
+
+      const scale = imageSize.w / dispW;
+      const srcX = ((dispW - maskW) / 2 - offset.x) * scale;
+      const srcY = ((dispH - maskH) / 2 - offset.y) * scale;
+      const srcW = maskW * scale;
+      const srcH = maskH * scale;
+
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
+        
+        const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        onSave(croppedDataUrl);
+      }
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[999] flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh]">
+        {/* Modal Header */}
+        <div className="flex h-14 items-center justify-between px-6 border-b border-border-default">
+          <span className="font-bold text-[15px] text-text-primary">{title}</span>
+          <button 
+            type="button"
+            onClick={onCancel}
+            className="p-1 rounded-full hover:bg-slate-100 transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Modal Content */}
+        <div className="p-6 flex flex-col items-center gap-5 bg-slate-50">
+          <div 
+            className="bg-slate-900 rounded-2xl flex items-center justify-center overflow-hidden relative select-none w-full shadow-inner border border-slate-200"
+            style={{ height: `${maxBoxSize + 40}px` }}
+          >
+            {imageSize.w === 0 && (
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/60 z-10 backdrop-blur-xs">
+                <div className="w-8 h-8 rounded-full border-4 border-white/20 border-t-white animate-spin"></div>
+              </div>
+            )}
+            {/* Aspect ratio bounding box */}
+            <div 
+              onMouseDown={handlePointerDown}
+              onTouchStart={handlePointerDown}
+              className="relative overflow-hidden cursor-move shadow-lg border-2 border-white/95"
+              style={{ width: `${maskW}px`, height: `${maskH}px` }}
+            >
+              {isVideo ? (
+                /* Video element */
+                <video 
+                  ref={videoRef}
+                  src={imageSrc} 
+                  loop
+                  muted
+                  autoPlay
+                  playsInline
+                  onLoadedMetadata={(e) => {
+                    const target = e.currentTarget;
+                    setImageSize({ w: target.videoWidth, h: target.videoHeight });
+                  }}
+                  className="absolute origin-center pointer-events-none select-none"
+                  style={{ 
+                    width: `${dispW}px`, 
+                    height: `${dispH}px`,
+                    left: '50%',
+                    top: '50%',
+                    transform: `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px)`,
+                    maxWidth: 'none',
+                    maxHeight: 'none',
+                  }}
+                />
+              ) : (
+                /* Image element */
+                <img 
+                  ref={imgRef}
+                  src={imageSrc} 
+                  alt="Image to crop" 
+                  onLoad={(e) => {
+                    const target = e.currentTarget;
+                    setImageSize({ w: target.naturalWidth, h: target.naturalHeight });
+                  }}
+                  className="absolute origin-center pointer-events-none select-none"
+                  style={{ 
+                    width: `${dispW}px`, 
+                    height: `${dispH}px`,
+                    left: '50%',
+                    top: '50%',
+                    transform: `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px)`,
+                    maxWidth: 'none',
+                    maxHeight: 'none',
+                  }}
+                />
+              )}
+              {/* Crop Grid (Rule of Thirds) */}
+              <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 border border-white/20 pointer-events-none">
+                <div className="border-r border-b border-white/25"></div>
+                <div className="border-r border-b border-white/25"></div>
+                <div className="border-b border-white/25"></div>
+                <div className="border-r border-b border-white/25"></div>
+                <div className="border-r border-b border-white/25"></div>
+                <div className="border-b border-white/25"></div>
+                <div className="border-r border-white/25"></div>
+                <div className="border-r border-white/25"></div>
+                <div></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Zoom controls */}
+          <div className="w-full flex items-center gap-3 px-1">
+            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Zoom</span>
+            <input 
+              type="range"
+              min={1}
+              max={3}
+              step={0.01}
+              value={zoom}
+              onChange={(e) => setZoom(parseFloat(e.target.value))}
+              className="flex-1 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+            <span className="text-xs font-semibold text-text-secondary w-8 text-right">{Math.round(zoom * 100)}%</span>
+          </div>
+        </div>
+
+        {/* Modal Footer */}
+        <div className="flex h-16 items-center justify-between px-6 border-t border-border-default bg-white">
+          <button 
+            type="button"
+            onClick={onCancel}
+            className="px-4 py-2 border border-border-default rounded-xl hover:bg-slate-50 transition-colors text-text-secondary text-xs font-semibold cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button 
+            type="button"
+            onClick={handleCropSave}
+            className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm cursor-pointer"
+          >
+            Crop &amp; Apply
+          </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

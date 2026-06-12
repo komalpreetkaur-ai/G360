@@ -1,4 +1,4 @@
-export type PostStatus = 'Published' | 'Pending' | 'Failed';
+export type PostStatus = 'Published' | 'Pending' | 'Failed' | 'Draft';
 export type PostType = 'CAROUSEL' | 'IMAGE' | 'VIDEO' | 'REEL' | 'STORY' | 'COVER_IMAGE';
 export type Platform = 'instagram' | 'facebook' | 'twitter' | 'linkedin';
 
@@ -31,4 +31,5 @@ export interface Post {
   publishedCount: number;
   totalCount: number;
   outlets: OutletDetail[];
+  isClone?: boolean; // Flag to indicate if this is an unedited duplicate
 }

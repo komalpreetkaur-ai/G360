@@ -27,12 +27,12 @@ export const mockPosts: Post[] = [
     ],
     caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted Enduro cross racing event that brought together biking enthusiasts. The event witnessed 100+ test rides, generating strong awareness. Riders shared highly positive feedback.',
     hashtags: ['#KTMAdventure', '#ADV390', '#ReadyToRace', '#EnduroExperience', '#RideTheExtreme'],
-    outletsCount: 1,
+    outletsCount: 5,
     category: 'Brands',
     postedBy: 'Super Admin',
     status: 'Published',
-    publishedCount: 1,
-    totalCount: 1,
+    publishedCount: 5,
+    totalCount: 5,
     outlets: [
       {
         id: 'o1',
@@ -42,6 +42,50 @@ export const mockPosts: Post[] = [
         zone: 'SOUTH',
         region: 'FLORIDA',
         city: 'MIAMI',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-2',
+        name: 'Kin Automotive Allentown',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'C12382',
+        zone: 'NORTH',
+        region: 'PENNSYLVANIA',
+        city: 'ALLENTOWN',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-3',
+        name: 'Highway Motor Lincoln Park',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'C12426',
+        zone: 'WEST',
+        region: 'MICHIGAN',
+        city: 'LINCOLN PARK',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-4',
+        name: 'Highway Motors Mesa',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'A12426',
+        zone: 'SOUTH',
+        region: 'ARIZONA',
+        city: 'MESA',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-5',
+        name: 'North Automotive Ballantyne',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'J12162',
+        zone: 'EAST',
+        region: 'NORTH CAROLINA',
+        city: 'BALLANTYNE',
         status: 'Published',
         platform: 'instagram'
       }
@@ -189,12 +233,12 @@ export const mockPosts: Post[] = [
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
     caption: 'We are thrilled to announce our new dealership partnership in Chicago! Read the full press release to see how we are expanding our coverage.',
     hashtags: ['#Partnership', '#Chicago', '#Expansion', '#B2B'],
-    outletsCount: 1,
+    outletsCount: 4,
     category: 'Corporate',
     postedBy: 'Editor',
     status: 'Pending',
     publishedCount: 0,
-    totalCount: 1,
+    totalCount: 4,
     outlets: [
       {
         id: 'o-editor-1',
@@ -204,6 +248,39 @@ export const mockPosts: Post[] = [
         zone: 'EAST',
         region: 'NORTH CAROLINA',
         city: 'BALLANTYNE',
+        status: 'Pending',
+        platform: 'linkedin'
+      },
+      {
+        id: 'o-editor-1-2',
+        name: 'Kin Automotive Allentown - C12382',
+        time: getRelativeDateString(1, '09:30 AM'),
+        code: 'C12382',
+        zone: 'NORTH',
+        region: 'PENNSYLVANIA',
+        city: 'ALLENTOWN',
+        status: 'Pending',
+        platform: 'linkedin'
+      },
+      {
+        id: 'o-editor-1-3',
+        name: 'Highway Motor Lincoln Park - C12426',
+        time: getRelativeDateString(1, '09:30 AM'),
+        code: 'C12426',
+        zone: 'WEST',
+        region: 'MICHIGAN',
+        city: 'LINCOLN PARK',
+        status: 'Pending',
+        platform: 'linkedin'
+      },
+      {
+        id: 'o-editor-1-4',
+        name: 'Vegas Motor Midtown - C12746',
+        time: getRelativeDateString(1, '09:30 AM'),
+        code: 'C12746',
+        zone: 'SOUTH',
+        region: 'NEVADA',
+        city: 'MIDTOWN',
         status: 'Pending',
         platform: 'linkedin'
       }

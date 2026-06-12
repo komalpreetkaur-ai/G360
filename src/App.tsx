@@ -54,6 +54,15 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Reset view to dashboard when user profile changes
+  useEffect(() => {
+    setCurrentView('dashboard');
+    setActiveTab('recent');
+    setSelectedPost(null);
+    setPostToEdit(null);
+  }, [userProfile]);
+
+
   const filteredPosts = posts.filter(post => {
     let match = true;
     

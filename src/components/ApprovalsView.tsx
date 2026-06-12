@@ -540,7 +540,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[580px] sm:w-[610px]"
+            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[820px]"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -551,7 +551,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             </div>
 
             {/* Right Side: Calendar View */}
-            <div className="p-5 flex flex-col bg-white flex-1 relative max-h-[85vh] md:max-h-[660px] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="p-5 flex flex-col bg-white flex-1 relative max-h-[85vh] md:max-h-[440px] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
@@ -605,12 +605,18 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     margin: 0;
                     font-family: inherit;
                   }
-                  /* Stack months vertically */
+                  /* Display months side by side on desktop, stacked on mobile */
                   .custom-calendar-wrapper .rdp-months {
                     display: flex;
                     flex-direction: column;
                     gap: 20px;
                     justify-content: flex-start;
+                  }
+                  @media (min-width: 768px) {
+                    .custom-calendar-wrapper .rdp-months {
+                      flex-direction: row;
+                      gap: 24px;
+                    }
                   }
                   .custom-calendar-wrapper .rdp-month {
                     display: flex;

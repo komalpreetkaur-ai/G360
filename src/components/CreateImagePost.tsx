@@ -1216,7 +1216,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
             }}
             className={`px-6 py-2.5 rounded-full text-[14px] font-medium transition-all flex items-center gap-2 cursor-pointer bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary-dark hover:shadow-lg active:scale-95`}
           >
-            {publishType === 'schedule' ? (
+            {userProfile === 'editor' ? (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                Send for Approval
+              </>
+            ) : publishType === 'schedule' ? (
               <>
                 <Clock className="w-4 h-4" />
                 Schedule Post

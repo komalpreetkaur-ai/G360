@@ -1371,33 +1371,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                             : 'border-border-default hover:border-border-emphasis'
                                         }`}
                                       >
-                                        {!showTagsBelow && selectedOutletNames.slice(0, 3).map((name) => (
-                                          <div 
-                                            key={name}
-                                            className="flex items-center gap-1.5 bg-slate-100 text-text-primary px-2.5 py-1 rounded-lg text-xs font-semibold select-none border border-slate-200"
-                                          >
-                                            <span className="truncate max-w-[200px]">{name}</span>
-                                            <button
-                                              type="button"
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                toggleOutletSelection(name);
-                                              }}
-                                              className="hover:bg-slate-200 rounded-full p-0.5 transition-colors text-text-tertiary hover:text-text-secondary focus:outline-none cursor-pointer"
-                                            >
-                                              <X className="w-3 h-3" />
-                                            </button>
-                                          </div>
-                                        ))}
-
                                         <input
                                           type="text"
                                           placeholder={
                                             selectedOutletNames.length === 0 
                                               ? "Select Outlets" 
-                                              : (showTagsBelow 
-                                                  ? (isSelectAllSelected ? "All Outlets" : `${selectedOutletNames.length} Outlets Selected`) 
-                                                  : "")
+                                              : (isSelectAllSelected ? "All Outlets" : `${selectedOutletNames.length} Outlets Selected`)
                                           }
                                           value={outletSearchQuery}
                                           onChange={e => setOutletSearchQuery(e.target.value)}
@@ -1488,7 +1467,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                     </div>
 
                                     {/* Selected tags below input when Select All is active */}
-                                    {showTagsBelow && (
+                                    {selectedOutletNames.length > 0 && (
                                       <div className="mt-2.5 flex flex-wrap gap-2 bg-slate-50/50 p-2.5 rounded-xl border border-slate-100/80 animate-fade-in">
                                         {selectedOutletNames.slice(0, 3).map((name) => (
                                           <div 

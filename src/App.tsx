@@ -393,7 +393,10 @@ export default function App() {
                     <p className="text-[13px] text-text-secondary mb-6 max-w-sm">
                       You haven't created any posts. Why not start now and engage your audience?
                     </p>
-                    <button className="h-10 px-8 bg-primary text-white text-[14px] font-medium rounded-full hover:brightness-110 active:scale-[0.97] transition-all shadow-sm">
+                    <button 
+                      onClick={() => setCurrentView('create-image-post')}
+                      className="h-10 px-8 bg-primary text-white text-[14px] font-medium rounded-full hover:brightness-110 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
+                    >
                       Create First Post
                     </button>
                   </div>

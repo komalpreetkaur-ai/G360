@@ -471,9 +471,10 @@ interface CreateImagePostProps {
   onSaveDraft?: (draft: Post) => void;
   onPublish?: (post: Post) => void;
   userProfile?: 'publisher' | 'editor' | 'superadmin';
+  postToEdit?: Post | null;
 }
 
-export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 'publisher' }: CreateImagePostProps) {
+export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 'publisher', postToEdit }: CreateImagePostProps) {
   // Accordion Stepper state — multi-collapsible (any step can be open/closed independently)
   const [expandedSteps, setExpandedSteps] = useState<number[]>([1]);
   const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]);
@@ -688,6 +689,54 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [selectedOutletsModalOpen, setSelectedOutletsModalOpen] = useState(false);
   const [showTagsBelow, setShowTagsBelow] = useState(false);
   const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    if (postToEdit) {
+      setSelectedPlatforms([postToEdit.platform]);
+      setSelectedOutletNames(postToEdit.outlets.map(o => o.name));
+      
+      const typeMap: Record<string, string> = {
+        'IMAGE': 'Image',
+        'CAROUSEL': 'Carousel',
+        'VIDEO': 'Video',
+        'REEL': 'Reel',
+        'STORY': 'Story',
+        'COVER_IMAGE': 'Cover Image'
+      };
+      setPostType(typeMap[postToEdit.type] || 'Image');
+      setTitle(postToEdit.accountName);
+      setSelectedAccount(postToEdit.accountName);
+      setCaption(postToEdit.caption + (postToEdit.hashtags.length > 0 ? ' ' + postToEdit.hashtags.map(h => h.startsWith('#') ? h : '#' + h).join(' ') : ''));
+      setCategory(postToEdit.category);
+      
+      if (postToEdit.type === 'CAROUSEL') {
+        setUploadedImages(postToEdit.images || [postToEdit.image]);
+      } else if (postToEdit.type === 'IMAGE' || postToEdit.type === 'STORY' || postToEdit.type === 'COVER_IMAGE') {
+        setUploadedImages([postToEdit.image]);
+      } else if (postToEdit.type === 'VIDEO' || postToEdit.type === 'REEL') {
+        setUploadedVideo(postToEdit.image);
+      }
+      
+      setPublishType(postToEdit.status === 'Published' ? 'publish-now' : 'schedule');
+      
+      try {
+        const d = new Date(postToEdit.date);
+        if (!isNaN(d.getTime())) {
+          const tzoffset = d.getTimezoneOffset() * 60000;
+          const localTime = new Date(d.getTime() - tzoffset).toISOString().slice(0, 16);
+          setScheduleTime(localTime);
+        } else {
+          setScheduleTime(new Date().toISOString().slice(0, 16));
+        }
+      } catch (e) {
+        setScheduleTime(new Date().toISOString().slice(0, 16));
+      }
+      
+      if (postToEdit.outlets.length > 1) {
+        setShowTagsBelow(true);
+      }
+    }
+  }, [postToEdit]);
 
   const PLACEHOLDERS = [
     { label: 'TRADE_NAME', value: '{{TRADE_NAME}}' },
@@ -1038,7 +1087,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
 
   const handleSaveDraft = () => {
     const draftPost: Post = {
-      id: `draft-${Date.now()}`,
+      id: postToEdit ? postToEdit.id : `draft-${Date.now()}`,
       accountName: selectedAccount || 'Draft Account',
       date: new Date().toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
       type: (postType.toUpperCase().replace(' ', '_') as Post['type']) || 'IMAGE',
@@ -1080,7 +1129,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[20px] font-semibold tracking-tight text-text-primary leading-none">Create Content</h1>
+            <h1 className="text-[20px] font-semibold tracking-tight text-text-primary leading-none">
+              {postToEdit ? 'Edit Content' : 'Create Content'}
+            </h1>
             <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>
           </div>
         </div>
@@ -1106,7 +1157,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
               setFormErrors(errs);
               if (Object.keys(errs).length === 0) {
                 const newPost: Post = {
-                  id: `post-${Date.now()}`,
+                  id: postToEdit ? postToEdit.id : `post-${Date.now()}`,
                   accountName: selectedAccount || 'Default Account',
                   date: publishType === 'schedule' 
                     ? new Date(scheduleTime).toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
@@ -1140,9 +1191,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                 if (onPublish) {
                   onPublish(newPost);
                 }
-                const successMsg = userProfile === 'editor' 
-                  ? 'Post submitted for publisher approval!'
-                  : (publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!');
+                const successMsg = postToEdit
+                  ? (userProfile === 'editor' ? 'Post updated and submitted for approval!' : 'Post updated successfully!')
+                  : (userProfile === 'editor' 
+                      ? 'Post submitted for publisher approval!'
+                      : (publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!'));
                 setToast({ message: successMsg, type: 'success' });
                 setTimeout(() => {
                   onBack();

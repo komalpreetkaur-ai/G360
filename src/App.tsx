@@ -12,7 +12,6 @@ import { ApprovalsView } from './components/ApprovalsView';
 import { CalendarView } from './components/CalendarView';
 import { AccountsView } from './components/AccountsView';
 import { ActivityLogView } from './components/ActivityLogView';
-import { EditPostModal } from './components/EditPostModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { DuplicateConfirmModal } from './components/DuplicateConfirmModal';
 import { RejectReasonModal } from './components/RejectReasonModal';
@@ -36,7 +35,6 @@ export default function App() {
 
   // Modal & Toast States
   const [postToEdit, setPostToEdit] = useState<Post | null>(null);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [postToDuplicate, setPostToDuplicate] = useState<Post | null>(null);
@@ -127,18 +125,7 @@ export default function App() {
   // Action Handlers
   const handleEditPost = (post: Post) => {
     setPostToEdit(post);
-    setIsEditModalOpen(true);
-  };
-
-  const handleSaveEdit = (updatedPost: Post) => {
-    // When a post is edited, clear its duplicate status
-    const savedPost = { ...updatedPost, isClone: false };
-    
-    setPosts(prev => prev.map(p => p.id === savedPost.id ? savedPost : p));
-    if (selectedPost && selectedPost.id === savedPost.id) {
-      setSelectedPost(savedPost);
-    }
-    setToast({ message: 'Post updated successfully', type: 'success' });
+    setCurrentView('create-image-post');
   };
 
   const handleUpdatePost = (updatedPost: Post) => {
@@ -258,15 +245,34 @@ export default function App() {
   };
 
   const handlePublishPost = (newPost: Post) => {
-    setPosts(prev => [newPost, ...prev]);
+    // When a post is edited, clear its duplicate status
+    const savedPost = { ...newPost, isClone: false };
+    setPosts(prev => {
+      const exists = prev.some(p => p.id === savedPost.id);
+      if (exists) {
+        return prev.map(p => p.id === savedPost.id ? savedPost : p);
+      }
+      return [savedPost, ...prev];
+    });
+    if (selectedPost && selectedPost.id === savedPost.id) {
+      setSelectedPost(savedPost);
+    }
   };
 
   // Draft handling
   const draftsCount = posts.filter(p => p.status === 'Draft').length;
 
   const handleSaveDraft = (draft: import('./types').Post) => {
-    setPosts(prev => [draft, ...prev]);
-    setToast({ message: 'Draft saved to your dashboard!', type: 'success' });
+    setPosts(prev => {
+      const exists = prev.some(p => p.id === draft.id);
+      if (exists) {
+        return prev.map(p => p.id === draft.id ? draft : p);
+      }
+      return [draft, ...prev];
+    });
+    if (selectedPost && selectedPost.id === draft.id) {
+      setSelectedPost(draft);
+    }
   };
 
   const mainScale = selectedPost ? 0.98 : 1;
@@ -294,10 +300,14 @@ export default function App() {
         
         {currentView === 'create-image-post' ? (
           <CreateImagePost 
-            onBack={() => setCurrentView('dashboard')} 
+            onBack={() => {
+              setCurrentView('dashboard');
+              setPostToEdit(null);
+            }} 
             onSaveDraft={handleSaveDraft} 
             onPublish={handlePublishPost}
             userProfile={userProfile}
+            postToEdit={postToEdit}
           />
         ) : activeTab === 'approvals' ? (
           <ApprovalsView onCreatePost={setCurrentView} />
@@ -392,16 +402,7 @@ export default function App() {
         currentUserRole={userProfile}
       />
 
-      {/* Edit Modal */}
-      <EditPostModal
-        post={postToEdit}
-        isOpen={isEditModalOpen}
-        onClose={() => {
-          setIsEditModalOpen(false);
-          setPostToEdit(null);
-        }}
-        onSave={handleSaveEdit}
-      />
+
 
       {/* Delete Confirmation Modal */}
       <DeleteConfirmModal

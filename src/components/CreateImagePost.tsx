@@ -469,9 +469,11 @@ const OUTLETS_LIST: OutletItem[] = [
 interface CreateImagePostProps {
   onBack: () => void;
   onSaveDraft?: (draft: Post) => void;
+  onPublish?: (post: Post) => void;
+  userProfile?: 'publisher' | 'editor' | 'superadmin';
 }
 
-export function CreateImagePost({ onBack, onSaveDraft }: CreateImagePostProps) {
+export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 'publisher' }: CreateImagePostProps) {
   // Accordion Stepper state — multi-collapsible (any step can be open/closed independently)
   const [expandedSteps, setExpandedSteps] = useState<number[]>([1]);
   const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]);
@@ -1047,7 +1049,7 @@ export function CreateImagePost({ onBack, onSaveDraft }: CreateImagePostProps) {
       hashtags: caption.match(/(?:^|\s)(#[a-zA-Z0-9_]+)/g)?.map(h => h.trim()) || [],
       outletsCount: selectedOutletNames.length,
       category: category || 'Uncategorised',
-      postedBy: 'Super Admin',
+      postedBy: userProfile === 'editor' ? 'Editor' : 'Super Admin',
       status: 'Draft',
       publishedCount: 0,
       totalCount: selectedOutletNames.length,
@@ -1103,7 +1105,45 @@ export function CreateImagePost({ onBack, onSaveDraft }: CreateImagePostProps) {
               const errs = validateForm();
               setFormErrors(errs);
               if (Object.keys(errs).length === 0) {
-                setToast({ message: publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!', type: 'success' });
+                const newPost: Post = {
+                  id: `post-${Date.now()}`,
+                  accountName: selectedAccount || 'Default Account',
+                  date: publishType === 'schedule' 
+                    ? new Date(scheduleTime).toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+                    : new Date().toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
+                  type: (postType.toUpperCase().replace(' ', '_') as Post['type']) || 'IMAGE',
+                  platform: (selectedPlatforms[0] as Post['platform']) || 'facebook',
+                  image: uploadedImages[0] || 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800',
+                  images: uploadedImages.length > 1 ? uploadedImages : undefined,
+                  caption: caption || '',
+                  hashtags: caption.match(/(?:^|\s)(#[a-zA-Z0-9_]+)/g)?.map(h => h.trim()) || [],
+                  outletsCount: selectedOutletNames.length || 1,
+                  category: category || 'General',
+                  postedBy: userProfile === 'editor' ? 'Editor' : userProfile === 'publisher' ? 'Publisher' : 'Super Admin',
+                  status: userProfile === 'editor' ? 'Pending' : (publishType === 'schedule' ? 'Pending' : 'Published'),
+                  publishedCount: userProfile === 'editor' ? 0 : (publishType === 'schedule' ? 0 : (selectedOutletNames.length || 1)),
+                  totalCount: selectedOutletNames.length || 1,
+                  outlets: selectedOutletNames.map((name, idx) => ({
+                    id: `o-new-${idx}-${Date.now()}`,
+                    name,
+                    time: publishType === 'schedule' 
+                      ? new Date(scheduleTime).toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })
+                      : new Date().toLocaleString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
+                    code: `C${Math.floor(10000 + Math.random() * 90000)}`,
+                    zone: 'NORTH',
+                    region: 'PENNSYLVANIA',
+                    city: 'ALLENTOWN',
+                    status: userProfile === 'editor' ? 'Pending' : (publishType === 'schedule' ? 'Pending' : 'Published'),
+                    platform: (selectedPlatforms[0] as Post['platform']) || 'facebook'
+                  }))
+                };
+                if (onPublish) {
+                  onPublish(newPost);
+                }
+                const successMsg = userProfile === 'editor' 
+                  ? 'Post submitted for publisher approval!'
+                  : (publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!');
+                setToast({ message: successMsg, type: 'success' });
                 setTimeout(() => {
                   onBack();
                 }, 1500);

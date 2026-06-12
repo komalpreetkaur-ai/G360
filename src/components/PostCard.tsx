@@ -8,10 +8,13 @@ interface PostCardProps {
   onEdit?: (post: Post) => void;
   onDuplicate?: (post: Post) => void;
   onDelete?: (post: Post) => void;
+  onApprove?: (post: Post) => void;
+  onReject?: (post: Post) => void;
+  currentUserRole?: string;
   key?: React.Key;
 }
 
-export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete }: PostCardProps) {
+export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onApprove, onReject, currentUserRole }: PostCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
 
@@ -68,6 +71,10 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete }: PostC
     ? 'border-dashed border-sky-400 bg-sky-50/15 shadow-sm hover:border-primary'
     : post.status === 'Draft'
     ? 'border-dashed border-amber-300 bg-amber-50/20 shadow-sm hover:border-amber-400'
+    : post.status === 'Rejected'
+    ? 'border-red-200 bg-red-50/5 shadow-sm hover:border-red-400'
+    : post.postedBy === 'Editor' && post.status === 'Pending'
+    ? 'border-amber-250 bg-amber-50/5 shadow-sm hover:border-amber-400'
     : 'border-border-default bg-white shadow-sm hover:border-primary';
 
   return (
@@ -105,6 +112,18 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete }: PostC
           <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-[6px] bg-amber-100/95 backdrop-blur-sm text-amber-700 border border-amber-200 text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1">
             <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
             Draft
+          </div>
+        )}
+        {post.postedBy === 'Editor' && post.status === 'Pending' && (
+          <div className="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-[6px] bg-amber-500/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1.5 border border-amber-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            Pending Approval
+          </div>
+        )}
+        {post.status === 'Rejected' && (
+          <div className="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-[6px] bg-red-600/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1.5 border border-red-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            Rejected
           </div>
         )}
         {imageError ? (
@@ -206,6 +225,12 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete }: PostC
         <p className="text-[12px] leading-relaxed text-text-secondary line-clamp-2">
           {post.caption}
         </p>
+        {post.status === 'Rejected' && post.rejectionReason && (
+          <div className="bg-red-50/80 border border-red-100/80 rounded-xl p-2.5 text-[11px] text-red-800 italic leading-relaxed select-none">
+            <span className="font-bold not-italic text-red-700 block text-[9.5px] uppercase tracking-wider mb-0.5">Rejection Reason</span>
+            "{post.rejectionReason}"
+          </div>
+        )}
         <div className="flex gap-2">
           <div className="flex items-center gap-1.5 rounded-[6px] border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
             <Send className="w-3.5 h-3.5" />
@@ -226,25 +251,62 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete }: PostC
         </div>
         
         <div className="flex items-center">
-          {post.status === 'Published' && (
-            <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
-              Published ({post.publishedCount}/{post.totalCount})
+          {post.postedBy === 'Editor' && post.status === 'Pending' && currentUserRole === 'publisher' ? (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onApprove?.(post);
+                }}
+                className="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 border border-emerald-200 text-[10px] font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+              >
+                Approve
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onReject?.(post);
+                }}
+                className="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 text-[10px] font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+              >
+                Reject
+              </button>
             </div>
-          )}
-          {post.status === 'Pending' && (
-            <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
-              Pending ({post.totalCount})
-            </div>
-          )}
-          {post.status === 'Failed' && (
-            <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-medium text-on-error-container flex items-center gap-1.5">
-              Failed ({post.totalCount})
-            </div>
-          )}
-          {post.status === 'Draft' && (
-            <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 flex items-center gap-1.5">
-              Draft — unsaved
-            </div>
+          ) : (
+            <>
+              {post.status === 'Published' && (
+                <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
+                  Published ({post.publishedCount}/{post.totalCount})
+                </div>
+              )}
+              {post.postedBy === 'Editor' && post.status === 'Pending' && (
+                <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                  Pending Approval ({post.totalCount})
+                </div>
+              )}
+              {!(post.postedBy === 'Editor') && post.status === 'Pending' && (
+                <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                  Pending ({post.totalCount})
+                </div>
+              )}
+              {post.status === 'Failed' && (
+                <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-medium text-on-error-container flex items-center gap-1.5">
+                  Failed ({post.totalCount})
+                </div>
+              )}
+              {post.status === 'Draft' && (
+                <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 flex items-center gap-1.5">
+                  Draft — unsaved
+                </div>
+              )}
+              {post.status === 'Rejected' && (
+                <div className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 flex items-center gap-1.5 border border-slate-200/50">
+                  Rejected ({post.totalCount})
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

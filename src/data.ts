@@ -179,5 +179,64 @@ export const mockPosts: Post[] = [
     publishedCount: 1,
     totalCount: 1,
     outlets: []
+  },
+  {
+    id: 'editor-pending-1',
+    accountName: 'Socionix Corporate',
+    date: getRelativeDateString(1, '09:30 AM'),
+    type: 'IMAGE',
+    platform: 'linkedin',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
+    caption: 'We are thrilled to announce our new dealership partnership in Chicago! Read the full press release to see how we are expanding our coverage.',
+    hashtags: ['#Partnership', '#Chicago', '#Expansion', '#B2B'],
+    outletsCount: 1,
+    category: 'Corporate',
+    postedBy: 'Editor',
+    status: 'Pending',
+    publishedCount: 0,
+    totalCount: 1,
+    outlets: [
+      {
+        id: 'o-editor-1',
+        name: 'North Automotive Ballantyne - J12162',
+        time: getRelativeDateString(1, '09:30 AM'),
+        code: 'J12162',
+        zone: 'EAST',
+        region: 'NORTH CAROLINA',
+        city: 'BALLANTYNE',
+        status: 'Pending',
+        platform: 'linkedin'
+      }
+    ]
+  },
+  {
+    id: 'editor-rejected-1',
+    accountName: 'Socionix Wynwood',
+    date: getRelativeDateString(2, '11:15 AM'),
+    type: 'IMAGE',
+    platform: 'instagram',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800',
+    caption: 'Summer is finally here! Drive in style with our newly arrived sports package for premium models.',
+    hashtags: ['#SummerDrive', '#SportsPackage', '#PremiumCars'],
+    outletsCount: 1,
+    category: 'Brands',
+    postedBy: 'Editor',
+    status: 'Rejected',
+    rejectionReason: 'The text copy is missing the pricing details and active promo codes for the summer launch.',
+    publishedCount: 0,
+    totalCount: 1,
+    outlets: [
+      {
+        id: 'o-editor-2',
+        name: 'Kin Automotive Allentown - C12382',
+        time: getRelativeDateString(2, '11:15 AM'),
+        code: 'C12382',
+        zone: 'SOUTH',
+        region: 'PENNSYLVANIA',
+        city: 'ALLENTOWN',
+        status: 'Rejected',
+        platform: 'instagram'
+      }
+    ]
   }
 ];

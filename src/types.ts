@@ -1,4 +1,4 @@
-export type PostStatus = 'Published' | 'Pending' | 'Failed' | 'Draft';
+export type PostStatus = 'Published' | 'Pending' | 'Failed' | 'Draft' | 'Rejected';
 export type PostType = 'CAROUSEL' | 'IMAGE' | 'VIDEO' | 'REEL' | 'STORY' | 'COVER_IMAGE';
 export type Platform = 'instagram' | 'facebook' | 'twitter' | 'linkedin';
 
@@ -32,4 +32,5 @@ export interface Post {
   totalCount: number;
   outlets: OutletDetail[];
   isClone?: boolean; // Flag to indicate if this is an unedited duplicate
+  rejectionReason?: string; // Reason why the post was rejected
 }

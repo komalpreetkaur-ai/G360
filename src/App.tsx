@@ -15,6 +15,7 @@ import { ActivityLogView } from './components/ActivityLogView';
 import { EditPostModal } from './components/EditPostModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { DuplicateConfirmModal } from './components/DuplicateConfirmModal';
+import { RejectReasonModal } from './components/RejectReasonModal';
 import { Toast } from './components/Toast';
 import { mockPosts } from './data';
 import { Post } from './types';
@@ -41,6 +42,11 @@ export default function App() {
   const [postToDuplicate, setPostToDuplicate] = useState<Post | null>(null);
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
+
+  // Rejection Modal States
+  const [postForRejection, setPostForRejection] = useState<Post | null>(null);
+  const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
+  const [rejectionReasonText, setRejectionReasonText] = useState('');
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -181,6 +187,69 @@ export default function App() {
     setIsDeleteModalOpen(false);
   };
 
+  const handleApprovePost = (postToApprove: Post) => {
+    setPosts(prev => prev.map(p => {
+      if (p.id === postToApprove.id) {
+        return {
+          ...p,
+          status: 'Published',
+          publishedCount: p.totalCount,
+          outlets: p.outlets.map(o => ({ ...o, status: 'Published' }))
+        };
+      }
+      return p;
+    }));
+    
+    if (selectedPost && selectedPost.id === postToApprove.id) {
+      setSelectedPost({
+        ...selectedPost,
+        status: 'Published',
+        publishedCount: selectedPost.totalCount,
+        outlets: selectedPost.outlets.map(o => ({ ...o, status: 'Published' }))
+      });
+    }
+    
+    setToast({ message: 'Post approved and published successfully!', type: 'success' });
+  };
+
+  const handleRejectPostClick = (postToReject: Post) => {
+    setPostForRejection(postToReject);
+    setIsRejectModalOpen(true);
+  };
+
+  const handleConfirmReject = (reason: string) => {
+    if (!postForRejection) return;
+    
+    setPosts(prev => prev.map(p => {
+      if (p.id === postForRejection.id) {
+        return {
+          ...p,
+          status: 'Rejected',
+          rejectionReason: reason,
+          outlets: p.outlets.map(o => ({ ...o, status: 'Rejected' }))
+        };
+      }
+      return p;
+    }));
+    
+    if (selectedPost && selectedPost.id === postForRejection.id) {
+      setSelectedPost({
+        ...selectedPost,
+        status: 'Rejected',
+        rejectionReason: reason,
+        outlets: selectedPost.outlets.map(o => ({ ...o, status: 'Rejected' }))
+      });
+    }
+    
+    setToast({ message: 'Post rejected successfully', type: 'info' });
+    setPostForRejection(null);
+    setIsRejectModalOpen(false);
+  };
+
+  const handlePublishPost = (newPost: Post) => {
+    setPosts(prev => [newPost, ...prev]);
+  };
+
   // Draft handling
   const draftsCount = posts.filter(p => p.status === 'Draft').length;
 
@@ -213,7 +282,12 @@ export default function App() {
         )}
         
         {currentView === 'create-image-post' ? (
-          <CreateImagePost onBack={() => setCurrentView('dashboard')} onSaveDraft={handleSaveDraft} />
+          <CreateImagePost 
+            onBack={() => setCurrentView('dashboard')} 
+            onSaveDraft={handleSaveDraft} 
+            onPublish={handlePublishPost}
+            userProfile={userProfile}
+          />
         ) : activeTab === 'approvals' ? (
           <ApprovalsView onCreatePost={setCurrentView} />
         ) : activeTab === 'calendar' ? (
@@ -268,6 +342,9 @@ export default function App() {
                         onEdit={handleEditPost}
                         onDuplicate={handleDuplicatePost}
                         onDelete={handleDeletePostClick}
+                        onApprove={handleApprovePost}
+                        onReject={handleRejectPostClick}
+                        currentUserRole={userProfile}
                       />
                     ))}
                   </div>
@@ -298,6 +375,9 @@ export default function App() {
         onEdit={handleEditPost}
         onDuplicate={handleDuplicatePost}
         onDelete={handleDeletePostClick}
+        onApprove={handleApprovePost}
+        onReject={handleRejectPostClick}
+        currentUserRole={userProfile}
       />
 
       {/* Edit Modal */}
@@ -331,6 +411,17 @@ export default function App() {
           setPostToDuplicate(null);
         }}
         onConfirm={handleConfirmDuplicate}
+      />
+
+      {/* Reject Reason Modal */}
+      <RejectReasonModal
+        post={postForRejection}
+        isOpen={isRejectModalOpen}
+        onClose={() => {
+          setIsRejectModalOpen(false);
+          setPostForRejection(null);
+        }}
+        onConfirm={handleConfirmReject}
       />
 
       {/* Toast Notifications */}

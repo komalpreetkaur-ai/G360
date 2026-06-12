@@ -14,9 +14,12 @@ interface DetailPanelProps {
   onEdit?: (post: Post) => void;
   onDuplicate?: (post: Post) => void;
   onDelete?: (post: Post) => void;
+  onApprove?: (post: Post) => void;
+  onReject?: (post: Post) => void;
+  currentUserRole?: string;
 }
 
-export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDelete }: DetailPanelProps) {
+export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDelete, onApprove, onReject, currentUserRole }: DetailPanelProps) {
   const [imageError, setImageError] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -125,7 +128,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-warning/15 bg-warning-container text-on-warning-container leading-none whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-warning" />
-            Pending
+            {post.postedBy === 'Editor' ? 'Pending Approval' : 'Pending'}
+          </span>
+        );
+      case 'Rejected':
+        return (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-slate-300 bg-slate-100 text-slate-700 leading-none whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+            Rejected
           </span>
         );
       default:
@@ -443,6 +453,13 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 </div>
               </div>
 
+              {post.status === 'Rejected' && post.rejectionReason && (
+                <div className="bg-red-50 border border-red-200/80 rounded-2xl p-4 mb-6 shadow-xs select-none">
+                  <span className="text-[11.5px] font-extrabold text-red-700 block mb-1 uppercase tracking-wider">Rejection Reason from Publisher</span>
+                  <p className="text-[13px] text-red-800 italic font-medium leading-relaxed">"{post.rejectionReason}"</p>
+                </div>
+              )}
+
               {/* Dynamic Post Preview mockup */}
               {renderPostPreview()}
 
@@ -659,21 +676,45 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
             {/* Sticky Action Bar */}
             <div className="absolute bottom-0 flex h-[72px] w-full items-center gap-3 border-t border-border-default bg-white px-6 py-3 z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.03)] select-none">
-              <button 
-                onClick={() => onEdit?.(post)}
-                className="flex-1 flex items-center justify-center gap-2 rounded-full border border-border-default h-10 text-[13px] font-medium text-primary hover:bg-primary/5 transition-colors cursor-pointer"
-              >
-                Edit post
-              </button>
-              <button 
-                onClick={() => onDuplicate?.(post)}
-                className="flex items-center justify-center rounded-full border border-border-default h-10 px-4 text-[13px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
-              >
-                Duplicate
-              </button>
+              {post.postedBy === 'Editor' && post.status === 'Pending' && currentUserRole === 'publisher' ? (
+                <>
+                  <button 
+                    onClick={() => {
+                      onApprove?.(post);
+                      onClose();
+                    }}
+                    className="flex-1 flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white h-10 text-[13.5px] font-bold transition-all cursor-pointer shadow-sm active:scale-95 animate-fade-in"
+                  >
+                    Approve Post
+                  </button>
+                  <button 
+                    onClick={() => {
+                      onReject?.(post);
+                    }}
+                    className="flex-1 flex items-center justify-center gap-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white h-10 text-[13.5px] font-bold transition-all cursor-pointer shadow-sm active:scale-95 animate-fade-in"
+                  >
+                    Reject Post
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button 
+                    onClick={() => onEdit?.(post)}
+                    className="flex-1 flex items-center justify-center gap-2 rounded-full border border-border-default h-10 text-[13px] font-medium text-primary hover:bg-primary/5 transition-colors cursor-pointer"
+                  >
+                    Edit post
+                  </button>
+                  <button 
+                    onClick={() => onDuplicate?.(post)}
+                    className="flex items-center justify-center rounded-full border border-border-default h-10 px-4 text-[13px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+                  >
+                    Duplicate
+                  </button>
+                </>
+              )}
               <button 
                 onClick={() => onDelete?.(post)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-text-secondary hover:text-red-600 hover:bg-red-50 transition-all cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-text-secondary hover:text-red-600 hover:bg-red-50 transition-all cursor-pointer shrink-0"
                 title="Delete post"
               >
                 <Trash2 className="w-5 h-5" />

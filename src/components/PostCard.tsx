@@ -79,7 +79,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
   return (
     <div 
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[360px] ${cardBorderClass}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[380px] ${cardBorderClass}`}
       onClick={onClick}
       tabIndex={0}
       role="button"

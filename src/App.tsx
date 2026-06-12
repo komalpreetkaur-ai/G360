@@ -141,6 +141,17 @@ export default function App() {
     setToast({ message: 'Post updated successfully', type: 'success' });
   };
 
+  const handleUpdatePost = (updatedPost: Post) => {
+    const outletsCountBefore = selectedPost?.outlets.length ?? 0;
+    setPosts(prev => prev.map(p => p.id === updatedPost.id ? updatedPost : p));
+    if (selectedPost && selectedPost.id === updatedPost.id) {
+      setSelectedPost(updatedPost);
+      if (updatedPost.outlets.length < outletsCountBefore) {
+        setToast({ message: 'Outlet deleted from post successfully', type: 'success' });
+      }
+    }
+  };
+
   const handleDuplicatePost = (post: Post) => {
     setPostToDuplicate(post);
     setIsDuplicateModalOpen(true);
@@ -377,6 +388,7 @@ export default function App() {
         onDelete={handleDeletePostClick}
         onApprove={handleApprovePost}
         onReject={handleRejectPostClick}
+        onUpdatePost={handleUpdatePost}
         currentUserRole={userProfile}
       />
 

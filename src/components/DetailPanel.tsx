@@ -16,10 +16,11 @@ interface DetailPanelProps {
   onDelete?: (post: Post) => void;
   onApprove?: (post: Post) => void;
   onReject?: (post: Post) => void;
+  onUpdatePost?: (post: Post) => void;
   currentUserRole?: string;
 }
 
-export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDelete, onApprove, onReject, currentUserRole }: DetailPanelProps) {
+export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDelete, onApprove, onReject, onUpdatePost, currentUserRole }: DetailPanelProps) {
   const [imageError, setImageError] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -41,6 +42,19 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     setFilterCity('');
     setFilterStatus('');
   }, [post?.id, post?.image]);
+
+  const handleDeleteOutlet = (outletId: string) => {
+    if (!post) return;
+    const updatedOutlets = post.outlets.filter(o => o.id !== outletId);
+    const updatedPost: Post = {
+      ...post,
+      outlets: updatedOutlets,
+      outletsCount: updatedOutlets.length,
+      totalCount: updatedOutlets.length,
+      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
+    };
+    onUpdatePost?.(updatedPost);
+  };
 
   if (!post) return null;
 
@@ -619,7 +633,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 {/* Outlet Horizontal Scrolling Table */}
                  <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[12.5px] border-collapse min-w-[660px] select-none">
+                    <table className="w-full text-left text-[12.5px] border-collapse min-w-[720px] select-none">
                       <thead className="bg-bg-surface-secondary select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
                           <th className="px-4 py-3">Outlet Name</th>
@@ -630,6 +644,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-4 py-3">City</th>
                           <th className="px-4 py-3">Status</th>
                           <th className="px-4 py-3 text-right">Platform</th>
+                          <th className="px-4 py-3 text-center w-12">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white">
@@ -650,11 +665,24 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             <td className="px-4 py-3 text-right">
                               <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
                             </td>
+                            <td className="px-4 py-3 text-center">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleDeleteOutlet(outlet.id);
+                                }}
+                                className="p-1.5 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
+                                title="Delete outlet"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </td>
                           </tr>
                         ))}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={8} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={9} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

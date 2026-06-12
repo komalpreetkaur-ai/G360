@@ -24,7 +24,7 @@ export function StatsStrip({ posts }: StatsStripProps) {
         </div>
         <div className="flex items-baseline gap-2">
           <span className="text-[32px] font-bold text-text-primary leading-none tracking-tight">{total}</span>
-          <span className="text-[12px] font-medium text-primary bg-primary-container px-2 py-0.5 rounded-full">+100%</span>
+          <span className="text-[12px] font-medium text-primary bg-white/60 px-2 py-0.5 rounded-full">All posts</span>
         </div>
       </div>
       

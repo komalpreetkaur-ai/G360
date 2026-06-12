@@ -1653,7 +1653,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.category;
                                   return copy;
                                 });
-                                openStep(2);
+                                setExpandedSteps(prev => [...prev.filter(x => x !== 1), 2]);
                               } else {
                                 const firstErr = Object.values(step1Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -1661,7 +1661,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                             }}
                             className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
-                            Continue to Media
+                            Next
                             <ChevronRight className="w-4 h-4" />
                           </button>
                         </div>
@@ -1935,7 +1935,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Continue Button */}
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => openStep(1)}
+                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 2), 1])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Channels
@@ -1950,7 +1950,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.media;
                                   return copy;
                                 });
-                                openStep(3);
+                                setExpandedSteps(prev => [...prev.filter(x => x !== 2), 3]);
                               } else {
                                 const firstErr = Object.values(step2Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -1958,7 +1958,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                             }}
                             className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
-                            Continue to Content
+                            Next
                             <ChevronRight className="w-4 h-4" />
                           </button>
                         </div>
@@ -2141,7 +2141,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Continue Button */}
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => openStep(2)}
+                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 3), 2])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Media
@@ -2157,7 +2157,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.caption;
                                   return copy;
                                 });
-                                openStep(4);
+                                setExpandedSteps(prev => [...prev.filter(x => x !== 3), 4]);
                               } else {
                                 const firstErr = Object.values(step3Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -2165,7 +2165,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                             }}
                             className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
-                            Continue to Schedule
+                            Next
                             <ChevronRight className="w-4 h-4" />
                           </button>
                         </div>
@@ -2327,7 +2327,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Back Button */}
                         <div className="flex justify-start pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => openStep(3)}
+                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 4), 3])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Content

@@ -79,7 +79,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
   return (
     <div 
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer ${cardBorderClass}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[360px] ${cardBorderClass}`}
       onClick={onClick}
       tabIndex={0}
       role="button"
@@ -225,12 +225,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
         <p className="text-[12px] leading-relaxed text-text-secondary line-clamp-2">
           {post.caption}
         </p>
-        {post.status === 'Rejected' && post.rejectionReason && (
-          <div className="bg-red-50/80 border border-red-100/80 rounded-xl p-2.5 text-[11px] text-red-800 italic leading-relaxed select-none">
-            <span className="font-bold not-italic text-red-700 block text-[9.5px] uppercase tracking-wider mb-0.5">Rejection Reason</span>
-            "{post.rejectionReason}"
-          </div>
-        )}
+
         <div className="flex gap-2">
           <div className="flex items-center gap-1.5 rounded-[6px] border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
             <Send className="w-3.5 h-3.5" />

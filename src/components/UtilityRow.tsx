@@ -173,7 +173,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             </div>
 
             {/* Right Side: Calendar View */}
-            <div className="p-5 flex flex-col bg-white flex-1 relative max-h-[85vh] md:max-h-[440px] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="p-5 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
@@ -517,7 +517,7 @@ export function UtilityRow({
   };
 
   return (
-    <div className="flex items-center justify-between bg-white px-8 py-3 border-b border-border-default shrink-0">
+    <div className="flex items-center justify-between bg-white px-8 py-3 border-b border-border-default shrink-0 relative z-30">
       <div className="flex items-center gap-3">
         <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mr-2 select-none">
           Filters

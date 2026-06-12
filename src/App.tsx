@@ -424,7 +424,7 @@ export default function App() {
       {/* Edit Post Modal (rendering CreateImagePost inside a modal container) */}
       <AnimatePresence>
         {postToEdit && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -440,7 +440,7 @@ export default function App() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', duration: 0.4 }}
-              className="relative bg-white rounded-[24px] shadow-2xl max-w-6xl w-full overflow-hidden border border-border-default h-[90vh] flex flex-col z-10"
+              className="relative bg-white rounded-[24px] shadow-2xl max-w-[94%] xl:max-w-7xl w-full overflow-hidden border border-border-default h-[95vh] flex flex-col z-10"
             >
               <CreateImagePost 
                 onBack={() => setPostToEdit(null)} 

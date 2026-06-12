@@ -125,7 +125,6 @@ export default function App() {
   // Action Handlers
   const handleEditPost = (post: Post) => {
     setPostToEdit(post);
-    setCurrentView('create-image-post');
   };
 
   const handleUpdatePost = (updatedPost: Post) => {
@@ -300,14 +299,10 @@ export default function App() {
         
         {currentView === 'create-image-post' ? (
           <CreateImagePost 
-            onBack={() => {
-              setCurrentView('dashboard');
-              setPostToEdit(null);
-            }} 
+            onBack={() => setCurrentView('dashboard')} 
             onSaveDraft={handleSaveDraft} 
             onPublish={handlePublishPost}
             userProfile={userProfile}
-            postToEdit={postToEdit}
           />
         ) : activeTab === 'approvals' ? (
           <ApprovalsView onCreatePost={setCurrentView} />
@@ -425,6 +420,39 @@ export default function App() {
         }}
         onConfirm={handleConfirmDuplicate}
       />
+
+      {/* Edit Post Modal (rendering CreateImagePost inside a modal container) */}
+      <AnimatePresence>
+        {postToEdit && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+              onClick={() => setPostToEdit(null)}
+            />
+
+            {/* Modal Box */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: 'spring', duration: 0.4 }}
+              className="relative bg-white rounded-[24px] shadow-2xl max-w-6xl w-full overflow-hidden border border-border-default h-[90vh] flex flex-col z-10"
+            >
+              <CreateImagePost 
+                onBack={() => setPostToEdit(null)} 
+                onSaveDraft={handleSaveDraft} 
+                onPublish={handlePublishPost}
+                userProfile={userProfile}
+                postToEdit={postToEdit}
+              />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Reject Reason Modal */}
       <RejectReasonModal

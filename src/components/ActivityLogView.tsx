@@ -21,7 +21,7 @@ import { motion, AnimatePresence } from 'motion/react';
 interface ActivityLog {
   sNo: number;
   dateTime: string; // "DD/MM/YYYY, HH:mm:ss"
-  platform: 'facebook' | 'instagram' | 'twitter' | 'linkedin';
+  platform: 'facebook' | 'instagram';
   user: string;
   postPreview: string; // image url
   postCount: string; // e.g. "1/1"
@@ -193,28 +193,6 @@ const mockActivityLogs: ActivityLog[] = [
   },
   {
     sNo: 9,
-    dateTime: '14/05/2026, 12:30:10',
-    platform: 'twitter',
-    user: 'andrewcollins@gmail.com',
-    postPreview: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Published',
-    caption: 'Cruising through the city in absolute comfort. Discover the new Chevy Camaro. #Chevy #Camaro #MuscleCar'
-  },
-  {
-    sNo: 10,
-    dateTime: '13/05/2026, 11:15:45',
-    platform: 'linkedin',
-    user: 'superadmin@glocal360.ai',
-    postPreview: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Carousel',
-    actionType: 'Published',
-    caption: 'Glocal360 expands its dealer integration to 50 key metropolitan nodes. Read the corporate announcement here. #AdTech #Dealers'
-  },
-  {
-    sNo: 11,
     dateTime: '12/05/2026, 18:22:11',
     platform: 'facebook',
     user: 'sarah.jones@adglobal360.com',
@@ -225,7 +203,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Track performance redefined. Speed, power, elegance. Test drive yours this weekend! #SportsCars'
   },
   {
-    sNo: 12,
+    sNo: 10,
     dateTime: '12/05/2026, 14:05:30',
     platform: 'instagram',
     user: 'binay.kumar@adglobal360.com',
@@ -236,29 +214,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Breathtaking engineering. Unrivalled efficiency. #SportsCar #AutoInnovation'
   },
   {
-    sNo: 13,
-    dateTime: '11/05/2026, 09:44:12',
-    platform: 'twitter',
-    user: 'superadmin@glocal360.ai',
-    postPreview: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Approved',
-    caption: 'Ready for delivery. Pre-orders are officially open for our premium EV sedan range. #EV #GoGreen'
-  },
-  {
-    sNo: 14,
-    dateTime: '10/05/2026, 17:33:50',
-    platform: 'linkedin',
-    user: 'giriraj.vyas@adglobal360.com',
-    postPreview: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Carousel',
-    actionType: 'Published',
-    caption: 'Honored to receive the Automotive Innovation Award for 2026. A massive thank you to all our retail partners! #Automotive #Milestone'
-  },
-  {
-    sNo: 15,
+    sNo: 11,
     dateTime: '09/05/2026, 15:20:10',
     platform: 'facebook',
     user: 'andrewcollins@gmail.com',
@@ -269,7 +225,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Cruising through the sunset. Experience the pure joy of open-air driving. #MuscleCar #WeekendVibes'
   },
   {
-    sNo: 16,
+    sNo: 12,
     dateTime: '08/05/2026, 16:15:00',
     platform: 'instagram',
     user: 'binay.kumar@adglobal360.com',
@@ -280,7 +236,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'The future is here. Smart digital cockpits, responsive controls. #AutomotiveLuxury #SmartCars'
   },
   {
-    sNo: 17,
+    sNo: 13,
     dateTime: '07/05/2026, 13:10:45',
     platform: 'facebook',
     user: 'superadmin@glocal360.ai',
@@ -291,29 +247,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Uncompromising performance. Reserve your exclusive track session today. #Hypercars'
   },
   {
-    sNo: 18,
-    dateTime: '06/05/2026, 10:25:30',
-    platform: 'twitter',
-    user: 'giriraj.vyas@adglobal360.com',
-    postPreview: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Published',
-    caption: 'Built to dominate. Experience precision handling at every turn. #SupercarClass'
-  },
-  {
-    sNo: 19,
-    dateTime: '05/05/2026, 14:12:15',
-    platform: 'linkedin',
-    user: 'sarah.jones@adglobal360.com',
-    postPreview: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Carousel',
-    actionType: 'Published',
-    caption: 'Welcoming the new members to our advisory board. Excited to shape the next chapter of digital marketing. #Leadership #BoardMeeting'
-  },
-  {
-    sNo: 20,
+    sNo: 14,
     dateTime: '04/05/2026, 11:05:40',
     platform: 'instagram',
     user: 'andrewcollins@gmail.com',
@@ -324,7 +258,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Electric utility, unmatched performance. Redefining your daily commute. #ElectricVehicles #SmartDrive'
   },
   {
-    sNo: 21,
+    sNo: 15,
     dateTime: '03/05/2026, 16:50:22',
     platform: 'facebook',
     user: 'binay.kumar@adglobal360.com',
@@ -335,7 +269,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Timeless luxury. Drive your dream. Discover the heritage collection. #PorscheClassic'
   },
   {
-    sNo: 22,
+    sNo: 16,
     dateTime: '02/05/2026, 15:35:10',
     platform: 'instagram',
     user: 'superadmin@glocal360.ai',
@@ -346,29 +280,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Step inside the cockpit of the new high-performance series. Craftsmanship in every detail. #Luxury #Cockpit'
   },
   {
-    sNo: 23,
-    dateTime: '01/05/2026, 12:20:05',
-    platform: 'twitter',
-    user: 'giriraj.vyas@adglobal360.com',
-    postPreview: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Rejected',
-    caption: 'Speed, power, precision. What else do you need? Reserve yours today! #Sportscar'
-  },
-  {
-    sNo: 24,
-    dateTime: '30/04/2026, 10:15:30',
-    platform: 'linkedin',
-    user: 'andrewcollins@gmail.com',
-    postPreview: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Carousel',
-    actionType: 'Approved',
-    caption: 'Highlighting our corporate sustainability commitments. Targeting 100% net zero operations by 2030. #Sustainability #NetZero'
-  },
-  {
-    sNo: 25,
+    sNo: 17,
     dateTime: '29/04/2026, 14:45:12',
     platform: 'facebook',
     user: 'sarah.jones@adglobal360.com',
@@ -379,7 +291,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Elegance in motion. Master the elements with standard all-wheel drive. #LuxuryCar'
   },
   {
-    sNo: 26,
+    sNo: 18,
     dateTime: '28/04/2026, 11:30:45',
     platform: 'instagram',
     user: 'binay.kumar@adglobal360.com',
@@ -390,29 +302,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Take the scenic route. Adventure is waiting. #OffroadTour #DirtRider'
   },
   {
-    sNo: 27,
-    dateTime: '27/04/2026, 09:22:15',
-    platform: 'twitter',
-    user: 'superadmin@glocal360.ai',
-    postPreview: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Published',
-    caption: 'A fresh aesthetic. Reimagined from the ground up for maximum safety and style. #NextGenEV'
-  },
-  {
-    sNo: 28,
-    dateTime: '26/04/2026, 16:10:50',
-    platform: 'linkedin',
-    user: 'giriraj.vyas@adglobal360.com',
-    postPreview: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=200',
-    postCount: '1/1',
-    postType: 'Image',
-    actionType: 'Published',
-    caption: 'A proud milestone. 10,000 active EV deliveries completed this quarter. Thank you to our customers! #EVCommute #Milestone'
-  },
-  {
-    sNo: 29,
+    sNo: 19,
     dateTime: '25/04/2026, 13:05:22',
     platform: 'facebook',
     user: 'andrewcollins@gmail.com',
@@ -423,7 +313,7 @@ const mockActivityLogs: ActivityLog[] = [
     caption: 'Ultimate performance in any weather condition. Take it out for a spin. #Chevrolet #Camaro'
   },
   {
-    sNo: 30,
+    sNo: 20,
     dateTime: '24/04/2026, 10:02:11',
     platform: 'instagram',
     user: 'sarah.jones@adglobal360.com',
@@ -824,7 +714,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Platform</span>
                       <div className="flex flex-wrap gap-1.5">
-                        {['facebook', 'instagram', 'twitter', 'linkedin'].map(p => {
+                        {['facebook', 'instagram'].map(p => {
                           const active = selectedPlatforms.includes(p);
                           return (
                             <button

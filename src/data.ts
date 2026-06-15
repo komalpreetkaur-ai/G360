@@ -229,7 +229,7 @@ export const mockPosts: Post[] = [
     accountName: 'Socionix Corporate',
     date: getRelativeDateString(1, '09:30 AM'),
     type: 'IMAGE',
-    platform: 'linkedin',
+    platform: 'facebook',
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
     caption: 'We are thrilled to announce our new dealership partnership in Chicago! Read the full press release to see how we are expanding our coverage.',
     hashtags: ['#Partnership', '#Chicago', '#Expansion', '#B2B'],
@@ -249,7 +249,7 @@ export const mockPosts: Post[] = [
         region: 'NORTH CAROLINA',
         city: 'BALLANTYNE',
         status: 'Pending',
-        platform: 'linkedin'
+        platform: 'facebook'
       },
       {
         id: 'o-editor-1-2',
@@ -260,7 +260,7 @@ export const mockPosts: Post[] = [
         region: 'PENNSYLVANIA',
         city: 'ALLENTOWN',
         status: 'Pending',
-        platform: 'linkedin'
+        platform: 'facebook'
       },
       {
         id: 'o-editor-1-3',
@@ -271,7 +271,7 @@ export const mockPosts: Post[] = [
         region: 'MICHIGAN',
         city: 'LINCOLN PARK',
         status: 'Pending',
-        platform: 'linkedin'
+        platform: 'facebook'
       },
       {
         id: 'o-editor-1-4',
@@ -282,7 +282,7 @@ export const mockPosts: Post[] = [
         region: 'NEVADA',
         city: 'MIDTOWN',
         status: 'Pending',
-        platform: 'linkedin'
+        platform: 'facebook'
       }
     ]
   },

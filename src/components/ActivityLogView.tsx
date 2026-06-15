@@ -61,22 +61,6 @@ function PlatformIcon({ platform, size = 18 }: { platform: string; size?: number
           <path d="M13.5 8.5H15V6h-1.5C12.1 6 11 7.1 11 8.5V10H9.5v2.5H11V18h2.5v-5.5H15l.5-2.5h-2V8.5z" fill="white" />
         </svg>
       );
-    case 'twitter':
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
-          <rect width="24" height="24" rx="6" fill="#000" />
-          <path d="M17.5 6h-2.2l-3.3 4-3-4H6l4.5 6L6 18h2.2l3.6-4.3L15.2 18H18l-4.8-6.3L17.5 6z" fill="white" />
-        </svg>
-      );
-    case 'linkedin':
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
-          <rect width="24" height="24" rx="6" fill="#0A66C2" />
-          <rect x="6" y="9.5" width="2.5" height="8.5" fill="white" />
-          <circle cx="7.25" cy="7" r="1.5" fill="white" />
-          <path d="M11 9.5h2.5v1.2c.5-.8 1.5-1.4 2.5-1.4 2 0 3 1.2 3 3.3V18H16.5v-4.8c0-1-.4-1.7-1.3-1.7-.9 0-1.7.7-1.7 1.8V18H11V9.5z" fill="white" />
-        </svg>
-      );
     default:
       return null;
   }

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, ChevronLeft, ChevronRight, Star, Settings2, Share, 
   User, Image as ImageIcon, Trash2, PlayCircle, Play, 
-  ListFilter, ChevronDown, Facebook, Instagram, Twitter, Linkedin
+  ListFilter, ChevronDown, Facebook, Instagram
 } from 'lucide-react';
 import { Post } from '../types';
 
@@ -31,6 +31,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [filterRegion, setFilterRegion] = useState('');
   const [filterCity, setFilterCity] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+  const [outletToDelete, setOutletToDelete] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
     setImageError(false);
@@ -41,6 +42,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     setFilterRegion('');
     setFilterCity('');
     setFilterStatus('');
+    setOutletToDelete(null);
   }, [post?.id, post?.image]);
 
   const handleDeleteOutlet = (outletId: string) => {
@@ -103,18 +105,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
         return (
           <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#E3F0FC] text-[#1976D2] border border-[#BAE0FF]/45 shadow-sm shrink-0">
             <Facebook className="w-3.5 h-3.5" />
-          </div>
-        );
-      case 'twitter':
-        return (
-          <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#F5F5F5] text-[#1D1D1D] border border-[#D9D9D9]/45 shadow-sm shrink-0">
-            <Twitter className="w-3.5 h-3.5" />
-          </div>
-        );
-      case 'linkedin':
-        return (
-          <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#E6F7FF] text-[#0050B3] border border-[#91D5FF]/45 shadow-sm shrink-0">
-            <Linkedin className="w-3.5 h-3.5" />
           </div>
         );
       default:
@@ -670,7 +660,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleDeleteOutlet(outlet.id);
+                                  setOutletToDelete({ id: outlet.id, name: outlet.name });
                                 }}
                                 className="p-1.5 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
                                 title="Delete outlet"
@@ -749,6 +739,59 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
               </button>
             </div>
           </motion.div>
+
+          {/* Outlet Delete Confirmation Modal */}
+          <AnimatePresence>
+            {outletToDelete && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+                  onClick={() => setOutletToDelete(null)}
+                />
+
+                {/* Modal Content */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                  className="relative bg-white rounded-[20px] shadow-2xl max-w-sm w-full overflow-hidden border border-border-default p-6 flex flex-col items-center text-center z-50"
+                >
+                  <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-4">
+                    <Trash2 className="w-6 h-6" />
+                  </div>
+
+                  <h3 className="text-[16px] font-semibold text-text-primary mb-2">Delete Outlet?</h3>
+                  <p className="text-[13px] text-text-secondary mb-6 leading-relaxed">
+                    Are you sure you want to remove <span className="font-semibold text-text-secondary">"{outletToDelete.name}"</span> from this post?
+                  </p>
+
+                  <div className="flex w-full gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setOutletToDelete(null)}
+                      className="flex-1 py-2.5 rounded-full border border-border-default text-xs font-semibold text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleDeleteOutlet(outletToDelete.id);
+                        setOutletToDelete(null);
+                      }}
+                      className="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all shadow-sm shadow-red-900/10 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
         </>
       )}
     </AnimatePresence>

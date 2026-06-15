@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image as ImageIcon, Copy, Edit2, Trash2, Send, Tag, User, Instagram, Facebook, Twitter, Linkedin, Layers, Video, ChevronLeft, ChevronRight, Film, Smartphone, Monitor, PlayCircle, Play } from 'lucide-react';
+import { Image as ImageIcon, Copy, Edit2, Trash2, Send, Tag, User, Instagram, Facebook, Layers, Video, ChevronLeft, ChevronRight, Film, Smartphone, Monitor, PlayCircle, Play } from 'lucide-react';
 import { Post } from '../types';
 
 interface PostCardProps {
@@ -51,8 +51,6 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
     switch (platform) {
       case 'instagram': return <Instagram className="w-3.5 h-3.5 text-white" />;
       case 'facebook': return <Facebook className="w-3.5 h-3.5 text-white" />;
-      case 'twitter': return <Twitter className="w-3.5 h-3.5 text-white" />;
-      case 'linkedin': return <Linkedin className="w-3.5 h-3.5 text-white" />;
       default: return null;
     }
   };
@@ -61,8 +59,6 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
     switch (platform) {
       case 'instagram': return 'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500';
       case 'facebook': return 'bg-[#1877F2]';
-      case 'twitter': return 'bg-[#1DA1F2]';
-      case 'linkedin': return 'bg-[#0A66C2]';
       default: return 'bg-slate-800';
     }
   };

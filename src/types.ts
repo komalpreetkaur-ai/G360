@@ -1,6 +1,6 @@
 export type PostStatus = 'Published' | 'Pending' | 'Failed' | 'Draft' | 'Rejected';
 export type PostType = 'CAROUSEL' | 'IMAGE' | 'VIDEO' | 'REEL' | 'STORY' | 'COVER_IMAGE';
-export type Platform = 'instagram' | 'facebook' | 'twitter' | 'linkedin';
+export type Platform = 'instagram' | 'facebook';
 
 export interface OutletDetail {
   id: string;

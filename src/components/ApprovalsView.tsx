@@ -9,9 +9,10 @@ interface ApprovalItem {
   sNo: number;
   requestedDate: string;
   publishedDate?: string;
+  scheduledDate?: string;
   previewImage: string;
   type: string;
-  platform: 'instagram' | 'facebook' | 'twitter' | 'linkedin';
+  platform: 'instagram' | 'facebook';
   category: string;
   zone: string;
   region: string;
@@ -23,108 +24,102 @@ interface ApprovalItem {
 const baseApprovals: ApprovalItem[] = [
   {
     sNo: 1,
+    requestedDate: '11/06/2026, 12:19 PM',
+    scheduledDate: '11/06/2026, 12:21 PM',
+    previewImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=200',
+    type: 'Image',
+    platform: 'facebook',
+    category: 'Dealer',
+    zone: 'WEST',
+    region: 'ARIZONA',
+    outletName: 'Highway Motors Mesa - 12426',
+    requestedBy: 'Andrew Collins',
+    status: 'Pending',
+  },
+  {
+    sNo: 2,
+    requestedDate: '11/06/2026, 12:15 PM',
+    previewImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=200',
+    type: 'Image',
+    platform: 'facebook',
+    category: 'AGL',
+    zone: 'WEST',
+    region: 'CALIFORNIA',
+    outletName: 'North Automotive Westwood - 12162',
+    requestedBy: 'Super Admin',
+    status: 'Rejected',
+  },
+  {
+    sNo: 3,
     requestedDate: '15/05/2026, 4:32 PM',
     publishedDate: '15/05/2026, 4:35 PM',
-    previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=600',
+    previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Carousel',
     platform: 'instagram',
     category: 'Brands',
     zone: 'SOUTH',
-    region: 'Georgia',
-    outletName: 'C12382 - Kin Automotive Allentown',
-    requestedBy: 'Kin Automotive',
-    status: 'Published',
-  },
-  {
-    sNo: 2,
-    requestedDate: '14/05/2026, 3:48 PM',
-    publishedDate: '14/05/2026, 3:51 PM',
-    previewImage: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=600',
-    type: 'Carousel',
-    platform: 'instagram',
-    category: 'Brands',
-    zone: 'WEST',
-    region: 'California',
-    outletName: '12162 - North Automotive Westwood',
-    requestedBy: 'North Automotive',
-    status: 'Published',
-  },
-  {
-    sNo: 3,
-    requestedDate: '14/05/2026, 3:35 PM',
-    publishedDate: '14/05/2026, 3:38 PM',
-    previewImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600',
-    type: 'Image',
-    platform: 'instagram',
-    category: 'Brands',
-    zone: 'WEST',
-    region: 'Arizona',
-    outletName: '12426 - Highway Motors Mesa',
-    requestedBy: 'Highway Motors',
+    region: 'FLORIDA',
+    outletName: 'Kin Automotive Wynwood - U12382',
+    requestedBy: 'Super Admin',
     status: 'Published',
   },
   {
     sNo: 4,
-    requestedDate: '14/05/2026, 3:26 PM',
-    previewImage: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&q=80&w=600',
+    requestedDate: '14/05/2026, 3:48 PM',
+    publishedDate: '14/05/2026, 3:51 PM',
+    previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Carousel',
     platform: 'instagram',
     category: 'Brands',
-    zone: 'EAST',
-    region: 'New York',
-    outletName: 'C12746 - Vegas Motor Midtown',
-    requestedBy: 'Vegas Motor',
+    zone: 'SOUTH',
+    region: 'FLORIDA',
+    outletName: 'Kin Automotive Wynwood - U12382',
+    requestedBy: 'Giriraj Vyas',
+    status: 'Published',
+  },
+  {
+    sNo: 5,
+    requestedDate: '14/05/2026, 3:35 PM',
+    publishedDate: '14/05/2026, 3:38 PM',
+    previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
+    type: 'Image',
+    platform: 'instagram',
+    category: 'Brands',
+    zone: 'SOUTH',
+    region: 'FLORIDA',
+    outletName: 'Kin Automotive Wynwood - U12382',
+    requestedBy: 'Giriraj Vyas',
+    status: 'Published',
+  },
+  {
+    sNo: 6,
+    requestedDate: '14/05/2026, 3:26 PM',
+    previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
+    type: 'Carousel',
+    platform: 'instagram',
+    category: 'Brands',
+    zone: 'SOUTH',
+    region: 'FLORIDA',
+    outletName: 'Kin Automotive Wynwood - U12382',
+    requestedBy: 'Giriraj Vyas',
     status: 'Failed',
   }
 ];
 
-const approvalsData: ApprovalItem[] = Array.from({ length: 40 }, (_, idx) => {
-  if (idx < baseApprovals.length) {
-    return baseApprovals[idx];
-  }
-  const base = baseApprovals[idx % baseApprovals.length];
-  const sNo = idx + 1;
-  
-  // Rotate platforms and status to cover all scenarios
-  const platforms: ('instagram' | 'facebook' | 'twitter' | 'linkedin')[] = ['instagram', 'facebook', 'twitter', 'linkedin'];
-  const platform = platforms[idx % platforms.length];
-  
-  const statuses: ('Published' | 'Failed' | 'Pending' | 'Rejected')[] = ['Published', 'Failed', 'Pending', 'Rejected'];
-  const status = statuses[idx % statuses.length];
-
-  // Rotate date offset
-  const dayOffset = Math.floor(idx / 4) * 2;
-  const requestedDate = `${14 - dayOffset > 0 ? 14 - dayOffset : 1}/05/2026, 12:${30 + (idx % 20)} PM`;
-  const publishedDate = status === 'Published' 
-    ? `${14 - dayOffset > 0 ? 14 - dayOffset : 1}/05/2026, 12:${32 + (idx % 20)} PM` 
-    : undefined;
-
-  return {
-    ...base,
-    sNo,
-    platform,
-    status,
-    requestedDate,
-    publishedDate,
-    outletName: base.outletName.replace('Midtown', `Midtown ${Math.floor(idx/4) + 1}`).replace('Westwood', `Westwood ${Math.floor(idx/4) + 1}`)
-  };
-});
+const approvalsData: ApprovalItem[] = baseApprovals;
 
 const FILTER_OPTIONS = {
-  platform: ['Facebook', 'Instagram', 'Twitter', 'LinkedIn'],
-  postType: ['Carousel', 'Image', 'Video', 'Reels', 'Cover Image'],
-  status: ['Published', 'Approved', 'Pending Approval', 'Rejected', 'Failed'],
+  platform: ['Facebook', 'Instagram'],
+  postType: ['Carousel', 'Image'],
+  status: ['Published', 'Pending Approval', 'Rejected', 'Failed'],
   category: ['AGL', 'Brands', 'Dealer'],
-  zone: ['NORTH', 'SOUTH', 'EAST', 'WEST'],
-  region: ['Arizona', 'California', 'Florida', 'Georgia', 'Illinois', 'New York'],
-  dealer: ['Highway Motors', 'Kin Automotive', 'North Automotive', 'Vegas Motor'],
+  zone: ['SOUTH', 'WEST'],
+  region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA'],
+  dealer: ['Andrew Collins', 'Super Admin', 'Giriraj Vyas'],
   outlet: [
-    '12162 - North Automotive Westwood',
-    '12426 - Highway Motors Mesa',
-    'A12426 - Highway Motor Buckhead',
-    'C12382 - Kin Automotive Allentown',
-    'C12426 - Highway Motor Lincoln Park',
-    'C12746 - Vegas Motor Midtown'
+    'Highway Motors Mesa - 12426',
+    'North Automotive Westwood - 12162',
+    'Kin Automotive Wynwood - U12382'
   ]
 };
 
@@ -702,7 +697,7 @@ type StatusVal = 'Published' | 'Failed' | 'Pending' | 'Rejected';
 function StatusBadge({ status }: { status: StatusVal }) {
   const config: Record<StatusVal, { bg: string; text: string; dot: string; label: string }> = {
     Published: { bg: 'bg-success-container/80 border-success-dark/15', text: 'text-on-success-container', dot: 'bg-success', label: 'Published' },
-    Pending:   { bg: 'bg-warning-container/85 border-warning/15', text: 'text-on-warning-container', dot: 'bg-warning', label: 'Pending' },
+    Pending:   { bg: 'bg-warning-container/85 border-warning/15', text: 'text-on-warning-container', dot: 'bg-warning', label: 'Approval Pending' },
     Failed:    { bg: 'bg-error-container border-error/15', text: 'text-on-error-container', dot: 'bg-error', label: 'Failed' },
     Rejected:  { bg: 'bg-bg-surface-secondary border-border-emphasis/25', text: 'text-text-secondary', dot: 'bg-text-tertiary', label: 'Rejected' },
   };
@@ -742,31 +737,10 @@ function FacebookIcon({ size = 24 }: { size?: number }) {
     </svg>
   );
 }
-function TwitterIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <rect width="24" height="24" rx="6" fill="#000" />
-      <path d="M17.5 6h-2.2l-3.3 4-3-4H6l4.5 6L6 18h2.2l3.6-4.3L15.2 18H18l-4.8-6.3L17.5 6z" fill="white" />
-    </svg>
-  );
-}
-function LinkedInIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <rect width="24" height="24" rx="6" fill="#0A66C2" />
-      <rect x="6" y="9.5" width="2.5" height="8.5" fill="white" />
-      <circle cx="7.25" cy="7" r="1.5" fill="white" />
-      <path d="M11 9.5h2.5v1.2c.5-.8 1.5-1.4 2.5-1.4 2 0 3 1.2 3 3.3V18H16.5v-4.8c0-1-.4-1.7-1.3-1.7-.9 0-1.7.7-1.7 1.8V18H11V9.5z" fill="white" />
-    </svg>
-  );
-}
-
 function PlatformIcon({ platform, size = 32 }: { platform: string; size?: number }) {
   switch (platform) {
     case 'instagram': return <InstagramIcon size={size} />;
     case 'facebook':  return <FacebookIcon size={size} />;
-    case 'twitter':   return <TwitterIcon size={size} />;
-    case 'linkedin':  return <LinkedInIcon size={size} />;
     default: return null;
   }
 }
@@ -1063,9 +1037,6 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
     // Category filter
     if (activeAppliedFilters.category.length > 0) {
       const match = activeAppliedFilters.category.some(c => {
-        if (c === 'AGL') return item.requestedBy === 'Super Admin';
-        if (c === 'Dealer') return item.requestedBy === 'Giriraj Vyas';
-        if (c === 'Brands') return item.category === 'Brands';
         return item.category.toLowerCase() === c.toLowerCase();
       });
       if (!match) return false;
@@ -1147,20 +1118,6 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
           <div className="flex items-center gap-1 px-2 py-0.5 bg-primary-container text-primary border border-[#BAE0FF]/40 rounded-full w-fit text-[11px] font-semibold select-none whitespace-nowrap">
             <PlatformIcon platform="facebook" size={13} />
             <span>Facebook</span>
-          </div>
-        );
-      case 'twitter':
-        return (
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-[#F5F5F5] text-text-primary border border-[#D9D9D9]/40 rounded-full w-fit text-[11px] font-semibold select-none whitespace-nowrap">
-            <PlatformIcon platform="twitter" size={13} />
-            <span>Twitter</span>
-          </div>
-        );
-      case 'linkedin':
-        return (
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-[#E6F7FF] text-[#0050B3] border border-[#91D5FF]/40 rounded-full w-fit text-[11px] font-semibold select-none whitespace-nowrap">
-            <PlatformIcon platform="linkedin" size={13} />
-            <span>LinkedIn</span>
           </div>
         );
       default:
@@ -1390,14 +1347,17 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       </p>
 
                       <div className="flex flex-col gap-1 text-[11.5px] text-text-tertiary font-medium">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                          <span className="truncate">Req: {item.requestedDate}</span>
+                        <div className="truncate">
+                          Requested On: {item.requestedDate}
                         </div>
+                        {item.scheduledDate && (
+                          <div className="truncate">
+                            Scheduled On: {item.scheduledDate}
+                          </div>
+                        )}
                         {item.publishedDate && (
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                            <span className="truncate">Pub: {item.publishedDate}</span>
+                          <div className="truncate">
+                            Published On: {item.publishedDate}
                           </div>
                         )}
                       </div>
@@ -1543,15 +1503,18 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       >
                         <td className="px-4 py-3 text-center font-medium text-text-tertiary text-[12.5px] align-middle">{item.sNo}</td>
                         <td className="px-4 py-3 align-middle">
-                          <div className="flex flex-col gap-0.5 text-text-secondary text-[11.5px]">
-                            <div className="flex items-center gap-1.5 font-medium whitespace-nowrap">
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                              <span>Req: {item.requestedDate}</span>
+                          <div className="flex flex-col gap-0.5 text-text-secondary text-[11.5px] font-medium">
+                            <div className="whitespace-nowrap">
+                              Requested On: {item.requestedDate}
                             </div>
+                            {item.scheduledDate && (
+                              <div className="text-text-tertiary text-[11px] whitespace-nowrap mt-0.5">
+                                Scheduled On: {item.scheduledDate}
+                              </div>
+                            )}
                             {item.publishedDate && (
-                              <div className="flex items-center gap-1.5 text-text-tertiary text-[11px] whitespace-nowrap mt-0.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                                <span>Pub: {item.publishedDate}</span>
+                              <div className="text-text-tertiary text-[11px] whitespace-nowrap mt-0.5">
+                                Published On: {item.publishedDate}
                               </div>
                             )}
                           </div>

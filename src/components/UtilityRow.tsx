@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, ChevronDown, Check } from 'lucide-react';
+import { Calendar, ChevronDown, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -162,7 +162,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[820px]"
+            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[550px]"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -223,22 +223,16 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
               {/* Calendar Wrapper */}
               <div className="custom-calendar-wrapper relative">
                 <style>{`
-                  .custom-calendar-wrapper .rdp {
+                  .custom-calendar-wrapper .rdp-root {
                     margin: 0;
                     font-family: inherit;
+                    --rdp-accent-color: #1976D2;
+                    --rdp-accent-background-color: #eff6ff;
                   }
-                  /* Display months side by side on desktop, stacked on mobile */
                   .custom-calendar-wrapper .rdp-months {
                     display: flex;
                     flex-direction: column;
-                    gap: 20px;
-                    justify-content: flex-start;
-                  }
-                  @media (min-width: 768px) {
-                    .custom-calendar-wrapper .rdp-months {
-                      flex-direction: row;
-                      gap: 24px;
-                    }
+                    gap: 12px;
                   }
                   .custom-calendar-wrapper .rdp-month {
                     display: flex;
@@ -283,53 +277,48 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     cursor: pointer;
                     transition: all 120ms ease;
                     position: relative;
-                    border-radius: 6px;
+                    border-radius: 9999px;
                   }
                   
                   /* Range highlighting overrides */
-                  .custom-calendar-wrapper .rdp-range_middle,
-                  .custom-calendar-wrapper [class*="range_middle"] {
+                  .custom-calendar-wrapper .rdp-range_middle .rdp-day_button {
                     background-color: #eff6ff !important;
                     color: #1d4ed8 !important;
                     border-radius: 0px !important;
                   }
-                  .custom-calendar-wrapper .rdp-range_start,
-                  .custom-calendar-wrapper [class*="range_start"] {
+                  .custom-calendar-wrapper .rdp-range_start .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
                     font-weight: 700 !important;
-                    z-index: 10;
-                    box-shadow: 0 4px 10px rgba(29, 111, 184, 0.2);
+                    border: none !important;
                   }
-                  .custom-calendar-wrapper .rdp-range_end,
-                  .custom-calendar-wrapper [class*="range_end"] {
+                  .custom-calendar-wrapper .rdp-range_end .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
                     font-weight: 700 !important;
-                    z-index: 10;
-                    box-shadow: 0 4px 10px rgba(29, 111, 184, 0.2);
+                    border: none !important;
                   }
-                  .custom-calendar-wrapper .rdp-selectedDay,
-                  .custom-calendar-wrapper .rdp-selected,
-                  .custom-calendar-wrapper [class*="selected"] {
-                    background-color: #1976D2;
-                    color: white;
-                    font-weight: 700;
-                    border-radius: 9999px;
+                  .custom-calendar-wrapper .rdp-selected .rdp-day_button {
+                    background-color: #1976D2 !important;
+                    color: white !important;
+                    font-weight: 700 !important;
+                    border-radius: 9999px !important;
+                    border: none !important;
+                  }
+                  .custom-calendar-wrapper .rdp-selected {
+                    background-color: transparent !important;
                   }
                   .custom-calendar-wrapper .rdp-day_button:hover:not(.rdp-range_start):not(.rdp-range_end):not(.rdp-range_middle) {
                     background-color: #f1f5f9;
                     color: #0f172a;
-                    border-radius: 9999px;
                   }
                   
-                  /* Absolutely position navigation arrows top right of first month header */
-                  .custom-calendar-wrapper .rdp-nav {
+                  .custom-calendar-wrapper .rdp-root .rdp-nav {
                     position: absolute;
                     right: 12px;
-                    top: -4px;
+                    top: 8px;
                     display: flex;
                     gap: 8px;
                     z-index: 20;
@@ -352,7 +341,6 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   .custom-calendar-wrapper .rdp-button_next:hover,
                   .custom-calendar-wrapper .rdp-button_previous:hover {
                     background: #f8fafc !important;
-                    color: #1d4ed8 !important;
                     border-color: #cbd5e1 !important;
                   }
                 `}</style>
@@ -360,9 +348,19 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   mode="range"
                   selected={range}
                   onSelect={setRange}
-                  numberOfMonths={2}
+                  numberOfMonths={1}
                   pagedNavigation
                   className="text-[13px]"
+                  components={{
+                    Chevron: (props) => {
+                      const Icon = props.orientation === 'left' 
+                        ? ChevronLeft 
+                        : props.orientation === 'right' 
+                          ? ChevronRight 
+                          : ChevronDown;
+                      return <Icon className={props.className} />;
+                    }
+                  }}
                 />
               </div>
               

@@ -7,6 +7,9 @@ import {
   Search, FileEdit, Crop
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { DayPicker } from 'react-day-picker';
+import 'react-day-picker/style.css';
+import { format } from 'date-fns';
 import { Toast } from './Toast';
 import { Post } from '../types';
 
@@ -262,7 +265,7 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
       </div>
 
       {isOpen && (
-        <div className="absolute left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fade-in">
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fade-in">
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
@@ -290,7 +293,6 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
     </div>
   );
 }
-
 interface FilterDropdownProps {
   label: string;
   options: string[];
@@ -475,10 +477,10 @@ interface CreateImagePostProps {
 }
 
 export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 'publisher', postToEdit }: CreateImagePostProps) {
-  // Accordion Stepper state — multi-collapsible (any step can be open/closed independently)
+  // Accordion Stepper state — single-collapsible (expanding one collapses the others)
   const [expandedSteps, setExpandedSteps] = useState<number[]>([1]);
-  const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev.filter(x => x !== n) : [...prev, n]);
-  const openStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? prev : [...prev, n]);
+  const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? [] : [n]);
+  const openStep = (n: number) => setExpandedSteps([n]);
 
   // Form States
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(['facebook']);
@@ -659,6 +661,21 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [selectedRatio, setSelectedRatio] = useState<string>('4:5');
   const [publishType, setPublishType] = useState<'publish-now' | 'schedule'>('publish-now');
   const [scheduleTime, setScheduleTime] = useState('2026-06-10T19:00');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date('2026-06-10'));
+  const [selectedTime, setSelectedTime] = useState<string>('19:00');
+
+  useEffect(() => {
+    if (scheduleTime) {
+      const parts = scheduleTime.split('T');
+      if (parts[0]) {
+        setSelectedDate(new Date(parts[0]));
+      }
+      if (parts[1]) {
+        setSelectedTime(parts[1]);
+      }
+    }
+  }, [scheduleTime]);
+
   const [selectedAccount, setSelectedAccount] = useState<string>('');
   const [category, setCategory] = useState<string>('');
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -1268,7 +1285,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
             <div className="flex-1 flex flex-col gap-4">
               
               {/* Step 1: Destination & Channels */}
-              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(1) ? 'z-40' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(1)}
                   className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
@@ -1294,7 +1311,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                       animate={{ height: 'auto' }}
                       exit={{ height: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden border-t border-border-default"
+                      className="border-t border-border-default overflow-visible"
                     >
                       <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
                         
@@ -1415,7 +1432,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                       </div>
 
                                       {isOutletDropdownOpen && (
-                                        <div className="absolute left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[300px] overflow-y-auto animate-fade-in">
+                                        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[300px] overflow-y-auto animate-fade-in">
                                           {/* Select All option */}
                                           <div
                                             onClick={(e) => {
@@ -1560,12 +1577,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                 setVideoCrop(null);
                               }}
                               options={[
-                                { value: 'Image', label: 'Standard Image Post' },
-                                { value: 'Carousel', label: 'Carousel Post (Multi-Image)' },
+                                { value: 'Image', label: 'Image Post' },
+                                { value: 'Carousel', label: 'Carousel Post' },
                                 { value: 'Video', label: 'Video Post' },
-                                { value: 'Story', label: 'Mobile Story Post' },
-                                { value: 'Reel', label: 'Instagram Reel' },
-                                { value: 'Cover Image', label: 'Cover Image Post' }
+                                { value: 'Reel', label: 'Reels' },
+                                { value: 'Story', label: 'Story' },
+                                { value: 'Cover Image', label: 'Cover Image' }
                               ]}
                               placeholder="Select Post Type"
                             />
@@ -1622,11 +1639,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                 }
                               }}
                               options={[
-                                { value: 'Promotional', label: 'Promotional' },
-                                { value: 'Product Launch', label: 'Product Launch' },
-                                { value: 'Educational', label: 'Educational' },
-                                { value: 'Behind the Scenes', label: 'Behind the Scenes' },
-                                { value: 'Community', label: 'Community' }
+                                { value: 'AGL', label: 'AGL' },
+                                { value: 'Brands', label: 'Brands' },
+                                { value: 'Dealer', label: 'Dealer' }
                               ]}
                               placeholder="Select Content Category..."
                               error={formErrors.category}
@@ -1653,7 +1668,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.category;
                                   return copy;
                                 });
-                                setExpandedSteps(prev => [...prev.filter(x => x !== 1), 2]);
+                                setExpandedSteps([2]);
                               } else {
                                 const firstErr = Object.values(step1Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -1673,7 +1688,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
               </div>
 
               {/* Step 2: Media Studio */}
-              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(2) ? 'z-30' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(2)}
                   className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
@@ -1699,7 +1714,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                       animate={{ height: 'auto' }}
                       exit={{ height: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden border-t border-border-default"
+                      className="border-t border-border-default overflow-visible"
                     >
                       <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
                         
@@ -1935,7 +1950,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Continue Button */}
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 2), 1])}
+                            onClick={() => setExpandedSteps([1])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Channels
@@ -1950,7 +1965,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.media;
                                   return copy;
                                 });
-                                setExpandedSteps(prev => [...prev.filter(x => x !== 2), 3]);
+                                setExpandedSteps([3]);
                               } else {
                                 const firstErr = Object.values(step2Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -1970,7 +1985,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
               </div>
 
               {/* Step 3: Content & Copywriter */}
-              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(3) ? 'z-20' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(3)}
                   className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
@@ -1994,7 +2009,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                       animate={{ height: 'auto' }}
                       exit={{ height: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden border-t border-border-default"
+                      className="border-t border-border-default overflow-visible"
                     >
                       <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
 
@@ -2141,7 +2156,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Continue Button */}
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 3), 2])}
+                            onClick={() => setExpandedSteps([2])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Media
@@ -2157,7 +2172,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   delete copy.caption;
                                   return copy;
                                 });
-                                setExpandedSteps(prev => [...prev.filter(x => x !== 3), 4]);
+                                setExpandedSteps([4]);
                               } else {
                                 const firstErr = Object.values(step3Errs)[0];
                                 setToast({ message: firstErr, type: 'error' });
@@ -2177,7 +2192,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
               </div>
 
               {/* Step 4: Scheduling & Launch */}
-              <div className="bg-white rounded-3xl shadow-sm border border-border-default overflow-hidden transition-all duration-300">
+              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(4) ? 'z-10' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(4)}
                   className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
@@ -2201,7 +2216,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                       animate={{ height: 'auto' }}
                       exit={{ height: 0 }}
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden border-t border-border-default"
+                      className="border-t border-border-default overflow-visible"
                     >
                       <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
                         
@@ -2261,30 +2276,174 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: 'auto' }}
                               exit={{ opacity: 0, height: 0 }}
-                              className="overflow-hidden bg-white border border-border-default rounded-2xl p-4 flex flex-col gap-4 shadow-inner"
+                              className="overflow-visible bg-white border border-border-default rounded-2xl p-5 flex flex-col gap-5 shadow-inner"
                             >
-                              <div className="flex flex-col gap-1.5">
-                                <label className="text-[12px] font-bold text-text-secondary flex items-center gap-1.5">
-                                  <Calendar className="w-3.5 h-3.5 text-primary" />
-                                  Select Publication Date & Time <span className="text-red-500">*</span>
-                                </label>
-                                <input 
-                                  type="datetime-local" 
-                                  value={scheduleTime}
-                                  onChange={e => {
-                                    setScheduleTime(e.target.value);
-                                    if (e.target.value) {
-                                      setFormErrors(prev => {
-                                        const copy = { ...prev };
-                                        delete copy.schedule;
-                                        return copy;
-                                      });
+                              <div className="flex flex-col gap-4">
+                                <label className="text-[13px] font-semibold text-text-secondary">Select Publication Date & Time <span className="text-red-500">*</span></label>
+                                
+                                {/* Custom Inline Calendar */}
+                                <div className="flex flex-col md:flex-row gap-6 items-start bg-slate-50/50 p-4 rounded-2xl border border-slate-100/50 custom-inline-calendar-wrapper relative">
+                                  <style>{`
+                                    .custom-inline-calendar-wrapper .rdp-root {
+                                      margin: 0;
+                                      font-family: inherit;
                                     }
-                                  }}
-                                  className={`w-full rounded-xl border bg-slate-50 p-3 text-[13px] shadow-sm outline-none focus:bg-white focus:border-primary transition-all font-semibold text-text-primary ${
-                                    formErrors.schedule ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
-                                  }`}
-                                />
+                                    .custom-inline-calendar-wrapper .rdp-months {
+                                      display: flex;
+                                      justify-content: center;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-month {
+                                      display: flex;
+                                      flex-direction: column;
+                                      gap: 8px;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-month_caption {
+                                      font-size: 13.5px;
+                                      font-weight: 700;
+                                      color: #334155;
+                                      text-align: left;
+                                      margin-left: 6px;
+                                      margin-bottom: 2px;
+                                      text-transform: capitalize;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-weekday {
+                                      font-size: 10.5px;
+                                      font-weight: 700;
+                                      color: #94a3b8;
+                                      width: 38px;
+                                      height: 38px;
+                                      text-align: center;
+                                      text-transform: uppercase;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-day {
+                                      width: 38px;
+                                      height: 38px;
+                                      padding: 0;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-day_button {
+                                      font-size: 12px;
+                                      font-weight: 500;
+                                      color: #334155;
+                                      width: 38px;
+                                      height: 38px;
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: center;
+                                      background: transparent;
+                                      border: none;
+                                      cursor: pointer;
+                                      transition: all 120ms ease;
+                                      position: relative;
+                                      border-radius: 9999px;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-selected .rdp-day_button {
+                                      background-color: #1976D2 !important;
+                                      color: white !important;
+                                      font-weight: 700 !important;
+                                      border-radius: 9999px !important;
+                                      border: none !important;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-selected {
+                                      background-color: transparent !important;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-day_button:hover {
+                                      background-color: #f1f5f9;
+                                      color: #0f172a;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-selected .rdp-day_button:hover {
+                                      background-color: #1565C0 !important;
+                                      color: white !important;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-root .rdp-nav {
+                                      position: absolute;
+                                      right: 12px;
+                                      top: 8px;
+                                      display: flex;
+                                      gap: 8px;
+                                      z-index: 20;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-button_next,
+                                    .custom-inline-calendar-wrapper .rdp-button_previous {
+                                      position: static !important;
+                                      width: 24px !important;
+                                      height: 24px !important;
+                                      display: flex !important;
+                                      align-items: center !important;
+                                      justify-content: center !important;
+                                      background: white !important;
+                                      border: 1px solid #e2e8f0 !important;
+                                      border-radius: 6px !important;
+                                      color: #1976D2 !important;
+                                      cursor: pointer !important;
+                                      transition: all 120ms ease !important;
+                                    }
+                                    .custom-inline-calendar-wrapper .rdp-button_next:hover,
+                                    .custom-inline-calendar-wrapper .rdp-button_previous:hover {
+                                      background: #f8fafc !important;
+                                      border-color: #cbd5e1 !important;
+                                    }
+                                  `}</style>
+                                  <DayPicker
+                                    mode="single"
+                                    required
+                                    selected={selectedDate}
+                                    onSelect={(date) => {
+                                      setSelectedDate(date);
+                                      if (date) {
+                                        const dateStr = format(date, 'yyyy-MM-dd');
+                                        const nextVal = `${dateStr}T${selectedTime}`;
+                                        setScheduleTime(nextVal);
+                                        setFormErrors(prev => {
+                                          const copy = { ...prev };
+                                          delete copy.schedule;
+                                          return copy;
+                                        });
+                                      }
+                                    }}
+                                    className="text-[13px] relative"
+                                    components={{
+                                      Chevron: (props) => {
+                                        const Icon = props.orientation === 'left' 
+                                          ? ChevronLeft 
+                                          : props.orientation === 'right' 
+                                            ? ChevronRight 
+                                            : ChevronDown;
+                                        return <Icon className={props.className} />;
+                                      }
+                                    }}
+                                  />
+                                  
+                                  <div className="flex flex-col gap-4 w-full md:w-auto md:min-w-[160px] md:border-l md:border-slate-200 md:pl-6 pt-4 md:pt-2">
+                                    <div className="flex flex-col gap-2">
+                                      <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Selected Date</span>
+                                      <span className="text-[14px] font-bold text-text-primary">
+                                        {selectedDate ? format(selectedDate, 'MMM dd, yyyy') : 'No date selected'}
+                                      </span>
+                                    </div>
+                                    <div className="flex flex-col gap-2">
+                                      <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Schedule Time</span>
+                                      <input 
+                                        type="time" 
+                                        value={selectedTime}
+                                        onChange={e => {
+                                          setSelectedTime(e.target.value);
+                                          if (selectedDate) {
+                                            const dateStr = format(selectedDate, 'yyyy-MM-dd');
+                                            const nextVal = `${dateStr}T${e.target.value}`;
+                                            setScheduleTime(nextVal);
+                                            setFormErrors(prev => {
+                                              const copy = { ...prev };
+                                              delete copy.schedule;
+                                              return copy;
+                                            });
+                                          }
+                                        }}
+                                        className="w-full rounded-xl border border-border-default px-3 py-2 text-[13px] font-semibold text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white hover:bg-slate-50 transition-colors"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+
                                 {formErrors.schedule && (
                                   <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.schedule}</span>
                                 )}
@@ -2327,7 +2486,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         {/* Back Button */}
                         <div className="flex justify-start pt-2 border-t border-border-default">
                           <button 
-                            onClick={() => setExpandedSteps(prev => [...prev.filter(x => x !== 4), 3])}
+                            onClick={() => setExpandedSteps([3])}
                             className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
                           >
                             Back to Content

@@ -633,6 +633,16 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                         selected={range}
                         onSelect={setRange}
                         className="text-[12px]"
+                        components={{
+                          Chevron: (props) => {
+                            const Icon = props.orientation === 'left' 
+                              ? ChevronLeft 
+                              : props.orientation === 'right' 
+                                ? ChevronRight 
+                                : ChevronDown;
+                            return <Icon className={props.className} />;
+                          }
+                        }}
                       />
                     </div>
 

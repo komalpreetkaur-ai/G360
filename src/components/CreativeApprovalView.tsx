@@ -818,12 +818,12 @@ export function CreativeApprovalView() {
         ) : (
           /* CARD GRID VIEW MODE */
           <div className="flex-1 overflow-y-auto flex flex-col justify-between">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 items-start select-none">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 items-stretch select-none">
               {visibleApprovals.length > 0 ? (
                 visibleApprovals.map((item) => (
                   <div 
                     key={item.id}
-                    className="group bg-white border border-border-default rounded-[16px] overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all h-fit flex flex-col"
+                    className="group bg-white border border-border-default rounded-[16px] overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all h-full flex flex-col"
                   >
                     {/* Visual Area */}
                     <div className="relative aspect-video bg-bg-surface-secondary overflow-hidden flex items-center justify-center border-b border-border-default">

@@ -8,7 +8,16 @@ import {
   X, 
   Image as ImageIcon,
   Check,
-  FileText
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  Calendar,
+  Filter,
+  List,
+  LayoutGrid,
+  Clock,
+  BarChart2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -23,9 +32,43 @@ interface CreativeApprovalItem {
   approvedDate: string;
   status: 'Pending' | 'Approved' | 'Rejected';
   comments?: string;
+  platform: 'facebook' | 'instagram';
+  type: 'Image' | 'Video';
 }
 
 type StatusVal = 'Pending' | 'Approved' | 'Rejected';
+
+// Custom platform icons matching ApprovalsView/Sidebar
+function PlatformIcon({ platform, size = 18 }: { platform: string; size?: number }) {
+  switch (platform) {
+    case 'instagram':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <defs>
+            <linearGradient id="ig-grad-approval" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f09433" />
+              <stop offset="25%" stopColor="#e6683c" />
+              <stop offset="50%" stopColor="#dc2743" />
+              <stop offset="75%" stopColor="#cc2366" />
+              <stop offset="100%" stopColor="#bc1888" />
+            </linearGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill="url(#ig-grad-approval)" />
+          <circle cx="12" cy="12" r="4" stroke="white" strokeWidth="1.8" fill="none" />
+          <circle cx="17.2" cy="6.8" r="1.1" fill="white" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className="shrink-0">
+          <rect width="24" height="24" rx="6" fill="#1877F2" />
+          <path d="M13.5 8.5H15V6h-1.5C12.1 6 11 7.1 11 8.5V10H9.5v2.5H11V18h2.5v-5.5H15l.5-2.5h-2V8.5z" fill="white" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
 
 function StatusBadge({ status, comments }: { status: StatusVal; comments?: string }) {
   const config: Record<StatusVal, { bg: string; text: string; dot: string; label: string }> = {
@@ -56,13 +99,50 @@ function StatusBadge({ status, comments }: { status: StatusVal; comments?: strin
 
 export function CreativeApprovalView() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'All' | 'Pending' | 'Approved' | 'Rejected'>('All');
+  const [selectedPlatform, setSelectedPlatform] = useState<string>('');
+  const [selectedPostType, setSelectedPostType] = useState<string>('');
+  const [selectedStatus, setSelectedStatus] = useState<string>('');
+  const [dateRange, setDateRange] = useState<string>('All Time');
+  const [viewMode, setViewMode] = useState<'table' | 'card'>('table');
+  const [activeDropdown, setActiveDropdown] = useState<'platform' | 'type' | 'status' | 'date' | 'page' | null>(null);
+
+  // Pagination states
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+
   const [selectedItem, setSelectedItem] = useState<CreativeApprovalItem | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
   const [isRejectMode, setIsRejectMode] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
   const [approvals, setApprovals] = useState<CreativeApprovalItem[]>([
+    {
+      id: 'app-9',
+      image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=300',
+      isPlaceholder: false,
+      requestName: 'Honda Civic mockup',
+      requestedBy: 'SophiaTurner',
+      assignedDate: '18 Jun 2026 11:20 AM',
+      approvedBy: '-',
+      approvedDate: '-',
+      status: 'Pending',
+      platform: 'facebook',
+      type: 'Image'
+    },
+    {
+      id: 'app-10',
+      image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=300',
+      isPlaceholder: false,
+      requestName: 'Instagram post preview',
+      requestedBy: 'Ravindar Chilwal',
+      assignedDate: '16 Jun 2026 3:45 PM',
+      approvedBy: 'Komalpreet',
+      approvedDate: '17 Jun 2026',
+      status: 'Approved',
+      comments: 'Beautiful layout and visual composition.',
+      platform: 'instagram',
+      type: 'Video'
+    },
     {
       id: 'app-1',
       image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=300',
@@ -72,7 +152,9 @@ export function CreativeApprovalView() {
       assignedDate: '28 May 2026 2:35 PM',
       approvedBy: '-',
       approvedDate: '-',
-      status: 'Pending'
+      status: 'Pending',
+      platform: 'facebook',
+      type: 'Image'
     },
     {
       id: 'app-2',
@@ -84,7 +166,9 @@ export function CreativeApprovalView() {
       approvedBy: 'EmmaWilson',
       approvedDate: '11 Jun 2026',
       status: 'Rejected',
-      comments: 'The image resolution is too low for printing.'
+      comments: 'The image resolution is too low for printing.',
+      platform: 'facebook',
+      type: 'Image'
     },
     {
       id: 'app-3',
@@ -96,7 +180,9 @@ export function CreativeApprovalView() {
       approvedBy: 'Olivia Parker',
       approvedDate: '28 May 2026',
       status: 'Approved',
-      comments: 'Approved for social distribution.'
+      comments: 'Approved for social distribution.',
+      platform: 'instagram',
+      type: 'Video'
     },
     {
       id: 'app-4',
@@ -107,7 +193,9 @@ export function CreativeApprovalView() {
       assignedDate: '28 May 2026 11:54 AM',
       approvedBy: '-',
       approvedDate: '-',
-      status: 'Pending'
+      status: 'Pending',
+      platform: 'instagram',
+      type: 'Image'
     },
     {
       id: 'app-5',
@@ -118,7 +206,9 @@ export function CreativeApprovalView() {
       assignedDate: '28 May 2026 11:00 AM',
       approvedBy: '-',
       approvedDate: '-',
-      status: 'Pending'
+      status: 'Pending',
+      platform: 'facebook',
+      type: 'Image'
     },
     {
       id: 'app-6',
@@ -130,7 +220,9 @@ export function CreativeApprovalView() {
       approvedBy: 'Olivia Parker',
       approvedDate: '28 May 2026',
       status: 'Rejected',
-      comments: 'Incorrect aspect ratio. Need 1:1 square image.'
+      comments: 'Incorrect aspect ratio. Need 1:1 square image.',
+      platform: 'instagram',
+      type: 'Image'
     },
     {
       id: 'app-7',
@@ -142,7 +234,9 @@ export function CreativeApprovalView() {
       approvedBy: 'EmmaWilson',
       approvedDate: '11 Jun 2026',
       status: 'Approved',
-      comments: 'Excellent quality.'
+      comments: 'Excellent quality.',
+      platform: 'facebook',
+      type: 'Video'
     },
     {
       id: 'app-8',
@@ -153,7 +247,9 @@ export function CreativeApprovalView() {
       assignedDate: '27 May 2026 5:25 PM',
       approvedBy: 'EmmaWilson',
       approvedDate: '11 Jun 2026',
-      status: 'Pending'
+      status: 'Pending',
+      platform: 'instagram',
+      type: 'Video'
     }
   ]);
 
@@ -203,21 +299,75 @@ export function CreativeApprovalView() {
     setTimeout(() => setToast(null), 3000);
   };
 
-  // Filter and Search approvals
+  // Parse approval assignedDate string for date range filtering
+  const parseApprovalDate = (dateStr: string): Date | null => {
+    if (!dateStr || dateStr === '-') return null;
+    const parts = dateStr.split(' ');
+    if (parts.length < 3) return null;
+    const day = parseInt(parts[0], 10);
+    const monthStr = parts[1].toLowerCase();
+    const year = parseInt(parts[2], 10);
+    const months: Record<string, number> = {
+      jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11
+    };
+    const month = months[monthStr.slice(0, 3)] ?? 0;
+    return new Date(year, month, day);
+  };
+
+  // Date range filter helper
+  const filterByDateRange = (assignedDate: string): boolean => {
+    if (dateRange === 'All Time') return true;
+    const itemDate = parseApprovalDate(assignedDate);
+    if (!itemDate) return false;
+    
+    // Treat June 18, 2026 as current system date
+    const now = new Date(2026, 5, 18);
+    const diffTime = now.getTime() - itemDate.getTime();
+    const diffDays = diffTime / (1000 * 3600 * 24);
+
+    if (dateRange === 'Today') {
+      return diffDays <= 1;
+    } else if (dateRange === 'Last 7 Days') {
+      return diffDays <= 7;
+    } else if (dateRange === 'Last 30 Days') {
+      return diffDays <= 30;
+    }
+    return true;
+  };
+
+  // Text search, Dropdown filter and Date filter logic
   const filteredApprovals = approvals.filter(item => {
     const matchesSearch = 
       item.requestName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.requestedBy.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.approvedBy.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesStatus = statusFilter === 'All' || item.status === statusFilter;
+    const matchesPlatform = !selectedPlatform || item.platform === selectedPlatform;
+    const matchesType = !selectedPostType || item.type === selectedPostType;
+    const matchesStatus = !selectedStatus || item.status === selectedStatus;
+    const matchesDate = filterByDateRange(item.assignedDate);
 
-    return matchesSearch && matchesStatus;
+    return matchesSearch && matchesPlatform && matchesType && matchesStatus && matchesDate;
   });
+
+  // Pagination page slicing
+  const visibleApprovals = filteredApprovals.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const totalPages = Math.ceil(filteredApprovals.length / pageSize);
+
+  // Dynamic Metrics counts
+  const totalApproved = approvals.filter(a => a.status === 'Approved').length;
+  const totalPending = approvals.filter(a => a.status === 'Pending').length;
+  const totalRejected = approvals.filter(a => a.status === 'Rejected').length;
+  const totalCount = approvals.length;
 
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page h-full overflow-hidden font-sans relative p-8 text-left">
       
+      {/* Click Away Blocker for Dropdowns */}
+      {activeDropdown && (
+        <div className="fixed inset-0 z-30 bg-transparent" onClick={() => setActiveDropdown(null)} />
+      )}
+
       {/* Toast Notification */}
       <AnimatePresence>
         {toast && (
@@ -237,119 +387,501 @@ export function CreativeApprovalView() {
         )}
       </AnimatePresence>
 
-      {/* Screen Title */}
-      <div className="flex items-center justify-between mb-5 shrink-0 select-none">
-        <div>
-          <h2 className="text-[17px] font-black text-text-primary tracking-tight uppercase">Creative Approval</h2>
-          <p className="text-[11.5px] text-text-tertiary font-semibold mt-0.5">Review, verify, and approve/reject assets submitted by editors.</p>
+      {/* ─── 1. Stats Metric Cards Grid ───────────────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 select-none shrink-0">
+        
+        {/* Approved Card */}
+        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
+              <BarChart2 size={18} />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">APPROVED</span>
+              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalApproved}</span>
+            </div>
+          </div>
+          <div className="w-6 h-6 rounded-full bg-success-container/70 flex items-center justify-center text-success border border-success/15 shadow-sm">
+            <Check size={12} strokeWidth={3} />
+          </div>
         </div>
 
-        {/* Quick Filter Tabs */}
-        <div className="flex items-center gap-1.5 bg-bg-surface-secondary/70 p-1 rounded-xl border border-border-default">
-          {(['All', 'Pending', 'Approved', 'Rejected'] as const).map(tab => {
-            const count = tab === 'All' 
-              ? approvals.length 
-              : approvals.filter(a => a.status === tab).length;
-            const isActive = statusFilter === tab;
+        {/* Pending Card */}
+        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
+              <BarChart2 size={18} />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">PENDING APPROVAL</span>
+              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalPending}</span>
+            </div>
+          </div>
+          <div className="w-6 h-6 rounded-full bg-warning-container/70 flex items-center justify-center text-warning border border-warning/15 shadow-sm">
+            <Clock size={12} strokeWidth={3} />
+          </div>
+        </div>
 
-            return (
-              <button
-                key={tab}
-                onClick={() => setStatusFilter(tab)}
-                className={`px-3 py-1.5 text-[11.5px] font-bold rounded-lg cursor-pointer transition-all flex items-center gap-1.5 ${
-                  isActive 
-                    ? 'bg-white text-primary shadow-sm border border-border-default/55' 
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {tab}
-                <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${
-                  isActive 
-                    ? 'bg-primary-container text-primary' 
-                    : 'bg-bg-surface-secondary text-text-secondary'
-                }`}>
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+        {/* Rejected Card */}
+        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
+              <BarChart2 size={18} />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">REJECTED REQUESTS</span>
+              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalRejected}</span>
+            </div>
+          </div>
+          <div className="w-6 h-6 rounded-full bg-error-container/70 flex items-center justify-center text-error border border-error/15 shadow-sm">
+            <X size={12} strokeWidth={3} />
+          </div>
+        </div>
+
+        {/* Total Card */}
+        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
+              <BarChart2 size={18} />
+            </div>
+            <div>
+              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">TOTAL REQUESTS</span>
+              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalCount}</span>
+            </div>
+          </div>
+          <div className="w-6 h-6 rounded-full bg-primary-container/70 flex items-center justify-center text-primary border border-primary/15 shadow-sm">
+            <FileText size={12} strokeWidth={2.5} />
+          </div>
         </div>
       </div>
 
-      {/* Search Input bar */}
-      <div className="relative mb-6 shrink-0 shadow-sm">
-        <input 
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search..."
-          className="w-full h-11 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[13px] font-medium text-text-primary focus:border-primary focus:outline-none transition-all placeholder:text-text-tertiary"
-        />
-        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary" />
-      </div>
+      {/* ─── 2. Filter Toolbar Row ───────────────────────────────────────────── */}
+      <div className="flex items-center justify-between mb-6 shrink-0 gap-4 select-none">
+        
+        {/* Search & Dropdown Filters Group */}
+        <div className="flex items-center gap-3 flex-wrap">
+          {/* Search bar */}
+          <div className="relative shadow-sm">
+            <input 
+              type="text"
+              value={searchQuery}
+              onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+              placeholder="Search approvals..."
+              className="w-[240px] h-10 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[12.5px] font-semibold text-text-primary focus:border-primary focus:outline-none transition-all placeholder:text-text-tertiary"
+            />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary" />
+          </div>
 
-      {/* Main Approvals Table */}
-      <div className="flex-1 bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
-        <div className="overflow-auto flex-1">
-          <table className="w-full text-left border-collapse min-w-[900px]">
-            <thead>
-              <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Image</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Request Name</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Requested By</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Assigned Date</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Approved By</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Approved Date</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold">Status</th>
-                <th className="px-4 py-3 align-middle bg-bg-surface-secondary font-bold text-center">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredApprovals.length > 0 ? (
-                filteredApprovals.map((item) => (
-                  <tr 
-                    key={item.id} 
-                    className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
+          {/* Platform Dropdown */}
+          <div className="relative">
+            <button 
+              type="button" 
+              onClick={() => setActiveDropdown(activeDropdown === 'platform' ? null : 'platform')}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'platform' ? 'border-primary text-primary' : ''}`}
+            >
+              <span>Platform: {selectedPlatform ? selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1) : 'All'}</span>
+              <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'platform' ? 'rotate(180deg)' : '' }} />
+            </button>
+            {activeDropdown === 'platform' && (
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                {['All', 'Facebook', 'Instagram'].map(p => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => { setSelectedPlatform(p === 'All' ? '' : p.toLowerCase()); setCurrentPage(1); setActiveDropdown(null); }}
+                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                      (p === 'All' && !selectedPlatform) || (selectedPlatform === p.toLowerCase())
+                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        : 'text-text-secondary'
+                    }`}
                   >
-                    {/* Image Column */}
-                    <td className="px-4 py-3 align-middle">
+                    {p}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Post Type Dropdown */}
+          <div className="relative">
+            <button 
+              type="button" 
+              onClick={() => setActiveDropdown(activeDropdown === 'type' ? null : 'type')}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'type' ? 'border-primary text-primary' : ''}`}
+            >
+              <span>Post Type: {selectedPostType || 'All'}</span>
+              <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'type' ? 'rotate(180deg)' : '' }} />
+            </button>
+            {activeDropdown === 'type' && (
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                {['All', 'Image', 'Video'].map(t => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => { setSelectedPostType(t === 'All' ? '' : t); setCurrentPage(1); setActiveDropdown(null); }}
+                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                      (t === 'All' && !selectedPostType) || (selectedPostType === t)
+                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        : 'text-text-secondary'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Status Dropdown */}
+          <div className="relative">
+            <button 
+              type="button" 
+              onClick={() => setActiveDropdown(activeDropdown === 'status' ? null : 'status')}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'status' ? 'border-primary text-primary' : ''}`}
+            >
+              <span>Status: {selectedStatus || 'All'}</span>
+              <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'status' ? 'rotate(180deg)' : '' }} />
+            </button>
+            {activeDropdown === 'status' && (
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                {['All', 'Pending', 'Approved', 'Rejected'].map(s => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => { setSelectedStatus(s === 'All' ? '' : s); setCurrentPage(1); setActiveDropdown(null); }}
+                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                      (s === 'All' && !selectedStatus) || (selectedStatus === s)
+                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        : 'text-text-secondary'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* View Mode Toggle & Date Filters Group */}
+        <div className="flex items-center gap-3">
+          
+          {/* Layout Mode Switcher */}
+          <div className="flex items-center bg-bg-surface-secondary border border-border-default rounded-xl p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode('table')}
+              title="Table View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+                viewMode === 'table'
+                  ? 'bg-white text-primary shadow-sm border border-border-default/50'
+                  : 'text-text-tertiary hover:text-text-secondary'
+              }`}
+            >
+              <List size={13} />
+              <span>Table</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('card')}
+              title="Card View"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+                viewMode === 'card'
+                  ? 'bg-white text-primary shadow-sm border border-border-default/50'
+                  : 'text-text-tertiary hover:text-text-secondary'
+              }`}
+            >
+              <LayoutGrid size={13} />
+              <span>Card</span>
+            </button>
+          </div>
+
+          {/* Date Picker Filter */}
+          <div className="relative">
+            <button 
+              type="button" 
+              onClick={() => setActiveDropdown(activeDropdown === 'date' ? null : 'date')}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'date' ? 'border-primary text-primary' : ''}`}
+            >
+              <Calendar size={14} className="text-text-tertiary" />
+              <span>{dateRange}</span>
+              <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'date' ? 'rotate(180deg)' : '' }} />
+            </button>
+            {activeDropdown === 'date' && (
+              <div className="absolute top-full right-0 mt-1.5 w-44 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                {['All Time', 'Today', 'Last 7 Days', 'Last 30 Days'].map(d => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => { setDateRange(d); setCurrentPage(1); setActiveDropdown(null); }}
+                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                      dateRange === d
+                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        : 'text-text-secondary'
+                    }`}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Detail Refine Toggle Button */}
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center border border-border-default bg-white rounded-xl text-text-secondary hover:bg-bg-surface-secondary shadow-sm transition-all active:scale-95"
+            title="Refine filters"
+          >
+            <Filter size={15} />
+          </button>
+        </div>
+
+      </div>
+
+      {/* ─── 3. Main Approvals List Section (Table or Card View) ────────────────── */}
+      <div className="flex-1 min-h-[350px] flex flex-col overflow-hidden">
+        
+        {viewMode === 'table' ? (
+          /* TABLE VIEW MODE */
+          <div className="flex-1 bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
+            <div className="overflow-auto flex-1">
+              <table className="w-full text-left border-collapse min-w-[1000px]">
+                <thead>
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
+                    <th className="px-4 py-3 w-16 text-center bg-bg-surface-secondary font-bold">S.No</th>
+                    <th className="px-4 py-3 w-[220px] bg-bg-surface-secondary font-bold">Date & Time</th>
+                    <th className="px-4 py-3 w-18 bg-bg-surface-secondary font-bold">Preview</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Type</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Platform</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Request Name</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Requested By</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Status</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold text-center w-16">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleApprovals.length > 0 ? (
+                    visibleApprovals.map((item, idx) => (
+                      <tr 
+                        key={item.id} 
+                        className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
+                      >
+                        {/* S.No */}
+                        <td className="px-4 py-3 text-center font-medium text-text-tertiary text-[12.5px] align-middle select-none">
+                          {idx + 1 + (currentPage - 1) * pageSize}
+                        </td>
+
+                        {/* Date & Time */}
+                        <td className="px-4 py-3 align-middle">
+                          <div className="flex flex-col gap-0.5 text-text-secondary text-[11.5px] font-semibold">
+                            <div>Requested: {item.assignedDate}</div>
+                            {item.status !== 'Pending' && (
+                              <div className="text-text-tertiary text-[11px] font-medium">
+                                Resolved: {item.approvedDate}
+                              </div>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* Image Column */}
+                        <td className="px-4 py-3 align-middle w-18">
+                          {item.isPlaceholder ? (
+                            <div className="w-10 h-10 rounded-lg bg-primary-container/20 border border-border-default flex items-center justify-center text-primary shadow-sm shrink-0">
+                              <ImageIcon size={16} />
+                            </div>
+                          ) : (
+                            <div className="w-10 h-10 rounded-lg overflow-hidden border border-border-default shadow-sm bg-bg-surface-secondary shrink-0 select-none">
+                              <img 
+                                src={item.image} 
+                                alt="Approval Request" 
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" 
+                              />
+                            </div>
+                          )}
+                        </td>
+
+                        {/* Post Type */}
+                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle select-none">{item.type}</td>
+
+                        {/* Platform */}
+                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">
+                          <div className="flex items-center gap-2 select-none">
+                            <PlatformIcon platform={item.platform} size={16} />
+                            <span className="capitalize">{item.platform}</span>
+                          </div>
+                        </td>
+
+                        {/* Request Name */}
+                        <td className="px-4 py-3 text-[12.5px] font-bold text-text-primary align-middle truncate max-w-[180px]">{item.requestName}</td>
+
+                        {/* Requested By */}
+                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.requestedBy}</td>
+
+                        {/* Status badge */}
+                        <td className="px-4 py-3 align-middle">
+                          <StatusBadge status={item.status} comments={item.comments} />
+                        </td>
+
+                        {/* Action Column */}
+                        <td className="px-4 py-3 text-center align-middle">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedItem(item);
+                              setIsRejectMode(false);
+                              setRejectionReason('');
+                            }}
+                            className="w-8 h-8 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors mx-auto"
+                            title="Review Request Details"
+                          >
+                            <MessageSquare size={14} className="text-primary" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={9} className="px-4 py-24 text-center text-text-tertiary text-[13px] font-medium">
+                        No approval requests match your filter options.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination Footer */}
+            <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
+              
+              {/* Counter */}
+              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+                Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
+              </span>
+
+              {/* Controls */}
+              <div className="flex items-center gap-4 relative">
+                
+                {/* Prev page button */}
+                <button 
+                  type="button" 
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm bg-white"
+                  title="Previous Page"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+
+                {/* Page index box */}
+                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm">
+                  {currentPage}
+                </span>
+
+                {/* Next page button */}
+                <button 
+                  type="button" 
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages || totalPages === 0}
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm bg-white"
+                  title="Next Page"
+                >
+                  <ChevronRight size={16} />
+                </button>
+
+                {/* Items per page size selector */}
+                <div className="relative">
+                  <button 
+                    type="button"
+                    onClick={() => setActiveDropdown(activeDropdown === 'page' ? null : 'page')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
+                  >
+                    <span>{pageSize} / page</span>
+                    <ChevronDown size={14} className="text-text-tertiary" />
+                  </button>
+
+                  {activeDropdown === 'page' && (
+                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                      {[10, 25, 50].map(size => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => { setPageSize(size); setCurrentPage(1); setActiveDropdown(null); }}
+                          className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                        >
+                          {size} / page
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* CARD GRID VIEW MODE */
+          <div className="flex-1 overflow-y-auto flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 items-start select-none">
+              {visibleApprovals.length > 0 ? (
+                visibleApprovals.map((item) => (
+                  <div 
+                    key={item.id}
+                    className="group bg-white border border-border-default rounded-[16px] overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all h-fit flex flex-col"
+                  >
+                    {/* Visual Area */}
+                    <div className="relative aspect-video bg-bg-surface-secondary overflow-hidden flex items-center justify-center border-b border-border-default">
                       {item.isPlaceholder ? (
-                        <div className="w-10 h-10 rounded-lg bg-primary-container/20 border border-border-default flex items-center justify-center text-primary shadow-sm shrink-0">
-                          <ImageIcon size={16} />
+                        <div className="w-full h-full flex flex-col items-center justify-center text-text-tertiary gap-1 bg-primary-container/10">
+                          <ImageIcon size={32} />
+                          <span className="text-[11px] font-bold">No Image Attached</span>
                         </div>
                       ) : (
-                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-border-default shadow-sm bg-bg-surface-secondary shrink-0">
-                          <img 
-                            src={item.image} 
-                            alt="Approval Request" 
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" 
-                          />
-                        </div>
+                        <img 
+                          src={item.image} 
+                          alt={item.requestName} 
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" 
+                        />
                       )}
-                    </td>
+                      {/* Status Badge in Card */}
+                      <div className="absolute top-3 right-3">
+                        <StatusBadge status={item.status} comments={item.comments} />
+                      </div>
+                      {/* Platform Indicator */}
+                      <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-[2px] p-1.5 rounded-lg border border-border-default/45 shadow-sm">
+                        <PlatformIcon platform={item.platform} size={15} />
+                      </div>
+                    </div>
 
-                    {/* Request Name */}
-                    <td className="px-4 py-3 text-[12.5px] font-bold text-text-primary align-middle">{item.requestName}</td>
+                    {/* Details Area */}
+                    <div className="p-4 flex flex-col gap-2 flex-1 min-w-0">
+                      <div className="flex justify-between items-start gap-2">
+                        <h3 className="text-[13.5px] font-bold text-text-primary truncate">{item.requestName}</h3>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-bg-surface-secondary text-text-secondary border border-border-default/60">
+                          {item.type}
+                        </span>
+                      </div>
+                      
+                      <div className="flex flex-col gap-0.5 text-[11.5px] text-text-secondary">
+                        <div>
+                          <span className="text-text-tertiary font-semibold">Requested By:</span> {item.requestedBy}
+                        </div>
+                        <div>
+                          <span className="text-text-tertiary font-semibold">Assigned On:</span> {item.assignedDate}
+                        </div>
+                        {item.status !== 'Pending' && (
+                          <div className="truncate">
+                            <span className="text-text-tertiary font-semibold">Resolved By:</span> {item.approvedBy} ({item.approvedDate})
+                          </div>
+                        )}
+                      </div>
+                    </div>
 
-                    {/* Requested By */}
-                    <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">{item.requestedBy}</td>
-
-                    {/* Assigned Date */}
-                    <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.assignedDate}</td>
-
-                    {/* Approved By */}
-                    <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">{item.approvedBy}</td>
-
-                    {/* Approved Date */}
-                    <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.approvedDate}</td>
-
-                    {/* Status badge */}
-                    <td className="px-4 py-3 align-middle">
-                      <StatusBadge status={item.status} comments={item.comments} />
-                    </td>
-
-                    {/* Action Column */}
-                    <td className="px-4 py-3 text-center align-middle">
+                    {/* Footer Action Area */}
+                    <div className="border-t border-border-default px-4 py-3 bg-bg-surface-secondary/20 flex justify-between items-center shrink-0">
+                      <span className="text-[11px] text-text-tertiary font-semibold truncate max-w-[150px]">
+                        {item.status !== 'Pending' && item.comments ? `"${item.comments}"` : 'No reviews yet'}
+                      </span>
                       <button
                         type="button"
                         onClick={() => {
@@ -357,27 +889,81 @@ export function CreativeApprovalView() {
                           setIsRejectMode(false);
                           setRejectionReason('');
                         }}
-                        className="w-8 h-8 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors mx-auto"
-                        title="Review Request Details"
+                        className="h-8 px-3 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-[11px] font-bold text-primary flex items-center gap-1.5 shadow-sm transition-all cursor-pointer select-none active:scale-[0.97]"
                       >
-                        <MessageSquare size={14} className="text-primary" />
+                        <MessageSquare size={12} />
+                        <span>Review</span>
                       </button>
-                    </td>
-                  </tr>
+                    </div>
+                  </div>
                 ))
               ) : (
-                <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-text-tertiary text-[13px] font-medium">
-                    No approval requests found.
-                  </td>
-                </tr>
+                <div className="col-span-full py-24 text-center text-text-tertiary text-[13px] font-medium">
+                  No approval requests match your filter options.
+                </div>
               )}
-            </tbody>
-          </table>
-        </div>
+            </div>
+
+            {/* Pagination Footer (under Card list) */}
+            <div className="h-16 mt-6 px-6 border border-border-default rounded-[18px] flex items-center justify-between select-none bg-white text-[13px] font-medium text-text-secondary shrink-0">
+              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+                Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
+              </span>
+
+              <div className="flex items-center gap-4 relative">
+                <button 
+                  type="button" 
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-white shadow-sm bg-white"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm animate-scaleIn">
+                  {currentPage}
+                </span>
+                <button 
+                  type="button" 
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages || totalPages === 0}
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-white shadow-sm bg-white"
+                >
+                  <ChevronRight size={16} />
+                </button>
+
+                <div className="relative">
+                  <button 
+                    type="button"
+                    onClick={() => setActiveDropdown(activeDropdown === 'page' ? null : 'page')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer shadow-sm"
+                  >
+                    <span>{pageSize} / page</span>
+                    <ChevronDown size={14} className="text-text-tertiary" />
+                  </button>
+
+                  {activeDropdown === 'page' && (
+                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-45 flex flex-col">
+                      {[10, 25, 50].map(size => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => { setPageSize(size); setCurrentPage(1); setActiveDropdown(null); }}
+                          className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                        >
+                          {size} / page
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
 
-      {/* Detail Modal Dialog */}
+      {/* ─── 4. Detail Modal Dialog ──────────────────────────────────────────── */}
       <AnimatePresence>
         {selectedItem && (
           <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">

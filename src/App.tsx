@@ -80,6 +80,15 @@ export default function App() {
     setPostToEdit(null);
   }, [userProfile]);
 
+  // Dynamic theme selector for BAM product
+  useEffect(() => {
+    if (selectedWorkspace === 'BAM') {
+      document.documentElement.setAttribute('data-theme', 'bam');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [selectedWorkspace]);
+
 
   const filteredPosts = posts.filter(post => {
     let match = true;

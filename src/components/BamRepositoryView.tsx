@@ -489,6 +489,7 @@ export default function BamRepositoryView() {
   const [isUploadDropdownOpen, setIsUploadDropdownOpen] = useState(false);
   const [isUploadMultipleModalOpen, setIsUploadMultipleModalOpen] = useState(false);
   const [selectedUploadFile, setSelectedUploadFile] = useState<{ name: string; url: string } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string; type: 'folder' | 'creative' | 'bulk' } | null>(null);
   
   // Drag and Drop files from desktop states
   const [isDraggingWindowFiles, setIsDraggingWindowFiles] = useState(false);
@@ -1243,7 +1244,7 @@ export default function BamRepositoryView() {
                     {selectedItemIds.length} selected
                   </span>
                   <button
-                    onClick={handleBulkDelete}
+                    onClick={() => setDeleteTarget({ id: 'bulk', name: `${selectedItemIds.length} items`, type: 'bulk' })}
                     className="h-8 px-3 bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-[11px] font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Trash2 size={12} />
@@ -1452,9 +1453,9 @@ export default function BamRepositoryView() {
                                     type="button"
                                     onClick={() => {
                                       setActiveFolderMenuId(null);
-                                      handleDeleteFolder(folder.id);
+                                      setDeleteTarget({ id: folder.id, name: folder.name, type: 'folder' });
                                     }}
-                                    className="flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-bold text-red-650 hover:bg-red-50 w-full text-left cursor-pointer transition-colors"
+                                    className="flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-bold text-red-655 hover:bg-red-50 w-full text-left cursor-pointer transition-colors"
                                   >
                                     <Trash2 size={13} />
                                     Delete
@@ -1629,7 +1630,7 @@ export default function BamRepositoryView() {
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         setActiveCreativeMenuId(null);
-                                        handleDeleteCreative(creative.id);
+                                        setDeleteTarget({ id: creative.id, name: creative.name, type: 'creative' });
                                       }}
                                       className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-bold text-red-655 hover:bg-red-50 w-full text-left cursor-pointer transition-colors"
                                     >
@@ -1877,7 +1878,7 @@ export default function BamRepositoryView() {
                                       type="button"
                                       onClick={() => {
                                         setActiveListFolderMenuId(null);
-                                        handleDeleteFolder(folder.id);
+                                        setDeleteTarget({ id: folder.id, name: folder.name, type: 'folder' });
                                       }}
                                       className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-bold text-red-600 hover:bg-red-50 w-full text-left cursor-pointer transition-colors"
                                     >
@@ -1987,7 +1988,7 @@ export default function BamRepositoryView() {
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         setActiveListCreativeMenuId(null);
-                                        handleDeleteCreative(creative.id);
+                                        setDeleteTarget({ id: creative.id, name: creative.name, type: 'creative' });
                                       }}
                                       className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-bold text-red-650 hover:bg-red-50 w-full text-left cursor-pointer transition-colors"
                                     >
@@ -2297,8 +2298,7 @@ export default function BamRepositoryView() {
                   </button>
                   <button 
                     onClick={() => {
-                      handleDeleteCreative(selectedCreative.id);
-                      setSelectedCreative(null);
+                      setDeleteTarget({ id: selectedCreative.id, name: selectedCreative.name, type: 'creative' });
                     }}
                     className="flex h-10 w-10 items-center justify-center rounded-full text-text-secondary hover:text-red-650 hover:bg-red-50 border border-border-default transition-all cursor-pointer shrink-0"
                     title="Delete asset"
@@ -3016,6 +3016,51 @@ export default function BamRepositoryView() {
               </button>
             </div>
             
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal Popup */}
+      {deleteTarget && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
+          <div className="bg-white border border-gray-200 rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden animate-scaleIn text-left p-6 flex flex-col items-center text-center">
+            <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-4 animate-bounce">
+              <Trash2 className="w-6 h-6" />
+            </div>
+
+            <h3 className="text-[17px] font-bold text-gray-800 mb-2">Delete {deleteTarget.type === 'folder' ? 'Folder' : deleteTarget.type === 'bulk' ? 'Selected Items' : 'Asset'}?</h3>
+            <p className="text-[13px] text-gray-500 mb-6 leading-relaxed">
+              Are you sure you want to delete <span className="font-semibold text-gray-700">"{deleteTarget.name}"</span>? 
+              {deleteTarget.type === 'folder' && " All nested folders and assets inside it will also be deleted."}
+              {deleteTarget.type === 'bulk' && " All selected folders and assets will be permanently removed."} 
+              This action cannot be undone.
+            </p>
+
+            <div className="flex w-full gap-3">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="flex-1 h-10 border border-gray-300 text-gray-700 text-[13px] font-bold rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (deleteTarget.type === 'folder') {
+                    handleDeleteFolder(deleteTarget.id);
+                  } else if (deleteTarget.type === 'creative') {
+                    handleDeleteCreative(deleteTarget.id);
+                  } else if (deleteTarget.type === 'bulk') {
+                    handleBulkDelete();
+                  }
+                  setDeleteTarget(null);
+                }}
+                className="flex-1 h-10 bg-red-500 hover:bg-red-650 text-white text-[13px] font-bold rounded-lg transition-colors shadow-md cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -13,13 +13,28 @@ import { CalendarView } from './components/CalendarView';
 import { AccountsView } from './components/AccountsView';
 import { ActivityLogView } from './components/ActivityLogView';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
+import { ReportsView } from './components/ReportsView';
 import { DuplicateConfirmModal } from './components/DuplicateConfirmModal';
 import { RejectReasonModal } from './components/RejectReasonModal';
 import { Toast } from './components/Toast';
 import { mockPosts } from './data';
 import { Post } from './types';
 import { motion, AnimatePresence } from 'motion/react';
-import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon } from 'lucide-react';
+import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon } from 'lucide-react';
+import BamRepositoryView from './components/BamRepositoryView';
+
+const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
+  <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
+    <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
+      <Icon className="w-10 h-10 text-blue-500" />
+    </div>
+    <h2 className="text-[20px] font-extrabold text-gray-800 tracking-tight mb-2">{title}</h2>
+    <p className="text-[13.5px] text-gray-500 max-w-md leading-relaxed">{description}</p>
+    <button className="h-10 px-6 bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold rounded-lg transition-colors shadow-md mt-6 active:scale-[0.98] cursor-pointer">
+      Get Started
+    </button>
+  </div>
+);
 
 export default function App() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
@@ -27,6 +42,8 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
+  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Socionix');
+  const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
   const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('publisher');
   const [filters, setFilters] = useState<{ postedBy: string[], platform: string[], postType: string[], dateRange: string }>({
@@ -58,6 +75,7 @@ export default function App() {
   useEffect(() => {
     setCurrentView('dashboard');
     setActiveTab('recent');
+    setActiveBamTab('repository');
     setSelectedPost(null);
     setPostToEdit(null);
   }, [userProfile]);
@@ -294,6 +312,10 @@ export default function App() {
           setActiveTab(tab);
           setCurrentView('dashboard');
         }} 
+        selectedWorkspace={selectedWorkspace}
+        setSelectedWorkspace={setSelectedWorkspace}
+        activeBamTab={activeBamTab}
+        setActiveBamTab={setActiveBamTab}
         userProfile={userProfile}
         setUserProfile={setUserProfile}
       />
@@ -307,7 +329,29 @@ export default function App() {
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
         
-        {currentView === 'create-image-post' ? (
+        {selectedWorkspace === 'BAM' ? (
+          activeBamTab === 'repository' ? (
+            <BamRepositoryView />
+          ) : activeBamTab === 'creative-approval' ? (
+            <BamTabPlaceholder 
+              title="Creative Approval" 
+              description="Review, comment, and approve creatives submitted by editors and publishers. Maintain brand quality control in real-time." 
+              icon={Lightbulb} 
+            />
+          ) : activeBamTab === 'translation' ? (
+            <BamTabPlaceholder 
+              title="Translation & Localization" 
+              description="Translate asset copy, descriptions, and taglines dynamically across multiple regions and localized dialects." 
+              icon={Languages} 
+            />
+          ) : (
+            <BamTabPlaceholder 
+              title="AI Image Editor" 
+              description="Edit asset dimensions, apply filters, and upscale creatives automatically using built-in AI graphic tooling." 
+              icon={ImageIcon} 
+            />
+          )
+        ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {
               setCurrentView('dashboard');
@@ -337,20 +381,7 @@ export default function App() {
         ) : activeTab === 'accounts' ? (
           <AccountsView setToast={setToast} />
         ) : activeTab === 'reports' ? (
-          <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden">
-            <header className="h-[72px] px-8 flex items-center bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-              <h1 className="text-[20px] font-medium tracking-tight">Reports</h1>
-            </header>
-            <div className="flex-1 overflow-y-auto p-8 select-none">
-              <div className="bg-white border border-border-default rounded-[20px] p-8 shadow-sm flex flex-col items-center justify-center py-24 text-text-tertiary">
-                <div className="w-16 h-16 rounded-2xl bg-primary-container border border-primary-light/10 flex items-center justify-center mb-4">
-                  <ReportsIcon className="w-7 h-7 text-primary" />
-                </div>
-                <h3 className="text-[15px] font-bold text-text-primary">Reports & Analytics</h3>
-                <p className="text-[12.5px] text-text-tertiary mt-1">Track aggregate impressions, clickthroughs, and brand engagement statistics.</p>
-              </div>
-            </div>
-          </div>
+          <ReportsView />
         ) : activeTab === 'activity-logs' ? (
           <ActivityLogView setToast={setToast} />
         ) : (

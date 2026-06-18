@@ -1,5 +1,22 @@
 import { useState, useRef, useEffect } from 'react';
-import { Clock, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight, Settings, LayoutGrid, Check, Calendar, UserCog, FileText, List } from 'lucide-react';
+import { 
+  Clock, 
+  CalendarCheck, 
+  ChevronDown, 
+  ChevronLeft, 
+  ChevronRight, 
+  Settings, 
+  LayoutGrid, 
+  Check, 
+  Calendar, 
+  UserCog, 
+  FileText, 
+  List,
+  Database,
+  Lightbulb,
+  Languages,
+  Image
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 // Custom icons matching the platform logos in the user's shared image
@@ -111,19 +128,56 @@ const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: n
   </div>
 );
 
+const BamLogo = ({ collapsed }: { collapsed?: boolean }) => (
+  <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
+    <div className="flex items-center gap-1.5 font-sans">
+      <div className="relative font-black text-[22px] tracking-tight leading-none select-none flex items-center">
+        {/* The B has a small left vertical bar in orange */}
+        <span className="relative text-slate-900 pl-1.5">
+          <span className="absolute left-0 top-0.5 bottom-0.5 w-[3px] bg-[#FF5A1F] rounded-full" />
+          B
+        </span>
+        {!collapsed && <span className="text-slate-900 ml-0.5">AM</span>}
+      </div>
+    </div>
+  </div>
+);
+
+const bamMenuItems = [
+  { id: 'repository', label: 'Repository', icon: Database },
+  { id: 'creative-approval', label: 'Creative Approval', icon: Lightbulb },
+  { id: 'translation', label: 'Translation', icon: Languages },
+  { id: 'image-editor', label: 'Image Editor', icon: Image }
+] as const;
+
+type BamMenuTabId = typeof bamMenuItems[number]['id'];
+
+const bamMenuByRole = {
+  publisher: ['repository', 'creative-approval', 'translation', 'image-editor'],
+  editor: ['repository', 'creative-approval', 'translation', 'image-editor'],
+  superadmin: ['repository', 'creative-approval', 'translation', 'image-editor']
+} as const;
+
 export function Sidebar({ 
   activeId, 
   setActiveId,
+  selectedWorkspace,
+  setSelectedWorkspace,
+  activeBamTab,
+  setActiveBamTab,
   userProfile,
   setUserProfile
 }: { 
   activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'; 
   setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs') => void; 
+  selectedWorkspace: string;
+  setSelectedWorkspace: (workspace: string) => void;
+  activeBamTab: 'repository' | 'creative-approval' | 'translation' | 'image-editor';
+  setActiveBamTab: (tab: 'repository' | 'creative-approval' | 'translation' | 'image-editor') => void;
   userProfile: 'publisher' | 'editor' | 'superadmin';
   setUserProfile: (profile: 'publisher' | 'editor' | 'superadmin') => void;
 }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [selectedWorkspace, setSelectedWorkspace] = useState('Socionix');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -217,7 +271,11 @@ export function Sidebar({
 
       {/* 1. Static Logo Header */}
       <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
-        <SocionixLogo collapsed={isCollapsed} scale={1.05} />
+        {selectedWorkspace === 'BAM' ? (
+          <BamLogo collapsed={isCollapsed} />
+        ) : (
+          <SocionixLogo collapsed={isCollapsed} scale={1.05} />
+        )}
       </div>
 
       {/* 2. Switch platform dropdown */}
@@ -294,63 +352,123 @@ export function Sidebar({
 
       {/* 3. Navigation Links */}
       <div className="flex flex-col gap-2 px-2.5 flex-1 overflow-y-auto custom-scrollbar">
-        {menuByRole[userProfile].map((tabId) => {
-          const item = allMenuItems.find(i => i.id === tabId);
-          if (!item) return null;
-          const IconComponent = item.icon;
-          const isActive = activeId === tabId;
+        {selectedWorkspace === 'BAM' ? (
+          bamMenuByRole[userProfile].map((tabId) => {
+            const item = bamMenuItems.find(i => i.id === tabId);
+            if (!item) return null;
+            const IconComponent = item.icon;
+            const isActive = activeBamTab === tabId;
 
-          return (
-            <button
-              key={tabId}
-              type="button"
-              onClick={() => setActiveId(tabId)}
-              className={`relative flex items-center group ${
-                isCollapsed 
-                  ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-                  : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
-              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                isActive 
-                  ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
-                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
-              }`}
-            >
-              {isActive && (
-                <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
-              )}
-
-              <IconComponent 
-                size={20} 
-                strokeWidth={isActive ? 2.5 : 2} 
-                className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
-                  isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
-                }`} 
-              />
-              
-              <AnimatePresence mode="wait">
-                {!isCollapsed && (
-                  <motion.span 
-                    initial={{ opacity: 0, width: 0 }}
-                    animate={{ opacity: 1, width: 'auto' }}
-                    exit={{ opacity: 0, width: 0 }}
-                    className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                      isActive ? 'font-semibold' : 'font-medium'
-                    }`}
-                  >
-                    {item.label}
-                  </motion.span>
+            return (
+              <button
+                key={tabId}
+                type="button"
+                onClick={() => setActiveBamTab(tabId)}
+                className={`relative flex items-center group ${
+                  isCollapsed 
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                  isActive 
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
                 )}
-              </AnimatePresence>
 
-              {isCollapsed && (
-                <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
-                  {item.label}
-                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
-                </div>
-              )}
-            </button>
-          );
-        })}
+                <IconComponent 
+                  size={20} 
+                  strokeWidth={isActive ? 2.5 : 2} 
+                  className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                    isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                  }`} 
+                />
+                
+                <AnimatePresence mode="wait">
+                  {!isCollapsed && (
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-semibold' : 'font-medium'
+                      }`}
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
+        ) : (
+          menuByRole[userProfile].map((tabId) => {
+            const item = allMenuItems.find(i => i.id === tabId);
+            if (!item) return null;
+            const IconComponent = item.icon;
+            const isActive = activeId === tabId;
+
+            return (
+              <button
+                key={tabId}
+                type="button"
+                onClick={() => setActiveId(tabId)}
+                className={`relative flex items-center group ${
+                  isCollapsed 
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                  isActive 
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                )}
+
+                <IconComponent 
+                  size={20} 
+                  strokeWidth={isActive ? 2.5 : 2} 
+                  className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                    isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                  }`} 
+                />
+                
+                <AnimatePresence mode="wait">
+                  {!isCollapsed && (
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-semibold' : 'font-medium'
+                      }`}
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
+        )}
       </div>
       {/* 4. Premium Profile Footer */}
       <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
@@ -358,11 +476,19 @@ export function Sidebar({
 
         <button 
           type="button"
-          onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+          onClick={() => {
+            if (selectedWorkspace.toLowerCase() !== 'bam') {
+              setIsProfileMenuOpen(!isProfileMenuOpen);
+            }
+          }}
           className={`flex items-center text-left shrink-0 ${
             isCollapsed 
-              ? 'justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary transition-all cursor-pointer' 
-              : 'w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary/60 transition-colors cursor-pointer'
+              ? `justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 ${
+                  selectedWorkspace.toLowerCase() === 'bam' ? 'cursor-default' : 'hover:bg-bg-surface-secondary cursor-pointer'
+                } transition-all` 
+              : `w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 ${
+                  selectedWorkspace.toLowerCase() === 'bam' ? 'cursor-default' : 'hover:bg-bg-surface-secondary/60 cursor-pointer'
+                } transition-colors`
           } outline-none mt-1`}
         >
           <div className="relative shrink-0">
@@ -382,15 +508,17 @@ export function Sidebar({
                   {profileDetails[userProfile].role}
                 </span>
               </div>
-              <div className="text-text-tertiary ml-auto hover:text-text-secondary transition-colors">
-                <ChevronDown size={14} className={`transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180 text-primary' : ''}`} />
-              </div>
+              {selectedWorkspace.toLowerCase() !== 'bam' && (
+                <div className="text-text-tertiary ml-auto hover:text-text-secondary transition-colors">
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180 text-primary' : ''}`} />
+                </div>
+              )}
             </>
           )}
         </button>
 
         <AnimatePresence>
-          {isProfileMenuOpen && (
+          {isProfileMenuOpen && selectedWorkspace.toLowerCase() !== 'bam' && (
             <motion.div 
               initial={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}

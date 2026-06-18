@@ -22,6 +22,7 @@ import { Post } from './types';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon } from 'lucide-react';
 import BamRepositoryView from './components/BamRepositoryView';
+import { CreativeApprovalView } from './components/CreativeApprovalView';
 
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
@@ -333,11 +334,7 @@ export default function App() {
           activeBamTab === 'repository' ? (
             <BamRepositoryView />
           ) : activeBamTab === 'creative-approval' ? (
-            <BamTabPlaceholder 
-              title="Creative Approval" 
-              description="Review, comment, and approve creatives submitted by editors and publishers. Maintain brand quality control in real-time." 
-              icon={Lightbulb} 
-            />
+            <CreativeApprovalView />
           ) : activeBamTab === 'translation' ? (
             <BamTabPlaceholder 
               title="Translation & Localization" 

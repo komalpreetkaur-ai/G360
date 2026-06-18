@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, 
   FolderPlus, 
@@ -117,6 +117,100 @@ const ColorFolderIcon = ({ color }: { color: keyof typeof folderColorClasses }) 
     </div>
   );
 };
+
+interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface CustomSingleSelectProps {
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+  placeholder?: string;
+  error?: string;
+  size?: 'sm' | 'md';
+}
+
+function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Option...', error, size = 'md' }: CustomSingleSelectProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const selectedOption = options.find(opt => opt.value === value);
+
+  return (
+    <div className="relative w-full font-sans text-left" ref={containerRef}>
+      <div 
+        onClick={() => setIsOpen(!isOpen)}
+        className={`w-full bg-white flex items-center justify-between cursor-pointer transition-all border ${
+          size === 'sm' 
+            ? 'px-3 py-1.5 min-h-[34px] rounded-xl text-[12.5px] font-bold text-gray-750 shadow-sm border-gray-200'
+            : 'px-4 py-3 min-h-[48px] rounded-xl shadow-xs border-[#E2E8F0] hover:border-gray-300'
+        } ${
+          isOpen 
+            ? 'border-primary ring-2 ring-primary/20' 
+            : error 
+              ? 'border-red-500 ring-2 ring-red-500/20' 
+              : ''
+        }`}
+      >
+        <span className={`truncate ${
+          size === 'sm'
+            ? 'text-[12.5px] font-bold ' + (selectedOption ? 'text-gray-750' : 'text-gray-400')
+            : 'text-[14px] font-semibold ' + (selectedOption ? 'text-gray-800' : 'text-gray-400')
+        }`}>
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <ChevronDown 
+          className={`text-gray-400 transition-transform duration-200 ${
+            size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'
+          } ${isOpen ? 'rotate-180 text-primary' : ''}`} 
+        />
+      </div>
+
+      {isOpen && (
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fadeIn">
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <div
+                key={opt.value}
+                onClick={() => {
+                  onChange(opt.value);
+                  setIsOpen(false);
+                }}
+                className={`cursor-pointer transition-colors flex items-center justify-between ${
+                  size === 'sm'
+                    ? 'px-3 py-2 text-[12.5px] font-bold'
+                    : 'px-4 py-3 text-[14px] font-semibold'
+                } ${
+                  isSelected 
+                    ? 'bg-[#e9f2ff]/60 text-primary hover:bg-[#e9f2ff]' 
+                    : 'bg-white hover:bg-slate-50 text-gray-800'
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && (
+                  <Check className={`text-primary ${size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} strokeWidth={2.5} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function BamRepositoryView() {
   // Folders state
@@ -1483,15 +1577,18 @@ export default function BamRepositoryView() {
                       <h3 className="text-[15px] font-black text-gray-855 tracking-tight uppercase">Recent Files</h3>
                       
                       {/* Year Selection Dropdown */}
-                      <select
-                        value={selectedCalendarYear}
-                        onChange={(e) => setSelectedCalendarYear(e.target.value)}
-                        className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm cursor-pointer"
-                      >
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
-                      </select>
+                      <div className="w-[90px]">
+                        <CustomSingleSelect
+                          value={selectedCalendarYear}
+                          onChange={(val) => setSelectedCalendarYear(val)}
+                          options={[
+                            { value: '2026', label: '2026' },
+                            { value: '2025', label: '2025' },
+                            { value: '2024', label: '2024' }
+                          ]}
+                          size="sm"
+                        />
+                      </div>
                     </div>
 
                     {/* Month Tabs */}
@@ -1712,15 +1809,18 @@ export default function BamRepositoryView() {
                     <h3 className="text-[15px] font-black text-gray-855 tracking-tight uppercase">Recent Files</h3>
                     
                     {/* Year Selection Dropdown */}
-                    <select
-                      value={selectedCalendarYear}
-                      onChange={(e) => setSelectedCalendarYear(e.target.value)}
-                      className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm cursor-pointer"
-                    >
-                      <option value="2026">2026</option>
-                      <option value="2025">2025</option>
-                      <option value="2024">2024</option>
-                    </select>
+                    <div className="w-[90px]">
+                      <CustomSingleSelect
+                        value={selectedCalendarYear}
+                        onChange={(val) => setSelectedCalendarYear(val)}
+                        options={[
+                          { value: '2026', label: '2026' },
+                          { value: '2025', label: '2025' },
+                          { value: '2024', label: '2024' }
+                        ]}
+                        size="sm"
+                      />
+                    </div>
                   </div>
 
                   {/* Month Tabs */}
@@ -2522,34 +2622,26 @@ export default function BamRepositoryView() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[13px] font-semibold text-[#111827] block mb-1">Yearly Tags</label>
-                    <div className="relative">
-                      <select
-                        value={uploadYear}
-                        onChange={(e) => setUploadYear(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                      >
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
-                      </select>
-                      <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-                    </div>
+                    <label className="text-[13px] font-semibold text-[#111827] block mb-1.5">Yearly Tags</label>
+                    <CustomSingleSelect
+                      value={uploadYear}
+                      onChange={(val) => setUploadYear(val)}
+                      options={[
+                        { value: '2026', label: '2026' },
+                        { value: '2025', label: '2025' },
+                        { value: '2024', label: '2024' }
+                      ]}
+                    />
                   </div>
                   <div>
-                    <label className="text-[13px] font-semibold text-[#111827] block mb-1">Monthly Tags</label>
-                    <div className="relative">
-                      <select
-                        value={uploadMonth}
-                        onChange={(e) => setUploadMonth(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                      >
-                        {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
-                          <option key={month} value={month}>{month}</option>
-                        ))}
-                      </select>
-                      <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-                    </div>
+                    <label className="text-[13px] font-semibold text-[#111827] block mb-1.5">Monthly Tags</label>
+                    <CustomSingleSelect
+                      value={uploadMonth}
+                      onChange={(val) => setUploadMonth(val)}
+                      options={[
+                        'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'
+                      ].map(month => ({ value: month, label: month }))}
+                    />
                   </div>
                 </div>
               </div>
@@ -2635,34 +2727,26 @@ export default function BamRepositoryView() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[13px] font-semibold text-[#111827] block mb-1">Yearly Tags</label>
-                    <div className="relative">
-                      <select
-                        value={uploadYear}
-                        onChange={(e) => setUploadYear(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                      >
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
-                      </select>
-                      <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-                    </div>
+                    <label className="text-[13px] font-semibold text-[#111827] block mb-1.5">Yearly Tags</label>
+                    <CustomSingleSelect
+                      value={uploadYear}
+                      onChange={(val) => setUploadYear(val)}
+                      options={[
+                        { value: '2026', label: '2026' },
+                        { value: '2025', label: '2025' },
+                        { value: '2024', label: '2024' }
+                      ]}
+                    />
                   </div>
                   <div>
-                    <label className="text-[13px] font-semibold text-[#111827] block mb-1">Monthly Tags</label>
-                    <div className="relative">
-                      <select
-                        value={uploadMonth}
-                        onChange={(e) => setUploadMonth(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                      >
-                        {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
-                          <option key={month} value={month}>{month}</option>
-                        ))}
-                      </select>
-                      <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
-                    </div>
+                    <label className="text-[13px] font-semibold text-[#111827] block mb-1.5">Monthly Tags</label>
+                    <CustomSingleSelect
+                      value={uploadMonth}
+                      onChange={(val) => setUploadMonth(val)}
+                      options={[
+                        'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'
+                      ].map(month => ({ value: month, label: month }))}
+                    />
                   </div>
                 </div>
               </div>
@@ -2905,21 +2989,17 @@ export default function BamRepositoryView() {
                 {dragUploadMode === 'existing' ? (
                   <div>
                     <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Select Folder</label>
-                    <div className="relative">
-                      <select
-                        value={dragUploadTargetFolderId || ''}
-                        onChange={(e) => setDragUploadTargetFolderId(e.target.value || null)}
-                        className="w-full h-11 pl-3.5 pr-10 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-xl text-[13.5px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                      >
-                        <option value="">NADA (Root Directory)</option>
-                        {folders.map(f => (
-                          <option key={f.id} value={f.id}>
-                            {getFolderPath(f.id)}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" />
-                    </div>
+                    <CustomSingleSelect
+                      value={dragUploadTargetFolderId || ''}
+                      onChange={(val) => setDragUploadTargetFolderId(val || null)}
+                      options={[
+                        { value: '', label: 'NADA (Root Directory)' },
+                        ...folders.map(f => ({
+                          value: f.id,
+                          label: getFolderPath(f.id)
+                        }))
+                      ]}
+                    />
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -2959,33 +3039,25 @@ export default function BamRepositoryView() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Yearly Tags</label>
-                  <div className="relative">
-                    <select
-                      value={uploadYear}
-                      onChange={(e) => setUploadYear(e.target.value)}
-                      className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                    >
-                      <option value="2026">2026</option>
-                      <option value="2025">2025</option>
-                      <option value="2024">2024</option>
-                    </select>
-                    <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" />
-                  </div>
+                  <CustomSingleSelect
+                    value={uploadYear}
+                    onChange={(val) => setUploadYear(val)}
+                    options={[
+                      { value: '2026', label: '2026' },
+                      { value: '2025', label: '2025' },
+                      { value: '2024', label: '2024' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Monthly Tags</label>
-                  <div className="relative">
-                    <select
-                      value={uploadMonth}
-                      onChange={(e) => setUploadMonth(e.target.value)}
-                      className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
-                    >
-                      {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
-                        <option key={month} value={month}>{month}</option>
-                      ))}
-                    </select>
-                    <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-455 pointer-events-none" />
-                  </div>
+                  <CustomSingleSelect
+                    value={uploadMonth}
+                    onChange={(val) => setUploadMonth(val)}
+                    options={[
+                      'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'
+                    ].map(month => ({ value: month, label: month }))}
+                  />
                 </div>
               </div>
             </div>

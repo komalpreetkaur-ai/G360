@@ -26,11 +26,11 @@ import BamRepositoryView from './components/BamRepositoryView';
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
     <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
-      <Icon className="w-10 h-10 text-blue-500" />
+      <Icon className="w-10 h-10 text-primary" />
     </div>
     <h2 className="text-[20px] font-extrabold text-gray-800 tracking-tight mb-2">{title}</h2>
     <p className="text-[13.5px] text-gray-500 max-w-md leading-relaxed">{description}</p>
-    <button className="h-10 px-6 bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold rounded-lg transition-colors shadow-md mt-6 active:scale-[0.98] cursor-pointer">
+    <button className="h-10 px-6 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg transition-colors shadow-md mt-6 active:scale-[0.98] cursor-pointer">
       Get Started
     </button>
   </div>

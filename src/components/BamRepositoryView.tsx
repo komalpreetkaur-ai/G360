@@ -342,15 +342,15 @@ export default function BamRepositoryView() {
                 }}
                 onDragOver={(e) => {
                   e.preventDefault();
-                  e.currentTarget.classList.add('bg-blue-50', 'text-blue-600');
+                  e.currentTarget.classList.add('bg-primary-container', 'text-primary');
                 }}
                 onDragLeave={(e) => {
                   e.preventDefault();
-                  e.currentTarget.classList.remove('bg-blue-50', 'text-blue-600');
+                  e.currentTarget.classList.remove('bg-primary-container', 'text-primary');
                 }}
                 onDrop={(e) => {
                   e.preventDefault();
-                  e.currentTarget.classList.remove('bg-blue-50', 'text-blue-600');
+                  e.currentTarget.classList.remove('bg-primary-container', 'text-primary');
                   const itemId = e.dataTransfer.getData('text/plain');
                   const itemType = e.dataTransfer.getData('item-type') as 'folder' | 'creative';
                   if (itemId && itemType) {
@@ -359,7 +359,7 @@ export default function BamRepositoryView() {
                 }}
                 className={`flex items-center gap-1.5 px-2 py-1 rounded-lg transition-colors cursor-pointer group ${
                   isActive 
-                    ? 'bg-blue-50 text-blue-600 font-bold' 
+                    ? 'bg-primary-container text-primary font-bold' 
                     : 'hover:bg-gray-50 text-gray-750'
                 }`}
               >
@@ -376,7 +376,7 @@ export default function BamRepositoryView() {
                 {/* Folder icon */}
                 <Folder 
                   size={14} 
-                  className={isActive ? 'text-blue-500' : 'text-gray-400 group-hover:text-gray-600'} 
+                  className={isActive ? 'text-primary' : 'text-gray-400 group-hover:text-gray-600'} 
                   fill="currentColor" 
                   fillOpacity={0.15} 
                 />
@@ -420,16 +420,16 @@ export default function BamRepositoryView() {
                 onClick={() => setMoveTargetSelectedId(folder.id)}
                 className={`flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
                   isSelected 
-                    ? 'bg-blue-50 text-blue-600 font-bold' 
+                    ? 'bg-primary-container text-primary font-bold' 
                     : 'hover:bg-gray-50'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Folder size={14} className={isSelected ? 'text-blue-500' : 'text-gray-400'} fill="currentColor" fillOpacity={0.1} />
+                  <Folder size={14} className={isSelected ? 'text-primary' : 'text-gray-400'} fill="currentColor" fillOpacity={0.1} />
                   <span>{folder.name}</span>
                 </div>
                 {isSelected && (
-                  <CheckCircle2 size={15} className="text-blue-500" />
+                  <CheckCircle2 size={15} className="text-primary" />
                 )}
               </div>
               <div className="pl-3.5 border-l border-gray-100 ml-3.5 mt-0.5">
@@ -771,7 +771,7 @@ export default function BamRepositoryView() {
               e.preventDefault();
               setActiveSearch(searchQuery);
             }}
-            className="flex items-center bg-[#F9FAFB] border border-gray-300 rounded-xl overflow-hidden flex-1 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all shadow-inner h-10"
+            className="flex items-center bg-[#F9FAFB] border border-gray-300 rounded-xl overflow-hidden flex-1 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all shadow-inner h-10"
           >
             <input 
               type="text"
@@ -785,7 +785,7 @@ export default function BamRepositoryView() {
             />
             <button 
               type="submit" 
-              className="bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="bg-primary hover:bg-primary-dark text-white w-10 h-10 flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <Search size={16} />
             </button>
@@ -794,7 +794,7 @@ export default function BamRepositoryView() {
           <button
             onClick={handleSync}
             disabled={isSyncing}
-            className="h-10 px-4.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-[13px] font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+            className="h-10 px-4.5 bg-primary hover:bg-primary-dark disabled:bg-primary-light text-white text-[13px] font-bold rounded-xl flex items-center gap-2 transition-all shadow-sm active:scale-[0.98] cursor-pointer"
           >
             {isSyncing ? (
               <Loader2 size={15} className="animate-spin" />
@@ -817,7 +817,7 @@ export default function BamRepositoryView() {
               onClick={() => setIsFolderModalOpen(true)}
               className="h-8.5 px-3 bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-[12.5px] font-bold rounded-lg flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
             >
-              <FolderPlus size={14} className="text-blue-500" />
+              <FolderPlus size={14} className="text-primary" />
               New Folder
             </button>
             
@@ -827,7 +827,7 @@ export default function BamRepositoryView() {
                   e.stopPropagation();
                   setIsUploadDropdownOpen(!isUploadDropdownOpen);
                 }}
-                className="h-8.5 px-3 bg-blue-600 hover:bg-blue-700 text-white text-[12.5px] font-bold rounded-lg flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                className="h-8.5 px-3 bg-primary hover:bg-primary-dark text-white text-[12.5px] font-bold rounded-lg flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
               >
                 <Upload size={14} />
                 Upload
@@ -855,7 +855,7 @@ export default function BamRepositoryView() {
                         }}
                         className="flex items-center gap-2.5 px-4 py-2 hover:bg-gray-50 w-full text-left cursor-pointer transition-colors"
                       >
-                        <Upload size={14} className="text-blue-500 shrink-0" />
+                        <Upload size={14} className="text-primary shrink-0" />
                         <span>Upload File</span>
                       </button>
                       <button
@@ -866,7 +866,7 @@ export default function BamRepositoryView() {
                         }}
                         className="flex items-center gap-2.5 px-4 py-2 hover:bg-gray-50 w-full text-left cursor-pointer transition-colors"
                       >
-                        <Upload size={14} className="text-blue-500 shrink-0" />
+                        <Upload size={14} className="text-primary shrink-0" />
                         <span>Upload Multiple File</span>
                       </button>
                     </motion.div>
@@ -953,15 +953,15 @@ export default function BamRepositoryView() {
                     }}
                     onDragOver={(e) => {
                       e.preventDefault();
-                      e.currentTarget.classList.add('bg-blue-50', 'text-blue-600');
+                      e.currentTarget.classList.add('bg-primary-container', 'text-primary');
                     }}
                     onDragLeave={(e) => {
                       e.preventDefault();
-                      e.currentTarget.classList.remove('bg-blue-50', 'text-blue-600');
+                      e.currentTarget.classList.remove('bg-primary-container', 'text-primary');
                     }}
                     onDrop={(e) => {
                       e.preventDefault();
-                      e.currentTarget.classList.remove('bg-blue-50', 'text-blue-600');
+                      e.currentTarget.classList.remove('bg-primary-container', 'text-primary');
                       const itemId = e.dataTransfer.getData('text/plain');
                       const itemType = e.dataTransfer.getData('item-type') as 'folder' | 'creative';
                       if (itemId && itemType) {
@@ -970,7 +970,7 @@ export default function BamRepositoryView() {
                     }}
                     className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                       currentFolderId === null 
-                        ? 'bg-blue-50 text-blue-600 font-extrabold' 
+                        ? 'bg-primary-container text-primary font-extrabold' 
                         : 'hover:bg-gray-50 text-gray-750'
                     }`}
                   >
@@ -1026,8 +1026,8 @@ export default function BamRepositoryView() {
                 onClick={() => setIsExplorerOpen(!isExplorerOpen)}
                 className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
                   isExplorerOpen 
-                    ? 'bg-blue-50 border-blue-200 text-blue-600' 
-                    : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'
+                    ? 'bg-primary-container border-primary/20 text-primary' 
+                    : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-55'
                 }`}
                 title={isExplorerOpen ? 'Hide Folder Explorer' : 'Show Folder Explorer'}
               >
@@ -1050,22 +1050,22 @@ export default function BamRepositoryView() {
                         }}
                         onDragOver={(e) => {
                           e.preventDefault();
-                          e.currentTarget.classList.add('text-blue-600', 'underline');
+                          e.currentTarget.classList.add('text-primary', 'underline');
                         }}
                         onDragLeave={(e) => {
                           e.preventDefault();
-                          e.currentTarget.classList.remove('text-blue-600', 'underline');
+                          e.currentTarget.classList.remove('text-primary', 'underline');
                         }}
                         onDrop={(e) => {
                           e.preventDefault();
-                          e.currentTarget.classList.remove('text-blue-600', 'underline');
+                          e.currentTarget.classList.remove('text-primary', 'underline');
                           const itemId = e.dataTransfer.getData('text/plain');
                           const itemType = e.dataTransfer.getData('item-type') as 'folder' | 'creative';
                           if (itemId && itemType) {
                             moveItem(itemId, itemType, crumb.id);
                           }
                         }}
-                        className={`hover:text-blue-600 transition-colors shrink-0 cursor-pointer ${
+                        className={`hover:text-primary transition-colors shrink-0 cursor-pointer ${
                           crumb.id === currentFolderId 
                             ? 'text-gray-800 font-black' 
                             : 'text-gray-500 font-semibold'
@@ -1109,7 +1109,7 @@ export default function BamRepositoryView() {
                   onClick={() => setViewMode('grid')}
                   className={`w-8 h-8 rounded-md flex items-center justify-center transition-all cursor-pointer ${
                     viewMode === 'grid' 
-                      ? 'bg-white text-blue-600 shadow-sm border border-gray-200/50' 
+                      ? 'bg-white text-primary shadow-sm border border-gray-200/50' 
                       : 'text-gray-400 hover:text-gray-600'
                   }`}
                   title="Card View"
@@ -1120,7 +1120,7 @@ export default function BamRepositoryView() {
                   onClick={() => setViewMode('list')}
                   className={`w-8 h-8 rounded-md flex items-center justify-center transition-all cursor-pointer ${
                     viewMode === 'list' 
-                      ? 'bg-white text-blue-600 shadow-sm border border-gray-200/50' 
+                      ? 'bg-white text-primary shadow-sm border border-gray-200/50' 
                       : 'text-gray-400 hover:text-gray-600'
                   }`}
                   title="Table View"
@@ -1150,7 +1150,7 @@ export default function BamRepositoryView() {
 
           {/* Active Search indicators */}
           {activeSearch && (
-            <div className="mb-6 flex items-center justify-between bg-blue-50 border border-blue-100 rounded-xl px-5 py-3 text-[13.5px] text-blue-700">
+            <div className="mb-6 flex items-center justify-between bg-primary-container border border-primary/20 rounded-xl px-5 py-3 text-[13.5px] text-primary-dark">
               <div className="flex items-center gap-2">
                 <Search size={16} />
                 <span>Showing search results for "<strong>{activeSearch}</strong>" in current folder</span>
@@ -1160,7 +1160,7 @@ export default function BamRepositoryView() {
                   setActiveSearch('');
                   setSearchQuery('');
                 }}
-                className="text-blue-500 hover:text-blue-700 font-bold"
+                className="text-primary hover:text-primary-dark font-bold"
               >
                 Clear Search
               </button>
@@ -1198,15 +1198,15 @@ export default function BamRepositoryView() {
                           }}
                           onDragOver={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.add('bg-blue-50', 'border-blue-400');
+                            e.currentTarget.classList.add('bg-primary-container', 'border-primary-light');
                           }}
                           onDragLeave={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.remove('bg-blue-50', 'border-blue-400');
+                            e.currentTarget.classList.remove('bg-primary-container', 'border-primary-light');
                           }}
                           onDrop={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.remove('bg-blue-50', 'border-blue-400');
+                            e.currentTarget.classList.remove('bg-primary-container', 'border-primary-light');
                             const itemId = e.dataTransfer.getData('text/plain');
                             const itemType = e.dataTransfer.getData('item-type') as 'folder' | 'creative';
                             if (itemId && itemType) {
@@ -1214,7 +1214,7 @@ export default function BamRepositoryView() {
                             }
                           }}
                           className={`bg-white border rounded-xl p-4 flex items-center justify-between transition-all cursor-pointer shadow-sm relative group/folder-card ${
-                            isSelected ? 'border-blue-500 ring-2 ring-blue-100' : colorConfig.border
+                            isSelected ? 'border-primary ring-2 ring-primary/20' : colorConfig.border
                           }`}
                         >
                           <div className="flex items-center gap-3.5 min-w-0 pl-1">
@@ -1284,7 +1284,7 @@ export default function BamRepositoryView() {
                                       setActiveFolderMenuId(null);
                                       handleDownloadFolder(folder);
                                     }}
-                                    className="flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-bold text-blue-600 hover:bg-blue-50 w-full text-left cursor-pointer transition-colors"
+                                    className="flex items-center gap-2 px-3.5 py-1.5 text-[12px] font-bold text-primary hover:bg-primary-container w-full text-left cursor-pointer transition-colors"
                                   >
                                     <Upload size={13} className="rotate-180" />
                                     Download
@@ -1329,7 +1329,7 @@ export default function BamRepositoryView() {
                       <select
                         value={selectedCalendarYear}
                         onChange={(e) => setSelectedCalendarYear(e.target.value)}
-                        className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 shadow-sm cursor-pointer"
+                        className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm cursor-pointer"
                       >
                         <option value="2026">2026</option>
                         <option value="2025">2025</option>
@@ -1348,7 +1348,7 @@ export default function BamRepositoryView() {
                             onClick={() => setSelectedCalendarMonth(month)}
                             className={`pb-1 transition-all whitespace-nowrap cursor-pointer ${
                               isActive 
-                                ? 'text-blue-600 font-extrabold border-b-2 border-blue-600' 
+                                ? 'text-primary font-extrabold border-b-2 border-primary' 
                                 : 'text-gray-400 hover:text-gray-650 font-semibold'
                             }`}
                           >
@@ -1381,7 +1381,7 @@ export default function BamRepositoryView() {
                             e.dataTransfer.setData('item-type', 'creative');
                           }}
                           className={`group relative flex flex-col overflow-hidden rounded-[16px] border bg-white transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer h-fit ${
-                            isSelected ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200 hover:border-blue-400'
+                            isSelected ? 'border-primary ring-2 ring-primary/20' : 'border-gray-200 hover:border-primary-light'
                           }`}
                         >
                           {/* IMAGE ZONE */}
@@ -1392,12 +1392,12 @@ export default function BamRepositoryView() {
                                 e.stopPropagation();
                                 toggleSelectItem(creative.id);
                               }}
-                              className={`absolute top-2.5 left-2.5 transition-opacity z-10 bg-white rounded-md cursor-pointer text-gray-400 hover:text-blue-500 p-0.5 shadow-sm ${
+                              className={`absolute top-2.5 left-2.5 transition-opacity z-10 bg-white rounded-md cursor-pointer text-gray-400 hover:text-primary p-0.5 shadow-sm ${
                                 isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
                               }`}
                             >
                               {isSelected ? (
-                                <CheckSquare size={16} className="text-blue-500" />
+                                <CheckSquare size={16} className="text-primary" />
                               ) : (
                                 <Square size={16} />
                               )}
@@ -1436,8 +1436,8 @@ export default function BamRepositoryView() {
                                 }}
                                 className={`w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm border flex items-center justify-center shadow-sm transition-colors ${
                                   activeCreativeMenuId === creative.id 
-                                    ? 'border-blue-500 text-blue-600 bg-white' 
-                                    : 'border-gray-200 text-gray-650 hover:bg-white'
+                                    ? 'border-primary text-primary bg-white' 
+                                    : 'border-gray-200 text-gray-655 hover:bg-white'
                                 }`}
                                 title="Asset Actions"
                               >
@@ -1489,7 +1489,7 @@ export default function BamRepositoryView() {
                           <div className="flex flex-col gap-2 p-3 select-none text-left min-w-0">
                             <div className="flex items-start justify-between gap-2 w-full min-w-0">
                               <div className="min-w-0 text-left flex-1">
-                                <h4 className="text-[13px] font-bold text-gray-800 leading-tight truncate pr-1 group-hover:text-blue-600 transition-colors" title={creative.name}>
+                                <h4 className="text-[13px] font-bold text-gray-800 leading-tight truncate pr-1 group-hover:text-primary transition-colors" title={creative.name}>
                                   {creative.name}
                                 </h4>
                               </div>
@@ -1498,7 +1498,7 @@ export default function BamRepositoryView() {
                             <div className="flex flex-col gap-0.5 text-[11px] text-gray-500 font-semibold min-w-0">
                               {/* Parent Folder */}
                               <div className="flex items-center gap-1.5 min-w-0">
-                                <Folder size={11} className="text-blue-500 shrink-0" fill="currentColor" fillOpacity={0.1} />
+                                <Folder size={11} className="text-primary shrink-0" fill="currentColor" fillOpacity={0.1} />
                                 <span className="truncate flex-1" title={folders.find(f => f.id === creative.folderId)?.name || 'NADA (Root)'}>
                                   {folders.find(f => f.id === creative.folderId)?.name || 'NADA (Root)'}
                                 </span>
@@ -1558,7 +1558,7 @@ export default function BamRepositoryView() {
                     <select
                       value={selectedCalendarYear}
                       onChange={(e) => setSelectedCalendarYear(e.target.value)}
-                      className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 shadow-sm cursor-pointer"
+                      className="bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-[12.5px] font-bold text-gray-750 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm cursor-pointer"
                     >
                       <option value="2026">2026</option>
                       <option value="2025">2025</option>
@@ -1577,7 +1577,7 @@ export default function BamRepositoryView() {
                           onClick={() => setSelectedCalendarMonth(month)}
                           className={`pb-1 transition-all whitespace-nowrap cursor-pointer ${
                             isActive 
-                              ? 'text-blue-600 font-extrabold border-b-2 border-blue-600' 
+                              ? 'text-primary font-extrabold border-b-2 border-primary' 
                               : 'text-gray-400 hover:text-gray-655 font-semibold'
                           }`}
                         >
@@ -1620,15 +1620,15 @@ export default function BamRepositoryView() {
                           }}
                           onDragOver={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.add('bg-blue-50/30');
+                            e.currentTarget.classList.add('bg-primary-container/30');
                           }}
                           onDragLeave={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.remove('bg-blue-50/30');
+                            e.currentTarget.classList.remove('bg-primary-container/30');
                           }}
                           onDrop={(e) => {
                             e.preventDefault();
-                            e.currentTarget.classList.remove('bg-blue-50/30');
+                            e.currentTarget.classList.remove('bg-primary-container/30');
                             const itemId = e.dataTransfer.getData('text/plain');
                             const itemType = e.dataTransfer.getData('item-type') as 'folder' | 'creative';
                             if (itemId && itemType) {
@@ -1636,16 +1636,16 @@ export default function BamRepositoryView() {
                             }
                           }}
                           className={`border-b border-gray-100 hover:bg-gray-50 transition-colors group cursor-pointer ${
-                            isSelected ? 'bg-blue-50/20' : ''
+                            isSelected ? 'bg-primary-container/20' : ''
                           }`}
                         >
                           <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => toggleSelectItem(folder.id)}
-                              className="text-gray-400 hover:text-blue-500"
+                              className="text-gray-400 hover:text-primary"
                             >
                               {isSelected ? (
-                                <CheckSquare size={16} className="text-blue-500" />
+                                <CheckSquare size={16} className="text-primary" />
                               ) : (
                                 <Square size={16} />
                               )}
@@ -1656,7 +1656,7 @@ export default function BamRepositoryView() {
                               <span className={colorConfig.text}><Folder size={18} fill="currentColor" fillOpacity={0.15} /></span>
                               <span 
                                 onClick={() => setCurrentFolderId(folder.id)}
-                                className="hover:text-blue-600 transition-colors"
+                                className="hover:text-primary transition-colors"
                               >
                                 {folder.name}
                               </span>
@@ -1709,9 +1709,9 @@ export default function BamRepositoryView() {
                                         setActiveListFolderMenuId(null);
                                         handleDownloadFolder(folder);
                                       }}
-                                      className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-bold text-blue-655 hover:bg-blue-50 w-full text-left cursor-pointer transition-colors"
+                                      className="flex items-center gap-2 px-3 py-1.5 text-[12px] font-bold text-primary hover:bg-primary-container w-full text-left cursor-pointer transition-colors"
                                     >
-                                      <Upload size={13} className="rotate-180 text-blue-500" />
+                                      <Upload size={13} className="rotate-180 text-primary" />
                                       Download Folder
                                     </button>
 
@@ -1750,16 +1750,16 @@ export default function BamRepositoryView() {
                             e.dataTransfer.setData('item-type', 'creative');
                           }}
                           className={`border-b border-gray-100 hover:bg-gray-50 transition-colors group cursor-pointer ${
-                            isSelected ? 'bg-blue-50/20' : ''
+                            isSelected ? 'bg-primary-container/20' : ''
                           }`}
                         >
                           <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => toggleSelectItem(creative.id)}
-                              className="text-gray-400 hover:text-blue-500"
+                              className="text-gray-400 hover:text-primary"
                             >
                               {isSelected ? (
-                                <CheckSquare size={16} className="text-blue-500" />
+                                <CheckSquare size={16} className="text-primary" />
                               ) : (
                                 <Square size={16} />
                               )}
@@ -1767,7 +1767,7 @@ export default function BamRepositoryView() {
                           </td>
                           <td className="py-3.5 px-4 font-bold text-gray-800">
                             <div className="flex items-center gap-3">
-                              <span className="text-blue-500">
+                              <span className="text-primary">
                                 {creative.category === 'video' ? (
                                   <Video size={18} />
                                 ) : (
@@ -1864,12 +1864,12 @@ export default function BamRepositoryView() {
           {/* 5. New UX: Invite dropzone mockup card at bottom */}
           <div 
             onClick={() => setIsUploadModalOpen(true)}
-            className="mt-10 bg-white border-2 border-dashed border-gray-300 hover:border-blue-400 rounded-2xl p-8 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-blue-50/10 transition-all group"
+            className="mt-10 bg-white border-2 border-dashed border-gray-300 hover:border-primary-light rounded-2xl p-8 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-primary-container/10 transition-all group"
           >
-            <div className="w-12 h-12 rounded-xl bg-gray-50 group-hover:bg-blue-50 text-gray-400 group-hover:text-blue-500 flex items-center justify-center transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-gray-50 group-hover:bg-primary-container text-gray-400 group-hover:text-primary flex items-center justify-center transition-colors">
               <Upload size={22} />
             </div>
-            <h4 className="text-[14px] font-extrabold text-gray-800 group-hover:text-blue-600 transition-colors">
+            <h4 className="text-[14px] font-extrabold text-gray-800 group-hover:text-primary transition-colors">
               Drop creative files here or click to browse
             </h4>
             <p className="text-[12px] text-gray-400 font-semibold">
@@ -2077,7 +2077,7 @@ export default function BamRepositoryView() {
                               {selectedCreative.tags.map(tag => (
                                 <span 
                                   key={tag}
-                                  className="text-[11px] font-bold bg-[#EFF6FF] text-[#3B82F6] px-2.5 py-0.5 rounded-full"
+                                  className="text-[11px] font-bold bg-primary-container text-primary px-2.5 py-0.5 rounded-full"
                                 >
                                   {tag}
                                 </span>
@@ -2130,7 +2130,7 @@ export default function BamRepositoryView() {
                 <div className="absolute bottom-0 flex h-[72px] w-full items-center gap-3 border-t border-border-default bg-white px-6 py-3 z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.03)] select-none">
                   <button
                     onClick={() => handleDownloadFile(selectedCreative)}
-                    className="flex-1 flex items-center justify-center gap-2 rounded-full bg-blue-600 text-white h-10 text-[13.5px] font-bold transition-all cursor-pointer shadow-sm active:scale-95"
+                    className="flex-1 flex items-center justify-center gap-2 rounded-full bg-primary text-white h-10 text-[13.5px] font-bold transition-all cursor-pointer shadow-sm active:scale-95"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4.5 h-4.5">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -2184,7 +2184,7 @@ export default function BamRepositoryView() {
                         </div>
                         <button
                           onClick={() => handleDownloadFile(selectedCreative)}
-                          className="h-10 px-5 bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-md"
+                          className="h-10 px-5 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-md"
                         >
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -2229,7 +2229,7 @@ export default function BamRepositoryView() {
                     value={newFolderName}
                     onChange={(e) => setNewFolderName(e.target.value)}
                     placeholder="e.g. Campaign Graphics"
-                    className="w-full h-10 px-3 bg-white border border-gray-300 rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
+                    className="w-full h-10 px-3 bg-white border border-gray-300 rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
                   />
                 </div>
 
@@ -2242,7 +2242,7 @@ export default function BamRepositoryView() {
                         type="button"
                         onClick={() => setNewFolderColor(color)}
                         className={`w-8 h-8 rounded-full border border-white ring-2 transition-all cursor-pointer ${
-                          newFolderColor === color ? 'ring-blue-500 scale-110 shadow-sm' : 'ring-gray-150 hover:scale-105'
+                          newFolderColor === color ? 'ring-primary scale-110 shadow-sm' : 'ring-gray-150 hover:scale-105'
                         }`}
                         style={{ backgroundColor: color === 'blue' ? '#3B82F6' : color === 'emerald' ? '#10B981' : color === 'purple' ? '#8B5CF6' : color === 'orange' ? '#F97316' : '#F43F5E' }}
                       />
@@ -2261,7 +2261,7 @@ export default function BamRepositoryView() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-5 bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold rounded-lg transition-colors shadow-md animate-scaleIn"
+                  className="h-10 px-5 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg transition-colors shadow-md animate-scaleIn"
                 >
                               Create Folder
                 </button>
@@ -2297,7 +2297,7 @@ export default function BamRepositoryView() {
                     setNewCreativeDesc(`Premium creative visual showcasing ${randomPreset.name}.`);
                     setNewCreativeTags('Automotive, Premium, Design');
                   }}
-                  className="border border-[#BFDBFE] hover:border-blue-400 rounded-lg py-3 flex items-center justify-center text-[#93C5FD] hover:text-blue-600 transition-all cursor-pointer font-medium text-[15px] gap-1.5 mb-4 bg-white"
+                  className="border border-primary/20 hover:border-primary-light rounded-lg py-3 flex items-center justify-center text-primary/60 hover:text-primary transition-all cursor-pointer font-medium text-[15px] gap-1.5 mb-4 bg-white"
                 >
                   <Plus size={18} className="stroke-[2.5]" />
                   <span className="font-semibold">Add File</span>
@@ -2338,8 +2338,7 @@ export default function BamRepositoryView() {
                     required
                     value={newCreativeName}
                     onChange={(e) => setNewCreativeName(e.target.value)}
-                    placeholder="File Name"
-                    className="w-full h-[40px] px-3.5 bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm transition-all"
+                    placehold                    className="w-full h-[40px] px-3.5 bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm transition-all"
                   />
                 </div>
 
@@ -2350,7 +2349,7 @@ export default function BamRepositoryView() {
                     onChange={(e) => setNewCreativeDesc(e.target.value)}
                     placeholder="Description"
                     rows={3}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm transition-all resize-none"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-855 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm transition-all resize-none"
                   />
                 </div>
 
@@ -2361,7 +2360,7 @@ export default function BamRepositoryView() {
                     value={newCreativeTags}
                     onChange={(e) => setNewCreativeTags(e.target.value)}
                     placeholder="Enter Tags"
-                    className="w-full h-[40px] px-3.5 bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm transition-all"
+                    className="w-full h-[40px] px-3.5 bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm transition-all"
                   />
                 </div>
 
@@ -2372,7 +2371,7 @@ export default function BamRepositoryView() {
                       <select
                         value={uploadYear}
                         onChange={(e) => setUploadYear(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm font-semibold cursor-pointer"
+                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
                       >
                         <option value="2026">2026</option>
                         <option value="2025">2025</option>
@@ -2387,7 +2386,7 @@ export default function BamRepositoryView() {
                       <select
                         value={uploadMonth}
                         onChange={(e) => setUploadMonth(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm font-semibold cursor-pointer"
+                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
                       >
                         {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
                           <option key={month} value={month}>{month}</option>
@@ -2403,7 +2402,7 @@ export default function BamRepositoryView() {
               <div className="flex items-center justify-end mt-6">
                 <button
                   type="submit"
-                  className="h-10 px-6 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13.5px] font-semibold rounded-lg transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                  className="h-10 px-6 bg-primary hover:bg-primary-dark text-white text-[13.5px] font-semibold rounded-lg transition-all shadow-md active:scale-[0.98] cursor-pointer"
                 >
                   Upload
                 </button>
@@ -2430,7 +2429,7 @@ export default function BamRepositoryView() {
             
             <form onSubmit={handleUploadMultipleCreatives} className="px-6.5 pb-6">
               {/* Blue container box */}
-              <div className="bg-[#EFF6FF] border border-[#EFF6FF] rounded-xl p-4.5 mb-4 text-left">
+              <div className="bg-primary-container border border-primary/20 rounded-xl p-4.5 mb-4 text-left">
                 <span className="text-[14px] font-bold text-[#111827] block mb-3">Primary Files</span>
                 
                 {!selectedMultipleFiles || selectedMultipleFiles.length === 0 ? (
@@ -2442,7 +2441,7 @@ export default function BamRepositoryView() {
                         { name: 'grey-sedan.jpg', url: imagePresets[1].url }
                       ]);
                     }}
-                    className="bg-white border-2 border-dashed border-[#BFDBFE] rounded-lg py-6 flex items-center justify-center text-[#93C5FD] hover:text-blue-500 hover:border-blue-400 hover:bg-blue-50/10 transition-all cursor-pointer font-medium text-[15px] gap-1.5"
+                    className="bg-white border-2 border-dashed border-primary/20 rounded-lg py-6 flex items-center justify-center text-primary/60 hover:text-primary hover:border-primary-light hover:bg-primary-container/10 transition-all cursor-pointer font-medium text-[15px] gap-1.5"
                   >
                     <Plus size={18} className="stroke-[2.5]" />
                     <span className="font-semibold">Add File</span>
@@ -2469,7 +2468,7 @@ export default function BamRepositoryView() {
                     <button 
                       type="button"
                       onClick={() => setSelectedMultipleFiles([])}
-                      className="text-[12px] font-bold text-blue-600 hover:text-blue-800 pt-1.5 cursor-pointer block text-left transition-colors"
+                      className="text-[12px] font-bold text-primary hover:text-primary-dark pt-1.5 cursor-pointer block text-left transition-colors"
                     >
                       Clear All
                     </button>
@@ -2485,7 +2484,7 @@ export default function BamRepositoryView() {
                       <select
                         value={uploadYear}
                         onChange={(e) => setUploadYear(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm font-semibold cursor-pointer"
+                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
                       >
                         <option value="2026">2026</option>
                         <option value="2025">2025</option>
@@ -2500,7 +2499,7 @@ export default function BamRepositoryView() {
                       <select
                         value={uploadMonth}
                         onChange={(e) => setUploadMonth(e.target.value)}
-                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-blue-500 rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500/10 shadow-sm font-semibold cursor-pointer"
+                        className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[14px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
                       >
                         {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
                           <option key={month} value={month}>{month}</option>
@@ -2516,7 +2515,7 @@ export default function BamRepositoryView() {
               <div className="flex items-center justify-start mt-6">
                 <button
                   type="submit"
-                  className="h-10 px-6 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13.5px] font-semibold rounded-lg transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                  className="h-10 px-6 bg-primary hover:bg-primary-dark text-white text-[13.5px] font-semibold rounded-lg transition-all shadow-md active:scale-[0.98] cursor-pointer"
                 >
                   Upload
                 </button>
@@ -2553,16 +2552,16 @@ export default function BamRepositoryView() {
                   onClick={() => setMoveTargetSelectedId(null)}
                   className={`flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${
                     moveTargetSelectedId === null 
-                      ? 'bg-blue-50 text-blue-600 font-bold' 
+                      ? 'bg-primary-container text-primary font-bold' 
                       : 'hover:bg-gray-50'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <Folder size={14} className={moveTargetSelectedId === null ? 'text-blue-500' : 'text-gray-400'} fill="currentColor" fillOpacity={0.1} />
+                    <Folder size={14} className={moveTargetSelectedId === null ? 'text-primary' : 'text-gray-400'} fill="currentColor" fillOpacity={0.1} />
                     <span>NADA (Root)</span>
                   </div>
                   {moveTargetSelectedId === null && (
-                    <CheckCircle2 size={15} className="text-blue-500" />
+                    <CheckCircle2 size={15} className="text-primary" />
                   )}
                 </div>
                 
@@ -2586,7 +2585,7 @@ export default function BamRepositoryView() {
                     moveItem(moveTargetItem.id, moveTargetItem.type, moveTargetSelectedId);
                     setMoveTargetItem(null);
                   }}
-                  className="h-10 px-5 bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold rounded-lg transition-colors shadow-md cursor-pointer"
+                  className="h-10 px-5 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg transition-colors shadow-md cursor-pointer"
                 >
                   Move Here
                 </button>

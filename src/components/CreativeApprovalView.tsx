@@ -117,33 +117,6 @@ export function CreativeApprovalView() {
 
   const [approvals, setApprovals] = useState<CreativeApprovalItem[]>([
     {
-      id: 'app-9',
-      image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=300',
-      isPlaceholder: false,
-      requestName: 'Honda Civic mockup',
-      requestedBy: 'SophiaTurner',
-      assignedDate: '18 Jun 2026 11:20 AM',
-      approvedBy: '-',
-      approvedDate: '-',
-      status: 'Pending',
-      platform: 'facebook',
-      type: 'Image'
-    },
-    {
-      id: 'app-10',
-      image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=300',
-      isPlaceholder: false,
-      requestName: 'Instagram post preview',
-      requestedBy: 'Ravindar Chilwal',
-      assignedDate: '16 Jun 2026 3:45 PM',
-      approvedBy: 'Komalpreet',
-      approvedDate: '17 Jun 2026',
-      status: 'Approved',
-      comments: 'Beautiful layout and visual composition.',
-      platform: 'instagram',
-      type: 'Video'
-    },
-    {
       id: 'app-1',
       image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=300',
       isPlaceholder: false,

@@ -17,11 +17,11 @@
   --color-text-secondary: #4A4A4A;
   --color-text-tertiary: #9E9E9E;
 
-  /* Primary — brand blue */
-  --color-primary: #1976D2;
-  --color-primary-dark: #1565C0;
-  --color-primary-light: #1A8CFF;
-  --color-primary-container: #E3F0FC;
+  /* Primary — brand orange (Socionix) */
+  --color-primary: #FF5A1F;
+  --color-primary-dark: #E04F1B;
+  --color-primary-light: #FF7B4C;
+  --color-primary-container: #FFF0EB;
   --color-on-primary: #FFFFFF;
 
   /* Status — success */

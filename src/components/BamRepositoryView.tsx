@@ -1673,18 +1673,18 @@ export default function BamRepositoryView() {
                           </div>
 
                           {/* FOOTER ZONE */}
-                          <div className="flex items-center justify-between border-t border-gray-100 px-3 py-2 bg-white shrink-0 mt-auto select-none">
+                          <div className="flex items-center justify-between border-t border-gray-100 px-4 py-3 bg-white shrink-0 mt-auto select-none">
                             <div className="flex flex-nowrap gap-1.5 w-full overflow-hidden">
                               {creative.tags.slice(0, 3).map((tag) => (
                                 <span 
                                   key={tag}
-                                  className="text-[9.5px] font-bold bg-gray-55 text-gray-500 border border-gray-200/50 px-2 py-0.5 rounded-[6px] leading-none shrink-0 truncate max-w-[85px]"
+                                  className="text-[11px] font-semibold bg-gray-50 text-[#475569] border border-gray-200/80 px-2.5 py-1 rounded-full leading-none shrink-0 truncate max-w-[90px]"
                                 >
                                   {tag}
                                 </span>
                               ))}
                               {creative.tags.length > 3 && (
-                                <span className="text-[9.5px] font-bold text-gray-400 bg-gray-50 border border-gray-200 px-1.5 py-0.5 rounded-[6px] leading-none shrink-0">
+                                <span className="text-[11px] font-semibold text-[#475569] bg-gray-50 border border-gray-200/80 px-2 py-1 rounded-full leading-none shrink-0">
                                   +{creative.tags.length - 3}
                                 </span>
                               )}

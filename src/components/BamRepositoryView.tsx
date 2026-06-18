@@ -489,6 +489,15 @@ export default function BamRepositoryView() {
   const [isUploadDropdownOpen, setIsUploadDropdownOpen] = useState(false);
   const [isUploadMultipleModalOpen, setIsUploadMultipleModalOpen] = useState(false);
   const [selectedUploadFile, setSelectedUploadFile] = useState<{ name: string; url: string } | null>(null);
+  
+  // Drag and Drop files from desktop states
+  const [isDraggingWindowFiles, setIsDraggingWindowFiles] = useState(false);
+  const [draggedFiles, setDraggedFiles] = useState<{ name: string; size: string; url: string; file: File }[]>([]);
+  const [isDragUploadModalOpen, setIsDragUploadModalOpen] = useState(false);
+  const [dragUploadTargetFolderId, setDragUploadTargetFolderId] = useState<string | null>(null);
+  const [dragUploadMode, setDragUploadMode] = useState<'existing' | 'new'>('existing');
+  const [dragUploadNewFolderName, setDragUploadNewFolderName] = useState('');
+  const [dragUploadNewFolderColor, setDragUploadNewFolderColor] = useState<'blue' | 'emerald' | 'purple' | 'orange' | 'rose'>('blue');
   const [selectedMultipleFiles, setSelectedMultipleFiles] = useState<{ name: string; url: string }[]>([]);
   const [uploadYear, setUploadYear] = useState('2026');
   const [uploadMonth, setUploadMonth] = useState('June');
@@ -517,6 +526,135 @@ export default function BamRepositoryView() {
     }, 1500);
   };
 
+  // Window drag-and-drop handlers
+  const handleWindowDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    if (e.dataTransfer.types.includes('Files')) {
+      setIsDraggingWindowFiles(true);
+    }
+  };
+
+  const handleWindowDragLeave = (e: React.DragEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX >= rect.right ||
+      e.clientY < rect.top ||
+      e.clientY >= rect.bottom
+    ) {
+      setIsDraggingWindowFiles(false);
+    }
+  };
+
+  const processFiles = (files: File[]) => {
+    return files.map(file => {
+      let url = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800'; // Default abstract background
+      if (file.type.startsWith('image/')) {
+        url = URL.createObjectURL(file);
+      } else if (file.type.startsWith('video/')) {
+        url = URL.createObjectURL(file);
+      }
+      
+      const sizeKb = file.size / 1024;
+      const sizeStr = sizeKb > 1024 
+        ? (sizeKb / 1024).toFixed(1) + ' MB' 
+        : sizeKb.toFixed(0) + ' KB';
+
+      const extIndex = file.name.lastIndexOf('.');
+      const nameWithoutExt = extIndex !== -1 ? file.name.substring(0, extIndex) : file.name;
+
+      return {
+        name: nameWithoutExt,
+        size: sizeStr,
+        url: url,
+        file: file
+      };
+    });
+  };
+
+  const handleWindowDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDraggingWindowFiles(false);
+    
+    if (!e.dataTransfer.types.includes('Files')) return;
+    
+    const files = Array.from(e.dataTransfer.files) as File[];
+    if (files.length > 0) {
+      const processed = processFiles(files);
+      setDraggedFiles(processed);
+      setDragUploadTargetFolderId(currentFolderId);
+      setDragUploadNewFolderName('');
+      setDragUploadMode('existing');
+      setIsDragUploadModalOpen(true);
+    }
+  };
+
+  const handleDragUploadSubmit = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (draggedFiles.length === 0) return;
+
+    let targetFolderId = dragUploadTargetFolderId;
+
+    if (dragUploadMode === 'new') {
+      if (!dragUploadNewFolderName.trim()) return;
+      const newFolderId = `folder-${Date.now()}`;
+      const newFolder: BamFolder = {
+        id: newFolderId,
+        name: dragUploadNewFolderName.trim(),
+        parentId: currentFolderId,
+        createdAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        color: dragUploadNewFolderColor
+      };
+      setFolders(prev => [...prev, newFolder]);
+      targetFolderId = newFolderId;
+    }
+
+    const newCreativesToAdd: BamCreative[] = draggedFiles.map(file => {
+      const originalExtIndex = file.file.name.lastIndexOf('.');
+      const ext = originalExtIndex !== -1 ? file.file.name.substring(originalExtIndex).toLowerCase() : '.jpg';
+      
+      const category: BamCreative['category'] = file.file.type.startsWith('image/')
+        ? 'image'
+        : file.file.type.startsWith('video/')
+          ? 'video'
+          : 'document';
+
+      return {
+        id: `creative-${Math.random().toString(36).substr(2, 9)}`,
+        name: file.name.trim() || 'Untitled Asset',
+        folderId: targetFolderId,
+        imageUrl: file.url,
+        tags: ['Uploaded', 'DragDrop'],
+        description: `Asset uploaded via drag-and-drop. Size: ${file.size}.`,
+        createdAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        fileSize: file.size,
+        category: category,
+        fileExtension: ext,
+        fileFormat: file.file.type || 'image/jpeg',
+        dimension: '1920x1080',
+        monthlyYearly: `${uploadMonth} ${uploadYear}`,
+        uploadedByEmail: 'giriraj.vyas@adglobal360.com'
+      };
+    });
+
+    setCreatives(prev => [...prev, ...newCreativesToAdd]);
+    
+    setSelectedCalendarMonth(uploadMonth);
+    setSelectedCalendarYear(uploadYear);
+
+    if (dragUploadMode === 'new') {
+      setCurrentFolderId(targetFolderId);
+    }
+
+    const targetName = dragUploadMode === 'new' 
+      ? dragUploadNewFolderName 
+      : (folders.find(f => f.id === targetFolderId)?.name || 'NADA (Root)');
+    setSyncToast(`Successfully uploaded ${draggedFiles.length} file(s) to "${targetName}"!`);
+    setTimeout(() => setSyncToast(null), 3000);
+
+    setIsDragUploadModalOpen(false);
+  };
+
   // Create Folder handler
   const handleCreateFolder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -526,7 +664,7 @@ export default function BamRepositoryView() {
       id: `folder-${Date.now()}`,
       name: newFolderName.trim(),
       parentId: currentFolderId,
-      createdAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'Short', year: 'numeric' }),
+      createdAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
       color: newFolderColor
     };
 
@@ -724,6 +862,18 @@ export default function BamRepositoryView() {
     return [...crumbs, ...path];
   };
 
+  // Folder path string calculation (e.g. "Parent > Child")
+  const getFolderPath = (folderId: string): string => {
+    const path: string[] = [];
+    let current = folders.find(f => f.id === folderId);
+    while (current) {
+      path.unshift(current.name);
+      const parentId = current.parentId;
+      current = parentId ? folders.find(f => f.id === parentId) : undefined;
+    }
+    return path.join(' ❯ ');
+  };
+
   // Filtering current folder contents
   const currentFolders = folders.filter(f => f.parentId === currentFolderId);
   const currentCreatives = creatives.filter(c => {
@@ -759,7 +909,13 @@ export default function BamRepositoryView() {
   const storagePercent = Math.min(Math.round((parseFloat(storageUsedGB) / 15) * 100), 100);
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-[#F3F4F6] h-full overflow-hidden font-sans">
+    <div 
+      onDragOver={handleWindowDragOver}
+      onDragEnter={handleWindowDragOver}
+      onDragLeave={handleWindowDragLeave}
+      onDrop={handleWindowDrop}
+      className="flex-1 flex flex-col min-w-0 bg-[#F3F4F6] h-full overflow-hidden font-sans relative"
+    >
       
       {/* 1. Header Toolbar */}
       <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between shadow-sm shrink-0">
@@ -2591,6 +2747,275 @@ export default function BamRepositoryView() {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full-screen drag-and-drop overlay indicator */}
+      {isDraggingWindowFiles && (
+        <div className="fixed inset-0 bg-primary/10 backdrop-blur-md border-[4px] border-dashed border-primary z-50 flex flex-col items-center justify-center pointer-events-none animate-fadeIn">
+          <div className="bg-white/90 shadow-2xl rounded-2xl p-8 flex flex-col items-center gap-4 border border-primary/20 max-w-sm text-center">
+            <div className="w-16 h-16 rounded-2xl bg-primary-container text-primary flex items-center justify-center animate-bounce">
+              <Upload size={32} />
+            </div>
+            <h3 className="text-[18px] font-black text-gray-800 tracking-tight">Drop files to upload to BAM</h3>
+            <p className="text-[12.5px] text-gray-500 font-semibold leading-relaxed">
+              Drop one or multiple images/files here to select folders and upload immediately.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Drag Upload Modal Popup */}
+      {isDragUploadModalOpen && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-gray-100 rounded-[24px] shadow-2xl w-full max-w-[520px] overflow-hidden animate-scaleIn text-left flex flex-col max-h-[90vh]">
+            
+            {/* Header */}
+            <div className="px-6.5 pt-6 pb-2.5 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center">
+                  <Upload size={16} />
+                </div>
+                <h3 className="text-[18px] font-bold text-[#111827]">Add Dragged Assets</h3>
+              </div>
+              <button 
+                onClick={() => {
+                  // Revoke object URLs
+                  draggedFiles.forEach(file => {
+                    if (file.url.startsWith('blob:')) {
+                      URL.revokeObjectURL(file.url);
+                    }
+                  });
+                  setIsDragUploadModalOpen(false);
+                }}
+                className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer p-1"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="px-6.5 pb-6 overflow-y-auto custom-scrollbar flex-1 space-y-5">
+              
+              {/* Files Preview list */}
+              <div className="bg-primary-container/20 border border-primary/10 rounded-xl p-4 text-left">
+                <span className="text-[12.5px] font-extrabold text-gray-400 uppercase tracking-wider block mb-3">
+                  Dropped Files ({draggedFiles.length})
+                </span>
+                
+                <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-1">
+                  {draggedFiles.map((file, idx) => (
+                    <div key={idx} className="bg-white border border-gray-200/60 rounded-xl p-2.5 flex items-center justify-between shadow-xs animate-slideUp">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        {file.file.type.startsWith('image/') ? (
+                          <img src={file.url} className="w-10 h-10 object-cover rounded-lg border border-gray-100 shrink-0" />
+                        ) : (
+                          <div className="w-10 h-10 rounded-lg bg-gray-50 flex items-center justify-center text-primary border border-gray-100 shrink-0">
+                            <FileText size={18} />
+                          </div>
+                        )}
+                        <div className="text-left min-w-0 flex-1 pr-2">
+                          <input
+                            type="text"
+                            value={file.name}
+                            onChange={(e) => {
+                              const newName = e.target.value;
+                              setDraggedFiles(prev => prev.map((item, i) => i === idx ? { ...item, name: newName } : item));
+                            }}
+                            className="text-[13px] font-bold text-gray-800 bg-transparent hover:bg-gray-50 focus:bg-white focus:ring-1 focus:ring-primary border border-transparent focus:border-primary rounded px-1 -mx-1 w-full focus:outline-none transition-all"
+                            title="Click to rename asset"
+                          />
+                          <span className="text-[10.5px] text-gray-400 font-semibold block mt-0.5">{file.size}</span>
+                        </div>
+                      </div>
+                      <button 
+                        type="button" 
+                        onClick={() => {
+                          if (file.url.startsWith('blob:')) {
+                            URL.revokeObjectURL(file.url);
+                          }
+                          setDraggedFiles(prev => prev.filter((_, i) => i !== idx));
+                          if (draggedFiles.length <= 1) {
+                            setIsDragUploadModalOpen(false);
+                          }
+                        }} 
+                        className="text-gray-450 hover:text-red-500 p-1 cursor-pointer transition-colors"
+                        title="Remove file"
+                      >
+                        <X size={15} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Add more files area */}
+                <div className="mt-3.5 border border-dashed border-primary/20 hover:border-primary/50 rounded-xl p-2.5 flex flex-col items-center justify-center bg-white/65 hover:bg-white transition-all cursor-pointer relative shadow-xs">
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*,video/*,application/pdf"
+                    onChange={(e) => {
+                      if (e.target.files) {
+                        const files = Array.from(e.target.files) as File[];
+                        const processed = processFiles(files);
+                        setDraggedFiles(prev => [...prev, ...processed]);
+                      }
+                    }}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                  />
+                  <div className="flex items-center gap-1.5 text-gray-500 hover:text-primary">
+                    <Plus size={15} className="text-primary animate-pulse" />
+                    <span className="text-[12px] font-bold">Add more files...</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Add folder options selector */}
+              <div className="space-y-3.5">
+                <label className="text-[12.5px] font-extrabold text-gray-400 uppercase tracking-wider block mb-1">
+                  Destination Directory
+                </label>
+                
+                {/* Mode tabs */}
+                <div className="flex border border-gray-200 rounded-xl p-1 bg-gray-50/50">
+                  <button
+                    type="button"
+                    onClick={() => setDragUploadMode('existing')}
+                    className={`flex-1 py-2 text-center text-[12.5px] font-extrabold rounded-lg cursor-pointer transition-all ${
+                      dragUploadMode === 'existing' 
+                        ? 'bg-white text-primary shadow-sm border border-gray-100' 
+                        : 'text-gray-400 hover:text-gray-600'
+                    }`}
+                  >
+                    Add to Existing Folder
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDragUploadMode('new')}
+                    className={`flex-1 py-2 text-center text-[12.5px] font-extrabold rounded-lg cursor-pointer transition-all ${
+                      dragUploadMode === 'new' 
+                        ? 'bg-white text-primary shadow-sm border border-gray-100' 
+                        : 'text-gray-400 hover:text-gray-600'
+                    }`}
+                  >
+                    Create New Folder
+                  </button>
+                </div>
+                
+                {dragUploadMode === 'existing' ? (
+                  <div>
+                    <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Select Folder</label>
+                    <div className="relative">
+                      <select
+                        value={dragUploadTargetFolderId || ''}
+                        onChange={(e) => setDragUploadTargetFolderId(e.target.value || null)}
+                        className="w-full h-11 pl-3.5 pr-10 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-xl text-[13.5px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
+                      >
+                        <option value="">NADA (Root Directory)</option>
+                        {folders.map(f => (
+                          <option key={f.id} value={f.id}>
+                            {getFolderPath(f.id)}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div>
+                      <label className="text-[12px] font-bold text-gray-500 block mb-1.5">New Folder Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={dragUploadNewFolderName}
+                        onChange={(e) => setDragUploadNewFolderName(e.target.value)}
+                        placeholder="e.g. Social Media Assets"
+                        className="w-full h-11 px-3.5 bg-white border border-[#E2E8F0] focus:border-primary rounded-xl text-[13.5px] text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold"
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-[12px] font-bold text-gray-505 block mb-2">Folder Color Accent</label>
+                      <div className="flex items-center gap-3">
+                        {(['blue', 'emerald', 'purple', 'orange', 'rose'] as const).map(color => (
+                          <button
+                            key={color}
+                            type="button"
+                            onClick={() => setDragUploadNewFolderColor(color)}
+                            className={`w-8.5 h-8.5 rounded-full border border-white ring-2 transition-all cursor-pointer ${
+                              dragUploadNewFolderColor === color ? 'ring-primary scale-110 shadow-sm' : 'ring-gray-150 hover:scale-105'
+                            }`}
+                            style={{ backgroundColor: color === 'blue' ? '#3B82F6' : color === 'emerald' ? '#10B981' : color === 'purple' ? '#8B5CF6' : color === 'orange' ? '#F97316' : '#F43F5E' }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              {/* Tag parameters defaults */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Yearly Tags</label>
+                  <div className="relative">
+                    <select
+                      value={uploadYear}
+                      onChange={(e) => setUploadYear(e.target.value)}
+                      className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
+                    >
+                      <option value="2026">2026</option>
+                      <option value="2025">2025</option>
+                      <option value="2024">2024</option>
+                    </select>
+                    <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-[12px] font-bold text-gray-500 block mb-1.5">Monthly Tags</label>
+                  <div className="relative">
+                    <select
+                      value={uploadMonth}
+                      onChange={(e) => setUploadMonth(e.target.value)}
+                      className="w-full h-[40px] pl-3.5 pr-8 appearance-none bg-white border border-[#E2E8F0] focus:border-primary rounded-lg text-[13.5px] text-gray-850 focus:outline-none focus:ring-2 focus:ring-primary/10 shadow-sm font-semibold cursor-pointer"
+                    >
+                      {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map(month => (
+                        <option key={month} value={month}>{month}</option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-455 pointer-events-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Footer buttons */}
+            <div className="px-6.5 py-4.5 bg-gray-50 border-t border-gray-150 flex items-center justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  draggedFiles.forEach(file => {
+                    if (file.url.startsWith('blob:')) {
+                      URL.revokeObjectURL(file.url);
+                    }
+                  });
+                  setIsDragUploadModalOpen(false);
+                }}
+                className="h-10 px-4.5 border border-gray-300 text-gray-700 text-[13px] font-bold rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDragUploadSubmit}
+                className="h-10 px-5 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg transition-colors shadow-md cursor-pointer flex items-center gap-1.5"
+              >
+                <Upload size={14} />
+                Upload & Place
+              </button>
+            </div>
+            
           </div>
         </div>
       )}

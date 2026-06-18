@@ -115,6 +115,29 @@ export function CreativeApprovalView() {
   const [isRejectMode, setIsRejectMode] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
+  const [commentsList, setCommentsList] = useState<Record<string, string[]>>({});
+  const [messageText, setMessageText] = useState('');
+
+  const handleSendMessage = () => {
+    if (!messageText.trim() || !selectedItem) return;
+    setCommentsList(prev => ({
+      ...prev,
+      [selectedItem.id]: [...(prev[selectedItem.id] || []), messageText.trim()]
+    }));
+    setMessageText('');
+  };
+
+  const formatDisplayDate = (dateStr: string): string => {
+    if (!dateStr || dateStr === '-') return '';
+    const parts = dateStr.split(' ');
+    if (parts.length < 4) return dateStr;
+    const day = parts[0];
+    const month = parts[1];
+    const time = parts[3];
+    const ampm = parts[4] ? parts[4].toLowerCase() : '';
+    return `${month} ${day}, ${time} ${ampm}`;
+  };
+
   const [approvals, setApprovals] = useState<CreativeApprovalItem[]>([
     {
       id: 'app-1',
@@ -936,143 +959,179 @@ export function CreativeApprovalView() {
 
       </div>
 
-      {/* ─── 4. Detail Modal Dialog ──────────────────────────────────────────── */}
+      {/* ─── 4. Detail Drawer Panel (Socionix Style) ────────────────────────── */}
       <AnimatePresence>
         {selectedItem && (
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedItem(null)}
+              className="fixed inset-0 bg-black/15 backdrop-blur-[1px] z-45"
+            />
+
+            {/* Slide-over Panel */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white border border-border-default rounded-[24px] shadow-2xl w-full max-w-lg overflow-hidden animate-scaleIn text-left flex flex-col"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'tween', ease: [0.34, 1.56, 0.64, 1], duration: 0.32 }}
+              className="fixed top-0 right-0 h-full w-full max-w-[500px] bg-white border-l border-border-default shadow-2xl z-50 flex flex-col text-left font-sans"
             >
               {/* Header */}
-              <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center">
-                    <FileText size={16} />
-                  </div>
-                  <h3 className="text-[15.5px] font-bold text-text-primary">Review Approval Request</h3>
-                </div>
+              <div className="h-[64px] border-b border-border-default px-6 flex items-center gap-4 shrink-0 bg-white select-none">
                 <button 
                   onClick={() => setSelectedItem(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                  className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
-                  <X size={18} />
+                  <X size={20} />
                 </button>
+                <h3 className="text-[16px] font-bold text-text-primary">{selectedItem.requestName}</h3>
               </div>
 
-              {/* Body */}
-              <div className="p-6 space-y-5 overflow-y-auto max-h-[75vh]">
+              {/* Scrollable Body */}
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
                 
-                {/* Visual Preview */}
-                <div className="flex justify-center bg-bg-surface-secondary/35 border border-border-default rounded-xl p-4">
-                  {selectedItem.isPlaceholder ? (
-                    <div className="w-48 h-48 rounded-xl bg-primary-container/10 border border-border-default flex flex-col items-center justify-center text-primary-light gap-2.5">
-                      <ImageIcon size={48} />
-                      <span className="text-[12px] font-bold">No Image Asset Attached</span>
-                    </div>
-                  ) : (
-                    <img 
-                      src={selectedItem.image} 
-                      alt="Full Preview" 
-                      className="max-h-56 object-contain rounded-xl border border-border-default shadow-md"
-                    />
-                  )}
-                </div>
+                {/* Content Row: Avatar + Image Card */}
+                <div className="flex gap-3">
+                  {/* Avatar Icon */}
+                  <div className="w-9 h-9 rounded-full bg-bg-surface-secondary border border-border-default flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-text-secondary" fill="currentColor">
+                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                  </div>
 
-                {/* Metadata details grid */}
-                <div className="bg-bg-surface-secondary/40 border border-border-default rounded-xl p-4 grid grid-cols-2 gap-x-4 gap-y-3">
-                  <div>
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">Request Name</span>
-                    <span className="text-[13px] font-semibold text-text-primary mt-0.5 block">{selectedItem.requestName}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">Requested By</span>
-                    <span className="text-[13px] font-semibold text-text-secondary mt-0.5 block">{selectedItem.requestedBy}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">Assigned Date</span>
-                    <span className="text-[13px] font-medium text-text-secondary mt-0.5 block">{selectedItem.assignedDate}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">Status</span>
-                    <div className="mt-1">
-                      <StatusBadge status={selectedItem.status} />
+                  {/* Image & Info Card Block */}
+                  <div className="flex-1 min-w-0 space-y-2">
+                    {/* Visual Preview */}
+                    <div className="bg-bg-surface-secondary/20 border border-border-default rounded-xl p-3 flex justify-center">
+                      {selectedItem.isPlaceholder ? (
+                        <div className="w-full aspect-video rounded-xl bg-primary-container/10 border border-border-default flex flex-col items-center justify-center text-primary-light gap-2">
+                          <ImageIcon size={36} />
+                          <span className="text-[11px] font-bold">No Image Attached</span>
+                        </div>
+                      ) : (
+                        <img 
+                          src={selectedItem.image} 
+                          alt="Full Preview" 
+                          className="max-h-[300px] object-contain rounded-xl border border-border-default/60 shadow-sm"
+                        />
+                      )}
+                    </div>
+
+                    {/* Metadata stack */}
+                    <div className="flex justify-between items-center text-[11px] text-text-tertiary font-bold px-1 select-none">
+                      <span>{selectedItem.requestedBy}</span>
+                      <span>{formatDisplayDate(selectedItem.assignedDate)}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Existing comments/reasons if already resolved */}
-                {selectedItem.status !== 'Pending' && selectedItem.comments && (
-                  <div className="bg-primary-container/20 border border-primary/15 rounded-xl p-4 text-left">
-                    <span className="text-[10.5px] font-extrabold text-primary uppercase tracking-wider block mb-1">
-                      {selectedItem.status === 'Approved' ? 'Approval Remarks' : 'Rejection Reason'}
-                    </span>
-                    <p className="text-[12.5px] text-text-secondary font-semibold leading-relaxed">
-                      "{selectedItem.comments}"
-                    </p>
-                    <div className="mt-3 flex items-center gap-1 text-[11px] text-text-tertiary font-medium select-none">
-                      <span>Resolved by:</span>
-                      <span className="font-bold">{selectedItem.approvedBy}</span>
-                      <span>on</span>
-                      <span>{selectedItem.approvedDate}</span>
+                {/* Resolved Banner States */}
+                {selectedItem.status === 'Approved' && (
+                  <div className="bg-[#F0FDF4] border border-[#DCFCE7] rounded-xl p-4 flex gap-3 text-left animate-fadeIn">
+                    <div className="w-5 h-5 rounded-full bg-success flex items-center justify-center text-white shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={3.5} />
+                    </div>
+                    <div>
+                      <div className="text-success text-[13px] font-black uppercase tracking-wider">Approved Request</div>
+                      <p className="text-text-secondary text-[12.5px] font-semibold mt-1">
+                        This creative request is approved by - {selectedItem.approvedBy} ({selectedItem.approvedBy.toLowerCase().replace(' ', '')}@gmail.com)
+                      </p>
                     </div>
                   </div>
                 )}
 
-                {/* Rejection input flow */}
-                {isRejectMode && (
-                  <div className="space-y-2.5 animate-fadeIn">
-                    <label className="text-[10.5px] font-extrabold text-text-tertiary uppercase tracking-wider block">
-                      Provide Rejection Reason
-                    </label>
-                    <textarea
-                      required
-                      value={rejectionReason}
-                      onChange={(e) => setRejectionReason(e.target.value)}
-                      placeholder="Explain why this request is being rejected (e.g. dimensions, quality, copy guidelines)..."
-                      className="w-full h-24 px-3.5 py-2.5 bg-white border border-error/30 focus:border-error focus:ring-2 focus:ring-error/10 rounded-xl text-[13px] text-text-primary focus:outline-none transition-all placeholder:text-text-tertiary font-semibold resize-none shadow-sm"
-                    />
+                {selectedItem.status === 'Rejected' && (
+                  <div className="bg-[#FFF5F5] border border-[#FFE2E2] rounded-xl p-4 flex gap-3 text-left animate-fadeIn">
+                    <div className="w-5 h-5 rounded-full bg-error flex items-center justify-center text-white shrink-0 mt-0.5">
+                      <X size={12} strokeWidth={3.5} />
+                    </div>
+                    <div>
+                      <div className="text-error text-[13px] font-black uppercase tracking-wider">Rejected Request</div>
+                      <p className="text-text-secondary text-[12.5px] font-semibold mt-1">
+                        This creative request is rejected by - {selectedItem.approvedBy} ({selectedItem.approvedBy.toLowerCase().replace(' ', '')}@gmail.com)
+                      </p>
+                      {selectedItem.comments && (
+                        <div className="mt-2 text-text-tertiary text-[11.5px] font-medium leading-relaxed italic">
+                          Reason: "{selectedItem.comments}"
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Chat thread list for Pending */}
+                {selectedItem.status === 'Pending' && (
+                  <div className="space-y-4">
+                    {/* Render message thread list */}
+                    {(commentsList[selectedItem.id] || []).map((msg, idx) => (
+                      <div key={idx} className="flex gap-3 animate-fadeIn">
+                        <div className="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                          </svg>
+                        </div>
+                        <div className="bg-bg-surface-secondary/70 border border-border-default/80 rounded-2xl px-4 py-2 text-[12.5px] text-text-primary font-medium max-w-[80%] leading-relaxed">
+                          {msg}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
 
               </div>
 
-              {/* Actions Footer */}
-              <div className="px-6 py-4 bg-bg-surface-secondary/50 border-t border-border-default flex items-center justify-end gap-3 shrink-0">
+              {/* Footer review controls */}
+              <div className="p-6 border-t border-border-default shrink-0 bg-white space-y-4">
                 {selectedItem.status === 'Pending' ? (
                   <>
-                    {isRejectMode ? (
-                      <>
+                    {/* Chat Type Box */}
+                    <div className="border border-border-default bg-[#F8FAFC] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
+                      <input 
+                        type="text"
+                        value={messageText}
+                        onChange={(e) => setMessageText(e.target.value)}
+                        placeholder="Type a message"
+                        className="flex-1 bg-transparent border-none outline-none text-[13px] text-text-primary placeholder:text-text-tertiary font-semibold"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            handleSendMessage();
+                          }
+                        }}
+                      />
+                      <button
+                        onClick={handleSendMessage}
+                        disabled={!messageText.trim()}
+                        className="w-8 h-8 rounded-full bg-primary hover:bg-primary-dark disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed flex items-center justify-center text-white cursor-pointer transition-colors shadow-sm"
+                      >
+                        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current rotate-45 -translate-x-[1px] translate-y-[1px]" fill="currentColor">
+                          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    {/* Review Actions Row */}
+                    <div className="flex items-center justify-between gap-3 pt-2">
+                      <button
+                        type="button"
+                        className="h-10 px-4.5 border border-border-default bg-white text-text-secondary text-[12.5px] font-bold rounded-xl hover:bg-bg-surface-secondary transition-all shadow-sm cursor-pointer select-none active:scale-[0.98]"
+                      >
+                        Re-upload Revised
+                      </button>
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => {
-                            setIsRejectMode(false);
+                            setIsRejectMode(true);
                             setRejectionReason('');
                           }}
-                          className="h-10 px-4.5 border border-border-default bg-white text-text-secondary text-[12.5px] font-semibold rounded-xl hover:bg-bg-surface-secondary shadow-sm transition-colors cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleReject(selectedItem.id, rejectionReason)}
-                          disabled={!rejectionReason.trim()}
-                          className="h-10 px-5 bg-error hover:brightness-95 disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white text-[12.5px] font-bold rounded-xl transition-all shadow-md cursor-pointer"
-                        >
-                          Confirm Rejection
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setIsRejectMode(true)}
                           className="h-10 px-4.5 border border-error/30 hover:bg-error-container text-error text-[12.5px] font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
                         >
                           <XCircle size={14} />
-                          Reject Request
+                          Reject
                         </button>
                         <button
                           type="button"
@@ -1080,24 +1139,50 @@ export function CreativeApprovalView() {
                           className="h-10 px-5 bg-success hover:brightness-95 text-white text-[12.5px] font-bold rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-1.5"
                         >
                           <CheckCircle2 size={14} />
-                          Approve Creative
+                          Approve
                         </button>
-                      </>
+                      </div>
+                    </div>
+
+                    {/* Rejection input flow */}
+                    {isRejectMode && (
+                      <div className="space-y-2.5 pt-3 border-t border-border-default animate-fadeIn text-left">
+                        <label className="text-[10.5px] font-extrabold text-text-tertiary uppercase tracking-wider block">
+                          Provide Rejection Reason
+                        </label>
+                        <div className="flex gap-2">
+                          <textarea
+                            required
+                            value={rejectionReason}
+                            onChange={(e) => setRejectionReason(e.target.value)}
+                            placeholder="Explain why this request is being rejected..."
+                            className="flex-1 h-16 px-3.5 py-2.5 bg-white border border-error/30 focus:border-error focus:ring-2 focus:ring-error/10 rounded-xl text-[13px] text-text-primary focus:outline-none transition-all placeholder:text-text-tertiary font-semibold resize-none shadow-sm"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleReject(selectedItem.id, rejectionReason)}
+                            disabled={!rejectionReason.trim()}
+                            className="bg-error hover:brightness-95 disabled:bg-slate-200 disabled:text-text-tertiary text-white px-4 rounded-xl text-[12.5px] font-bold transition-all shadow-md cursor-pointer h-16 shrink-0 flex items-center justify-center"
+                          >
+                            Submit
+                          </button>
+                        </div>
+                      </div>
                     )}
                   </>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setSelectedItem(null)}
-                    className="h-10 px-5 border border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary text-[12.5px] font-semibold rounded-xl transition-colors cursor-pointer shadow-sm"
+                    className="w-full h-11 border border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-bold rounded-xl transition-colors cursor-pointer shadow-sm text-center"
                   >
-                    Close
+                    Close Review Panel
                   </button>
                 )}
               </div>
 
             </motion.div>
-          </div>
+          </>
         )}
       </AnimatePresence>
 

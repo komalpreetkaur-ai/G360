@@ -1491,6 +1491,7 @@ export default function BamRepositoryView() {
                                 {folder.createdAt}
                               </p>
                             </div>
+                          </div>
                                                     {/* Options dropdown button - visible all the time and opens on click */}
                           <div className="relative inline-block shrink-0" onClick={(e) => e.stopPropagation()}>
                             <button 
@@ -1557,7 +1558,7 @@ export default function BamRepositoryView() {
                                 </div>
                               </>
                             )}
-                          </div>   </div>
+                          </div>
                         </div>
                       );
                     })}

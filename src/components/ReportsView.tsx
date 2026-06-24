@@ -427,8 +427,8 @@ export function ReportsView() {
   const [range, setRange] = useState<DateRange | undefined>();
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const calendarRef = useRef<HTMLDivElement>(null);
-  const [selectedZone, setSelectedZone] = useState('North');
-  const [selectedRegion, setSelectedRegion] = useState('Delhi');
+  const [selectedZone, setSelectedZone] = useState('Zone');
+  const [selectedRegion, setSelectedRegion] = useState('City');
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
@@ -443,13 +443,13 @@ export function ReportsView() {
   const itemsPerPage = 9;
 
   // Dropdown lists
-  const zoneOptions = ['All', 'North', 'South', 'East', 'West'];
-  const regionOptions = ['All', 'Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
+  const zoneOptions = ['Zone', 'North', 'South', 'East', 'West'];
+  const regionOptions = ['City', 'Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
 
-  // Handle Zone Change: Reset region to All or first valid option
+  // Handle Zone Change: Reset region to City or first valid option
   const handleZoneChange = (zone: string) => {
     setSelectedZone(zone);
-    setSelectedRegion('All');
+    setSelectedRegion('City');
     setCurrentPage(1);
   };
 
@@ -487,11 +487,11 @@ export function ReportsView() {
         }
       }
       // 4. Zone Filter
-      if (selectedZone !== 'All' && row.zone !== selectedZone) {
+      if (selectedZone !== 'Zone' && row.zone !== selectedZone) {
         return false;
       }
       // 5. Region Filter
-      if (selectedRegion !== 'All' && row.region !== selectedRegion) {
+      if (selectedRegion !== 'City' && row.region !== selectedRegion) {
         return false;
       }
       return true;
@@ -726,7 +726,7 @@ export function ReportsView() {
       <div className="flex-1 overflow-y-auto p-8 flex flex-col gap-6">
         
         {/* Filter Bar Card */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[18px] p-5 shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-[18px] p-5 shadow-sm relative z-40">
           <div className="flex flex-wrap items-center gap-3">
             
             {/* Search Dealer Name */}

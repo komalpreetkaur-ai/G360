@@ -896,12 +896,12 @@ export function ReportsView() {
               </thead>
               
               {/* Body */}
-              <tbody className="divide-y divide-[#E2E8F0] text-[#334155] font-medium">
+              <tbody className="divide-y divide-[#E2E8F0] text-[#334155] font-normal">
                 {paginatedData.length > 0 ? (
                   paginatedData.map((row) => (
                     <tr key={row.sNo} className="group hover:bg-slate-50 transition-colors">
                       {/* Sticky columns: S.No, Dealer Outlet, Dealer Code, Zone, Region */}
-                      <td className="sticky left-0 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] transition-colors px-4 py-3.5 text-center border-r border-[#E2E8F0] text-slate-400 font-semibold z-10">{row.sNo}</td>
+                      <td className="sticky left-0 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] transition-colors px-4 py-3.5 text-center border-r border-[#E2E8F0] text-slate-400 font-normal z-10">{row.sNo}</td>
                       <td className="sticky left-[60px] bg-[#F8FAFC] group-hover:bg-[#F1F5F9] transition-colors px-6 py-3.5 border-r border-[#E2E8F0] text-[#0F172A] z-10 truncate max-w-[160px]">{row.dealerOutlet}</td>
                       <td className="sticky left-[220px] bg-[#F8FAFC] group-hover:bg-[#F1F5F9] transition-colors px-6 py-3.5 border-r border-[#E2E8F0] text-slate-500 z-10 font-mono text-[12px]">{row.dealerCode}</td>
                       <td className="sticky left-[320px] bg-[#F8FAFC] group-hover:bg-[#F1F5F9] transition-colors px-6 py-3.5 border-r border-[#E2E8F0] text-slate-600 z-10">{row.zone}</td>
@@ -910,7 +910,7 @@ export function ReportsView() {
                       {/* Horizontally scrolling columns */}
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] font-mono text-[12px] text-slate-500">{row.pageId}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0]">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-normal ${
                           row.status === 'Active' 
                             ? 'bg-success-container text-success-dark' 
                             : 'bg-slate-100 text-slate-500'
@@ -919,7 +919,7 @@ export function ReportsView() {
                         </span>
                       </td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-slate-500">{row.period}</td>
-                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700 font-bold">{row.publishedPost}</td>
+                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700">{row.publishedPost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedStaticPost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedVideoPost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedStoryPost}</td>
@@ -929,16 +929,16 @@ export function ReportsView() {
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.rejectedPost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.approvedPost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.awaitingApproval}</td>
-                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700 font-bold">{row.totalPagePost}</td>
+                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700">{row.totalPagePost}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-[#EF5350]">{row.totalFailedPost}</td>
-                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700 font-bold">{row.totalFollowers.toLocaleString()}</td>
+                      <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-700">{row.totalFollowers.toLocaleString()}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.netFollowers}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.reach.toLocaleString()}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.engagements.toLocaleString()}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.newFollowersPaid}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.newFollowersOrganic}</td>
                       <td className="px-6 py-3.5 border-r border-[#E2E8F0] text-center text-slate-600">{row.reachPaid.toLocaleString()}</td>
-                      <td className="px-6 py-3.5 text-center text-slate-600">{row.reachOrganic.toLocaleString()}</td>
+                      <td className="px-6 py-3.5 border-r border-transparent text-center text-slate-600">{row.reachOrganic.toLocaleString()}</td>
                     </tr>
                   ))
                 ) : (

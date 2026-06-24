@@ -312,7 +312,7 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
   };
 
   return (
-    <div className="relative z-20 font-sans" ref={ref}>
+    <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans`} ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-semibold transition-all shadow-sm cursor-pointer focus:outline-none ${
@@ -518,7 +518,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
   );
 
   return (
-    <div className="relative z-20 font-sans" ref={ref}>
+    <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans`} ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2.5 text-[12px] font-semibold text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none"
@@ -550,9 +550,9 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
               
               {/* Header with Title and Inputs */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
-                <div>
-                  <h4 className="text-[13.5px] font-extrabold text-text-primary">Select custom range</h4>
-                  <p className="text-[11px] text-text-tertiary font-medium mt-0.5">Pick a start and end date</p>
+                <div className="shrink-0 text-left">
+                  <h4 className="text-[13.5px] font-extrabold text-text-primary whitespace-nowrap">Select custom range</h4>
+                  <p className="text-[11px] text-text-tertiary font-medium mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
                 {/* Date Input Boxes */}
@@ -561,7 +561,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       Start Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[105px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
                       range?.from 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -579,7 +579,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       End Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[105px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
                       range?.to 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'

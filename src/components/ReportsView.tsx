@@ -753,7 +753,7 @@ export function ReportsView() {
             </div>
 
             {/* Calendar Date Filter (Filter Pill style) */}
-            <div className="relative z-20" ref={calendarRef}>
+            <div className="relative z-40" ref={calendarRef}>
               <button
                 type="button"
                 onClick={() => setIsCalendarOpen(!isCalendarOpen)}

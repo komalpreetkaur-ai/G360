@@ -429,7 +429,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
               ease: [0.34, 1.56, 0.64, 1], 
               duration: 0.32 
             }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-[620px] border-l border-border-default bg-white z-50 shadow-2xl flex flex-col font-sans"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-[850px] border-l border-border-default bg-white z-50 shadow-2xl flex flex-col font-sans"
             role="dialog"
             aria-modal="true"
           >
@@ -621,20 +621,20 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 </AnimatePresence>
 
                 {/* Outlet Horizontal Scrolling Table */}
-                 <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[12.5px] border-collapse min-w-[720px] select-none">
-                      <thead className="bg-bg-surface-secondary select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
+                    <table className="w-full text-left text-[11.5px] border-collapse select-none">
+                      <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
-                          <th className="px-4 py-3">Outlet Name</th>
-                          <th className="px-4 py-3">Time of posting</th>
-                          <th className="px-4 py-3">Outlet Code</th>
-                          <th className="px-4 py-3">Zone</th>
-                          <th className="px-4 py-3">Region</th>
-                          <th className="px-4 py-3">City</th>
-                          <th className="px-4 py-3">Status</th>
-                          <th className="px-4 py-3 text-right">Platform</th>
-                          <th className="px-4 py-3 text-center w-12">Actions</th>
+                          <th className="px-2.5 py-2.5">Outlet Name</th>
+                          <th className="px-2.5 py-2.5">Time of posting</th>
+                          <th className="px-2.5 py-2.5">Outlet Code</th>
+                          <th className="px-2.5 py-2.5">Zone</th>
+                          <th className="px-2.5 py-2.5">Region</th>
+                          <th className="px-2.5 py-2.5">City</th>
+                          <th className="px-2.5 py-2.5">Status</th>
+                          <th className="px-2.5 py-2.5 text-right">Platform</th>
+                          <th className="px-2.5 py-2.5 text-center w-10">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white">
@@ -643,29 +643,29 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             key={outlet.id}
                             className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
                           >
-                            <td className="px-4 py-3 text-text-primary font-bold">{outlet.name}</td>
-                            <td className="px-4 py-3 text-text-secondary">{outlet.time}</td>
-                            <td className="px-4 py-3 text-text-secondary font-mono font-medium">{outlet.code}</td>
-                            <td className="px-4 py-3 text-text-secondary font-medium">{outlet.zone}</td>
-                            <td className="px-4 py-3 text-text-secondary font-medium">{outlet.region}</td>
-                            <td className="px-4 py-3 text-text-secondary font-medium">{outlet.city}</td>
-                            <td className="px-4 py-3">
+                            <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
+                            <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
+                            <td className="px-2.5 py-2.5 text-text-secondary font-mono font-medium">{outlet.code}</td>
+                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.zone}</td>
+                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.region}</td>
+                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.city}</td>
+                            <td className="px-2.5 py-2.5">
                               {getStatusBadge(outlet.status)}
                             </td>
-                            <td className="px-4 py-3 text-right">
+                            <td className="px-2.5 py-2.5 text-right">
                               <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
                             </td>
-                            <td className="px-4 py-3 text-center">
+                            <td className="px-2.5 py-2.5 text-center">
                               <button
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setOutletToDelete({ id: outlet.id, name: outlet.name });
                                 }}
-                                className="p-1.5 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
+                                className="p-1 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
                                 title="Delete outlet"
                               >
-                                <Trash2 className="w-4 h-4" />
+                                <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </td>
                           </tr>

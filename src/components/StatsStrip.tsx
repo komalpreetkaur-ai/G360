@@ -8,7 +8,7 @@ interface StatsStripProps {
 export function StatsStrip({ posts }: StatsStripProps) {
   const total = posts.length;
   const published = posts.filter(p => p.status === 'Published').length;
-  const scheduled = posts.filter(p => p.status === 'Pending').length;
+  const scheduled = posts.filter(p => p.status === 'Pending' && p.postedBy !== 'Editor').length;
   const drafts = posts.filter(p => p.status === 'Draft').length;
 
   return (

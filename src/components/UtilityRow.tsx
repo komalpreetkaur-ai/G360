@@ -162,7 +162,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[550px]"
+            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px]"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -176,19 +176,19 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             <div className="p-5 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
-                <div className="shrink-0 text-left">
+              <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
+                <div className="text-left">
                   <h4 className="text-[13.5px] font-extrabold text-text-primary whitespace-nowrap">Select custom range</h4>
                   <p className="text-[11px] text-text-tertiary font-medium mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
                 {/* Date Input Boxes */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 justify-start">
                   <div className="flex flex-col gap-0.5">
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       Start Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
                       range?.from 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -206,7 +206,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       End Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
                       range?.to 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'

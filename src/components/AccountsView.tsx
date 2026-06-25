@@ -48,9 +48,13 @@ const baseAccounts: Account[] = [
 const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
   const base = baseAccounts[idx % baseAccounts.length];
   const sNo = idx + 1;
+  const status = sNo % 10 === 0 ? 'Inactive' : 'Active';
   
   if (idx < baseAccounts.length) {
-    return base;
+    return {
+      ...base,
+      status
+    };
   }
 
   // Create variations in names and codes
@@ -85,7 +89,7 @@ const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
     franchiseName: base.franchiseName,
     instagramId,
     facebookId: base.facebookId,
-    status: base.status
+    status
   };
 });
 
@@ -232,7 +236,8 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     const totalOutlets = mockAccounts.length;
     const connectedInsta = mockAccounts.filter(a => a.instagramId.trim() !== '').length;
     const activeOutlets = mockAccounts.filter(a => a.status === 'Active').length;
-    return { totalOutlets, connectedInsta, activeOutlets };
+    const inactiveOutlets = mockAccounts.filter(a => a.status === 'Inactive').length;
+    return { totalOutlets, connectedInsta, activeOutlets, inactiveOutlets };
   }, []);
 
   const renderSortIcon = (key: SortKey) => {
@@ -275,7 +280,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
 
       {/* ─── Stats Strip banner ───────────────────────────────────────────────── */}
       <div className="bg-white px-8 py-5 shrink-0 border-b border-border-default/50 select-none">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           
           {/* Total Outlets */}
           <div className="flex items-center gap-4 rounded-[20px] bg-primary-container p-5 border border-transparent">
@@ -307,6 +312,17 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             <div className="flex flex-col">
               <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Active Connections</span>
               <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.activeOutlets}</span>
+            </div>
+          </div>
+
+          {/* Inactive status */}
+          <div className="flex items-center gap-4 rounded-[20px] bg-bg-surface-secondary p-5 border border-border-default/50">
+            <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-text-tertiary shrink-0 shadow-sm">
+              <Activity className="w-5 h-5" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Inactive Connections</span>
+              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.inactiveOutlets}</span>
             </div>
           </div>
 
@@ -427,10 +443,17 @@ export function AccountsView({ setToast }: AccountsViewProps) {
 
                       {/* Status */}
                       <td className="px-4 py-3 align-middle select-none">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-success-dark/15 bg-success-container text-success-dark leading-none">
-                          <span className="w-1 h-1 rounded-full bg-success" />
-                          <span>{account.status}</span>
-                        </span>
+                        {account.status === 'Active' ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-success-dark/15 bg-success-container text-success-dark leading-none">
+                            <span className="w-1 h-1 rounded-full bg-success" />
+                            <span>Active</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border border-border-default bg-bg-surface-secondary text-text-tertiary leading-none">
+                            <span className="w-1.5 h-1.5 rounded-full bg-text-tertiary" />
+                            <span>Inactive</span>
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))

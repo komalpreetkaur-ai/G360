@@ -256,6 +256,9 @@ export function CalendarView({
   // Filter posts for the active week
   const weekPosts = useMemo(() => {
     return posts.filter(post => {
+      if (post.status === 'Pending' && post.postedBy === 'Editor') {
+        return false;
+      }
       const pDate = parsePostDate(post.date);
       const start = weekDays[0].getTime();
       const end = new Date(weekDays[6]).setHours(23, 59, 59, 999);
@@ -304,7 +307,7 @@ export function CalendarView({
     const videoPosts = filteredWeekPosts.filter(p => p.type === 'VIDEO' || p.type === 'REEL' || p.type === 'STORY').length;
     
     const published = filteredWeekPosts.filter(p => p.status === 'Published').length;
-    const scheduled = filteredWeekPosts.filter(p => p.status === 'Pending' || p.status === 'Scheduled').length;
+    const scheduled = filteredWeekPosts.filter(p => p.status === 'Pending' && p.postedBy !== 'Editor').length;
     const failed = filteredWeekPosts.filter(p => p.status === 'Failed').length;
     
     return { total, staticPosts, videoPosts, published, scheduled, failed };

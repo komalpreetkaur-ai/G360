@@ -136,7 +136,10 @@ export default function App() {
     if (dashboardTab === 'published' && post.status !== 'Published') {
       match = false;
     }
-    if (dashboardTab === 'scheduled' && post.status !== 'Pending' && post.status !== 'Scheduled') {
+    if (dashboardTab === 'scheduled' && !(post.status === 'Pending' && post.postedBy !== 'Editor')) {
+      match = false;
+    }
+    if (dashboardTab === 'pending' && !(post.status === 'Pending' && post.postedBy === 'Editor')) {
       match = false;
     }
     if (dashboardTab === 'drafts' && post.status !== 'Draft') {
@@ -289,6 +292,7 @@ export default function App() {
 
   // Draft handling
   const draftsCount = posts.filter(p => p.status === 'Draft').length;
+  const pendingCount = posts.filter(p => p.status === 'Pending' && p.postedBy === 'Editor').length;
 
   const handleSaveDraft = (draft: import('./types').Post) => {
     setPosts(prev => {
@@ -387,9 +391,9 @@ export default function App() {
             <div className="flex-1 overflow-y-auto">
               <StatsStrip posts={posts} />
               <UtilityRow filters={filters} onFilterChange={setFilters} />
-              <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} />
+              <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} pendingCount={pendingCount} />
               
-              <div className="p-8">
+              <div className="p-8 relative z-10">
                 {isLoading ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 items-start">
                     {Array.from({ length: 4 }).map((_, i) => (

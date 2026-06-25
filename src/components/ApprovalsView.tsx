@@ -535,7 +535,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[550px]"
+            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px]"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -549,19 +549,19 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             <div className="p-5 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-3.5 border-b border-border-default shrink-0">
-                <div className="shrink-0 text-left">
+              <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
+                <div className="text-left">
                   <h4 className="text-[13.5px] font-extrabold text-text-primary whitespace-nowrap">Select custom range</h4>
                   <p className="text-[11px] text-text-tertiary font-medium mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
                 {/* Date Input Boxes */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 justify-start">
                   <div className="flex flex-col gap-0.5">
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       Start Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
                       range?.from 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -579,7 +579,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
                       End Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[125px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
                       range?.to 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -862,7 +862,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[3px]"
+        className="fixed inset-0 z-50 bg-transparent"
       />
       <motion.div
         key="modal-panel"
@@ -870,7 +870,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 240 }}
-        className="fixed top-0 right-0 h-full w-full max-w-[560px] bg-white shadow-2xl z-50 flex flex-col font-sans"
+        className="fixed top-0 right-0 h-full w-full max-w-[520px] bg-white shadow-2xl z-50 flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -885,83 +885,96 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto">
-
+        <div className="flex-1 overflow-y-auto flex flex-col">
+          
           {/* Outlet info row */}
-          <div className="flex items-start justify-between px-6 py-5 gap-4">
+          <div className="flex items-start justify-between px-6 py-4 gap-4 shrink-0">
             <div className="flex items-center gap-3">
               {/* Avatar */}
-              <div className="w-12 h-12 rounded-full bg-primary-container border-2 border-primary/20 flex items-center justify-center shrink-0">
-                <Store size={20} className="text-primary" />
+              <div className="w-10 h-10 rounded-full bg-primary-container border-2 border-primary/10 flex items-center justify-center shrink-0">
+                <Store size={18} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[14px] font-bold text-text-primary leading-snug">{item.outletName}</span>
-                <span className="text-[11.5px] text-text-tertiary font-medium mt-0.5">
+                <span className="text-[13.5px] font-bold text-text-primary leading-tight">{item.outletName}</span>
+                <span className="text-[11px] text-text-tertiary font-medium mt-0.5">
                   Requested On: {item.requestedDate}
                 </span>
                 {item.publishedDate && (
-                  <span className="text-[11.5px] text-text-tertiary font-medium">
+                  <span className="text-[11px] text-text-tertiary font-medium">
                     Published On: {item.publishedDate}
                   </span>
                 )}
               </div>
             </div>
             <div className="shrink-0 mt-0.5">
-              <PlatformIcon platform={item.platform} size={34} />
+              <PlatformIcon platform={item.platform} size={28} />
             </div>
           </div>
 
           {/* Caption */}
-          <div className="px-6 pb-5">
-            <p className="text-[13.5px] text-text-secondary leading-relaxed font-normal">{caption}</p>
+          <div className="px-6 pb-4 shrink-0">
+            <p className="text-[13px] text-text-secondary leading-relaxed font-normal whitespace-pre-wrap">{caption}</p>
           </div>
 
-          {/* Image Carousel */}
-          <div className="relative w-full bg-bg-surface-secondary flex items-center justify-center" style={{ minHeight: 320 }}>
+          {/* Image Carousel (optimized compact height with blurred ambient background glow) */}
+          <div className="relative w-full h-[280px] bg-bg-surface-secondary flex items-center justify-center shrink-0 overflow-hidden border-t border-b border-border-default/50">
+            {/* Ambient Blurred Background Glow */}
+            <div 
+              className="absolute inset-0 bg-cover bg-center blur-md opacity-20 scale-110 select-none pointer-events-none" 
+              style={{ backgroundImage: `url(${images[imgIdx]})` }}
+            />
+            
+            {/* Main sharp image preview */}
             <img
               src={images[imgIdx]}
               alt="Post preview"
-              className="w-full object-contain max-h-[420px]"
+              className="relative z-10 max-h-full max-w-full object-contain"
               onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=600'; }}
             />
             {total > 1 && (
               <>
                 <button
                   onClick={() => setImgIdx(i => Math.max(0, i - 1))}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer z-20"
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={16} />
                 </button>
                 <button
                   onClick={() => setImgIdx(i => Math.min(total - 1, i + 1))}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer z-20"
                 >
-                  <ChevronRight size={18} />
+                  <ChevronRight size={16} />
                 </button>
                 {/* Dots */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-20">
                   {images.map((_, i) => (
-                    <button key={i} onClick={() => setImgIdx(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${ i === imgIdx ? 'bg-primary w-3' : 'bg-white/60' }`} />
+                    <button key={i} onClick={() => setImgIdx(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${ i === imgIdx ? 'bg-primary w-2.5' : 'bg-white/60' }`} />
                   ))}
                 </div>
               </>
             )}
           </div>
 
-          {/* Status Banner */}
-          <div className={`px-6 py-3.5 ${sc.bg} border-t border-b border-border-default`}>
-            <p className={`text-[13px] font-semibold ${sc.color}`}>{sc.text}</p>
-          </div>
-
-          {/* Post Activity */}
-          <div className="px-6 py-5">
-            <div className="flex items-center gap-2 mb-4">
-              <Activity size={15} className="text-text-secondary" />
-              <h3 className="text-[14px] font-bold text-text-primary">Post Activity</h3>
+          {/* Post Activity (fills the remaining vertical space cleanly) */}
+          <div className="px-6 py-5 flex-1 bg-white flex flex-col">
+            <div className="flex items-center gap-2 mb-3 shrink-0">
+              <Activity size={14} className="text-text-secondary" />
+              <h3 className="text-[13px] font-bold text-text-primary">Post Activity</h3>
             </div>
-            <p className="text-[13px] text-text-tertiary font-medium">No activity found for this post</p>
+            <div className="border border-border-default rounded-xl p-4 bg-bg-surface-secondary/40 text-center flex-1 flex flex-col justify-center items-center min-h-[120px]">
+              <p className="text-[12.5px] text-text-tertiary font-semibold">No activity logs found for this post</p>
+              <p className="text-[11px] text-text-tertiary mt-0.5">Approval logs and tracking updates will appear here once actions are triggered.</p>
+            </div>
           </div>
 
+        </div>
+
+        {/* Sticky Status Footer (anchors the bottom of the drawer panel) */}
+        <div className={`px-6 py-4 ${sc.bg} border-t border-border-default/80 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.02)]`}>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Approval Status</span>
+            <span className={`text-[13px] font-bold ${sc.color}`}>{sc.text}</span>
+          </div>
         </div>
       </motion.div>
     </AnimatePresence>
@@ -1377,7 +1390,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto p-8">
+      <div className="flex-1 overflow-y-auto p-8 relative z-10">
 
         {/* ══ CARD VIEW ══ */}
         {viewMode === 'card' && (

@@ -4,13 +4,15 @@ interface TabBarProps {
   activeTab: string;
   onTabChange: (tabId: string) => void;
   draftsCount?: number;
+  pendingCount?: number;
 }
 
-export function TabBar({ activeTab, onTabChange, draftsCount = 0 }: TabBarProps) {
+export function TabBar({ activeTab, onTabChange, draftsCount = 0, pendingCount = 0 }: TabBarProps) {
   const tabs = [
     { id: 'recent', label: 'All Posts' },
     { id: 'published', label: 'Published' },
     { id: 'scheduled', label: 'Scheduled' },
+    { id: 'pending', label: 'Pending Approval', count: pendingCount },
     { id: 'drafts', label: 'Drafts', count: draftsCount },
   ];
 

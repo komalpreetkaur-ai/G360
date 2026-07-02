@@ -311,19 +311,21 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-bg-page text-text-primary overflow-hidden">
-      <Sidebar 
-        activeId={activeTab} 
-        setActiveId={(tab) => {
-          setActiveTab(tab);
-          setCurrentView('dashboard');
-        }} 
-        selectedWorkspace={selectedWorkspace}
-        setSelectedWorkspace={setSelectedWorkspace}
-        activeBamTab={activeBamTab}
-        setActiveBamTab={setActiveBamTab}
-        userProfile={userProfile}
-        setUserProfile={setUserProfile}
-      />
+      {currentView !== 'create-image-post' && (
+        <Sidebar 
+          activeId={activeTab} 
+          setActiveId={(tab) => {
+            setActiveTab(tab);
+            setCurrentView('dashboard');
+          }} 
+          selectedWorkspace={selectedWorkspace}
+          setSelectedWorkspace={setSelectedWorkspace}
+          activeBamTab={activeBamTab}
+          setActiveBamTab={setActiveBamTab}
+          userProfile={userProfile}
+          setUserProfile={setUserProfile}
+        />
+      )}
       
       <motion.main 
         className="relative flex-1 flex flex-col min-w-0 bg-bg-page origin-right transition-transform"

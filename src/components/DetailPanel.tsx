@@ -74,38 +74,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     };
     onUpdatePost?.(updatedPost);
   };
-
-  const handleSelectAllOutlets = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.checked) {
-      setSelectedOutlets(filteredOutlets.map(o => o.id));
-    } else {
-      setSelectedOutlets([]);
-    }
-  };
-
-  const handleToggleOutlet = (outletId: string) => {
-    setSelectedOutlets(prev => 
-      prev.includes(outletId) 
-        ? prev.filter(id => id !== outletId) 
-        : [...prev, outletId]
-    );
-  };
-
-  const handleBulkDeleteOutlets = () => {
-    if (!post) return;
-    const updatedOutlets = post.outlets.filter(o => !selectedOutlets.includes(o.id));
-    const updatedPost: Post = {
-      ...post,
-      outlets: updatedOutlets,
-      outletsCount: updatedOutlets.length,
-      totalCount: updatedOutlets.length,
-      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
-    };
-    onUpdatePost?.(updatedPost);
-    setSelectedOutlets([]);
-    setIsBulkDeleteModalOpen(false);
-  };
-
   if (!post) return null;
 
   const imagesList = post.images && post.images.length > 0 ? post.images : [post.image];
@@ -140,6 +108,43 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     if (filterStatus && outlet.status !== filterStatus) return false;
     return true;
   });
+
+  const handleSelectAllOutlets = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      const selectable = filteredOutlets.filter(o => o.status !== 'Published');
+      setSelectedOutlets(selectable.map(o => o.id));
+    } else {
+      setSelectedOutlets([]);
+    }
+  };
+
+  const handleToggleOutlet = (outletId: string) => {
+    setSelectedOutlets(prev => 
+      prev.includes(outletId) 
+        ? prev.filter(id => id !== outletId) 
+        : [...prev, outletId]
+    );
+  };
+
+  const handleBulkDeleteOutlets = () => {
+    if (!post) return;
+    const updatedOutlets = post.outlets.filter(o => !selectedOutlets.includes(o.id));
+    const updatedPost: Post = {
+      ...post,
+      outlets: updatedOutlets,
+      outletsCount: updatedOutlets.length,
+      totalCount: updatedOutlets.length,
+      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
+    };
+    onUpdatePost?.(updatedPost);
+    setSelectedOutlets([]);
+    setIsBulkDeleteModalOpen(false);
+  };
+
+  const isFullyPublished = post.status === 'Published' && post.publishedCount === post.totalCount;
+  const selectableOutlets = filteredOutlets.filter(o => o.status !== 'Published');
+  const isAllSelectableChecked = selectableOutlets.length > 0 && 
+    selectableOutlets.every(o => selectedOutlets.includes(o.id));
 
   const getPlatformIcon = (platform: string) => {
     switch (platform.toLowerCase()) {
@@ -775,13 +780,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <table className="w-full text-left text-[11.5px] border-collapse select-none">
                       <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
-                          {post.status !== 'Published' && (
+                          {!isFullyPublished && (
                             <th className="w-10 px-2.5 py-2.5 text-center">
                               <input 
                                 type="checkbox" 
-                                checked={selectedOutlets.length === filteredOutlets.length && filteredOutlets.length > 0} 
+                                disabled={selectableOutlets.length === 0}
+                                checked={isAllSelectableChecked} 
                                 onChange={handleSelectAllOutlets}
-                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary disabled:opacity-40 disabled:cursor-not-allowed" 
                               />
                             </th>
                           )}
@@ -802,14 +808,24 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             key={outlet.id}
                             className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
                           >
-                            {post.status !== 'Published' && (
+                            {!isFullyPublished && (
                               <td className="w-10 px-2.5 py-2.5 text-center align-middle">
-                                <input 
-                                  type="checkbox" 
-                                  checked={selectedOutlets.includes(outlet.id)} 
-                                  onChange={() => handleToggleOutlet(outlet.id)}
-                                  className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
-                                />
+                                {outlet.status === 'Published' ? (
+                                  <input 
+                                    type="checkbox" 
+                                    disabled={true}
+                                    checked={false}
+                                    className="w-4 h-4 rounded border-slate-200 text-slate-300 bg-slate-50 cursor-not-allowed opacity-40 accent-slate-300" 
+                                    title="Approved outlets cannot be selected"
+                                  />
+                                ) : (
+                                  <input 
+                                    type="checkbox" 
+                                    checked={selectedOutlets.includes(outlet.id)} 
+                                    onChange={() => handleToggleOutlet(outlet.id)}
+                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                                  />
+                                )}
                               </td>
                             )}
                             <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
@@ -841,7 +857,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                         ))}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={post.status === 'Published' ? 9 : 10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={isFullyPublished ? 9 : 10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

@@ -28,6 +28,19 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
   const [filterOutletName, setFilterOutletName] = useState('');
   const [filterZone, setFilterZone] = useState('');
+
+  // Dynamic status breakdown calculations
+  const totalOutletsCount = post ? post.outlets.length : 0;
+  const approvedCount = post ? post.outlets.filter(o => o.status === 'Published').length : 0;
+  const pendingCount = post ? post.outlets.filter(o => o.status === 'Pending').length : 0;
+  const rejectedCount = post ? post.outlets.filter(o => o.status === 'Rejected').length : 0;
+  const failedCount = post ? post.outlets.filter(o => o.status === 'Failed').length : 0;
+
+  // Percentages for the progress bar
+  const approvedPct = totalOutletsCount > 0 ? (approvedCount / totalOutletsCount) * 100 : 0;
+  const pendingPct = totalOutletsCount > 0 ? (pendingCount / totalOutletsCount) * 100 : 0;
+  const rejectedPct = totalOutletsCount > 0 ? (rejectedCount / totalOutletsCount) * 100 : 0;
+  const failedPct = totalOutletsCount > 0 ? (failedCount / totalOutletsCount) * 100 : 0;
   const [filterRegion, setFilterRegion] = useState('');
   const [filterCity, setFilterCity] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
@@ -527,16 +540,87 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
               {/* Status & Stats Row */}
               <div className="mb-8 select-none">
-                <div className="bg-bg-surface-secondary/50 border border-border-default rounded-[12px] p-4 flex flex-wrap items-center gap-3">
-                  {post.publishedCount > 0 ? (
-                    <div className="px-3 py-1 bg-[#E8F5E9] text-[#388E3C] border border-[#C8E6C9]/30 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-sm shadow-emerald-900/5">
-                       <span className="w-1.5 h-1.5 rounded-full bg-[#388E3C]" />
-                       Published ({post.publishedCount}/{post.totalCount})
+                <div className="bg-bg-surface-secondary/40 border border-border-default rounded-2xl p-5 flex flex-col gap-4">
+                  {/* Title and Summary Text */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-text-secondary">
+                      Approval & Publication Progress
+                    </span>
+                    <span className="text-[12.5px] font-bold text-text-primary">
+                      {approvedCount} / {totalOutletsCount} Outlets Approved
+                    </span>
+                  </div>
+
+                  {/* Segmented Progress Bar */}
+                  {totalOutletsCount > 0 ? (
+                    <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+                      {approvedCount > 0 && (
+                        <div 
+                          style={{ width: `${approvedPct}%` }} 
+                          className="bg-emerald-500 h-full transition-all duration-500" 
+                          title={`Approved: ${approvedCount}`}
+                        />
+                      )}
+                      {pendingCount > 0 && (
+                        <div 
+                          style={{ width: `${pendingPct}%` }} 
+                          className="bg-amber-400 h-full transition-all duration-500" 
+                          title={`Pending: ${pendingCount}`}
+                        />
+                      )}
+                      {rejectedCount > 0 && (
+                        <div 
+                          style={{ width: `${rejectedPct}%` }} 
+                          className="bg-rose-500 h-full transition-all duration-500" 
+                          title={`Rejected: ${rejectedCount}`}
+                        />
+                      )}
+                      {failedCount > 0 && (
+                        <div 
+                          style={{ width: `${failedPct}%` }} 
+                          className="bg-slate-700 h-full transition-all duration-500" 
+                          title={`Failed: ${failedCount}`}
+                        />
+                      )}
                     </div>
-                  ) : null}
-                  
-                  <div className="text-[11.5px] text-text-secondary font-medium">
-                    No rejections, failures, or pending approvals.
+                  ) : (
+                    <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" />
+                  )}
+
+                  {/* Detailed Legend Pills */}
+                  <div className="flex flex-wrap gap-2.5">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-100 bg-[#E8F5E9]/50 text-emerald-700 text-[11px] font-bold shadow-xs">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span>{approvedCount} Approved</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-100 bg-amber-50/50 text-amber-700 text-[11px] font-bold shadow-xs">
+                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      <span>{pendingCount} Pending</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-100 bg-rose-50/50 text-rose-700 text-[11px] font-bold shadow-xs">
+                      <span className="w-2 h-2 rounded-full bg-rose-500" />
+                      <span>{rejectedCount} Rejected</span>
+                    </div>
+
+                    {failedCount > 0 && (
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-100/50 text-slate-700 text-[11px] font-bold shadow-xs">
+                        <span className="w-2 h-2 rounded-full bg-slate-700" />
+                        <span>{failedCount} Failed</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Context Helper Summary Description */}
+                  <div className="text-[12px] text-text-secondary leading-relaxed font-medium">
+                    {approvedCount === totalOutletsCount && totalOutletsCount > 0 ? (
+                      <span className="text-[#388E3C] font-semibold">✓ Fully published across all outlets.</span>
+                    ) : (
+                      <span>
+                        Outlets are processing approvals independently. {approvedCount} published, {pendingCount} awaiting approval, {rejectedCount} rejected.
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

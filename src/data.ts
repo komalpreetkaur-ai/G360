@@ -27,12 +27,12 @@ export const mockPosts: Post[] = [
     ],
     caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted Enduro cross racing event that brought together biking enthusiasts. The event witnessed 100+ test rides, generating strong awareness. Riders shared highly positive feedback.',
     hashtags: ['#KTMAdventure', '#ADV390', '#ReadyToRace', '#EnduroExperience', '#RideTheExtreme'],
-    outletsCount: 5,
+    outletsCount: 10,
     category: 'Brands',
     postedBy: 'Super Admin',
     status: 'Published',
     publishedCount: 5,
-    totalCount: 5,
+    totalCount: 10,
     outlets: [
       {
         id: 'o1',
@@ -87,6 +87,61 @@ export const mockPosts: Post[] = [
         region: 'NORTH CAROLINA',
         city: 'BALLANTYNE',
         status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-6',
+        name: 'Vegas Motor Midtown',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'C12746',
+        zone: 'SOUTH',
+        region: 'NEVADA',
+        city: 'MIDTOWN',
+        status: 'Pending',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-7',
+        name: 'Metro Auto Center',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'M12999',
+        zone: 'NORTH',
+        region: 'NEW YORK',
+        city: 'NEW YORK',
+        status: 'Pending',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-8',
+        name: 'Bay Area Automotive',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'B99342',
+        zone: 'WEST',
+        region: 'CALIFORNIA',
+        city: 'SAN FRANCISCO',
+        status: 'Rejected',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-9',
+        name: 'Dallas Wheels Outlet',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'D88231',
+        zone: 'SOUTH',
+        region: 'TEXAS',
+        city: 'DALLAS',
+        status: 'Rejected',
+        platform: 'instagram'
+      },
+      {
+        id: 'o1-10',
+        name: 'Pacific Coast Motors',
+        time: getRelativeDateString(2, '04:35 PM'),
+        code: 'P77341',
+        zone: 'WEST',
+        region: 'OREGON',
+        city: 'PORTLAND',
+        status: 'Rejected',
         platform: 'instagram'
       }
     ]

@@ -21,6 +21,16 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
   const imagesList = post.images && post.images.length > 0 ? post.images : [post.image];
   const hasCarousel = post.type === 'CAROUSEL' && imagesList.length > 1;
 
+  const postOutlets = post.outlets || [];
+  const cardApproved = postOutlets.filter(o => o.status === 'Published').length;
+  const cardPending = postOutlets.filter(o => o.status === 'Pending').length;
+  const cardRejected = postOutlets.filter(o => o.status === 'Rejected').length;
+
+  const hasMixedStatuses = postOutlets.length > 0 && 
+    ((cardApproved > 0 && cardPending > 0) || 
+     (cardApproved > 0 && cardRejected > 0) || 
+     (cardPending > 0 && cardRejected > 0));
+
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
@@ -267,35 +277,56 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
             </div>
           ) : (
             <>
-              {post.status === 'Published' && (
-                <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
-                  Published ({post.publishedCount}/{post.totalCount})
+              {hasMixedStatuses ? (
+                <div className="flex items-center gap-1 bg-[#F8F9FA] border border-border-default rounded-full p-0.5 pr-2.5 shadow-xs">
+                  <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden flex shrink-0 ml-1.5">
+                    {cardApproved > 0 && (
+                      <div style={{ width: `${(cardApproved / postOutlets.length) * 100}%` }} className="bg-emerald-500 h-full" />
+                    )}
+                    {cardPending > 0 && (
+                      <div style={{ width: `${(cardPending / postOutlets.length) * 100}%` }} className="bg-amber-400 h-full" />
+                    )}
+                    {cardRejected > 0 && (
+                      <div style={{ width: `${(cardRejected / postOutlets.length) * 100}%` }} className="bg-rose-500 h-full" />
+                    )}
+                  </div>
+                  <span className="text-[10px] font-bold text-text-secondary leading-none shrink-0 ml-1 select-none whitespace-nowrap">
+                    {cardApproved}A • {cardPending}P • {cardRejected}R
+                  </span>
                 </div>
-              )}
-              {post.postedBy === 'Editor' && post.status === 'Pending' && (
-                <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
-                  Pending Approval ({post.totalCount})
-                </div>
-              )}
-              {!(post.postedBy === 'Editor') && post.status === 'Pending' && (
-                <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
-                  Pending ({post.totalCount})
-                </div>
-              )}
-              {post.status === 'Failed' && (
-                <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-medium text-on-error-container flex items-center gap-1.5">
-                  Failed ({post.totalCount})
-                </div>
-              )}
-              {post.status === 'Draft' && (
-                <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 flex items-center gap-1.5">
-                  Draft — unsaved
-                </div>
-              )}
-              {post.status === 'Rejected' && (
-                <div className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 flex items-center gap-1.5 border border-slate-200/50">
-                  Rejected ({post.totalCount})
-                </div>
+              ) : (
+                <>
+                  {post.status === 'Published' && (
+                    <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
+                      Published ({post.publishedCount}/{post.totalCount})
+                    </div>
+                  )}
+                  {post.postedBy === 'Editor' && post.status === 'Pending' && (
+                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                      Pending Approval ({post.totalCount})
+                    </div>
+                  )}
+                  {!(post.postedBy === 'Editor') && post.status === 'Pending' && (
+                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                      Pending ({post.totalCount})
+                    </div>
+                  )}
+                  {post.status === 'Failed' && (
+                    <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-medium text-on-error-container flex items-center gap-1.5">
+                      Failed ({post.totalCount})
+                    </div>
+                  )}
+                  {post.status === 'Draft' && (
+                    <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 flex items-center gap-1.5">
+                      Draft — unsaved
+                    </div>
+                  )}
+                  {post.status === 'Rejected' && (
+                    <div className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 flex items-center gap-1.5 border border-slate-200/50">
+                      Rejected ({post.totalCount})
+                    </div>
+                  )}
+                </>
               )}
             </>
           )}

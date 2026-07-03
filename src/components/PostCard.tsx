@@ -278,7 +278,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
           ) : (
             <>
               {hasMixedStatuses ? (
-                <div className="flex items-center gap-1 bg-[#F8F9FA] border border-border-default rounded-full p-0.5 pr-2.5 shadow-xs">
+                <div className="flex items-center gap-1.5 bg-[#E3F0FC] border border-[#BAE0FF]/45 rounded-full p-0.5 pr-2.5 shadow-xs text-[#1976D2]">
                   <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden flex shrink-0 ml-1.5">
                     {cardApproved > 0 && (
                       <div style={{ width: `${(cardApproved / postOutlets.length) * 100}%` }} className="bg-emerald-500 h-full" />
@@ -290,16 +290,23 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
                       <div style={{ width: `${(cardRejected / postOutlets.length) * 100}%` }} className="bg-rose-500 h-full" />
                     )}
                   </div>
-                  <span className="text-[10px] font-bold text-text-secondary leading-none shrink-0 ml-1 select-none whitespace-nowrap">
-                    {cardApproved}A • {cardPending}P • {cardRejected}R
+                  <span className="text-[10px] font-bold leading-none shrink-0 ml-0.5 select-none whitespace-nowrap">
+                    Publishing ({cardApproved}/{postOutlets.length})
                   </span>
                 </div>
               ) : (
                 <>
                   {post.status === 'Published' && (
-                    <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
-                      Published ({post.publishedCount}/{post.totalCount})
-                    </div>
+                    post.publishedCount === post.totalCount ? (
+                      <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
+                        Published ({post.publishedCount}/{post.totalCount})
+                      </div>
+                    ) : (
+                      <div className="rounded-full bg-[#E3F0FC] px-2.5 py-1 text-[11px] font-medium text-[#1976D2] border border-[#BAE0FF]/45 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1976D2] animate-pulse" />
+                        Publishing ({post.publishedCount}/{post.totalCount})
+                      </div>
+                    )
                   )}
                   {post.postedBy === 'Editor' && post.status === 'Pending' && (
                     <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">

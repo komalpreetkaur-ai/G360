@@ -543,12 +543,25 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 <div className="bg-bg-surface-secondary/40 border border-border-default rounded-2xl p-5 flex flex-col gap-4">
                   {/* Title and Summary Text */}
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-text-secondary">
-                      Approval & Publication Progress
-                    </span>
-                    <span className="text-[12.5px] font-bold text-text-primary">
-                      {approvedCount} / {totalOutletsCount} Outlets Approved
-                    </span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">
+                        Approval & Publication Progress
+                      </span>
+                      <span className="text-[12.5px] font-bold text-text-primary">
+                        {approvedCount} / {totalOutletsCount} Outlets Approved
+                      </span>
+                    </div>
+                    {approvedCount === totalOutletsCount && totalOutletsCount > 0 ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-success-dark/15 bg-[#E8F5E9]/50 text-emerald-700 leading-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                        Published
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-[#BAE0FF]/45 bg-[#E3F0FC]/50 text-[#1976D2] leading-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1976D2] animate-pulse" />
+                        Publishing
+                      </span>
+                    )}
                   </div>
 
                   {/* Segmented Progress Bar */}

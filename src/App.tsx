@@ -184,6 +184,8 @@ export default function App() {
       accountName: postToDuplicate.accountName + ' (Copy)',
       caption: postToDuplicate.caption + ' (Copy)',
       isClone: true, // Mark it as duplicate/clone
+      status: 'Draft',
+      publishedCount: 0,
       date: new Date().toLocaleString('en-US', { 
         month: '2-digit', 
         day: '2-digit', 
@@ -195,7 +197,9 @@ export default function App() {
     };
     
     setPosts(prev => [duplicated, ...prev]);
-    setToast({ message: 'Post duplicated successfully', type: 'success' });
+    setActiveTab('recent');
+    setDashboardTab('drafts');
+    setToast({ message: 'Post duplicated to drafts successfully', type: 'success' });
     setPostToDuplicate(null);
     setIsDuplicateModalOpen(false);
   };

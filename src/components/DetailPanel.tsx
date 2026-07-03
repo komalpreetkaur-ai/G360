@@ -678,14 +678,16 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <table className="w-full text-left text-[11.5px] border-collapse select-none">
                       <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
-                          <th className="w-10 px-2.5 py-2.5 text-center">
-                            <input 
-                              type="checkbox" 
-                              checked={selectedOutlets.length === filteredOutlets.length && filteredOutlets.length > 0} 
-                              onChange={handleSelectAllOutlets}
-                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
-                            />
-                          </th>
+                          {post.status !== 'Published' && (
+                            <th className="w-10 px-2.5 py-2.5 text-center">
+                              <input 
+                                type="checkbox" 
+                                checked={selectedOutlets.length === filteredOutlets.length && filteredOutlets.length > 0} 
+                                onChange={handleSelectAllOutlets}
+                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                              />
+                            </th>
+                          )}
                           <th className="px-2.5 py-2.5">Outlet Name</th>
                           <th className="px-2.5 py-2.5">Time of posting</th>
                           <th className="px-2.5 py-2.5">Outlet Code</th>
@@ -703,14 +705,16 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             key={outlet.id}
                             className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
                           >
-                            <td className="w-10 px-2.5 py-2.5 text-center align-middle">
-                              <input 
-                                type="checkbox" 
-                                checked={selectedOutlets.includes(outlet.id)} 
-                                onChange={() => handleToggleOutlet(outlet.id)}
-                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
-                              />
-                            </td>
+                            {post.status !== 'Published' && (
+                              <td className="w-10 px-2.5 py-2.5 text-center align-middle">
+                                <input 
+                                  type="checkbox" 
+                                  checked={selectedOutlets.includes(outlet.id)} 
+                                  onChange={() => handleToggleOutlet(outlet.id)}
+                                  className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                                />
+                              </td>
+                            )}
                             <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
                             <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
                             <td className="px-2.5 py-2.5 text-text-secondary font-mono font-medium">{outlet.code}</td>
@@ -740,7 +744,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                         ))}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={post.status === 'Published' ? 9 : 10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

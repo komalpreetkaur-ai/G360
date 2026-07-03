@@ -12,6 +12,134 @@ const getRelativeDateString = (daysAgo: number, timeStr: string) => {
 
 export const mockPosts: Post[] = [
   {
+    id: 'new-process-post',
+    accountName: 'Publishing Progress',
+    date: getRelativeDateString(0, '11:45 AM'),
+    type: 'IMAGE',
+    platform: 'instagram',
+    image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800',
+    caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted event. This card highlights the active multi-outlet publishing process (5 Approved, 2 Pending, 3 Rejected).',
+    hashtags: ['#KTMAdventure', '#ADV390', '#Publishing'],
+    outletsCount: 10,
+    category: 'Brands',
+    postedBy: 'Super Admin',
+    status: 'Published',
+    publishedCount: 5,
+    totalCount: 10,
+    outlets: [
+      {
+        id: 'new-o1',
+        name: 'Kin Automotive Wynwood',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'U12382',
+        zone: 'SOUTH',
+        region: 'FLORIDA',
+        city: 'MIAMI',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o2',
+        name: 'Kin Automotive Allentown',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'C12382',
+        zone: 'NORTH',
+        region: 'PENNSYLVANIA',
+        city: 'ALLENTOWN',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o3',
+        name: 'Highway Motor Lincoln Park',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'C12426',
+        zone: 'WEST',
+        region: 'MICHIGAN',
+        city: 'LINCOLN PARK',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o4',
+        name: 'Highway Motors Mesa',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'A12426',
+        zone: 'SOUTH',
+        region: 'ARIZONA',
+        city: 'MESA',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o5',
+        name: 'North Automotive Ballantyne',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'J12162',
+        zone: 'EAST',
+        region: 'NORTH CAROLINA',
+        city: 'BALLANTYNE',
+        status: 'Published',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o6',
+        name: 'Vegas Motor Midtown',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'C12746',
+        zone: 'SOUTH',
+        region: 'NEVADA',
+        city: 'MIDTOWN',
+        status: 'Pending',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o7',
+        name: 'Metro Auto Center',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'M12999',
+        zone: 'NORTH',
+        region: 'NEW YORK',
+        city: 'NEW YORK',
+        status: 'Pending',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o8',
+        name: 'Bay Area Automotive',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'B99342',
+        zone: 'WEST',
+        region: 'CALIFORNIA',
+        city: 'SAN FRANCISCO',
+        status: 'Rejected',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o9',
+        name: 'Dallas Wheels Outlet',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'D88231',
+        zone: 'SOUTH',
+        region: 'TEXAS',
+        city: 'DALLAS',
+        status: 'Rejected',
+        platform: 'instagram'
+      },
+      {
+        id: 'new-o10',
+        name: 'Pacific Coast Motors',
+        time: getRelativeDateString(0, '11:46 AM'),
+        code: 'P77341',
+        zone: 'WEST',
+        region: 'OREGON',
+        city: 'PORTLAND',
+        status: 'Rejected',
+        platform: 'instagram'
+      }
+    ]
+  },
+  {
     id: '1',
     accountName: 'Socionix',
     date: getRelativeDateString(2, '04:32 PM'),

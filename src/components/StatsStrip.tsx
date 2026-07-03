@@ -1,4 +1,4 @@
-import { BarChart3, CheckCircle2, Clock, FileEdit } from 'lucide-react';
+import { BarChart3, CheckCircle2, Clock, FileEdit, ShieldAlert } from 'lucide-react';
 import { Post } from '../types';
 
 interface StatsStripProps {
@@ -9,10 +9,11 @@ export function StatsStrip({ posts }: StatsStripProps) {
   const total = posts.length;
   const published = posts.filter(p => p.status === 'Published').length;
   const scheduled = posts.filter(p => p.status === 'Pending' && p.postedBy !== 'Editor').length;
+  const pendingApproval = posts.filter(p => p.status === 'Pending' && p.postedBy === 'Editor').length;
   const drafts = posts.filter(p => p.status === 'Draft').length;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white px-8 py-5 shrink-0 border-b border-border-default/50">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 bg-white px-8 py-5 shrink-0 border-b border-border-default/50">
       
       {/* Total Posts */}
       <div className="relative flex flex-col gap-1.5 rounded-[20px] bg-primary-container p-5 border border-transparent">
@@ -53,6 +54,20 @@ export function StatsStrip({ posts }: StatsStripProps) {
         <div className="flex items-baseline gap-2">
           <span className="text-[32px] font-bold text-on-warning-container leading-none tracking-tight">{scheduled}</span>
           <span className="text-[12px] font-medium text-on-warning-container bg-warning-container/40 px-2 py-0.5 rounded-full">In queue</span>
+        </div>
+      </div>
+
+      {/* Pending Approval */}
+      <div className="relative flex flex-col gap-1.5 rounded-[20px] bg-indigo-50 p-5 border border-transparent">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[13px] font-semibold text-indigo-700 tracking-wide uppercase">Pending Approval</span>
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100">
+            <ShieldAlert size={16} strokeWidth={2.5} className="text-indigo-600" />
+          </div>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <span className="text-[32px] font-bold text-indigo-700 leading-none tracking-tight">{pendingApproval}</span>
+          <span className="text-[12px] font-medium text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">Awaiting check</span>
         </div>
       </div>
 

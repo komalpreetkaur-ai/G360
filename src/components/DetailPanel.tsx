@@ -32,6 +32,8 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [filterCity, setFilterCity] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
   const [outletToDelete, setOutletToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [selectedOutlets, setSelectedOutlets] = useState<string[]>([]);
+  const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
 
   useEffect(() => {
     setImageError(false);
@@ -43,6 +45,8 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     setFilterCity('');
     setFilterStatus('');
     setOutletToDelete(null);
+    setSelectedOutlets([]);
+    setIsBulkDeleteModalOpen(false);
   }, [post?.id, post?.image]);
 
   const handleDeleteOutlet = (outletId: string) => {
@@ -56,6 +60,37 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
       publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
     };
     onUpdatePost?.(updatedPost);
+  };
+
+  const handleSelectAllOutlets = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked) {
+      setSelectedOutlets(filteredOutlets.map(o => o.id));
+    } else {
+      setSelectedOutlets([]);
+    }
+  };
+
+  const handleToggleOutlet = (outletId: string) => {
+    setSelectedOutlets(prev => 
+      prev.includes(outletId) 
+        ? prev.filter(id => id !== outletId) 
+        : [...prev, outletId]
+    );
+  };
+
+  const handleBulkDeleteOutlets = () => {
+    if (!post) return;
+    const updatedOutlets = post.outlets.filter(o => !selectedOutlets.includes(o.id));
+    const updatedPost: Post = {
+      ...post,
+      outlets: updatedOutlets,
+      outletsCount: updatedOutlets.length,
+      totalCount: updatedOutlets.length,
+      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
+    };
+    onUpdatePost?.(updatedPost);
+    setSelectedOutlets([]);
+    setIsBulkDeleteModalOpen(false);
   };
 
   if (!post) return null;
@@ -511,9 +546,26 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 
                 {/* Header Row with Title and collapsible Filter toggle */}
                 <div className="flex items-center justify-between mb-4 select-none">
-                  <h3 className="text-[13px] font-bold uppercase tracking-wider text-text-primary">
-                    Outlet-wise Posting Details
-                  </h3>
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-[13px] font-bold uppercase tracking-wider text-text-primary">
+                      Outlet-wise Posting Details
+                    </h3>
+                    {selectedOutlets.length > 0 && (
+                      <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 animate-fade-in">
+                        <span className="text-[10px] font-bold">
+                          {selectedOutlets.length} selected
+                        </span>
+                        <button
+                          onClick={() => setIsBulkDeleteModalOpen(true)}
+                          className="flex items-center gap-1 hover:text-red-900 text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-red-200 transition-all cursor-pointer shadow-xs"
+                          title="Delete selected outlets"
+                        >
+                          <Trash2 className="w-2.5 h-2.5" />
+                          Delete
+                        </button>
+                      </div>
+                    )}
+                  </div>
                   <button 
                     onClick={() => setIsFiltersVisible(!isFiltersVisible)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-bold transition-all shadow-xs cursor-pointer focus:outline-none ${
@@ -626,6 +678,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <table className="w-full text-left text-[11.5px] border-collapse select-none">
                       <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
+                          <th className="w-10 px-2.5 py-2.5 text-center">
+                            <input 
+                              type="checkbox" 
+                              checked={selectedOutlets.length === filteredOutlets.length && filteredOutlets.length > 0} 
+                              onChange={handleSelectAllOutlets}
+                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                            />
+                          </th>
                           <th className="px-2.5 py-2.5">Outlet Name</th>
                           <th className="px-2.5 py-2.5">Time of posting</th>
                           <th className="px-2.5 py-2.5">Outlet Code</th>
@@ -643,6 +703,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             key={outlet.id}
                             className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
                           >
+                            <td className="w-10 px-2.5 py-2.5 text-center align-middle">
+                              <input 
+                                type="checkbox" 
+                                checked={selectedOutlets.includes(outlet.id)} 
+                                onChange={() => handleToggleOutlet(outlet.id)}
+                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                              />
+                            </td>
                             <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
                             <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
                             <td className="px-2.5 py-2.5 text-text-secondary font-mono font-medium">{outlet.code}</td>
@@ -672,7 +740,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                         ))}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={9} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>
@@ -783,6 +851,56 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                         handleDeleteOutlet(outletToDelete.id);
                         setOutletToDelete(null);
                       }}
+                      className="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all shadow-sm shadow-red-900/10 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
+
+          {/* Bulk Outlet Delete Confirmation Modal */}
+          <AnimatePresence>
+            {isBulkDeleteModalOpen && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+                  onClick={() => setIsBulkDeleteModalOpen(false)}
+                />
+
+                {/* Modal Content */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                  className="relative bg-white rounded-[20px] shadow-2xl max-w-sm w-full overflow-hidden border border-border-default p-6 flex flex-col items-center text-center z-50"
+                >
+                  <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-4">
+                    <Trash2 className="w-6 h-6" />
+                  </div>
+
+                  <h3 className="text-[16px] font-semibold text-text-primary mb-2">Delete Selected Outlets?</h3>
+                  <p className="text-[13px] text-text-secondary mb-6 leading-relaxed">
+                    Are you sure you want to remove the <span className="font-semibold text-text-secondary">{selectedOutlets.length} selected outlets</span> from this post?
+                  </p>
+
+                  <div className="flex w-full gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIsBulkDeleteModalOpen(false)}
+                      className="flex-1 py-2.5 rounded-full border border-border-default text-xs font-semibold text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleBulkDeleteOutlets}
                       className="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all shadow-sm shadow-red-900/10 cursor-pointer"
                     >
                       Delete

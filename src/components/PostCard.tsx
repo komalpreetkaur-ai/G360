@@ -26,7 +26,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
   const cardPending = postOutlets.filter(o => o.status === 'Pending').length;
   const cardRejected = postOutlets.filter(o => o.status === 'Rejected').length;
 
-  const hasMixedStatuses = postOutlets.length > 0 && 
+  const hasMixedStatuses = post.status !== 'Draft' && postOutlets.length > 0 && 
     ((cardApproved > 0 && cardPending > 0) || 
      (cardApproved > 0 && cardRejected > 0) || 
      (cardPending > 0 && cardRejected > 0));
@@ -109,29 +109,32 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
       {/* IMAGE ZONE */}
       <div className={`relative w-full overflow-hidden bg-bg-surface-secondary shrink-0 h-[172px]`}>
-        {post.isClone && (
-          <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-[6px] bg-[#E0F2FE]/95 backdrop-blur-sm text-[#0369A1] border border-[#BAE6FD] text-[10px] font-bold uppercase tracking-wider shadow-sm select-none">
-            Duplicate
-          </div>
-        )}
-        {post.status === 'Draft' && (
-          <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-[6px] bg-amber-100/95 backdrop-blur-sm text-amber-700 border border-amber-200 text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1">
-            <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-            Draft
-          </div>
-        )}
-        {post.postedBy === 'Editor' && post.status === 'Pending' && (
-          <div className="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-[6px] bg-amber-500/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1.5 border border-amber-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            Pending Approval
-          </div>
-        )}
-        {post.status === 'Rejected' && (
-          <div className="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-[6px] bg-red-600/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm select-none flex items-center gap-1.5 border border-red-500">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-            Rejected
-          </div>
-        )}
+        <div className="absolute top-2 left-2 z-10 flex gap-1.5 select-none">
+          {post.isClone && (
+            <div className="px-2 py-0.5 rounded-[6px] bg-[#E0F2FE]/95 backdrop-blur-sm text-[#0369A1] border border-[#BAE6FD] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center select-none">
+              Duplicate
+            </div>
+          )}
+          {post.status === 'Draft' && (
+            <div className="px-2 py-0.5 rounded-[6px] bg-amber-100/95 backdrop-blur-sm text-amber-700 border border-amber-200 text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
+              <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              Draft
+            </div>
+          )}
+          {post.postedBy === 'Editor' && post.status === 'Pending' && (
+            <div className="px-2.5 py-1 rounded-[6px] bg-amber-500/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-amber-400 select-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              Pending Approval
+            </div>
+          )}
+          {post.status === 'Rejected' && (
+            <div className="px-2.5 py-1 rounded-[6px] bg-red-600/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-red-500 select-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              Rejected
+            </div>
+          )}
+        </div>
+
         {imageError ? (
           <div className="w-full h-full flex flex-col items-center justify-center bg-bg-surface-secondary text-text-tertiary gap-1.5 select-none border-b border-border-default">
             <ImageIcon className="w-8 h-8 text-slate-300" strokeWidth={1.5} />

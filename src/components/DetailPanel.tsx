@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, ChevronLeft, ChevronRight, Star, Settings2, Share, 
   User, Image as ImageIcon, Trash2, PlayCircle, Play, 
-  ListFilter, ChevronDown, Facebook, Instagram
+  ListFilter, ChevronDown, Facebook, Instagram, Check
 } from 'lucide-react';
 import { Post } from '../types';
 
@@ -141,10 +141,49 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     setIsBulkDeleteModalOpen(false);
   };
 
+  const handleBulkApproveOutlets = () => {
+    if (!post) return;
+    const updatedOutlets = post.outlets.map(o => {
+      if (selectedOutlets.includes(o.id) && o.status === 'Pending') {
+        return { ...o, status: 'Published' as const };
+      }
+      return o;
+    });
+    const updatedPost: Post = {
+      ...post,
+      outlets: updatedOutlets,
+      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
+    };
+    onUpdatePost?.(updatedPost);
+    setSelectedOutlets([]);
+  };
+
+  const handleBulkRejectOutlets = () => {
+    if (!post) return;
+    const updatedOutlets = post.outlets.map(o => {
+      if (selectedOutlets.includes(o.id) && o.status === 'Pending') {
+        return { ...o, status: 'Rejected' as const };
+      }
+      return o;
+    });
+    const updatedPost: Post = {
+      ...post,
+      outlets: updatedOutlets,
+      publishedCount: updatedOutlets.filter(o => o.status === 'Published').length
+    };
+    onUpdatePost?.(updatedPost);
+    setSelectedOutlets([]);
+  };
+
   const isFullyPublished = post.status === 'Published' && post.publishedCount === post.totalCount;
   const selectableOutlets = filteredOutlets.filter(o => o.status !== 'Published');
   const isAllSelectableChecked = selectableOutlets.length > 0 && 
     selectableOutlets.every(o => selectedOutlets.includes(o.id));
+
+  const selectedPendingOutlets = post.outlets.filter(
+    o => selectedOutlets.includes(o.id) && o.status === 'Pending'
+  );
+  const showApproveRejectActions = selectedPendingOutlets.length > 0;
 
   const getPlatformIcon = (platform: string) => {
     switch (platform.toLowerCase()) {
@@ -653,13 +692,33 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                       Outlet-wise Posting Details
                     </h3>
                     {selectedOutlets.length > 0 && (
-                      <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 animate-fade-in">
-                        <span className="text-[10px] font-bold">
+                      <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-700 animate-fade-in shadow-xs">
+                        <span className="text-[10px] font-bold mr-1">
                           {selectedOutlets.length} selected
                         </span>
+                        {showApproveRejectActions && (
+                          <>
+                            <button
+                              onClick={handleBulkApproveOutlets}
+                              className="flex items-center gap-1 text-emerald-700 hover:text-emerald-900 text-[10px] font-bold bg-emerald-50 hover:bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200 transition-all cursor-pointer shadow-xs active:scale-95"
+                              title="Approve selected pending outlets"
+                            >
+                              <Check className="w-2.5 h-2.5" />
+                              Approve
+                            </button>
+                            <button
+                              onClick={handleBulkRejectOutlets}
+                              className="flex items-center gap-1 text-rose-700 hover:text-rose-900 text-[10px] font-bold bg-rose-50 hover:bg-rose-100 px-2.5 py-0.5 rounded-full border border-rose-200 transition-all cursor-pointer shadow-xs active:scale-95"
+                              title="Reject selected pending outlets"
+                            >
+                              <X className="w-2.5 h-2.5" />
+                              Reject
+                            </button>
+                          </>
+                        )}
                         <button
                           onClick={() => setIsBulkDeleteModalOpen(true)}
-                          className="flex items-center gap-1 hover:text-red-900 text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-red-200 transition-all cursor-pointer shadow-xs"
+                          className="flex items-center gap-1 text-red-700 hover:text-red-900 text-[10px] font-bold bg-white hover:bg-red-50 px-2 py-0.5 rounded-full border border-red-200 transition-all cursor-pointer shadow-xs active:scale-95"
                           title="Delete selected outlets"
                         >
                           <Trash2 className="w-2.5 h-2.5" />

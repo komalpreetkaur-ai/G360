@@ -12,6 +12,66 @@ const getRelativeDateString = (daysAgo: number, timeStr: string) => {
 
 export const mockPosts: Post[] = [
   {
+    id: 'draft-saved-post',
+    accountName: 'Draft Campaign',
+    date: getRelativeDateString(0, '10:30 AM'),
+    type: 'IMAGE',
+    platform: 'instagram',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=800',
+    caption: 'This is a sample post saved as a draft. It shows the DRAFT tag exclusively.',
+    hashtags: ['#Campaign', '#Draft'],
+    outletsCount: 1,
+    category: 'Brands',
+    postedBy: 'Super Admin',
+    status: 'Draft',
+    publishedCount: 0,
+    totalCount: 1,
+    isClone: false,
+    outlets: [
+      {
+        id: 'do-1',
+        name: 'Kin Automotive Wynwood',
+        time: getRelativeDateString(0, '10:31 AM'),
+        code: 'U12382',
+        zone: 'SOUTH',
+        region: 'FLORIDA',
+        city: 'MIAMI',
+        status: 'Pending',
+        platform: 'instagram'
+      }
+    ]
+  },
+  {
+    id: 'draft-duplicated-post',
+    accountName: 'Publishing Progress (Copy)',
+    date: getRelativeDateString(0, '10:15 AM'),
+    type: 'IMAGE',
+    platform: 'instagram',
+    image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800',
+    caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted event. This is a duplicated copy of the campaign.',
+    hashtags: ['#KTMAdventure', '#ADV390', '#Duplicate'],
+    outletsCount: 10,
+    category: 'Brands',
+    postedBy: 'Super Admin',
+    status: 'Draft',
+    publishedCount: 0,
+    totalCount: 10,
+    isClone: true,
+    outlets: [
+      {
+        id: 'do-2-1',
+        name: 'Kin Automotive Wynwood',
+        time: getRelativeDateString(0, '10:16 AM'),
+        code: 'U12382',
+        zone: 'SOUTH',
+        region: 'FLORIDA',
+        city: 'MIAMI',
+        status: 'Pending',
+        platform: 'instagram'
+      }
+    ]
+  },
+  {
     id: 'new-process-post',
     accountName: 'Publishing Progress',
     date: getRelativeDateString(0, '11:45 AM'),

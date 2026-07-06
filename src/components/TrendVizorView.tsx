@@ -703,17 +703,6 @@ export function TrendVizorView() {
 
       {/* 3. DYNAMIC STATS ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-        {/* Total Spend */}
-        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
-          <div>
-            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Total Spend</span>
-            <h3 className="text-[24px] font-black text-text-primary mt-1 tracking-tight">{stats.spend}</h3>
-          </div>
-          <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100/50">
-            <Clock size={18} strokeWidth={2.5} />
-          </div>
-        </div>
-
         {/* Total Clicks */}
         <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
@@ -722,6 +711,17 @@ export function TrendVizorView() {
           </div>
           <div className="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center border border-primary/5">
             <BarChart3 size={18} strokeWidth={2.5} />
+          </div>
+        </div>
+
+        {/* Total Spend */}
+        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+          <div>
+            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Total Spend</span>
+            <h3 className="text-[24px] font-black text-text-primary mt-1 tracking-tight">{stats.spend}</h3>
+          </div>
+          <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100/50">
+            <Clock size={18} strokeWidth={2.5} />
           </div>
         </div>
 

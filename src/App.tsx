@@ -23,6 +23,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon } from 'lucide-react';
 import BamRepositoryView from './components/BamRepositoryView';
 import { CreativeApprovalView } from './components/CreativeApprovalView';
+import { TrendVizorView } from './components/TrendVizorView';
 
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
@@ -339,7 +340,6 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
-        
         {selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
             <BamRepositoryView />
@@ -358,6 +358,8 @@ export default function App() {
               icon={ImageIcon} 
             />
           )
+        ) : selectedWorkspace === 'TrendVizor' ? (
+          <TrendVizorView />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {

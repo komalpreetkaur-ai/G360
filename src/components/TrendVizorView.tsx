@@ -382,13 +382,15 @@ export function TrendVizorView() {
   // Helper card renderer
   const renderCreativeCard = (creative: LiveCreative) => {
     const isInfoOpen = activeInfoCreativeId === creative.id;
+    const aspectClass = creative.ratio === '9:16' ? 'aspect-[9/16]' : 'aspect-square';
+    
     return (
       <div 
         key={creative.id} 
-        className="flex flex-col bg-white border border-border-default/80 rounded-[22px] overflow-hidden hover:shadow-lg transition-all duration-300 w-[270px] shrink-0"
+        className="flex flex-col bg-white border border-border-default/80 rounded-[22px] overflow-hidden hover:shadow-lg transition-all duration-300 w-full"
       >
         {/* Visual Preview */}
-        <div className="relative w-full aspect-square bg-slate-100 overflow-hidden group">
+        <div className={`relative w-full ${aspectClass} bg-slate-100 overflow-hidden group`}>
           <img 
             src={creative.image} 
             alt={creative.name} 
@@ -692,8 +694,7 @@ export function TrendVizorView() {
             <span className="text-[13px] font-bold text-text-secondary">No active 1:1 creatives.</span>
           </div>
         ) : (
-          /* Responsive 2-row left-to-right horizontal scroll grid */
-          <div className="grid grid-rows-2 grid-flow-col gap-6 overflow-x-auto pb-4 scroll-smooth custom-scrollbar select-none auto-cols-max">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {creatives1to1.map(renderCreativeCard)}
           </div>
         )}
@@ -720,8 +721,7 @@ export function TrendVizorView() {
             <span className="text-[13px] font-bold text-text-secondary">No active 9:16 creatives.</span>
           </div>
         ) : (
-          /* Responsive 2-row left-to-right horizontal scroll grid */
-          <div className="grid grid-rows-2 grid-flow-col gap-6 overflow-x-auto pb-4 scroll-smooth custom-scrollbar select-none auto-cols-max">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {creatives9to16.map(renderCreativeCard)}
           </div>
         )}

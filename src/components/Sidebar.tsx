@@ -16,7 +16,12 @@ import {
   Lightbulb,
   Languages,
   Image,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Home,
+  Box,
+  MessageSquare,
+  Upload,
+  FileSearch
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -472,9 +477,13 @@ export function Sidebar({
           })
         ) : selectedWorkspace === 'GeoBiz' ? (
           [
-            { id: 'recent', label: 'Dashboard', icon: GeoBizIcon }
+            { id: 'recent', label: 'Dashboard', icon: Home },
+            { id: 'geobiz-status', label: 'Status', icon: Box },
+            { id: 'geobiz-reviews', label: 'Reviews', icon: MessageSquare },
+            { id: 'geobiz-updates', label: 'Updates', icon: Upload },
+            { id: 'geobiz-audit', label: 'Audit', icon: FileSearch }
           ].map((item) => {
-            const isActive = activeId === item.id;
+            const isActive = (activeId as string) === item.id || (item.id === 'recent' && (activeId === 'recent' || (activeId as string) === 'geobiz-dashboard'));
             const IconComponent = item.icon;
 
             return (
@@ -496,7 +505,13 @@ export function Sidebar({
                   <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
                 )}
 
-                <IconComponent />
+                <IconComponent 
+                  size={20} 
+                  strokeWidth={isActive ? 2.5 : 2} 
+                  className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                    isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                  }`} 
+                />
                 
                 <AnimatePresence mode="wait">
                   {!isCollapsed && (

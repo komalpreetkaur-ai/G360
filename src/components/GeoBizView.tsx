@@ -17,14 +17,16 @@ import {
   Download, 
   SlidersHorizontal, 
   Filter, 
-  Sparkles, 
   CheckCircle2, 
   X,
   FileSpreadsheet,
   ArrowUpDown,
-  TrendingUp,
   MapPin,
-  ExternalLink
+  Box,
+  Upload,
+  FileSearch,
+  Activity,
+  Send
 } from 'lucide-react';
 
 interface FolderItem {
@@ -61,6 +63,10 @@ interface StoreRecord {
   ratings: number;
   call: number;
   brand: string;
+}
+
+interface GeoBizViewProps {
+  activeTab?: string;
 }
 
 const initialFolders: FolderCategory[] = [
@@ -109,7 +115,7 @@ const mockStores: StoreRecord[] = [
   { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak' },
 ];
 
-export function GeoBizView() {
+export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Folder tree state
   const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
   const [folderSearch, setFolderSearch] = useState('');
@@ -416,447 +422,600 @@ export function GeoBizView() {
         </div>
       </div>
 
-      {/* 2. MAIN GEOBIZ DASHBOARD VIEW */}
+      {/* 2. MAIN GEOBIZ CONTENT CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scrollbar p-8">
         
-        {/* HEADER BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10">
-              <MapPin size={20} className="animate-pulse" />
-            </div>
-            <div>
-              <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
-              <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Date range button */}
-            <div className="relative">
+        {/* SUB-VIEW: STATUS */}
+        {activeTab === 'geobiz-status' ? (
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Location Status & Sync Health</h1>
+                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Real-time status tracking and Google Business Profile API connection health.</p>
+              </div>
               <button 
-                onClick={() => setShowDatePicker(!showDatePicker)}
-                className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
+                onClick={() => showToast('Triggered full GMB location re-verification scan across all 683 stores.')}
+                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
-                <CalendarIcon size={14} className="text-text-tertiary" />
-                <span>{dateRange}</span>
-                <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showDatePicker ? 'rotate-180' : ''}`} />
+                Re-Verify All Locations
               </button>
-
-              {showDatePicker && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setShowDatePicker(false)} />
-                  <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
-                    <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
-                    <div className="grid grid-cols-1 gap-1">
-                      {['16 MAY - 15 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
-                        <button
-                          key={range}
-                          onClick={() => {
-                            setDateRange(range);
-                            setShowDatePicker(false);
-                          }}
-                          className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
-                            range === dateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
-                          }`}
-                        >
-                          {range}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              )}
             </div>
 
-            {/* CREATE REPORT BUTTON */}
-            <button
-              onClick={() => showToast('Generating GeoBiz PDF & CSV location report...')}
-              className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
-            >
-              <FileSpreadsheet size={15} />
-              <span>CREATE REPORT</span>
-            </button>
-          </div>
-        </div>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+              <div className="bg-white p-5 rounded-[20px] border border-border-default/80">
+                <span className="text-[11px] font-extrabold text-text-tertiary uppercase">Total Locations</span>
+                <h2 className="text-[24px] font-black text-text-primary mt-1">683</h2>
+              </div>
+              <div className="bg-white p-5 rounded-[20px] border border-emerald-200 bg-emerald-50/20">
+                <span className="text-[11px] font-extrabold text-emerald-700 uppercase">Verified Live</span>
+                <h2 className="text-[24px] font-black text-emerald-600 mt-1">678</h2>
+              </div>
+              <div className="bg-white p-5 rounded-[20px] border border-amber-200 bg-amber-50/20">
+                <span className="text-[11px] font-extrabold text-amber-700 uppercase">Pending Review</span>
+                <h2 className="text-[24px] font-black text-amber-600 mt-1">3</h2>
+              </div>
+              <div className="bg-white p-5 rounded-[20px] border border-rose-200 bg-rose-50/20">
+                <span className="text-[11px] font-extrabold text-rose-700 uppercase">Action Needed</span>
+                <h2 className="text-[24px] font-black text-rose-600 mt-1">2</h2>
+              </div>
+            </div>
 
-        {/* 3. INSIGHTS 8-METRIC CARDS GRID */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
-            <span className="text-[12px] font-semibold text-text-tertiary">Select any metric card to plot its Graphical Analysis below.</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {metrics.map((m) => {
-              const isSelected = selectedMetric === m.id;
-              const IconComp = m.icon;
-
-              return (
-                <div
-                  key={m.id}
-                  onClick={() => setSelectedMetric(m.id)}
-                  className={`bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none ${
-                    isSelected 
-                      ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5' 
-                      : 'border-border-default/80 hover:border-border-emphasis hover:shadow-xs'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${m.color}`}>
-                      <IconComp size={18} strokeWidth={2.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-wider block">{m.label}</span>
-                      <h3 className="text-[20px] font-black text-text-primary tracking-tight mt-0.5">{m.value}</h3>
-                    </div>
+            <div className="bg-white rounded-[24px] border border-border-default/80 p-6">
+              <h3 className="text-[16px] font-black text-text-primary mb-4">Connection & Sync Health</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="text-[11px] font-bold text-text-tertiary uppercase">GMB API Connection</div>
+                  <div className="text-[14px] font-extrabold text-emerald-600 mt-1 flex items-center gap-1.5">
+                    <CheckCircle2 size={16} /> 99.8% Active Uptime
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 4. MIDDLE SECTION: BREAKDOWN DONUT + GRAPHICAL ANALYSIS LINE CHART */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-          
-          {/* Platform and Device Breakdown Donut Card */}
-          <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-            <div>
-              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Platform and device breakdown</h3>
-              <p className="text-[12px] text-text-tertiary font-semibold mt-1">Platform and devices that people used to find your profile</p>
-            </div>
-
-            <div className="flex items-center justify-center my-6 relative">
-              {/* Donut SVG */}
-              <svg width="180" height="180" viewBox="0 0 180 180" className="transform -rotate-90">
-                {/* Ring Segments */}
-                {/* 49% Red: Mobile Search */}
-                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#EF4444" strokeWidth="20" strokeDasharray="215 225" strokeDashoffset="0" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                {/* 45% Blue: Mobile Maps */}
-                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#3B82F6" strokeWidth="20" strokeDasharray="197 243" strokeDashoffset="-215" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                {/* 4% Orange: Desktop Search */}
-                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#F59E0B" strokeWidth="20" strokeDasharray="17 423" strokeDashoffset="-412" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                {/* 2% Green: Desktop Maps */}
-                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#10B981" strokeWidth="20" strokeDasharray="9 431" strokeDashoffset="-429" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-              </svg>
-
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[22px] font-black text-text-primary tracking-tight">4.24M</span>
-                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Total Views</span>
-              </div>
-            </div>
-
-            {/* Legend breakdown list */}
-            <div className="flex flex-col gap-2.5 border-t border-border-default/60 pt-4 text-[12.5px] font-bold">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
-                  <span className="text-text-secondary">Google Search-Mobile</span>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="text-[11px] font-bold text-text-tertiary uppercase">Sync Frequency</div>
+                  <div className="text-[14px] font-extrabold text-text-primary mt-1">Every 15 Minutes</div>
                 </div>
-                <span className="text-text-primary font-black">2,080,429 - 49%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#3B82F6]" />
-                  <span className="text-text-secondary">Google Maps-Mobile</span>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="text-[11px] font-bold text-text-tertiary uppercase">Last Global Sync</div>
+                  <div className="text-[14px] font-extrabold text-text-primary mt-1">2 mins ago (12:15 PM)</div>
                 </div>
-                <span className="text-text-primary font-black">1,927,513 - 45%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
-                  <span className="text-text-secondary">Google Search-Desktop</span>
-                </div>
-                <span className="text-text-primary font-black">169,301 - 4%</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#10B981]" />
-                  <span className="text-text-secondary">Google Maps-Desktop</span>
-                </div>
-                <span className="text-text-primary font-black">64,636 - 2%</span>
               </div>
             </div>
           </div>
+        ) : activeTab === 'geobiz-reviews' ? (
+          /* SUB-VIEW: REVIEWS */
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Customer Reviews & Ratings</h1>
+                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Manage customer feedback, star ratings, and automated AI replies across all locations.</p>
+              </div>
+              <button 
+                onClick={() => showToast('AI Auto-reply rule active for all 4+ star reviews.')}
+                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              >
+                Configure AI Auto-Reply
+              </button>
+            </div>
 
-          {/* Graphical Analysis Line Chart Card */}
-          <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-            
-            {/* Chart Toolbar Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                <h3 className="text-[16px] font-black text-text-primary tracking-tight">
-                  {activeMetricObj.label} - Graphical Analysis
-                </h3>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-4 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center items-center text-center">
+                <h2 className="text-[48px] font-black text-text-primary leading-none">4.08</h2>
+                <div className="flex items-center gap-1 text-amber-400 my-2">
+                  {[1,2,3,4].map(s => <Star key={s} size={20} fill="currentColor" />)}
+                  <Star size={20} fill="currentColor" className="opacity-50" />
+                </div>
+                <p className="text-[12px] text-text-tertiary font-bold">Based on 212,190 Google Reviews</p>
               </div>
 
-              <div className="flex items-center gap-2">
-                {/* Granularity Dropdown */}
-                <select
-                  value={chartGranularity}
-                  onChange={(e) => setChartGranularity(e.target.value as any)}
-                  className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer"
-                >
-                  <option value="Daily">Daily</option>
-                  <option value="Weekly">Weekly</option>
-                  <option value="Monthly">Monthly</option>
-                </select>
+              <div className="lg:col-span-8 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center gap-2">
+                {[
+                  { star: 5, pct: '72%', count: '152,776' },
+                  { star: 4, pct: '18%', count: '38,194' },
+                  { star: 3, pct: '5%', count: '10,609' },
+                  { star: 2, pct: '3%', count: '6,365' },
+                  { star: 1, pct: '2%', count: '4,246' },
+                ].map(r => (
+                  <div key={r.star} className="flex items-center gap-3 text-[12px] font-bold">
+                    <span className="w-12 text-text-secondary">{r.star} Stars</span>
+                    <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
+                      <div className="h-full bg-amber-400 rounded-full" style={{ width: r.pct }} />
+                    </div>
+                    <span className="w-16 text-right text-text-primary">{r.pct}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : activeTab === 'geobiz-updates' ? (
+          /* SUB-VIEW: UPDATES */
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-[22px] font-black text-text-primary tracking-tight">GMB Updates & Offers</h1>
+                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Publish Google Business Profile posts, seasonal offers, and store announcements.</p>
+              </div>
+              <button 
+                onClick={() => showToast('Opening GMB Post Publisher modal...')}
+                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              >
+                + Create GMB Post
+              </button>
+            </div>
 
-                {/* Download chart button */}
-                <button 
-                  onClick={() => showToast(`Exported ${activeMetricObj.label} graphical analysis dataset.`)}
-                  className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                  title="Download Data"
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { title: 'Monsoon Special Service Camp', type: 'Offer', status: 'Live', views: '24,500', clicks: '1,820' },
+                { title: 'New KTM ADV 390 Test Rides Open', type: 'Event', status: 'Live', views: '48,100', clicks: '3,940' },
+                { title: 'Festival Holiday Operating Hours', type: 'Update', status: 'Scheduled', views: '12,300', clicks: '650' },
+              ].map((up, idx) => (
+                <div key={idx} className="bg-white p-5 rounded-[22px] border border-border-default/80 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary-container text-primary">{up.type}</span>
+                      <span className="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">{up.status}</span>
+                    </div>
+                    <h3 className="text-[15px] font-black text-text-primary leading-snug">{up.title}</h3>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-border-default/60 pt-4 mt-6 text-[12px] font-bold text-text-tertiary">
+                    <span>{up.views} Views</span>
+                    <span>{up.clicks} Clicks</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : activeTab === 'geobiz-audit' ? (
+          /* SUB-VIEW: AUDIT */
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-[22px] font-black text-text-primary tracking-tight">GeoBiz Location Citation Audit</h1>
+                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">NAP consistency, listing accuracy, and duplicate profile scanner.</p>
+              </div>
+              <button 
+                onClick={() => showToast('Running full listing citation audit scan...')}
+                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              >
+                Run Audit Scan
+              </button>
+            </div>
+
+            <div className="bg-white p-6 rounded-[24px] border border-border-default/80 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-black text-[24px]">
+                  94
+                </div>
+                <div>
+                  <h3 className="text-[18px] font-black text-text-primary">Overall Audit Score: Excellent</h3>
+                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">94% of business profiles meet Google search indexing standards.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* DEFAULT: INSIGHTS DASHBOARD VIEW */
+          <>
+            {/* HEADER BAR */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10">
+                  <MapPin size={20} className="animate-pulse" />
+                </div>
+                <div>
+                  <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
+                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                {/* Date range button */}
+                <div className="relative">
+                  <button 
+                    onClick={() => setShowDatePicker(!showDatePicker)}
+                    className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
+                  >
+                    <CalendarIcon size={14} className="text-text-tertiary" />
+                    <span>{dateRange}</span>
+                    <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showDatePicker ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {showDatePicker && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowDatePicker(false)} />
+                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
+                        <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
+                        <div className="grid grid-cols-1 gap-1">
+                          {['16 MAY - 15 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
+                            <button
+                              key={range}
+                              onClick={() => {
+                                setDateRange(range);
+                                setShowDatePicker(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
+                                range === dateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
+                              }`}
+                            >
+                              {range}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* CREATE REPORT BUTTON */}
+                <button
+                  onClick={() => showToast('Generating GeoBiz PDF & CSV location report...')}
+                  className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
                 >
-                  <Download size={14} />
+                  <FileSpreadsheet size={15} />
+                  <span>CREATE REPORT</span>
                 </button>
               </div>
             </div>
 
-            {/* SVG Line Chart */}
-            <div className="relative w-full h-[240px] my-2 overflow-visible">
-              <svg width="100%" height="100%" className="overflow-visible">
-                {/* Horizontal Grid lines */}
-                {[0, 1, 2, 3, 4].map(idx => {
-                  const y = 30 + idx * 45;
-                  return (
-                    <line key={idx} x1="45" x2="100%" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
-                  );
-                })}
-
-                {/* Y Axis Labels */}
-                {[100000, 75000, 50000, 25000, 0].map((val, idx) => {
-                  const y = 30 + idx * 45;
-                  return (
-                    <text key={idx} x="35" y={y + 4} textAnchor="end" className="text-[10px] font-extrabold fill-text-tertiary">
-                      {val >= 1000 ? `${val / 1000}k` : val}
-                    </text>
-                  );
-                })}
-
-                {/* Draw Smooth Polyline */}
-                {(() => {
-                  const data = activeMetricObj.chartData;
-                  const max = 100000;
-                  const points = data.map((val, idx) => {
-                    const x = 55 + (idx * (880 / (data.length - 1)));
-                    const y = 210 - (val / max) * 180;
-                    return `${x},${y}`;
-                  }).join(' ');
-
-                  return (
-                    <g>
-                      <polyline
-                        fill="none"
-                        stroke="#3B82F6"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        points={points}
-                      />
-                      {/* Dots on line */}
-                      {data.map((val, idx) => {
-                        const x = 55 + (idx * (880 / (data.length - 1)));
-                        const y = 210 - (val / max) * 180;
-                        return (
-                          <circle
-                            key={idx}
-                            cx={x}
-                            cy={y}
-                            r={idx === 14 ? 5 : 3.5}
-                            fill={idx === 14 ? '#3B82F6' : '#FFFFFF'}
-                            stroke="#3B82F6"
-                            strokeWidth="2.5"
-                            className="cursor-pointer transition-all hover:r-6"
-                            onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val })}
-                            onMouseLeave={() => setChartTooltip(null)}
-                          />
-                        );
-                      })}
-                    </g>
-                  );
-                })()}
-              </svg>
-
-              {/* Dynamic Hover Tooltip */}
-              {chartTooltip && (
-                <div 
-                  className="absolute z-30 bg-slate-900 text-white border border-slate-700 shadow-2xl rounded-xl p-2.5 text-[11px] font-bold pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px]"
-                  style={{ left: `${chartTooltip.x}px`, top: `${chartTooltip.y}px` }}
-                >
-                  <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
-                  <div className="text-primary-light font-black mt-0.5">{activeMetricObj.label.toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
-                </div>
-              )}
-            </div>
-
-            {/* X Axis Date Labels */}
-            <div className="flex justify-between pl-12 pr-2 text-[10px] font-extrabold text-text-tertiary">
-              {['May 21', 'May 27', 'Jun 1', 'Jun 6', 'Jun 11', 'Jun 16', 'Jun 21', 'Jun 26', 'Jul 1', 'Jul 5', 'Jul 9', 'Jul 15'].map(d => (
-                <span key={d}>{d}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}
-        <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
-          
-          {/* Table Header Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">
-            <div className="flex items-center gap-3">
-              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Location Store Directory</h3>
-              <span className="bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
-                {sortedStores.length} Verified Stores
-              </span>
-            </div>
-
-            <div className="flex items-center gap-3">
-              {/* Search input */}
-              <div className="relative w-64 group">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
-                <input
-                  type="text"
-                  placeholder="Search and Filter"
-                  value={tableSearch}
-                  onChange={(e) => setTableSearch(e.target.value)}
-                  className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-slate-50/50 text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
-                />
+            {/* 3. INSIGHTS 8-METRIC CARDS GRID */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
+                <span className="text-[12px] font-semibold text-text-tertiary">Select any metric card to plot its Graphical Analysis below.</span>
               </div>
 
-              {/* Filter button */}
-              <button 
-                onClick={() => showToast('Advanced table filters active.')}
-                className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                title="Filter Table"
-              >
-                <Filter size={15} />
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {metrics.map((m) => {
+                  const isSelected = selectedMetric === m.id;
+                  const IconComp = m.icon;
 
-              {/* Export Button */}
-              <button 
-                onClick={() => showToast('Exporting store directory CSV...')}
-                className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                title="Export Data"
-              >
-                <Download size={15} />
-              </button>
-
-              {/* CUSTOMIZE Button */}
-              <button
-                onClick={() => setShowCustomizeModal(true)}
-                className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-white px-3 text-[12px] font-extrabold text-text-primary hover:bg-slate-50 transition-all cursor-pointer"
-              >
-                <SlidersHorizontal size={14} />
-                <span>CUSTOMIZE</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Table Container */}
-          <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="bg-slate-50/80 border-b border-border-default text-[11px] font-extrabold text-text-secondary uppercase tracking-wider">
-                  <th className="py-3 px-4 w-10">
-                    <input 
-                      type="checkbox" 
-                      checked={selectedRows.length === sortedStores.length && sortedStores.length > 0}
-                      onChange={handleSelectAllRows}
-                      className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
-                    />
-                  </th>
-                  {visibleColumns.business && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('business')}>
-                      <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.storeCode && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('storeCode')}>
-                      <span className="flex items-center gap-1">Store code <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.verificationStatus && (
-                    <th className="py-3 px-4">Verification Status</th>
-                  )}
-                  {visibleColumns.search && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('search')}>
-                      <span className="flex items-center gap-1">Search <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.websiteClicks && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('websiteClicks')}>
-                      <span className="flex items-center gap-1">Website Clicks <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.reviews && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('reviews')}>
-                      <span className="flex items-center gap-1">Reviews <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.ratings && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('ratings')}>
-                      <span className="flex items-center gap-1">Ratings <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                  {visibleColumns.call && (
-                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('call')}>
-                      <span className="flex items-center gap-1">Call <ArrowUpDown size={12} /></span>
-                    </th>
-                  )}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
-                {sortedStores.map((store) => {
-                  const isSelected = selectedRows.includes(store.id);
                   return (
-                    <tr key={store.id} className={`hover:bg-slate-50/50 transition-colors ${isSelected ? 'bg-primary-container/20' : ''}`}>
-                      <td className="py-3.5 px-4">
-                        <input 
-                          type="checkbox"
-                          checked={isSelected}
-                          onChange={() => handleToggleRow(store.id)}
-                          className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
-                        />
-                      </td>
-                      {visibleColumns.business && (
-                        <td className="py-3.5 px-4 font-black text-text-primary text-[13px]">{store.business}</td>
-                      )}
-                      {visibleColumns.storeCode && (
-                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.storeCode}</td>
-                      )}
-                      {visibleColumns.verificationStatus && (
-                        <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
-                            <CheckCircle2 size={12} />
-                            Verified
-                          </span>
-                        </td>
-                      )}
-                      {visibleColumns.search && (
-                        <td className="py-3.5 px-4 font-extrabold text-blue-600">{store.search.toLocaleString()}</td>
-                      )}
-                      {visibleColumns.websiteClicks && (
-                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.websiteClicks}</td>
-                      )}
-                      {visibleColumns.reviews && (
-                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.reviews}</td>
-                      )}
-                      {visibleColumns.ratings && (
-                        <td className="py-3.5 px-4 font-extrabold text-amber-600">{store.ratings.toFixed(1)}</td>
-                      )}
-                      {visibleColumns.call && (
-                        <td className="py-3.5 px-4 font-extrabold text-indigo-600">{store.call.toLocaleString()}</td>
-                      )}
-                    </tr>
+                    <div
+                      key={m.id}
+                      onClick={() => setSelectedMetric(m.id)}
+                      className={`bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none ${
+                        isSelected 
+                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5' 
+                          : 'border-border-default/80 hover:border-border-emphasis hover:shadow-xs'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${m.color}`}>
+                          <IconComp size={18} strokeWidth={2.5} />
+                        </div>
+                        <div>
+                          <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-wider block">{m.label}</span>
+                          <h3 className="text-[20px] font-black text-text-primary tracking-tight mt-0.5">{m.value}</h3>
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+              </div>
+            </div>
+
+            {/* 4. MIDDLE SECTION: BREAKDOWN DONUT + GRAPHICAL ANALYSIS LINE CHART */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+              
+              {/* Platform and Device Breakdown Donut Card */}
+              <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+                <div>
+                  <h3 className="text-[16px] font-black text-text-primary tracking-tight">Platform and device breakdown</h3>
+                  <p className="text-[12px] text-text-tertiary font-semibold mt-1">Platform and devices that people used to find your profile</p>
+                </div>
+
+                <div className="flex items-center justify-center my-6 relative">
+                  {/* Donut SVG */}
+                  <svg width="180" height="180" viewBox="0 0 180 180" className="transform -rotate-90">
+                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#EF4444" strokeWidth="20" strokeDasharray="215 225" strokeDashoffset="0" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#3B82F6" strokeWidth="20" strokeDasharray="197 243" strokeDashoffset="-215" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#F59E0B" strokeWidth="20" strokeDasharray="17 423" strokeDashoffset="-412" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#10B981" strokeWidth="20" strokeDasharray="9 431" strokeDashoffset="-429" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                  </svg>
+
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span className="text-[22px] font-black text-text-primary tracking-tight">4.24M</span>
+                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Total Views</span>
+                  </div>
+                </div>
+
+                {/* Legend breakdown list */}
+                <div className="flex flex-col gap-2.5 border-t border-border-default/60 pt-4 text-[12.5px] font-bold">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
+                      <span className="text-text-secondary">Google Search-Mobile</span>
+                    </div>
+                    <span className="text-text-primary font-black">2,080,429 - 49%</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#3B82F6]" />
+                      <span className="text-text-secondary">Google Maps-Mobile</span>
+                    </div>
+                    <span className="text-text-primary font-black">1,927,513 - 45%</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
+                      <span className="text-text-secondary">Google Search-Desktop</span>
+                    </div>
+                    <span className="text-text-primary font-black">169,301 - 4%</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#10B981]" />
+                      <span className="text-text-secondary">Google Maps-Desktop</span>
+                    </div>
+                    <span className="text-text-primary font-black">64,636 - 2%</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Graphical Analysis Line Chart Card */}
+              <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+                
+                {/* Chart Toolbar Header */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                    <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                      {activeMetricObj.label} - Graphical Analysis
+                    </h3>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {/* Granularity Dropdown */}
+                    <select
+                      value={chartGranularity}
+                      onChange={(e) => setChartGranularity(e.target.value as any)}
+                      className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer"
+                    >
+                      <option value="Daily">Daily</option>
+                      <option value="Weekly">Weekly</option>
+                      <option value="Monthly">Monthly</option>
+                    </select>
+
+                    {/* Download chart button */}
+                    <button 
+                      onClick={() => showToast(`Exported ${activeMetricObj.label} graphical analysis dataset.`)}
+                      className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                      title="Download Data"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* SVG Line Chart */}
+                <div className="relative w-full h-[240px] my-2 overflow-visible">
+                  <svg width="100%" height="100%" className="overflow-visible">
+                    {[0, 1, 2, 3, 4].map(idx => {
+                      const y = 30 + idx * 45;
+                      return (
+                        <line key={idx} x1="45" x2="100%" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
+                      );
+                    })}
+
+                    {[100000, 75000, 50000, 25000, 0].map((val, idx) => {
+                      const y = 30 + idx * 45;
+                      return (
+                        <text key={idx} x="35" y={y + 4} textAnchor="end" className="text-[10px] font-extrabold fill-text-tertiary">
+                          {val >= 1000 ? `${val / 1000}k` : val}
+                        </text>
+                      );
+                    })}
+
+                    {(() => {
+                      const data = activeMetricObj.chartData;
+                      const max = 100000;
+                      const points = data.map((val, idx) => {
+                        const x = 55 + (idx * (880 / (data.length - 1)));
+                        const y = 210 - (val / max) * 180;
+                        return `${x},${y}`;
+                      }).join(' ');
+
+                      return (
+                        <g>
+                          <polyline
+                            fill="none"
+                            stroke="#3B82F6"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            points={points}
+                          />
+                          {data.map((val, idx) => {
+                            const x = 55 + (idx * (880 / (data.length - 1)));
+                            const y = 210 - (val / max) * 180;
+                            return (
+                              <circle
+                                key={idx}
+                                cx={x}
+                                cy={y}
+                                r={idx === 14 ? 5 : 3.5}
+                                fill={idx === 14 ? '#3B82F6' : '#FFFFFF'}
+                                stroke="#3B82F6"
+                                strokeWidth="2.5"
+                                className="cursor-pointer transition-all hover:r-6"
+                                onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val })}
+                                onMouseLeave={() => setChartTooltip(null)}
+                              />
+                            );
+                          })}
+                        </g>
+                      );
+                    })()}
+                  </svg>
+
+                  {chartTooltip && (
+                    <div 
+                      className="absolute z-30 bg-slate-900 text-white border border-slate-700 shadow-2xl rounded-xl p-2.5 text-[11px] font-bold pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px]"
+                      style={{ left: `${chartTooltip.x}px`, top: `${chartTooltip.y}px` }}
+                    >
+                      <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
+                      <div className="text-primary-light font-black mt-0.5">{activeMetricObj.label.toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex justify-between pl-12 pr-2 text-[10px] font-extrabold text-text-tertiary">
+                  {['May 21', 'May 27', 'Jun 1', 'Jun 6', 'Jun 11', 'Jun 16', 'Jun 21', 'Jun 26', 'Jul 1', 'Jul 5', 'Jul 9', 'Jul 15'].map(d => (
+                    <span key={d}>{d}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}
+            <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">
+                <div className="flex items-center gap-3">
+                  <h3 className="text-[16px] font-black text-text-primary tracking-tight">Location Store Directory</h3>
+                  <span className="bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+                    {sortedStores.length} Verified Stores
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="relative w-64 group">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
+                    <input
+                      type="text"
+                      placeholder="Search and Filter"
+                      value={tableSearch}
+                      onChange={(e) => setTableSearch(e.target.value)}
+                      className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-slate-50/50 text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
+                    />
+                  </div>
+
+                  <button 
+                    onClick={() => showToast('Advanced table filters active.')}
+                    className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                    title="Filter Table"
+                  >
+                    <Filter size={15} />
+                  </button>
+
+                  <button 
+                    onClick={() => showToast('Exporting store directory CSV...')}
+                    className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                    title="Export Data"
+                  >
+                    <Download size={15} />
+                  </button>
+
+                  <button
+                    onClick={() => setShowCustomizeModal(true)}
+                    className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-white px-3 text-[12px] font-extrabold text-text-primary hover:bg-slate-50 transition-all cursor-pointer"
+                  >
+                    <SlidersHorizontal size={14} />
+                    <span>CUSTOMIZE</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="bg-slate-50/80 border-b border-border-default text-[11px] font-extrabold text-text-secondary uppercase tracking-wider">
+                      <th className="py-3 px-4 w-10">
+                        <input 
+                          type="checkbox" 
+                          checked={selectedRows.length === sortedStores.length && sortedStores.length > 0}
+                          onChange={handleSelectAllRows}
+                          className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
+                        />
+                      </th>
+                      {visibleColumns.business && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('business')}>
+                          <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.storeCode && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('storeCode')}>
+                          <span className="flex items-center gap-1">Store code <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.verificationStatus && (
+                        <th className="py-3 px-4">Verification Status</th>
+                      )}
+                      {visibleColumns.search && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('search')}>
+                          <span className="flex items-center gap-1">Search <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.websiteClicks && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('websiteClicks')}>
+                          <span className="flex items-center gap-1">Website Clicks <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.reviews && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('reviews')}>
+                          <span className="flex items-center gap-1">Reviews <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.ratings && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('ratings')}>
+                          <span className="flex items-center gap-1">Ratings <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                      {visibleColumns.call && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('call')}>
+                          <span className="flex items-center gap-1">Call <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
+                    {sortedStores.map((store) => {
+                      const isSelected = selectedRows.includes(store.id);
+                      return (
+                        <tr key={store.id} className={`hover:bg-slate-50/50 transition-colors ${isSelected ? 'bg-primary-container/20' : ''}`}>
+                          <td className="py-3.5 px-4">
+                            <input 
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={() => handleToggleRow(store.id)}
+                              className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
+                            />
+                          </td>
+                          {visibleColumns.business && (
+                            <td className="py-3.5 px-4 font-black text-text-primary text-[13px]">{store.business}</td>
+                          )}
+                          {visibleColumns.storeCode && (
+                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.storeCode}</td>
+                          )}
+                          {visibleColumns.verificationStatus && (
+                            <td className="py-3.5 px-4">
+                              <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
+                                <CheckCircle2 size={12} />
+                                Verified
+                              </span>
+                            </td>
+                          )}
+                          {visibleColumns.search && (
+                            <td className="py-3.5 px-4 font-extrabold text-blue-600">{store.search.toLocaleString()}</td>
+                          )}
+                          {visibleColumns.websiteClicks && (
+                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.websiteClicks}</td>
+                          )}
+                          {visibleColumns.reviews && (
+                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.reviews}</td>
+                          )}
+                          {visibleColumns.ratings && (
+                            <td className="py-3.5 px-4 font-extrabold text-amber-600">{store.ratings.toFixed(1)}</td>
+                          )}
+                          {visibleColumns.call && (
+                            <td className="py-3.5 px-4 font-extrabold text-indigo-600">{store.call.toLocaleString()}</td>
+                          )}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
 
       </div>
 

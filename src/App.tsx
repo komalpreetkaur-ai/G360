@@ -361,7 +361,7 @@ export default function App() {
         ) : selectedWorkspace === 'TrendVizor' ? (
           <TrendVizorView />
         ) : selectedWorkspace === 'GeoBiz' ? (
-          <GeoBizView />
+          <GeoBizView activeTab={activeTab} />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {

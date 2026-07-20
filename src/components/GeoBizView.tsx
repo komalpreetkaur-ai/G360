@@ -1013,12 +1013,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           type="button"
                           onClick={() => {
                             setShowMoreStatusDropdown(false);
-                            showToast(`Bulk edit initiated for ${selectedStatusRows.length || 'all'} locations.`);
+                            setShowBulkImportModal(true);
                           }}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 text-left transition-colors cursor-pointer text-[#1867FF] font-extrabold"
                         >
-                          <Edit3 size={15} className="text-slate-400 shrink-0" />
-                          <span>Bulk Edit</span>
+                          <Edit3 size={16} className="text-[#1867FF] shrink-0" />
+                          <span>Bulk Upload</span>
                         </button>
 
                         <button

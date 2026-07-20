@@ -615,14 +615,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <CalendarIcon size={14} className="text-text-tertiary" />
                   <span>16 MAY - 15 JUL</span>
                 </div>
-
-                <button
-                  onClick={() => handleOpenReportModal('Custom')}
-                  className="flex h-[38px] items-center gap-2 rounded-xl bg-blue-600 px-4 text-[12.5px] font-extrabold text-white hover:bg-blue-700 active:scale-95 transition-all shadow-sm cursor-pointer"
-                >
-                  <Plus size={15} />
-                  <span>+ CREATE CUSTOM REPORT</span>
-                </button>
               </div>
             </div>
 

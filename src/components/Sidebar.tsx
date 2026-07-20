@@ -470,6 +470,58 @@ export function Sidebar({
               </button>
             );
           })
+        ) : selectedWorkspace === 'GeoBiz' ? (
+          [
+            { id: 'recent', label: 'Dashboard', icon: GeoBizIcon }
+          ].map((item) => {
+            const isActive = activeId === item.id;
+            const IconComponent = item.icon;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveId(item.id as any)}
+                className={`relative flex items-center group ${
+                  isCollapsed 
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                  isActive 
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                )}
+
+                <IconComponent />
+                
+                <AnimatePresence mode="wait">
+                  {!isCollapsed && (
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-semibold' : 'font-medium'
+                      }`}
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
         ) : (
           menuByRole[userProfile].map((tabId) => {
             const item = allMenuItems.find(i => i.id === tabId);

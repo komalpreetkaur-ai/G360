@@ -1,0 +1,919 @@
+import React, { useState, useMemo } from 'react';
+import { 
+  Search, 
+  Globe, 
+  MessageSquare, 
+  Star, 
+  Phone, 
+  Navigation, 
+  FileText, 
+  Store, 
+  Calendar as CalendarIcon, 
+  ChevronDown, 
+  ChevronRight, 
+  Folder, 
+  FolderOpen, 
+  Check, 
+  Download, 
+  SlidersHorizontal, 
+  Filter, 
+  Sparkles, 
+  CheckCircle2, 
+  X,
+  FileSpreadsheet,
+  ArrowUpDown,
+  TrendingUp,
+  MapPin,
+  ExternalLink
+} from 'lucide-react';
+
+interface FolderItem {
+  id: string;
+  name: string;
+  checked: boolean;
+}
+
+interface FolderCategory {
+  id: string;
+  name: string;
+  expanded: boolean;
+  items: FolderItem[];
+}
+
+interface MetricCardData {
+  id: string;
+  label: string;
+  value: string;
+  numValue: number;
+  icon: any;
+  color: string;
+  chartData: number[];
+}
+
+interface StoreRecord {
+  id: string;
+  business: string;
+  storeCode: string;
+  verified: boolean;
+  search: number;
+  websiteClicks: number;
+  reviews: number;
+  ratings: number;
+  call: number;
+  brand: string;
+}
+
+const initialFolders: FolderCategory[] = [
+  {
+    id: 'bajaj',
+    name: 'Bajaj',
+    expanded: true,
+    items: [
+      { id: 'bajaj-mc', name: 'bajaj mc', checked: true },
+      { id: 'chetak', name: 'chetak', checked: true },
+      { id: 'ktm', name: 'ktm', checked: true },
+      { id: 'triumph', name: 'triumph', checked: true },
+    ]
+  },
+  {
+    id: 'triumph-india',
+    name: 'Triumph Dealers',
+    expanded: false,
+    items: [
+      { id: 'triumph-whitefield', name: 'triumph whitefield', checked: true },
+      { id: 'triumph-electronic-city', name: 'triumph electronic city', checked: true },
+      { id: 'triumph-jp-nagar', name: 'triumph jp nagar', checked: true },
+    ]
+  },
+  {
+    id: 'ktm-network',
+    name: 'KTM Network',
+    expanded: false,
+    items: [
+      { id: 'ktm-bangaon', name: 'ktm bangaon', checked: true },
+      { id: 'ktm-ranchi', name: 'ktm ranchi', checked: true },
+    ]
+  }
+];
+
+const mockStores: StoreRecord[] = [
+  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, brand: 'triumph' },
+  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, brand: 'ktm' },
+  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, brand: 'triumph' },
+  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, brand: 'bajaj mc' },
+  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, brand: 'bajaj mc' },
+  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, brand: 'bajaj mc' },
+  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, brand: 'triumph' },
+  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, brand: 'bajaj mc' },
+  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, brand: 'bajaj mc' },
+  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak' },
+];
+
+export function GeoBizView() {
+  // Folder tree state
+  const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
+  const [folderSearch, setFolderSearch] = useState('');
+
+  // Selected Insight Metric Card state (defaults to 'search')
+  const [selectedMetric, setSelectedMetric] = useState<string>('search');
+
+  // Date range picker state
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [dateRange, setDateRange] = useState('16 MAY - 15 JUL');
+
+  // Time granularity for line chart
+  const [chartGranularity, setChartGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
+
+  // Table search query
+  const [tableSearch, setTableSearch] = useState('');
+
+  // Table sorting
+  const [sortField, setSortField] = useState<keyof StoreRecord>('search');
+  const [sortAsc, setSortAsc] = useState(false);
+
+  // Selected table rows
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
+
+  // Column customization modal
+  const [showCustomizeModal, setShowCustomizeModal] = useState(false);
+  const [visibleColumns, setVisibleColumns] = useState({
+    business: true,
+    storeCode: true,
+    verificationStatus: true,
+    search: true,
+    websiteClicks: true,
+    reviews: true,
+    ratings: true,
+    call: true
+  });
+
+  // Hover state for line chart tooltip
+  const [chartTooltip, setChartTooltip] = useState<{ x: number; y: number; date: string; val: number } | null>(null);
+
+  // Toast / Report notification
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  // Toggle folder expansion
+  const toggleFolderExpand = (folderId: string) => {
+    setFolders(prev => prev.map(f => f.id === folderId ? { ...f, expanded: !f.expanded } : f));
+  };
+
+  // Toggle item checkbox inside folder
+  const toggleItemCheck = (folderId: string, itemId: string) => {
+    setFolders(prev => prev.map(f => {
+      if (f.id !== folderId) return f;
+      return {
+        ...f,
+        items: f.items.map(i => i.id === itemId ? { ...i, checked: !i.checked } : i)
+      };
+    }));
+  };
+
+  // Get active checked brands
+  const activeCheckedItemIds = useMemo(() => {
+    const ids: string[] = [];
+    folders.forEach(f => {
+      f.items.forEach(i => {
+        if (i.checked) ids.push(i.id);
+      });
+    });
+    return ids;
+  }, [folders]);
+
+  // Metric cards definitions with dynamic data generator
+  const metrics: MetricCardData[] = useMemo(() => {
+    const isFiltered = activeCheckedItemIds.length < 4;
+    const factor = isFiltered ? (activeCheckedItemIds.length / 4) : 1;
+
+    return [
+      {
+        id: 'search',
+        label: 'Search',
+        value: Math.round(4241879 * factor).toLocaleString(),
+        numValue: Math.round(4241879 * factor),
+        icon: Search,
+        color: 'text-blue-600 bg-blue-50 border-blue-200',
+        chartData: [68000, 66000, 78000, 67000, 68000, 77000, 68000, 72000, 82000, 73000, 76000, 70000, 65000, 72000, 64426, 74000, 63000, 71000]
+      },
+      {
+        id: 'websiteClicks',
+        label: 'Website Clicks',
+        value: Math.round(14196 * factor).toLocaleString(),
+        numValue: Math.round(14196 * factor),
+        icon: Globe,
+        color: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+        chartData: [420, 480, 510, 490, 530, 620, 580, 610, 720, 690, 640, 590, 610, 680, 650, 710, 580, 640]
+      },
+      {
+        id: 'reviews',
+        label: 'Reviews',
+        value: Math.round(212190 * factor).toLocaleString(),
+        numValue: Math.round(212190 * factor),
+        icon: MessageSquare,
+        color: 'text-amber-600 bg-amber-50 border-amber-200',
+        chartData: [3200, 3100, 3800, 3500, 3900, 4200, 3950, 4100, 4600, 4300, 4100, 3900, 4050, 4400, 4150, 4500, 3800, 4200]
+      },
+      {
+        id: 'ratings',
+        label: 'Ratings',
+        value: '4.08',
+        numValue: 4.08,
+        icon: Star,
+        color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+        chartData: [4.1, 4.0, 4.2, 4.1, 4.1, 4.2, 4.0, 4.1, 4.3, 4.2, 4.1, 4.0, 4.1, 4.2, 4.1, 4.2, 4.0, 4.1]
+      },
+      {
+        id: 'call',
+        label: 'Call',
+        value: Math.round(251094 * factor).toLocaleString(),
+        numValue: Math.round(251094 * factor),
+        icon: Phone,
+        color: 'text-rose-600 bg-rose-50 border-rose-200',
+        chartData: [3800, 3600, 4200, 3900, 4100, 4800, 4300, 4600, 5200, 4900, 4700, 4200, 4400, 4900, 4600, 5100, 4300, 4700]
+      },
+      {
+        id: 'directions',
+        label: 'Directions',
+        value: Math.round(342884 * factor).toLocaleString(),
+        numValue: Math.round(342884 * factor),
+        icon: Navigation,
+        color: 'text-purple-600 bg-purple-50 border-purple-200',
+        chartData: [5200, 5000, 5800, 5400, 5700, 6400, 6100, 6300, 7100, 6800, 6500, 6100, 6300, 6900, 6400, 7200, 6100, 6600]
+      },
+      {
+        id: 'postCount',
+        label: 'Post Count',
+        value: Math.round(53403 * factor).toLocaleString(),
+        numValue: Math.round(53403 * factor),
+        icon: FileText,
+        color: 'text-teal-600 bg-teal-50 border-teal-200',
+        chartData: [850, 820, 950, 890, 920, 1050, 980, 1010, 1150, 1080, 1040, 970, 990, 1100, 1030, 1140, 960, 1020]
+      },
+      {
+        id: 'gmbCount',
+        label: 'GMB Count',
+        value: Math.round(683 * factor).toLocaleString(),
+        numValue: Math.round(683 * factor),
+        icon: Store,
+        color: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+        chartData: [683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
+      }
+    ];
+  }, [activeCheckedItemIds]);
+
+  // Active selected metric object
+  const activeMetricObj = useMemo(() => {
+    return metrics.find(m => m.id === selectedMetric) || metrics[0];
+  }, [metrics, selectedMetric]);
+
+  // Filtered stores table list
+  const filteredStores = useMemo(() => {
+    return mockStores.filter(store => {
+      // Search text match
+      if (tableSearch.trim() !== '') {
+        const q = tableSearch.toLowerCase();
+        return store.business.toLowerCase().includes(q) || store.storeCode.toLowerCase().includes(q);
+      }
+      return true;
+    });
+  }, [tableSearch]);
+
+  // Sorted stores list
+  const sortedStores = useMemo(() => {
+    return [...filteredStores].sort((a, b) => {
+      let valA = a[sortField];
+      let valB = b[sortField];
+
+      if (typeof valA === 'string') valA = (valA as string).toLowerCase();
+      if (typeof valB === 'string') valB = (valB as string).toLowerCase();
+
+      if (valA < valB) return sortAsc ? -1 : 1;
+      if (valA > valB) return sortAsc ? 1 : -1;
+      return 0;
+    });
+  }, [filteredStores, sortField, sortAsc]);
+
+  // Table sort trigger
+  const handleSort = (field: keyof StoreRecord) => {
+    if (sortField === field) {
+      setSortAsc(!sortAsc);
+    } else {
+      setSortField(field);
+      setSortAsc(false);
+    }
+  };
+
+  // Select all table rows
+  const handleSelectAllRows = () => {
+    if (selectedRows.length === sortedStores.length) {
+      setSelectedRows([]);
+    } else {
+      setSelectedRows(sortedStores.map(s => s.id));
+    }
+  };
+
+  // Toggle single row selection
+  const handleToggleRow = (id: string) => {
+    setSelectedRows(prev => prev.includes(id) ? prev.filter(r => r !== id) : [...prev, id]);
+  };
+
+  // Chart dates label mock
+  const chartDates = [
+    'May 21', 'May 24', 'May 27', 'Jun 1', 'Jun 6', 'Jun 11', 'Jun 16', 'Jun 21', 
+    'Jun 26', 'Jul 1', 'Jul 5', 'Jul 6', 'Jul 8', 'Jul 9', 'Jul 11', 'Jul 13', 'Jul 14', 'Jul 15'
+  ];
+
+  return (
+    <div className="flex-1 flex min-w-0 bg-[#F8FAFC] font-sans h-screen overflow-hidden select-none">
+      
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-slide-up border border-slate-700 text-[13px] font-bold">
+          <CheckCircle2 size={16} className="text-emerald-400" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* 1. LEFT FOLDER TREE SIDEBAR */}
+      <div className="w-[280px] bg-white border-r border-border-default/80 flex flex-col shrink-0 h-full overflow-hidden shadow-[2px_0_15px_rgba(0,0,0,0.02)]">
+        
+        {/* Folder Search Header */}
+        <div className="p-4 border-b border-border-default">
+          <div className="relative group">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
+            <input
+              type="text"
+              placeholder="Search Folder"
+              value={folderSearch}
+              onChange={(e) => setFolderSearch(e.target.value)}
+              className="w-full h-[38px] pl-9 pr-3 rounded-xl border border-border-default bg-slate-50/50 text-[13px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
+            />
+          </div>
+        </div>
+
+        {/* Tree Items List */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-3 flex flex-col gap-2">
+          {folders.map((folder) => {
+            const matchesSearch = folderSearch.trim() === '' || 
+              folder.name.toLowerCase().includes(folderSearch.toLowerCase()) ||
+              folder.items.some(i => i.name.toLowerCase().includes(folderSearch.toLowerCase()));
+
+            if (!matchesSearch) return null;
+
+            return (
+              <div key={folder.id} className="flex flex-col">
+                {/* Folder Row */}
+                <button
+                  onClick={() => toggleFolderExpand(folder.id)}
+                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-left hover:bg-slate-50 text-text-primary transition-all cursor-pointer group"
+                >
+                  <ChevronRight size={14} className={`text-text-tertiary transition-transform duration-200 ${folder.expanded ? 'rotate-90 text-primary' : ''}`} />
+                  {folder.expanded ? (
+                    <FolderOpen size={16} className="text-amber-500 shrink-0" />
+                  ) : (
+                    <Folder size={16} className="text-amber-500 shrink-0" />
+                  )}
+                  <span className="text-[13.5px] font-extrabold truncate tracking-tight">{folder.name}</span>
+                </button>
+
+                {/* Sub-items (Brands / Outlets) */}
+                {folder.expanded && (
+                  <div className="ml-6 flex flex-col gap-1 mt-1 pl-2 border-l border-border-default/60">
+                    {folder.items.map((item) => {
+                      if (folderSearch.trim() !== '' && !item.name.toLowerCase().includes(folderSearch.toLowerCase())) {
+                        return null;
+                      }
+
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => toggleItemCheck(folder.id, item.id)}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-bold transition-all text-left cursor-pointer ${
+                            item.checked 
+                              ? 'bg-primary-container/70 text-primary border border-primary/20' 
+                              : 'text-text-secondary hover:bg-slate-50 border border-transparent'
+                          }`}
+                        >
+                          <div className={`w-4 h-4 rounded-[4px] border flex items-center justify-center transition-colors ${
+                            item.checked ? 'bg-primary border-primary text-white' : 'border-border-default bg-white'
+                          }`}>
+                            {item.checked && <Check size={12} strokeWidth={3} />}
+                          </div>
+                          <span className="truncate">{item.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. MAIN GEOBIZ DASHBOARD VIEW */}
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scrollbar p-8">
+        
+        {/* HEADER BAR */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10">
+              <MapPin size={20} className="animate-pulse" />
+            </div>
+            <div>
+              <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
+              <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* Date range button */}
+            <div className="relative">
+              <button 
+                onClick={() => setShowDatePicker(!showDatePicker)}
+                className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
+              >
+                <CalendarIcon size={14} className="text-text-tertiary" />
+                <span>{dateRange}</span>
+                <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showDatePicker ? 'rotate-180' : ''}`} />
+              </button>
+
+              {showDatePicker && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setShowDatePicker(false)} />
+                  <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
+                    <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
+                    <div className="grid grid-cols-1 gap-1">
+                      {['16 MAY - 15 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
+                        <button
+                          key={range}
+                          onClick={() => {
+                            setDateRange(range);
+                            setShowDatePicker(false);
+                          }}
+                          className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
+                            range === dateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
+                          }`}
+                        >
+                          {range}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* CREATE REPORT BUTTON */}
+            <button
+              onClick={() => showToast('Generating GeoBiz PDF & CSV location report...')}
+              className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
+            >
+              <FileSpreadsheet size={15} />
+              <span>CREATE REPORT</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 3. INSIGHTS 8-METRIC CARDS GRID */}
+        <div className="mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
+            <span className="text-[12px] font-semibold text-text-tertiary">Select any metric card to plot its Graphical Analysis below.</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {metrics.map((m) => {
+              const isSelected = selectedMetric === m.id;
+              const IconComp = m.icon;
+
+              return (
+                <div
+                  key={m.id}
+                  onClick={() => setSelectedMetric(m.id)}
+                  className={`bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none ${
+                    isSelected 
+                      ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5' 
+                      : 'border-border-default/80 hover:border-border-emphasis hover:shadow-xs'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${m.color}`}>
+                      <IconComp size={18} strokeWidth={2.5} />
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-wider block">{m.label}</span>
+                      <h3 className="text-[20px] font-black text-text-primary tracking-tight mt-0.5">{m.value}</h3>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 4. MIDDLE SECTION: BREAKDOWN DONUT + GRAPHICAL ANALYSIS LINE CHART */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          
+          {/* Platform and Device Breakdown Donut Card */}
+          <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+            <div>
+              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Platform and device breakdown</h3>
+              <p className="text-[12px] text-text-tertiary font-semibold mt-1">Platform and devices that people used to find your profile</p>
+            </div>
+
+            <div className="flex items-center justify-center my-6 relative">
+              {/* Donut SVG */}
+              <svg width="180" height="180" viewBox="0 0 180 180" className="transform -rotate-90">
+                {/* Ring Segments */}
+                {/* 49% Red: Mobile Search */}
+                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#EF4444" strokeWidth="20" strokeDasharray="215 225" strokeDashoffset="0" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                {/* 45% Blue: Mobile Maps */}
+                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#3B82F6" strokeWidth="20" strokeDasharray="197 243" strokeDashoffset="-215" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                {/* 4% Orange: Desktop Search */}
+                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#F59E0B" strokeWidth="20" strokeDasharray="17 423" strokeDashoffset="-412" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+                {/* 2% Green: Desktop Maps */}
+                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#10B981" strokeWidth="20" strokeDasharray="9 431" strokeDashoffset="-429" className="transition-all hover:stroke-width-[24] cursor-pointer" />
+              </svg>
+
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="text-[22px] font-black text-text-primary tracking-tight">4.24M</span>
+                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Total Views</span>
+              </div>
+            </div>
+
+            {/* Legend breakdown list */}
+            <div className="flex flex-col gap-2.5 border-t border-border-default/60 pt-4 text-[12.5px] font-bold">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
+                  <span className="text-text-secondary">Google Search-Mobile</span>
+                </div>
+                <span className="text-text-primary font-black">2,080,429 - 49%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#3B82F6]" />
+                  <span className="text-text-secondary">Google Maps-Mobile</span>
+                </div>
+                <span className="text-text-primary font-black">1,927,513 - 45%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
+                  <span className="text-text-secondary">Google Search-Desktop</span>
+                </div>
+                <span className="text-text-primary font-black">169,301 - 4%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#10B981]" />
+                  <span className="text-text-secondary">Google Maps-Desktop</span>
+                </div>
+                <span className="text-text-primary font-black">64,636 - 2%</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Graphical Analysis Line Chart Card */}
+          <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+            
+            {/* Chart Toolbar Header */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                  {activeMetricObj.label} - Graphical Analysis
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {/* Granularity Dropdown */}
+                <select
+                  value={chartGranularity}
+                  onChange={(e) => setChartGranularity(e.target.value as any)}
+                  className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer"
+                >
+                  <option value="Daily">Daily</option>
+                  <option value="Weekly">Weekly</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+
+                {/* Download chart button */}
+                <button 
+                  onClick={() => showToast(`Exported ${activeMetricObj.label} graphical analysis dataset.`)}
+                  className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                  title="Download Data"
+                >
+                  <Download size={14} />
+                </button>
+              </div>
+            </div>
+
+            {/* SVG Line Chart */}
+            <div className="relative w-full h-[240px] my-2 overflow-visible">
+              <svg width="100%" height="100%" className="overflow-visible">
+                {/* Horizontal Grid lines */}
+                {[0, 1, 2, 3, 4].map(idx => {
+                  const y = 30 + idx * 45;
+                  return (
+                    <line key={idx} x1="45" x2="100%" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
+                  );
+                })}
+
+                {/* Y Axis Labels */}
+                {[100000, 75000, 50000, 25000, 0].map((val, idx) => {
+                  const y = 30 + idx * 45;
+                  return (
+                    <text key={idx} x="35" y={y + 4} textAnchor="end" className="text-[10px] font-extrabold fill-text-tertiary">
+                      {val >= 1000 ? `${val / 1000}k` : val}
+                    </text>
+                  );
+                })}
+
+                {/* Draw Smooth Polyline */}
+                {(() => {
+                  const data = activeMetricObj.chartData;
+                  const max = 100000;
+                  const points = data.map((val, idx) => {
+                    const x = 55 + (idx * (880 / (data.length - 1)));
+                    const y = 210 - (val / max) * 180;
+                    return `${x},${y}`;
+                  }).join(' ');
+
+                  return (
+                    <g>
+                      <polyline
+                        fill="none"
+                        stroke="#3B82F6"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        points={points}
+                      />
+                      {/* Dots on line */}
+                      {data.map((val, idx) => {
+                        const x = 55 + (idx * (880 / (data.length - 1)));
+                        const y = 210 - (val / max) * 180;
+                        return (
+                          <circle
+                            key={idx}
+                            cx={x}
+                            cy={y}
+                            r={idx === 14 ? 5 : 3.5}
+                            fill={idx === 14 ? '#3B82F6' : '#FFFFFF'}
+                            stroke="#3B82F6"
+                            strokeWidth="2.5"
+                            className="cursor-pointer transition-all hover:r-6"
+                            onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val })}
+                            onMouseLeave={() => setChartTooltip(null)}
+                          />
+                        );
+                      })}
+                    </g>
+                  );
+                })()}
+              </svg>
+
+              {/* Dynamic Hover Tooltip */}
+              {chartTooltip && (
+                <div 
+                  className="absolute z-30 bg-slate-900 text-white border border-slate-700 shadow-2xl rounded-xl p-2.5 text-[11px] font-bold pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px]"
+                  style={{ left: `${chartTooltip.x}px`, top: `${chartTooltip.y}px` }}
+                >
+                  <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
+                  <div className="text-primary-light font-black mt-0.5">{activeMetricObj.label.toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
+                </div>
+              )}
+            </div>
+
+            {/* X Axis Date Labels */}
+            <div className="flex justify-between pl-12 pr-2 text-[10px] font-extrabold text-text-tertiary">
+              {['May 21', 'May 27', 'Jun 1', 'Jun 6', 'Jun 11', 'Jun 16', 'Jun 21', 'Jun 26', 'Jul 1', 'Jul 5', 'Jul 9', 'Jul 15'].map(d => (
+                <span key={d}>{d}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}
+        <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
+          
+          {/* Table Header Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">
+            <div className="flex items-center gap-3">
+              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Location Store Directory</h3>
+              <span className="bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+                {sortedStores.length} Verified Stores
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {/* Search input */}
+              <div className="relative w-64 group">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
+                <input
+                  type="text"
+                  placeholder="Search and Filter"
+                  value={tableSearch}
+                  onChange={(e) => setTableSearch(e.target.value)}
+                  className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-slate-50/50 text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
+                />
+              </div>
+
+              {/* Filter button */}
+              <button 
+                onClick={() => showToast('Advanced table filters active.')}
+                className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                title="Filter Table"
+              >
+                <Filter size={15} />
+              </button>
+
+              {/* Export Button */}
+              <button 
+                onClick={() => showToast('Exporting store directory CSV...')}
+                className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                title="Export Data"
+              >
+                <Download size={15} />
+              </button>
+
+              {/* CUSTOMIZE Button */}
+              <button
+                onClick={() => setShowCustomizeModal(true)}
+                className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-white px-3 text-[12px] font-extrabold text-text-primary hover:bg-slate-50 transition-all cursor-pointer"
+              >
+                <SlidersHorizontal size={14} />
+                <span>CUSTOMIZE</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Table Container */}
+          <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="bg-slate-50/80 border-b border-border-default text-[11px] font-extrabold text-text-secondary uppercase tracking-wider">
+                  <th className="py-3 px-4 w-10">
+                    <input 
+                      type="checkbox" 
+                      checked={selectedRows.length === sortedStores.length && sortedStores.length > 0}
+                      onChange={handleSelectAllRows}
+                      className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
+                    />
+                  </th>
+                  {visibleColumns.business && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('business')}>
+                      <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.storeCode && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('storeCode')}>
+                      <span className="flex items-center gap-1">Store code <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.verificationStatus && (
+                    <th className="py-3 px-4">Verification Status</th>
+                  )}
+                  {visibleColumns.search && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('search')}>
+                      <span className="flex items-center gap-1">Search <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.websiteClicks && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('websiteClicks')}>
+                      <span className="flex items-center gap-1">Website Clicks <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.reviews && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('reviews')}>
+                      <span className="flex items-center gap-1">Reviews <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.ratings && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('ratings')}>
+                      <span className="flex items-center gap-1">Ratings <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                  {visibleColumns.call && (
+                    <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('call')}>
+                      <span className="flex items-center gap-1">Call <ArrowUpDown size={12} /></span>
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
+                {sortedStores.map((store) => {
+                  const isSelected = selectedRows.includes(store.id);
+                  return (
+                    <tr key={store.id} className={`hover:bg-slate-50/50 transition-colors ${isSelected ? 'bg-primary-container/20' : ''}`}>
+                      <td className="py-3.5 px-4">
+                        <input 
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => handleToggleRow(store.id)}
+                          className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
+                        />
+                      </td>
+                      {visibleColumns.business && (
+                        <td className="py-3.5 px-4 font-black text-text-primary text-[13px]">{store.business}</td>
+                      )}
+                      {visibleColumns.storeCode && (
+                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.storeCode}</td>
+                      )}
+                      {visibleColumns.verificationStatus && (
+                        <td className="py-3.5 px-4">
+                          <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
+                            <CheckCircle2 size={12} />
+                            Verified
+                          </span>
+                        </td>
+                      )}
+                      {visibleColumns.search && (
+                        <td className="py-3.5 px-4 font-extrabold text-blue-600">{store.search.toLocaleString()}</td>
+                      )}
+                      {visibleColumns.websiteClicks && (
+                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.websiteClicks}</td>
+                      )}
+                      {visibleColumns.reviews && (
+                        <td className="py-3.5 px-4 font-bold text-text-secondary">{store.reviews}</td>
+                      )}
+                      {visibleColumns.ratings && (
+                        <td className="py-3.5 px-4 font-extrabold text-amber-600">{store.ratings.toFixed(1)}</td>
+                      )}
+                      {visibleColumns.call && (
+                        <td className="py-3.5 px-4 font-extrabold text-indigo-600">{store.call.toLocaleString()}</td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      {/* CUSTOMIZE COLUMNS MODAL */}
+      {showCustomizeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+          <div className="bg-white border border-border-default shadow-2xl rounded-3xl p-6 w-full max-w-md animate-scale-in">
+            <div className="flex items-center justify-between border-b border-border-default pb-4 mb-4">
+              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Customize Table Columns</h3>
+              <button 
+                onClick={() => setShowCustomizeModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary cursor-pointer transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-3 py-2">
+              {Object.keys(visibleColumns).map((colKey) => {
+                const isChecked = visibleColumns[colKey as keyof typeof visibleColumns];
+                const labels: Record<string, string> = {
+                  business: 'Business (Store Name)',
+                  storeCode: 'Store code',
+                  verificationStatus: 'Verification Status',
+                  search: 'Search',
+                  websiteClicks: 'Website Clicks',
+                  reviews: 'Reviews',
+                  ratings: 'Ratings',
+                  call: 'Call'
+                };
+
+                return (
+                  <label key={colKey} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-border-default/60 cursor-pointer">
+                    <span className="text-[13px] font-bold text-text-primary">{labels[colKey]}</span>
+                    <input 
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={(e) => setVisibleColumns(prev => ({ ...prev, [colKey]: e.target.checked }))}
+                      className="w-4 h-4 rounded text-primary focus:ring-primary/20 cursor-pointer"
+                    />
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-end gap-3 border-t border-border-default pt-4 mt-4">
+              <button
+                onClick={() => setShowCustomizeModal(false)}
+                className="px-5 py-2.5 bg-primary text-white text-[13px] font-extrabold rounded-xl hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+              >
+                Apply Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}

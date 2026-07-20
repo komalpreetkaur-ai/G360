@@ -24,7 +24,7 @@ import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 
 import BamRepositoryView from './components/BamRepositoryView';
 import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
-
+import { GeoBizView } from './components/GeoBizView';
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
     <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
@@ -360,13 +360,14 @@ export default function App() {
           )
         ) : selectedWorkspace === 'TrendVizor' ? (
           <TrendVizorView />
+        ) : selectedWorkspace === 'GeoBiz' ? (
+          <GeoBizView />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {
               setCurrentView('dashboard');
               setPostToEdit(null);
-            }} 
-            onSaveDraft={(draft) => {
+            }}             onSaveDraft={(draft) => {
               handleSaveDraft(draft);
               setPostToEdit(null);
             }} 

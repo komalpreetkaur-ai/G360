@@ -26,6 +26,8 @@ import {
   Upload,
   FileSearch,
   RotateCcw,
+  RotateCw,
+  MoreVertical,
   Layers,
   Building2,
   Wrench,
@@ -70,6 +72,19 @@ interface StoreRecord {
   zone?: string;
   region?: string;
   city?: string;
+}
+
+interface StatusRecord {
+  id: string;
+  businessName: string;
+  storeCode: string;
+  address: string;
+  status: 'Verified' | 'Unverified' | 'In Verification' | 'Action Needed' | 'Unknown';
+  matchStatus: boolean;
+  category: string;
+  phoneNumber: string;
+  openingHours: string;
+  websiteUrl: string;
 }
 
 interface GeoBizViewProps {
@@ -122,6 +137,105 @@ const mockStores: StoreRecord[] = [
   { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
 ];
 
+const mockStatusRecords: StatusRecord[] = [
+  {
+    id: 'stat-1',
+    businessName: 'Triumph Imphal',
+    storeCode: '14390',
+    address: '1st Floor NH-2 Airport Road opposite Shivz Mahindra Showroom, Imphal, Manipur, 795001',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '092333 93927',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.triumphmotorcycles.in/'
+  },
+  {
+    id: 'stat-2',
+    businessName: 'KTM BANGAON',
+    storeCode: 'A12406',
+    address: 'Subhas Pally Rd, Bangaon, West Bengal 743235, BANGAON, West Bengal, 743235',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '090642 18120',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.ktm.com/in/'
+  },
+  {
+    id: 'stat-3',
+    businessName: 'Triumph Nagaon',
+    storeCode: '14248',
+    address: 'AT Road Nagaon, Sensuwa, Assam, 782002',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '070025 22815',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.triumphmotorcycles.in/'
+  },
+  {
+    id: 'stat-4',
+    businessName: 'JSB Bajaj, Sector 14, Gurugram',
+    storeCode: '13565',
+    address: 'GROUND FLOOR, Surya Kiran Complex, Anamika Enclave, Sector 14, Gurugram, Haryana, 122007',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '091671 60828',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.jsb-bajaj-sec-14-gurgaon.com/?utm_source=gmb&utm_medium=google&utm_campaign=seo-local'
+  },
+  {
+    id: 'stat-5',
+    businessName: 'Malpani Bajaj, Suyog Colony, Sangamner',
+    storeCode: '13334',
+    address: 'Nashik - Pune Hwy, opposite Market Yard, Sangamner, Maharashtra, 422605',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '091670 99387',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.malpani-bajaj-suyog-colony-sangamner.com/?utm_source=gmb&utm_medium=google&utm_campaign=seo-local'
+  },
+  {
+    id: 'stat-6',
+    businessName: 'Sai Service Bajaj, Wakdewadi, Pune',
+    storeCode: 'A10347',
+    address: 'Mumbai Pune Hwy, Wakdewadi, Pune, Maharashtra 411003',
+    status: 'Unverified',
+    matchStatus: false,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '098220 12345',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.saiservice.com/'
+  },
+  {
+    id: 'stat-7',
+    businessName: 'Siddhi Bajaj, Deep Nagar, Satana',
+    storeCode: '13056',
+    address: 'Tahsil Road, Deep Nagar, Satana, Maharashtra 423301',
+    status: 'Action Needed',
+    matchStatus: false,
+    category: 'Two Wheeler Dealer',
+    phoneNumber: '094222 56789',
+    openingHours: 'Closed Temporarily',
+    websiteUrl: 'https://www.siddhibajaj.com/'
+  },
+  {
+    id: 'stat-8',
+    businessName: 'Chetak Experience Center, Indiranagar',
+    storeCode: 'CH8801',
+    address: '100 Feet Rd, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
+    status: 'Verified',
+    matchStatus: true,
+    category: 'EV Experience Center',
+    phoneNumber: '080252 11223',
+    openingHours: 'Open Hours',
+    websiteUrl: 'https://www.chetak.com/'
+  }
+];
+
 export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Folder tree state
   const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
@@ -169,7 +283,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     parentDealer: 'All',
     serviceType: 'All'
   });
+
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  // STATUS SCREEN STATE
+  const [statusTab, setStatusTab] = useState<'VERIFIED' | 'UNVERIFIED' | 'IN VERIFICATION' | 'ACTION NEEDED' | 'UNKNOWN'>('VERIFIED');
+  const [statusSearch, setStatusSearch] = useState('');
+  const [selectedStatusRows, setSelectedStatusRows] = useState<string[]>([]);
 
   // Filter option definitions matching your shared panel
   const filterOptions = {
@@ -353,6 +473,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     });
   }, [tableSearch, filters]);
 
+  // Filtered status records for Status sub-view matching tab selection and search
+  const filteredStatusRecords = useMemo(() => {
+    return mockStatusRecords.filter(row => {
+      if (statusTab === 'VERIFIED' && row.status !== 'Verified') return false;
+      if (statusTab === 'UNVERIFIED' && row.status !== 'Unverified') return false;
+      if (statusTab === 'IN VERIFICATION' && row.status !== 'In Verification') return false;
+      if (statusTab === 'ACTION NEEDED' && row.status !== 'Action Needed') return false;
+      if (statusTab === 'UNKNOWN' && row.status !== 'Unknown') return false;
+
+      if (statusSearch.trim() !== '') {
+        const q = statusSearch.toLowerCase();
+        return row.businessName.toLowerCase().includes(q) || 
+               row.storeCode.toLowerCase().includes(q) || 
+               row.address.toLowerCase().includes(q) ||
+               row.phoneNumber.includes(q);
+      }
+      return true;
+    });
+  }, [statusTab, statusSearch]);
+
   // Sorted stores list
   const sortedStores = useMemo(() => {
     return [...filteredStores].sort((a, b) => {
@@ -411,60 +551,173 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
       {/* MAIN GEOBIZ CONTENT CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scrollbar p-8">
-        {/* SUB-VIEW: STATUS */}
+        
+        {/* SUB-VIEW: STATUS MATCHING YOUR SHARED SCREENSHOT EXACTLY */}
         {activeTab === 'geobiz-status' ? (
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5 bg-white rounded-[24px] border border-border-default/80 p-6 shadow-sm">
+            
+            {/* Header Title */}
             <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Location Status & Sync Health</h1>
-                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Real-time status tracking and Google Business Profile API connection health.</p>
-              </div>
-              <button 
-                onClick={() => showToast('Triggered full GMB location re-verification scan across all 683 stores.')}
-                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
-              >
-                Re-Verify All Locations
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-[20px] border border-border-default/80">
-                <span className="text-[11px] font-extrabold text-text-tertiary uppercase">Total Locations</span>
-                <h2 className="text-[24px] font-black text-text-primary mt-1">683</h2>
-              </div>
-              <div className="bg-white p-5 rounded-[20px] border border-emerald-200 bg-emerald-50/20">
-                <span className="text-[11px] font-extrabold text-emerald-700 uppercase">Verified Live</span>
-                <h2 className="text-[24px] font-black text-emerald-600 mt-1">678</h2>
-              </div>
-              <div className="bg-white p-5 rounded-[20px] border border-amber-200 bg-amber-50/20">
-                <span className="text-[11px] font-extrabold text-amber-700 uppercase">Pending Review</span>
-                <h2 className="text-[24px] font-black text-amber-600 mt-1">3</h2>
-              </div>
-              <div className="bg-white p-5 rounded-[20px] border border-rose-200 bg-rose-50/20">
-                <span className="text-[11px] font-extrabold text-rose-700 uppercase">Action Needed</span>
-                <h2 className="text-[24px] font-black text-rose-600 mt-1">2</h2>
+              <h1 className="text-[18px] font-black text-slate-800 tracking-tight">Status</h1>
+              <div className="flex items-center gap-2 text-[12px] font-bold text-text-tertiary">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>GMB API Connected</span>
               </div>
             </div>
 
-            <div className="bg-white rounded-[24px] border border-border-default/80 p-6">
-              <h3 className="text-[16px] font-black text-text-primary mb-4">Connection & Sync Health</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <div className="text-[11px] font-bold text-text-tertiary uppercase">GMB API Connection</div>
-                  <div className="text-[14px] font-extrabold text-emerald-600 mt-1 flex items-center gap-1.5">
-                    <CheckCircle2 size={16} /> 99.8% Active Uptime
-                  </div>
-                </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <div className="text-[11px] font-bold text-text-tertiary uppercase">Sync Frequency</div>
-                  <div className="text-[14px] font-extrabold text-text-primary mt-1">Every 15 Minutes</div>
-                </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <div className="text-[11px] font-bold text-text-tertiary uppercase">Last Global Sync</div>
-                  <div className="text-[14px] font-extrabold text-text-primary mt-1">2 mins ago (12:15 PM)</div>
-                </div>
+            {/* 1. TOP HORIZONTAL STATUS TAB STRIP (MATCHING SCREENSHOT!) */}
+            <div className="w-full bg-slate-50/60 border border-slate-200/80 rounded-xl overflow-hidden flex flex-wrap items-center">
+              {[
+                { id: 'VERIFIED', label: 'VERIFIED', count: 657, badgeBg: 'bg-emerald-600' },
+                { id: 'UNVERIFIED', label: 'UNVERIFIED', count: 20, badgeBg: 'bg-rose-500' },
+                { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: 0, badgeBg: 'bg-amber-500' },
+                { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: 4, badgeBg: 'bg-rose-600' },
+                { id: 'UNKNOWN', label: 'UNKNOWN', count: 77, badgeBg: 'bg-blue-600' },
+              ].map((tab, idx) => {
+                const isActive = statusTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setStatusTab(tab.id as any)}
+                    className={`flex-1 min-w-[140px] py-3.5 px-4 flex items-center justify-center gap-2.5 text-[12px] font-extrabold transition-all cursor-pointer relative ${
+                      idx !== 4 ? 'border-r border-slate-200/80' : ''
+                    } ${
+                      isActive 
+                        ? 'bg-white text-blue-600 shadow-xs border-b-2 border-b-blue-600' 
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black text-white ${tab.badgeBg}`}>
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 2. SEARCH AND ACTION CONTROLS ROW */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="relative w-72 group">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
+                <input
+                  type="text"
+                  placeholder="Search and Filter"
+                  value={statusSearch}
+                  onChange={(e) => setStatusSearch(e.target.value)}
+                  className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
+                />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary pointer-events-none" />
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => showToast('Filtered status view records.')}
+                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                  title="Filter Status"
+                >
+                  <Filter size={15} />
+                </button>
+
+                <button
+                  onClick={() => showToast('Opening GMB Location Setup wizard...')}
+                  className="flex h-[38px] items-center gap-2 rounded-xl bg-blue-600 px-4 text-[12px] font-extrabold uppercase text-white hover:bg-blue-700 active:scale-95 transition-all shadow-sm cursor-pointer"
+                >
+                  <RotateCw size={14} />
+                  <span>SETUP</span>
+                  <ChevronDown size={14} />
+                </button>
+
+                <button
+                  onClick={() => showToast('More status options menu.')}
+                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                >
+                  <MoreVertical size={16} />
+                </button>
               </div>
             </div>
+
+            {/* 3. STATUS LOCATION TABLE MATCHING SCREENSHOT */}
+            <div className="overflow-x-auto custom-scrollbar border border-slate-200/80 rounded-xl mt-2">
+              <table className="w-full border-collapse text-left text-[12px]">
+                <thead>
+                  <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                    <th className="py-3.5 px-4 w-10">
+                      <input 
+                        type="checkbox" 
+                        checked={selectedStatusRows.length === filteredStatusRecords.length && filteredStatusRecords.length > 0}
+                        onChange={() => {
+                          if (selectedStatusRows.length === filteredStatusRecords.length) setSelectedStatusRows([]);
+                          else setSelectedStatusRows(filteredStatusRecords.map(r => r.id));
+                        }}
+                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                      />
+                    </th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Business Name</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Store code</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800 min-w-[280px]">Business (Address)</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Status</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Match Status</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Category</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Phone Number</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800">Opening Hours</th>
+                    <th className="py-3.5 px-4 font-black text-slate-800 min-w-[220px]">website URL</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/60 font-semibold text-slate-700">
+                  {filteredStatusRecords.map((row) => {
+                    const isSelected = selectedStatusRows.includes(row.id);
+                    return (
+                      <tr key={row.id} className={`hover:bg-slate-50/70 transition-colors ${isSelected ? 'bg-blue-50/30' : ''}`}>
+                        <td className="py-4 px-4">
+                          <input 
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => {
+                              setSelectedStatusRows(prev => prev.includes(row.id) ? prev.filter(i => i !== row.id) : [...prev, row.id]);
+                            }}
+                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                          />
+                        </td>
+                        <td className="py-4 px-4 font-bold text-slate-900">{row.businessName}</td>
+                        <td className="py-4 px-4 font-medium text-slate-700">{row.storeCode}</td>
+                        <td className="py-4 px-4 text-slate-600 leading-relaxed max-w-xs">{row.address}</td>
+                        <td className="py-4 px-4">
+                          <span className={`inline-flex items-center gap-1 font-bold ${
+                            row.status === 'Verified' ? 'text-emerald-700' : row.status === 'Unverified' ? 'text-rose-600' : 'text-amber-600'
+                          }`}>
+                            {row.status}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4">
+                          <span className={`font-bold ${row.matchStatus ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
+                            {row.matchStatus ? 'True' : 'False'}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4 text-slate-700">{row.category}</td>
+                        <td className="py-4 px-4 font-medium text-slate-800">{row.phoneNumber}</td>
+                        <td className="py-4 px-4">
+                          <button className="flex items-center gap-1 text-slate-800 font-bold hover:text-blue-600 cursor-pointer">
+                            <span>{row.openingHours}</span>
+                            <ChevronDown size={13} className="text-slate-400" />
+                          </button>
+                        </td>
+                        <td className="py-4 px-4 text-slate-600 truncate max-w-[200px]" title={row.websiteUrl}>
+                          {row.websiteUrl ? (
+                            <a href={row.websiteUrl} target="_blank" rel="noreferrer" className="text-slate-700 hover:text-blue-600 hover:underline flex items-center gap-1">
+                              <span className="truncate">{row.websiteUrl}</span>
+                            </a>
+                          ) : (
+                            <span className="text-slate-400 italic">-</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
           </div>
         ) : activeTab === 'geobiz-reviews' ? (
           /* SUB-VIEW: REVIEWS */
@@ -972,8 +1225,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     />
                   </div>
 
-
-
                   <button 
                     onClick={() => showToast('Exporting store directory CSV...')}
                     className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
@@ -1097,8 +1348,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         )}
 
       </div>
-
-
 
       {/* CUSTOMIZE COLUMNS MODAL */}
       {showCustomizeModal && (

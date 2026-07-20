@@ -78,6 +78,7 @@ interface StoreRecord {
   reviews: number;
   ratings: number;
   call: number;
+  directions: number;
   brand: string;
   zone?: string;
   region?: string;
@@ -135,16 +136,16 @@ const initialFolders: FolderCategory[] = [
 ];
 
 const mockStores: StoreRecord[] = [
-  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, brand: 'triumph', zone: 'EAST', region: 'MANIPUR', city: 'IMPHAL' },
-  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, brand: 'ktm', zone: 'NORTH', region: 'WEST BENGAL', city: 'BANGAON' },
-  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, brand: 'triumph', zone: 'EAST', region: 'ASSAM', city: 'NAGAON' },
-  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'GURUGRAM' },
-  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SANGAMNER' },
-  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'PUNE' },
-  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, brand: 'triumph', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
-  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SATANA' },
-  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'DELHI' },
-  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
+  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, directions: 61, brand: 'triumph', zone: 'EAST', region: 'MANIPUR', city: 'IMPHAL' },
+  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, directions: 150, brand: 'ktm', zone: 'NORTH', region: 'WEST BENGAL', city: 'BANGAON' },
+  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, directions: 23, brand: 'triumph', zone: 'EAST', region: 'ASSAM', city: 'NAGAON' },
+  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, directions: 1069, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'GURUGRAM' },
+  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, directions: 336, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SANGAMNER' },
+  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, directions: 82, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'PUNE' },
+  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, directions: 48, brand: 'triumph', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
+  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, directions: 149, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SATANA' },
+  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, directions: 1239, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'DELHI' },
+  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, directions: 1070, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
 ];
 
 const mockStatusRecords: StatusRecord[] = [
@@ -281,7 +282,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     websiteClicks: true,
     reviews: true,
     ratings: true,
-    call: true
+    call: true,
+    directions: true
   });
 
   // QUICK FILTERS STATE
@@ -1595,6 +1597,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <span className="flex items-center gap-1">Call <ArrowUpDown size={12} /></span>
                         </th>
                       )}
+                      {visibleColumns.directions && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('directions')}>
+                          <span className="flex items-center gap-1">Directions <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
@@ -1638,6 +1645,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           )}
                           {visibleColumns.call && (
                             <td className="py-3.5 px-4 font-extrabold text-indigo-600">{store.call.toLocaleString()}</td>
+                          )}
+                          {visibleColumns.directions && (
+                            <td className="py-3.5 px-4 font-extrabold text-purple-600">{store.directions.toLocaleString()}</td>
                           )}
                         </tr>
                       );
@@ -1869,7 +1879,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   websiteClicks: 'Website Clicks',
                   reviews: 'Reviews',
                   ratings: 'Ratings',
-                  call: 'Call'
+                  call: 'Call',
+                  directions: 'Directions'
                 };
 
                 return (

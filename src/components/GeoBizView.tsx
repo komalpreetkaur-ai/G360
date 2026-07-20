@@ -25,8 +25,12 @@ import {
   Box,
   Upload,
   FileSearch,
-  Activity,
-  Send
+  RotateCcw,
+  Layers,
+  Building2,
+  Wrench,
+  Compass,
+  Tag
 } from 'lucide-react';
 
 interface FolderItem {
@@ -63,6 +67,9 @@ interface StoreRecord {
   ratings: number;
   call: number;
   brand: string;
+  zone?: string;
+  region?: string;
+  city?: string;
 }
 
 interface GeoBizViewProps {
@@ -103,16 +110,16 @@ const initialFolders: FolderCategory[] = [
 ];
 
 const mockStores: StoreRecord[] = [
-  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, brand: 'triumph' },
-  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, brand: 'ktm' },
-  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, brand: 'triumph' },
-  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, brand: 'bajaj mc' },
-  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, brand: 'bajaj mc' },
-  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, brand: 'bajaj mc' },
-  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, brand: 'triumph' },
-  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, brand: 'bajaj mc' },
-  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, brand: 'bajaj mc' },
-  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak' },
+  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, brand: 'triumph', zone: 'EAST', region: 'MANIPUR', city: 'IMPHAL' },
+  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, brand: 'ktm', zone: 'NORTH', region: 'WEST BENGAL', city: 'BANGAON' },
+  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, brand: 'triumph', zone: 'EAST', region: 'ASSAM', city: 'NAGAON' },
+  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'GURUGRAM' },
+  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SANGAMNER' },
+  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'PUNE' },
+  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, brand: 'triumph', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
+  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SATANA' },
+  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'DELHI' },
+  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
 ];
 
 export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
@@ -153,6 +160,65 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     call: true
   });
 
+  // QUICK FILTERS STATE
+  const [filters, setFilters] = useState({
+    channel: 'All',
+    zone: 'All',
+    region: 'All',
+    city: 'All',
+    parentDealer: 'All',
+    serviceType: 'All'
+  });
+
+  // Filter Drawer State & Accordion state
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
+  const [tempFilters, setTempFilters] = useState(filters);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [drawerOpenAcc, setDrawerOpenAcc] = useState<string | null>(null);
+
+  // Filter option definitions matching your shared panel
+  const filterOptions = {
+    channel: ['All', 'Google Search', 'Google Maps', 'Direct Web', 'Social GMB'],
+    zone: ['All', 'NORTH', 'SOUTH', 'EAST', 'WEST', 'CENTRAL'],
+    region: ['All', 'DELHI NCR', 'MAHARASHTRA', 'KARNATAKA', 'MANIPUR', 'WEST BENGAL', 'ASSAM', 'FLORIDA', 'CALIFORNIA'],
+    city: ['All', 'GURUGRAM', 'DELHI', 'PUNE', 'BANGALORE', 'SANGAMNER', 'SATANA', 'IMPHAL', 'BANGAON', 'MIAMI'],
+    parentDealer: ['All', 'JSB Bajaj', 'Malpani Bajaj', 'Sai Service', 'Siddhi Bajaj', 'Kin Automotive', 'Highway Motors', 'Triumph India'],
+    serviceType: ['All', 'Sales & Showroom', 'Service & Spares', 'EV Charging Hub', 'Experience Center', 'Body Shop']
+  };
+
+  const filterLabels: Record<string, string> = {
+    channel: 'Channel',
+    zone: 'Zone',
+    region: 'Region',
+    city: 'City',
+    parentDealer: 'Parent Dealer Name',
+    serviceType: 'Service Type'
+  };
+
+  const activeFilterCount = useMemo(() => {
+    return Object.values(filters).filter(v => v !== 'All').length;
+  }, [filters]);
+
+  const handleClearFilters = () => {
+    const cleared = {
+      channel: 'All',
+      zone: 'All',
+      region: 'All',
+      city: 'All',
+      parentDealer: 'All',
+      serviceType: 'All'
+    };
+    setFilters(cleared);
+    setTempFilters(cleared);
+    showToast('Reset all quick filters.');
+  };
+
+  const handleApplyDrawerFilters = () => {
+    setFilters(tempFilters);
+    setShowFilterDrawer(false);
+    showToast('Applied filters to dashboard.');
+  };
+
   // Hover state for line chart tooltip
   const [chartTooltip, setChartTooltip] = useState<{ x: number; y: number; date: string; val: number } | null>(null);
 
@@ -191,10 +257,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     return ids;
   }, [folders]);
 
-  // Metric cards definitions with dynamic data generator
+  // Metric cards definitions with dynamic data generator based on filters
   const metrics: MetricCardData[] = useMemo(() => {
-    const isFiltered = activeCheckedItemIds.length < 4;
-    const factor = isFiltered ? (activeCheckedItemIds.length / 4) : 1;
+    const isFiltered = activeCheckedItemIds.length < 4 || activeFilterCount > 0;
+    const filterFactor = activeFilterCount > 0 ? Math.max(0.2, 1 - activeFilterCount * 0.15) : 1;
+    const factor = (activeCheckedItemIds.length / 4) * filterFactor;
 
     return [
       {
@@ -270,7 +337,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         chartData: [683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
       }
     ];
-  }, [activeCheckedItemIds]);
+  }, [activeCheckedItemIds, activeFilterCount]);
 
   // Active selected metric object
   const activeMetricObj = useMemo(() => {
@@ -280,6 +347,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Filtered stores table list
   const filteredStores = useMemo(() => {
     return mockStores.filter(store => {
+      // Zone filter
+      if (filters.zone !== 'All' && store.zone && store.zone.toUpperCase() !== filters.zone.toUpperCase()) return false;
+      // Region filter
+      if (filters.region !== 'All' && store.region && store.region.toUpperCase() !== filters.region.toUpperCase()) return false;
+      // City filter
+      if (filters.city !== 'All' && store.city && store.city.toUpperCase() !== filters.city.toUpperCase()) return false;
+      // Parent dealer filter
+      if (filters.parentDealer !== 'All' && !store.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return false;
+      
       // Search text match
       if (tableSearch.trim() !== '') {
         const q = tableSearch.toLowerCase();
@@ -287,7 +363,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [tableSearch]);
+  }, [tableSearch, filters]);
 
   // Sorted stores list
   const sortedStores = useMemo(() => {
@@ -335,7 +411,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   ];
 
   return (
-    <div className="flex-1 flex min-w-0 bg-[#F8FAFC] font-sans h-screen overflow-hidden select-none">
+    <div className="flex-1 flex min-w-0 bg-[#F8FAFC] font-sans h-screen overflow-hidden select-none relative">
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -592,10 +668,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
           </div>
         ) : (
-          /* DEFAULT: INSIGHTS DASHBOARD VIEW */
+          /* DEFAULT: INSIGHTS DASHBOARD VIEW WITH QUICK FILTERS BAR */
           <>
             {/* HEADER BAR */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10">
                   <MapPin size={20} className="animate-pulse" />
@@ -654,6 +730,127 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </button>
               </div>
             </div>
+
+            {/* ⚡ QUICK FILTERS BAR MATCHING YOUR SHARED DESIGN */}
+            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {Object.keys(filterOptions).map((key) => {
+                  const filterKey = key as keyof typeof filterOptions;
+                  const label = filterLabels[filterKey];
+                  const value = filters[filterKey];
+                  const isSelected = value !== 'All';
+                  const isDropdownOpen = openDropdown === filterKey;
+
+                  return (
+                    <div key={filterKey} className="relative">
+                      <button
+                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
+                        className={`flex h-[36px] items-center gap-2 px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
+                          isSelected 
+                            ? 'bg-blue-50/80 border-blue-300 text-blue-700 shadow-xs' 
+                            : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="text-text-secondary font-bold">{label}</span>
+                        <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                          isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
+                        }`}>
+                          {value}
+                        </span>
+                        <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                      </button>
+
+                      {/* Dropdown Menu */}
+                      {isDropdownOpen && (
+                        <>
+                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-56 max-h-60 overflow-y-auto custom-scrollbar">
+                            {filterOptions[filterKey].map(opt => (
+                              <button
+                                key={opt}
+                                onClick={() => {
+                                  setFilters(prev => ({ ...prev, [filterKey]: opt }));
+                                  setTempFilters(prev => ({ ...prev, [filterKey]: opt }));
+                                  setOpenDropdown(null);
+                                  showToast(`Filtered by ${label}: ${opt}`);
+                                }}
+                                className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-lg transition-all flex items-center justify-between ${
+                                  opt === value ? 'bg-primary-container text-primary font-black' : 'text-text-secondary hover:bg-slate-50'
+                                }`}
+                              >
+                                <span>{opt}</span>
+                                {opt === value && <Check size={14} strokeWidth={3} />}
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2">
+                {/* Clear Filters Button */}
+                {activeFilterCount > 0 && (
+                  <button
+                    onClick={handleClearFilters}
+                    className="flex h-[36px] items-center gap-1.5 px-3 rounded-xl border border-rose-200 bg-rose-50/50 text-rose-600 text-[12px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer"
+                  >
+                    <RotateCcw size={13} />
+                    <span>Clear</span>
+                  </button>
+                )}
+
+                {/* Open Slide-Over Filter Panel Drawer (Matches your image!) */}
+                <button
+                  onClick={() => {
+                    setTempFilters(filters);
+                    setShowFilterDrawer(true);
+                  }}
+                  className="flex h-[36px] items-center gap-2 px-3.5 rounded-xl bg-blue-600 text-white text-[12.5px] font-extrabold shadow-sm hover:bg-blue-700 transition-all cursor-pointer"
+                >
+                  <Filter size={14} />
+                  <span>All Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="w-5 h-5 rounded-full bg-white text-blue-700 text-[11px] font-black flex items-center justify-center">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* ACTIVE FILTER CHIPS BAR */}
+            {activeFilterCount > 0 && (
+              <div className="flex flex-wrap items-center gap-2 mb-6 animate-fade-in">
+                <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
+                {Object.keys(filters).map(key => {
+                  const filterKey = key as keyof typeof filters;
+                  const val = filters[filterKey];
+                  if (val === 'All') return null;
+
+                  return (
+                    <span 
+                      key={key} 
+                      className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
+                    >
+                      <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
+                      <span className="font-extrabold">{val}</span>
+                      <button 
+                        onClick={() => {
+                          setFilters(prev => ({ ...prev, [filterKey]: 'All' }));
+                          setTempFilters(prev => ({ ...prev, [filterKey]: 'All' }));
+                        }}
+                        className="hover:bg-blue-200/60 rounded-full p-0.5 transition-colors cursor-pointer"
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  );
+                })}
+              </div>
+            )}
 
             {/* 3. INSIGHTS 8-METRIC CARDS GRID */}
             <div className="mb-8">
@@ -888,7 +1085,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
 
                   <button 
-                    onClick={() => showToast('Advanced table filters active.')}
+                    onClick={() => {
+                      setTempFilters(filters);
+                      setShowFilterDrawer(true);
+                    }}
                     className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
                     title="Filter Table"
                   >
@@ -1018,6 +1218,103 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         )}
 
       </div>
+
+      {/* 🖼️ SLIDE-OVER FILTER DRAWER MATCHING YOUR SHARED IMAGE EXACTLY */}
+      {showFilterDrawer && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-fade-in">
+          {/* Backdrop click dismiss */}
+          <div className="fixed inset-0 -z-10" onClick={() => setShowFilterDrawer(false)} />
+          
+          <div className="w-full max-w-[420px] bg-white h-full shadow-2xl flex flex-col justify-between animate-slide-left border-l border-border-default select-none">
+            
+            {/* Drawer Header */}
+            <div className="p-5 border-b border-border-default/80 flex items-center justify-between bg-white">
+              <h2 className="text-[16px] font-black text-slate-900 uppercase tracking-wide">FILTERS</h2>
+              <button 
+                onClick={() => setShowFilterDrawer(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary cursor-pointer transition-colors"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Filter Rows (Matching image format) */}
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-3">
+              {Object.keys(filterOptions).map((key) => {
+                const filterKey = key as keyof typeof filterOptions;
+                const label = filterLabels[filterKey];
+                const selectedVal = tempFilters[filterKey];
+                const isAccOpen = drawerOpenAcc === filterKey;
+
+                return (
+                  <div key={filterKey} className="border border-border-default/80 rounded-2xl overflow-hidden bg-white shadow-xs">
+                    <button
+                      onClick={() => setDrawerOpenAcc(isAccOpen ? null : filterKey)}
+                      className="w-full p-4 flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer"
+                    >
+                      <span className="text-[13.5px] font-extrabold text-slate-800">{label}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-[12px] font-extrabold">
+                          {selectedVal}
+                        </span>
+                        <ChevronDown size={16} className={`text-slate-400 transition-transform ${isAccOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                      </div>
+                    </button>
+
+                    {/* Options list inside accordion */}
+                    {isAccOpen && (
+                      <div className="p-3 bg-slate-50/50 border-t border-border-default/60 flex flex-col gap-1 max-h-48 overflow-y-auto custom-scrollbar">
+                        {filterOptions[filterKey].map(opt => (
+                          <button
+                            key={opt}
+                            onClick={() => setTempFilters(prev => ({ ...prev, [filterKey]: opt }))}
+                            className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-xl transition-all flex items-center justify-between ${
+                              opt === selectedVal ? 'bg-blue-600 text-white font-black shadow-xs' : 'text-slate-700 hover:bg-white'
+                            }`}
+                          >
+                            <span>{opt}</span>
+                            {opt === selectedVal && <Check size={14} strokeWidth={3} />}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Sticky Drawer Footer Actions (Clear & Apply Buttons matching image) */}
+            <div className="p-4 border-t border-border-default/80 bg-white grid grid-cols-2 gap-3 shadow-lg">
+              <button
+                onClick={() => {
+                  const cleared = {
+                    channel: 'All',
+                    zone: 'All',
+                    region: 'All',
+                    city: 'All',
+                    parentDealer: 'All',
+                    serviceType: 'All'
+                  };
+                  setTempFilters(cleared);
+                  setFilters(cleared);
+                  showToast('Reset all filters');
+                }}
+                className="w-full py-3 rounded-2xl border-2 border-blue-500 text-blue-600 text-[13.5px] font-extrabold bg-white hover:bg-blue-50 transition-all cursor-pointer text-center"
+              >
+                Clear
+              </button>
+              
+              <button
+                onClick={handleApplyDrawerFilters}
+                className="w-full py-3 rounded-2xl bg-blue-600 text-white text-[13.5px] font-extrabold hover:bg-blue-700 active:scale-98 transition-all shadow-md shadow-blue-500/20 cursor-pointer text-center"
+              >
+                Apply
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
       {/* CUSTOMIZE COLUMNS MODAL */}
       {showCustomizeModal && (

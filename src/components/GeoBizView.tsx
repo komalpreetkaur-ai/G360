@@ -18,6 +18,10 @@ import {
   SlidersHorizontal, 
   Filter, 
   CheckCircle2, 
+  XCircle,
+  Clock,
+  AlertTriangle,
+  HelpCircle,
   X,
   FileSpreadsheet,
   ArrowUpDown,
@@ -565,35 +569,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* 1. TOP HORIZONTAL STATUS TAB STRIP (MATCHING SCREENSHOT!) */}
-            <div className="w-full bg-slate-50/60 border border-slate-200/80 rounded-xl overflow-hidden flex flex-wrap items-center">
-              {[
-                { id: 'VERIFIED', label: 'VERIFIED', count: 657, badgeBg: 'bg-emerald-600' },
-                { id: 'UNVERIFIED', label: 'UNVERIFIED', count: 20, badgeBg: 'bg-rose-500' },
-                { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: 0, badgeBg: 'bg-amber-500' },
-                { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: 4, badgeBg: 'bg-rose-600' },
-                { id: 'UNKNOWN', label: 'UNKNOWN', count: 77, badgeBg: 'bg-blue-600' },
-              ].map((tab, idx) => {
-                const isActive = statusTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setStatusTab(tab.id as any)}
-                    className={`flex-1 min-w-[140px] py-3.5 px-4 flex items-center justify-center gap-2.5 text-[12px] font-extrabold transition-all cursor-pointer relative ${
-                      idx !== 4 ? 'border-r border-slate-200/80' : ''
-                    } ${
-                      isActive 
-                        ? 'bg-white text-blue-600 shadow-xs border-b-2 border-b-blue-600' 
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black text-white ${tab.badgeBg}`}>
-                      {tab.count}
-                    </span>
-                  </button>
-                );
-              })}
+            {/* 1. TOP HORIZONTAL STATUS TAB CONTROLLER - REDESIGNED */}
+            <div className="w-full bg-slate-50/70 border border-slate-200/80 rounded-2xl p-1.5 shadow-2xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2 w-full">
+                {[
+                  { id: 'VERIFIED', label: 'VERIFIED', count: 657, icon: CheckCircle2, activeClass: 'bg-white border-emerald-300 text-emerald-700 shadow-xs ring-2 ring-emerald-500/10', badgeBg: 'bg-emerald-600 text-white', iconColor: 'text-emerald-600' },
+                  { id: 'UNVERIFIED', label: 'UNVERIFIED', count: 20, icon: XCircle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-500 text-white', iconColor: 'text-rose-500' },
+                  { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: 0, icon: Clock, activeClass: 'bg-white border-amber-300 text-amber-700 shadow-xs ring-2 ring-amber-500/10', badgeBg: 'bg-amber-500 text-white', iconColor: 'text-amber-500' },
+                  { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: 4, icon: AlertTriangle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-600 text-white', iconColor: 'text-rose-600' },
+                  { id: 'UNKNOWN', label: 'UNKNOWN', count: 77, icon: HelpCircle, activeClass: 'bg-white border-blue-300 text-blue-700 shadow-xs ring-2 ring-blue-500/10', badgeBg: 'bg-blue-600 text-white', iconColor: 'text-blue-600' },
+                ].map((tab) => {
+                  const isActive = statusTab === tab.id;
+                  const IconComponent = tab.icon;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setStatusTab(tab.id as any)}
+                      className={`w-full py-3 px-3.5 rounded-xl border flex items-center justify-between gap-2 text-[12px] font-extrabold transition-all duration-200 cursor-pointer select-none ${
+                        isActive 
+                          ? tab.activeClass 
+                          : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 truncate">
+                        <IconComponent size={16} className={isActive ? tab.iconColor : 'text-slate-400'} />
+                        <span className="truncate tracking-tight">{tab.label}</span>
+                      </div>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black shrink-0 shadow-2xs ${tab.badgeBg}`}>
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* 2. SEARCH AND ACTION CONTROLS ROW */}

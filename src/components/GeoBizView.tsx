@@ -33,10 +33,16 @@ import {
   RotateCw,
   MoreVertical,
   Layers,
-  Building2,
+  Building2, 
   Wrench,
   Compass,
-  Tag
+  Tag,
+  TrendingUp,
+  Laptop,
+  Smartphone,
+  Plus,
+  ArrowLeft,
+  Send
 } from 'lucide-react';
 
 interface FolderItem {
@@ -295,6 +301,63 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [statusSearch, setStatusSearch] = useState('');
   const [selectedStatusRows, setSelectedStatusRows] = useState<string[]>([]);
 
+  // CREATE REPORT VIEW & MODAL STATE
+  const [isCreateReportView, setIsCreateReportView] = useState(false);
+  const [reportModalType, setReportModalType] = useState<string>('Custom');
+  const [showReportModal, setShowReportModal] = useState(false);
+
+  const [reportFormName, setReportFormName] = useState('');
+  const [reportModalSearch, setReportModalSearch] = useState('');
+  const [selectedBrandFilter, setSelectedBrandFilter] = useState('All');
+  const [selectedGmbIds, setSelectedGmbIds] = useState<string[]>(['st-1', 'st-2', 'st-3', 'st-4', 'st-5']);
+  const [exportFormat, setExportFormat] = useState<'PDF' | 'CSV' | 'EMAIL'>('PDF');
+
+  const [reportLogsTab, setReportLogsTab] = useState<'Scheduled' | 'Sent'>('Scheduled');
+  const [sentReportLogs, setSentReportLogs] = useState([
+    { id: 'log-1', name: 'Monthly Performance Report - June 2026', type: 'Performance Report', date: '2026-07-01 (10:30 AM)', stores: 683, format: 'PDF', size: '2.4 MB' },
+    { id: 'log-2', name: 'Executive Review Summary', type: 'Review Report', date: '2026-06-15 (04:15 PM)', stores: 45, format: 'CSV', size: '420 KB' },
+    { id: 'log-3', name: 'South Zone Mobile Traffic Update', type: 'Performance Mobile', date: '2026-06-01 (09:00 AM)', stores: 12, format: 'PDF', size: '1.1 MB' }
+  ]);
+
+  const handleOpenReportModal = (type: string) => {
+    setReportModalType(type);
+    const dateStr = 'July 2026';
+    if (type === 'Custom') setReportFormName(`Custom GMB Report - ${dateStr}`);
+    else if (type === 'Performance') setReportFormName(`Performance Report - ${dateStr}`);
+    else if (type === 'Review') setReportFormName(`Review & Rating Report - ${dateStr}`);
+    else if (type === 'Performance Desktop') setReportFormName(`Desktop Performance Report - ${dateStr}`);
+    else if (type === 'Performance Mobile') setReportFormName(`Mobile Performance Report - ${dateStr}`);
+    else setReportFormName(`${type} Report - ${dateStr}`);
+
+    setShowReportModal(true);
+  };
+
+  const handleGenerateReportSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reportFormName.trim()) {
+      showToast('Please enter a valid report name.');
+      return;
+    }
+    if (selectedGmbIds.length === 0) {
+      showToast('Please select at least 1 GMB location.');
+      return;
+    }
+
+    const newLog = {
+      id: `log-${Date.now()}`,
+      name: reportFormName,
+      type: `${reportModalType} Report`,
+      date: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      stores: selectedGmbIds.length,
+      format: exportFormat,
+      size: exportFormat === 'CSV' ? '180 KB' : '1.8 MB'
+    };
+
+    setSentReportLogs(prev => [newLog, ...prev]);
+    setShowReportModal(false);
+    showToast(`Successfully generated "${reportFormName}" (${exportFormat}) for ${selectedGmbIds.length} GMBs!`);
+  };
+
   // Filter option definitions matching your shared panel
   const filterOptions = {
     channel: ['All', 'Google Search', 'Google Maps', 'Direct Web', 'Social GMB'],
@@ -342,38 +405,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  // Toggle folder expansion
-  const toggleFolderExpand = (folderId: string) => {
-    setFolders(prev => prev.map(f => f.id === folderId ? { ...f, expanded: !f.expanded } : f));
-  };
-
-  // Toggle item checkbox inside folder
-  const toggleItemCheck = (folderId: string, itemId: string) => {
-    setFolders(prev => prev.map(f => {
-      if (f.id !== folderId) return f;
-      return {
-        ...f,
-        items: f.items.map(i => i.id === itemId ? { ...i, checked: !i.checked } : i)
-      };
-    }));
-  };
-
-  // Get active checked brands
-  const activeCheckedItemIds = useMemo(() => {
-    const ids: string[] = [];
-    folders.forEach(f => {
-      f.items.forEach(i => {
-        if (i.checked) ids.push(i.id);
-      });
-    });
-    return ids;
-  }, [folders]);
-
   // Metric cards definitions with dynamic data generator based on filters
   const metrics: MetricCardData[] = useMemo(() => {
-    const isFiltered = activeCheckedItemIds.length < 4 || activeFilterCount > 0;
+    const isFiltered = activeFilterCount > 0;
     const filterFactor = activeFilterCount > 0 ? Math.max(0.2, 1 - activeFilterCount * 0.15) : 1;
-    const factor = (activeCheckedItemIds.length / 4) * filterFactor;
+    const factor = filterFactor;
 
     return [
       {
@@ -449,7 +485,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         chartData: [683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
       }
     ];
-  }, [activeCheckedItemIds, activeFilterCount]);
+  }, [activeFilterCount]);
 
   // Active selected metric object
   const activeMetricObj = useMemo(() => {
@@ -459,16 +495,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Filtered stores table list
   const filteredStores = useMemo(() => {
     return mockStores.filter(store => {
-      // Zone filter
       if (filters.zone !== 'All' && store.zone && store.zone.toUpperCase() !== filters.zone.toUpperCase()) return false;
-      // Region filter
       if (filters.region !== 'All' && store.region && store.region.toUpperCase() !== filters.region.toUpperCase()) return false;
-      // City filter
       if (filters.city !== 'All' && store.city && store.city.toUpperCase() !== filters.city.toUpperCase()) return false;
-      // Parent dealer filter
       if (filters.parentDealer !== 'All' && !store.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return false;
       
-      // Search text match
       if (tableSearch.trim() !== '') {
         const q = tableSearch.toLowerCase();
         return store.business.toLowerCase().includes(q) || store.storeCode.toLowerCase().includes(q);
@@ -556,8 +587,285 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       {/* MAIN GEOBIZ CONTENT CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scrollbar p-8">
         
-        {/* SUB-VIEW: STATUS MATCHING YOUR SHARED SCREENSHOT EXACTLY */}
-        {activeTab === 'geobiz-status' ? (
+        {isCreateReportView || activeTab === 'geobiz-reports' ? (
+          /* ========================================================================= */
+          /* REDESIGNED CREATE REPORT PAGE & UX FLOW                                   */
+          /* ========================================================================= */
+          <div className="flex flex-col gap-6 animate-fade-in select-none">
+            
+            {/* 1. BREADCRUMBS & TOP CONTROLS BAR */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-border-default/60">
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => setIsCreateReportView(false)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer shadow-2xs"
+                >
+                  <ArrowLeft size={14} />
+                  <span>Back to Dashboard</span>
+                </button>
+                <div className="flex items-center gap-2 text-[13px] font-extrabold text-text-tertiary">
+                  <span className="hover:text-text-primary cursor-pointer" onClick={() => setIsCreateReportView(false)}>Dashboard</span>
+                  <span>/</span>
+                  <span className="text-text-primary font-black">Create Report</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="flex h-[38px] items-center gap-2 rounded-xl border border-border-default bg-white px-3.5 text-[12.5px] font-bold text-text-secondary shadow-2xs">
+                  <CalendarIcon size={14} className="text-text-tertiary" />
+                  <span>16 MAY - 15 JUL</span>
+                </div>
+
+                <button
+                  onClick={() => handleOpenReportModal('Custom')}
+                  className="flex h-[38px] items-center gap-2 rounded-xl bg-blue-600 px-4 text-[12.5px] font-extrabold text-white hover:bg-blue-700 active:scale-95 transition-all shadow-sm cursor-pointer"
+                >
+                  <Plus size={15} />
+                  <span>+ CREATE CUSTOM REPORT</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 2. SUGGESTED REPORTS SECTION */}
+            <div>
+              <div className="flex items-center justify-between mb-3.5">
+                <h2 className="text-[16px] font-black text-text-primary tracking-tight">Suggested Reports</h2>
+                <span className="text-[12px] font-bold text-text-tertiary">Pick a pre-configured template or build a custom report</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                {/* Custom Report Card */}
+                <div className="bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 text-white rounded-[22px] p-5 shadow-md flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all border border-blue-400/30">
+                  <div className="absolute -right-4 -bottom-4 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform" />
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white mb-3">
+                      <SlidersHorizontal size={20} />
+                    </div>
+                    <h3 className="text-[16px] font-black leading-snug">Create custom Report</h3>
+                    <p className="text-[11.5px] text-blue-100 font-semibold mt-1 leading-relaxed">
+                      Configure custom metric parameters, date ranges, and brand locations.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => handleOpenReportModal('Custom')}
+                    className="mt-5 w-full py-2.5 rounded-xl bg-white text-blue-700 text-[12.5px] font-black hover:bg-blue-50 active:scale-95 transition-all shadow-sm cursor-pointer uppercase tracking-wider"
+                  >
+                    CREATE
+                  </button>
+                </div>
+
+                {/* Performance Report Card */}
+                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition-all group">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                        <TrendingUp size={20} />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black uppercase">PDF / CSV</span>
+                    </div>
+                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Report</h3>
+                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                      Complete overview of search views, map traffic, calls, and direction clicks.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 mt-5">
+                    <button
+                      onClick={() => handleOpenReportModal('Performance')}
+                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all cursor-pointer uppercase"
+                    >
+                      SELECT GMB
+                    </button>
+                    <button
+                      onClick={() => showToast('Instant export of Performance Report for 683 GMBs generated.')}
+                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-blue-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      title="Quick Download"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Review Report Card */}
+                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-amber-300 hover:shadow-md transition-all group">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
+                        <Star size={20} />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-black uppercase">PDF / CSV</span>
+                    </div>
+                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Review Report</h3>
+                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                      Rating distribution, review counts, customer sentiment & reply speeds.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 mt-5">
+                    <button
+                      onClick={() => handleOpenReportModal('Review')}
+                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all cursor-pointer uppercase"
+                    >
+                      SELECT GMB
+                    </button>
+                    <button
+                      onClick={() => showToast('Instant export of Review Report generated.')}
+                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-amber-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      title="Quick Download"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Performance Desktop Card */}
+                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition-all group">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                        <Laptop size={20} />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase">PDF</span>
+                    </div>
+                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Desktop</h3>
+                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                      Desktop search queries and desktop Google Maps impressions.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 mt-5">
+                    <button
+                      onClick={() => handleOpenReportModal('Performance Desktop')}
+                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all cursor-pointer uppercase"
+                    >
+                      SELECT GMB
+                    </button>
+                    <button
+                      onClick={() => showToast('Desktop performance dataset exported.')}
+                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-indigo-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      title="Quick Download"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Performance Mobile Card */}
+                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-purple-300 hover:shadow-md transition-all group">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
+                        <Smartphone size={20} />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-black uppercase">PDF</span>
+                    </div>
+                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Mobile</h3>
+                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                      Mobile search impressions and mobile map navigation requests.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 mt-5">
+                    <button
+                      onClick={() => handleOpenReportModal('Performance Mobile')}
+                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition-all cursor-pointer uppercase"
+                    >
+                      SELECT GMB
+                    </button>
+                    <button
+                      onClick={() => showToast('Mobile performance report exported.')}
+                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-purple-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      title="Quick Download"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. REPORT LOGS & HISTORY SECTION */}
+            <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-default">
+                <h3 className="text-[16px] font-black text-text-primary tracking-tight">Report Logs</h3>
+
+                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                  <button
+                    onClick={() => setReportLogsTab('Scheduled')}
+                    className={`px-3.5 py-1.5 rounded-lg text-[12px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Scheduled' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>Scheduled</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black">0</span>
+                  </button>
+
+                  <button
+                    onClick={() => setReportLogsTab('Sent')}
+                    className={`px-3.5 py-1.5 rounded-lg text-[12px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Sent' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>Sent / History</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black">{sentReportLogs.length}</span>
+                  </button>
+                </div>
+              </div>
+
+              {reportLogsTab === 'Scheduled' ? (
+                <div className="py-16 flex flex-col items-center justify-center text-center">
+                  <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 mb-3">
+                    <Clock size={24} />
+                  </div>
+                  <h4 className="text-[15px] font-extrabold text-slate-700">No scheduled reports found.</h4>
+                  <p className="text-[12px] text-text-tertiary max-w-sm mt-1 mb-4">Set up recurring weekly or monthly automated report delivery to your email inbox.</p>
+                  <button
+                    onClick={() => handleOpenReportModal('Scheduled Automated')}
+                    className="px-4 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-extrabold hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
+                  >
+                    + Schedule Automated Report
+                  </button>
+                </div>
+              ) : (
+                <div className="overflow-x-auto custom-scrollbar mt-4">
+                  <table className="w-full text-left text-[12.5px] border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                        <th className="py-3 px-4">Report Name</th>
+                        <th className="py-3 px-4">Template Type</th>
+                        <th className="py-3 px-4">Generated Date</th>
+                        <th className="py-3 px-4">GMB Count</th>
+                        <th className="py-3 px-4">Format & Size</th>
+                        <th className="py-3 px-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                      {sentReportLogs.map(log => (
+                        <tr key={log.id} className="hover:bg-slate-50/80 transition-colors">
+                          <td className="py-3.5 px-4 font-bold text-slate-900">{log.name}</td>
+                          <td className="py-3.5 px-4 font-medium text-slate-600">{log.type}</td>
+                          <td className="py-3.5 px-4 text-slate-500 font-mono text-[11.5px]">{log.date}</td>
+                          <td className="py-3.5 px-4 font-bold text-blue-600">{log.stores} Stores</td>
+                          <td className="py-3.5 px-4">
+                            <span className="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-0.5 rounded-full text-[11px] font-black text-slate-700">
+                              {log.format} ({log.size})
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right">
+                            <button
+                              onClick={() => showToast(`Downloaded ${log.name} (${log.format})`)}
+                              className="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 text-[11.5px] font-extrabold hover:bg-blue-100 transition-colors cursor-pointer"
+                            >
+                              Download
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+          </div>
+        ) : activeTab === 'geobiz-status' ? (
+          /* SUB-VIEW: STATUS MATCHING YOUR SHARED SCREENSHOT EXACTLY */
           <div className="flex flex-col gap-5 bg-white rounded-[24px] border border-border-default/80 p-6 shadow-sm">
             
             {/* Header Title */}
@@ -893,7 +1201,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 {/* CREATE REPORT BUTTON */}
                 <button
-                  onClick={() => showToast('Generating GeoBiz PDF & CSV location report...')}
+                  onClick={() => setIsCreateReportView(true)}
                   className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
                 >
                   <FileSpreadsheet size={15} />
@@ -1049,7 +1357,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 <div className="flex items-center justify-center my-6 relative">
-                  {/* Donut SVG */}
                   <svg width="180" height="180" viewBox="0 0 180 180" className="transform -rotate-90">
                     <circle cx="90" cy="90" r="70" fill="transparent" stroke="#EF4444" strokeWidth="20" strokeDasharray="215 225" strokeDashoffset="0" className="transition-all hover:stroke-width-[24] cursor-pointer" />
                     <circle cx="90" cy="90" r="70" fill="transparent" stroke="#3B82F6" strokeWidth="20" strokeDasharray="197 243" strokeDashoffset="-215" className="transition-all hover:stroke-width-[24] cursor-pointer" />
@@ -1063,7 +1370,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
 
-                {/* Legend breakdown list */}
                 <div className="flex flex-col gap-2.5 border-t border-border-default/60 pt-4 text-[12.5px] font-bold">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -1099,7 +1405,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               {/* Graphical Analysis Line Chart Card */}
               <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
                 
-                {/* Chart Toolbar Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-primary" />
@@ -1109,7 +1414,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {/* Granularity Dropdown */}
                     <select
                       value={chartGranularity}
                       onChange={(e) => setChartGranularity(e.target.value as any)}
@@ -1120,7 +1424,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <option value="Monthly">Monthly</option>
                     </select>
 
-                    {/* Download chart button */}
                     <button 
                       onClick={() => showToast(`Exported ${activeMetricObj.label} graphical analysis dataset.`)}
                       className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
@@ -1131,7 +1434,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
 
-                {/* SVG Line Chart */}
                 <div className="relative w-full h-[240px] my-2 overflow-visible">
                   <svg width="100%" height="100%" className="overflow-visible">
                     {[0, 1, 2, 3, 4].map(idx => {
@@ -1356,6 +1658,199 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         )}
 
       </div>
+
+      {/* STREAMLINED HIGH-UX REPORT CONFIGURATION MODAL */}
+      {showReportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">
+            
+            {/* Modal Header matching screenshots with close button */}
+            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
+                {reportModalType === 'Custom' ? 'Create Custom Report' : `${reportModalType} Report`}
+              </h3>
+              <button 
+                onClick={() => setShowReportModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <form onSubmit={handleGenerateReportSubmit} className="p-6 flex flex-col gap-5 overflow-y-auto custom-scrollbar">
+              
+              {/* Field 1: Report Name */}
+              <div>
+                <label className="block text-[12.5px] font-black text-slate-800 mb-1.5">
+                  Report Name <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter custom report name..."
+                  value={reportFormName}
+                  onChange={(e) => setReportFormName(e.target.value)}
+                  className="w-full h-[40px] px-3.5 rounded-xl border border-slate-300 bg-white text-[13px] font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
+                />
+              </div>
+
+              {/* Field 2: Select GMBs with UX Quick Select Shortcuts */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-[12.5px] font-black text-slate-800">
+                    Select GMBs <span className="text-rose-500">*</span>
+                  </label>
+
+                  {/* UX Quick Select Shortcuts */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGmbIds(mockStores.map(s => s.id))}
+                      className="text-[11px] font-extrabold text-blue-600 hover:underline cursor-pointer"
+                    >
+                      Select All ({mockStores.length})
+                    </button>
+                    <span className="text-slate-300">•</span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedGmbIds([])}
+                      className="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 cursor-pointer"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search & Brand Filter Bar */}
+                <div className="flex items-center gap-2 mb-2.5">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+                    <input
+                      type="text"
+                      placeholder="Search store code, name, or city..."
+                      value={reportModalSearch}
+                      onChange={(e) => setReportModalSearch(e.target.value)}
+                      className="w-full h-[34px] pl-8 pr-3 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition-all placeholder:text-slate-400"
+                    />
+                  </div>
+
+                  <select
+                    value={selectedBrandFilter}
+                    onChange={(e) => setSelectedBrandFilter(e.target.value)}
+                    className="h-[34px] px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                  >
+                    <option value="All">All Brands</option>
+                    <option value="bajaj">Bajaj</option>
+                    <option value="triumph">Triumph</option>
+                    <option value="ktm">KTM</option>
+                    <option value="chetak">Chetak</option>
+                  </select>
+                </div>
+
+                {/* GMB Selection Box List matching screenshot but styled beautifully */}
+                <div className="border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar bg-slate-50/50 divide-y divide-slate-100">
+                  <div className="p-3 bg-slate-100/80 font-black text-slate-800 text-[12px] flex items-center justify-between sticky top-0 z-10">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedGmbIds.length === mockStores.length}
+                        onChange={() => {
+                          if (selectedGmbIds.length === mockStores.length) setSelectedGmbIds([]);
+                          else setSelectedGmbIds(mockStores.map(s => s.id));
+                        }}
+                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                      />
+                      <span>Businesses (Select All)</span>
+                    </label>
+                    <span className="text-[11px] text-blue-600 font-extrabold">
+                      {selectedGmbIds.length} of {mockStores.length} selected
+                    </span>
+                  </div>
+
+                  {mockStores
+                    .filter(s => {
+                      if (selectedBrandFilter !== 'All' && !s.brand.toLowerCase().includes(selectedBrandFilter.toLowerCase())) return false;
+                      if (reportModalSearch.trim() !== '') {
+                        const q = reportModalSearch.toLowerCase();
+                        return s.business.toLowerCase().includes(q) || s.storeCode.toLowerCase().includes(q) || (s.city && s.city.toLowerCase().includes(q));
+                      }
+                      return true;
+                    })
+                    .map(store => {
+                      const isChecked = selectedGmbIds.includes(store.id);
+                      return (
+                        <label key={store.id} className={`p-3 flex items-center justify-between hover:bg-slate-100/80 cursor-pointer transition-colors ${isChecked ? 'bg-blue-50/40' : ''}`}>
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => {
+                                setSelectedGmbIds(prev => prev.includes(store.id) ? prev.filter(i => i !== store.id) : [...prev, store.id]);
+                              }}
+                              className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                            />
+                            <span className="font-extrabold text-slate-800 text-[12.5px]">{store.business}</span>
+                          </div>
+                          <span className="text-[11px] font-mono font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                            {store.storeCode}
+                          </span>
+                        </label>
+                      );
+                    })}
+                </div>
+              </div>
+
+              {/* Field 3: Format Choice */}
+              <div>
+                <label className="block text-[12.5px] font-black text-slate-800 mb-1.5">
+                  Export Format & Channel
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'PDF', label: '📄 PDF Report' },
+                    { id: 'CSV', label: '📊 CSV Spreadsheet' },
+                    { id: 'EMAIL', label: '✉️ Email Schedule' },
+                  ].map(fmt => (
+                    <button
+                      key={fmt.id}
+                      type="button"
+                      onClick={() => setExportFormat(fmt.id as any)}
+                      className={`py-2 px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer ${
+                        exportFormat === fmt.id
+                          ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs'
+                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {fmt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Modal Actions */}
+              <div className="flex justify-end gap-3 border-t border-slate-200 pt-4 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowReportModal(false)}
+                  className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer uppercase tracking-wider"
+                >
+                  CANCEL
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={selectedGmbIds.length === 0}
+                  className="px-6 py-2.5 rounded-xl bg-blue-600 text-white text-[12.5px] font-black hover:bg-blue-700 active:scale-95 transition-all shadow-md cursor-pointer uppercase tracking-wider disabled:opacity-50"
+                >
+                  CREATE & EXPORT
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* CUSTOMIZE COLUMNS MODAL */}
       {showCustomizeModal && (

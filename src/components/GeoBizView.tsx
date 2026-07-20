@@ -421,86 +421,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         </div>
       )}
 
-      {/* 1. LEFT FOLDER TREE SIDEBAR */}
-      <div className="w-[280px] bg-white border-r border-border-default/80 flex flex-col shrink-0 h-full overflow-hidden shadow-[2px_0_15px_rgba(0,0,0,0.02)]">
-        
-        {/* Folder Search Header */}
-        <div className="p-4 border-b border-border-default">
-          <div className="relative group">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
-            <input
-              type="text"
-              placeholder="Search Folder"
-              value={folderSearch}
-              onChange={(e) => setFolderSearch(e.target.value)}
-              className="w-full h-[38px] pl-9 pr-3 rounded-xl border border-border-default bg-slate-50/50 text-[13px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
-            />
-          </div>
-        </div>
-
-        {/* Tree Items List */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-3 flex flex-col gap-2">
-          {folders.map((folder) => {
-            const matchesSearch = folderSearch.trim() === '' || 
-              folder.name.toLowerCase().includes(folderSearch.toLowerCase()) ||
-              folder.items.some(i => i.name.toLowerCase().includes(folderSearch.toLowerCase()));
-
-            if (!matchesSearch) return null;
-
-            return (
-              <div key={folder.id} className="flex flex-col">
-                {/* Folder Row */}
-                <button
-                  onClick={() => toggleFolderExpand(folder.id)}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-left hover:bg-slate-50 text-text-primary transition-all cursor-pointer group"
-                >
-                  <ChevronRight size={14} className={`text-text-tertiary transition-transform duration-200 ${folder.expanded ? 'rotate-90 text-primary' : ''}`} />
-                  {folder.expanded ? (
-                    <FolderOpen size={16} className="text-amber-500 shrink-0" />
-                  ) : (
-                    <Folder size={16} className="text-amber-500 shrink-0" />
-                  )}
-                  <span className="text-[13.5px] font-extrabold truncate tracking-tight">{folder.name}</span>
-                </button>
-
-                {/* Sub-items (Brands / Outlets) */}
-                {folder.expanded && (
-                  <div className="ml-6 flex flex-col gap-1 mt-1 pl-2 border-l border-border-default/60">
-                    {folder.items.map((item) => {
-                      if (folderSearch.trim() !== '' && !item.name.toLowerCase().includes(folderSearch.toLowerCase())) {
-                        return null;
-                      }
-
-                      return (
-                        <button
-                          key={item.id}
-                          onClick={() => toggleItemCheck(folder.id, item.id)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-bold transition-all text-left cursor-pointer ${
-                            item.checked 
-                              ? 'bg-primary-container/70 text-primary border border-primary/20' 
-                              : 'text-text-secondary hover:bg-slate-50 border border-transparent'
-                          }`}
-                        >
-                          <div className={`w-4 h-4 rounded-[4px] border flex items-center justify-center transition-colors ${
-                            item.checked ? 'bg-primary border-primary text-white' : 'border-border-default bg-white'
-                          }`}>
-                            {item.checked && <Check size={12} strokeWidth={3} />}
-                          </div>
-                          <span className="truncate">{item.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 2. MAIN GEOBIZ CONTENT CONTAINER */}
+      {/* MAIN GEOBIZ CONTENT CONTAINER */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto custom-scrollbar p-8">
-        
         {/* SUB-VIEW: STATUS */}
         {activeTab === 'geobiz-status' ? (
           <div className="flex flex-col gap-6">

@@ -641,9 +641,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* ⚡ QUICK FILTERS BAR MATCHING YOUR SHARED DESIGN */}
-            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+            {/* ⚡ QUICK FILTERS BAR - EVENLY SPACED FULL WIDTH GRID */}
+            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 w-full">
                 {Object.keys(filterOptions).map((key) => {
                   const filterKey = key as keyof typeof filterOptions;
                   const label = filterLabels[filterKey];
@@ -652,29 +652,31 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   const isDropdownOpen = openDropdown === filterKey;
 
                   return (
-                    <div key={filterKey} className="relative">
+                    <div key={filterKey} className="relative w-full">
                       <button
                         onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
-                        className={`flex h-[36px] items-center gap-2 px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
+                        className={`w-full flex h-[38px] items-center justify-between px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
                           isSelected 
                             ? 'bg-blue-50/80 border-blue-300 text-blue-700 shadow-xs' 
                             : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
                         }`}
                       >
-                        <span className="text-text-secondary font-bold">{label}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                          isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
-                        }`}>
-                          {value}
-                        </span>
-                        <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                        <span className="text-text-secondary font-bold truncate mr-1.5">{label}</span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
+                          }`}>
+                            {value}
+                          </span>
+                          <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                        </div>
                       </button>
 
                       {/* Dropdown Menu */}
                       {isDropdownOpen && (
                         <>
                           <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-56 max-h-60 overflow-y-auto custom-scrollbar">
+                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-60 max-h-60 overflow-y-auto custom-scrollbar">
                             {filterOptions[filterKey].map(opt => (
                               <button
                                 key={opt}
@@ -698,44 +700,43 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   );
                 })}
               </div>
-              {activeFilterCount > 0 && (
-                <button
-                  onClick={handleClearFilters}
-                  className="flex h-[36px] items-center gap-1.5 px-3 rounded-xl border border-rose-200 bg-rose-50/50 text-rose-600 text-[12px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer"
-                >
-                  <RotateCcw size={13} />
-                  <span>Clear All</span>
-                </button>
-              )}
             </div>
 
             {/* ACTIVE FILTER CHIPS BAR */}
             {activeFilterCount > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-6 animate-fade-in">
-                <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
-                {Object.keys(filters).map(key => {
-                  const filterKey = key as keyof typeof filters;
-                  const val = filters[filterKey];
-                  if (val === 'All') return null;
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-3.5 bg-blue-50/40 rounded-2xl border border-blue-100/80 animate-fade-in">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
+                  {Object.keys(filters).map(key => {
+                    const filterKey = key as keyof typeof filters;
+                    const val = filters[filterKey];
+                    if (val === 'All') return null;
 
-                  return (
-                    <span 
-                      key={key} 
-                      className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
-                    >
-                      <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
-                      <span className="font-extrabold">{val}</span>
-                      <button 
-                        onClick={() => {
-                          setFilters(prev => ({ ...prev, [filterKey]: 'All' }));
-                        }}
-                        className="hover:bg-blue-200/60 rounded-full p-0.5 transition-colors cursor-pointer"
+                    return (
+                      <span 
+                        key={key} 
+                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
                       >
-                        <X size={12} />
-                      </button>
-                    </span>
-                  );
-                })}
+                        <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
+                        <span className="font-extrabold">{val}</span>
+                        <button 
+                          onClick={() => setFilters(prev => ({ ...prev, [filterKey]: 'All' }))}
+                          className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
+                        >
+                          <X size={12} />
+                        </button>
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <button
+                  onClick={handleClearFilters}
+                  className="flex h-[32px] items-center gap-1.5 px-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-[11.5px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer shadow-2xs"
+                >
+                  <RotateCcw size={13} />
+                  <span>Clear All Filters</span>
+                </button>
               </div>
             )}
 

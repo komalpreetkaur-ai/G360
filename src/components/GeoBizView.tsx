@@ -42,7 +42,10 @@ import {
   Smartphone,
   Plus,
   ArrowLeft,
-  Send
+  Send,
+  Edit3,
+  Trash2,
+  ExternalLink
 } from 'lucide-react';
 
 interface FolderItem {
@@ -305,6 +308,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // SETUP CTA DROPDOWN & MODALS STATE
   const [showSetupDropdown, setShowSetupDropdown] = useState(false);
+  const [showMoreStatusDropdown, setShowMoreStatusDropdown] = useState(false);
   const [showSingleBusinessModal, setShowSingleBusinessModal] = useState(false);
   const [showBulkImportModal, setShowBulkImportModal] = useState(false);
 
@@ -987,12 +991,82 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   )}
                 </div>
 
-                <button
-                  onClick={() => showToast('More status options menu.')}
-                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                >
-                  <MoreVertical size={16} />
-                </button>
+                {/* MORE OPTIONS 3-DOTS DROPDOWN MATCHING SCREENSHOT */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreStatusDropdown(!showMoreStatusDropdown)}
+                    className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer select-none"
+                    title="More Options"
+                  >
+                    <MoreVertical size={16} />
+                  </button>
+
+                  {showMoreStatusDropdown && (
+                    <>
+                      {/* Invisible backdrop to close on outside click */}
+                      <div className="fixed inset-0 z-30" onClick={() => setShowMoreStatusDropdown(false)} />
+
+                      {/* Dropdown Card matching screenshot options */}
+                      <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-slate-200/90 shadow-2xl rounded-2xl py-1.5 z-40 animate-fade-in flex flex-col text-slate-800 text-[13.5px] font-bold">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowMoreStatusDropdown(false);
+                            showToast(`Bulk edit initiated for ${selectedStatusRows.length || 'all'} locations.`);
+                          }}
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                        >
+                          <Edit3 size={15} className="text-slate-400 shrink-0" />
+                          <span>Bulk Edit</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowMoreStatusDropdown(false);
+                            showToast('Downloaded status report dataset (CSV).');
+                          }}
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                        >
+                          <Download size={15} className="text-slate-400 shrink-0" />
+                          <span>Download</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={selectedStatusRows.length === 0}
+                          onClick={() => {
+                            if (selectedStatusRows.length === 0) return;
+                            setShowMoreStatusDropdown(false);
+                            showToast(`Deleted ${selectedStatusRows.length} selected locations.`);
+                            setSelectedStatusRows([]);
+                          }}
+                          className={`flex items-center gap-3 px-4 py-2.5 text-left transition-colors ${
+                            selectedStatusRows.length > 0
+                              ? 'text-rose-600 hover:bg-rose-50 cursor-pointer font-bold'
+                              : 'text-slate-300 cursor-not-allowed font-medium'
+                          }`}
+                        >
+                          <Trash2 size={15} className={selectedStatusRows.length > 0 ? 'text-rose-500 shrink-0' : 'text-slate-300 shrink-0'} />
+                          <span>Delete</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowMoreStatusDropdown(false);
+                            showToast('Opening advanced status view...');
+                          }}
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF] border-t border-slate-100"
+                        >
+                          <ExternalLink size={15} className="text-slate-400 shrink-0" />
+                          <span>Open Up...</span>
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 

@@ -303,6 +303,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [statusSearch, setStatusSearch] = useState('');
   const [selectedStatusRows, setSelectedStatusRows] = useState<string[]>([]);
 
+  // SETUP CTA DROPDOWN & MODALS STATE
+  const [showSetupDropdown, setShowSetupDropdown] = useState(false);
+  const [showSingleBusinessModal, setShowSingleBusinessModal] = useState(false);
+  const [showBulkImportModal, setShowBulkImportModal] = useState(false);
+
+  // Single Business Form Inputs
+  const [singleBusinessName, setSingleBusinessName] = useState('');
+  const [singleStoreCode, setSingleStoreCode] = useState('');
+  const [singleCategory, setSingleCategory] = useState('Motorcycle Dealer');
+  const [singlePhone, setSinglePhone] = useState('');
+  const [singleAddress, setSingleAddress] = useState('');
+
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
   const [reportModalType, setReportModalType] = useState<string>('Custom');
@@ -929,14 +941,51 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <Filter size={15} />
                 </button>
 
-                <button
-                  onClick={() => showToast('Opening GMB Location Setup wizard...')}
-                  className="flex h-[38px] items-center gap-2 rounded-xl bg-[#1867FF] px-4 text-[12px] font-extrabold uppercase text-white hover:bg-[#0E57E8] active:scale-95 transition-all shadow-sm cursor-pointer"
-                >
-                  <RotateCw size={14} />
-                  <span>SETUP</span>
-                  <ChevronDown size={14} />
-                </button>
+                {/* SETUP CTA WITH DROPDOWN OPTIONS MATCHING SCREENSHOT */}
+                <div className="relative">
+                  <button
+                    onClick={() => setShowSetupDropdown(!showSetupDropdown)}
+                    className="flex h-[38px] items-center gap-2 rounded-xl bg-[#1867FF] px-4 text-[12px] font-extrabold uppercase text-white hover:bg-[#0E57E8] active:scale-95 transition-all shadow-sm cursor-pointer select-none"
+                  >
+                    <RotateCw size={14} />
+                    <span>SETUP</span>
+                    <ChevronDown size={14} className={`transition-transform duration-200 ${showSetupDropdown ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {showSetupDropdown && (
+                    <>
+                      {/* Invisible backdrop to close on outside click */}
+                      <div className="fixed inset-0 z-30" onClick={() => setShowSetupDropdown(false)} />
+
+                      {/* Dropdown Card */}
+                      <div className="absolute right-0 top-full mt-2 w-64 bg-white border border-slate-200/90 shadow-2xl rounded-2xl py-2 z-40 animate-fade-in flex flex-col text-slate-800 text-[13.5px] font-bold">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowSetupDropdown(false);
+                            setShowSingleBusinessModal(true);
+                          }}
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                        >
+                          <Building2 size={16} className="text-slate-400 shrink-0" />
+                          <span>Add a single business</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowSetupDropdown(false);
+                            setShowBulkImportModal(true);
+                          }}
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF] border-t border-slate-100"
+                        >
+                          <Upload size={16} className="text-slate-400 shrink-0" />
+                          <span>Bulk Import (max. 50)</span>
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
 
                 <button
                   onClick={() => showToast('More status options menu.')}
@@ -1904,6 +1953,188 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               >
                 Apply Changes
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ADD SINGLE BUSINESS MODAL */}
+      {showSingleBusinessModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                  <Building2 size={16} />
+                </div>
+                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Add a Single Business</h3>
+              </div>
+              <button 
+                onClick={() => setShowSingleBusinessModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form 
+              onSubmit={(e) => {
+                e.preventDefault();
+                showToast(`Business "${singleBusinessName || 'New Location'}" created successfully.`);
+                setShowSingleBusinessModal(false);
+                setSingleBusinessName('');
+                setSingleStoreCode('');
+                setSingleAddress('');
+              }}
+              className="p-6 flex flex-col gap-4 overflow-y-auto custom-scrollbar text-[12.5px]"
+            >
+              <div>
+                <label className="block font-black text-slate-800 mb-1">Business Name <span className="text-rose-500">*</span></label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Triumph Whitefield Showroom"
+                  value={singleBusinessName}
+                  onChange={(e) => setSingleBusinessName(e.target.value)}
+                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-black text-slate-800 mb-1">Store Code <span className="text-rose-500">*</span></label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. 14399"
+                    value={singleStoreCode}
+                    onChange={(e) => setSingleStoreCode(e.target.value)}
+                    className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
+                  />
+                </div>
+                <div>
+                  <label className="block font-black text-slate-800 mb-1">Primary Category</label>
+                  <select
+                    value={singleCategory}
+                    onChange={(e) => setSingleCategory(e.target.value)}
+                    className="w-full h-[38px] px-3 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none cursor-pointer"
+                  >
+                    <option value="Motorcycle Dealer">Motorcycle Dealer</option>
+                    <option value="Auto Repair Shop">Auto Repair Shop</option>
+                    <option value="EV Charging Station">EV Charging Station</option>
+                    <option value="Experience Center">Experience Center</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-black text-slate-800 mb-1">Phone Number</label>
+                <input
+                  type="text"
+                  placeholder="+91 98765 43210"
+                  value={singlePhone}
+                  onChange={(e) => setSinglePhone(e.target.value)}
+                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
+                />
+              </div>
+
+              <div>
+                <label className="block font-black text-slate-800 mb-1">Store Address</label>
+                <textarea
+                  rows={2}
+                  placeholder="Enter full physical location address..."
+                  value={singleAddress}
+                  onChange={(e) => setSingleAddress(e.target.value)}
+                  className="w-full p-3 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400 custom-scrollbar"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSingleBusinessModal(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-[#1867FF] text-white font-extrabold hover:bg-[#0E57E8] transition-colors cursor-pointer shadow-sm"
+                >
+                  Save Business
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* BULK IMPORT MODAL (MAX 50) */}
+      {showBulkImportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-md overflow-hidden flex flex-col">
+            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                  <Upload size={16} />
+                </div>
+                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Bulk Import (max. 50)</h3>
+              </div>
+              <button 
+                onClick={() => setShowBulkImportModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-6 flex flex-col gap-4 text-[12.5px]">
+              <p className="text-slate-600 font-medium leading-relaxed">
+                Upload a `.csv` or `.xlsx` spreadsheet containing up to <strong>50 store locations</strong> at a time.
+              </p>
+
+              {/* Drag and drop box */}
+              <div 
+                onClick={() => showToast('File picker opened. Select CSV/XLSX file.')}
+                className="border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 hover:bg-blue-50 transition-all rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer group"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                  <Upload size={22} />
+                </div>
+                <span className="font-extrabold text-slate-900 text-[13px]">Click to upload or drag & drop</span>
+                <span className="text-[11px] text-slate-500 font-semibold mt-1">CSV, XLSX (max 50 locations per file)</span>
+              </div>
+
+              <div className="flex items-center justify-between text-[11.5px] font-bold text-blue-600 pt-1">
+                <button 
+                  onClick={() => showToast('Downloaded GMB_Bulk_Import_Template.csv')}
+                  className="hover:underline cursor-pointer flex items-center gap-1"
+                >
+                  <Download size={13} />
+                  <span>Download Sample CSV Template</span>
+                </button>
+                <span className="text-slate-400 font-normal">Max. 50 rows</span>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowBulkImportModal(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    showToast('Bulk import of 50 location stores completed.');
+                    setShowBulkImportModal(false);
+                  }}
+                  className="px-5 py-2 rounded-xl bg-[#1867FF] text-white font-extrabold hover:bg-[#0E57E8] transition-colors cursor-pointer shadow-sm"
+                >
+                  Upload & Process
+                </button>
+              </div>
             </div>
           </div>
         </div>

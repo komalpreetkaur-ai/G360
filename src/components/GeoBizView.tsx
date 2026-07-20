@@ -929,7 +929,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 <button
                   onClick={() => showToast('Opening GMB Location Setup wizard...')}
-                  className="flex h-[38px] items-center gap-2 rounded-xl bg-blue-600 px-4 text-[12px] font-extrabold uppercase text-white hover:bg-blue-700 active:scale-95 transition-all shadow-sm cursor-pointer"
+                  className="flex h-[38px] items-center gap-2 rounded-xl bg-[#1867FF] px-4 text-[12px] font-extrabold uppercase text-white hover:bg-[#0E57E8] active:scale-95 transition-all shadow-sm cursor-pointer"
                 >
                   <RotateCw size={14} />
                   <span>SETUP</span>

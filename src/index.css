@@ -17,11 +17,11 @@
   --color-text-secondary: #4A4A4A;
   --color-text-tertiary: #9E9E9E;
 
-  /* Primary — brand blue */
-  --color-primary: #1976D2;
-  --color-primary-dark: #1565C0;
-  --color-primary-light: #1A8CFF;
-  --color-primary-container: #E3F0FC;
+  /* Primary — brand product blue */
+  --color-primary: #1867FF;
+  --color-primary-dark: #0E57E8;
+  --color-primary-light: #3B82F6;
+  --color-primary-container: #EFF6FF;
   --color-on-primary: #FFFFFF;
 
   /* Status — success */

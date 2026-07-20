@@ -169,12 +169,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     parentDealer: 'All',
     serviceType: 'All'
   });
-
-  // Filter Drawer State & Accordion state
-  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
-  const [tempFilters, setTempFilters] = useState(filters);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [drawerOpenAcc, setDrawerOpenAcc] = useState<string | null>(null);
 
   // Filter option definitions matching your shared panel
   const filterOptions = {
@@ -209,14 +204,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       serviceType: 'All'
     };
     setFilters(cleared);
-    setTempFilters(cleared);
     showToast('Reset all quick filters.');
-  };
-
-  const handleApplyDrawerFilters = () => {
-    setFilters(tempFilters);
-    setShowFilterDrawer(false);
-    showToast('Applied filters to dashboard.');
   };
 
   // Hover state for line chart tooltip
@@ -692,7 +680,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 key={opt}
                                 onClick={() => {
                                   setFilters(prev => ({ ...prev, [filterKey]: opt }));
-                                  setTempFilters(prev => ({ ...prev, [filterKey]: opt }));
                                   setOpenDropdown(null);
                                   showToast(`Filtered by ${label}: ${opt}`);
                                 }}
@@ -711,36 +698,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   );
                 })}
               </div>
-
-              <div className="flex items-center gap-2">
-                {/* Clear Filters Button */}
-                {activeFilterCount > 0 && (
-                  <button
-                    onClick={handleClearFilters}
-                    className="flex h-[36px] items-center gap-1.5 px-3 rounded-xl border border-rose-200 bg-rose-50/50 text-rose-600 text-[12px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer"
-                  >
-                    <RotateCcw size={13} />
-                    <span>Clear</span>
-                  </button>
-                )}
-
-                {/* Open Slide-Over Filter Panel Drawer (Matches your image!) */}
+              {activeFilterCount > 0 && (
                 <button
-                  onClick={() => {
-                    setTempFilters(filters);
-                    setShowFilterDrawer(true);
-                  }}
-                  className="flex h-[36px] items-center gap-2 px-3.5 rounded-xl bg-blue-600 text-white text-[12.5px] font-extrabold shadow-sm hover:bg-blue-700 transition-all cursor-pointer"
+                  onClick={handleClearFilters}
+                  className="flex h-[36px] items-center gap-1.5 px-3 rounded-xl border border-rose-200 bg-rose-50/50 text-rose-600 text-[12px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer"
                 >
-                  <Filter size={14} />
-                  <span>All Filters</span>
-                  {activeFilterCount > 0 && (
-                    <span className="w-5 h-5 rounded-full bg-white text-blue-700 text-[11px] font-black flex items-center justify-center">
-                      {activeFilterCount}
-                    </span>
-                  )}
+                  <RotateCcw size={13} />
+                  <span>Clear All</span>
                 </button>
-              </div>
+              )}
             </div>
 
             {/* ACTIVE FILTER CHIPS BAR */}
@@ -762,7 +728,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <button 
                         onClick={() => {
                           setFilters(prev => ({ ...prev, [filterKey]: 'All' }));
-                          setTempFilters(prev => ({ ...prev, [filterKey]: 'All' }));
                         }}
                         className="hover:bg-blue-200/60 rounded-full p-0.5 transition-colors cursor-pointer"
                       >
@@ -1006,16 +971,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     />
                   </div>
 
-                  <button 
-                    onClick={() => {
-                      setTempFilters(filters);
-                      setShowFilterDrawer(true);
-                    }}
-                    className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                    title="Filter Table"
-                  >
-                    <Filter size={15} />
-                  </button>
+
 
                   <button 
                     onClick={() => showToast('Exporting store directory CSV...')}
@@ -1141,102 +1097,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
       </div>
 
-      {/* 🖼️ SLIDE-OVER FILTER DRAWER MATCHING YOUR SHARED IMAGE EXACTLY */}
-      {showFilterDrawer && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-fade-in">
-          {/* Backdrop click dismiss */}
-          <div className="fixed inset-0 -z-10" onClick={() => setShowFilterDrawer(false)} />
-          
-          <div className="w-full max-w-[420px] bg-white h-full shadow-2xl flex flex-col justify-between animate-slide-left border-l border-border-default select-none">
-            
-            {/* Drawer Header */}
-            <div className="p-5 border-b border-border-default/80 flex items-center justify-between bg-white">
-              <h2 className="text-[16px] font-black text-slate-900 uppercase tracking-wide">FILTERS</h2>
-              <button 
-                onClick={() => setShowFilterDrawer(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary cursor-pointer transition-colors"
-              >
-                <X size={18} />
-              </button>
-            </div>
 
-            {/* Filter Rows (Matching image format) */}
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-4 flex flex-col gap-3">
-              {Object.keys(filterOptions).map((key) => {
-                const filterKey = key as keyof typeof filterOptions;
-                const label = filterLabels[filterKey];
-                const selectedVal = tempFilters[filterKey];
-                const isAccOpen = drawerOpenAcc === filterKey;
-
-                return (
-                  <div key={filterKey} className="border border-border-default/80 rounded-2xl overflow-hidden bg-white shadow-xs">
-                    <button
-                      onClick={() => setDrawerOpenAcc(isAccOpen ? null : filterKey)}
-                      className="w-full p-4 flex items-center justify-between hover:bg-slate-50/80 transition-colors cursor-pointer"
-                    >
-                      <span className="text-[13.5px] font-extrabold text-slate-800">{label}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-[12px] font-extrabold">
-                          {selectedVal}
-                        </span>
-                        <ChevronDown size={16} className={`text-slate-400 transition-transform ${isAccOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                      </div>
-                    </button>
-
-                    {/* Options list inside accordion */}
-                    {isAccOpen && (
-                      <div className="p-3 bg-slate-50/50 border-t border-border-default/60 flex flex-col gap-1 max-h-48 overflow-y-auto custom-scrollbar">
-                        {filterOptions[filterKey].map(opt => (
-                          <button
-                            key={opt}
-                            onClick={() => setTempFilters(prev => ({ ...prev, [filterKey]: opt }))}
-                            className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-xl transition-all flex items-center justify-between ${
-                              opt === selectedVal ? 'bg-blue-600 text-white font-black shadow-xs' : 'text-slate-700 hover:bg-white'
-                            }`}
-                          >
-                            <span>{opt}</span>
-                            {opt === selectedVal && <Check size={14} strokeWidth={3} />}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Sticky Drawer Footer Actions (Clear & Apply Buttons matching image) */}
-            <div className="p-4 border-t border-border-default/80 bg-white grid grid-cols-2 gap-3 shadow-lg">
-              <button
-                onClick={() => {
-                  const cleared = {
-                    channel: 'All',
-                    zone: 'All',
-                    region: 'All',
-                    city: 'All',
-                    parentDealer: 'All',
-                    serviceType: 'All'
-                  };
-                  setTempFilters(cleared);
-                  setFilters(cleared);
-                  showToast('Reset all filters');
-                }}
-                className="w-full py-3 rounded-2xl border-2 border-blue-500 text-blue-600 text-[13.5px] font-extrabold bg-white hover:bg-blue-50 transition-all cursor-pointer text-center"
-              >
-                Clear
-              </button>
-              
-              <button
-                onClick={handleApplyDrawerFilters}
-                className="w-full py-3 rounded-2xl bg-blue-600 text-white text-[13.5px] font-extrabold hover:bg-blue-700 active:scale-98 transition-all shadow-md shadow-blue-500/20 cursor-pointer text-center"
-              >
-                Apply
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
 
       {/* CUSTOMIZE COLUMNS MODAL */}
       {showCustomizeModal && (

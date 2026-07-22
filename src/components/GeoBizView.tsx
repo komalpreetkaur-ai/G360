@@ -1432,17 +1432,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="flex gap-6 text-[13px] font-extrabold uppercase tracking-wider">
                 <button
                   type="button"
-                  onClick={() => setReviewsSubTab('REVIEW')}
-                  className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
-                    reviewsSubTab === 'REVIEW'
-                      ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-500 hover:text-slate-900'
-                  }`}
-                >
-                  Review
-                </button>
-                <button
-                  type="button"
                   onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'DASHBOARD_REVIEW'
@@ -1451,6 +1440,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   }`}
                 >
                   Dashboard Review
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReviewsSubTab('REVIEW')}
+                  className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                    reviewsSubTab === 'REVIEW'
+                      ? 'border-primary text-primary font-black'
+                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  Review Feed
                 </button>
               </div>
 
@@ -1585,182 +1585,56 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     </div>
 
-                    {/* Right Column: Collaborative Content */}
+                    {/* Right Column: Recent Multi-Location Feed */}
                     <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
-                      
-                      {/* Tab toggles exactly like premium Glocal design */}
                       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div className="flex gap-4">
-                          <button
-                            type="button"
-                            onClick={() => setCollaborativeTab('cards')}
-                            className={`pb-2.5 px-1 border-b-2 text-[13px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                              collaborativeTab === 'cards'
-                                ? 'border-primary text-primary'
-                                : 'border-transparent text-slate-400 hover:text-slate-700'
-                            }`}
-                          >
-                            GMB Locations Cards ({mockStatusRecords.length})
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setCollaborativeTab('feed')}
-                            className={`pb-2.5 px-1 border-b-2 text-[13px] font-black uppercase tracking-wider transition-all cursor-pointer ${
-                              collaborativeTab === 'feed'
-                                ? 'border-primary text-primary'
-                                : 'border-transparent text-slate-400 hover:text-slate-700'
-                            }`}
-                          >
-                            Recent Reviews Feed
-                          </button>
-                        </div>
-                        
-                        <span className="text-[11.5px] font-extrabold text-slate-400">
-                          {collaborativeTab === 'cards' ? 'Network Directory & Insights' : 'Showing recent reviews across all stores'}
-                        </span>
+                        <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">Recent Collaborative Feed</h2>
+                        <span className="text-[11.5px] font-extrabold text-slate-400">Showing recent reviews across all GMB locations</span>
                       </div>
 
-                      {collaborativeTab === 'cards' ? (
-                        /* GMB LOCATIONS CARDS GRID */
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4.5 animate-fade-in">
-                          {mockStatusRecords.map((store) => {
-                            // Assign mock review insights based on store code/name
-                            let rating = 4.5;
-                            let count = 340;
-                            let responseRate = 85;
-                            let unreplied = 51;
+                      <div className="flex flex-col gap-4">
+                        {[
+                          { id: 'c-1', author: 'Rahul Sharma', date: '2 hours ago', stars: 5.0, comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
+                          { id: 'c-2', author: 'Amit Patel', date: '1 day ago', stars: 4.0, comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
+                          { id: 'c-3', author: 'Vikram Singh', date: '3 days ago', stars: 5.0, comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' },
+                          { id: 'c-4', author: 'Rajesh Kumar', date: '4 days ago', stars: 3.0, comment: 'Decent showroom but response time for test rides can be improved.', location: 'KTM Central, Connaught Place' },
+                          { id: 'c-5', author: 'Sneha Patil', date: '5 days ago', stars: 5.0, comment: 'Very helpful staff. Got my Chetak delivered on the promised date without any hassle.', location: 'Bajaj Auto Point, Deccan' }
+                        ].map((rev) => {
+                          const initial = rev.author.charAt(0).toUpperCase();
+                          let avatarBg = 'bg-blue-100 text-blue-700';
+                          if (initial === 'V') avatarBg = 'bg-rose-100 text-rose-700';
+                          if (initial === 'A') avatarBg = 'bg-emerald-100 text-emerald-700';
 
-                            if (store.businessName.includes('Triumph Imphal')) {
-                              rating = 5.0;
-                              count = reviewsFeedList.length;
-                              unreplied = reviewsFeedList.filter(r => r.replies.length === 0).length;
-                              responseRate = count > 0 ? Math.round(((count - unreplied) / count) * 100) : 0;
-                            } else if (store.businessName.includes('KTM BANGAON')) {
-                              rating = 4.5; count = 980; responseRate = 82; unreplied = 176;
-                            } else if (store.businessName.includes('Triumph Nagaon')) {
-                              rating = 4.7; count = 245; responseRate = 90; unreplied = 25;
-                            } else if (store.businessName.includes('Sector 14')) {
-                              rating = 4.2; count = 1520; responseRate = 75; unreplied = 380;
-                            } else if (store.businessName.includes('Malpani')) {
-                              rating = 4.6; count = 412; responseRate = 95; unreplied = 21;
-                            } else if (store.businessName.includes('Sai Service')) {
-                              rating = 4.1; count = 2180; responseRate = 60; unreplied = 872;
-                            }
-
-                            return (
-                              <div key={store.id} className="border border-slate-100 rounded-2xl p-4.5 flex flex-col justify-between gap-4 hover:border-primary/35 hover:shadow-sm transition-all bg-white relative">
-                                <div className="flex flex-col gap-1">
-                                  <div className="flex items-start justify-between gap-2">
-                                    <h4 className="text-[13.5px] font-black text-slate-800 tracking-tight leading-snug">
-                                      {store.businessName}
-                                    </h4>
-                                    <span className="text-[10px] font-black text-slate-400 bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded shrink-0">
-                                      #{store.storeCode}
-                                    </span>
+                          return (
+                            <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3">
+                              <div className="flex items-start justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
+                                    {initial}
                                   </div>
-                                  <p className="text-[11.5px] text-slate-400 font-semibold line-clamp-1">
-                                    {store.address}
-                                  </p>
-                                </div>
-
-                                {/* Review Insights metrics inside the card */}
-                                <div className="grid grid-cols-2 gap-3 bg-slate-50/50 border border-slate-100/50 rounded-xl p-3 text-[11.5px] font-extrabold text-slate-500">
-                                  <div className="flex flex-col gap-0.5">
-                                    <span className="text-[10.5px] text-slate-400 uppercase tracking-wide">Rating</span>
-                                    <div className="flex items-center gap-1 mt-0.5">
-                                      <span className="text-[13px] font-black text-slate-800">{rating.toFixed(1)}</span>
-                                      <span className="text-amber-500">★</span>
-                                      <span className="text-[10.5px] text-slate-400 font-semibold">({count})</span>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex flex-col gap-0.5">
-                                    <span className="text-[10.5px] text-slate-400 uppercase tracking-wide">Unreplied</span>
-                                    <div className="flex items-center gap-1.5 mt-0.5">
-                                      <span className={`text-[13px] font-black ${unreplied > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
-                                        {unreplied}
-                                      </span>
-                                      <span className="text-[10px] font-bold bg-rose-50 text-rose-500 px-1 rounded">
-                                        Pending
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  <div className="col-span-2 flex flex-col gap-1 mt-0.5">
-                                    <div className="flex items-center justify-between text-[10px]">
-                                      <span className="text-slate-400 uppercase tracking-wide">Response Rate</span>
-                                      <span className="text-slate-700 font-black">{responseRate}%</span>
-                                    </div>
-                                    <div className="w-full h-1 bg-slate-200/60 rounded-full overflow-hidden">
-                                      <div 
-                                        className="h-full bg-primary rounded-full" 
-                                        style={{ width: `${responseRate}%` }} 
-                                      />
+                                  <div className="flex flex-col">
+                                    <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
+                                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-extrabold">
+                                      <span>{rev.date}</span>
+                                      <span>•</span>
+                                      <span className="text-slate-500">{rev.location}</span>
                                     </div>
                                   </div>
                                 </div>
 
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setReviewsSearchInput(`${store.businessName} - ${store.storeCode}`);
-                                    showToast(`Viewing reviews for ${store.businessName}`);
-                                  }}
-                                  className="w-full h-[32px] rounded-lg border border-primary/20 text-primary text-[12px] font-black hover:bg-primary/5 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-1"
-                                >
-                                  <span>View Reviews</span>
-                                  <span className="text-[10px]">➔</span>
-                                </button>
+                                <div className="flex items-center gap-1">
+                                  {Array.from({ length: 5 }).map((_, idx) => (
+                                    <Star key={idx} size={13} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? 'text-amber-400' : 'text-slate-200'} />
+                                  ))}
+                                </div>
                               </div>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        /* RECENT COLLABORATIVE FEED */
-                        <div className="flex flex-col gap-4">
-                          {[
-                            { id: 'c-1', author: 'Rahul Sharma', date: '2 hours ago', stars: 5.0, comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
-                            { id: 'c-2', author: 'Amit Patel', date: '1 day ago', stars: 4.0, comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
-                            { id: 'c-3', author: 'Vikram Singh', date: '3 days ago', stars: 5.0, comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' },
-                            { id: 'c-4', author: 'Rajesh Kumar', date: '4 days ago', stars: 3.0, comment: 'Decent showroom but response time for test rides can be improved.', location: 'KTM Central, Connaught Place' },
-                            { id: 'c-5', author: 'Sneha Patil', date: '5 days ago', stars: 5.0, comment: 'Very helpful staff. Got my Chetak delivered on the promised date without any hassle.', location: 'Bajaj Auto Point, Deccan' }
-                          ].map((rev) => {
-                            const initial = rev.author.charAt(0).toUpperCase();
-                            let avatarBg = 'bg-blue-100 text-blue-700';
-                            if (initial === 'V') avatarBg = 'bg-rose-100 text-rose-700';
-                            if (initial === 'A') avatarBg = 'bg-emerald-100 text-emerald-700';
-
-                            return (
-                              <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3">
-                                <div className="flex items-start justify-between gap-4">
-                                  <div className="flex items-center gap-3">
-                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
-                                      {initial}
-                                    </div>
-                                    <div className="flex flex-col">
-                                      <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
-                                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-extrabold">
-                                        <span>{rev.date}</span>
-                                        <span>•</span>
-                                        <span className="text-slate-500">{rev.location}</span>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-center gap-1">
-                                    {Array.from({ length: 5 }).map((_, idx) => (
-                                      <Star key={idx} size={13} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? 'text-amber-400' : 'text-slate-200'} />
-                                    ))}
-                                  </div>
-                                </div>
-                                <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
-                                  {rev.comment}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                              <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
+                                {rev.comment}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
 
                   </div>
@@ -2253,6 +2127,285 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <span>{reviewsMetricType}</span>
                       </span>
                     </div>
+                  </div>
+                </div>
+
+                {/* REDESIGNED GMB LOCATIONS CARDS DIRECTORY IN DASHBOARD VIEW */}
+                <div className="flex flex-col gap-6 mt-4 border-t border-slate-100 pt-6">
+                  <div className="text-[16px] font-black text-slate-800 tracking-tight">
+                    All GMB Locations Summary
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    {/* Left Column: Aggregated Metrics */}
+                    <div className="lg:col-span-4 flex flex-col gap-6">
+                      
+                      {/* Reviews Summary Card (Collaborative) */}
+                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex items-center justify-between gap-6">
+                        <div className="flex flex-col">
+                          <span className="text-[12px] font-extrabold text-slate-400 uppercase tracking-wider">Reviews</span>
+                          <span className="text-[40px] font-black text-[#1867FF] leading-none mt-1">212,190</span>
+                          <span className="text-[11px] font-bold text-slate-400 mt-1">Total Reviews</span>
+                        </div>
+                        
+                        <div className="flex-1 flex flex-col gap-3 font-bold text-[12px]">
+                          {/* Manual Reply */}
+                          <div className="flex flex-col gap-1">
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="text-slate-500">
+                                <span className="font-extrabold text-slate-800">152,776</span> Manual Reply
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                              <div className="h-full bg-primary rounded-full" style={{ width: '72%' }} />
+                            </div>
+                          </div>
+
+                          {/* Auto Reply */}
+                          <div className="flex flex-col gap-1">
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="text-slate-500">
+                                <span className="font-extrabold text-slate-800">38,194</span> Auto Reply
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: '18%' }} />
+                            </div>
+                          </div>
+
+                          {/* Un-replied */}
+                          <div className="flex flex-col gap-1">
+                            <div className="flex items-center justify-between text-[11px]">
+                              <span className="text-slate-500">
+                                <span className="font-extrabold text-slate-800">21,220</span> Un-replied
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                              <div className="h-full bg-[#1867FF] rounded-full" style={{ width: '10%' }} />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Ratings overview Card (Collaborative) */}
+                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+                        <div className="flex items-center gap-1.5 text-[14px] font-black text-slate-800">
+                          <span>Ratings overview</span>
+                          <HelpCircle size={14} className="text-slate-400" />
+                        </div>
+
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-[44px] font-black text-slate-800 leading-none">4.08</span>
+                          <span className="text-[12px] font-extrabold text-slate-400">based on 212,190 ratings</span>
+                        </div>
+
+                        <div className="flex items-center gap-1 text-amber-400 -mt-1.5">
+                          {[1, 2, 3, 4].map(s => <Star key={s} size={18} fill="currentColor" />)}
+                          <Star size={18} fill="currentColor" className="opacity-40" />
+                        </div>
+
+                        <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-bold">
+                          {[
+                            { label: 'Excellent', count: '152,776', pct: '72%' },
+                            { label: 'Very Good', count: '38,194', pct: '18%' },
+                            { label: 'Average', count: '10,609', pct: '5%' },
+                            { label: 'Poor', count: '6,365', pct: '3%' },
+                            { label: 'Terrible', count: '4,246', pct: '2%' }
+                          ].map((row) => (
+                            <div key={row.label} className="flex items-center justify-between gap-3">
+                              <span className="w-16 text-slate-400">{row.label}</span>
+                              <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div className="h-full bg-primary rounded-full" style={{ width: row.pct }} />
+                              </div>
+                              <span className="w-16 text-right text-slate-800 font-extrabold">{row.count}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                    </div>
+
+                    {/* Right Column: Collaborative Content */}
+                    <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
+                      
+                      {/* Tab toggles exactly like premium Glocal design */}
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div className="flex gap-4">
+                          <button
+                            type="button"
+                            onClick={() => setCollaborativeTab('cards')}
+                            className={`pb-2.5 px-1 border-b-2 text-[13px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                              collaborativeTab === 'cards'
+                                ? 'border-primary text-primary'
+                                : 'border-transparent text-slate-400 hover:text-slate-700'
+                            }`}
+                          >
+                            GMB Locations Cards ({mockStatusRecords.length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setCollaborativeTab('feed')}
+                            className={`pb-2.5 px-1 border-b-2 text-[13px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                              collaborativeTab === 'feed'
+                                ? 'border-primary text-primary'
+                                : 'border-transparent text-slate-400 hover:text-slate-700'
+                            }`}
+                          >
+                            Recent Reviews Feed
+                          </button>
+                        </div>
+                        
+                        <span className="text-[11.5px] font-extrabold text-slate-400">
+                          {collaborativeTab === 'cards' ? 'Network Directory & Insights' : 'Showing recent reviews across all GMB locations'}
+                        </span>
+                      </div>
+
+                      {collaborativeTab === 'cards' ? (
+                        /* GMB LOCATIONS CARDS GRID */
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4.5 animate-fade-in">
+                          {mockStatusRecords.map((store) => {
+                            // Assign mock review insights based on store code/name
+                            let rating = 4.5;
+                            let count = 340;
+                            let responseRate = 85;
+                            let unreplied = 51;
+
+                            if (store.businessName.includes('Triumph Imphal')) {
+                              rating = 5.0;
+                              count = reviewsFeedList.length;
+                              unreplied = reviewsFeedList.filter(r => r.replies.length === 0).length;
+                              responseRate = count > 0 ? Math.round(((count - unreplied) / count) * 100) : 0;
+                            } else if (store.businessName.includes('KTM BANGAON')) {
+                              rating = 4.5; count = 980; responseRate = 82; unreplied = 176;
+                            } else if (store.businessName.includes('Triumph Nagaon')) {
+                              rating = 4.7; count = 245; responseRate = 90; unreplied = 25;
+                            } else if (store.businessName.includes('Sector 14')) {
+                              rating = 4.2; count = 1520; responseRate = 75; unreplied = 380;
+                            } else if (store.businessName.includes('Malpani')) {
+                              rating = 4.6; count = 412; responseRate = 95; unreplied = 21;
+                            } else if (store.businessName.includes('Sai Service')) {
+                              rating = 4.1; count = 2180; responseRate = 60; unreplied = 872;
+                            }
+
+                            return (
+                              <div key={store.id} className="border border-slate-100 rounded-2xl p-4.5 flex flex-col justify-between gap-4 hover:border-primary/35 hover:shadow-sm transition-all bg-white relative">
+                                <div className="flex flex-col gap-1">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <h4 className="text-[13.5px] font-black text-slate-800 tracking-tight leading-snug">
+                                      {store.businessName}
+                                    </h4>
+                                    <span className="text-[10px] font-black text-slate-400 bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded shrink-0">
+                                      #{store.storeCode}
+                                    </span>
+                                  </div>
+                                  <p className="text-[11.5px] text-slate-400 font-semibold line-clamp-1">
+                                    {store.address}
+                                  </p>
+                                </div>
+
+                                {/* Review Insights metrics inside the card */}
+                                <div className="grid grid-cols-2 gap-3 bg-slate-50/50 border border-slate-100/50 rounded-xl p-3 text-[11.5px] font-extrabold text-slate-500">
+                                  <div className="flex flex-col gap-0.5">
+                                    <span className="text-[10.5px] text-slate-400 uppercase tracking-wide">Rating</span>
+                                    <div className="flex items-center gap-1 mt-0.5">
+                                      <span className="text-[13px] font-black text-slate-800">{rating.toFixed(1)}</span>
+                                      <span className="text-amber-500">★</span>
+                                      <span className="text-[10.5px] text-slate-400 font-semibold">({count})</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex flex-col gap-0.5">
+                                    <span className="text-[10.5px] text-slate-400 uppercase tracking-wide">Unreplied</span>
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                      <span className={`text-[13px] font-black ${unreplied > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                                        {unreplied}
+                                      </span>
+                                      <span className="text-[10px] font-bold bg-rose-50 text-rose-500 px-1 rounded">
+                                        Pending
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <div className="col-span-2 flex flex-col gap-1 mt-0.5">
+                                    <div className="flex items-center justify-between text-[10px]">
+                                      <span className="text-slate-400 uppercase tracking-wide">Response Rate</span>
+                                      <span className="text-slate-700 font-black">{responseRate}%</span>
+                                    </div>
+                                    <div className="w-full h-1 bg-slate-200/60 rounded-full overflow-hidden">
+                                      <div 
+                                        className="h-full bg-primary rounded-full" 
+                                        style={{ width: `${responseRate}%` }} 
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setReviewsSearchInput(`${store.businessName} - ${store.storeCode}`);
+                                    setReviewsSubTab('REVIEW');
+                                    showToast(`Viewing reviews for ${store.businessName}`);
+                                  }}
+                                  className="w-full h-[32px] rounded-lg border border-primary/20 text-primary text-[12px] font-black hover:bg-primary/5 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-1"
+                                >
+                                  <span>View Reviews</span>
+                                  <span className="text-[10px]">➔</span>
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        /* RECENT COLLABORATIVE FEED */
+                        <div className="flex flex-col gap-4">
+                          {[
+                            { id: 'c-1', author: 'Rahul Sharma', date: '2 hours ago', stars: 5.0, comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
+                            { id: 'c-2', author: 'Amit Patel', date: '1 day ago', stars: 4.0, comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
+                            { id: 'c-3', author: 'Vikram Singh', date: '3 days ago', stars: 5.0, comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' },
+                            { id: 'c-4', author: 'Rajesh Kumar', date: '4 days ago', stars: 3.0, comment: 'Decent showroom but response time for test rides can be improved.', location: 'KTM Central, Connaught Place' },
+                            { id: 'c-5', text: 'Sneha Patil', date: '5 days ago', stars: 5.0, comment: 'Very helpful staff. Got my Chetak delivered on the promised date without any hassle.', location: 'Bajaj Auto Point, Deccan' }
+                          ].map((rev) => {
+                            const author = rev.author || 'Anonymous';
+                            const initial = author.charAt(0).toUpperCase();
+                            let avatarBg = 'bg-blue-100 text-blue-700';
+                            if (initial === 'V') avatarBg = 'bg-rose-100 text-rose-700';
+                            if (initial === 'A') avatarBg = 'bg-emerald-100 text-emerald-700';
+
+                            return (
+                              <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3">
+                                <div className="flex items-start justify-between gap-4">
+                                  <div className="flex items-center gap-3">
+                                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
+                                      {initial}
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <span className="text-[13px] font-black text-slate-800">{author}</span>
+                                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-extrabold">
+                                        <span>{rev.date}</span>
+                                        <span>•</span>
+                                        <span className="text-slate-500">{rev.location}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex items-center gap-1">
+                                    {Array.from({ length: 5 }).map((_, idx) => (
+                                      <Star key={idx} size={13} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? 'text-amber-400' : 'text-slate-200'} />
+                                    ))}
+                                  </div>
+                                </div>
+                                <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
+                                  {rev.comment}
+                                </p>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
                   </div>
                 </div>
               </div>

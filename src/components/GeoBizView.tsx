@@ -325,6 +325,28 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [reviewsMetricType, setReviewsMetricType] = useState<'Average Rating' | 'Review Count'>('Average Rating');
   const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
   const [showReviewsDatePicker, setShowReviewsDatePicker] = useState(false);
+  const [reviewsSearchInput, setReviewsSearchInput] = useState('Triumph Imphal - 14390');
+  const [autoResponderActive, setAutoResponderActive] = useState(false);
+  const [reviewsSortBy, setReviewsSortBy] = useState('Latest');
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [replyTarget, setReplyTarget] = useState<string | null>(null);
+  const [replyText, setReplyText] = useState('');
+
+  // REVIEWS FEED MOCK DATA LIST
+  const [reviewsFeedList, setReviewsFeedList] = useState([
+    { id: 'tr-1', author: 'joy salam', date: 'Wed, Jul 01, 2026, 6:25 PM', stars: 5.0, comment: 'Well trained and friendly staffs.', replies: [] as string[] },
+    { id: 'tr-2', author: 'Roshan Naoroi', date: 'Fri, Jun 05, 2026, 3:38 PM', stars: 5.0, comment: 'Wow Triumph', replies: [] as string[] },
+    { id: 'tr-3', author: 'Ingudam Badal Singh', date: 'Fri, Jun 05, 2026, 3:37 PM', stars: 5.0, comment: 'Quality top-notch', replies: [] as string[] },
+    { id: 'tr-4', author: 'Raphael HEIGRUJAM', date: 'Fri, Jun 05, 2026, 3:36 PM', stars: 5.0, comment: 'Well maintained, clean, and customer friendly. The staff are professional, helpful, and explain all the vehicle and finance options clearly.', replies: [] as string[] },
+    { id: 'tr-5', author: 'Nanao Singh', date: 'Thu, Jun 04, 2026, 12:45 PM', stars: 5.0, comment: 'Amazing service and great team.', replies: [] as string[] },
+    { id: 'tr-6', author: 'Thoi Devi', date: 'Wed, Jun 03, 2026, 10:15 AM', stars: 5.0, comment: 'Very satisfied with the bike purchase.', replies: [] as string[] },
+    { id: 'tr-7', author: 'Biren Luwang', date: 'Mon, Jun 01, 2026, 2:30 PM', stars: 5.0, comment: 'Best Triumph dealer in the region.', replies: [] as string[] },
+    { id: 'tr-8', author: 'Sana Sharma', date: 'Fri, May 29, 2026, 4:20 PM', stars: 5.0, comment: 'Clean workshop and highly trained technicians.', replies: [] as string[] },
+    { id: 'tr-9', author: 'Ramesh Singh', date: 'Thu, May 28, 2026, 9:10 AM', stars: 5.0, comment: 'Awesome staff response and showroom environment.', replies: [] as string[] },
+    { id: 'tr-10', author: 'Pooja Devi', date: 'Tue, May 26, 2026, 1:15 PM', stars: 5.0, comment: 'Had a smooth finance processing experience.', replies: [] as string[] },
+    { id: 'tr-11', author: 'Sanjoy Meitei', date: 'Sun, May 24, 2026, 11:00 AM', stars: 5.0, comment: 'Highly cooperative and knowledgeable sales executives.', replies: [] as string[] },
+    { id: 'tr-12', author: 'Yaiphaba Luwang', date: 'Sat, May 23, 2026, 5:40 PM', stars: 5.0, comment: 'Great experience from test ride to delivery!', replies: [] as string[] }
+  ]);
 
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
@@ -1324,7 +1346,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-[22px] font-black text-text-primary tracking-tight">Reviews</h1>
-                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Manage customer feedback, ratings, and review analytics dashboards.</p>
+              </div>
+
+              {/* Search bar inside header matching product screenshot */}
+              <div className="relative w-80 max-w-full">
+                <input
+                  type="text"
+                  value={reviewsSearchInput}
+                  onChange={(e) => setReviewsSearchInput(e.target.value)}
+                  placeholder="Search location (e.g. Triumph Imphal - 14390)"
+                  className="w-full h-[40px] pl-3 pr-8 rounded-xl border border-slate-300 bg-white text-[13px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-xs"
+                />
+                {reviewsSearchInput && (
+                  <button
+                    type="button"
+                    onClick={() => setReviewsSearchInput('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-extrabold cursor-pointer text-[12px]"
+                  >
+                    ✖
+                  </button>
+                )}
               </div>
 
               <div className="flex items-center gap-3">
@@ -1367,103 +1408,342 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 <button
                   type="button"
-                  onClick={() => showToast('Downloading Reviews Report...')}
+                  onClick={() => showToast('Initiated reviews dataset export.')}
                   className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
                 >
                   <Download size={15} />
-                  <span>DOWNLOAD REPORT</span>
+                  <span>EXPORTS</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => showToast('Opening historical reviews download queue...')}
+                  className="flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
+                >
+                  <Clock size={14} className="text-slate-400" />
+                  <span>HISTORICAL DOWNLOAD</span>
                 </button>
               </div>
             </div>
 
-            {/* Sub-tab selection bar exactly like the screenshot */}
-            <div className="flex border-b border-slate-200/80 gap-6 text-[13px] font-extrabold uppercase tracking-wider -mt-2">
-              <button
-                type="button"
-                onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
-                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
-                  reviewsSubTab === 'DASHBOARD_REVIEW'
-                    ? 'border-primary text-primary font-black'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                Dashboard Review
-              </button>
-              <button
-                type="button"
-                onClick={() => setReviewsSubTab('REVIEW')}
-                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
-                  reviewsSubTab === 'REVIEW'
-                    ? 'border-primary text-primary font-black'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                Review
-              </button>
-            </div>
+            {/* Sub-tab selection bar exactly like the screenshot with action triggers */}
+            <div className="flex flex-wrap items-center justify-between border-b border-slate-200/80 gap-4 -mt-2">
+              <div className="flex gap-6 text-[13px] font-extrabold uppercase tracking-wider">
+                <button
+                  type="button"
+                  onClick={() => setReviewsSubTab('REVIEW')}
+                  className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                    reviewsSubTab === 'REVIEW'
+                      ? 'border-primary text-primary font-black'
+                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  Review
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
+                  className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                    reviewsSubTab === 'DASHBOARD_REVIEW'
+                      ? 'border-primary text-primary font-black'
+                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  Dashboard Review
+                </button>
+              </div>
 
+              {/* Action buttons on the right side of the sub-tabs bar */}
+              <div className="flex items-center gap-2.5 pb-2.5 lg:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setShowQrModal(true)}
+                  className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                >
+                  <span>GENERATE QR CODE</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    showToast('Fetched latest Google Business Profile reviews successfully!');
+                  }}
+                  className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                >
+                  <span>FETCH LATEST REVIEWS</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAutoResponderActive(!autoResponderActive)}
+                  className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-black transition-all cursor-pointer ${
+                    autoResponderActive
+                      ? 'bg-blue-50 border-blue-300 text-blue-700'
+                      : 'bg-white border-slate-200 text-blue-600 hover:bg-slate-50'
+                  }`}
+                >
+                  <span>{autoResponderActive ? 'AUTO RESPONDER ACTIVE' : 'AUTO RESPONDER INACTIVE'}</span>
+                </button>
+              </div>
+            </div>
             {/* TAB CONTENT: REVIEW */}
             {reviewsSubTab === 'REVIEW' && (
               <div className="flex flex-col gap-6 animate-fade-in">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div className="lg:col-span-4 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center items-center text-center">
-                    <h2 className="text-[48px] font-black text-text-primary leading-none">4.08</h2>
-                    <div className="flex items-center gap-1 text-amber-400 my-2">
-                      {[1,2,3,4].map(s => <Star key={s} size={20} fill="currentColor" />)}
-                      <Star size={20} fill="currentColor" className="opacity-50" />
-                    </div>
-                    <p className="text-[12px] text-text-tertiary font-bold">Based on 212,190 Google Reviews</p>
-                  </div>
-
-                  <div className="lg:col-span-8 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center gap-2">
-                    {[
-                      { star: 5, pct: '72%', count: '152,776' },
-                      { star: 4, pct: '18%', count: '38,194' },
-                      { star: 3, pct: '5%', count: '10,609' },
-                      { star: 2, pct: '3%', count: '6,365' },
-                      { star: 1, pct: '2%', count: '4,246' },
-                    ].map(r => (
-                      <div key={r.star} className="flex items-center gap-3 text-[12px] font-bold">
-                        <span className="w-12 text-text-secondary">{r.star} Stars</span>
-                        <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
-                          <div className="h-full bg-amber-400 rounded-full" style={{ width: r.pct }} />
-                        </div>
-                        <span className="w-16 text-right text-text-primary">{r.pct}</span>
-                      </div>
-                    ))}
-                  </div>
+                {/* Triumph Imphal Header Subtitle */}
+                <div className="text-[16px] font-black text-slate-800 tracking-tight -mb-2">
+                  {reviewsSearchInput || 'All GMB Locations'}
                 </div>
 
-                {/* Place a beautiful list of mock reviews for the 'REVIEW' sub-tab */}
-                <div className="bg-white rounded-[24px] border border-border-default/80 p-6 flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-[15px] font-extrabold text-text-primary">Recent Reviews Feed</h2>
-                    <span className="text-[12px] text-text-tertiary font-semibold">AI Auto-Reply active</span>
-                  </div>
-
-                  <div className="divide-y divide-slate-100 flex flex-col">
-                    {[
-                      { author: 'Rahul Sharma', rating: 5, date: '2 hours ago', comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
-                      { author: 'Amit Patel', rating: 4, date: '1 day ago', comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
-                      { author: 'Vikram Singh', rating: 5, date: '3 days ago', comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' }
-                    ].map((rev, i) => (
-                      <div key={i} className={`py-4 ${i === 0 ? 'pt-0' : ''} flex flex-col gap-1.5`}>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
-                            <span className="text-[11px] text-slate-400 font-bold">•</span>
-                            <span className="text-[11px] text-slate-500 font-bold">{rev.location}</span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  
+                  {/* Left Column: Summary Metrics & Ratings Overview */}
+                  <div className="lg:col-span-4 flex flex-col gap-6">
+                    
+                    {/* Reviews Summary Card */}
+                    <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex items-center justify-between gap-6">
+                      <div className="flex flex-col">
+                        <span className="text-[12px] font-extrabold text-slate-400 uppercase tracking-wider">Reviews</span>
+                        <span className="text-[40px] font-black text-[#1867FF] leading-none mt-1">
+                          {reviewsFeedList.length}
+                        </span>
+                        <span className="text-[11px] font-bold text-slate-400 mt-1">Total Reviews</span>
+                      </div>
+                      
+                      <div className="flex-1 flex flex-col gap-3 font-bold text-[12px]">
+                        {/* Manual Reply */}
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-slate-500">
+                              <span className="font-extrabold text-slate-800">
+                                {reviewsFeedList.filter(r => r.replies.length > 0).length}
+                              </span> Manual Reply
+                            </span>
                           </div>
-                          <span className="text-[11px] text-slate-400 font-bold">{rev.date}</span>
+                          <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div 
+                              className="h-full bg-primary rounded-full transition-all duration-300"
+                              style={{ width: `${(reviewsFeedList.filter(r => r.replies.length > 0).length / reviewsFeedList.length) * 100}%` }}
+                            />
+                          </div>
                         </div>
-                        <div className="flex items-center gap-0.5 text-amber-400">
-                          {Array.from({ length: rev.rating }).map((_, idx) => <Star key={idx} size={13} fill="currentColor" />)}
+
+                        {/* Auto Reply */}
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-slate-500">
+                              <span className="font-extrabold text-slate-800">0</span> Auto Reply
+                            </span>
+                          </div>
+                          <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="h-full bg-emerald-500 rounded-full" style={{ width: '0%' }} />
+                          </div>
                         </div>
-                        <p className="text-[12.5px] font-medium text-slate-600 leading-relaxed mt-0.5">{rev.comment}</p>
+
+                        {/* Un-replied */}
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-slate-500">
+                              <span className="font-extrabold text-slate-800">
+                                {reviewsFeedList.filter(r => r.replies.length === 0).length}
+                              </span> Un-replied
+                            </span>
+                          </div>
+                          <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div 
+                              className="h-full bg-[#1867FF] rounded-full transition-all duration-300"
+                              style={{ width: `${(reviewsFeedList.filter(r => r.replies.length === 0).length / reviewsFeedList.length) * 100}%` }}
+                            />
+                          </div>
+                        </div>
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Ratings overview Card */}
+                    <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+                      <div className="flex items-center gap-1.5 text-[14px] font-black text-slate-800">
+                        <span>Ratings overview</span>
+                        <HelpCircle size={14} className="text-slate-400" />
+                      </div>
+
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-[44px] font-black text-slate-800 leading-none">5.0</span>
+                        <span className="text-[12px] font-extrabold text-slate-400">based on {reviewsFeedList.length} ratings</span>
+                      </div>
+
+                      <div className="flex items-center gap-1 text-amber-400 -mt-1.5">
+                        {[1, 2, 3, 4, 5].map(s => <Star key={s} size={18} fill="currentColor" />)}
+                      </div>
+
+                      <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-bold">
+                        {[
+                          { label: 'Excellent', count: reviewsFeedList.length, pct: '100%' },
+                          { label: 'Very Good', count: 0, pct: '0%' },
+                          { label: 'Average', count: 0, pct: '0%' },
+                          { label: 'Poor', count: 0, pct: '0%' },
+                          { label: 'Terrible', count: 0, pct: '0%' }
+                        ].map((row) => (
+                          <div key={row.label} className="flex items-center justify-between gap-3">
+                            <span className="w-16 text-slate-400">{row.label}</span>
+                            <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                              <div className="h-full bg-primary rounded-full" style={{ width: row.pct }} />
+                            </div>
+                            <span className="w-6 text-right text-slate-800 font-extrabold">{row.count}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
                   </div>
+
+                  {/* Right Column: Reviews Feed */}
+                  <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
+                    
+                    {/* Header bar within feed card */}
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">
+                        Reviews ({reviewsFeedList.length})
+                      </h2>
+                      
+                      <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[11.5px] font-extrabold text-slate-400">Sort By</span>
+                          <select
+                            value={reviewsSortBy}
+                            onChange={(e) => setReviewsSortBy(e.target.value)}
+                            className="h-[32px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                          >
+                            <option value="Latest">Latest</option>
+                            <option value="Highest">Highest</option>
+                            <option value="Lowest">Lowest</option>
+                          </select>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => showToast('Opening advanced filters...')}
+                          className="flex h-[32px] items-center gap-1.5 px-3 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
+                        >
+                          <Filter size={13} className="text-slate-400" />
+                          <span>FILTER</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Feed elements */}
+                    <div className="flex flex-col gap-4">
+                      {reviewsFeedList.map((rev) => {
+                        const hasReplied = rev.replies.length > 0;
+                        const isReplying = replyTarget === rev.id;
+
+                        // Letter Avatar Styling
+                        const initial = rev.author.charAt(0).toUpperCase();
+                        let avatarBg = 'bg-blue-100 text-blue-700';
+                        if (initial === 'I') avatarBg = 'bg-rose-100 text-rose-700';
+                        if (initial === 'R') avatarBg = 'bg-emerald-100 text-emerald-700';
+
+                        return (
+                          <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3.5 hover:shadow-xs transition-shadow">
+                            
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex items-center gap-3">
+                                {/* Avatar */}
+                                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
+                                  {initial}
+                                </div>
+                                <div className="flex flex-col">
+                                  <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
+                                  <span className="text-[11px] font-extrabold text-slate-400">{rev.date}</span>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1.5">
+                                <div className="flex items-center gap-0.5 text-amber-400">
+                                  {Array.from({ length: 5 }).map((_, idx) => (
+                                    <Star key={idx} size={14} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? '' : 'text-slate-200'} />
+                                  ))}
+                                </div>
+                                <span className="text-[12.5px] font-black text-slate-700">{rev.stars.toFixed(1)}</span>
+                              </div>
+                            </div>
+
+                            <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
+                              {rev.comment}
+                            </p>
+
+                            {/* Replies feed if any exists */}
+                            {hasReplied && (
+                              <div className="ml-4 mt-1 pl-4 border-l-2 border-primary/20 flex flex-col gap-2">
+                                {rev.replies.map((rep, idx) => (
+                                  <div key={idx} className="bg-blue-50/50 border border-blue-100/50 rounded-xl p-3 text-[12px]">
+                                    <div className="flex items-center gap-1.5 mb-1 font-black text-slate-800">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                                      <span>Our Response</span>
+                                    </div>
+                                    <p className="text-slate-600 font-medium leading-relaxed">{rep}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Reply Action */}
+                            <div className="flex flex-col gap-2.5">
+                              {!isReplying ? (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setReplyTarget(rev.id);
+                                    setReplyText('');
+                                  }}
+                                  className="self-start flex items-center gap-1 text-[12px] font-bold text-slate-500 hover:text-primary transition-colors cursor-pointer pl-1 mt-0.5"
+                                >
+                                  <span>↩ Reply</span>
+                                </button>
+                              ) : (
+                                <div className="mt-2 flex flex-col gap-2 bg-slate-50 border border-slate-100 rounded-xl p-3">
+                                  <textarea
+                                    value={replyText}
+                                    onChange={(e) => setReplyText(e.target.value)}
+                                    placeholder="Type your reply here..."
+                                    rows={2}
+                                    className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary transition-all resize-none"
+                                  />
+                                  <div className="flex items-center justify-end gap-2 text-[11px] font-extrabold">
+                                    <button
+                                      type="button"
+                                      onClick={() => setReplyTarget(null)}
+                                      className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 cursor-pointer"
+                                    >
+                                      Cancel
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (!replyText.trim()) {
+                                          showToast('Please type a reply.');
+                                          return;
+                                        }
+                                        setReviewsFeedList(prev => prev.map(r => 
+                                          r.id === rev.id ? { ...r, replies: [...r.replies, replyText] } : r
+                                        ));
+                                        setReplyTarget(null);
+                                        showToast('Reply submitted successfully!');
+                                      }}
+                                      className="px-3 py-1.5 rounded-lg bg-primary text-white hover:brightness-110 cursor-pointer"
+                                    >
+                                      Submit Reply
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                  </div>
+
                 </div>
+
               </div>
             )}
 
@@ -2289,6 +2569,99 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         )}
 
       </div>
+
+      {/* REVIEW QR CODE GENERATOR MODAL */}
+      {showQrModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 shadow-2xl rounded-3xl w-full max-w-md overflow-hidden flex flex-col p-6 gap-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Review QR Code</h3>
+              <button 
+                onClick={() => setShowQrModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer transition-colors text-[16px] font-bold"
+              >
+                ✖
+              </button>
+            </div>
+
+            <div className="flex flex-col items-center justify-center text-center gap-4 py-3">
+              <span className="text-[13px] font-extrabold text-slate-500 uppercase tracking-wider">
+                Scan to leave a Google Review
+              </span>
+
+              {/* Beautiful Mock SVG QR Code with Triumph center logo icon */}
+              <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl relative shadow-inner">
+                <svg width="180" height="180" viewBox="0 0 180 180" className="text-[#1867FF]">
+                  {/* Outer square borders */}
+                  <rect x="10" y="10" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="6" rx="4" />
+                  <rect x="20" y="20" width="20" height="20" fill="currentColor" rx="2" />
+                  
+                  <rect x="130" y="10" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="6" rx="4" />
+                  <rect x="140" y="20" width="20" height="20" fill="currentColor" rx="2" />
+
+                  <rect x="10" y="130" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="6" rx="4" />
+                  <rect x="20" y="140" width="20" height="20" fill="currentColor" rx="2" />
+
+                  {/* QR Dots simulation pattern */}
+                  <rect x="65" y="15" width="10" height="10" fill="currentColor" rx="2" />
+                  <rect x="95" y="15" width="20" height="10" fill="currentColor" rx="2" />
+                  <rect x="65" y="35" width="30" height="10" fill="currentColor" rx="2" />
+                  <rect x="105" y="35" width="10" height="20" fill="currentColor" rx="2" />
+
+                  <rect x="15" y="65" width="10" height="30" fill="currentColor" rx="2" />
+                  <rect x="35" y="65" width="20" height="10" fill="currentColor" rx="2" />
+                  <rect x="15" y="105" width="30" height="10" fill="currentColor" rx="2" />
+
+                  <rect x="135" y="65" width="10" height="25" fill="currentColor" rx="2" />
+                  <rect x="155" y="80" width="15" height="10" fill="currentColor" rx="2" />
+                  <rect x="135" y="105" width="30" height="10" fill="currentColor" rx="2" />
+
+                  <rect x="65" y="135" width="15" height="15" fill="currentColor" rx="3" />
+                  <rect x="95" y="135" width="15" height="30" fill="currentColor" rx="3" />
+                  <rect x="65" y="155" width="20" height="10" fill="currentColor" rx="2" />
+
+                  {/* Center Badge Icon */}
+                  <rect x="70" y="70" width="40" height="40" fill="white" rx="8" className="shadow-md" />
+                  <circle cx="90" cy="90" r="12" fill="#1867FF" />
+                  <path d="M87 90l2 2 4-4" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </div>
+
+              <div className="flex flex-col">
+                <span className="text-[15px] font-black text-slate-800">
+                  {reviewsSearchInput || 'All GMB Locations'}
+                </span>
+                <span className="text-[12px] text-slate-400 font-semibold mt-0.5">
+                  google.com/maps/place/triumph-imphal
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 mt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText('https://g.page/r/triumph-imphal-review');
+                  showToast('Google Review shortlink copied to clipboard!');
+                }}
+                className="py-2.5 rounded-xl border border-slate-200 bg-white text-[12.5px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer text-center"
+              >
+                Copy Link
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  showToast('Downloaded High-Res Review QR Code!');
+                  setShowQrModal(false);
+                }}
+                className="py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-extrabold hover:brightness-110 transition-all cursor-pointer text-center"
+              >
+                Download PNG
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* STREAMLINED HIGH-UX REPORT CONFIGURATION MODAL */}
       {showReportModal && (

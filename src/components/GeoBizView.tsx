@@ -319,6 +319,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [singlePhone, setSinglePhone] = useState('');
   const [singleAddress, setSingleAddress] = useState('');
 
+  // REVIEWS SUB-TABS STATE
+  const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW'>('REVIEW');
+  const [reviewsGranularity, setReviewsGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
+  const [reviewsMetricType, setReviewsMetricType] = useState<'Average Rating' | 'Review Count'>('Average Rating');
+  const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
+  const [showReviewsDatePicker, setShowReviewsDatePicker] = useState(false);
+
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
   const [reportModalType, setReportModalType] = useState<string>('Custom');
@@ -1310,49 +1317,391 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
           </div>
         ) : activeTab === 'geobiz-reviews' ? (
-          /* SUB-VIEW: REVIEWS */
+          /* SUB-VIEW: REVIEWS WITH DASHBOARD REVIEW SUB-TAB */
           <div className="flex flex-col gap-6">
-            <div className="flex items-center justify-between">
+            
+            {/* Header bar matching user screenshot */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Customer Reviews & Ratings</h1>
-                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Manage customer feedback, star ratings, and automated AI replies across all locations.</p>
+                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Reviews</h1>
+                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Manage customer feedback, ratings, and review analytics dashboards.</p>
               </div>
-              <button 
-                onClick={() => showToast('AI Auto-reply rule active for all 4+ star reviews.')}
-                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+
+              <div className="flex items-center gap-3">
+                {/* Date range button */}
+                <div className="relative">
+                  <button 
+                    onClick={() => setShowReviewsDatePicker(!showReviewsDatePicker)}
+                    className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
+                  >
+                    <CalendarIcon size={14} className="text-text-tertiary" />
+                    <span>{reviewsDateRange}</span>
+                    <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showReviewsDatePicker ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {showReviewsDatePicker && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowReviewsDatePicker(false)} />
+                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
+                        <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
+                        <div className="grid grid-cols-1 gap-1">
+                          {['23 MAY - 22 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
+                            <button
+                              key={range}
+                              onClick={() => {
+                                setReviewsDateRange(range);
+                                setShowReviewsDatePicker(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
+                                range === reviewsDateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
+                              }`}
+                            >
+                              {range}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => showToast('Downloading Reviews Report...')}
+                  className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
+                >
+                  <Download size={15} />
+                  <span>DOWNLOAD REPORT</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Sub-tab selection bar exactly like the screenshot */}
+            <div className="flex border-b border-slate-200/80 gap-6 text-[13px] font-extrabold uppercase tracking-wider -mt-2">
+              <button
+                type="button"
+                onClick={() => setReviewsSubTab('REVIEW')}
+                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                  reviewsSubTab === 'REVIEW'
+                    ? 'border-primary text-primary font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
+                }`}
               >
-                Configure AI Auto-Reply
+                Review
+              </button>
+              <button
+                type="button"
+                onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
+                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                  reviewsSubTab === 'DASHBOARD_REVIEW'
+                    ? 'border-primary text-primary font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                Dashboard Review
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-4 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center items-center text-center">
-                <h2 className="text-[48px] font-black text-text-primary leading-none">4.08</h2>
-                <div className="flex items-center gap-1 text-amber-400 my-2">
-                  {[1,2,3,4].map(s => <Star key={s} size={20} fill="currentColor" />)}
-                  <Star size={20} fill="currentColor" className="opacity-50" />
-                </div>
-                <p className="text-[12px] text-text-tertiary font-bold">Based on 212,190 Google Reviews</p>
-              </div>
-
-              <div className="lg:col-span-8 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center gap-2">
-                {[
-                  { star: 5, pct: '72%', count: '152,776' },
-                  { star: 4, pct: '18%', count: '38,194' },
-                  { star: 3, pct: '5%', count: '10,609' },
-                  { star: 2, pct: '3%', count: '6,365' },
-                  { star: 1, pct: '2%', count: '4,246' },
-                ].map(r => (
-                  <div key={r.star} className="flex items-center gap-3 text-[12px] font-bold">
-                    <span className="w-12 text-text-secondary">{r.star} Stars</span>
-                    <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full bg-amber-400 rounded-full" style={{ width: r.pct }} />
+            {/* TAB CONTENT: REVIEW */}
+            {reviewsSubTab === 'REVIEW' && (
+              <div className="flex flex-col gap-6 animate-fade-in">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <div className="lg:col-span-4 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center items-center text-center">
+                    <h2 className="text-[48px] font-black text-text-primary leading-none">4.08</h2>
+                    <div className="flex items-center gap-1 text-amber-400 my-2">
+                      {[1,2,3,4].map(s => <Star key={s} size={20} fill="currentColor" />)}
+                      <Star size={20} fill="currentColor" className="opacity-50" />
                     </div>
-                    <span className="w-16 text-right text-text-primary">{r.pct}</span>
+                    <p className="text-[12px] text-text-tertiary font-bold">Based on 212,190 Google Reviews</p>
                   </div>
-                ))}
+
+                  <div className="lg:col-span-8 bg-white p-6 rounded-[24px] border border-border-default/80 flex flex-col justify-center gap-2">
+                    {[
+                      { star: 5, pct: '72%', count: '152,776' },
+                      { star: 4, pct: '18%', count: '38,194' },
+                      { star: 3, pct: '5%', count: '10,609' },
+                      { star: 2, pct: '3%', count: '6,365' },
+                      { star: 1, pct: '2%', count: '4,246' },
+                    ].map(r => (
+                      <div key={r.star} className="flex items-center gap-3 text-[12px] font-bold">
+                        <span className="w-12 text-text-secondary">{r.star} Stars</span>
+                        <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
+                          <div className="h-full bg-amber-400 rounded-full" style={{ width: r.pct }} />
+                        </div>
+                        <span className="w-16 text-right text-text-primary">{r.pct}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Place a beautiful list of mock reviews for the 'REVIEW' sub-tab */}
+                <div className="bg-white rounded-[24px] border border-border-default/80 p-6 flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-[15px] font-extrabold text-text-primary">Recent Reviews Feed</h2>
+                    <span className="text-[12px] text-text-tertiary font-semibold">AI Auto-Reply active</span>
+                  </div>
+
+                  <div className="divide-y divide-slate-100 flex flex-col">
+                    {[
+                      { author: 'Rahul Sharma', rating: 5, date: '2 hours ago', comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
+                      { author: 'Amit Patel', rating: 4, date: '1 day ago', comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
+                      { author: 'Vikram Singh', rating: 5, date: '3 days ago', comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' }
+                    ].map((rev, i) => (
+                      <div key={i} className={`py-4 ${i === 0 ? 'pt-0' : ''} flex flex-col gap-1.5`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
+                            <span className="text-[11px] text-slate-400 font-bold">•</span>
+                            <span className="text-[11px] text-slate-500 font-bold">{rev.location}</span>
+                          </div>
+                          <span className="text-[11px] text-slate-400 font-bold">{rev.date}</span>
+                        </div>
+                        <div className="flex items-center gap-0.5 text-amber-400">
+                          {Array.from({ length: rev.rating }).map((_, idx) => <Star key={idx} size={13} fill="currentColor" />)}
+                        </div>
+                        <p className="text-[12.5px] font-medium text-slate-600 leading-relaxed mt-0.5">{rev.comment}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* TAB CONTENT: DASHBOARD REVIEW */}
+            {reviewsSubTab === 'DASHBOARD_REVIEW' && (
+              <div className="flex flex-col gap-6 animate-fade-in">
+                
+                {/* 1. Review & Rating Dashboard Card */}
+                <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs">
+                  <div className="text-[14px] font-black text-slate-800 mb-5 tracking-tight">Review & Rating Dashboard</div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* Average Rating */}
+                    <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col gap-1">
+                      <span className="text-[12px] font-bold text-slate-505">Average Rating</span>
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-[24px] font-black text-[#1867FF]">4.5</span>
+                        <span className="text-[12px] font-extrabold text-slate-400">Out of 5 Star</span>
+                      </div>
+                    </div>
+
+                    {/* Total Reviews */}
+                    <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col gap-1">
+                      <span className="text-[12px] font-bold text-slate-500">Total Reviews</span>
+                      <div className="flex items-baseline gap-1 mt-1">
+                        <span className="text-[24px] font-black text-[#1867FF]">9,067</span>
+                      </div>
+                    </div>
+
+                    {/* Responded */}
+                    <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col gap-1">
+                      <span className="text-[12px] font-bold text-slate-500">Responded</span>
+                      <div className="flex items-baseline gap-1 mt-1">
+                        <span className="text-[24px] font-black text-emerald-600">2,425</span>
+                      </div>
+                    </div>
+
+                    {/* Unresponded */}
+                    <div className="p-4.5 rounded-2xl border border-slate-100 bg-slate-50/50 flex flex-col gap-1">
+                      <span className="text-[12px] font-bold text-slate-500">Unresponded</span>
+                      <div className="flex items-baseline gap-1 mt-1">
+                        <span className="text-[24px] font-black text-[#1867FF]">6,642</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Graphical Analysis Bar */}
+                <div className="flex items-center justify-between -mb-2">
+                  <h2 className="text-[14px] font-black text-slate-800 tracking-tight">Graphical Analysis</h2>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={reviewsGranularity}
+                      onChange={(e) => setReviewsGranularity(e.target.value as any)}
+                      className="h-[34px] px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-extrabold text-slate-700 cursor-pointer outline-none"
+                    >
+                      <option value="Daily">Daily</option>
+                      <option value="Weekly">Weekly</option>
+                      <option value="Monthly">Monthly</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* 3. Visual Grid: Donut + Line Graph */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Left Column: Response Status Distribution Donut Chart */}
+                  <div className="lg:col-span-4 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+                    <div className="text-[13.5px] font-black text-slate-800 tracking-tight">Response Status Distribution</div>
+                    
+                    <div className="flex flex-col items-center justify-center py-4 relative">
+                      {/* Premium Donut Chart */}
+                      <svg width="180" height="180" className="transform -rotate-90">
+                        {/* Red Ring: Total Reviews */}
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r="70"
+                          fill="transparent"
+                          stroke="#F43F5E"
+                          strokeWidth="20"
+                        />
+                        {/* Orange Ring: Unresponded */}
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r="70"
+                          fill="transparent"
+                          stroke="#F59E0B"
+                          strokeWidth="20"
+                          strokeDasharray="439.8"
+                          strokeDashoffset={110}
+                        />
+                        {/* Green Ring: Responded */}
+                        <circle
+                          cx="90"
+                          cy="90"
+                          r="70"
+                          fill="transparent"
+                          stroke="#16A34A"
+                          strokeWidth="20"
+                          strokeDasharray="439.8"
+                          strokeDashoffset={320}
+                        />
+                      </svg>
+                      {/* Center labels */}
+                      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-2">
+                        <span className="text-[20px] font-black text-slate-800">26.7%</span>
+                        <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Response Rate</span>
+                      </div>
+                    </div>
+
+                    {/* Donut breakdown legend */}
+                    <div className="flex flex-col gap-3 mt-2 border-t border-slate-100 pt-4">
+                      {/* Responded */}
+                      <div className="flex items-center justify-between text-[12px] font-bold">
+                        <div className="flex items-center gap-2">
+                          <span className="w-3 h-3 rounded-md bg-[#16A34A] shrink-0" />
+                          <span className="text-slate-500">Responded</span>
+                        </div>
+                        <span className="text-slate-800 font-black">2,425</span>
+                      </div>
+
+                      {/* UnResponded */}
+                      <div className="flex items-center justify-between text-[12px] font-bold">
+                        <div className="flex items-center gap-2">
+                          <span className="w-3 h-3 rounded-md bg-[#F59E0B] shrink-0" />
+                          <span className="text-slate-500">UnResponded</span>
+                        </div>
+                        <span className="text-slate-800 font-black">6,642</span>
+                      </div>
+
+                      {/* Total Reviews */}
+                      <div className="flex items-center justify-between text-[12px] font-bold border-t border-slate-50 pt-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="w-3 h-3 rounded-md bg-[#F43F5E] shrink-0" />
+                          <span className="text-slate-600">Total Reviews</span>
+                        </div>
+                        <span className="text-slate-800 font-black">9,067</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Review Trends Line Graph */}
+                  <div className="lg:col-span-8 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div className="text-[13.5px] font-black text-slate-800 tracking-tight">Review Trends (Line Graph)</div>
+                      
+                      <div className="flex items-center gap-2.5">
+                        <select
+                          value={reviewsMetricType}
+                          onChange={(e) => setReviewsMetricType(e.target.value as any)}
+                          className="h-[30px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11px] font-extrabold text-slate-700 cursor-pointer outline-none"
+                        >
+                          <option value="Average Rating">Average Rating</option>
+                          <option value="Review Count">Review Count</option>
+                        </select>
+                        <button 
+                          type="button"
+                          onClick={() => showToast('Downloading review trend data...')}
+                          className="p-1.5 rounded-lg hover:bg-slate-50 text-slate-400 hover:text-slate-700 cursor-pointer transition-colors"
+                          title="Export Chart Data"
+                        >
+                          <Download size={14} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* SVG Trend Line Chart */}
+                    <div className="w-full h-64 mt-2">
+                      <svg viewBox="0 0 600 220" className="w-full h-full overflow-visible">
+                        {/* Grid lines */}
+                        <line x1="40" y1="20" x2="580" y2="20" stroke="#f1f5f9" strokeDasharray="3,3" />
+                        <line x1="40" y1="60" x2="580" y2="60" stroke="#f1f5f9" strokeDasharray="3,3" />
+                        <line x1="40" y1="100" x2="580" y2="100" stroke="#f1f5f9" strokeDasharray="3,3" />
+                        <line x1="40" y1="140" x2="580" y2="140" stroke="#f1f5f9" strokeDasharray="3,3" />
+                        <line x1="40" y1="180" x2="580" y2="180" stroke="#cbd5e1" strokeWidth="1" />
+
+                        {/* Y-axis labels */}
+                        <text x="25" y="24" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">8</text>
+                        <text x="25" y="64" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">6</text>
+                        <text x="25" y="104" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">4</text>
+                        <text x="25" y="144" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">2</text>
+                        <text x="25" y="184" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">0</text>
+
+                        {/* X-axis labels */}
+                        <text x="50" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">May 24</text>
+                        <text x="120" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">May 30</text>
+                        <text x="190" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 4</text>
+                        <text x="260" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 8</text>
+                        <text x="330" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 13</text>
+                        <text x="400" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 18</text>
+                        <text x="470" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 23</text>
+                        <text x="540" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 28</text>
+
+                        {/* Chart Line Path */}
+                        <path
+                          d="M 50,90 L 90,85 L 130,95 L 170,88 L 210,84 L 250,92 L 290,75 L 330,88 L 370,92 L 410,81 L 450,86 L 490,90 L 530,82 L 570,88"
+                          fill="none"
+                          stroke="#1867FF"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+
+                        {/* Chart dots */}
+                        {[
+                          { x: 50, y: 90 }, { x: 90, y: 85 }, { x: 130, y: 95 }, { x: 170, y: 88 },
+                          { x: 210, y: 84 }, { x: 250, y: 92 }, { x: 290, y: 75 }, { x: 330, y: 88 },
+                          { x: 370, y: 92 }, { x: 410, y: 81 }, { x: 450, y: 86 }, { x: 490, y: 90 },
+                          { x: 530, y: 82 }, { x: 570, y: 88 }
+                        ].map((pt, index) => (
+                          <circle
+                            key={index}
+                            cx={pt.x}
+                            cy={pt.y}
+                            r="3.5"
+                            fill="#white"
+                            stroke="#1867FF"
+                            strokeWidth="2"
+                            className="cursor-pointer hover:r-5 transition-all"
+                            onClick={() => showToast(`${reviewsMetricType}: ${reviewsMetricType === 'Average Rating' ? '4.5 Star' : '124 reviews'} on this date`)}
+                          />
+                        ))}
+                      </svg>
+                    </div>
+
+                    {/* Legend */}
+                    <div className="flex items-center justify-center gap-2 mt-1 text-[11px] font-extrabold text-slate-500">
+                      <span className="w-3 h-0.5 bg-[#1867FF] shrink-0 inline-block" />
+                      <span className="flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1867FF]" />
+                        <span>{reviewsMetricType}</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         ) : activeTab === 'geobiz-updates' ? (
           /* SUB-VIEW: UPDATES */

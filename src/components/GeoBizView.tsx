@@ -320,7 +320,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [singleAddress, setSingleAddress] = useState('');
 
   // REVIEWS SUB-TABS STATE
-  const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW'>('REVIEW');
+  const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW'>('DASHBOARD_REVIEW');
   const [reviewsGranularity, setReviewsGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
   const [reviewsMetricType, setReviewsMetricType] = useState<'Average Rating' | 'Review Count'>('Average Rating');
   const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
@@ -1380,17 +1380,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="flex border-b border-slate-200/80 gap-6 text-[13px] font-extrabold uppercase tracking-wider -mt-2">
               <button
                 type="button"
-                onClick={() => setReviewsSubTab('REVIEW')}
-                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
-                  reviewsSubTab === 'REVIEW'
-                    ? 'border-primary text-primary font-black'
-                    : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                Review
-              </button>
-              <button
-                type="button"
                 onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
                 className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                   reviewsSubTab === 'DASHBOARD_REVIEW'
@@ -1399,6 +1388,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 }`}
               >
                 Dashboard Review
+              </button>
+              <button
+                type="button"
+                onClick={() => setReviewsSubTab('REVIEW')}
+                className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                  reviewsSubTab === 'REVIEW'
+                    ? 'border-primary text-primary font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                Review
               </button>
             </div>
 

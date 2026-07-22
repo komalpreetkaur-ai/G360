@@ -526,7 +526,50 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     });
   }, [tableSearch, filters]);
 
-  // Filtered status records for Status sub-view matching tab selection and search
+  // Dynamic status tab counts based on quick filters
+  const statusCounts = useMemo(() => {
+    const counts = {
+      VERIFIED: 0,
+      UNVERIFIED: 0,
+      'IN VERIFICATION': 0,
+      'ACTION NEEDED': 0,
+      UNKNOWN: 0
+    };
+
+    mockStatusRecords.forEach(row => {
+      // Find matching store to apply quick filters
+      const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
+      if (matchingStore) {
+        if (filters.zone !== 'All' && matchingStore.zone && matchingStore.zone.toUpperCase() !== filters.zone.toUpperCase()) return;
+        if (filters.region !== 'All' && matchingStore.region && matchingStore.region.toUpperCase() !== filters.region.toUpperCase()) return;
+        if (filters.city !== 'All' && matchingStore.city && matchingStore.city.toUpperCase() !== filters.city.toUpperCase()) return;
+        if (filters.parentDealer !== 'All' && !matchingStore.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return;
+      } else if (activeFilterCount > 0) {
+        return;
+      }
+
+      if (row.status === 'Verified') counts.VERIFIED++;
+      else if (row.status === 'Unverified') counts.UNVERIFIED++;
+      else if (row.status === 'In Verification') counts['IN VERIFICATION']++;
+      else if (row.status === 'Action Needed') counts['ACTION NEEDED']++;
+      else if (row.status === 'Unknown') counts.UNKNOWN++;
+    });
+
+    // Fallback to initial standard counts if no active filters
+    if (activeFilterCount === 0) {
+      return {
+        VERIFIED: 657,
+        UNVERIFIED: 20,
+        'IN VERIFICATION': 0,
+        'ACTION NEEDED': 4,
+        UNKNOWN: 77
+      };
+    }
+
+    return counts;
+  }, [filters, activeFilterCount]);
+
+  // Filtered status records for Status sub-view matching tab selection, search, and quick filters
   const filteredStatusRecords = useMemo(() => {
     return mockStatusRecords.filter(row => {
       if (statusTab === 'VERIFIED' && row.status !== 'Verified') return false;
@@ -534,6 +577,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       if (statusTab === 'IN VERIFICATION' && row.status !== 'In Verification') return false;
       if (statusTab === 'ACTION NEEDED' && row.status !== 'Action Needed') return false;
       if (statusTab === 'UNKNOWN' && row.status !== 'Unknown') return false;
+
+      // Find matching store to apply quick filters
+      const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
+      if (matchingStore) {
+        if (filters.zone !== 'All' && matchingStore.zone && matchingStore.zone.toUpperCase() !== filters.zone.toUpperCase()) return false;
+        if (filters.region !== 'All' && matchingStore.region && matchingStore.region.toUpperCase() !== filters.region.toUpperCase()) return false;
+        if (filters.city !== 'All' && matchingStore.city && matchingStore.city.toUpperCase() !== filters.city.toUpperCase()) return false;
+        if (filters.parentDealer !== 'All' && !matchingStore.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return false;
+      } else if (activeFilterCount > 0) {
+        return false;
+      }
 
       if (statusSearch.trim() !== '') {
         const q = statusSearch.toLowerCase();
@@ -544,7 +598,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [statusTab, statusSearch]);
+  }, [statusTab, statusSearch, filters, activeFilterCount]);
 
   // Sorted stores list
   const sortedStores = useMemo(() => {
@@ -887,15 +941,118 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
+            {/* ⚡ QUICK FILTERS BAR - EVENLY SPACED FULL WIDTH GRID */}
+            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-2 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 w-full">
+                {Object.keys(filterOptions).map((key) => {
+                  const filterKey = key as keyof typeof filterOptions;
+                  const label = filterLabels[filterKey];
+                  const value = filters[filterKey];
+                  const isSelected = value !== 'All';
+                  const isDropdownOpen = openDropdown === filterKey;
+
+                  return (
+                    <div key={filterKey} className="relative w-full">
+                      <button
+                        type="button"
+                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
+                        className={`w-full flex h-[38px] items-center justify-between px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
+                          isSelected 
+                            ? 'bg-blue-50/80 border-blue-300 text-blue-700 shadow-xs' 
+                            : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="text-text-secondary font-bold truncate mr-1.5">{label}</span>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
+                          }`}>
+                            {value}
+                          </span>
+                          <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                        </div>
+                      </button>
+
+                      {/* Dropdown Menu */}
+                      {isDropdownOpen && (
+                        <>
+                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-60 max-h-60 overflow-y-auto custom-scrollbar">
+                            {filterOptions[filterKey].map(opt => (
+                              <button
+                                type="button"
+                                key={opt}
+                                onClick={() => {
+                                  setFilters(prev => ({ ...prev, [filterKey]: opt }));
+                                  setOpenDropdown(null);
+                                  showToast(`Filtered by ${label}: ${opt}`);
+                                }}
+                                className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-lg transition-all flex items-center justify-between ${
+                                  opt === value ? 'bg-primary-container text-primary font-black' : 'text-text-secondary hover:bg-slate-50'
+                                }`}
+                              >
+                                <span>{opt}</span>
+                                {opt === value && <Check size={14} strokeWidth={3} />}
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ACTIVE FILTER CHIPS BAR */}
+            {activeFilterCount > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-blue-50/40 rounded-2xl border border-blue-100/80 animate-fade-in">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
+                  {Object.keys(filters).map(key => {
+                    const filterKey = key as keyof typeof filters;
+                    const val = filters[filterKey];
+                    if (val === 'All') return null;
+
+                    return (
+                      <span 
+                        key={key} 
+                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
+                      >
+                        <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
+                        <span className="font-extrabold">{val}</span>
+                        <button 
+                          type="button"
+                          onClick={() => setFilters(prev => ({ ...prev, [filterKey]: 'All' }))}
+                          className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
+                        >
+                          <X size={12} />
+                        </button>
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="flex h-[32px] items-center gap-1.5 px-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-[11.5px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer shadow-2xs"
+                >
+                  <RotateCcw size={13} />
+                  <span>Clear All Filters</span>
+                </button>
+              </div>
+            )}
+
             {/* 1. TOP HORIZONTAL STATUS TAB CONTROLLER - REDESIGNED */}
             <div className="w-full bg-slate-50/70 border border-slate-200/80 rounded-2xl p-1.5 shadow-2xs">
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2 w-full">
                 {[
-                  { id: 'VERIFIED', label: 'VERIFIED', count: 657, icon: CheckCircle2, activeClass: 'bg-white border-emerald-300 text-emerald-700 shadow-xs ring-2 ring-emerald-500/10', badgeBg: 'bg-emerald-600 text-white', iconColor: 'text-emerald-600' },
-                  { id: 'UNVERIFIED', label: 'UNVERIFIED', count: 20, icon: XCircle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-500 text-white', iconColor: 'text-rose-500' },
-                  { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: 0, icon: Clock, activeClass: 'bg-white border-amber-300 text-amber-700 shadow-xs ring-2 ring-amber-500/10', badgeBg: 'bg-amber-500 text-white', iconColor: 'text-amber-500' },
-                  { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: 4, icon: AlertTriangle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-600 text-white', iconColor: 'text-rose-600' },
-                  { id: 'UNKNOWN', label: 'UNKNOWN', count: 77, icon: HelpCircle, activeClass: 'bg-white border-blue-300 text-blue-700 shadow-xs ring-2 ring-blue-500/10', badgeBg: 'bg-blue-600 text-white', iconColor: 'text-blue-600' },
+                  { id: 'VERIFIED', label: 'VERIFIED', count: statusCounts.VERIFIED, icon: CheckCircle2, activeClass: 'bg-white border-emerald-300 text-emerald-700 shadow-xs ring-2 ring-emerald-500/10', badgeBg: 'bg-emerald-600 text-white', iconColor: 'text-emerald-600' },
+                  { id: 'UNVERIFIED', label: 'UNVERIFIED', count: statusCounts.UNVERIFIED, icon: XCircle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-500 text-white', iconColor: 'text-rose-500' },
+                  { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: statusCounts['IN VERIFICATION'], icon: Clock, activeClass: 'bg-white border-amber-300 text-amber-700 shadow-xs ring-2 ring-amber-500/10', badgeBg: 'bg-amber-500 text-white', iconColor: 'text-amber-500' },
+                  { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: statusCounts['ACTION NEEDED'], icon: AlertTriangle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-600 text-white', iconColor: 'text-rose-600' },
+                  { id: 'UNKNOWN', label: 'UNKNOWN', count: statusCounts.UNKNOWN, icon: HelpCircle, activeClass: 'bg-white border-blue-300 text-blue-700 shadow-xs ring-2 ring-blue-500/10', badgeBg: 'bg-blue-600 text-white', iconColor: 'text-blue-600' },
                 ].map((tab) => {
                   const isActive = statusTab === tab.id;
                   const IconComponent = tab.icon;

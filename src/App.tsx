@@ -44,7 +44,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
-  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Socionix');
+  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('GeoBiz');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
   const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('publisher');

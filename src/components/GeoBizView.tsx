@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import { DayPicker } from 'react-day-picker';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Search, 
   Globe, 
@@ -10,6 +11,8 @@ import {
   Store, 
   Calendar as CalendarIcon, 
   ChevronDown, 
+  ChevronLeft, 
+  Camera, 
   ChevronRight, 
   Folder, 
   FolderOpen, 
@@ -256,7 +259,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [folderSearch, setFolderSearch] = useState('');
 
   // Selected Insight Metric Card state (defaults to 'search')
-  const [selectedMetric, setSelectedMetric] = useState<string>('search');
+  const [selectedMetrics, setSelectedMetrics] = useState<string[]>([]);
 
   // Date range picker state
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -278,25 +281,40 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Column customization modal
   const [showCustomizeModal, setShowCustomizeModal] = useState(false);
   const [visibleColumns, setVisibleColumns] = useState({
-    business: true,
-    storeCode: true,
-    verificationStatus: true,
     search: true,
     websiteClicks: true,
-    reviews: true,
-    ratings: true,
     call: true,
-    directions: true
+    directions: true,
+    googleSearchDesktop: false,
+    googleSearchMobile: false,
+    googleMapsDesktop: false,
+    googleMapsMobile: false,
+    reviews: false,
+    ratings: false,
+    business: true,
+    storeCode: true,
+    verificationStatus: true
   });
+  const [tempVisibleColumns, setTempVisibleColumns] = useState(visibleColumns);
+  const [columnSearchText, setColumnSearchText] = useState('');
 
-  // QUICK FILTERS STATE
-  const [filters, setFilters] = useState({
-    channel: 'All',
-    zone: 'All',
-    region: 'All',
-    city: 'All',
-    parentDealer: 'All',
-    serviceType: 'All'
+  // QUICK FILTERS STATE (INITIALIZED AS EMPTY ARRAYS SO NOTHING SELECTED IN START)
+  const [filters, setFilters] = useState<{
+    channel: string[];
+    zone: string[];
+    region: string[];
+    city: string[];
+    parentDealer: string[];
+    serviceType: string[];
+    outlet: string[];
+  }>({
+    channel: [],
+    zone: [],
+    region: [],
+    city: [],
+    parentDealer: [],
+    serviceType: [],
+    outlet: []
   });
 
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -409,11 +427,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Filter option definitions matching your shared panel
   const filterOptions = {
     channel: ['All', 'Google Search', 'Google Maps', 'Direct Web', 'Social GMB'],
-    zone: ['All', 'NORTH', 'SOUTH', 'EAST', 'WEST', 'CENTRAL'],
-    region: ['All', 'DELHI NCR', 'MAHARASHTRA', 'KARNATAKA', 'MANIPUR', 'WEST BENGAL', 'ASSAM', 'FLORIDA', 'CALIFORNIA'],
-    city: ['All', 'GURUGRAM', 'DELHI', 'PUNE', 'BANGALORE', 'SANGAMNER', 'SATANA', 'IMPHAL', 'BANGAON', 'MIAMI'],
-    parentDealer: ['All', 'JSB Bajaj', 'Malpani Bajaj', 'Sai Service', 'Siddhi Bajaj', 'Kin Automotive', 'Highway Motors', 'Triumph India'],
-    serviceType: ['All', 'Sales & Showroom', 'Service & Spares', 'EV Charging Hub', 'Experience Center', 'Body Shop']
+    zone: ['NORTH', 'SOUTH', 'EAST', 'WEST', 'CENTRAL'],
+    region: ['DELHI NCR', 'MAHARASHTRA', 'KARNATAKA', 'MANIPUR', 'WEST BENGAL', 'ASSAM', 'FLORIDA', 'CALIFORNIA'],
+    city: ['GURUGRAM', 'DELHI', 'PUNE', 'BANGALORE', 'SANGAMNER', 'SATANA', 'IMPHAL', 'BANGAON', 'MIAMI'],
+    parentDealer: ['JSB Bajaj', 'Malpani Bajaj', 'Sai Service', 'Siddhi Bajaj', 'Kin Automotive', 'Highway Motors', 'Triumph India'],
+    serviceType: ['Sales & Showroom', 'Service & Spares', 'EV Charging Hub', 'Experience Center', 'Body Shop'],
+    outlet: ['Wakdewadi Main Outlet', 'Tilak Nagar Branch', 'Indiranagar Experience Center', 'CP Flagship Outlet', 'Imphal Dealer Outlet', 'Bangaon Service Hub']
   };
 
   const filterLabels: Record<string, string> = {
@@ -422,25 +441,259 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     region: 'Region',
     city: 'City',
     parentDealer: 'Parent Dealer Name',
-    serviceType: 'Service Type'
+    serviceType: 'Service Type',
+    outlet: 'Outlet'
   };
 
   const activeFilterCount = useMemo(() => {
-    return Object.values(filters).filter(v => v !== 'All').length;
+    return Object.values(filters).filter(arr => Array.isArray(arr) && arr.length > 0).length;
   }, [filters]);
 
   const handleClearFilters = () => {
-    const cleared = {
-      channel: 'All',
-      zone: 'All',
-      region: 'All',
-      city: 'All',
-      parentDealer: 'All',
-      serviceType: 'All'
-    };
-    setFilters(cleared);
+    setFilters({
+      channel: [],
+      zone: [],
+      region: [],
+      city: [],
+      parentDealer: [],
+      serviceType: [],
+      outlet: []
+    });
     showToast('Reset all quick filters.');
   };
+
+  // GeoBiz Updates Tab States (Starts BLANK by default as requested)
+  const [updatesSubTab, setUpdatesSubTab] = useState<'UPLOADS' | 'OFFER' | 'EVENT'>('UPLOADS');
+  const [postTargetStore, setPostTargetStore] = useState<string>('Select Business Name');
+  const [postImage, setPostImage] = useState<string | null>(null);
+  const [postCaption, setPostCaption] = useState<string>('');
+  const [postCta, setPostCta] = useState<string>('NONE');
+
+  // Offer Tab States (Blank Form Default)
+  const [offerTitle, setOfferTitle] = useState<string>('');
+  const [offerStartDate, setOfferStartDate] = useState<string>('');
+  const [offerEndDate, setOfferEndDate] = useState<string>('');
+  const [offerDetails, setOfferDetails] = useState<string>('');
+  const [offerVoucherCode, setOfferVoucherCode] = useState<string>('');
+  const [offerRedeemLink, setOfferRedeemLink] = useState<string>('');
+  const [offerTerms, setOfferTerms] = useState<string>('');
+
+  // Event Tab States (Blank Form Default)
+  const [eventTitle, setEventTitle] = useState<string>('');
+  const [eventStartDate, setEventStartDate] = useState<string>('');
+  const [eventEndDate, setEventEndDate] = useState<string>('');
+  const [eventStartTime, setEventStartTime] = useState<string>('');
+  const [eventEndTime, setEventEndTime] = useState<string>('');
+  const [eventDetails, setEventDetails] = useState<string>('');
+  const [eventCta, setEventCta] = useState<string>('NONE');
+
+  // Inline Updates Location Filter & Applied Tags States
+  const [showInlineUpdatesFilter, setShowInlineUpdatesFilter] = useState<boolean>(false);
+
+  // Array-based multi-select state (empty array = nothing selected / "All")
+  const [tempUpdatesFilters, setTempUpdatesFilters] = useState<{
+    channel: string[];
+    zone: string[];
+    region: string[];
+    city: string[];
+    parentDealer: string[];
+    serviceType: string[];
+    outlet: string[];
+  }>({
+    channel: [],
+    zone: [],
+    region: [],
+    city: [],
+    parentDealer: [],
+    serviceType: [],
+    outlet: []
+  });
+
+  const [appliedUpdatesFilters, setAppliedUpdatesFilters] = useState<{
+    channel: string[];
+    zone: string[];
+    region: string[];
+    city: string[];
+    parentDealer: string[];
+    serviceType: string[];
+    outlet: string[];
+  }>({
+    channel: [],
+    zone: [],
+    region: [],
+    city: [],
+    parentDealer: [],
+    serviceType: [],
+    outlet: []
+  });
+
+  // Open dropdown state for inline filter pills
+  const [inlineOpenDropdown, setInlineOpenDropdown] = useState<string | null>(null);
+
+  // Active filter tags for Updates tab — one tag per selected value in each array
+  const activeUpdatesFilterTags = useMemo(() => {
+    const labels: Record<string, string> = {
+      channel: 'Channel',
+      zone: 'Zone',
+      region: 'Region',
+      city: 'City',
+      parentDealer: 'Parent Dealer',
+      serviceType: 'Service Type',
+      outlet: 'Outlet'
+    };
+    const tags: Array<{ key: string; val: string; label: string }> = [];
+    Object.keys(appliedUpdatesFilters).forEach(k => {
+      const arr = appliedUpdatesFilters[k as keyof typeof appliedUpdatesFilters];
+      if (Array.isArray(arr)) {
+        arr.forEach(val => {
+          tags.push({ key: k, val, label: labels[k] || k });
+        });
+      }
+    });
+    return tags;
+  }, [appliedUpdatesFilters]);
+
+  const handleRemoveUpdatesFilterTag = (key: string, val: string) => {
+    setAppliedUpdatesFilters(prev => ({ ...prev, [key]: (prev[key as keyof typeof prev] as string[]).filter(v => v !== val) }));
+    setTempUpdatesFilters(prev => ({ ...prev, [key]: (prev[key as keyof typeof prev] as string[]).filter(v => v !== val) }));
+    showToast('Removed filter.');
+  };
+
+  const handleClearUpdatesFilters = () => {
+    const cleared = { channel: [], zone: [], region: [], city: [], parentDealer: [], serviceType: [], outlet: [] };
+    setAppliedUpdatesFilters(cleared);
+    setTempUpdatesFilters(cleared);
+    setPostTargetStore('Select Business Name');
+    showToast('Cleared all location filters.');
+  };
+
+  // Dynamic Audit Stores Data List with location tags for real filtering
+  const auditStoresList = [
+    {
+      name: 'Triumph Imphal',
+      code: '14390',
+      zone: 'EAST',
+      region: 'MANIPUR',
+      city: 'IMPHAL',
+      parentDealer: 'Triumph India',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Imphal Dealer Outlet',
+      grade: 'Grade C',
+      percent: 65,
+      verified: 'Yes',
+      website: 'No',
+      rating: '5.00',
+      resp: '0.00%',
+      rev7: '0',
+      rev15: '0',
+      rev30: '2',
+      post: 'No',
+      address: '1st Floor NH-2 Airport Road opposite Shivz Mahindra Showroom, Imphal, Manipur, 795001',
+      channel: 'Google Search'
+    },
+    {
+      name: 'Sai Service Bajaj',
+      code: '10001',
+      zone: 'WEST',
+      region: 'MAHARASHTRA',
+      city: 'PUNE',
+      parentDealer: 'Sai Service',
+      serviceType: 'Service & Spares',
+      outlet: 'Wakdewadi Main Outlet',
+      grade: 'Grade A',
+      percent: 94,
+      verified: 'Yes',
+      website: 'Yes',
+      rating: '4.80',
+      resp: '95.00%',
+      rev7: '4',
+      rev15: '12',
+      rev30: '32',
+      post: 'Yes',
+      address: 'Orange City Hospital Square, Kamala Chowk, Nagpur, Maharashtra 440025',
+      channel: 'Google Search'
+    },
+    {
+      name: 'JSB Bajaj',
+      code: '10057',
+      zone: 'NORTH',
+      region: 'DELHI NCR',
+      city: 'DELHI',
+      parentDealer: 'JSB Bajaj',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Tilak Nagar Branch',
+      grade: 'Grade B',
+      percent: 82,
+      verified: 'Yes',
+      website: 'Yes',
+      rating: '4.20',
+      resp: '80.00%',
+      rev7: '1',
+      rev15: '3',
+      rev30: '8',
+      post: 'Yes',
+      address: '392, 100 Feet Road, Gandhipuram, Coimbatore',
+      channel: 'Google Search'
+    },
+    {
+      name: 'KTM Central',
+      code: '10177',
+      zone: 'CENTRAL',
+      region: 'DELHI NCR',
+      city: 'GURUGRAM',
+      parentDealer: 'JSB Bajaj',
+      serviceType: 'Sales & Showroom',
+      outlet: 'CP Flagship Outlet',
+      grade: 'Grade B',
+      percent: 79,
+      verified: 'Yes',
+      website: 'No',
+      rating: '4.50',
+      resp: '50.00%',
+      rev7: '0',
+      rev15: '2',
+      rev30: '5',
+      post: 'No',
+      address: 'Badnera Rd, behind Bhartiya College, Sharda Nagar, Amravati, Maharashtra 444605',
+      channel: 'Google Search'
+    }
+  ];
+
+  // Audit Report Sub-View States
+  const [auditSubTab, setAuditSubTab] = useState<'SCORES' | 'PROFILE CRAWLER'>('SCORES');
+  const [auditStoreSelect, setAuditStoreSelect] = useState<string>('Triumph Imphal - 14390');
+  // Filter auditStoresList dynamically based on active filters
+  const filteredAuditStores = useMemo(() => {
+    return auditStoresList.filter(store => {
+      if (filters.channel && filters.channel.length > 0 && !filters.channel.includes(store.channel || 'Google Search')) return false;
+      if (filters.zone && filters.zone.length > 0 && !filters.zone.map(z => z.toUpperCase()).includes(store.zone.toUpperCase())) return false;
+      if (filters.region && filters.region.length > 0 && !filters.region.map(r => r.toUpperCase()).includes(store.region.toUpperCase())) return false;
+      if (filters.city && filters.city.length > 0 && !filters.city.map(c => c.toUpperCase()).includes(store.city.toUpperCase())) return false;
+      if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => store.parentDealer.toLowerCase().includes(d))) return false;
+      if (filters.serviceType && filters.serviceType.length > 0 && !filters.serviceType.map(s => s.toUpperCase()).includes(store.serviceType.toUpperCase())) return false;
+      if (filters.outlet && filters.outlet.length > 0 && !filters.outlet.map(o => o.toUpperCase()).includes(store.outlet.toUpperCase())) return false;
+      return true;
+    });
+  }, [filters]);
+
+  // Keep auditStoreSelect pointing to a valid store in the filtered list
+  useEffect(() => {
+    if (filteredAuditStores.length > 0) {
+      const exists = filteredAuditStores.some(s => `${s.name} - ${s.code}` === auditStoreSelect);
+      if (!exists) {
+        setAuditStoreSelect(`${filteredAuditStores[0].name} - ${filteredAuditStores[0].code}`);
+      }
+    } else {
+      setAuditStoreSelect('No stores match filters');
+    }
+  }, [filteredAuditStores, auditStoreSelect]);
+
+  // Selected audit store record
+  const selectedAuditStoreObj = useMemo(() => {
+    return auditStoresList.find(s => `${s.name} - ${s.code}` === auditStoreSelect) || auditStoresList[0];
+  }, [auditStoreSelect]);
+  const [crawlerSearch, setCrawlerSearch] = useState<string>('');
+  const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
 
   // Hover state for line chart tooltip
   const [chartTooltip, setChartTooltip] = useState<{ x: number; y: number; date: string; val: number } | null>(null);
@@ -452,6 +705,93 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
   };
+
+  const mockCrawlerRows = [
+    {
+      code: '10001',
+      masterName: 'bajaj auto - arun bajaj',
+      crawledName: 'arun bajaj, khamla chowk, nagpur',
+      masterAddress: 'Orange City Hospital Square, Kamala Chowk, Khamla, Nagpur, Maharashtra 440025',
+      crawledAddress: 'Patni Plaza Orange City Hospital Square Kamala Chowk, Khamla',
+      masterPhone: '9167030860',
+      crawledPhone: 'Matched',
+      masterUrl: 'arun-bajaj-khamla-nagpur.com',
+      crawledUrl: 'Matched',
+      matched: true
+    },
+    {
+      code: '10057',
+      masterName: 'jaikrishnaa bajaj coimbatore',
+      crawledName: 'jaikrishnaa bajaj, saibaba colony, coimbatore',
+      masterAddress: '392, 100 Feet Road, Gandhipuram, Coimbatore',
+      crawledAddress: 'Shop No. 7 & 8, Gowtham Complex Mettupalayam Road Saibaba Colony',
+      masterPhone: '9619295288',
+      crawledPhone: 'Crawled data not available',
+      masterUrl: 'jaikrishnaa-bajaj-gandhipuram-coimbatore.com',
+      crawledUrl: 'Matched',
+      matched: false
+    },
+    {
+      code: '10177',
+      masterName: 'kushal bajaj',
+      crawledName: 'kushal bajaj, sharda nagar, amravati',
+      masterAddress: 'Badnera Rd, behind Bhartiya College, Sharda Nagar, Amravati, Maharashtra 444605',
+      crawledAddress: 'Badnera Road behind Bhartiya College Sharda Nagar',
+      masterPhone: '8879941698',
+      crawledPhone: '8291014295',
+      masterUrl: 'kushal-bajaj-sharda-nagar-amravati.com',
+      crawledUrl: 'Matched',
+      matched: true
+    },
+    {
+      code: '10187',
+      masterName: 'k p mutha sales & service',
+      crawledName: 'k p mutha bajaj, prabhavati nagar, parbhani',
+      masterAddress: 'Parbhani-Jintur Rd, Prabhavati Nagar, Parbhani, Maharashtra 431401',
+      crawledAddress: 'Parbhani - Jintur Road Prabhavati Nagar',
+      masterPhone: 'No data found in the Master',
+      crawledPhone: '8879937717',
+      masterUrl: 'kpmutha-bajaj-prabhavati-nagar-parbhani.com',
+      crawledUrl: 'Matched',
+      matched: true
+    },
+    {
+      code: '10219',
+      masterName: 'No data found in the Master',
+      crawledName: 'mgb bajaj automobiles',
+      masterAddress: 'Plot No .11, Rithwik Enclave, Current Office Centre, Nellore DT',
+      crawledAddress: 'Ground Floor, Flat Number 11, GNT Road beside Nanda Orbit, Mall Rithwik Enclave',
+      masterPhone: '8291898769',
+      crawledPhone: 'Matched',
+      masterUrl: 'No data found in the Master',
+      crawledUrl: 'mgbrothers.com',
+      matched: false
+    },
+    {
+      code: '10257',
+      masterName: 'pagariya bajaj',
+      crawledName: 'pagariya auto centre bajaj, mehrun, jalgaon',
+      masterAddress: 'Nehru Chowk, Station Road, Jalgaon, Maharashtra, 425001',
+      crawledAddress: 'Nehru Chowk Station Road',
+      masterPhone: '9167085970',
+      crawledPhone: 'Matched',
+      masterUrl: 'pagariya-bajaj-midc-road-jalgaon.com',
+      crawledUrl: 'Matched',
+      matched: true
+    },
+    {
+      code: '10268',
+      masterName: 'bajaj auto (pagariya auto centre, aurangabad, adalat road)',
+      crawledName: 'pagariya auto centre bajaj, adalat road, chhatrapati sambhajinagar',
+      masterAddress: 'C/o Pagariya Tower Adalat Road, Opp: Dist Court, Chhatrapati Sambhajinagar, Maharashtra 431005',
+      crawledAddress: 'C/o Pagariya Tower Adalat Road, Opp: Dist Court',
+      masterPhone: '9167086697',
+      crawledPhone: 'Matched',
+      masterUrl: 'pagariya-bajaj-man-mandir-aurangbad.com',
+      crawledUrl: 'Matched',
+      matched: true
+    }
+  ];
 
   // Metric cards definitions with dynamic data generator based on filters
   const metrics: MetricCardData[] = useMemo(() => {
@@ -535,18 +875,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     ];
   }, [activeFilterCount]);
 
-  // Active selected metric object
-  const activeMetricObj = useMemo(() => {
-    return metrics.find(m => m.id === selectedMetric) || metrics[0];
-  }, [metrics, selectedMetric]);
+  // Active selected metric objects for multi-metric chart (shows all data when 0 cards selected)
+  const activeMetrics = useMemo(() => {
+    if (selectedMetrics.length === 0) {
+      return metrics; // When no cards selected, return all metrics
+    }
+    return metrics.filter(m => selectedMetrics.includes(m.id));
+  }, [metrics, selectedMetrics]);
 
   // Filtered stores table list
   const filteredStores = useMemo(() => {
     return mockStores.filter(store => {
-      if (filters.zone !== 'All' && store.zone && store.zone.toUpperCase() !== filters.zone.toUpperCase()) return false;
-      if (filters.region !== 'All' && store.region && store.region.toUpperCase() !== filters.region.toUpperCase()) return false;
-      if (filters.city !== 'All' && store.city && store.city.toUpperCase() !== filters.city.toUpperCase()) return false;
-      if (filters.parentDealer !== 'All' && !store.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return false;
+      if (filters.zone && filters.zone.length > 0 && store.zone && !filters.zone.map(z => z.toUpperCase()).includes(store.zone.toUpperCase())) return false;
+      if (filters.region && filters.region.length > 0 && store.region && !filters.region.map(r => r.toUpperCase()).includes(store.region.toUpperCase())) return false;
+      if (filters.city && filters.city.length > 0 && store.city && !filters.city.map(c => c.toUpperCase()).includes(store.city.toUpperCase())) return false;
+      if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => store.business.toLowerCase().includes(d))) return false;
       
       if (tableSearch.trim() !== '') {
         const q = tableSearch.toLowerCase();
@@ -570,10 +913,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       // Find matching store to apply quick filters
       const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
       if (matchingStore) {
-        if (filters.zone !== 'All' && matchingStore.zone && matchingStore.zone.toUpperCase() !== filters.zone.toUpperCase()) return;
-        if (filters.region !== 'All' && matchingStore.region && matchingStore.region.toUpperCase() !== filters.region.toUpperCase()) return;
-        if (filters.city !== 'All' && matchingStore.city && matchingStore.city.toUpperCase() !== filters.city.toUpperCase()) return;
-        if (filters.parentDealer !== 'All' && !matchingStore.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return;
+        if (filters.zone && filters.zone.length > 0 && matchingStore.zone && !filters.zone.map(z => z.toUpperCase()).includes(matchingStore.zone.toUpperCase())) return;
+        if (filters.region && filters.region.length > 0 && matchingStore.region && !filters.region.map(r => r.toUpperCase()).includes(matchingStore.region.toUpperCase())) return;
+        if (filters.city && filters.city.length > 0 && matchingStore.city && !filters.city.map(c => c.toUpperCase()).includes(matchingStore.city.toUpperCase())) return;
+        if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => matchingStore.business.toLowerCase().includes(d))) return;
       } else if (activeFilterCount > 0) {
         return;
       }
@@ -611,10 +954,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       // Find matching store to apply quick filters
       const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
       if (matchingStore) {
-        if (filters.zone !== 'All' && matchingStore.zone && matchingStore.zone.toUpperCase() !== filters.zone.toUpperCase()) return false;
-        if (filters.region !== 'All' && matchingStore.region && matchingStore.region.toUpperCase() !== filters.region.toUpperCase()) return false;
-        if (filters.city !== 'All' && matchingStore.city && matchingStore.city.toUpperCase() !== filters.city.toUpperCase()) return false;
-        if (filters.parentDealer !== 'All' && !matchingStore.business.toLowerCase().includes(filters.parentDealer.toLowerCase())) return false;
+        if (filters.zone && filters.zone.length > 0 && matchingStore.zone && !filters.zone.map(z => z.toUpperCase()).includes(matchingStore.zone.toUpperCase())) return false;
+        if (filters.region && filters.region.length > 0 && matchingStore.region && !filters.region.map(r => r.toUpperCase()).includes(matchingStore.region.toUpperCase())) return false;
+        if (filters.city && filters.city.length > 0 && matchingStore.city && !filters.city.map(c => c.toUpperCase()).includes(matchingStore.city.toUpperCase())) return false;
+        if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => matchingStore.business.toLowerCase().includes(d))) return false;
       } else if (activeFilterCount > 0) {
         return false;
       }
@@ -971,60 +1314,84 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* ⚡ QUICK FILTERS BAR - EVENLY SPACED FULL WIDTH GRID */}
-            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-2 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 w-full">
+            {/* ⚡ QUICK FILTERS BAR - SINGLE LINE & MULTI-SELECT WITH COUNT BADGES */}
+            <div className="bg-white border border-border-default/80 rounded-[20px] p-3 mb-2 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+              <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-0.5">
                 {Object.keys(filterOptions).map((key) => {
                   const filterKey = key as keyof typeof filterOptions;
                   const label = filterLabels[filterKey];
-                  const value = filters[filterKey];
-                  const isSelected = value !== 'All';
+                  const selectedArr = filters[filterKey] || [];
+                  const selectedCount = selectedArr.length;
                   const isDropdownOpen = openDropdown === filterKey;
 
                   return (
-                    <div key={filterKey} className="relative w-full">
+                    <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
                       <button
                         type="button"
                         onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
-                        className={`w-full flex h-[38px] items-center justify-between px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
-                          isSelected 
-                            ? 'bg-blue-50/80 border-blue-300 text-blue-700 shadow-xs' 
+                        className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
+                          selectedCount > 0 
+                            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
                             : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
                         }`}
                       >
-                        <span className="text-text-secondary font-bold truncate mr-1.5">{label}</span>
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
                           <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
+                            selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
                           }`}>
-                            {value}
+                            {selectedCount > 0 ? selectedCount : 'All'}
                           </span>
-                          <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                          <ChevronDown size={13} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
                         </div>
                       </button>
 
-                      {/* Dropdown Menu */}
+                      {/* Multi-Select Checkbox Dropdown Menu */}
                       {isDropdownOpen && (
                         <>
                           <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-60 max-h-60 overflow-y-auto custom-scrollbar">
-                            {filterOptions[filterKey].map(opt => (
-                              <button
-                                type="button"
-                                key={opt}
-                                onClick={() => {
-                                  setFilters(prev => ({ ...prev, [filterKey]: opt }));
-                                  setOpenDropdown(null);
-                                  showToast(`Filtered by ${label}: ${opt}`);
-                                }}
-                                className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-lg transition-all flex items-center justify-between ${
-                                  opt === value ? 'bg-primary-container text-primary font-black' : 'text-text-secondary hover:bg-slate-50'
-                                }`}
-                              >
-                                <span>{opt}</span>
-                                {opt === value && <Check size={14} strokeWidth={3} />}
-                              </button>
-                            ))}
+                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
+                            <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                              <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                              {selectedCount > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                                >
+                                  Clear
+                                </button>
+                              )}
+                            </div>
+
+                            {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                              const isChecked = selectedArr.includes(opt);
+                              return (
+                                <label
+                                  key={opt}
+                                  className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                    isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span className="truncate pr-2">{opt}</span>
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() => {
+                                      setFilters(prev => {
+                                        const current = prev[filterKey] || [];
+                                        const updated = current.includes(opt)
+                                          ? current.filter(item => item !== opt)
+                                          : [...current, opt];
+                                        return { ...prev, [filterKey]: updated };
+                                      });
+                                    }}
+                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                  />
+                                </label>
+                              );
+                            })}
                           </div>
                         </>
                       )}
@@ -1034,32 +1401,37 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* ACTIVE FILTER CHIPS BAR */}
+            {/* ACTIVE FILTER CHIPS BAR FOR MULTI-SELECT */}
             {activeFilterCount > 0 && (
               <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-blue-50/40 rounded-2xl border border-blue-100/80 animate-fade-in">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
+                  <span className="text-[11px] font-extrabold uppercase text-slate-400 tracking-wider mr-1">Active Filters ({activeFilterCount}):</span>
                   {Object.keys(filters).map(key => {
                     const filterKey = key as keyof typeof filters;
-                    const val = filters[filterKey];
-                    if (val === 'All') return null;
+                    const selectedItems = filters[filterKey] || [];
+                    if (selectedItems.length === 0) return null;
 
-                    return (
+                    return selectedItems.map(val => (
                       <span 
-                        key={key} 
-                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
+                        key={`${key}-${val}`} 
+                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-extrabold shadow-2xs"
                       >
-                        <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
-                        <span className="font-extrabold">{val}</span>
+                        <span className="text-slate-400 font-bold">{filterLabels[filterKey as string]}:</span>
+                        <span>{val}</span>
                         <button 
                           type="button"
-                          onClick={() => setFilters(prev => ({ ...prev, [filterKey]: 'All' }))}
+                          onClick={() => {
+                            setFilters(prev => ({
+                              ...prev,
+                              [filterKey]: (prev[filterKey] || []).filter(i => i !== val)
+                            }));
+                          }}
                           className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
                         >
                           <X size={12} />
                         </button>
                       </span>
-                    );
+                    ));
                   })}
                 </div>
 
@@ -1370,38 +1742,136 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               <div className="flex items-center gap-3">
-                {/* Date range button */}
+                {/* Product Standard Date Range Filter for Reviews */}
                 <div className="relative">
                   <button 
+                    type="button"
                     onClick={() => setShowReviewsDatePicker(!showReviewsDatePicker)}
-                    className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
+                    className="flex h-[40px] items-center gap-2.5 rounded-full border border-border-default bg-white px-4.5 text-[12.5px] font-semibold text-text-secondary hover:border-primary hover:text-primary transition-all cursor-pointer shadow-xs focus:outline-none"
                   >
-                    <CalendarIcon size={14} className="text-text-tertiary" />
-                    <span>{reviewsDateRange}</span>
-                    <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showReviewsDatePicker ? 'rotate-180' : ''}`} />
+                    <CalendarIcon className="w-4 h-4 text-primary shrink-0" />
+                    <span className="font-bold">{reviewsDateRange}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${showReviewsDatePicker ? 'rotate-180 text-primary' : ''}`} />
                   </button>
 
                   {showReviewsDatePicker && (
                     <>
                       <div className="fixed inset-0 z-40" onClick={() => setShowReviewsDatePicker(false)} />
-                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
-                        <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
-                        <div className="grid grid-cols-1 gap-1">
-                          {['23 MAY - 22 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
-                            <button
-                              key={range}
-                              onClick={() => {
-                                setReviewsDateRange(range);
-                                setShowReviewsDatePicker(false);
-                              }}
-                              className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
-                                range === reviewsDateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
-                              }`}
-                            >
-                              {range}
-                            </button>
-                          ))}
+                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px] animate-scale-in">
+                        
+                        {/* Left Side: Preset Periods */}
+                        <div className="w-full md:w-[200px] bg-slate-50/80 py-4 flex flex-col shrink-0">
+                          <div className="px-4.5 pb-2.5 text-[9.5px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                            Preset Periods
+                          </div>
+                          <div className="flex flex-col gap-0.5 shrink-0 w-full">
+                            {[
+                              { label: '23 MAY - 22 JUL' },
+                              { label: 'Today' },
+                              { label: 'Last 7 Days' },
+                              { label: 'Last 30 Days' },
+                              { label: 'Last 60 Days' },
+                              { label: 'Last 90 Days' },
+                              { label: 'Year to Date' }
+                            ].map(preset => {
+                              const active = reviewsDateRange === preset.label;
+                              return (
+                                <button
+                                  key={preset.label}
+                                  type="button"
+                                  onClick={() => {
+                                    setReviewsDateRange(preset.label);
+                                    setShowReviewsDatePicker(false);
+                                    showToast(`Reviews filtered for ${preset.label}`);
+                                  }}
+                                  className={`flex items-center justify-between py-2.5 cursor-pointer text-[12.5px] font-semibold transition-all text-left focus:outline-none ${
+                                    active 
+                                      ? 'bg-primary-container/70 text-primary border-l-[4px] border-primary pl-3.5 pr-4 font-bold' 
+                                      : 'text-text-secondary hover:bg-slate-100/70 border-l-[4px] border-transparent pl-4.5 pr-4'
+                                  }`}
+                                >
+                                  <span>{preset.label}</span>
+                                  {active && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
+
+                        {/* Right Side: Interactive DayPicker Calendar */}
+                        <div className="p-4 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
+                          
+                          {/* Header with Title and Date Inputs */}
+                          <div className="flex flex-col gap-2.5 mb-3 pb-3 border-b border-border-default shrink-0">
+                            <div className="text-left">
+                              <h4 className="text-[13px] font-extrabold text-text-primary">Select custom range</h4>
+                              <p className="text-[11px] text-text-tertiary font-medium mt-0.5">Pick custom start and end dates</p>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 justify-start">
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-[8.5px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">Start Date</span>
+                                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary-light/30 bg-primary-container/20 text-primary font-bold text-[11px] w-[115px] h-8">
+                                  <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
+                                  <span className="truncate">2026-05-23</span>
+                                </div>
+                              </div>
+                              
+                              <span className="text-slate-300 self-end mb-2 font-light text-[12px]">→</span>
+                              
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-[8.5px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">End Date</span>
+                                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary-light/30 bg-primary-container/20 text-primary font-bold text-[11px] w-[115px] h-8">
+                                  <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
+                                  <span className="truncate">2026-07-22</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Calendar Wrapper */}
+                          <div className="custom-calendar-wrapper relative">
+                            <DayPicker
+                              mode="range"
+                              numberOfMonths={1}
+                              pagedNavigation
+                              className="text-[12px]"
+                              components={{
+                                Chevron: (props) => {
+                                  const Icon = props.orientation === 'left' 
+                                    ? ChevronLeft 
+                                    : props.orientation === 'right' 
+                                      ? ChevronRight 
+                                      : ChevronDown;
+                                  return <Icon className={props.className} />;
+                                }
+                              }}
+                            />
+                          </div>
+
+                          {/* Footer Actions */}
+                          <div className="flex justify-end w-full gap-2.5 mt-3 pt-3 border-t border-border-default shrink-0">
+                            <button 
+                              type="button"
+                              onClick={() => setShowReviewsDatePicker(false)}
+                              className="px-4 py-1.5 rounded-xl text-[12px] font-semibold text-text-secondary hover:bg-slate-100 transition-colors cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => {
+                                setReviewsDateRange('Custom Range');
+                                setShowReviewsDatePicker(false);
+                                showToast('Custom reviews date range applied.');
+                              }}
+                              className="bg-primary text-white px-5 py-1.5 rounded-xl text-[12px] font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+                            >
+                              Apply Range
+                            </button>
+                          </div>
+                        </div>
+
                       </div>
                     </>
                   )}
@@ -2412,70 +2882,1736 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             )}
           </div>
         ) : activeTab === 'geobiz-updates' ? (
-          /* SUB-VIEW: UPDATES */
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-[22px] font-black text-text-primary tracking-tight">GMB Updates & Offers</h1>
-                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Publish Google Business Profile posts, seasonal offers, and store announcements.</p>
-              </div>
+          /* SUB-VIEW: UPDATES WITH INLINE FILTERS & APPLIED TAGS */
+          <div className="flex flex-col gap-6 animate-fade-in">
+            
+            {/* Header Title & Bulk Uploads Action */}
+            <div className="flex items-center justify-between border-b border-slate-200/80 pb-4">
+              <h1 className="text-[20px] font-black text-slate-800 tracking-tight">Uploads</h1>
               <button 
-                onClick={() => showToast('Opening GMB Post Publisher modal...')}
-                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                type="button"
+                onClick={() => showToast('Opening Bulk Uploads Manager...')}
+                className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
-                + Create GMB Post
+                Bulk Uploads
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Sub-Tabs Selection Bar (UPLOADS | OFFER | EVENT) */}
+            <div className="flex items-center gap-8 border-b border-slate-200/80 -mt-2">
               {[
-                { title: 'Monsoon Special Service Camp', type: 'Offer', status: 'Live', views: '24,500', clicks: '1,820' },
-                { title: 'New KTM ADV 390 Test Rides Open', type: 'Event', status: 'Live', views: '48,100', clicks: '3,940' },
-                { title: 'Festival Holiday Operating Hours', type: 'Update', status: 'Scheduled', views: '12,300', clicks: '650' },
-              ].map((up, idx) => (
-                <div key={idx} className="bg-white p-5 rounded-[22px] border border-border-default/80 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary-container text-primary">{up.type}</span>
-                      <span className="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">{up.status}</span>
-                    </div>
-                    <h3 className="text-[15px] font-black text-text-primary leading-snug">{up.title}</h3>
-                  </div>
-                  <div className="flex items-center justify-between border-t border-border-default/60 pt-4 mt-6 text-[12px] font-bold text-text-tertiary">
-                    <span>{up.views} Views</span>
-                    <span>{up.clicks} Clicks</span>
-                  </div>
-                </div>
+                { id: 'UPLOADS', label: 'UPLOADS' },
+                { id: 'OFFER', label: 'OFFER' },
+                { id: 'EVENT', label: 'EVENT' }
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setUpdatesSubTab(tab.id as any)}
+                  className={`pb-3.5 px-1 text-[13px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                    updatesSubTab === tab.id 
+                      ? 'text-primary font-black' 
+                      : 'text-slate-400 hover:text-slate-700'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {updatesSubTab === tab.id && (
+                    <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-primary rounded-t-full" />
+                  )}
+                </button>
               ))}
             </div>
+
+            {/* TAB 1: UPLOADS SCREENSHOT MATCH */}
+            {updatesSubTab === 'UPLOADS' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                {/* Left Column: Form Controls */}
+                <div className="lg:col-span-8 flex flex-col gap-5">
+                  
+                  {/* Post to * Field with Inline Filters and Applied Tags */}
+                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                        <span>Post to</span>
+                        <span className="text-rose-500">*</span>
+                      </label>
+                      
+                      <button 
+                        type="button"
+                        onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                          showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
+                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                        }`}
+                        title="Filter Locations"
+                      >
+                        <Filter size={15} />
+                        <span>Filter</span>
+                        {activeUpdatesFilterTags.length > 0 && (
+                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                            {activeUpdatesFilterTags.length}
+                          </span>
+                        )}
+                      </button>
+                    </div>
+
+                    <select
+                      value={postTargetStore}
+                      onChange={(e) => setPostTargetStore(e.target.value)}
+                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                    >
+                      <option value="Select Business Name">Select Business Name</option>
+                      <option value="All Business Locations (12)">All Business Locations (12)</option>
+                      <option value="Sai Service Bajaj - Wakdewadi">Sai Service Bajaj - Wakdewadi</option>
+                      <option value="JSB Bajaj - Tilak Nagar">JSB Bajaj - Tilak Nagar</option>
+                      <option value="Chetak Experience Center - Indiranagar">Chetak Experience Center - Indiranagar</option>
+                      <option value="KTM Central - CP">KTM Central - CP</option>
+                      <option value="Triumph Imphal">Triumph Imphal</option>
+                    </select>
+
+                    {/* APPLIED FILTERS TAGS STRIP */}
+                    {activeUpdatesFilterTags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
+                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        {activeUpdatesFilterTags.map(tag => (
+                          <span 
+                            key={`${tag.key}-${tag.val}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                          >
+                            <span className="text-slate-400 font-bold">{tag.label}:</span>
+                            <span className="font-black">{tag.val}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
+                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                            >
+                              <X size={12} />
+                            </button>
+                          </span>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={handleClearUpdatesFilters}
+                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                        >
+                          Clear All
+                        </button>
+                      </div>
+                    )}
+
+                    {/* INLINE FILTERS EXPANDABLE POPOVER (SINGLE LINE + MULTI-SELECT + NUMBER COUNT BADGES) */}
+                    {showInlineUpdatesFilter && (
+                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <button
+                            type="button"
+                            onClick={() => setShowInlineUpdatesFilter(false)}
+                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                          >
+                            <X size={16} />
+                          </button>
+                        </div>
+
+                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
+                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
+                          {Object.keys(filterOptions).map((key) => {
+                            const filterKey = key as keyof typeof filterOptions;
+                            const label = filterLabels[filterKey];
+                            const selectedArr = tempUpdatesFilters[filterKey] || [];
+                            const selectedCount = selectedArr.length;
+                            const isOpen = inlineOpenDropdown === filterKey;
+
+                            return (
+                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
+                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
+                                    selectedCount > 0 
+                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
+                                  <div className="flex items-center gap-1 shrink-0">
+                                    {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
+                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
+                                    }`}>
+                                      {selectedCount > 0 ? selectedCount : 'All'}
+                                    </span>
+                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                                  </div>
+                                </button>
+
+                                {/* Multi-Select Checkbox Menu */}
+                                {isOpen && (
+                                  <>
+                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
+                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
+                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                                        {selectedCount > 0 && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                                          >
+                                            Clear
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                                        const isChecked = selectedArr.includes(opt);
+                                        return (
+                                          <label
+                                            key={opt}
+                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                                            }`}
+                                          >
+                                            <span className="truncate pr-2">{opt}</span>
+                                            <input
+                                              type="checkbox"
+                                              checked={isChecked}
+                                              onChange={() => {
+                                                setTempUpdatesFilters(prev => {
+                                                  const current = prev[filterKey] || [];
+                                                  const updated = current.includes(opt)
+                                                    ? current.filter(i => i !== opt)
+                                                    : [...current, opt];
+                                                  return { ...prev, [filterKey]: updated };
+                                                });
+                                              }}
+                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                            />
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleClearUpdatesFilters();
+                              setShowInlineUpdatesFilter(false);
+                            }}
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                          >
+                            Clear
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedUpdatesFilters(tempUpdatesFilters);
+                              setShowInlineUpdatesFilter(false);
+                              showToast('Applied location filters!');
+                            }}
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Media * Field */}
+                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3">
+                    <label className="text-[13px] font-extrabold text-slate-800">
+                      Media <span className="text-rose-500">*</span>
+                    </label>
+                    <p className="text-[12px] font-semibold text-slate-400">
+                      Share photos. Google posts can not exceed 1 photos.
+                    </p>
+
+                    <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 hover:bg-slate-50 transition-colors">
+                      {postImage ? (
+                        <div className="relative w-full max-w-sm h-44 rounded-xl overflow-hidden border border-slate-200 group">
+                          <img src={postImage} alt="Post Upload" className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            onClick={() => setPostImage(null)}
+                            className="absolute top-2 right-2 bg-slate-900/80 text-white p-1.5 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                            title="Remove Photo"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ) : (
+                        <label className="flex flex-col items-center gap-3 cursor-pointer">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files && e.target.files[0]) {
+                                const url = URL.createObjectURL(e.target.files[0]);
+                                setPostImage(url);
+                                showToast('Photo uploaded successfully!');
+                              }
+                            }}
+                          />
+                          <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-[13px] font-bold shadow-xs hover:brightness-110 transition-all flex items-center gap-2">
+                            <Camera size={16} />
+                            ADD PHOTOS
+                          </span>
+                        </label>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Caption * & CTA Fields */}
+                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-5">
+                    <div className="flex flex-col gap-2">
+                      <label className="text-[13px] font-extrabold text-slate-800">
+                        Caption<span className="text-rose-500">*</span>
+                      </label>
+                      <textarea
+                        value={postCaption}
+                        onChange={(e) => setPostCaption(e.target.value)}
+                        placeholder="Write your post caption..."
+                        rows={4}
+                        className="w-full p-4 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-700 outline-none focus:border-primary transition-all resize-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <label className="text-[13px] font-extrabold text-slate-800">CTA</label>
+                      <select
+                        value={postCta}
+                        onChange={(e) => setPostCta(e.target.value)}
+                        className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                      >
+                        <option value="NONE">NONE</option>
+                        <option value="BOOK">BOOK</option>
+                        <option value="ORDER">ORDER</option>
+                        <option value="BUY">BUY</option>
+                        <option value="LEARN_MORE">LEARN MORE</option>
+                        <option value="SIGN_UP">SIGN UP</option>
+                        <option value="CALL">CALL</option>
+                      </select>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => showToast('Opening Post Scheduler calendar...')}
+                        className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                      >
+                        SCHEDULE POST
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => showToast('GMB Post published successfully!')}
+                        className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                      >
+                        POST
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Right Column: Live Google Business Profile Preview */}
+                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
+                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                  
+                  {/* Google Business Post Mock Preview Card */}
+                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
+                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                        G
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                          {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
+                        </span>
+                        <span className="text-[10px] font-bold text-slate-400">Google Business Post &middot; Just now</span>
+                      </div>
+                    </div>
+
+                    {postImage ? (
+                      <div className="w-full h-48 bg-slate-100 overflow-hidden">
+                        <img src={postImage} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <div className="w-full h-44 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                        No Image Selected
+                      </div>
+                    )}
+
+                    <div className="p-4 flex flex-col gap-3">
+                      <p className="text-[12.5px] font-medium text-slate-700 leading-relaxed whitespace-pre-wrap">
+                        {postCaption || 'Your post caption preview will appear here...'}
+                      </p>
+
+                      {postCta !== 'NONE' && (
+                        <button
+                          type="button"
+                          className="self-start px-4 py-1.5 rounded-lg bg-primary text-white text-[11.5px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                        >
+                          {postCta.replace('_', ' ')}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {/* TAB 2: OFFER SCREENSHOT MATCH */}
+            {updatesSubTab === 'OFFER' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
+                
+                {/* Left Column: Offer Form Controls */}
+                <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
+                  <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Offer</h2>
+
+                  {/* Post to * Field with Inline Filters and Applied Tags */}
+                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                        <span>Post to</span>
+                        <span className="text-rose-500">*</span>
+                      </label>
+                      
+                      <button 
+                        type="button"
+                        onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                          showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
+                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                        }`}
+                        title="Filter Locations"
+                      >
+                        <Filter size={15} />
+                        <span>Filter</span>
+                        {activeUpdatesFilterTags.length > 0 && (
+                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                            {activeUpdatesFilterTags.length}
+                          </span>
+                        )}
+                      </button>
+                    </div>
+
+                    <select
+                      value={postTargetStore}
+                      onChange={(e) => setPostTargetStore(e.target.value)}
+                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                    >
+                      <option value="Select Business Name">Select Business Name</option>
+                      <option value="All Business Locations (12)">All Business Locations (12)</option>
+                      <option value="Sai Service Bajaj - Wakdewadi">Sai Service Bajaj - Wakdewadi</option>
+                      <option value="JSB Bajaj - Tilak Nagar">JSB Bajaj - Tilak Nagar</option>
+                    </select>
+
+                    {/* APPLIED FILTERS TAGS STRIP */}
+                    {activeUpdatesFilterTags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
+                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        {activeUpdatesFilterTags.map(tag => (
+                          <span 
+                            key={`${tag.key}-${tag.val}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                          >
+                            <span className="text-slate-400 font-bold">{tag.label}:</span>
+                            <span className="font-black">{tag.val}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
+                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                            >
+                              <X size={12} />
+                            </button>
+                          </span>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={handleClearUpdatesFilters}
+                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                        >
+                          Clear All
+                        </button>
+                      </div>
+                    )}
+                    {/* INLINE FILTERS EXPANDABLE POPOVER (MULTI-SELECT PILL BAR) */}
+                    {showInlineUpdatesFilter && (
+                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <button
+                            type="button"
+                            onClick={() => setShowInlineUpdatesFilter(false)}
+                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                          >
+                            <X size={16} />
+                          </button>
+                        </div>
+
+                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
+                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
+                          {Object.keys(filterOptions).map((key) => {
+                            const filterKey = key as keyof typeof filterOptions;
+                            const label = filterLabels[filterKey];
+                            const selectedArr = tempUpdatesFilters[filterKey] || [];
+                            const selectedCount = selectedArr.length;
+                            const isOpen = inlineOpenDropdown === filterKey;
+
+                            return (
+                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
+                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
+                                    selectedCount > 0
+                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
+                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
+                                  <div className="flex items-center gap-1 shrink-0">
+                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
+                                    }`}>
+                                      {selectedCount > 0 ? selectedCount : 'All'}
+                                    </span>
+                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                                  </div>
+                                </button>
+
+                                {/* Multi-Select Checkbox Menu */}
+                                {isOpen && (
+                                  <>
+                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
+                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
+                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                                        {selectedCount > 0 && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                                          >
+                                            Clear
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                                        const isChecked = selectedArr.includes(opt);
+                                        return (
+                                          <label
+                                            key={opt}
+                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                                            }`}
+                                          >
+                                            <span className="truncate pr-2">{opt}</span>
+                                            <input
+                                              type="checkbox"
+                                              checked={isChecked}
+                                              onChange={() => {
+                                                setTempUpdatesFilters(prev => {
+                                                  const current = prev[filterKey] || [];
+                                                  const updated = current.includes(opt)
+                                                    ? current.filter(i => i !== opt)
+                                                    : [...current, opt];
+                                                  return { ...prev, [filterKey]: updated };
+                                                });
+                                              }}
+                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                            />
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleClearUpdatesFilters();
+                              setShowInlineUpdatesFilter(false);
+                            }}
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                          >
+                            Clear
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedUpdatesFilters(tempUpdatesFilters);
+                              setShowInlineUpdatesFilter(false);
+                              showToast('Applied location filters!');
+                            }}
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Media Dropzone */}
+                    <div className="flex flex-col gap-2">
+                      <label className="text-[13px] font-extrabold text-slate-800">
+                        Media <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition-colors h-44">
+                        {postImage ? (
+                          <div className="relative w-full h-full rounded-xl overflow-hidden group">
+                            <img src={postImage} alt="Offer Upload" className="w-full h-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => setPostImage(null)}
+                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                            >
+                              <X size={12} />
+                            </button>
+                          </div>
+                        ) : (
+                          <label className="flex flex-col items-center gap-2 cursor-pointer w-full h-full justify-center">
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                if (e.target.files && e.target.files[0]) {
+                                  setPostImage(URL.createObjectURL(e.target.files[0]));
+                                  showToast('Offer photo uploaded!');
+                                }
+                              }}
+                            />
+                            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-primary flex items-center justify-center">
+                              <Upload size={20} />
+                            </div>
+                            <span className="text-[12.5px] font-black text-slate-800">Click or drag file to upload</span>
+                            <span className="text-[10.5px] font-semibold text-slate-400">Single image upload support.</span>
+                          </label>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Dates & Details */}
+                    <div className="flex flex-col gap-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">
+                            Start Date <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={offerStartDate}
+                            onChange={(e) => setOfferStartDate(e.target.value)}
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">
+                            End Date <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={offerEndDate}
+                            onChange={(e) => setOfferEndDate(e.target.value)}
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-1.5">
+                        <div className="flex items-center justify-between">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">Add more details (Optional)</label>
+                          <span className="text-[11px] font-bold text-slate-400">{offerDetails.length}/1500</span>
+                        </div>
+                        <textarea
+                          value={offerDetails}
+                          onChange={(e) => setOfferDetails(e.target.value)}
+                          rows={3}
+                          className="w-full p-3.5 rounded-xl border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Offer Title & Voucher Code */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between">
+                        <label className="text-[12.5px] font-extrabold text-slate-800">
+                          Offer Title <span className="text-rose-500">*</span>
+                        </label>
+                        <span className="text-[11px] font-bold text-slate-400">{offerTitle.length}/58</span>
+                      </div>
+                      <input
+                        type="text"
+                        value={offerTitle}
+                        onChange={(e) => setOfferTitle(e.target.value)}
+                        placeholder="Example: 20% off in store"
+                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[12.5px] font-extrabold text-slate-800">Voucher Code (Optional)</label>
+                      <input
+                        type="text"
+                        value={offerVoucherCode}
+                        onChange={(e) => setOfferVoucherCode(e.target.value)}
+                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Redeem Link & Terms */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[12.5px] font-extrabold text-slate-800">Link to redeem offer (Optional)</label>
+                      <input
+                        type="text"
+                        value={offerRedeemLink}
+                        onChange={(e) => setOfferRedeemLink(e.target.value)}
+                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[12.5px] font-extrabold text-slate-800">Terms and Conditions (Optional)</label>
+                      <textarea
+                        value={offerTerms}
+                        onChange={(e) => setOfferTerms(e.target.value)}
+                        rows={2}
+                        className="w-full p-3 rounded-xl border border-slate-200 text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Footer Buttons (SCHEDULE POST & POST) */}
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => showToast('Opening Offer Scheduler calendar...')}
+                      className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                    >
+                      SCHEDULE POST
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => showToast('Offer published successfully!')}
+                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                    >
+                      POST
+                    </button>
+                  </div>
+
+                </div>
+
+                {/* Right Column: Live Offer Preview Panel */}
+                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
+                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                  
+                  {/* Google Business Offer Preview Card */}
+                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
+                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                        G
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                          {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
+                        </span>
+                        <span className="text-[10px] font-bold text-slate-400">Google Business Offer &middot; Just now</span>
+                      </div>
+                    </div>
+
+                    {postImage ? (
+                      <div className="w-full h-44 bg-slate-100 overflow-hidden">
+                        <img src={postImage} alt="Offer Preview" className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <div className="w-full h-40 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                        No Offer Media Selected
+                      </div>
+                    )}
+
+                    <div className="p-4 flex flex-col gap-2.5">
+                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-black uppercase">
+                        <span>Special Offer</span>
+                      </div>
+
+                      <h4 className="text-[14px] font-black text-slate-800 leading-snug">
+                        {offerTitle || 'Your Offer Title Preview'}
+                      </h4>
+
+                      {(offerStartDate || offerEndDate) && (
+                        <div className="text-[11px] font-extrabold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">
+                          Valid: {offerStartDate || 'Start Date'} &ndash; {offerEndDate || 'End Date'}
+                        </div>
+                      )}
+
+                      <p className="text-[12px] font-medium text-slate-600 leading-relaxed whitespace-pre-wrap mt-0.5">
+                        {offerDetails || 'Offer details preview will appear here...'}
+                      </p>
+
+                      {offerVoucherCode && (
+                        <div className="p-2.5 bg-amber-50 border border-dashed border-amber-300 rounded-xl text-center">
+                          <span className="text-[10px] font-black uppercase text-amber-600 block">Voucher Code</span>
+                          <span className="text-[13px] font-black text-amber-800">{offerVoucherCode}</span>
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                      >
+                        REDEEM OFFER
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {updatesSubTab === 'EVENT' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
+                
+                {/* Left Column: Event Form Controls */}
+                <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
+                  <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Event</h2>
+
+                  {/* Post to * Field with Inline Filters and Applied Tags */}
+                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                        <span>Post to</span>
+                        <span className="text-rose-500">*</span>
+                      </label>
+                      
+                      <button 
+                        type="button"
+                        onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                          showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
+                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                        }`}
+                        title="Filter Locations"
+                      >
+                        <Filter size={15} />
+                        <span>Filter</span>
+                        {activeUpdatesFilterTags.length > 0 && (
+                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                            {activeUpdatesFilterTags.length}
+                          </span>
+                        )}
+                      </button>
+                    </div>
+
+                    <select
+                      value={postTargetStore}
+                      onChange={(e) => setPostTargetStore(e.target.value)}
+                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                    >
+                      <option value="Select Business Name">Select Business Name</option>
+                      <option value="All Business Locations (12)">All Business Locations (12)</option>
+                      <option value="Sai Service Bajaj - Wakdewadi">Sai Service Bajaj - Wakdewadi</option>
+                      <option value="JSB Bajaj - Tilak Nagar">JSB Bajaj - Tilak Nagar</option>
+                    </select>
+
+                    {/* APPLIED FILTERS TAGS STRIP */}
+                    {activeUpdatesFilterTags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
+                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        {activeUpdatesFilterTags.map(tag => (
+                          <span 
+                            key={`${tag.key}-${tag.val}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                          >
+                            <span className="text-slate-400 font-bold">{tag.label}:</span>
+                            <span className="font-black">{tag.val}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
+                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                            >
+                              <X size={12} />
+                            </button>
+                          </span>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={handleClearUpdatesFilters}
+                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                        >
+                          Clear All
+                        </button>
+                      </div>
+                    )}
+
+                    {/* INLINE FILTERS EXPANDABLE POPOVER (MULTI-SELECT PILL BAR) */}
+                    {showInlineUpdatesFilter && (
+                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <button
+                            type="button"
+                            onClick={() => setShowInlineUpdatesFilter(false)}
+                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                          >
+                            <X size={16} />
+                          </button>
+                        </div>
+
+                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
+                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
+                          {Object.keys(filterOptions).map((key) => {
+                            const filterKey = key as keyof typeof filterOptions;
+                            const label = filterLabels[filterKey];
+                            const selectedArr = tempUpdatesFilters[filterKey] || [];
+                            const selectedCount = selectedArr.length;
+                            const isOpen = inlineOpenDropdown === filterKey;
+
+                            return (
+                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
+                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
+                                    selectedCount > 0
+                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
+                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
+                                  <div className="flex items-center gap-1 shrink-0">
+                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
+                                    }`}>
+                                      {selectedCount > 0 ? selectedCount : 'All'}
+                                    </span>
+                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                                  </div>
+                                </button>
+
+                                {/* Multi-Select Checkbox Menu */}
+                                {isOpen && (
+                                  <>
+                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
+                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
+                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                                        {selectedCount > 0 && (
+                                          <button
+                                            type="button"
+                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                                          >
+                                            Clear
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                                        const isChecked = selectedArr.includes(opt);
+                                        return (
+                                          <label
+                                            key={opt}
+                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                                            }`}
+                                          >
+                                            <span className="truncate pr-2">{opt}</span>
+                                            <input
+                                              type="checkbox"
+                                              checked={isChecked}
+                                              onChange={() => {
+                                                setTempUpdatesFilters(prev => {
+                                                  const current = prev[filterKey] || [];
+                                                  const updated = current.includes(opt)
+                                                    ? current.filter(i => i !== opt)
+                                                    : [...current, opt];
+                                                  return { ...prev, [filterKey]: updated };
+                                                });
+                                              }}
+                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                            />
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleClearUpdatesFilters();
+                              setShowInlineUpdatesFilter(false);
+                            }}
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                          >
+                            Clear
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedUpdatesFilters(tempUpdatesFilters);
+                              setShowInlineUpdatesFilter(false);
+                              showToast('Applied location filters!');
+                            }}
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Media Dropzone */}
+                    <div className="flex flex-col gap-2">
+                      <label className="text-[13px] font-extrabold text-slate-800">
+                        Media <span className="text-rose-500">*</span>
+                      </label>
+                      <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition-colors h-44">
+                        {postImage ? (
+                          <div className="relative w-full h-full rounded-xl overflow-hidden group">
+                            <img src={postImage} alt="Event Upload" className="w-full h-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => setPostImage(null)}
+                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                            >
+                              <X size={12} />
+                            </button>
+                          </div>
+                        ) : (
+                          <label className="flex flex-col items-center gap-2 cursor-pointer w-full h-full justify-center">
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                if (e.target.files && e.target.files[0]) {
+                                  setPostImage(URL.createObjectURL(e.target.files[0]));
+                                  showToast('Event photo uploaded!');
+                                }
+                              }}
+                            />
+                            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                              <Upload size={20} />
+                            </div>
+                            <span className="text-[12.5px] font-black text-slate-800">Click or drag file to upload</span>
+                            <span className="text-[10.5px] font-semibold text-slate-400">Single image upload support.</span>
+                          </label>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Dates & Times */}
+                    <div className="flex flex-col gap-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">
+                            Start Date <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={eventStartDate}
+                            onChange={(e) => setEventStartDate(e.target.value)}
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">
+                            End Date <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={eventEndDate}
+                            onChange={(e) => setEventEndDate(e.target.value)}
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">Start Time</label>
+                          <input
+                            type="text"
+                            value={eventStartTime}
+                            onChange={(e) => setEventStartTime(e.target.value)}
+                            placeholder="e.g. 10:00 AM"
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary"
+                          />
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                          <label className="text-[12.5px] font-extrabold text-slate-800">End Time</label>
+                          <input
+                            type="text"
+                            value={eventEndTime}
+                            onChange={(e) => setEventEndTime(e.target.value)}
+                            placeholder="e.g. 06:00 PM"
+                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Event Title & Details */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[12.5px] font-extrabold text-slate-800">
+                        Event Title <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={eventTitle}
+                        onChange={(e) => setEventTitle(e.target.value)}
+                        placeholder="e.g. Test Ride Camp"
+                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[12.5px] font-extrabold text-slate-800">Add Button (CTA)</label>
+                      <select
+                        value={eventCta}
+                        onChange={(e) => setEventCta(e.target.value)}
+                        className="w-full h-[40px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                      >
+                        <option value="NONE">NONE</option>
+                        <option value="BOOK">BOOK</option>
+                        <option value="ORDER">ORDER</option>
+                        <option value="BUY">BUY</option>
+                        <option value="LEARN_MORE">LEARN MORE</option>
+                        <option value="SIGN_UP">SIGN UP</option>
+                        <option value="CALL">CALL</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[12.5px] font-extrabold text-slate-800">Add more details (Optional)</label>
+                    <textarea
+                      value={eventDetails}
+                      onChange={(e) => setEventDetails(e.target.value)}
+                      rows={3}
+                      placeholder="Write event description..."
+                      className="w-full p-3.5 rounded-xl border border-slate-200 text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                    />
+                  </div>
+
+                  {/* Footer Buttons (SCHEDULE POST & POST) */}
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => showToast('Opening Event Scheduler calendar...')}
+                      className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                    >
+                      SCHEDULE POST
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => showToast('Event published successfully!')}
+                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                    >
+                      POST
+                    </button>
+                  </div>
+
+                </div>
+
+                {/* Right Column: Live Event Preview Panel */}
+                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
+                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                  
+                  {/* Google Business Event Preview Card */}
+                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
+                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                        G
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                          {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
+                        </span>
+                        <span className="text-[10px] font-bold text-slate-400">Google Business Event &middot; Just now</span>
+                      </div>
+                    </div>
+
+                    {postImage ? (
+                      <div className="w-full h-44 bg-slate-100 overflow-hidden">
+                        <img src={postImage} alt="Event Preview" className="w-full h-full object-cover" />
+                      </div>
+                    ) : (
+                      <div className="w-full h-40 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                        No Event Media Selected
+                      </div>
+                    )}
+
+                    <div className="p-4 flex flex-col gap-2.5">
+                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10.5px] font-black uppercase">
+                        <span>Event</span>
+                      </div>
+
+                      <h4 className="text-[14px] font-black text-slate-800 leading-snug">
+                        {eventTitle || 'Your Event Title Preview'}
+                      </h4>
+
+                      {(eventStartDate || eventEndDate || eventStartTime || eventEndTime) && (
+                        <div className="text-[11px] font-extrabold text-indigo-800 bg-indigo-50/70 px-2.5 py-1.5 rounded-xl border border-indigo-100 flex flex-col gap-0.5">
+                          <span>📅 {eventStartDate || 'Start'} &ndash; {eventEndDate || 'End'}</span>
+                          {(eventStartTime || eventEndTime) && (
+                            <span className="text-[10px] font-bold text-indigo-600">⏰ {eventStartTime} - {eventEndTime}</span>
+                          )}
+                        </div>
+                      )}
+
+                      <p className="text-[12px] font-medium text-slate-600 leading-relaxed whitespace-pre-wrap mt-0.5">
+                        {eventDetails || 'Event details preview will appear here...'}
+                      </p>
+
+                      {eventCta !== 'NONE' && (
+                        <button
+                          type="button"
+                          className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                        >
+                          {eventCta.replace('_', ' ')}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            )}
+
           </div>
         ) : activeTab === 'geobiz-audit' ? (
-          /* SUB-VIEW: AUDIT */
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-[22px] font-black text-text-primary tracking-tight">GeoBiz Location Citation Audit</h1>
-                <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">NAP consistency, listing accuracy, and duplicate profile scanner.</p>
-              </div>
-              <button 
-                onClick={() => showToast('Running full listing citation audit scan...')}
-                className="px-4 py-2.5 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+          /* SUB-VIEW: AUDIT REPORT MATCHING PRODUCT DESIGN SCREENSHOTS 100% */
+          <div className="flex flex-col gap-5 animate-fade-in bg-[#f8f9fa] -m-6 p-6 min-h-[calc(100vh-80px)]">
+            
+            {/* Top Bar: Title & Store Selector */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+              <span className="text-[15px] font-bold text-slate-800 tracking-tight">Audit Report</span>
+
+              <select
+                value={auditStoreSelect}
+                onChange={(e) => setAuditStoreSelect(e.target.value)}
+                className="h-[36px] px-3 rounded-lg border border-slate-300 bg-white text-[12.5px] font-semibold text-slate-700 outline-none focus:border-blue-600 cursor-pointer min-w-[220px]"
               >
-                Run Audit Scan
+                {filteredAuditStores.length > 0 ? (
+                  filteredAuditStores.map(store => (
+                    <option key={store.code} value={`${store.name} - ${store.code}`}>
+                      {store.name} - {store.code}
+                    </option>
+                  ))
+                ) : (
+                  <option value="No stores match filters">No stores match filters</option>
+                )}
+              </select>
+            </div>
+
+            {/* TOP LOCATION FILTERS BAR (DEFAULT = NOTHING SELECTED / ALL) */}
+            <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs">
+              <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-0.5">
+                {Object.keys(filterOptions).map((key) => {
+                  const filterKey = key as keyof typeof filterOptions;
+                  const label = filterLabels[filterKey];
+                  const selectedArr = filters[filterKey] || [];
+                  const selectedCount = selectedArr.length;
+                  const isDropdownOpen = openDropdown === filterKey;
+
+                  return (
+                    <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
+                        className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
+                          selectedCount > 0 
+                            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
+                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
+                            selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
+                          }`}>
+                            {selectedCount > 0 ? selectedCount : 'All'}
+                          </span>
+                          <ChevronDown size={13} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                        </div>
+                      </button>
+
+                      {/* Multi-Select Checkbox Dropdown Menu */}
+                      {isDropdownOpen && (
+                        <>
+                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+                          <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
+                            <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                              <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                              {selectedCount > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                                >
+                                  Clear
+                                </button>
+                              )}
+                            </div>
+
+                            {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                              const isChecked = selectedArr.includes(opt);
+                              return (
+                                <label
+                                  key={opt}
+                                  className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                    isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span className="truncate pr-2">{opt}</span>
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() => {
+                                      setFilters(prev => {
+                                        const current = prev[filterKey] || [];
+                                        const updated = current.includes(opt)
+                                          ? current.filter(item => item !== opt)
+                                          : [...current, opt];
+                                        return { ...prev, [filterKey]: updated };
+                                      });
+                                    }}
+                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                  />
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ACTIVE FILTER TAGS STRIP IF ANY FILTER IS CHECKED */}
+            {activeFilterCount > 0 && (
+              <div className="flex flex-wrap items-center gap-2 p-3 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
+                <span className="text-[11px] font-extrabold uppercase text-slate-400 mr-1">Active Filters ({activeFilterCount}):</span>
+                {Object.keys(filters).map(key => {
+                  const filterKey = key as keyof typeof filters;
+                  const selectedItems = filters[filterKey] || [];
+                  if (selectedItems.length === 0) return null;
+
+                  return selectedItems.map(val => (
+                    <span 
+                      key={`${key}-${val}`} 
+                      className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold shadow-2xs"
+                    >
+                      <span className="text-slate-400 font-bold">{filterLabels[filterKey as string]}:</span>
+                      <span>{val}</span>
+                      <button 
+                        type="button"
+                        onClick={() => {
+                          setFilters(prev => ({
+                            ...prev,
+                            [filterKey]: (prev[filterKey] || []).filter(i => i !== val)
+                          }));
+                        }}
+                        className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  ));
+                })}
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-auto"
+                >
+                  Clear All
+                </button>
+              </div>
+            )}
+
+            {/* SUB-TABS NAVIGATION BAR (SCORES | PROFILE CRAWLER) MATCHING SCREENSHOT */}
+            <div className="flex items-center gap-6 border-b border-slate-200 bg-white px-4 pt-1 rounded-t-xl">
+              <button
+                type="button"
+                onClick={() => setAuditSubTab('SCORES')}
+                className={`pb-3 px-2 text-[12.5px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                  auditSubTab === 'SCORES' 
+                    ? 'text-blue-600 font-black border-b-2 border-blue-600' 
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                SCORES
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuditSubTab('PROFILE CRAWLER')}
+                className={`pb-3 px-2 text-[12.5px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                  auditSubTab === 'PROFILE CRAWLER' 
+                    ? 'text-blue-600 font-black border-b-2 border-blue-600' 
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                PROFILE CRAWLER
               </button>
             </div>
 
-            <div className="bg-white p-6 rounded-[24px] border border-border-default/80 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-black text-[24px]">
-                  94
+            {/* 1. SCORES SUB-TAB VIEW (MATCHING IMAGE 1 SCREENSHOT EXACTLY) */}
+            {auditSubTab === 'SCORES' && (
+              <div className="flex flex-col gap-4 animate-fade-in">
+                
+                {/* Download as a PDF Link */}
+                <div className="flex justify-end pr-1">
+                  <button
+                    type="button"
+                    onClick={() => showToast('Downloading Audit Report PDF...')}
+                    className="flex items-center gap-1.5 text-[12.5px] font-bold text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
+                  >
+                    <Download size={14} className="text-slate-500" />
+                    <span>Download as a PDF</span>
+                  </button>
                 </div>
-                <div>
-                  <h3 className="text-[18px] font-black text-text-primary">Overall Audit Score: Excellent</h3>
-                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">94% of business profiles meet Google search indexing standards.</p>
+
+                {/* Hero Header Card matching Image 1 */}
+                <div className="bg-white border border-slate-200/90 rounded-xl p-6 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
+                  
+                  <div className="flex flex-col md:flex-row items-center gap-8">
+                    {/* Glocal Logo & Store Image */}
+                    <div className="flex flex-col gap-3 items-start shrink-0">
+                      <div className="text-[24px] font-black tracking-tight text-slate-900 font-sans">
+                        G<span className="text-slate-900">local</span>
+                      </div>
+                      <div className="w-44 h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center relative">
+                        <img 
+                          src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" 
+                          alt="Triumph Imphal Store" 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Store Title & Address */}
+                    <div className="flex flex-col items-center md:items-start text-center md:text-left">
+                      <h2 className="text-[17px] font-black text-slate-900 tracking-tight mb-1">
+                        {selectedAuditStoreObj.name}
+                      </h2>
+                      <p className="text-[12px] font-semibold text-slate-600 max-w-sm leading-relaxed">
+                        {selectedAuditStoreObj.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Circular Donut Grade Ring */}
+                  <div className="relative w-36 h-36 flex items-center justify-center shrink-0">
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                      <path
+                        className="text-slate-200"
+                        strokeWidth="3.5"
+                        stroke="currentColor"
+                        fill="none"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <path
+                        className="text-[#0066FF]"
+                        strokeDasharray={`${selectedAuditStoreObj.percent}, 100`}
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        stroke="currentColor"
+                        fill="none"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-[13px] font-black text-slate-900">{selectedAuditStoreObj.grade}</span>
+                    </div>
+                  </div>
+
                 </div>
+
+                {/* Audit Cards Grid matching Image 1 */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                  
+                  {/* Column 1: Listing Status & Business Images */}
+                  <div className="flex flex-col gap-4">
+                    {/* Listing Status */}
+                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
+                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Listing Status</h3>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12.5px] font-bold text-slate-700">Verified</span>
+                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
+                          selectedAuditStoreObj.verified === 'Yes' ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                        }`}>
+                          {selectedAuditStoreObj.verified}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Business Images */}
+                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
+                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Images</h3>
+                      {[
+                        { label: 'Logo', status: 'Yes' },
+                        { label: 'Cover', status: 'Yes' },
+                        { label: 'Customer Images', status: 'Yes' }
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center justify-between">
+                          <span className="text-[12.5px] font-bold text-slate-700">{item.label}</span>
+                          <span className="px-3 py-0.5 rounded-full bg-[#4CAF50] text-white text-[11px] font-bold">{item.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Column 2: Business Details */}
+                  <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
+                    <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Details</h3>
+                    {[
+                      { label: 'Name', status: 'Yes', ok: true },
+                      { label: 'Category', status: 'Yes', ok: true },
+                      { label: 'Address', status: 'Yes', ok: true },
+                      { label: 'Hours', status: 'Yes', ok: true },
+                      { label: 'Website', status: selectedAuditStoreObj.website, ok: selectedAuditStoreObj.website === 'Yes' },
+                      { label: 'Phone', status: 'Yes', ok: true },
+                      { label: 'Description', status: 'Yes', ok: true }
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center justify-between">
+                        <span className="text-[12.5px] font-bold text-slate-700">{item.label}</span>
+                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
+                          item.ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                        }`}>
+                          {item.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Column 3: Business Reputation & Content */}
+                  <div className="flex flex-col gap-4">
+                    {/* Business Reputation */}
+                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
+                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Reputation</h3>
+                      {[
+                        { label: 'Rating', val: selectedAuditStoreObj.rating, color: 'bg-[#4CAF50] text-white' },
+                        { label: 'Reviews Responding percentage', val: selectedAuditStoreObj.resp, color: selectedAuditStoreObj.resp !== '0.00%' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
+                        { label: 'Reviews since last 7 days', val: selectedAuditStoreObj.rev7, color: selectedAuditStoreObj.rev7 !== '0' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
+                        { label: 'Reviews since last 15 days', val: selectedAuditStoreObj.rev15, color: selectedAuditStoreObj.rev15 !== '0' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
+                        { label: 'Reviews since last 30 days', val: selectedAuditStoreObj.rev30, color: 'bg-[#4CAF50] text-white' }
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center justify-between gap-2">
+                          <span className="text-[12.5px] font-bold text-slate-700 truncate">{item.label}</span>
+                          <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${item.color}`}>
+                            {item.val}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Content */}
+                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
+                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Content</h3>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12.5px] font-bold text-slate-700">Post</span>
+                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
+                          selectedAuditStoreObj.post === 'Yes' ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                        }`}>{selectedAuditStoreObj.post}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
               </div>
-            </div>
+            )}
+
+            {/* 2. PROFILE CRAWLER SUB-TAB VIEW (MATCHING IMAGES 2 & 3 SCREENSHOTS EXACTLY) */}
+            {auditSubTab === 'PROFILE CRAWLER' && (
+              <div className="flex flex-col gap-5 animate-fade-in">
+                
+                {/* Title & Email Recipients Action Button */}
+                <div className="flex items-center justify-between pt-1">
+                  <h2 className="text-[15px] font-black text-slate-900">Profile Crawler</h2>
+                  <button
+                    type="button"
+                    onClick={() => showToast('Opening Email Recipients configuration...')}
+                    className="px-3.5 py-2 rounded-lg bg-[#3B82F6] text-white text-[12px] font-bold shadow-2xs hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>⚙</span>
+                    <span>Email Recipients</span>
+                  </button>
+                </div>
+
+                {/* 4 Metric Summary Cards matching Image 2 */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { label: 'Name Changes', val: 165, icon: '✨', bg: 'bg-pink-50 text-pink-500' },
+                    { label: 'Address Changes', val: 618, icon: '📍', bg: 'bg-emerald-50 text-emerald-600' },
+                    { label: 'Website Changes', val: 63, icon: '🌐', bg: 'bg-blue-50 text-blue-600' },
+                    { label: 'Phone Changes', val: 117, icon: '📞', bg: 'bg-sky-50 text-sky-600' }
+                  ].map((card, idx) => (
+                    <div key={idx} className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-2xs flex items-center gap-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-[16px] shrink-0 ${card.bg}`}>
+                        {card.icon}
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-[12.5px] font-bold text-slate-700">{card.label}</span>
+                        <span className="text-[18px] font-black text-slate-900 tracking-tight">{card.val}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Search & Toggle Toolbar matching Image 2 & 3 */}
+                <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="w-full sm:w-72">
+                    <input
+                      type="text"
+                      placeholder="Search"
+                      value={crawlerSearch}
+                      onChange={(e) => setCrawlerSearch(e.target.value)}
+                      className="w-full h-[36px] px-3 rounded-lg border border-slate-200 text-[12px] font-medium text-slate-700 outline-none focus:border-blue-600"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-4 self-end sm:self-auto">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[12px] font-bold text-slate-700">Hide All Matched Records</span>
+                      <button
+                        type="button"
+                        onClick={() => setHideMatchedRecords(!hideMatchedRecords)}
+                        className={`w-10 h-5 rounded-full p-0.5 transition-colors cursor-pointer ${
+                          hideMatchedRecords ? 'bg-blue-600' : 'bg-slate-300'
+                        }`}
+                      >
+                        <div className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
+                          hideMatchedRecords ? 'translate-x-5' : 'translate-x-0'
+                        }`} />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => showToast('Exporting crawler report dataset...')}
+                      className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
+                      title="Download Data"
+                    >
+                      <Download size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Data Table matching Images 2 & 3 */}
+                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                  <div className="overflow-x-auto custom-scrollbar">
+                    <table className="w-full text-left border-collapse min-w-[1100px]">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-[11.5px] font-extrabold text-slate-800 tracking-wide">
+                          <th className="p-3.5">Master Store Code</th>
+                          <th className="p-3.5">Master Name</th>
+                          <th className="p-3.5">Crawled Name</th>
+                          <th className="p-3.5">Master Address</th>
+                          <th className="p-3.5">Crawled Address</th>
+                          <th className="p-3.5">Master Phone</th>
+                          <th className="p-3.5">Crawled Phone</th>
+                          <th className="p-3.5">Master URL</th>
+                          <th className="p-3.5">Crawled URL</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-[12px] font-semibold text-slate-700">
+                        {mockCrawlerRows
+                          .filter(r => {
+                            // Apply active quick filters
+                            const matchingStore = auditStoresList.find(s => s.code === r.code);
+                            if (matchingStore) {
+                              if (filters.zone && filters.zone.length > 0 && !filters.zone.map(z => z.toUpperCase()).includes(matchingStore.zone.toUpperCase())) return false;
+                              if (filters.region && filters.region.length > 0 && !filters.region.map(r => r.toUpperCase()).includes(matchingStore.region.toUpperCase())) return false;
+                              if (filters.city && filters.city.length > 0 && !filters.city.map(c => c.toUpperCase()).includes(matchingStore.city.toUpperCase())) return false;
+                              if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => matchingStore.parentDealer.toLowerCase().includes(d))) return false;
+                              if (filters.outlet && filters.outlet.length > 0 && !filters.outlet.map(o => o.toUpperCase()).includes(matchingStore.outlet.toUpperCase())) return false;
+                            }
+                            return true;
+                          })
+                          .filter(r => !hideMatchedRecords || !r.matched)
+                          .filter(r => crawlerSearch === '' || r.masterName.toLowerCase().includes(crawlerSearch.toLowerCase()) || r.code.includes(crawlerSearch))
+                          .map((row, idx) => (
+                            <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                              <td className="p-3.5 font-bold text-slate-900">{row.code}</td>
+                              <td className="p-3.5 font-bold text-slate-900">{row.masterName}</td>
+                              <td className="p-3.5 font-bold text-slate-900">{row.crawledName}</td>
+                              <td className="p-3.5 text-slate-600 max-w-xs">{row.masterAddress}</td>
+                              <td className="p-3.5 font-bold text-slate-900 max-w-xs">{row.crawledAddress}</td>
+                              <td className="p-3.5 text-slate-600">{row.masterPhone}</td>
+                              <td className="p-3.5">
+                                {row.crawledPhone === 'Matched' ? (
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-bold">
+                                    Matched
+                                  </span>
+                                ) : (
+                                  <span className="font-bold text-slate-800">{row.crawledPhone}</span>
+                                )}
+                              </td>
+                              <td className="p-3.5 text-slate-600">{row.masterUrl}</td>
+                              <td className="p-3.5">
+                                {row.crawledUrl === 'Matched' ? (
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-bold">
+                                    Matched
+                                  </span>
+                                ) : (
+                                  <span className="font-bold text-slate-800">{row.crawledUrl}</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+            )}
+
           </div>
         ) : (
           /* DEFAULT: INSIGHTS DASHBOARD VIEW WITH QUICK FILTERS BAR */
@@ -2640,36 +4776,87 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             )}
 
-            {/* 3. INSIGHTS 8-METRIC CARDS GRID */}
+            {/* 3. INSIGHTS 8-METRIC CARDS GRID (MULTI-SELECT) */}
             <div className="mb-8">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
-                <span className="text-[12px] font-semibold text-text-tertiary">Select any metric card to plot its Graphical Analysis below.</span>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div className="flex items-center gap-3">
+                  <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
+                  <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                    selectedMetrics.length > 0 
+                      ? 'bg-primary/10 text-primary border-primary/20' 
+                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  }`}>
+                    {selectedMetrics.length === 0 ? 'Showing All Data (0 Selected)' : `${selectedMetrics.length} Selected`}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-[12px] font-semibold text-text-tertiary hidden sm:inline">
+                    {selectedMetrics.length === 0 
+                      ? 'All metric data is currently shown below. Select specific cards to filter.' 
+                      : 'Filtering Graphical Analysis for selected cards.'}
+                  </span>
+                  {selectedMetrics.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMetrics([])}
+                      className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
+                    >
+                      Clear Selection (Show All)
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMetrics(metrics.map(m => m.id))}
+                      className="text-[11.5px] font-extrabold text-primary hover:underline cursor-pointer"
+                    >
+                      Select All
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {metrics.map((m) => {
-                  const isSelected = selectedMetric === m.id;
+                  const isSelected = selectedMetrics.includes(m.id);
                   const IconComp = m.icon;
 
                   return (
                     <div
                       key={m.id}
-                      onClick={() => setSelectedMetric(m.id)}
-                      className={`bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none ${
+                      onClick={() => {
+                        setSelectedMetrics(prev => {
+                          if (prev.includes(m.id)) {
+                            return prev.filter(id => id !== m.id);
+                          } else {
+                            return [...prev, m.id];
+                          }
+                        });
+                      }}
+                      className={`relative bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
                         isSelected 
-                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5' 
+                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5 bg-blue-50/20' 
                           : 'border-border-default/80 hover:border-border-emphasis hover:shadow-xs'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${m.color}`}>
+                        <div className={`w-9.5 h-9.5 rounded-xl border flex items-center justify-center ${m.color}`}>
                           <IconComp size={18} strokeWidth={2.5} />
                         </div>
                         <div>
                           <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-wider block">{m.label}</span>
                           <h3 className="text-[20px] font-black text-text-primary tracking-tight mt-0.5">{m.value}</h3>
                         </div>
+                      </div>
+
+                      {/* Multi-Select Checkbox Badge */}
+                      <div className="shrink-0 ml-2">
+                        {isSelected ? (
+                          <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center shadow-xs">
+                            <Check size={12} strokeWidth={3} />
+                          </div>
+                        ) : (
+                          <div className="w-5 h-5 rounded-full border-2 border-slate-300 group-hover:border-slate-400 transition-colors" />
+                        )}
                       </div>
                     </div>
                   );
@@ -2737,11 +4924,22 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
                 
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-                    <h3 className="text-[16px] font-black text-text-primary tracking-tight">
-                      {activeMetricObj.label} - Graphical Analysis
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[16px] font-black text-text-primary tracking-tight mr-1">
+                      Graphical Analysis
                     </h3>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {activeMetrics.map((mObj, idx) => {
+                        const colors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1', '#14B8A6'];
+                        const color = colors[idx % colors.length];
+                        return (
+                          <span key={mObj.id} className="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold text-slate-700">
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
+                            <span>{mObj.label}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -2756,7 +4954,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </select>
 
                     <button 
-                      onClick={() => showToast(`Exported ${activeMetricObj.label} graphical analysis dataset.`)}
+                      onClick={() => showToast(`Exported ${activeMetrics[0]?.label || 'Metrics'} graphical analysis dataset.`)}
                       className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
                       title="Download Data"
                     >
@@ -2783,8 +4981,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       );
                     })}
 
-                    {(() => {
-                      const data = activeMetricObj.chartData;
+                    {activeMetrics.map((mObj, mIdx) => {
+                      const strokeColors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1', '#14B8A6'];
+                      const strokeColor = strokeColors[mIdx % strokeColors.length];
+                      const data = mObj.chartData;
                       const max = 100000;
                       const points = data.map((val, idx) => {
                         const x = 55 + (idx * (880 / (data.length - 1)));
@@ -2793,11 +4993,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       }).join(' ');
 
                       return (
-                        <g>
+                        <g key={mObj.id}>
                           <polyline
                             fill="none"
-                            stroke="#3B82F6"
-                            strokeWidth="3"
+                            stroke={strokeColor}
+                            strokeWidth="2.5"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             points={points}
@@ -2811,18 +5011,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 cx={x}
                                 cy={y}
                                 r={idx === 14 ? 5 : 3.5}
-                                fill={idx === 14 ? '#3B82F6' : '#FFFFFF'}
-                                stroke="#3B82F6"
+                                fill={idx === 14 ? strokeColor : '#FFFFFF'}
+                                stroke={strokeColor}
                                 strokeWidth="2.5"
                                 className="cursor-pointer transition-all hover:r-6"
-                                onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val })}
+                                onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val, label: mObj.label })}
                                 onMouseLeave={() => setChartTooltip(null)}
                               />
                             );
                           })}
                         </g>
                       );
-                    })()}
+                    })}
                   </svg>
 
                   {chartTooltip && (
@@ -2831,7 +5031,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       style={{ left: `${chartTooltip.x}px`, top: `${chartTooltip.y}px` }}
                     >
                       <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
-                      <div className="text-primary-light font-black mt-0.5">{activeMetricObj.label.toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
+                      <div className="text-primary-light font-black mt-0.5">{((chartTooltip as any).label || 'VALUE').toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
                     </div>
                   )}
                 </div>
@@ -2875,7 +5075,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </button>
 
                   <button
-                    onClick={() => setShowCustomizeModal(true)}
+                    onClick={() => { setTempVisibleColumns(visibleColumns); setColumnSearchText(''); setShowCustomizeModal(true); }}
                     className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-white px-3 text-[12px] font-extrabold text-text-primary hover:bg-slate-50 transition-all cursor-pointer"
                   >
                     <SlidersHorizontal size={14} />
@@ -3284,57 +5484,149 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         </div>
       )}
 
-      {/* CUSTOMIZE COLUMNS MODAL */}
+      {/* CUSTOMIZE COLUMNS MODAL - PRODUCT DESIGN EXACT MATCH */}
       {showCustomizeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="bg-white border border-border-default shadow-2xl rounded-3xl p-6 w-full max-w-md animate-scale-in">
-            <div className="flex items-center justify-between border-b border-border-default pb-4 mb-4">
-              <h3 className="text-[16px] font-black text-text-primary tracking-tight">Customize Table Columns</h3>
-              <button 
-                onClick={() => setShowCustomizeModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary cursor-pointer transition-colors"
-              >
-                <X size={16} />
-              </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-[#F8FAFC] border-2 border-[#1867FF] shadow-2xl rounded-2xl p-6 w-full max-w-2xl text-slate-900 animate-scale-in">
+            
+            {/* HEADER */}
+            <div className="flex items-center justify-between pb-2 mb-3">
+              <h3 className="text-[17px] font-bold text-slate-900 tracking-tight">Customize Columns</h3>
             </div>
 
-            <div className="flex flex-col gap-3 py-2">
-              {Object.keys(visibleColumns).map((colKey) => {
-                const isChecked = visibleColumns[colKey as keyof typeof visibleColumns];
-                const labels: Record<string, string> = {
-                  business: 'Business (Store Name)',
-                  storeCode: 'Store code',
-                  verificationStatus: 'Verification Status',
-                  search: 'Search',
-                  websiteClicks: 'Website Clicks',
-                  reviews: 'Reviews',
-                  ratings: 'Ratings',
-                  call: 'Call',
-                  directions: 'Directions'
-                };
+            {/* 2-COLUMN CONTENT */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-2">
+              
+              {/* LEFT COLUMN: SEARCH BAR + PERFORMANCE METRICS CHECKBOX LIST */}
+              <div className="flex flex-col">
+                {/* SEARCH INPUT */}
+                <div className="bg-white border border-slate-300 rounded-lg h-[40px] px-3 flex items-center gap-2 mb-3 shadow-2xs focus-within:border-[#1867FF] transition-all">
+                  <Search size={16} className="text-slate-400 shrink-0" />
+                  <input 
+                    type="text"
+                    placeholder="Search"
+                    value={columnSearchText}
+                    onChange={(e) => setColumnSearchText(e.target.value)}
+                    className="w-full text-[13px] font-medium outline-none text-slate-800 placeholder:text-slate-400 bg-transparent"
+                  />
+                </div>
 
-                return (
-                  <label key={colKey} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-border-default/60 cursor-pointer">
-                    <span className="text-[13px] font-bold text-text-primary">{labels[colKey]}</span>
-                    <input 
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={(e) => setVisibleColumns(prev => ({ ...prev, [colKey]: e.target.checked }))}
-                      className="w-4 h-4 rounded text-primary focus:ring-primary/20 cursor-pointer"
-                    />
-                  </label>
-                );
-              })}
+                <span className="text-[14px] font-bold text-slate-900 mb-2 block">Performance metrics</span>
+
+                {/* CHECKBOXES LIST AREA */}
+                <div className="bg-white border border-slate-200/80 rounded-xl p-3.5 h-[260px] overflow-y-auto custom-scrollbar flex flex-col gap-2.5 shadow-2xs">
+                  {(() => {
+                    const columnsMap: Record<string, string> = {
+                      search: 'Search',
+                      websiteClicks: 'Website Clicks',
+                      call: 'Call',
+                      directions: 'Directions',
+                      googleSearchDesktop: 'Google Search- Desktop',
+                      googleSearchMobile: 'Google Search- Mobile',
+                      googleMapsDesktop: 'Google Maps- Desktop',
+                      googleMapsMobile: 'Google Maps- Mobile',
+                      reviews: 'Reviews',
+                      ratings: 'Ratings',
+                      business: 'Business Name',
+                      storeCode: 'Store code',
+                      verificationStatus: 'Verification Status'
+                    };
+
+                    return Object.keys(columnsMap)
+                      .filter(colKey => columnsMap[colKey].toLowerCase().includes(columnSearchText.toLowerCase()))
+                      .map((colKey) => {
+                        const isChecked = !!(tempVisibleColumns as any)[colKey];
+                        const label = columnsMap[colKey];
+
+                        return (
+                          <label key={colKey} className="flex items-center gap-3 cursor-pointer select-none py-0.5 hover:text-[#1867FF] transition-colors">
+                            <input 
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={(e) => {
+                                setTempVisibleColumns(prev => ({ ...prev, [colKey]: e.target.checked }));
+                              }}
+                              className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF]/20 cursor-pointer"
+                            />
+                            <span className="text-[13px] font-medium text-slate-800">{label}</span>
+                          </label>
+                        );
+                      });
+                  })()}
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN: SELECTED COLUMNS COUNTER + CARDS */}
+              <div className="flex flex-col">
+                <span className="text-[15px] font-bold text-slate-900 mb-3 block">
+                  {Object.keys(tempVisibleColumns).filter(k => (tempVisibleColumns as any)[k]).length} Columns Selected
+                </span>
+
+                <div className="h-[310px] overflow-y-auto custom-scrollbar flex flex-col gap-2.5 pr-1">
+                  {(() => {
+                    const columnsMap: Record<string, string> = {
+                      search: 'Search',
+                      websiteClicks: 'Website Clicks',
+                      call: 'Call',
+                      directions: 'Directions',
+                      googleSearchDesktop: 'Google Search- Desktop',
+                      googleSearchMobile: 'Google Search- Mobile',
+                      googleMapsDesktop: 'Google Maps- Desktop',
+                      googleMapsMobile: 'Google Maps- Mobile',
+                      reviews: 'Reviews',
+                      ratings: 'Ratings',
+                      business: 'Business Name',
+                      storeCode: 'Store code',
+                      verificationStatus: 'Verification Status'
+                    };
+
+                    return Object.keys(tempVisibleColumns)
+                      .filter(k => (tempVisibleColumns as any)[k])
+                      .map((colKey) => {
+                        const label = columnsMap[colKey] || colKey;
+
+                        return (
+                          <div key={colKey} className="bg-white border border-slate-200 rounded-lg px-4 py-2.5 flex items-center justify-between shadow-2xs transition-all hover:border-slate-300">
+                            <span className="text-[13.5px] font-medium text-slate-900">{label}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTempVisibleColumns(prev => ({ ...prev, [colKey]: false }));
+                              }}
+                              className="w-6 h-6 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                            >
+                              <X size={15} />
+                            </button>
+                          </div>
+                        );
+                      });
+                  })()}
+                </div>
+              </div>
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-border-default pt-4 mt-4">
+            {/* FOOTER ACTION BUTTONS */}
+            <div className="flex items-center justify-end gap-3 border-t border-slate-200/60 pt-4 mt-2">
               <button
+                type="button"
                 onClick={() => setShowCustomizeModal(false)}
-                className="px-5 py-2.5 bg-primary text-white text-[13px] font-extrabold rounded-xl hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                className="px-6 py-2.5 bg-white border border-slate-300 rounded-lg text-[13px] font-bold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer uppercase shadow-2xs"
               >
-                Apply Changes
+                CANCEL
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setVisibleColumns(tempVisibleColumns);
+                  setShowCustomizeModal(false);
+                  showToast('Table columns updated successfully.');
+                }}
+                className="px-6 py-2.5 bg-[#1867FF] text-white rounded-lg text-[13px] font-bold hover:bg-blue-700 transition-all cursor-pointer uppercase shadow-sm"
+              >
+                APPLY
               </button>
             </div>
+
           </div>
         </div>
       )}

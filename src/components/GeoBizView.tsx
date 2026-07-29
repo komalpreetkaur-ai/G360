@@ -253,6 +253,183 @@ const mockStatusRecords: StatusRecord[] = [
   }
 ];
 
+interface GeoBizFilterBarProps {
+  filters: {
+    channel: string[];
+    zone: string[];
+    region: string[];
+    city: string[];
+    parentDealer: string[];
+    serviceType: string[];
+    outlet: string[];
+  };
+  setFilters: React.Dispatch<React.SetStateAction<{
+    channel: string[];
+    zone: string[];
+    region: string[];
+    city: string[];
+    parentDealer: string[];
+    serviceType: string[];
+    outlet: string[];
+  }>>;
+  filterOptions: Record<string, string[]>;
+  filterLabels: Record<string, string>;
+  openDropdown: string | null;
+  setOpenDropdown: (key: string | null) => void;
+  onClearFilters?: () => void;
+}
+
+function GeoBizFilterBar({
+  filters,
+  setFilters,
+  filterOptions,
+  filterLabels,
+  openDropdown,
+  setOpenDropdown,
+  onClearFilters
+}: GeoBizFilterBarProps) {
+  const activeFilterCount = useMemo(() => {
+    return Object.values(filters).filter(arr => Array.isArray(arr) && arr.length > 0).length;
+  }, [filters]);
+
+  return (
+    <div className="bg-white border border-slate-200/80 rounded-[20px] p-3 px-4 shadow-xs mb-4">
+      {/* FILTER PILLS FLEX CONTAINER - EXPANDS TO FILL FULL WIDTH */}
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
+        {Object.keys(filterOptions).map((key) => {
+          const filterKey = key as keyof typeof filterOptions;
+          const label = filterLabels[filterKey] || key;
+          const selectedArr = filters[filterKey] || [];
+          const selectedCount = selectedArr.length;
+          const isDropdownOpen = openDropdown === filterKey;
+
+          return (
+            <div key={filterKey} className={`relative flex-1 min-w-[125px] ${isDropdownOpen ? 'z-50' : 'z-10'}`}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenDropdown(isDropdownOpen ? null : filterKey);
+                }}
+                className={`w-full flex h-[38px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12.5px] font-bold transition-all cursor-pointer select-none ${
+                  selectedCount > 0 
+                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs font-extrabold' 
+                    : 'bg-white border-border-default text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                }`}
+              >
+                <span className="truncate text-slate-700 font-extrabold">{label}</span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {selectedCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full text-[10.5px] font-black bg-blue-600 text-white">
+                      {selectedCount}
+                    </span>
+                  )}
+                  <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                </div>
+              </button>
+
+              {/* Dropdown Menu */}
+              {isDropdownOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+                  <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2.5 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
+                    <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                      <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                      {selectedCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
+                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+
+                    {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
+                      const isChecked = selectedArr.includes(opt);
+                      return (
+                        <label
+                          key={opt}
+                          className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                            isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                          }`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span className="truncate pr-2">{opt}</span>
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              setFilters(prev => {
+                                const current = prev[filterKey] || [];
+                                const updated = current.includes(opt)
+                                  ? current.filter(item => item !== opt)
+                                  : [...current, opt];
+                                return { ...prev, [filterKey]: updated };
+                              });
+                            }}
+                            className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* ACTIVE FILTER CHIPS BAR */}
+      {activeFilterCount > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-3.5 p-3.5 bg-blue-50/50 rounded-2xl border border-blue-100/90 animate-fade-in">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-extrabold uppercase text-slate-400 tracking-wider mr-1">
+              Active Filters ({activeFilterCount}):
+            </span>
+            {Object.keys(filters).map(key => {
+              const filterKey = key as keyof typeof filters;
+              const selectedItems = filters[filterKey] || [];
+              if (selectedItems.length === 0) return null;
+
+              return selectedItems.map(val => (
+                <span
+                  key={`${key}-${val}`}
+                  className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-extrabold shadow-2xs"
+                >
+                  <span className="text-slate-400 font-bold">{filterLabels[filterKey as string] || key}:</span>
+                  <span>{val}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFilters(prev => ({
+                      ...prev,
+                      [filterKey]: prev[filterKey].filter(i => i !== val)
+                    }))}
+                    className="text-slate-400 hover:text-rose-600 transition-colors ml-0.5 cursor-pointer"
+                  >
+                    <X size={12} />
+                  </button>
+                </span>
+              ));
+            })}
+          </div>
+          {onClearFilters && (
+            <button
+              type="button"
+              onClick={onClearFilters}
+              className="text-[11.5px] font-black text-rose-600 hover:text-rose-700 hover:underline cursor-pointer transition-colors"
+            >
+              Reset All Filters
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Folder tree state
   const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
@@ -343,13 +520,22 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [reviewsMetricType, setReviewsMetricType] = useState<'Average Rating' | 'Review Count'>('Average Rating');
   const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
   const [showReviewsDatePicker, setShowReviewsDatePicker] = useState(false);
-  const [reviewsSearchInput, setReviewsSearchInput] = useState('Triumph Imphal - 14390');
+  const [reviewsSearchInput, setReviewsSearchInput] = useState('');
   const [autoResponderActive, setAutoResponderActive] = useState(false);
   const [reviewsSortBy, setReviewsSortBy] = useState('Latest');
   const [showQrModal, setShowQrModal] = useState(false);
   const [replyTarget, setReplyTarget] = useState<string | null>(null);
-  const [replyText, setReplyText] = useState('');
   const [collaborativeTab, setCollaborativeTab] = useState<'cards' | 'feed'>('cards');
+
+  const filteredStoresList = useMemo(() => {
+    return mockStores.filter(store => {
+      if (filters.channel && filters.channel.length > 0 && !filters.channel.some(c => c.toLowerCase() === store.brand.toLowerCase())) return false;
+      if (filters.zone && filters.zone.length > 0 && !filters.zone.includes(store.zone)) return false;
+      if (filters.region && filters.region.length > 0 && !filters.region.includes(store.region)) return false;
+      if (filters.city && filters.city.length > 0 && !filters.city.includes(store.city)) return false;
+      return true;
+    });
+  }, [filters]);
 
   // REVIEWS FEED MOCK DATA LIST
   const [reviewsFeedList, setReviewsFeedList] = useState([
@@ -1314,137 +1500,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* ⚡ QUICK FILTERS BAR - SINGLE LINE & MULTI-SELECT WITH COUNT BADGES */}
-            <div className="bg-white border border-border-default/80 rounded-[20px] p-3 mb-2 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-0.5">
-                {Object.keys(filterOptions).map((key) => {
-                  const filterKey = key as keyof typeof filterOptions;
-                  const label = filterLabels[filterKey];
-                  const selectedArr = filters[filterKey] || [];
-                  const selectedCount = selectedArr.length;
-                  const isDropdownOpen = openDropdown === filterKey;
-
-                  return (
-                    <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
-                        className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
-                          selectedCount > 0 
-                            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-                            : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
-                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                            selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
-                          }`}>
-                            {selectedCount > 0 ? selectedCount : 'All'}
-                          </span>
-                          <ChevronDown size={13} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                        </div>
-                      </button>
-
-                      {/* Multi-Select Checkbox Dropdown Menu */}
-                      {isDropdownOpen && (
-                        <>
-                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
-                            <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                              <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
-                              {selectedCount > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
-                                >
-                                  Clear
-                                </button>
-                              )}
-                            </div>
-
-                            {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                              const isChecked = selectedArr.includes(opt);
-                              return (
-                                <label
-                                  key={opt}
-                                  className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                    isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  <span className="truncate pr-2">{opt}</span>
-                                  <input
-                                    type="checkbox"
-                                    checked={isChecked}
-                                    onChange={() => {
-                                      setFilters(prev => {
-                                        const current = prev[filterKey] || [];
-                                        const updated = current.includes(opt)
-                                          ? current.filter(item => item !== opt)
-                                          : [...current, opt];
-                                        return { ...prev, [filterKey]: updated };
-                                      });
-                                    }}
-                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
-                                  />
-                                </label>
-                              );
-                            })}
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ACTIVE FILTER CHIPS BAR FOR MULTI-SELECT */}
-            {activeFilterCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-blue-50/40 rounded-2xl border border-blue-100/80 animate-fade-in">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-extrabold uppercase text-slate-400 tracking-wider mr-1">Active Filters ({activeFilterCount}):</span>
-                  {Object.keys(filters).map(key => {
-                    const filterKey = key as keyof typeof filters;
-                    const selectedItems = filters[filterKey] || [];
-                    if (selectedItems.length === 0) return null;
-
-                    return selectedItems.map(val => (
-                      <span 
-                        key={`${key}-${val}`} 
-                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-extrabold shadow-2xs"
-                      >
-                        <span className="text-slate-400 font-bold">{filterLabels[filterKey as string]}:</span>
-                        <span>{val}</span>
-                        <button 
-                          type="button"
-                          onClick={() => {
-                            setFilters(prev => ({
-                              ...prev,
-                              [filterKey]: (prev[filterKey] || []).filter(i => i !== val)
-                            }));
-                          }}
-                          className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
-                        >
-                          <X size={12} />
-                        </button>
-                      </span>
-                    ));
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleClearFilters}
-                  className="flex h-[32px] items-center gap-1.5 px-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-[11.5px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer shadow-2xs"
-                >
-                  <RotateCcw size={13} />
-                  <span>Clear All Filters</span>
-                </button>
-              </div>
-            )}
+            {/* ⚡ QUICK FILTERS BAR MATCHING SHARED DESIGN */}
+            <GeoBizFilterBar
+              filters={filters}
+              setFilters={setFilters}
+              filterOptions={filterOptions}
+              filterLabels={filterLabels}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              onClearFilters={handleClearFilters}
+            />
 
             {/* 1. TOP HORIZONTAL STATUS TAB CONTROLLER - REDESIGNED */}
             <div className="w-full bg-slate-50/70 border border-slate-200/80 rounded-2xl p-1.5 shadow-2xs">
@@ -1886,18 +1951,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <span>EXPORTS</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => showToast('Opening historical reviews download queue...')}
-                  className="flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
-                >
-                  <Clock size={14} className="text-slate-400" />
-                  <span>HISTORICAL DOWNLOAD</span>
-                </button>
+                {reviewsSubTab === 'REVIEW' && !!reviewsSearchInput && (
+                  <button
+                    type="button"
+                    onClick={() => showToast('Opening historical reviews download queue...')}
+                    className="flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
+                  >
+                    <Clock size={14} className="text-slate-400" />
+                    <span>HISTORICAL DOWNLOAD</span>
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Sub-tab selection bar exactly like the screenshot with action triggers */}
+            {/* SHARED GEOBIZ FILTER BAR */}
+            <GeoBizFilterBar
+              filters={filters}
+              setFilters={setFilters}
+              filterOptions={filterOptions}
+              filterLabels={filterLabels}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              onClearFilters={() => setFilters({
+                channel: [],
+                zone: [],
+                region: [],
+                city: [],
+                parentDealer: [],
+                serviceType: [],
+                outlet: []
+              })}
+            />
+
+            {/* Sub-tab selection bar */}
             <div className="flex flex-wrap items-center justify-between border-b border-slate-200/80 gap-4 -mt-2">
               <div className="flex gap-6 text-[13px] font-extrabold uppercase tracking-wider">
                 <button
@@ -1909,7 +1995,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       : 'border-transparent text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  Dashboard Review
+                  Dashboard
                 </button>
                 <button
                   type="button"
@@ -1924,193 +2010,174 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </button>
               </div>
 
-              {/* Action buttons on the right side of the sub-tabs bar */}
-              <div className="flex items-center gap-2.5 pb-2.5 lg:pb-0">
-                <button
-                  type="button"
-                  onClick={() => setShowQrModal(true)}
-                  className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
-                >
-                  <span>GENERATE QR CODE</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    showToast('Fetched latest Google Business Profile reviews successfully!');
-                  }}
-                  className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
-                >
-                  <span>FETCH LATEST REVIEWS</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAutoResponderActive(!autoResponderActive)}
-                  className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-black transition-all cursor-pointer ${
-                    autoResponderActive
-                      ? 'bg-blue-50 border-blue-300 text-blue-700'
-                      : 'bg-white border-slate-200 text-blue-600 hover:bg-slate-50'
-                  }`}
-                >
-                  <span>{autoResponderActive ? 'AUTO RESPONDER ACTIVE' : 'AUTO RESPONDER INACTIVE'}</span>
-                </button>
-              </div>
+              {/* Action buttons on the right side of the sub-tabs bar (Only shown when a specific business card is selected) */}
+              {reviewsSubTab === 'REVIEW' && !!reviewsSearchInput && (
+                <div className="flex items-center gap-2.5 pb-2.5 lg:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setShowQrModal(true)}
+                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>GENERATE QR CODE</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      showToast('Fetched latest Google Business Profile reviews successfully!');
+                    }}
+                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                  >
+                    <span>FETCH LATEST REVIEWS</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAutoResponderActive(!autoResponderActive)}
+                    className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-black transition-all cursor-pointer ${
+                      autoResponderActive
+                        ? 'bg-blue-50 border-blue-300 text-blue-700'
+                        : 'bg-white border-slate-200 text-blue-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span>{autoResponderActive ? 'AUTO RESPONDER ACTIVE' : 'AUTO RESPONDER INACTIVE'}</span>
+                  </button>
+                </div>
+              )}
             </div>
             {/* TAB CONTENT: REVIEW */}
             {reviewsSubTab === 'REVIEW' && (
               <div className="flex flex-col gap-6 animate-fade-in">
-                {/* Triumph Imphal Header Subtitle */}
-                <div className="text-[16px] font-black text-slate-800 tracking-tight -mb-2">
-                  {reviewsSearchInput ? `Location: ${reviewsSearchInput}` : 'All GMB Locations Summary'}
-                </div>
-
                 {!reviewsSearchInput ? (
-                  /* COLLABORATIVE BRAND DATA (When no business is selected & no filter is applied) */
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    
-                    {/* Left Column: Aggregated Metrics */}
-                    <div className="lg:col-span-4 flex flex-col gap-6">
-                      
-                      {/* Reviews Summary Card (Collaborative) */}
-                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex items-center justify-between gap-6">
-                        <div className="flex flex-col">
-                          <span className="text-[12px] font-extrabold text-slate-400 uppercase tracking-wider">Reviews</span>
-                          <span className="text-[40px] font-black text-[#1867FF] leading-none mt-1">212,190</span>
-                          <span className="text-[11px] font-bold text-slate-400 mt-1">Total Reviews</span>
-                        </div>
-                        
-                        <div className="flex-1 flex flex-col gap-3 font-bold text-[12px]">
-                          {/* Manual Reply */}
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">152,776</span> Manual Reply
-                              </span>
-                            </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                              <div className="h-full bg-primary rounded-full" style={{ width: '72%' }} />
-                            </div>
-                          </div>
-
-                          {/* Auto Reply */}
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">38,194</span> Auto Reply
-                              </span>
-                            </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: '18%' }} />
-                            </div>
-                          </div>
-
-                          {/* Un-replied */}
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">21,220</span> Un-replied
-                              </span>
-                            </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                              <div className="h-full bg-[#1867FF] rounded-full" style={{ width: '10%' }} />
-                            </div>
-                          </div>
-                        </div>
+                  /* ALL BUSINESS CARDS GRID VIEW */
+                  <div className="flex flex-col gap-6 animate-fade-in">
+                    <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs">
+                      <div>
+                        <h2 className="text-[17px] font-black text-slate-800 tracking-tight">
+                          All Business Locations ({filteredStoresList.length})
+                        </h2>
+                        <p className="text-[12px] font-medium text-slate-500 mt-0.5">
+                          Click on any business card below to view its detailed review analytics, ratings, and customer feedback.
+                        </p>
                       </div>
-
-                      {/* Ratings overview Card (Collaborative) */}
-                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-                        <div className="flex items-center gap-1.5 text-[14px] font-black text-slate-800">
-                          <span>Ratings overview</span>
-                          <HelpCircle size={14} className="text-slate-400" />
-                        </div>
-
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-[44px] font-black text-slate-800 leading-none">4.08</span>
-                          <span className="text-[12px] font-extrabold text-slate-400">based on 212,190 ratings</span>
-                        </div>
-
-                        <div className="flex items-center gap-1 text-amber-400 -mt-1.5">
-                          {[1, 2, 3, 4].map(s => <Star key={s} size={18} fill="currentColor" />)}
-                          <Star size={18} fill="currentColor" className="opacity-40" />
-                        </div>
-
-                        <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-bold">
-                          {[
-                            { label: 'Excellent', count: '152,776', pct: '72%' },
-                            { label: 'Very Good', count: '38,194', pct: '18%' },
-                            { label: 'Average', count: '10,609', pct: '5%' },
-                            { label: 'Poor', count: '6,365', pct: '3%' },
-                            { label: 'Terrible', count: '4,246', pct: '2%' }
-                          ].map((row) => (
-                            <div key={row.label} className="flex items-center justify-between gap-3">
-                              <span className="w-16 text-slate-400">{row.label}</span>
-                              <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
-                                <div className="h-full bg-primary rounded-full" style={{ width: row.pct }} />
-                              </div>
-                              <span className="w-16 text-right text-slate-800 font-extrabold">{row.count}</span>
-                            </div>
-                          ))}
-                        </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11.5px] font-bold text-slate-400">Total Locations:</span>
+                        <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[12px] font-black">
+                          {filteredStoresList.length} Active GMBs
+                        </span>
                       </div>
-
                     </div>
 
-                    {/* Right Column: Recent Multi-Location Feed */}
-                    <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
-                      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">Recent Collaborative Feed</h2>
-                        <span className="text-[11.5px] font-extrabold text-slate-400">Showing recent reviews across all GMB locations</span>
-                      </div>
+                    {/* BUSINESS CARDS GRID */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+                      {filteredStoresList.map((store) => {
+                        const storeLabel = `${store.business} - ${store.storeCode}`;
+                        const initial = store.business.charAt(0).toUpperCase();
 
-                      <div className="flex flex-col gap-4">
-                        {[
-                          { id: 'c-1', author: 'Rahul Sharma', date: '2 hours ago', stars: 5.0, comment: 'Excellent service and friendly staff! The service supervisor was very helpful and resolved my KTM issue quickly.', location: 'Sai Service Bajaj, Wakdewadi' },
-                          { id: 'c-2', author: 'Amit Patel', date: '1 day ago', stars: 4.0, comment: 'Decent experience. Store is clean, staff is cooperative. Delivery took slightly longer than expected.', location: 'JSB Bajaj, Tilak Nagar' },
-                          { id: 'c-3', author: 'Vikram Singh', date: '3 days ago', stars: 5.0, comment: 'Brilliant Chetak showroom! Extremely professional experience centers. Highly recommended.', location: 'Chetak Experience Center, Indiranagar' },
-                          { id: 'c-4', author: 'Rajesh Kumar', date: '4 days ago', stars: 3.0, comment: 'Decent showroom but response time for test rides can be improved.', location: 'KTM Central, Connaught Place' },
-                          { id: 'c-5', author: 'Sneha Patil', date: '5 days ago', stars: 5.0, comment: 'Very helpful staff. Got my Chetak delivered on the promised date without any hassle.', location: 'Bajaj Auto Point, Deccan' }
-                        ].map((rev) => {
-                          const initial = rev.author.charAt(0).toUpperCase();
-                          let avatarBg = 'bg-blue-100 text-blue-700';
-                          if (initial === 'V') avatarBg = 'bg-rose-100 text-rose-700';
-                          if (initial === 'A') avatarBg = 'bg-emerald-100 text-emerald-700';
+                        const totalRev = store.reviews;
+                        const respondedRev = Math.round(totalRev * 0.8);
+                        const unrespondedRev = totalRev - respondedRev;
+                        const ratingVal = store.ratings > 0 ? store.ratings.toFixed(1) : '5.0';
 
-                          return (
-                            <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3">
-                              <div className="flex items-start justify-between gap-4">
-                                <div className="flex items-center gap-3">
-                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
+                        return (
+                          <div
+                            key={store.id}
+                            onClick={() => setReviewsSearchInput(storeLabel)}
+                            className="group bg-white border border-slate-200/80 hover:border-primary/70 rounded-[22px] p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
+                          >
+                            {/* Accent Line on hover */}
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                            <div className="flex flex-col gap-3.5">
+                              {/* Header: Avatar, Name & Store Code */}
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center text-[16px] font-black shrink-0 group-hover:scale-105 transition-transform">
                                     {initial}
                                   </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
-                                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-extrabold">
-                                      <span>{rev.date}</span>
-                                      <span>•</span>
-                                      <span className="text-slate-500">{rev.location}</span>
-                                    </div>
+                                  <div className="flex flex-col min-w-0">
+                                    <h3 className="text-[14px] font-extrabold text-slate-800 group-hover:text-primary transition-colors truncate">
+                                      {store.business}
+                                    </h3>
+                                    <span className="text-[11px] font-bold text-slate-400">
+                                      Code: #{store.storeCode}
+                                    </span>
                                   </div>
                                 </div>
 
-                                <div className="flex items-center gap-1">
-                                  {Array.from({ length: 5 }).map((_, idx) => (
-                                    <Star key={idx} size={13} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? 'text-amber-400' : 'text-slate-200'} />
-                                  ))}
+                                {/* Rating Badge */}
+                                <div className="flex items-center gap-1 bg-amber-50 border border-amber-200/80 text-amber-700 px-2.5 py-1 rounded-full text-[11.5px] font-black shrink-0">
+                                  <Star size={12} fill="currentColor" className="text-amber-400" />
+                                  <span>{ratingVal}</span>
                                 </div>
                               </div>
-                              <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
-                                {rev.comment}
-                              </p>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
 
+                              {/* Location Tag */}
+                              <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl w-fit">
+                                <MapPin size={13} className="text-slate-400 shrink-0" />
+                                <span className="truncate">{store.city}, {store.region}</span>
+                              </div>
+                            </div>
+
+                            {/* Key Insights Row on Card */}
+                            <div className="flex flex-col gap-3 pt-3 border-t border-slate-100">
+                              <div className="grid grid-cols-3 gap-2 text-center">
+                                <div className="flex flex-col p-2 rounded-xl bg-slate-50/80 border border-slate-100">
+                                  <span className="text-[10px] font-extrabold text-slate-400 uppercase">Reviews</span>
+                                  <span className="text-[15px] font-black text-slate-800 mt-0.5">{totalRev}</span>
+                                </div>
+                                <div className="flex flex-col p-2 rounded-xl bg-emerald-50/60 border border-emerald-100/80">
+                                  <span className="text-[10px] font-extrabold text-emerald-600 uppercase">Replied</span>
+                                  <span className="text-[15px] font-black text-emerald-700 mt-0.5">{respondedRev}</span>
+                                </div>
+                                <div className="flex flex-col p-2 rounded-xl bg-rose-50/60 border border-rose-100/80">
+                                  <span className="text-[10px] font-extrabold text-rose-500 uppercase">Pending</span>
+                                  <span className="text-[15px] font-black text-rose-700 mt-0.5">{unrespondedRev}</span>
+                                </div>
+                              </div>
+
+                              {/* CTA Button */}
+                              <button
+                                type="button"
+                                className="w-full h-[36px] mt-1 rounded-xl bg-blue-50 group-hover:bg-primary border border-blue-200/80 group-hover:border-primary text-blue-700 group-hover:text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                              >
+                                <span>View Business Reviews</span>
+                                <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : (
-                  /* SPECIFIC STORE FILTERED DATA */
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  /* SPECIFIC STORE FILTERED DATA (When card is clicked) */
+                  <div className="flex flex-col gap-6 animate-fade-in">
+                    {/* Back navigation banner */}
+                    <div className="flex flex-wrap items-center justify-between bg-blue-50/60 border border-blue-100 rounded-2xl p-4 gap-3">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setReviewsSearchInput('')}
+                          className="flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary px-3.5 py-1.5 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer shadow-2xs"
+                        >
+                          <ChevronLeft size={16} />
+                          <span>Back to All Business Cards</span>
+                        </button>
+                        <div className="h-5 w-[1px] bg-slate-200 hidden sm:block" />
+                        <span className="text-[15px] font-black text-slate-800">
+                          Viewing: {reviewsSearchInput}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setReviewsSearchInput('')}
+                        className="text-[11.5px] font-bold text-rose-600 hover:underline cursor-pointer"
+                      >
+                        Clear Selection
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     
                     {/* Left Column: Summary Metrics & Ratings Overview */}
                     <div className="lg:col-span-4 flex flex-col gap-6">
@@ -2357,14 +2424,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           );
                         })}
                       </div>
-
                     </div>
-
                   </div>
-                )}
-
-              </div>
-            )}
+                </div>
+              )}
+            </div>
+          )}
 
             {/* TAB CONTENT: DASHBOARD REVIEW */}
             {reviewsSubTab === 'DASHBOARD_REVIEW' && (
@@ -3015,90 +3080,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </button>
                         </div>
 
-                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
-                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
-                          {Object.keys(filterOptions).map((key) => {
-                            const filterKey = key as keyof typeof filterOptions;
-                            const label = filterLabels[filterKey];
-                            const selectedArr = tempUpdatesFilters[filterKey] || [];
-                            const selectedCount = selectedArr.length;
-                            const isOpen = inlineOpenDropdown === filterKey;
-
-                            return (
-                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
-                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
-                                    selectedCount > 0 
-                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
-                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
-                                    }`}>
-                                      {selectedCount > 0 ? selectedCount : 'All'}
-                                    </span>
-                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                                  </div>
-                                </button>
-
-                                {/* Multi-Select Checkbox Menu */}
-                                {isOpen && (
-                                  <>
-                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
-                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
-                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
-                                        {selectedCount > 0 && (
-                                          <button
-                                            type="button"
-                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
-                                          >
-                                            Clear
-                                          </button>
-                                        )}
-                                      </div>
-
-                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                                        const isChecked = selectedArr.includes(opt);
-                                        return (
-                                          <label
-                                            key={opt}
-                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">{opt}</span>
-                                            <input
-                                              type="checkbox"
-                                              checked={isChecked}
-                                              onChange={() => {
-                                                setTempUpdatesFilters(prev => {
-                                                  const current = prev[filterKey] || [];
-                                                  const updated = current.includes(opt)
-                                                    ? current.filter(i => i !== opt)
-                                                    : [...current, opt];
-                                                  return { ...prev, [filterKey]: updated };
-                                                });
-                                              }}
-                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
-                                            />
-                                          </label>
-                                        );
-                                      })}
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                        {/* FILTER BAR MATCHING SHARED DESIGN */}
+                        <GeoBizFilterBar
+                          filters={tempUpdatesFilters}
+                          setFilters={setTempUpdatesFilters}
+                          filterOptions={filterOptions}
+                          filterLabels={filterLabels}
+                          openDropdown={inlineOpenDropdown}
+                          setOpenDropdown={setInlineOpenDropdown}
+                        />
 
                         <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
                           <button
@@ -3363,89 +3353,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </button>
                         </div>
 
-                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
-                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
-                          {Object.keys(filterOptions).map((key) => {
-                            const filterKey = key as keyof typeof filterOptions;
-                            const label = filterLabels[filterKey];
-                            const selectedArr = tempUpdatesFilters[filterKey] || [];
-                            const selectedCount = selectedArr.length;
-                            const isOpen = inlineOpenDropdown === filterKey;
-
-                            return (
-                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
-                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
-                                    selectedCount > 0
-                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
-                                    }`}>
-                                      {selectedCount > 0 ? selectedCount : 'All'}
-                                    </span>
-                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                                  </div>
-                                </button>
-
-                                {/* Multi-Select Checkbox Menu */}
-                                {isOpen && (
-                                  <>
-                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
-                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
-                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
-                                        {selectedCount > 0 && (
-                                          <button
-                                            type="button"
-                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
-                                          >
-                                            Clear
-                                          </button>
-                                        )}
-                                      </div>
-
-                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                                        const isChecked = selectedArr.includes(opt);
-                                        return (
-                                          <label
-                                            key={opt}
-                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">{opt}</span>
-                                            <input
-                                              type="checkbox"
-                                              checked={isChecked}
-                                              onChange={() => {
-                                                setTempUpdatesFilters(prev => {
-                                                  const current = prev[filterKey] || [];
-                                                  const updated = current.includes(opt)
-                                                    ? current.filter(i => i !== opt)
-                                                    : [...current, opt];
-                                                  return { ...prev, [filterKey]: updated };
-                                                });
-                                              }}
-                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
-                                            />
-                                          </label>
-                                        );
-                                      })}
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                        {/* FILTER BAR MATCHING SHARED DESIGN */}
+                        <GeoBizFilterBar
+                          filters={tempUpdatesFilters}
+                          setFilters={setTempUpdatesFilters}
+                          filterOptions={filterOptions}
+                          filterLabels={filterLabels}
+                          openDropdown={inlineOpenDropdown}
+                          setOpenDropdown={setInlineOpenDropdown}
+                        />
 
                         <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
                           <button
@@ -3786,89 +3702,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </button>
                         </div>
 
-                        {/* SINGLE LINE HORIZONTAL SCROLLABLE FILTER BAR */}
-                        <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-1">
-                          {Object.keys(filterOptions).map((key) => {
-                            const filterKey = key as keyof typeof filterOptions;
-                            const label = filterLabels[filterKey];
-                            const selectedArr = tempUpdatesFilters[filterKey] || [];
-                            const selectedCount = selectedArr.length;
-                            const isOpen = inlineOpenDropdown === filterKey;
-
-                            return (
-                              <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => setInlineOpenDropdown(isOpen ? null : filterKey)}
-                                  className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
-                                    selectedCount > 0
-                                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-                                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                                      selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
-                                    }`}>
-                                      {selectedCount > 0 ? selectedCount : 'All'}
-                                    </span>
-                                    <ChevronDown size={13} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                                  </div>
-                                </button>
-
-                                {/* Multi-Select Checkbox Menu */}
-                                {isOpen && (
-                                  <>
-                                    <div className="fixed inset-0 z-40" onClick={() => setInlineOpenDropdown(null)} />
-                                    <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-60 overflow-y-auto custom-scrollbar animate-scale-in">
-                                      <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                                        <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
-                                        {selectedCount > 0 && (
-                                          <button
-                                            type="button"
-                                            onClick={() => setTempUpdatesFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                                            className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
-                                          >
-                                            Clear
-                                          </button>
-                                        )}
-                                      </div>
-
-                                      {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                                        const isChecked = selectedArr.includes(opt);
-                                        return (
-                                          <label
-                                            key={opt}
-                                            className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                              isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">{opt}</span>
-                                            <input
-                                              type="checkbox"
-                                              checked={isChecked}
-                                              onChange={() => {
-                                                setTempUpdatesFilters(prev => {
-                                                  const current = prev[filterKey] || [];
-                                                  const updated = current.includes(opt)
-                                                    ? current.filter(i => i !== opt)
-                                                    : [...current, opt];
-                                                  return { ...prev, [filterKey]: updated };
-                                                });
-                                              }}
-                                              className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
-                                            />
-                                          </label>
-                                        );
-                                      })}
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
+                        {/* FILTER BAR MATCHING SHARED DESIGN */}
+                        <GeoBizFilterBar
+                          filters={tempUpdatesFilters}
+                          setFilters={setTempUpdatesFilters}
+                          filterOptions={filterOptions}
+                          filterLabels={filterLabels}
+                          openDropdown={inlineOpenDropdown}
+                          setOpenDropdown={setInlineOpenDropdown}
+                        />
 
                         <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
                           <button
@@ -4145,133 +3987,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </select>
             </div>
 
-            {/* TOP LOCATION FILTERS BAR (DEFAULT = NOTHING SELECTED / ALL) */}
-            <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs">
-              <div className="flex items-center gap-2.5 w-full overflow-x-auto custom-scrollbar py-0.5">
-                {Object.keys(filterOptions).map((key) => {
-                  const filterKey = key as keyof typeof filterOptions;
-                  const label = filterLabels[filterKey];
-                  const selectedArr = filters[filterKey] || [];
-                  const selectedCount = selectedArr.length;
-                  const isDropdownOpen = openDropdown === filterKey;
-
-                  return (
-                    <div key={filterKey} className="relative flex-1 min-w-[135px] shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
-                        className={`w-full flex h-[38px] items-center justify-between px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer select-none ${
-                          selectedCount > 0 
-                            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="text-slate-700 font-extrabold truncate mr-1.5">{label}</span>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {/* SHOW NUMBER (COUNT) INSTEAD OF TEXT */}
-                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                            selectedCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
-                          }`}>
-                            {selectedCount > 0 ? selectedCount : 'All'}
-                          </span>
-                          <ChevronDown size={13} className={`text-slate-400 transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                        </div>
-                      </button>
-
-                      {/* Multi-Select Checkbox Dropdown Menu */}
-                      {isDropdownOpen && (
-                        <>
-                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                          <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
-                            <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
-                              <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
-                              {selectedCount > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
-                                >
-                                  Clear
-                                </button>
-                              )}
-                            </div>
-
-                            {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                              const isChecked = selectedArr.includes(opt);
-                              return (
-                                <label
-                                  key={opt}
-                                  className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                    isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  <span className="truncate pr-2">{opt}</span>
-                                  <input
-                                    type="checkbox"
-                                    checked={isChecked}
-                                    onChange={() => {
-                                      setFilters(prev => {
-                                        const current = prev[filterKey] || [];
-                                        const updated = current.includes(opt)
-                                          ? current.filter(item => item !== opt)
-                                          : [...current, opt];
-                                        return { ...prev, [filterKey]: updated };
-                                      });
-                                    }}
-                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
-                                  />
-                                </label>
-                              );
-                            })}
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ACTIVE FILTER TAGS STRIP IF ANY FILTER IS CHECKED */}
-            {activeFilterCount > 0 && (
-              <div className="flex flex-wrap items-center gap-2 p-3 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
-                <span className="text-[11px] font-extrabold uppercase text-slate-400 mr-1">Active Filters ({activeFilterCount}):</span>
-                {Object.keys(filters).map(key => {
-                  const filterKey = key as keyof typeof filters;
-                  const selectedItems = filters[filterKey] || [];
-                  if (selectedItems.length === 0) return null;
-
-                  return selectedItems.map(val => (
-                    <span 
-                      key={`${key}-${val}`} 
-                      className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-blue-700 px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold shadow-2xs"
-                    >
-                      <span className="text-slate-400 font-bold">{filterLabels[filterKey as string]}:</span>
-                      <span>{val}</span>
-                      <button 
-                        type="button"
-                        onClick={() => {
-                          setFilters(prev => ({
-                            ...prev,
-                            [filterKey]: (prev[filterKey] || []).filter(i => i !== val)
-                          }));
-                        }}
-                        className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
-                      >
-                        <X size={12} />
-                      </button>
-                    </span>
-                  ));
-                })}
-                <button
-                  type="button"
-                  onClick={handleClearFilters}
-                  className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-auto"
-                >
-                  Clear All
-                </button>
-              </div>
-            )}
+            {/* TOP LOCATION FILTERS BAR */}
+            <GeoBizFilterBar
+              filters={filters}
+              setFilters={setFilters}
+              filterOptions={filterOptions}
+              filterLabels={filterLabels}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              onClearFilters={handleClearFilters}
+            />
 
             {/* SUB-TABS NAVIGATION BAR (SCORES | PROFILE CRAWLER) MATCHING SCREENSHOT */}
             <div className="flex items-center gap-6 border-b border-slate-200 bg-white px-4 pt-1 rounded-t-xl">
@@ -4677,104 +4402,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
-            {/* ⚡ QUICK FILTERS BAR - EVENLY SPACED FULL WIDTH GRID */}
-            <div className="bg-white border border-border-default/80 rounded-[20px] p-3.5 mb-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 w-full">
-                {Object.keys(filterOptions).map((key) => {
-                  const filterKey = key as keyof typeof filterOptions;
-                  const label = filterLabels[filterKey];
-                  const value = filters[filterKey];
-                  const isSelected = value !== 'All';
-                  const isDropdownOpen = openDropdown === filterKey;
-
-                  return (
-                    <div key={filterKey} className="relative w-full">
-                      <button
-                        onClick={() => setOpenDropdown(isDropdownOpen ? null : filterKey)}
-                        className={`w-full flex h-[38px] items-center justify-between px-3.5 rounded-xl border text-[12.5px] font-extrabold transition-all cursor-pointer select-none ${
-                          isSelected 
-                            ? 'bg-blue-50/80 border-blue-300 text-blue-700 shadow-xs' 
-                            : 'bg-white border-border-default text-text-primary hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="text-text-secondary font-bold truncate mr-1.5">{label}</span>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-text-tertiary'
-                          }`}>
-                            {value}
-                          </span>
-                          <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
-                        </div>
-                      </button>
-
-                      {/* Dropdown Menu */}
-                      {isDropdownOpen && (
-                        <>
-                          <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                          <div className="absolute left-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-2 z-50 w-60 max-h-60 overflow-y-auto custom-scrollbar">
-                            {filterOptions[filterKey].map(opt => (
-                              <button
-                                key={opt}
-                                onClick={() => {
-                                  setFilters(prev => ({ ...prev, [filterKey]: opt }));
-                                  setOpenDropdown(null);
-                                  showToast(`Filtered by ${label}: ${opt}`);
-                                }}
-                                className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-lg transition-all flex items-center justify-between ${
-                                  opt === value ? 'bg-primary-container text-primary font-black' : 'text-text-secondary hover:bg-slate-50'
-                                }`}
-                              >
-                                <span>{opt}</span>
-                                {opt === value && <Check size={14} strokeWidth={3} />}
-                              </button>
-                            ))}
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ACTIVE FILTER CHIPS BAR */}
-            {activeFilterCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-3.5 bg-blue-50/40 rounded-2xl border border-blue-100/80 animate-fade-in">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-extrabold uppercase text-text-tertiary tracking-wider mr-1">Active Filters:</span>
-                  {Object.keys(filters).map(key => {
-                    const filterKey = key as keyof typeof filters;
-                    const val = filters[filterKey];
-                    if (val === 'All') return null;
-
-                    return (
-                      <span 
-                        key={key} 
-                        className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-bold shadow-2xs"
-                      >
-                        <span className="text-text-tertiary">{filterLabels[filterKey as string]}:</span>
-                        <span className="font-extrabold">{val}</span>
-                        <button 
-                          onClick={() => setFilters(prev => ({ ...prev, [filterKey]: 'All' }))}
-                          className="hover:bg-blue-100 rounded-full p-0.5 transition-colors cursor-pointer text-blue-600"
-                        >
-                          <X size={12} />
-                        </button>
-                      </span>
-                    );
-                  })}
-                </div>
-
-                <button
-                  onClick={handleClearFilters}
-                  className="flex h-[32px] items-center gap-1.5 px-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-[11.5px] font-extrabold hover:bg-rose-100 transition-all cursor-pointer shadow-2xs"
-                >
-                  <RotateCcw size={13} />
-                  <span>Clear All Filters</span>
-                </button>
-              </div>
-            )}
+            {/* ⚡ QUICK FILTERS BAR */}
+            <GeoBizFilterBar
+              filters={filters}
+              setFilters={setFilters}
+              filterOptions={filterOptions}
+              filterLabels={filterLabels}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              onClearFilters={handleClearFilters}
+            />
 
             {/* 3. INSIGHTS 8-METRIC CARDS GRID (MULTI-SELECT) */}
             <div className="mb-8">

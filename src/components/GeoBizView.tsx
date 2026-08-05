@@ -4651,32 +4651,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
 
-                <div className="relative w-full h-[240px] my-2 overflow-visible">
-                  <svg width="100%" height="100%" className="overflow-visible">
+                <div className="relative w-full h-[260px] my-2">
+                  <svg width="100%" height="100%" viewBox="0 0 950 250" className="w-full h-full">
+                    {/* Y-axis grid lines */}
                     {[0, 1, 2, 3, 4].map(idx => {
-                      const y = 30 + idx * 45;
+                      const y = 25 + idx * 45;
                       return (
-                        <line key={idx} x1="45" x2="100%" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
+                        <line key={idx} x1="55" x2="925" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
                       );
                     })}
 
+                    {/* Y-axis labels */}
                     {[100000, 75000, 50000, 25000, 0].map((val, idx) => {
-                      const y = 30 + idx * 45;
+                      const y = 25 + idx * 45;
                       return (
-                        <text key={idx} x="35" y={y + 4} textAnchor="end" className="text-[10px] font-extrabold fill-text-tertiary">
+                        <text key={idx} x="45" y={y + 4} textAnchor="end" className="text-[11px] font-extrabold fill-slate-400">
                           {val >= 1000 ? `${val / 1000}k` : val}
                         </text>
                       );
                     })}
 
+                    {/* Metric Polylines & Circles */}
                     {activeMetrics.map((mObj, mIdx) => {
                       const strokeColors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1', '#14B8A6'];
                       const strokeColor = strokeColors[mIdx % strokeColors.length];
                       const data = mObj.chartData;
                       const max = 100000;
+                      const startX = 70;
+                      const endX = 915;
+                      const rangeX = endX - startX;
+
                       const points = data.map((val, idx) => {
-                        const x = 55 + (idx * (880 / (data.length - 1)));
-                        const y = 210 - (val / max) * 180;
+                        const x = startX + (idx * (rangeX / (data.length - 1)));
+                        const y = 205 - (val / max) * 180;
                         return `${x},${y}`;
                       }).join(' ');
 
@@ -4691,8 +4698,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             points={points}
                           />
                           {data.map((val, idx) => {
-                            const x = 55 + (idx * (880 / (data.length - 1)));
-                            const y = 210 - (val / max) * 180;
+                            const x = startX + (idx * (rangeX / (data.length - 1)));
+                            const y = 205 - (val / max) * 180;
                             return (
                               <circle
                                 key={idx}
@@ -4703,7 +4710,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 stroke={strokeColor}
                                 strokeWidth="2.5"
                                 className="cursor-pointer transition-all hover:r-6"
-                                onMouseEnter={() => setChartTooltip({ x, y, date: chartDates[idx] || 'Jul 6', val, label: mObj.label })}
+                                onMouseEnter={() => setChartTooltip({ x: (x / 950) * 100, y: (y / 250) * 100, date: chartDates[idx] || 'Jul 6', val, label: mObj.label })}
                                 onMouseLeave={() => setChartTooltip(null)}
                               />
                             );
@@ -4711,23 +4718,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </g>
                       );
                     })}
+
+                    {/* X-axis date labels matching exact point coordinates */}
+                    {chartDates.map((d, idx) => {
+                      const startX = 70;
+                      const endX = 915;
+                      const x = startX + (idx * ((endX - startX) / (chartDates.length - 1)));
+                      return (
+                        <text key={d} x={x} y="240" textAnchor="middle" className="text-[10.5px] font-extrabold fill-slate-400">
+                          {d}
+                        </text>
+                      );
+                    })}
                   </svg>
 
                   {chartTooltip && (
                     <div 
                       className="absolute z-30 bg-slate-900 text-white border border-slate-700 shadow-2xl rounded-xl p-2.5 text-[11px] font-bold pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px]"
-                      style={{ left: `${chartTooltip.x}px`, top: `${chartTooltip.y}px` }}
+                      style={{ left: `${chartTooltip.x}%`, top: `${chartTooltip.y}%` }}
                     >
                       <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
                       <div className="text-primary-light font-black mt-0.5">{((chartTooltip as any).label || 'VALUE').toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
                     </div>
                   )}
-                </div>
-
-                <div className="flex justify-between pl-12 pr-2 text-[10px] font-extrabold text-text-tertiary">
-                  {['May 21', 'May 27', 'Jun 1', 'Jun 6', 'Jun 11', 'Jun 16', 'Jun 21', 'Jun 26', 'Jul 1', 'Jul 5', 'Jul 9', 'Jul 15'].map(d => (
-                    <span key={d}>{d}</span>
-                  ))}
                 </div>
               </div>
             </div>

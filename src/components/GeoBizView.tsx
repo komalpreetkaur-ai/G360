@@ -1593,21 +1593,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-default">
                 <h3 className="text-[16px] font-black text-text-primary tracking-tight">Report Logs</h3>
 
-                <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                <div className="flex items-center gap-6 border-b border-slate-200">
                   <button
                     onClick={() => setReportLogsTab('Scheduled')}
-                    className={`px-3.5 py-1.5 rounded-lg text-[12px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      reportLogsTab === 'Scheduled' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    className={`py-2.5 px-1 border-b-2 text-[13px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Scheduled' ? 'border-primary text-primary font-black' : 'border-transparent text-slate-400 hover:text-slate-800'
                     }`}
                   >
                     <span>Scheduled</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black">0</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px] font-black">0</span>
                   </button>
 
                   <button
                     onClick={() => setReportLogsTab('Sent')}
-                    className={`px-3.5 py-1.5 rounded-lg text-[12px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      reportLogsTab === 'Sent' ? 'bg-white text-blue-600 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                    className={`py-2.5 px-1 border-b-2 text-[13px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Sent' ? 'border-primary text-primary font-black' : 'border-transparent text-slate-400 hover:text-slate-800'
                     }`}
                   >
                     <span>Sent / History</span>
@@ -2036,15 +2036,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             />
 
             {/* Sub-tab selection bar */}
-            <div className="flex flex-wrap items-center justify-between border-b border-slate-200/80 gap-4 -mt-2">
-              <div className="flex gap-6 text-[13px] font-extrabold uppercase tracking-wider">
+            <div className="flex flex-wrap items-center justify-between border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4 gap-4">
+              <div className="flex gap-8 text-[13px] font-extrabold tracking-wider">
                 <button
                   type="button"
                   onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'DASHBOARD_REVIEW'
                       ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                      : 'border-transparent text-slate-400 hover:text-slate-800'
                   }`}
                 >
                   Dashboard
@@ -2055,7 +2055,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'REVIEW'
                       ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-500 hover:text-slate-900'
+                      : 'border-transparent text-slate-400 hover:text-slate-800'
                   }`}
                 >
                   Review Feed
@@ -3028,7 +3028,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
 
             {/* Sub-Tabs Selection Bar (UPLOADS | OFFER | EVENT) */}
-            <div className="flex items-center gap-8 border-b border-slate-200/80 -mt-2">
+            <div className="flex items-center gap-8 border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4">
               {[
                 { id: 'UPLOADS', label: 'UPLOADS' },
                 { id: 'OFFER', label: 'OFFER' },
@@ -3038,16 +3038,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => setUpdatesSubTab(tab.id as any)}
-                  className={`pb-3.5 px-1 text-[13px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                  className={`py-3.5 px-1 border-b-2 text-[13px] font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
                     updatesSubTab === tab.id 
-                      ? 'text-primary font-black' 
-                      : 'text-slate-400 hover:text-slate-700'
+                      ? 'border-primary text-primary font-black' 
+                      : 'border-transparent text-slate-400 hover:text-slate-800'
                   }`}
                 >
-                  <span>{tab.label}</span>
-                  {updatesSubTab === tab.id && (
-                    <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-primary rounded-t-full" />
-                  )}
+                  {tab.label}
                 </button>
               ))}
             </div>

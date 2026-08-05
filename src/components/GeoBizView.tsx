@@ -1746,13 +1746,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               <div className="flex items-center gap-3">
-                <button
-                  onClick={() => showToast('Filtered status view records.')}
-                  className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                  title="Filter Status"
-                >
-                  <Filter size={15} />
-                </button>
 
                 {/* SETUP CTA WITH DROPDOWN OPTIONS MATCHING SCREENSHOT */}
                 <div className="relative">
@@ -2381,15 +2374,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               <option value="Lowest">Lowest</option>
                             </select>
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={() => showToast('Opening advanced filters...')}
-                            className="flex h-[32px] items-center gap-1.5 px-3 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
-                          >
-                            <Filter size={13} className="text-slate-400" />
-                            <span>FILTER</span>
-                          </button>
                         </div>
                       </div>
 

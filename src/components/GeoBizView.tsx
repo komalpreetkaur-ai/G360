@@ -1178,7 +1178,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(4241879 * factor).toLocaleString(),
         numValue: Math.round(4241879 * factor),
         icon: Search,
-        color: 'text-blue-600 bg-blue-50 border-blue-200',
+        color: 'text-blue-600 bg-blue-50/90 border-blue-200/80',
         chartData: [68000, 66000, 78000, 67000, 68000, 77000, 68000, 72000, 82000, 73000, 76000, 70000, 65000, 72000, 64426, 74000, 63000, 71000]
       },
       {
@@ -1187,7 +1187,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(14196 * factor).toLocaleString(),
         numValue: Math.round(14196 * factor),
         icon: Globe,
-        color: 'text-indigo-600 bg-indigo-50 border-indigo-200',
+        color: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80',
         chartData: [420, 480, 510, 490, 530, 620, 580, 610, 720, 690, 640, 590, 610, 680, 650, 710, 580, 640]
       },
       {
@@ -1196,7 +1196,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(212190 * factor).toLocaleString(),
         numValue: Math.round(212190 * factor),
         icon: MessageSquare,
-        color: 'text-amber-600 bg-amber-50 border-amber-200',
+        color: 'text-amber-600 bg-amber-50/90 border-amber-200/80',
         chartData: [3200, 3100, 3800, 3500, 3900, 4200, 3950, 4100, 4600, 4300, 4100, 3900, 4050, 4400, 4150, 4500, 3800, 4200]
       },
       {
@@ -1205,7 +1205,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: '4.08',
         numValue: 4.08,
         icon: Star,
-        color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+        color: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80',
         chartData: [4.1, 4.0, 4.2, 4.1, 4.1, 4.2, 4.0, 4.1, 4.3, 4.2, 4.1, 4.0, 4.1, 4.2, 4.1, 4.2, 4.0, 4.1]
       },
       {
@@ -1214,7 +1214,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(251094 * factor).toLocaleString(),
         numValue: Math.round(251094 * factor),
         icon: Phone,
-        color: 'text-rose-600 bg-rose-50 border-rose-200',
+        color: 'text-rose-600 bg-rose-50/90 border-rose-200/80',
         chartData: [3800, 3600, 4200, 3900, 4100, 4800, 4300, 4600, 5200, 4900, 4700, 4200, 4400, 4900, 4600, 5100, 4300, 4700]
       },
       {
@@ -1223,7 +1223,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(342884 * factor).toLocaleString(),
         numValue: Math.round(342884 * factor),
         icon: Navigation,
-        color: 'text-purple-600 bg-purple-50 border-purple-200',
+        color: 'text-purple-600 bg-purple-50/90 border-purple-200/80',
         chartData: [5200, 5000, 5800, 5400, 5700, 6400, 6100, 6300, 7100, 6800, 6500, 6100, 6300, 6900, 6400, 7200, 6100, 6600]
       },
       {
@@ -1232,7 +1232,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(53403 * factor).toLocaleString(),
         numValue: Math.round(53403 * factor),
         icon: FileText,
-        color: 'text-teal-600 bg-teal-50 border-teal-200',
+        color: 'text-teal-600 bg-teal-50/90 border-teal-200/80',
         chartData: [850, 820, 950, 890, 920, 1050, 980, 1010, 1150, 1080, 1040, 970, 990, 1100, 1030, 1140, 960, 1020]
       },
       {
@@ -1241,7 +1241,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(683 * factor).toLocaleString(),
         numValue: Math.round(683 * factor),
         icon: Store,
-        color: 'text-cyan-600 bg-cyan-50 border-cyan-200',
+        color: 'text-cyan-600 bg-cyan-50/90 border-cyan-200/80',
         chartData: [683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
       }
     ];
@@ -4565,19 +4565,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           }
                         });
                       }}
-                      className={`relative bg-white p-4.5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
+                      className={`relative bg-white p-4.5 px-5 rounded-[22px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
                         isSelected 
                           ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5 bg-blue-50/20' 
-                          : 'border-border-default/80 hover:border-border-emphasis hover:shadow-xs'
+                          : 'border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-9.5 h-9.5 rounded-xl border flex items-center justify-center ${m.color}`}>
+                      <div className="flex items-center gap-3.5">
+                        <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 ${m.color}`}>
                           <IconComp size={18} strokeWidth={2.5} />
                         </div>
                         <div>
-                          <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-wider block">{m.label}</span>
-                          <h3 className="text-[20px] font-black text-text-primary tracking-tight mt-0.5">{m.value}</h3>
+                          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">{m.label}</span>
+                          <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">{m.value}</h3>
                         </div>
                       </div>
 

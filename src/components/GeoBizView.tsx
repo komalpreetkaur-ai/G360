@@ -1173,7 +1173,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     return [
       {
         id: 'search',
-        label: 'Search',
+        label: 'Searches',
         value: Math.round(4241879 * factor).toLocaleString(),
         numValue: Math.round(4241879 * factor),
         icon: Search,
@@ -1209,7 +1209,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       },
       {
         id: 'call',
-        label: 'Call',
+        label: 'Calls',
         value: Math.round(251094 * factor).toLocaleString(),
         numValue: Math.round(251094 * factor),
         icon: Phone,

@@ -521,6 +521,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
   const [showReviewsDatePicker, setShowReviewsDatePicker] = useState(false);
   const [reviewsSearchInput, setReviewsSearchInput] = useState('');
+  const [selectedStoreCard, setSelectedStoreCard] = useState<string | null>(null);
   const [autoResponderActive, setAutoResponderActive] = useState(false);
   const [reviewsSortBy, setReviewsSortBy] = useState('Latest');
   const [showQrModal, setShowQrModal] = useState(false);
@@ -533,9 +534,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       if (filters.zone && filters.zone.length > 0 && !filters.zone.includes(store.zone)) return false;
       if (filters.region && filters.region.length > 0 && !filters.region.includes(store.region)) return false;
       if (filters.city && filters.city.length > 0 && !filters.city.includes(store.city)) return false;
+
+      if (reviewsSearchInput && reviewsSearchInput.trim() !== '') {
+        const q = reviewsSearchInput.toLowerCase().trim();
+        const matchName = store.business.toLowerCase().includes(q);
+        const matchCode = store.storeCode.toLowerCase().includes(q);
+        const matchCity = store.city.toLowerCase().includes(q);
+        const matchRegion = store.region.toLowerCase().includes(q);
+        const matchBrand = store.brand.toLowerCase().includes(q);
+        if (!matchName && !matchCode && !matchCity && !matchRegion && !matchBrand) return false;
+      }
       return true;
     });
-  }, [filters]);
+  }, [filters, reviewsSearchInput]);
 
   // REVIEWS FEED MOCK DATA LIST
   const [reviewsFeedList, setReviewsFeedList] = useState([
@@ -1780,33 +1791,35 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
           /* SUB-VIEW: REVIEWS WITH DASHBOARD REVIEW SUB-TAB */
           <div className="flex flex-col gap-6">
             
-            {/* Header bar matching user screenshot */}
+            {/* Header bar with aligned title and control actions */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-[22px] font-black text-text-primary tracking-tight">Reviews</h1>
               </div>
 
-              {/* Search bar inside header matching product screenshot */}
-              <div className="relative w-80 max-w-full">
-                <input
-                  type="text"
-                  value={reviewsSearchInput}
-                  onChange={(e) => setReviewsSearchInput(e.target.value)}
-                  placeholder="Search location (e.g. Triumph Imphal - 14390)"
-                  className="w-full h-[40px] pl-3 pr-8 rounded-xl border border-slate-300 bg-white text-[13px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-xs"
-                />
-                {reviewsSearchInput && (
-                  <button
-                    type="button"
-                    onClick={() => setReviewsSearchInput('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-extrabold cursor-pointer text-[12px]"
-                  >
-                    ✖
-                  </button>
-                )}
-              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Search location bar aligned cleanly inside right controls group */}
+                <div className="relative w-72 sm:w-80">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={reviewsSearchInput}
+                    onChange={(e) => setReviewsSearchInput(e.target.value)}
+                    placeholder="Search location (e.g. Triumph, 14390)"
+                    className="w-full h-[40px] pl-10 pr-9 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-xs placeholder:text-slate-400 placeholder:font-semibold"
+                  />
+                  {reviewsSearchInput && (
+                    <button
+                      type="button"
+                      onClick={() => setReviewsSearchInput('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-black cursor-pointer text-[11px] w-5 h-5 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
+                      title="Clear search"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
 
-              <div className="flex items-center gap-3">
                 {/* Product Standard Date Range Filter for Reviews */}
                 <div className="relative">
                   <button 
@@ -1951,7 +1964,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <span>EXPORTS</span>
                 </button>
 
-                {reviewsSubTab === 'REVIEW' && !!reviewsSearchInput && (
+                {reviewsSubTab === 'REVIEW' && !!selectedStoreCard && (
                   <button
                     type="button"
                     onClick={() => showToast('Opening historical reviews download queue...')}
@@ -2011,7 +2024,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               {/* Action buttons on the right side of the sub-tabs bar (Only shown when a specific business card is selected) */}
-              {reviewsSubTab === 'REVIEW' && !!reviewsSearchInput && (
+              {reviewsSubTab === 'REVIEW' && !!selectedStoreCard && (
                 <div className="flex items-center gap-2.5 pb-2.5 lg:pb-0">
                   <button
                     type="button"
@@ -2046,7 +2059,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* TAB CONTENT: REVIEW */}
             {reviewsSubTab === 'REVIEW' && (
               <div className="flex flex-col gap-6 animate-fade-in">
-                {!reviewsSearchInput ? (
+                {!selectedStoreCard ? (
                   /* ALL BUSINESS CARDS GRID VIEW */
                   <div className="flex flex-col gap-6 animate-fade-in">
                     <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs">
@@ -2067,86 +2080,108 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </div>
 
                     {/* BUSINESS CARDS GRID */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
-                      {filteredStoresList.map((store) => {
-                        const storeLabel = `${store.business} - ${store.storeCode}`;
-                        const initial = store.business.charAt(0).toUpperCase();
+                    {filteredStoresList.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+                        {filteredStoresList.map((store) => {
+                          const storeLabel = `${store.business} - ${store.storeCode}`;
+                          const initial = store.business.charAt(0).toUpperCase();
 
-                        const totalRev = store.reviews;
-                        const respondedRev = Math.round(totalRev * 0.8);
-                        const unrespondedRev = totalRev - respondedRev;
-                        const ratingVal = store.ratings > 0 ? store.ratings.toFixed(1) : '5.0';
+                          const totalRev = store.reviews;
+                          const respondedRev = Math.round(totalRev * 0.8);
+                          const unrespondedRev = totalRev - respondedRev;
+                          const ratingVal = store.ratings > 0 ? store.ratings.toFixed(1) : '5.0';
 
-                        return (
-                          <div
-                            key={store.id}
-                            onClick={() => setReviewsSearchInput(storeLabel)}
-                            className="group bg-white border border-slate-200/80 hover:border-primary/70 rounded-[22px] p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
-                          >
-                            {/* Accent Line on hover */}
-                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          return (
+                            <div
+                              key={store.id}
+                              onClick={() => setSelectedStoreCard(storeLabel)}
+                              className="group bg-white border border-slate-200/80 hover:border-primary/70 rounded-[22px] p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
+                            >
+                              {/* Accent Line on hover */}
+                              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                            <div className="flex flex-col gap-3.5">
-                              {/* Header: Avatar, Name & Store Code */}
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="flex items-center gap-3 min-w-0">
-                                  <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center text-[16px] font-black shrink-0 group-hover:scale-105 transition-transform">
-                                    {initial}
+                              <div className="flex flex-col gap-3.5">
+                                {/* Header: Avatar, Name & Store Code */}
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="flex items-center gap-3 min-w-0">
+                                    <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center text-[16px] font-black shrink-0 group-hover:scale-105 transition-transform">
+                                      {initial}
+                                    </div>
+                                    <div className="flex flex-col min-w-0">
+                                      <h3 className="text-[14px] font-extrabold text-slate-800 group-hover:text-primary transition-colors truncate">
+                                        {store.business}
+                                      </h3>
+                                      <span className="text-[11px] font-bold text-slate-400">
+                                        Code: #{store.storeCode}
+                                      </span>
+                                    </div>
                                   </div>
-                                  <div className="flex flex-col min-w-0">
-                                    <h3 className="text-[14px] font-extrabold text-slate-800 group-hover:text-primary transition-colors truncate">
-                                      {store.business}
-                                    </h3>
-                                    <span className="text-[11px] font-bold text-slate-400">
-                                      Code: #{store.storeCode}
-                                    </span>
+
+                                  {/* Rating Badge */}
+                                  <div className="flex items-center gap-1 bg-amber-50 border border-amber-200/80 text-amber-700 px-2.5 py-1 rounded-full text-[11.5px] font-black shrink-0">
+                                    <Star size={12} fill="currentColor" className="text-amber-400" />
+                                    <span>{ratingVal}</span>
                                   </div>
                                 </div>
 
-                                {/* Rating Badge */}
-                                <div className="flex items-center gap-1 bg-amber-50 border border-amber-200/80 text-amber-700 px-2.5 py-1 rounded-full text-[11.5px] font-black shrink-0">
-                                  <Star size={12} fill="currentColor" className="text-amber-400" />
-                                  <span>{ratingVal}</span>
+                                {/* Location Tag */}
+                                <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl w-fit">
+                                  <MapPin size={13} className="text-slate-400 shrink-0" />
+                                  <span className="truncate">{store.city}, {store.region}</span>
                                 </div>
                               </div>
 
-                              {/* Location Tag */}
-                              <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl w-fit">
-                                <MapPin size={13} className="text-slate-400 shrink-0" />
-                                <span className="truncate">{store.city}, {store.region}</span>
+                              {/* Key Insights Row on Card */}
+                              <div className="flex flex-col gap-3 pt-3 border-t border-slate-100">
+                                <div className="grid grid-cols-3 gap-2 text-center">
+                                  <div className="flex flex-col p-2 rounded-xl bg-slate-50/80 border border-slate-100">
+                                    <span className="text-[10px] font-extrabold text-slate-400 uppercase">Reviews</span>
+                                    <span className="text-[15px] font-black text-slate-800 mt-0.5">{totalRev}</span>
+                                  </div>
+                                  <div className="flex flex-col p-2 rounded-xl bg-emerald-50/60 border border-emerald-100/80">
+                                    <span className="text-[10px] font-extrabold text-emerald-600 uppercase">Replied</span>
+                                    <span className="text-[15px] font-black text-emerald-700 mt-0.5">{respondedRev}</span>
+                                  </div>
+                                  <div className="flex flex-col p-2 rounded-xl bg-rose-50/60 border border-rose-100/80">
+                                    <span className="text-[10px] font-extrabold text-rose-500 uppercase">Pending</span>
+                                    <span className="text-[15px] font-black text-rose-700 mt-0.5">{unrespondedRev}</span>
+                                  </div>
+                                </div>
+
+                                {/* CTA Button */}
+                                <button
+                                  type="button"
+                                  className="w-full h-[36px] mt-1 rounded-xl bg-blue-50 group-hover:bg-primary border border-blue-200/80 group-hover:border-primary text-blue-700 group-hover:text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                                >
+                                  <span>View Business Reviews</span>
+                                  <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                                </button>
                               </div>
                             </div>
-
-                            {/* Key Insights Row on Card */}
-                            <div className="flex flex-col gap-3 pt-3 border-t border-slate-100">
-                              <div className="grid grid-cols-3 gap-2 text-center">
-                                <div className="flex flex-col p-2 rounded-xl bg-slate-50/80 border border-slate-100">
-                                  <span className="text-[10px] font-extrabold text-slate-400 uppercase">Reviews</span>
-                                  <span className="text-[15px] font-black text-slate-800 mt-0.5">{totalRev}</span>
-                                </div>
-                                <div className="flex flex-col p-2 rounded-xl bg-emerald-50/60 border border-emerald-100/80">
-                                  <span className="text-[10px] font-extrabold text-emerald-600 uppercase">Replied</span>
-                                  <span className="text-[15px] font-black text-emerald-700 mt-0.5">{respondedRev}</span>
-                                </div>
-                                <div className="flex flex-col p-2 rounded-xl bg-rose-50/60 border border-rose-100/80">
-                                  <span className="text-[10px] font-extrabold text-rose-500 uppercase">Pending</span>
-                                  <span className="text-[15px] font-black text-rose-700 mt-0.5">{unrespondedRev}</span>
-                                </div>
-                              </div>
-
-                              {/* CTA Button */}
-                              <button
-                                type="button"
-                                className="w-full h-[36px] mt-1 rounded-xl bg-blue-50 group-hover:bg-primary border border-blue-200/80 group-hover:border-primary text-blue-700 group-hover:text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
-                              >
-                                <span>View Business Reviews</span>
-                                <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      /* EMPTY SEARCH RESULTS STATE */
+                      <div className="bg-white border border-slate-200/80 rounded-[22px] p-12 text-center flex flex-col items-center justify-center gap-3">
+                        <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+                          <Search size={24} />
+                        </div>
+                        <h3 className="text-[16px] font-extrabold text-slate-800">
+                          No business locations found
+                        </h3>
+                        <p className="text-[12.5px] font-medium text-slate-500 max-w-md">
+                          We couldn't find any location matching <span className="font-bold text-slate-800">"{reviewsSearchInput}"</span>. Try searching by store name, store code (e.g. #14390), or city.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setReviewsSearchInput('')}
+                          className="mt-2 px-4 py-2 bg-primary text-white text-[12px] font-extrabold rounded-xl hover:brightness-110 transition-all cursor-pointer shadow-xs"
+                        >
+                          Clear Search & Show All Cards
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   /* SPECIFIC STORE FILTERED DATA (When card is clicked) */
@@ -2156,7 +2191,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
-                          onClick={() => setReviewsSearchInput('')}
+                          onClick={() => setSelectedStoreCard(null)}
                           className="flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary px-3.5 py-1.5 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer shadow-2xs"
                         >
                           <ChevronLeft size={16} />
@@ -2164,13 +2199,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </button>
                         <div className="h-5 w-[1px] bg-slate-200 hidden sm:block" />
                         <span className="text-[15px] font-black text-slate-800">
-                          Viewing: {reviewsSearchInput}
+                          Viewing: {selectedStoreCard}
                         </span>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => setReviewsSearchInput('')}
+                        onClick={() => setSelectedStoreCard(null)}
                         className="text-[11.5px] font-bold text-rose-600 hover:underline cursor-pointer"
                       >
                         Clear Selection

@@ -7,6 +7,7 @@ import {
   Star, 
   Phone, 
   Navigation, 
+  BarChart2, 
   FileText, 
   Store, 
   Calendar as CalendarIcon, 
@@ -3047,6 +3048,69 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   {tab.label}
                 </button>
               ))}
+            </div>
+
+            {/* 4 Summary Metric Cards matching reference screenshot */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div className="bg-white border border-slate-200/90 rounded-[20px] p-4.5 px-5 shadow-2xs flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-50/80 text-[#1867FF] flex items-center justify-center shrink-0 border border-blue-100/60">
+                    <BarChart2 size={18} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">APPROVED &amp; PUBLISHED</span>
+                    <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">3</h3>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={14} strokeWidth={2.5} />
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200/90 rounded-[20px] p-4.5 px-5 shadow-2xs flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-50/80 text-[#1867FF] flex items-center justify-center shrink-0 border border-blue-100/60">
+                    <BarChart2 size={18} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">APPROVAL PENDING</span>
+                    <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">0</h3>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <Clock size={14} strokeWidth={2.5} />
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200/90 rounded-[20px] p-4.5 px-5 shadow-2xs flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-50/80 text-[#1867FF] flex items-center justify-center shrink-0 border border-blue-100/60">
+                    <BarChart2 size={18} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">REJECTED POSTS</span>
+                    <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">0</h3>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                  <XCircle size={14} strokeWidth={2.5} />
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200/90 rounded-[20px] p-4.5 px-5 shadow-2xs flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-50/80 text-[#1867FF] flex items-center justify-center shrink-0 border border-blue-100/60">
+                    <BarChart2 size={18} strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">FAILED POSTS</span>
+                    <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">1</h3>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                  <AlertTriangle size={14} strokeWidth={2.5} />
+                </div>
+              </div>
             </div>
 
             {/* TAB 1: UPLOADS SCREENSHOT MATCH */}

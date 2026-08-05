@@ -1200,7 +1200,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       },
       {
         id: 'ratings',
-        label: 'Ratings',
+        label: 'Avg ratings',
         value: '4.08',
         numValue: 4.08,
         icon: Star,

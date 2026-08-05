@@ -4063,15 +4063,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               onClearFilters={handleClearFilters}
             />
 
-            {/* SUB-TABS NAVIGATION BAR (SCORES | PROFILE CRAWLER) MATCHING SCREENSHOT */}
-            <div className="flex items-center gap-6 border-b border-slate-200 bg-white px-4 pt-1 rounded-t-xl">
+            {/* SUB-TABS NAVIGATION BAR (SCORES | PROFILE CRAWLER) MATCHING REVIEW SCREEN TABS */}
+            <div className="flex items-center gap-8 border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4">
               <button
                 type="button"
                 onClick={() => setAuditSubTab('SCORES')}
-                className={`pb-3 px-2 text-[12.5px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                className={`py-3.5 px-1 text-[13px] font-extrabold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   auditSubTab === 'SCORES' 
-                    ? 'text-blue-600 font-black border-b-2 border-blue-600' 
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'border-primary text-primary font-black' 
+                    : 'border-transparent text-slate-400 hover:text-slate-800'
                 }`}
               >
                 SCORES
@@ -4079,10 +4079,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <button
                 type="button"
                 onClick={() => setAuditSubTab('PROFILE CRAWLER')}
-                className={`pb-3 px-2 text-[12.5px] font-extrabold tracking-wider transition-all cursor-pointer relative ${
+                className={`py-3.5 px-1 text-[13px] font-extrabold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                   auditSubTab === 'PROFILE CRAWLER' 
-                    ? 'text-blue-600 font-black border-b-2 border-blue-600' 
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'border-primary text-primary font-black' 
+                    : 'border-transparent text-slate-400 hover:text-slate-800'
                 }`}
               >
                 PROFILE CRAWLER

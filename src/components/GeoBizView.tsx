@@ -430,6 +430,180 @@ function GeoBizFilterBar({
   );
 }
 
+interface ProductDateRangePickerProps {
+  value: string;
+  onChange: (newValue: string) => void;
+  onApplyToast?: (msg: string) => void;
+}
+
+function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRangePickerProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedPreset, setSelectedPreset] = useState(value || '23 MAY - 22 JUL');
+  const [startDate, setStartDate] = useState('2026-05-23');
+  const [endDate, setEndDate] = useState('2026-07-22');
+  const [currentMonth, setCurrentMonth] = useState('August 2026');
+
+  const presetPeriods = [
+    '23 MAY - 22 JUL',
+    'Today',
+    'Last 7 Days',
+    'Last 30 Days',
+    'Last 60 Days',
+    'Last 90 Days',
+    'Year to Date'
+  ];
+
+  const handleSelectPreset = (preset: string) => {
+    setSelectedPreset(preset);
+    onChange(preset);
+    if (onApplyToast) onApplyToast(`Date range filtered for ${preset}`);
+    setIsOpen(false);
+  };
+
+  const handleApplyCustom = () => {
+    const customLabel = 'Custom Range';
+    setSelectedPreset(customLabel);
+    onChange(customLabel);
+    if (onApplyToast) onApplyToast('Custom date range applied.');
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="relative">
+      <button 
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex h-[40px] items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 text-[12.5px] font-bold text-slate-700 hover:border-primary hover:text-primary transition-all cursor-pointer shadow-2xs focus:outline-none"
+      >
+        <CalendarIcon className="w-4 h-4 text-primary shrink-0" />
+        <span className="font-extrabold text-slate-800 tracking-tight">{value}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <>
+          {/* Backdrop */}
+          <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
+
+          {/* Date Picker Card matching user screenshot */}
+          <div className="absolute right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[610px] animate-scale-in">
+            
+            {/* Left Side: PRESET PERIODS */}
+            <div className="w-full md:w-[210px] bg-slate-50/70 py-4.5 px-3 flex flex-col shrink-0">
+              <div className="px-3 pb-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                PRESET PERIODS
+              </div>
+              <div className="flex flex-col gap-1 w-full">
+                {presetPeriods.map(preset => {
+                  const isActive = value === preset || selectedPreset === preset;
+                  return (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => handleSelectPreset(preset)}
+                      className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl cursor-pointer text-[12.5px] transition-all text-left focus:outline-none ${
+                        isActive 
+                          ? 'bg-blue-50/90 text-[#1867FF] font-black border border-blue-100/80 shadow-2xs' 
+                          : 'text-slate-700 hover:bg-slate-100/70 font-bold border border-transparent hover:text-slate-900'
+                      }`}
+                    >
+                      <span>{preset}</span>
+                      {isActive && <Check className="w-4 h-4 text-[#1867FF] shrink-0" strokeWidth={2.5} />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Side: Custom Range Calendar */}
+            <div className="p-5 flex flex-col bg-white flex-1 relative" onClick={(e) => e.stopPropagation()}>
+              
+              {/* Header: Title and Subtitle */}
+              <div className="flex flex-col mb-3">
+                <h4 className="text-[15px] font-black text-slate-800 tracking-tight">Select custom range</h4>
+                <p className="text-[12px] text-slate-400 font-medium mt-0.5">Pick custom start and end dates</p>
+              </div>
+
+              {/* Start Date & End Date Input Boxes */}
+              <div className="flex items-center gap-2 mb-4">
+                <div className="flex flex-col gap-1 flex-1 min-w-0">
+                  <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">START DATE</span>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
+                    <CalendarIcon className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                    <span className="truncate">{startDate}</span>
+                  </div>
+                </div>
+
+                <span className="text-slate-300 self-end mb-2.5 font-light text-[13px] px-1">→</span>
+
+                <div className="flex flex-col gap-1 flex-1 min-w-0">
+                  <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">END DATE</span>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
+                    <CalendarIcon className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                    <span className="truncate">{endDate}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t border-slate-100 my-1" />
+
+              {/* Month Header & Calendar */}
+              <div className="flex items-center justify-between py-2">
+                <h5 className="text-[15px] font-black text-slate-800">{currentMonth}</h5>
+                <div className="flex items-center gap-1">
+                  <button type="button" className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button type="button" className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Days Header */}
+              <div className="grid grid-cols-7 text-center text-[12px] font-extrabold text-slate-400 py-1">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+
+              {/* Days Grid */}
+              <div className="grid grid-cols-7 gap-1 text-center text-[12.5px] font-bold text-slate-700 py-1">
+                <span className="col-start-7 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">1</span>
+                {[2, 3, 4].map(d => (
+                  <span key={d} className="py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">{d}</span>
+                ))}
+                <span className="py-1.5 rounded-lg bg-blue-50 text-[#1867FF] font-black cursor-pointer shadow-2xs">5</span>
+                {[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31].map(d => (
+                  <span key={d} className="py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">{d}</span>
+                ))}
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-slate-100">
+                <button 
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="px-4 py-2 rounded-xl text-[12.5px] font-extrabold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="button"
+                  onClick={handleApplyCustom}
+                  className="bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-2 rounded-2xl text-[12.5px] font-black shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+                >
+                  Apply Range
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Folder tree state
   const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
@@ -1821,139 +1995,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Product Standard Date Range Filter for Reviews */}
-                <div className="relative">
-                  <button 
-                    type="button"
-                    onClick={() => setShowReviewsDatePicker(!showReviewsDatePicker)}
-                    className="flex h-[40px] items-center gap-2.5 rounded-full border border-border-default bg-white px-4.5 text-[12.5px] font-semibold text-text-secondary hover:border-primary hover:text-primary transition-all cursor-pointer shadow-xs focus:outline-none"
-                  >
-                    <CalendarIcon className="w-4 h-4 text-primary shrink-0" />
-                    <span className="font-bold">{reviewsDateRange}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${showReviewsDatePicker ? 'rotate-180 text-primary' : ''}`} />
-                  </button>
-
-                  {showReviewsDatePicker && (
-                    <>
-                      <div className="fixed inset-0 z-40" onClick={() => setShowReviewsDatePicker(false)} />
-                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px] animate-scale-in">
-                        
-                        {/* Left Side: Preset Periods */}
-                        <div className="w-full md:w-[200px] bg-slate-50/80 py-4 flex flex-col shrink-0">
-                          <div className="px-4.5 pb-2.5 text-[9.5px] font-extrabold text-text-tertiary uppercase tracking-widest">
-                            Preset Periods
-                          </div>
-                          <div className="flex flex-col gap-0.5 shrink-0 w-full">
-                            {[
-                              { label: '23 MAY - 22 JUL' },
-                              { label: 'Today' },
-                              { label: 'Last 7 Days' },
-                              { label: 'Last 30 Days' },
-                              { label: 'Last 60 Days' },
-                              { label: 'Last 90 Days' },
-                              { label: 'Year to Date' }
-                            ].map(preset => {
-                              const active = reviewsDateRange === preset.label;
-                              return (
-                                <button
-                                  key={preset.label}
-                                  type="button"
-                                  onClick={() => {
-                                    setReviewsDateRange(preset.label);
-                                    setShowReviewsDatePicker(false);
-                                    showToast(`Reviews filtered for ${preset.label}`);
-                                  }}
-                                  className={`flex items-center justify-between py-2.5 cursor-pointer text-[12.5px] font-semibold transition-all text-left focus:outline-none ${
-                                    active 
-                                      ? 'bg-primary-container/70 text-primary border-l-[4px] border-primary pl-3.5 pr-4 font-bold' 
-                                      : 'text-text-secondary hover:bg-slate-100/70 border-l-[4px] border-transparent pl-4.5 pr-4'
-                                  }`}
-                                >
-                                  <span>{preset.label}</span>
-                                  {active && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        {/* Right Side: Interactive DayPicker Calendar */}
-                        <div className="p-4 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
-                          
-                          {/* Header with Title and Date Inputs */}
-                          <div className="flex flex-col gap-2.5 mb-3 pb-3 border-b border-border-default shrink-0">
-                            <div className="text-left">
-                              <h4 className="text-[13px] font-extrabold text-text-primary">Select custom range</h4>
-                              <p className="text-[11px] text-text-tertiary font-medium mt-0.5">Pick custom start and end dates</p>
-                            </div>
-
-                            <div className="flex items-center gap-1.5 justify-start">
-                              <div className="flex flex-col gap-0.5">
-                                <span className="text-[8.5px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">Start Date</span>
-                                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary-light/30 bg-primary-container/20 text-primary font-bold text-[11px] w-[115px] h-8">
-                                  <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
-                                  <span className="truncate">2026-05-23</span>
-                                </div>
-                              </div>
-                              
-                              <span className="text-slate-300 self-end mb-2 font-light text-[12px]">→</span>
-                              
-                              <div className="flex flex-col gap-0.5">
-                                <span className="text-[8.5px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">End Date</span>
-                                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary-light/30 bg-primary-container/20 text-primary font-bold text-[11px] w-[115px] h-8">
-                                  <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
-                                  <span className="truncate">2026-07-22</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Calendar Wrapper */}
-                          <div className="custom-calendar-wrapper relative">
-                            <DayPicker
-                              mode="range"
-                              numberOfMonths={1}
-                              pagedNavigation
-                              className="text-[12px]"
-                              components={{
-                                Chevron: (props) => {
-                                  const Icon = props.orientation === 'left' 
-                                    ? ChevronLeft 
-                                    : props.orientation === 'right' 
-                                      ? ChevronRight 
-                                      : ChevronDown;
-                                  return <Icon className={props.className} />;
-                                }
-                              }}
-                            />
-                          </div>
-
-                          {/* Footer Actions */}
-                          <div className="flex justify-end w-full gap-2.5 mt-3 pt-3 border-t border-border-default shrink-0">
-                            <button 
-                              type="button"
-                              onClick={() => setShowReviewsDatePicker(false)}
-                              className="px-4 py-1.5 rounded-xl text-[12px] font-semibold text-text-secondary hover:bg-slate-100 transition-colors cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                            <button 
-                              type="button"
-                              onClick={() => {
-                                setReviewsDateRange('Custom Range');
-                                setShowReviewsDatePicker(false);
-                                showToast('Custom reviews date range applied.');
-                              }}
-                              className="bg-primary text-white px-5 py-1.5 rounded-xl text-[12px] font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
-                            >
-                              Apply Range
-                            </button>
-                          </div>
-                        </div>
-
-                      </div>
-                    </>
-                  )}
-                </div>
+                <ProductDateRangePicker 
+                  value={reviewsDateRange} 
+                  onChange={setReviewsDateRange} 
+                  onApplyToast={showToast} 
+                />
 
                 <button
                   type="button"
@@ -4389,42 +4435,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               <div className="flex items-center gap-3">
-                {/* Date range button */}
-                <div className="relative">
-                  <button 
-                    onClick={() => setShowDatePicker(!showDatePicker)}
-                    className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-bold text-text-secondary hover:bg-bg-surface-secondary/40 transition-all cursor-pointer shadow-xs"
-                  >
-                    <CalendarIcon size={14} className="text-text-tertiary" />
-                    <span>{dateRange}</span>
-                    <ChevronDown size={14} className={`text-text-tertiary transition-transform ${showDatePicker ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {showDatePicker && (
-                    <>
-                      <div className="fixed inset-0 z-40" onClick={() => setShowDatePicker(false)} />
-                      <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
-                        <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Date Range</div>
-                        <div className="grid grid-cols-1 gap-1">
-                          {['16 MAY - 15 JUL', 'Last 30 Days', 'Last 60 Days', 'Year to Date'].map(range => (
-                            <button
-                              key={range}
-                              onClick={() => {
-                                setDateRange(range);
-                                setShowDatePicker(false);
-                              }}
-                              className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
-                                range === dateRange ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
-                              }`}
-                            >
-                              {range}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </div>
+                {/* Product Standard Date Range Filter */}
+                <ProductDateRangePicker 
+                  value={dateRange} 
+                  onChange={setDateRange} 
+                  onApplyToast={showToast} 
+                />
 
                 {/* CREATE REPORT BUTTON */}
                 <button

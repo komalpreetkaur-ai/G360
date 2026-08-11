@@ -142,19 +142,19 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-semibold transition-all shadow-xs cursor-pointer focus:outline-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold transition-all cursor-pointer select-none ${
           selected.length > 0 
-            ? 'border-primary bg-primary-container text-primary-dark shadow-[0_1px_2px_rgba(25,118,210,0.05)]' 
-            : 'border-border-default bg-white text-text-secondary hover:bg-bg-page hover:border-slate-300'
+            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
         <span>{label}</span>
         {selected.length > 0 && (
-          <span className="flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-bold">
+          <span className="flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-black">
             {selected.length}
           </span>
         )}
-        <ChevronDown size={14} className={`text-text-tertiary transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       {isOpen && (

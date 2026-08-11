@@ -347,35 +347,22 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
       {/* Dropdown Trigger */}
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex items-center justify-between h-[46px] w-full border rounded-lg px-3.5 cursor-pointer select-none transition-all ${
+        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold cursor-pointer select-none transition-all ${
           isOpen 
-            ? 'border-primary ring-1 ring-primary/30' 
+            ? 'border-primary ring-2 ring-primary/20 bg-blue-50/30' 
             : hasSelections 
-              ? 'border-slate-300 bg-white' 
-              : 'border-slate-300 bg-white hover:border-slate-400'
+              ? 'border-blue-300 bg-blue-50/90 text-blue-700 shadow-2xs' 
+              : 'border-slate-200/80 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/80'
         }`}
       >
-        {/* Floating Label */}
-        <span 
-          className={`absolute left-3 transition-all duration-200 pointer-events-none ${
-            isFloating 
-              ? 'text-[11px] -top-2.5 px-1.5 bg-white font-semibold ' + (isOpen ? 'text-primary' : 'text-text-secondary')
-              : 'text-[13px] top-1/2 -translate-y-1/2 text-text-tertiary'
-          }`}
-        >
-          {label}
-        </span>
-
-        {/* Selected text */}
-        <span className="text-[13px] font-semibold text-text-secondary truncate pr-6 mt-0.5 leading-none">
-          {!isOpen && hasSelections 
-            ? selected.join(', ') 
-            : ''}
+        {/* Label */}
+        <span className="text-[13px] font-extrabold text-slate-800 truncate pr-2">
+          {hasSelections ? `${label}: ${selected.join(', ')}` : label}
         </span>
 
         {/* Arrow Icon */}
-        <span className="text-text-tertiary">
-          <ChevronDown size={16} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <span className="text-slate-400 shrink-0">
+          <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
         </span>
       </div>
 

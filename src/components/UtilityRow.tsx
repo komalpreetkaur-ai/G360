@@ -413,19 +413,19 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
     <div className={`relative ${isOpen ? 'z-50' : 'z-20'}`} ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-[12px] font-semibold transition-all shadow-sm cursor-pointer focus:outline-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold transition-all cursor-pointer select-none ${
           selected.length > 0 
-            ? 'border-primary bg-primary-container text-primary-dark shadow-sm' 
-            : 'border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-slate-300'
+            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
-        {label}
+        <span>{label}</span>
         {selected.length > 0 && (
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary text-white text-[10px] font-bold">
+          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-black">
             {selected.length}
           </span>
         )}
-        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>

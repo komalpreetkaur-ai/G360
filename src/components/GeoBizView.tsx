@@ -294,9 +294,9 @@ function GeoBizFilterBar({
   }, [filters]);
 
   return (
-    <div className="bg-white border border-slate-200/80 rounded-[20px] p-3 px-4 shadow-xs mb-4">
+    <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs mb-4">
       {/* FILTER PILLS FLEX CONTAINER - EXPANDS TO FILL FULL WIDTH */}
-      <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
         {Object.keys(filterOptions).map((key) => {
           const filterKey = key as keyof typeof filterOptions;
           const label = filterLabels[filterKey] || key;
@@ -305,20 +305,20 @@ function GeoBizFilterBar({
           const isDropdownOpen = openDropdown === filterKey;
 
           return (
-            <div key={filterKey} className={`relative flex-1 min-w-[125px] ${isDropdownOpen ? 'z-50' : 'z-10'}`}>
+            <div key={filterKey} className={`relative flex-1 min-w-[120px] ${isDropdownOpen ? 'z-50' : 'z-10'}`}>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setOpenDropdown(isDropdownOpen ? null : filterKey);
                 }}
-                className={`w-full flex h-[38px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12.5px] font-bold transition-all cursor-pointer select-none ${
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold transition-all cursor-pointer select-none ${
                   selectedCount > 0 
-                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs font-extrabold' 
-                    : 'bg-white border-border-default text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
                 }`}
               >
-                <span className="truncate text-slate-700 font-extrabold">{label}</span>
+                <span className="truncate text-slate-800 font-extrabold">{label}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
                     <span className="px-2 py-0.5 rounded-full text-[10.5px] font-black bg-blue-600 text-white">
@@ -812,7 +812,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     zone: 'Zone',
     region: 'Region',
     city: 'City',
-    parentDealer: 'Parent Dealer Name',
+    parentDealer: 'Parent Dealer',
     serviceType: 'Service Type',
     outlet: 'Outlet'
   };

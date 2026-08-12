@@ -329,13 +329,13 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal transition-all cursor-pointer select-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
             : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
-        <span className="text-[12px] font-bold leading-[18px] tracking-normal text-slate-800">{label}</span>
+        <span className="font-bold socionix-filter-font">{label}</span>
         {selected.length > 0 && (
           <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
             {selected.length}
@@ -548,11 +548,12 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
   return (
     <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans`} ref={ref}>
       <button 
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 text-[12px] font-semibold text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none"
+        className="flex items-center gap-2.5 text-[12px] font-bold leading-[18px] tracking-normal text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none socionix-filter-font"
       >
         <Calendar className="w-4 h-4 text-primary" />
-        <span>{labelText}</span>
+        <span className="socionix-filter-font">{labelText}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
@@ -1049,13 +1050,13 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                   setDropdownSearch('');
                   setOpenDropdown(isOpen ? null : key);
                 }}
-                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal transition-all cursor-pointer select-none ${
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
                   selectedCount > 0 
                     ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
                     : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
                 }`}
               >
-                <span className="truncate text-slate-800 font-bold text-[12px] leading-[18px] tracking-normal">{label}</span>
+                <span className="truncate font-bold socionix-filter-font">{label}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
                     <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">

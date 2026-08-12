@@ -146,13 +146,13 @@ function QuickFilter({
           setSearch('');
           setIsOpen(!isOpen);
         }}
-        className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal transition-all cursor-pointer select-none ${
+        className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
             : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
-        <span className="truncate text-slate-800 font-bold text-[12px] leading-[18px] tracking-normal">{label}</span>
+        <span className="truncate font-bold socionix-filter-font">{label}</span>
         <div className="flex items-center gap-1.5 shrink-0">
           {selected.length > 0 && (
             <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">

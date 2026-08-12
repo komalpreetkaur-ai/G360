@@ -1499,21 +1499,6 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               selected={dateRange} 
               onChange={setDateRange} 
             />
-            <button 
-              type="button" 
-              onClick={() => {
-                setFilters(activeAppliedFilters);
-                setIsFilterDrawerOpen(true);
-              }}
-              className={`flex items-center justify-center w-[38px] h-[38px] border rounded-xl shadow-sm cursor-pointer transition-all ${
-                isFilterDrawerOpen || Object.values(activeAppliedFilters).some(arr => (arr as string[]).length > 0)
-                  ? 'bg-primary-container border-primary-light/50 text-primary'
-                  : 'bg-white border-border-default text-text-secondary hover:bg-bg-surface-secondary hover:border-border-default'
-              }`}
-              title="Filter approvals"
-            >
-              <ListFilter size={16} />
-            </button>
           </div>
         </div>
       </div>

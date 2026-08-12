@@ -11,7 +11,10 @@ import {
   Instagram, 
   Link, 
   Activity,
-  FileCheck
+  FileCheck,
+  ListFilter,
+  Check,
+  X
 } from 'lucide-react';
 
 interface Account {
@@ -96,9 +99,107 @@ const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
 type SortKey = keyof Account;
 type SortDirection = 'asc' | 'desc';
 
+function QuickFilter({ label, options, selected = [], onChange = () => {} }: { label: string, options: string[], selected?: string[], onChange?: (selected: string[]) => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggleOption = (option: string) => {
+    const next = selected.includes(option) ? selected.filter(o => o !== option) : [...selected, option];
+    onChange(next);
+  };
+
+  return (
+    <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans`} ref={ref}>
+      <button 
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
+          selected.length > 0 
+            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+        }`}
+      >
+        <span>{label}</span>
+        {selected.length > 0 && (
+          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold">
+            {selected.length}
+          </span>
+        )}
+        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div className="absolute top-full right-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+          {/* Header */}
+          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
+              {label}
+            </span>
+            {selected.length > 0 && (
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onChange([]); }}
+                className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {/* Options List */}
+          <div className="p-3 flex flex-col gap-0.5 max-h-[240px] overflow-y-auto custom-scrollbar">
+            {options.map(option => {
+              const isChecked = selected.includes(option);
+              return (
+                <label 
+                  key={option} 
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="text-[14px] font-medium text-slate-800">{option}</span>
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={isChecked}
+                    onChange={() => toggleOption(option)}
+                  />
+                  <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
+                    isChecked 
+                      ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                      : 'border-slate-300 bg-white hover:border-slate-400'
+                  }`}>
+                    {isChecked && <Check size={13} strokeWidth={3} />}
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AccountsView({ setToast }: AccountsViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSyncing, setIsSyncing] = useState(false);
+
+  // Filter states
+  const [zoneFilter, setZoneFilter] = useState<string[]>([]);
+  const [regionFilter, setRegionFilter] = useState<string[]>([]);
+  const [franchiseFilter, setFranchiseFilter] = useState<string[]>([]);
+  const [statusFilter, setStatusFilter] = useState<string[]>([]);
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   
   // Pagination state: Default page size is 25 as requested
   const [currentPage, setCurrentPage] = useState(1);
@@ -121,10 +222,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Reset current page when query or sort configuration updates
+  // Reset current page when query or filter or sort configuration updates
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, sortKey, sortDirection]);
+  }, [searchQuery, zoneFilter, regionFilter, franchiseFilter, statusFilter, sortKey, sortDirection]);
 
   // Sync dealer simulation handler
   const handleSyncDealer = () => {
@@ -197,6 +298,26 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       );
     }
 
+    // Zone filter
+    if (zoneFilter.length > 0) {
+      result = result.filter(item => zoneFilter.includes(item.zone));
+    }
+
+    // Region filter
+    if (regionFilter.length > 0) {
+      result = result.filter(item => regionFilter.includes(item.region));
+    }
+
+    // Franchise filter
+    if (franchiseFilter.length > 0) {
+      result = result.filter(item => franchiseFilter.includes(item.franchiseName));
+    }
+
+    // Status filter
+    if (statusFilter.length > 0) {
+      result = result.filter(item => statusFilter.includes(item.status));
+    }
+
     // Sorting logic
     result.sort((a, b) => {
       let valA = a[sortKey];
@@ -218,7 +339,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     });
 
     return result;
-  }, [searchQuery, sortKey, sortDirection]);
+  }, [searchQuery, zoneFilter, regionFilter, franchiseFilter, statusFilter, sortKey, sortDirection]);
 
   // Paginated/Sliced subset currently displayed in the list
   const visibleAccounts = useMemo(() => {
@@ -332,17 +453,239 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       {/* ─── Main Content Workspace ───────────────────────────────────────────── */}
       <div className="flex-1 overflow-hidden p-8 flex flex-col gap-6 min-h-0">
         
-        {/* Search Bar Input (solid white background) */}
-        <div className="relative shrink-0 select-none">
-          <input
-            type="text"
-            placeholder="Search accounts by name, code, region, franchise or social IDs..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-11 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[13px] font-medium placeholder-text-tertiary focus:border-primary focus:outline-none transition-all shadow-sm"
-          />
-          <Search className="w-4 h-4 text-text-tertiary absolute left-4 top-1/2 -translate-y-1/2" />
+        {/* Search & Quick Filter Bar */}
+        <div className="flex flex-col gap-3 shrink-0 select-none">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Search Input */}
+            <div className="relative flex-1 min-w-[240px]">
+              <input
+                type="text"
+                placeholder="Search accounts by name, code, region, franchise or social IDs..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full h-11 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[13px] font-medium placeholder-text-tertiary focus:border-primary focus:outline-none transition-all shadow-sm"
+              />
+              <Search className="w-4 h-4 text-text-tertiary absolute left-4 top-1/2 -translate-y-1/2" />
+            </div>
+
+            {/* Quick Filter Pills */}
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <QuickFilter
+                label="Zone"
+                options={['SOUTH', 'WEST', 'EAST', 'NORTH']}
+                selected={zoneFilter}
+                onChange={setZoneFilter}
+              />
+              <QuickFilter
+                label="Region"
+                options={['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA']}
+                selected={regionFilter}
+                onChange={setRegionFilter}
+              />
+              <QuickFilter
+                label="Franchise"
+                options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
+                selected={franchiseFilter}
+                onChange={setFranchiseFilter}
+              />
+              <QuickFilter
+                label="Status"
+                options={['Active', 'Inactive']}
+                selected={statusFilter}
+                onChange={setStatusFilter}
+              />
+
+              {/* ListFilter Button (Matching screenshot) */}
+              <button
+                type="button"
+                onClick={() => setIsFilterDrawerOpen(true)}
+                className={`flex items-center justify-center w-[38px] h-[38px] border rounded-xl shadow-sm cursor-pointer transition-all ${
+                  isFilterDrawerOpen || zoneFilter.length > 0 || regionFilter.length > 0 || franchiseFilter.length > 0 || statusFilter.length > 0
+                    ? 'bg-blue-50 border-blue-300 text-blue-700'
+                    : 'bg-white border-border-default text-text-secondary hover:bg-bg-surface-secondary hover:border-slate-300'
+                }`}
+                title="Filter accounts"
+              >
+                <ListFilter size={16} />
+              </button>
+
+              {(zoneFilter.length > 0 || regionFilter.length > 0 || franchiseFilter.length > 0 || statusFilter.length > 0 || searchQuery.trim() !== '') && (
+                <button 
+                  type="button"
+                  onClick={() => {
+                    setZoneFilter([]);
+                    setRegionFilter([]);
+                    setFranchiseFilter([]);
+                    setStatusFilter([]);
+                    setSearchQuery('');
+                  }}
+                  className="text-[12px] font-semibold text-rose-600 hover:underline cursor-pointer ml-1"
+                >
+                  Clear Filters
+                </button>
+              )}
+            </div>
+          </div>
         </div>
+
+        {/* Filter Drawer Side Panel */}
+        {isFilterDrawerOpen && (
+          <div className="fixed inset-0 z-50 overflow-hidden font-sans">
+            <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity" onClick={() => setIsFilterDrawerOpen(false)} />
+            
+            <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+              <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+                
+                {/* Drawer Header */}
+                <div className="px-6 py-5 border-b border-border-default flex items-center justify-between bg-white">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-600">
+                      <ListFilter size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-[16px] font-bold text-slate-800">Filter Accounts</h3>
+                      <p className="text-[12px] text-slate-500 font-medium">Narrow down outlets by location or status</p>
+                    </div>
+                  </div>
+                  <button 
+                    type="button"
+                    onClick={() => setIsFilterDrawerOpen(false)}
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                {/* Drawer Body Options */}
+                <div className="p-6 overflow-y-auto flex-1 flex flex-col gap-6">
+                  
+                  {/* Zone Filter */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Zone</label>
+                    <div className="flex flex-wrap gap-2">
+                      {['SOUTH', 'WEST', 'EAST', 'NORTH'].map(z => {
+                        const checked = zoneFilter.includes(z);
+                        return (
+                          <button
+                            key={z}
+                            type="button"
+                            onClick={() => setZoneFilter(prev => prev.includes(z) ? prev.filter(x => x !== z) : [...prev, z])}
+                            className={`px-3 py-1.5 rounded-xl border text-[12.5px] font-medium transition-all cursor-pointer ${
+                              checked 
+                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {z}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Status Filter */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Status</label>
+                    <div className="flex flex-wrap gap-2">
+                      {['Active', 'Inactive'].map(s => {
+                        const checked = statusFilter.includes(s);
+                        return (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => setStatusFilter(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])}
+                            className={`px-3.5 py-1.5 rounded-xl border text-[12.5px] font-medium transition-all cursor-pointer ${
+                              checked 
+                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Franchise Filter */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Franchise Name</label>
+                    <div className="flex flex-col gap-1.5">
+                      {['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors'].map(f => {
+                        const checked = franchiseFilter.includes(f);
+                        return (
+                          <label key={f} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer select-none">
+                            <span className="text-[13px] font-medium text-slate-800">{f}</span>
+                            <input 
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => setFranchiseFilter(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f])}
+                              className="sr-only"
+                            />
+                            <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
+                              checked ? 'bg-[#1867FF] border-[#1867FF] text-white' : 'border-slate-300 bg-white'
+                            }`}>
+                              {checked && <Check size={13} strokeWidth={3} />}
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Region Filter */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Region</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA'].map(r => {
+                        const checked = regionFilter.includes(r);
+                        return (
+                          <button
+                            key={r}
+                            type="button"
+                            onClick={() => setRegionFilter(prev => prev.includes(r) ? prev.filter(x => x !== r) : [...prev, r])}
+                            className={`px-3 py-1.5 rounded-xl border text-[12px] font-medium transition-all text-left truncate cursor-pointer ${
+                              checked 
+                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
+                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {r}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Drawer Footer Actions */}
+                <div className="p-6 border-t border-border-default bg-slate-50 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setZoneFilter([]);
+                      setRegionFilter([]);
+                      setFranchiseFilter([]);
+                      setStatusFilter([]);
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-700 hover:bg-white transition-all cursor-pointer"
+                  >
+                    Clear All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsFilterDrawerOpen(false)}
+                    className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-bold transition-all shadow-sm cursor-pointer text-center"
+                  >
+                    Apply Filters
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* High Fidelity Accounts Table Container */}
         <div className="flex-1 min-h-[350px] bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">

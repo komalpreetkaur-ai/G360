@@ -112,10 +112,12 @@ const FILTER_OPTIONS = {
   platform: ['Facebook', 'Instagram'],
   postType: ['Carousel', 'Image'],
   status: ['Published', 'Pending Approval', 'Rejected', 'Failed'],
-  category: ['AGL', 'Brands', 'Dealer'],
-  zone: ['SOUTH', 'WEST'],
-  region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA'],
-  dealer: ['Andrew Collins', 'Super Admin', 'Giriraj Vyas'],
+  channel: ['NADA', 'NADA Dealer', 'Sub-dealer'],
+  zone: ['NORTH', 'SOUTH', 'EAST', 'WEST'],
+  region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'PENNSYLVANIA', 'TEXAS'],
+  city: ['ALLENTOWN', 'BALLANTYNE', 'MESA', 'MIDTOWN', 'PHOENIX'],
+  dealer: ['Andrew Collins', 'Giriraj Vyas', 'Super Admin'],
+  serviceType: ['Sales', 'Service', 'Parts', 'Body Shop'],
   outlet: [
     'Highway Motors Mesa - 12426',
     'North Automotive Westwood - 12162',
@@ -124,10 +126,12 @@ const FILTER_OPTIONS = {
 };
 
 const initialFilters = {
-  category: [] as string[],
+  channel: [] as string[],
   zone: [] as string[],
   region: [] as string[],
+  city: [] as string[],
   dealer: [] as string[],
+  serviceType: [] as string[],
   outlet: [] as string[]
 };
 
@@ -984,6 +988,128 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
   );
 }
 
+interface SocionixFilterBarProps {
+  filters: typeof initialFilters;
+  setFilters: React.Dispatch<React.SetStateAction<typeof initialFilters>>;
+}
+
+function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const filterConfigs = [
+    { key: 'channel', label: 'Channel', options: FILTER_OPTIONS.channel },
+    { key: 'zone', label: 'Zone', options: FILTER_OPTIONS.zone },
+    { key: 'region', label: 'Region', options: FILTER_OPTIONS.region },
+    { key: 'city', label: 'City', options: FILTER_OPTIONS.city },
+    { key: 'dealer', label: 'Parent Dealer', options: FILTER_OPTIONS.dealer },
+    { key: 'serviceType', label: 'Service Type', options: FILTER_OPTIONS.serviceType },
+    { key: 'outlet', label: 'Outlet', options: FILTER_OPTIONS.outlet }
+  ] as const;
+
+  return (
+    <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs mb-6">
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+        {filterConfigs.map(({ key, label, options }) => {
+          const selectedArr = filters[key] || [];
+          const selectedCount = selectedArr.length;
+          const isOpen = openDropdown === key;
+
+          return (
+            <div key={key} className={`relative flex-1 min-w-[120px] ${isOpen ? 'z-50' : 'z-10'}`}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenDropdown(isOpen ? null : key);
+                }}
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
+                  selectedCount > 0 
+                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
+                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                }`}
+              >
+                <span className="truncate text-slate-800 font-medium">{label}</span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {selectedCount > 0 && (
+                    <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9px] font-bold">
+                      {selectedCount}
+                    </span>
+                  )}
+                  <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                </div>
+              </button>
+
+              {/* Dropdown Menu */}
+              {isOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+                  <div className="absolute left-0 top-full mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+                    {/* Header */}
+                    <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+                      <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
+                        {label}
+                      </span>
+                      {selectedCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setFilters(prev => ({ ...prev, [key]: [] }));
+                          }}
+                          className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Options */}
+                    <div className="p-3 max-h-[260px] overflow-y-auto flex flex-col gap-0.5 custom-scrollbar">
+                      {options.map(opt => {
+                        const isChecked = selectedArr.includes(opt);
+                        return (
+                          <label
+                            key={opt}
+                            className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span className="text-[14px] font-medium text-slate-800 truncate pr-2">{opt}</span>
+                            <input
+                              type="checkbox"
+                              className="sr-only"
+                              checked={isChecked}
+                              onChange={() => {
+                                setFilters(prev => {
+                                  const current = prev[key] || [];
+                                  const updated = current.includes(opt)
+                                    ? current.filter(item => item !== opt)
+                                    : [...current, opt];
+                                  return { ...prev, [key]: updated };
+                                });
+                              }}
+                            />
+                            <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                              isChecked 
+                                ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                                : 'border-slate-300 bg-white hover:border-slate-400'
+                            }`}>
+                              {isChecked && <Check size={13} strokeWidth={3} />}
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 interface ApprovalsViewProps {
   onCreatePost?: (view: 'create-image-post') => void;
 }
@@ -1394,6 +1520,12 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto p-8 relative z-10">
+
+        {/* Horizontal 7-Filter Bar (Matching GeoBiz Card Filter Design) */}
+        <SocionixFilterBar 
+          filters={activeAppliedFilters}
+          setFilters={setActiveAppliedFilters}
+        />
 
         {/* ══ CARD VIEW ══ */}
         {viewMode === 'card' && (

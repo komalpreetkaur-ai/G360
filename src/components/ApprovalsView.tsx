@@ -112,12 +112,10 @@ const FILTER_OPTIONS = {
   platform: ['Facebook', 'Instagram'],
   postType: ['Carousel', 'Image'],
   status: ['Published', 'Pending Approval', 'Rejected', 'Failed'],
-  channel: ['NADA', 'NADA Dealer', 'Sub-dealer'],
+  category: ['Dealer', 'AGL', 'Brands', 'Corporate'],
   zone: ['NORTH', 'SOUTH', 'EAST', 'WEST'],
   region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'PENNSYLVANIA', 'TEXAS'],
-  city: ['ALLENTOWN', 'BALLANTYNE', 'MESA', 'MIDTOWN', 'PHOENIX'],
   dealer: ['Andrew Collins', 'Giriraj Vyas', 'Super Admin'],
-  serviceType: ['Sales', 'Service', 'Parts', 'Body Shop'],
   outlet: [
     'Highway Motors Mesa - 12426',
     'North Automotive Westwood - 12162',
@@ -126,12 +124,10 @@ const FILTER_OPTIONS = {
 };
 
 const initialFilters = {
-  channel: [] as string[],
+  category: [] as string[],
   zone: [] as string[],
   region: [] as string[],
-  city: [] as string[],
   dealer: [] as string[],
-  serviceType: [] as string[],
   outlet: [] as string[]
 };
 
@@ -997,13 +993,11 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const filterConfigs = [
-    { key: 'channel', label: 'Channel', options: FILTER_OPTIONS.channel },
+    { key: 'category', label: 'Categories', options: FILTER_OPTIONS.category },
     { key: 'zone', label: 'Zone', options: FILTER_OPTIONS.zone },
-    { key: 'region', label: 'Region', options: FILTER_OPTIONS.region },
-    { key: 'city', label: 'City', options: FILTER_OPTIONS.city },
-    { key: 'dealer', label: 'Parent Dealer', options: FILTER_OPTIONS.dealer },
-    { key: 'serviceType', label: 'Service Type', options: FILTER_OPTIONS.serviceType },
-    { key: 'outlet', label: 'Outlet', options: FILTER_OPTIONS.outlet }
+    { key: 'region', label: 'Regions', options: FILTER_OPTIONS.region },
+    { key: 'dealer', label: 'Dealers', options: FILTER_OPTIONS.dealer },
+    { key: 'outlet', label: 'Outlets', options: FILTER_OPTIONS.outlet }
   ] as const;
 
   return (
@@ -1255,10 +1249,10 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       if (!match) return false;
     }
     
-    // Channel filter
-    if (activeAppliedFilters.channel && activeAppliedFilters.channel.length > 0) {
-      const match = activeAppliedFilters.channel.some(c => 
-        item.outletName.toLowerCase().includes(c.toLowerCase()) || c === 'NADA'
+    // Categories filter
+    if (activeAppliedFilters.category && activeAppliedFilters.category.length > 0) {
+      const match = activeAppliedFilters.category.some(c => 
+        item.category.toLowerCase() === c.toLowerCase()
       );
       if (!match) return false;
     }
@@ -1277,14 +1271,6 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       }
     }
 
-    // City filter
-    if (activeAppliedFilters.city && activeAppliedFilters.city.length > 0) {
-      const match = activeAppliedFilters.city.some(c => 
-        item.outletName.toLowerCase().includes(c.toLowerCase()) || item.region.toLowerCase().includes(c.toLowerCase())
-      );
-      if (!match) return false;
-    }
-    
     // Dealer filter
     if (activeAppliedFilters.dealer && activeAppliedFilters.dealer.length > 0) {
       if (!activeAppliedFilters.dealer.map(d => d.toLowerCase()).includes(item.requestedBy.toLowerCase())) {

@@ -207,7 +207,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
       {/* Dropdown Header */}
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium cursor-pointer select-none transition-all ${
+        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal cursor-pointer select-none transition-all ${
           isOpen 
             ? 'border-primary ring-2 ring-primary/20 bg-blue-50/30' 
             : hasSelections 
@@ -216,7 +216,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
         }`}
       >
         {/* Label */}
-        <span className="text-[13px] font-medium text-slate-800 truncate pr-2">
+        <span className="text-[12px] font-bold leading-[18px] tracking-normal text-slate-800 truncate pr-2">
           {hasSelections ? `${label}: ${selected.join(', ')}` : label}
         </span>
 
@@ -329,13 +329,13 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer select-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
             : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
-        <span className="text-[13px] font-semibold text-slate-800">{label}</span>
+        <span className="text-[12px] font-bold leading-[18px] tracking-normal text-slate-800">{label}</span>
         {selected.length > 0 && (
           <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
             {selected.length}
@@ -1049,13 +1049,13 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                   setDropdownSearch('');
                   setOpenDropdown(isOpen ? null : key);
                 }}
-                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer select-none ${
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal transition-all cursor-pointer select-none ${
                   selectedCount > 0 
                     ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
                     : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
                 }`}
               >
-                <span className="truncate text-slate-800 font-semibold">{label}</span>
+                <span className="truncate text-slate-800 font-bold text-[12px] leading-[18px] tracking-normal">{label}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
                     <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">

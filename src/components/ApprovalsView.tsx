@@ -1359,8 +1359,16 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
         </button>
       </header>
 
+      {/* Horizontal 5-Filter Card Bar (Categories, Zone, Regions, Dealers, Outlets) — TOP POSITION */}
+      <div className="bg-white px-8 pt-6 pb-2 shrink-0 select-none">
+        <SocionixFilterBar 
+          filters={activeAppliedFilters}
+          setFilters={setActiveAppliedFilters}
+        />
+      </div>
+
       {/* Metrics Row Container - white background matching StatsStrip style */}
-      <div className="bg-white px-8 py-5 shrink-0 border-b border-border-default/50">
+      <div className="bg-white px-8 py-4 shrink-0 border-b border-border-default/50">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
           {/* Approved & Published */}
           <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
@@ -1505,12 +1513,6 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto p-8 relative z-10">
-
-        {/* Horizontal 7-Filter Bar (Matching GeoBiz Card Filter Design) */}
-        <SocionixFilterBar 
-          filters={activeAppliedFilters}
-          setFilters={setActiveAppliedFilters}
-        />
 
         {/* ══ CARD VIEW ══ */}
         {viewMode === 'card' && (

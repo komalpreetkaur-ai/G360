@@ -24,8 +24,8 @@ interface ApprovalItem {
 const baseApprovals: ApprovalItem[] = [
   {
     sNo: 1,
-    requestedDate: '11/06/2026, 12:19 PM',
-    scheduledDate: '11/06/2026, 12:21 PM',
+    requestedDate: '11/08/2026, 12:19 PM',
+    scheduledDate: '11/08/2026, 12:21 PM',
     previewImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=200',
     type: 'Image',
     platform: 'facebook',
@@ -38,21 +38,21 @@ const baseApprovals: ApprovalItem[] = [
   },
   {
     sNo: 2,
-    requestedDate: '11/06/2026, 12:15 PM',
+    requestedDate: '10/08/2026, 12:15 PM',
     previewImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=200',
     type: 'Image',
     platform: 'facebook',
     category: 'AGL',
     zone: 'WEST',
-    region: 'CALIFORNIA',
-    outletName: 'North Automotive Westwood - 12162',
-    requestedBy: 'Super Admin',
+    region: 'ARIZONA',
+    outletName: 'Highway Motors Mesa - 12426',
+    requestedBy: 'Andrew Collins',
     status: 'Rejected',
   },
   {
     sNo: 3,
-    requestedDate: '15/05/2026, 4:32 PM',
-    publishedDate: '15/05/2026, 4:35 PM',
+    requestedDate: '08/08/2026, 4:32 PM',
+    publishedDate: '08/08/2026, 4:35 PM',
     previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Carousel',
     platform: 'instagram',
@@ -65,8 +65,8 @@ const baseApprovals: ApprovalItem[] = [
   },
   {
     sNo: 4,
-    requestedDate: '14/05/2026, 3:48 PM',
-    publishedDate: '14/05/2026, 3:51 PM',
+    requestedDate: '05/08/2026, 3:48 PM',
+    publishedDate: '05/08/2026, 3:51 PM',
     previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Carousel',
     platform: 'instagram',
@@ -79,8 +79,8 @@ const baseApprovals: ApprovalItem[] = [
   },
   {
     sNo: 5,
-    requestedDate: '14/05/2026, 3:35 PM',
-    publishedDate: '14/05/2026, 3:38 PM',
+    requestedDate: '02/08/2026, 3:35 PM',
+    publishedDate: '02/08/2026, 3:38 PM',
     previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Image',
     platform: 'instagram',
@@ -93,7 +93,7 @@ const baseApprovals: ApprovalItem[] = [
   },
   {
     sNo: 6,
-    requestedDate: '14/05/2026, 3:26 PM',
+    requestedDate: '01/08/2026, 3:26 PM',
     previewImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=200',
     type: 'Carousel',
     platform: 'instagram',
@@ -1255,37 +1255,45 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       if (!match) return false;
     }
     
-    // Category filter
-    if (activeAppliedFilters.category.length > 0) {
-      const match = activeAppliedFilters.category.some(c => {
-        return item.category.toLowerCase() === c.toLowerCase();
-      });
+    // Channel filter
+    if (activeAppliedFilters.channel && activeAppliedFilters.channel.length > 0) {
+      const match = activeAppliedFilters.channel.some(c => 
+        item.outletName.toLowerCase().includes(c.toLowerCase()) || c === 'NADA'
+      );
       if (!match) return false;
     }
     
     // Zone filter
-    if (activeAppliedFilters.zone.length > 0) {
+    if (activeAppliedFilters.zone && activeAppliedFilters.zone.length > 0) {
       if (!activeAppliedFilters.zone.map(z => z.toLowerCase()).includes(item.zone.toLowerCase())) {
         return false;
       }
     }
     
     // Region filter
-    if (activeAppliedFilters.region.length > 0) {
+    if (activeAppliedFilters.region && activeAppliedFilters.region.length > 0) {
       if (!activeAppliedFilters.region.map(r => r.toLowerCase()).includes(item.region.toLowerCase())) {
         return false;
       }
     }
+
+    // City filter
+    if (activeAppliedFilters.city && activeAppliedFilters.city.length > 0) {
+      const match = activeAppliedFilters.city.some(c => 
+        item.outletName.toLowerCase().includes(c.toLowerCase()) || item.region.toLowerCase().includes(c.toLowerCase())
+      );
+      if (!match) return false;
+    }
     
     // Dealer filter
-    if (activeAppliedFilters.dealer.length > 0) {
+    if (activeAppliedFilters.dealer && activeAppliedFilters.dealer.length > 0) {
       if (!activeAppliedFilters.dealer.map(d => d.toLowerCase()).includes(item.requestedBy.toLowerCase())) {
         return false;
       }
     }
     
     // Outlet filter
-    if (activeAppliedFilters.outlet.length > 0) {
+    if (activeAppliedFilters.outlet && activeAppliedFilters.outlet.length > 0) {
       const match = activeAppliedFilters.outlet.some(o => 
         item.outletName.toLowerCase().includes(o.toLowerCase())
       );

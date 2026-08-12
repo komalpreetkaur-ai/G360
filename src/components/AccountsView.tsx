@@ -211,7 +211,7 @@ function QuickFilter({
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">{option}</span>
+                    <span className="text-[13px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">{option}</span>
                     <input
                       type="checkbox"
                       className="sr-only"

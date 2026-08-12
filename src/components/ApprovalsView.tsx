@@ -327,16 +327,17 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
   return (
     <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans`} ref={ref}>
       <button 
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
             : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
         }`}
       >
-        <span>{label}</span>
+        <span className="text-[13px] font-semibold text-slate-800">{label}</span>
         {selected.length > 0 && (
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold">
+          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
             {selected.length}
           </span>
         )}
@@ -354,14 +355,14 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
           >
             {/* Dropdown Header */}
             <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-              <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
+              <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
                 {label}
               </span>
               {selected.length > 0 && (
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                  className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                  className="text-[11.5px] font-semibold text-rose-500 hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -369,16 +370,18 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
             </div>
 
             {/* Options List */}
-            <div className="p-3 flex flex-col gap-0.5">
+            <div className="p-2.5 flex flex-col gap-0.5 max-h-[220px] overflow-y-auto custom-scrollbar">
               {options.map(option => {
                 const isChecked = selected.includes(option);
                 return (
                   <label 
                     key={option} 
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
+                      isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                    }`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="text-[14px] font-medium text-slate-800">{option}</span>
+                    <span className="text-[13px] font-medium text-slate-800">{option}</span>
                     <input
                       type="checkbox"
                       className="sr-only"
@@ -1118,7 +1121,7 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                               }`}
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">
+                              <span className="text-[13px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">
                                 {opt}
                               </span>
                               <input

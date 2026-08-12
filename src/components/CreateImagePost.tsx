@@ -347,7 +347,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
       {/* Dropdown Trigger */}
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold cursor-pointer select-none transition-all ${
+        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium cursor-pointer select-none transition-all ${
           isOpen 
             ? 'border-primary ring-2 ring-primary/20 bg-blue-50/30' 
             : hasSelections 
@@ -356,7 +356,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
         }`}
       >
         {/* Label */}
-        <span className="text-[13px] font-extrabold text-slate-800 truncate pr-2">
+        <span className="text-[13px] font-medium text-slate-800 truncate pr-2">
           {hasSelections ? `${label}: ${selected.join(', ')}` : label}
         </span>
 
@@ -371,14 +371,14 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
         <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
           {/* Header */}
           <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-            <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
               {label}
             </span>
             <div className="flex items-center gap-2">
               <button 
                 type="button" 
                 onClick={handleSelectAll}
-                className="text-[11px] font-black text-primary hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
               >
                 All
               </button>
@@ -386,7 +386,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 <button 
                   type="button" 
                   onClick={handleClearAll}
-                  className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -402,7 +402,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full h-8.5 px-3 border border-slate-200 rounded-xl bg-white text-[12.5px] font-semibold placeholder-slate-400 text-slate-700 outline-none focus:border-primary transition-all"
+                className="w-full h-8.5 px-3 border border-slate-200 rounded-xl bg-white text-[12.5px] font-medium placeholder-slate-400 text-slate-700 outline-none focus:border-primary transition-all"
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
@@ -422,7 +422,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                     }}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
                   >
-                    <span className="text-[14px] font-bold text-slate-800">{option}</span>
+                    <span className="text-[14px] font-medium text-slate-800">{option}</span>
                     <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
                       isChecked 
                         ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 

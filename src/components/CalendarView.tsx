@@ -143,7 +143,7 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold transition-all cursor-pointer select-none ${
+        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
             : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
@@ -151,7 +151,7 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
       >
         <span>{label}</span>
         {selected.length > 0 && (
-          <span className="flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-black">
+          <span className="flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-bold">
             {selected.length}
           </span>
         )}
@@ -162,14 +162,14 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
         <div className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
           {/* Header */}
           <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-            <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
               {label}
             </span>
             {selected.length > 0 && (
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
               >
                 Clear
               </button>
@@ -186,7 +186,7 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
                   className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <span className="text-[14px] font-bold text-slate-800">{option.label}</span>
+                  <span className="text-[14px] font-medium text-slate-800">{option.label}</span>
                   <input 
                     type="checkbox" 
                     className="sr-only" 

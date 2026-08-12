@@ -435,40 +435,52 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-1.5 w-48 bg-white border border-border-default shadow-xl shadow-slate-900/5 rounded-xl py-1.5 z-50 overflow-hidden"
+            className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50"
           >
-            {options.map(option => (
-              <label 
-                key={option} 
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-bg-surface-secondary cursor-pointer text-[12.5px] font-medium text-text-secondary transition-colors select-none"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={selected.includes(option)}
-                  onChange={() => toggleOption(option)}
-                />
-                <div className={`flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors ${
-                  selected.includes(option) 
-                    ? 'bg-primary border-primary' 
-                    : 'border-slate-300 bg-white peer-hover:border-primary'
-                }`}>
-                  {selected.includes(option) && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
-                </div>
-                <span>{option}</span>
-              </label>
-            ))}
-            {selected.length > 0 && (
-              <div className="border-t border-border-default mt-1.5 pt-1.5 px-3 pb-1">
-                <button 
-                  onClick={() => onChange([])}
-                  className="text-[11.5px] font-bold text-primary hover:text-primary-dark transition-colors w-full text-left cursor-pointer"
+            {/* Dropdown Header */}
+            <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+              <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+                {label}
+              </span>
+              {selected.length > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); onChange([]); }}
+                  className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
                 >
-                  Clear selection
+                  Clear
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+
+            {/* Options List */}
+            <div className="p-3 flex flex-col gap-0.5">
+              {options.map(option => {
+                const isChecked = selected.includes(option);
+                return (
+                  <label 
+                    key={option} 
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="text-[14px] font-bold text-slate-800">{option}</span>
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={isChecked}
+                      onChange={() => toggleOption(option)}
+                    />
+                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
+                      isChecked 
+                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                        : 'border-slate-300 bg-white hover:border-slate-400'
+                    }`}>
+                      {isChecked && <Check size={13} strokeWidth={3} />}
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

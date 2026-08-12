@@ -206,69 +206,73 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
 
       {/* Dropdown Options Popover */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-border-default shadow-xl rounded-xl py-2 z-30 max-h-[280px] overflow-y-auto flex flex-col">
-          {/* Optional Search Box */}
+        <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+          {/* Header */}
+          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+            <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+              {label}
+            </span>
+            <div className="flex items-center gap-2">
+              <button 
+                type="button" 
+                onClick={handleSelectAll}
+                className="text-[11px] font-black text-primary hover:underline cursor-pointer"
+              >
+                All
+              </button>
+              {selected.length > 0 && (
+                <button 
+                  type="button" 
+                  onClick={handleClearAll}
+                  className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Search Box (if needed) */}
           {searchPlaceholder && (
-            <div className="px-3 pb-2 pt-1">
+            <div className="px-4 pt-3 pb-1">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full h-8.5 px-3 border border-border-default rounded-lg bg-white text-[12.5px] font-medium placeholder-slate-400 text-text-secondary focus:outline-none focus:border-primary transition-colors"
+                className="w-full h-8.5 px-3 border border-slate-200 rounded-xl bg-white text-[12.5px] font-semibold placeholder-slate-400 text-slate-700 outline-none focus:border-primary transition-all"
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
           )}
 
-          {/* Header Action Row */}
-          <div className="flex items-center justify-between px-3.5 pb-2 pt-1 text-[11px] font-bold tracking-wide">
-            <button 
-              type="button" 
-              onClick={handleSelectAll}
-              className="text-primary hover:underline cursor-pointer"
-            >
-              Select All
-            </button>
-            <button 
-              type="button" 
-              onClick={handleClearAll}
-              className="text-text-tertiary hover:text-text-secondary cursor-pointer"
-            >
-              Clear All
-            </button>
-          </div>
-
-          <div className="border-b border-border-default my-1" />
-
           {/* Options List */}
-          <div className="flex flex-col">
+          <div className="p-3 max-h-[260px] overflow-y-auto flex flex-col gap-0.5 custom-scrollbar">
             {filteredOptions.length > 0 ? (
               filteredOptions.map(option => {
                 const isChecked = selected.includes(option);
                 return (
-                  <div 
+                  <label 
                     key={option}
-                    onClick={() => handleToggleOption(option)}
-                    className="flex items-center gap-3 px-3.5 py-2 hover:bg-bg-surface-secondary cursor-pointer select-none text-[12.5px] font-medium text-text-secondary transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleToggleOption(option);
+                    }}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
                   >
-                    <div className={`flex items-center justify-center w-[16px] h-[16px] rounded border transition-colors ${
+                    <span className="text-[14px] font-bold text-slate-800">{option}</span>
+                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
                       isChecked 
-                        ? 'bg-primary border-primary' 
-                        : 'border-slate-300 bg-white'
+                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                        : 'border-slate-300 bg-white hover:border-slate-400'
                     }`}>
-                      {isChecked && (
-                        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4" className="w-3 h-3">
-                          <path d="M5 12l5 5L20 7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      )}
+                      {isChecked && <Check size={13} strokeWidth={3} />}
                     </div>
-                    <span>{option}</span>
-                  </div>
+                  </label>
                 );
               })
             ) : (
-              <span className="px-3.5 py-3 text-center text-text-tertiary text-[11.5px] font-medium">
+              <span className="px-3.5 py-3 text-center text-slate-400 text-[12px] font-semibold">
                 No results found
               </span>
             )}
@@ -324,40 +328,52 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-1.5 w-48 bg-white border border-border-default shadow-xl shadow-slate-900/5 rounded-xl py-1.5 z-50 overflow-hidden"
+            className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50"
           >
-            {options.map(option => (
-              <label 
-                key={option} 
-                className="flex items-center gap-2.5 px-3 py-2 hover:bg-bg-surface-secondary cursor-pointer text-[12.5px] font-medium text-text-secondary transition-colors select-none"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <input
-                  type="checkbox"
-                  className="peer sr-only"
-                  checked={selected.includes(option)}
-                  onChange={() => toggleOption(option)}
-                />
-                <div className={`flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors ${
-                  selected.includes(option) 
-                    ? 'bg-primary border-primary' 
-                    : 'border-slate-300 bg-white peer-hover:border-primary'
-                }`}>
-                  {selected.includes(option) && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
-                </div>
-                <span>{option}</span>
-              </label>
-            ))}
-            {selected.length > 0 && (
-              <div className="border-t border-border-default mt-1.5 pt-1.5 px-3 pb-1">
-                <button 
-                  onClick={() => onChange([])}
-                  className="text-[11.5px] font-bold text-primary hover:text-primary-dark transition-colors w-full text-left cursor-pointer"
+            {/* Dropdown Header */}
+            <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+              <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+                {label}
+              </span>
+              {selected.length > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); onChange([]); }}
+                  className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
                 >
-                  Clear selection
+                  Clear
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+
+            {/* Options List */}
+            <div className="p-3 flex flex-col gap-0.5">
+              {options.map(option => {
+                const isChecked = selected.includes(option);
+                return (
+                  <label 
+                    key={option} 
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="text-[14px] font-bold text-slate-800">{option}</span>
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={isChecked}
+                      onChange={() => toggleOption(option)}
+                    />
+                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
+                      isChecked 
+                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                        : 'border-slate-300 bg-white hover:border-slate-400'
+                    }`}>
+                      {isChecked && <Check size={13} strokeWidth={3} />}
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

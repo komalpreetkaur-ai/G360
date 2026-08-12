@@ -5,7 +5,8 @@ import {
   Plus,
   BarChart3,
   ListFilter,
-  ChevronDown
+  ChevronDown,
+  Check
 } from 'lucide-react';
 import { Post, PostStatus, Platform } from '../types';
 
@@ -158,27 +159,51 @@ function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 w-48 bg-white border border-border-default shadow-lg rounded-[12px] py-1.5 z-50 overflow-hidden">
-          {options.map(option => {
-            const checked = selected.includes(option.id);
-            return (
-              <label 
-                key={option.id} 
-                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-[#F0F0F0]/50 cursor-pointer text-[12.5px] font-medium text-text-secondary select-none transition-colors"
+        <div className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+          {/* Header */}
+          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
+            <span className="text-[12px] font-black uppercase text-[#8E9CB2] tracking-wider block">
+              {label}
+            </span>
+            {selected.length > 0 && (
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onChange([]); }}
+                className="text-[11px] font-black text-rose-500 hover:underline cursor-pointer"
               >
-                <input 
-                  type="checkbox" 
-                  className="sr-only" 
-                  checked={checked}
-                  onChange={() => toggleOption(option.id)}
-                />
-                <div className={`w-4 h-4 rounded-[4px] border flex items-center justify-center transition-colors ${checked ? 'bg-primary border-primary' : 'border-slate-300 bg-white'}`}>
-                  {checked && <i className="ti ti-check text-white text-[10px] font-bold" />}
-                </div>
-                <span>{option.label}</span>
-              </label>
-            );
-          })}
+                Clear
+              </button>
+            )}
+          </div>
+
+          {/* Options List */}
+          <div className="p-3 flex flex-col gap-0.5">
+            {options.map(option => {
+              const isChecked = selected.includes(option.id);
+              return (
+                <label 
+                  key={option.id} 
+                  className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="text-[14px] font-bold text-slate-800">{option.label}</span>
+                  <input 
+                    type="checkbox" 
+                    className="sr-only" 
+                    checked={isChecked}
+                    onChange={() => toggleOption(option.id)}
+                  />
+                  <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                    isChecked 
+                      ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                      : 'border-slate-300 bg-white hover:border-slate-400'
+                  }`}>
+                    {isChecked && <Check size={13} strokeWidth={3} />}
+                  </div>
+                </label>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

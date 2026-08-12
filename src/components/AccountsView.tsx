@@ -194,11 +194,12 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSyncing, setIsSyncing] = useState(false);
 
-  // Filter states
+  // Filter states matching exact Account screen filters
+  const [categoryFilter, setCategoryFilter] = useState<string[]>([]);
   const [zoneFilter, setZoneFilter] = useState<string[]>([]);
   const [regionFilter, setRegionFilter] = useState<string[]>([]);
-  const [franchiseFilter, setFranchiseFilter] = useState<string[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string[]>([]);
+  const [dealerFilter, setDealerFilter] = useState<string[]>([]);
+  const [outletFilter, setOutletFilter] = useState<string[]>([]);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   
   // Pagination state: Default page size is 25 as requested
@@ -225,7 +226,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   // Reset current page when query or filter or sort configuration updates
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, zoneFilter, regionFilter, franchiseFilter, statusFilter, sortKey, sortDirection]);
+  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, sortKey, sortDirection]);
 
   // Sync dealer simulation handler
   const handleSyncDealer = () => {
@@ -298,24 +299,36 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       );
     }
 
+    // Categories filter
+    if (categoryFilter.length > 0) {
+      result = result.filter(item => 
+        categoryFilter.some(cat => 
+          item.franchiseName.toLowerCase().includes(cat.toLowerCase()) ||
+          item.outletName.toLowerCase().includes(cat.toLowerCase())
+        )
+      );
+    }
+
     // Zone filter
     if (zoneFilter.length > 0) {
       result = result.filter(item => zoneFilter.includes(item.zone));
     }
 
-    // Region filter
+    // Regions filter
     if (regionFilter.length > 0) {
       result = result.filter(item => regionFilter.includes(item.region));
     }
 
-    // Franchise filter
-    if (franchiseFilter.length > 0) {
-      result = result.filter(item => franchiseFilter.includes(item.franchiseName));
+    // Dealers filter
+    if (dealerFilter.length > 0) {
+      result = result.filter(item => dealerFilter.includes(item.franchiseName));
     }
 
-    // Status filter
-    if (statusFilter.length > 0) {
-      result = result.filter(item => statusFilter.includes(item.status));
+    // Outlets filter
+    if (outletFilter.length > 0) {
+      result = result.filter(item => 
+        outletFilter.some(o => item.outletName.toLowerCase().includes(o.toLowerCase()))
+      );
     }
 
     // Sorting logic
@@ -339,7 +352,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     });
 
     return result;
-  }, [searchQuery, zoneFilter, regionFilter, franchiseFilter, statusFilter, sortKey, sortDirection]);
+  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, sortKey, sortDirection]);
 
   // Paginated/Sliced subset currently displayed in the list
   const visibleAccounts = useMemo(() => {
@@ -468,8 +481,14 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               <Search className="w-4 h-4 text-text-tertiary absolute left-4 top-1/2 -translate-y-1/2" />
             </div>
 
-            {/* Quick Filter Pills */}
+            {/* Quick Filter Pills matching Account Screen */}
             <div className="flex items-center gap-2.5 flex-wrap">
+              <QuickFilter
+                label="Categories"
+                options={['Dealer', 'AGL', 'Brands', 'Corporate']}
+                selected={categoryFilter}
+                onChange={setCategoryFilter}
+              />
               <QuickFilter
                 label="Zone"
                 options={['SOUTH', 'WEST', 'EAST', 'NORTH']}
@@ -477,30 +496,30 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                 onChange={setZoneFilter}
               />
               <QuickFilter
-                label="Region"
+                label="Regions"
                 options={['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA']}
                 selected={regionFilter}
                 onChange={setRegionFilter}
               />
               <QuickFilter
-                label="Franchise"
+                label="Dealers"
                 options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
-                selected={franchiseFilter}
-                onChange={setFranchiseFilter}
+                selected={dealerFilter}
+                onChange={setDealerFilter}
               />
               <QuickFilter
-                label="Status"
-                options={['Active', 'Inactive']}
-                selected={statusFilter}
-                onChange={setStatusFilter}
+                label="Outlets"
+                options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
+                selected={outletFilter}
+                onChange={setOutletFilter}
               />
 
-              {/* ListFilter Button (Matching screenshot) */}
+              {/* ListFilter Button */}
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(true)}
                 className={`flex items-center justify-center w-[38px] h-[38px] border rounded-xl shadow-sm cursor-pointer transition-all ${
-                  isFilterDrawerOpen || zoneFilter.length > 0 || regionFilter.length > 0 || franchiseFilter.length > 0 || statusFilter.length > 0
+                  isFilterDrawerOpen || categoryFilter.length > 0 || zoneFilter.length > 0 || regionFilter.length > 0 || dealerFilter.length > 0 || outletFilter.length > 0
                     ? 'bg-blue-50 border-blue-300 text-blue-700'
                     : 'bg-white border-border-default text-text-secondary hover:bg-bg-surface-secondary hover:border-slate-300'
                 }`}
@@ -509,14 +528,15 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                 <ListFilter size={16} />
               </button>
 
-              {(zoneFilter.length > 0 || regionFilter.length > 0 || franchiseFilter.length > 0 || statusFilter.length > 0 || searchQuery.trim() !== '') && (
+              {(categoryFilter.length > 0 || zoneFilter.length > 0 || regionFilter.length > 0 || dealerFilter.length > 0 || outletFilter.length > 0 || searchQuery.trim() !== '') && (
                 <button 
                   type="button"
                   onClick={() => {
+                    setCategoryFilter([]);
                     setZoneFilter([]);
                     setRegionFilter([]);
-                    setFranchiseFilter([]);
-                    setStatusFilter([]);
+                    setDealerFilter([]);
+                    setOutletFilter([]);
                     setSearchQuery('');
                   }}
                   className="text-[12px] font-semibold text-rose-600 hover:underline cursor-pointer ml-1"
@@ -528,133 +548,77 @@ export function AccountsView({ setToast }: AccountsViewProps) {
           </div>
         </div>
 
-        {/* Filter Drawer Side Panel */}
+        {/* Filter Drawer Side Panel (Matching exact screenshot design) */}
         {isFilterDrawerOpen && (
           <div className="fixed inset-0 z-50 overflow-hidden font-sans">
-            <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity" onClick={() => setIsFilterDrawerOpen(false)} />
+            <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-xs transition-opacity" onClick={() => setIsFilterDrawerOpen(false)} />
             
             <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-              <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col justify-between">
+              <div className="w-screen max-w-[420px] bg-white shadow-2xl flex flex-col justify-between">
                 
-                {/* Drawer Header */}
-                <div className="px-6 py-5 border-b border-border-default flex items-center justify-between bg-white">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-blue-600">
-                      <ListFilter size={18} />
-                    </div>
-                    <div>
-                      <h3 className="text-[16px] font-bold text-slate-800">Filter Accounts</h3>
-                      <p className="text-[12px] text-slate-500 font-medium">Narrow down outlets by location or status</p>
-                    </div>
-                  </div>
+                {/* Drawer Header matching screenshot */}
+                <div className="px-6 py-5 border-b border-slate-200/80 flex items-center justify-between bg-white">
+                  <h3 className="text-[19px] font-extrabold text-slate-900 tracking-tight">Filters</h3>
                   <button 
                     type="button"
                     onClick={() => setIsFilterDrawerOpen(false)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
                   >
                     <X size={18} />
                   </button>
                 </div>
 
-                {/* Drawer Body Options */}
-                <div className="p-6 overflow-y-auto flex-1 flex flex-col gap-6">
+                {/* Drawer Body Options matching screenshot inputs */}
+                <div className="p-6 overflow-y-auto flex-1 flex flex-col gap-4">
                   
-                  {/* Zone Filter */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Zone</label>
-                    <div className="flex flex-wrap gap-2">
-                      {['SOUTH', 'WEST', 'EAST', 'NORTH'].map(z => {
-                        const checked = zoneFilter.includes(z);
-                        return (
-                          <button
-                            key={z}
-                            type="button"
-                            onClick={() => setZoneFilter(prev => prev.includes(z) ? prev.filter(x => x !== z) : [...prev, z])}
-                            className={`px-3 py-1.5 rounded-xl border text-[12.5px] font-medium transition-all cursor-pointer ${
-                              checked 
-                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                            }`}
-                          >
-                            {z}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  {/* Categories */}
+                  <div className="flex flex-col gap-1.5">
+                    <QuickFilter
+                      label="Categories"
+                      options={['Dealer', 'AGL', 'Brands', 'Corporate']}
+                      selected={categoryFilter}
+                      onChange={setCategoryFilter}
+                    />
                   </div>
 
-                  {/* Status Filter */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Status</label>
-                    <div className="flex flex-wrap gap-2">
-                      {['Active', 'Inactive'].map(s => {
-                        const checked = statusFilter.includes(s);
-                        return (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => setStatusFilter(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])}
-                            className={`px-3.5 py-1.5 rounded-xl border text-[12.5px] font-medium transition-all cursor-pointer ${
-                              checked 
-                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                            }`}
-                          >
-                            {s}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  {/* Zone */}
+                  <div className="flex flex-col gap-1.5">
+                    <QuickFilter
+                      label="Zone"
+                      options={['SOUTH', 'WEST', 'EAST', 'NORTH']}
+                      selected={zoneFilter}
+                      onChange={setZoneFilter}
+                    />
                   </div>
 
-                  {/* Franchise Filter */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Franchise Name</label>
-                    <div className="flex flex-col gap-1.5">
-                      {['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors'].map(f => {
-                        const checked = franchiseFilter.includes(f);
-                        return (
-                          <label key={f} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer select-none">
-                            <span className="text-[13px] font-medium text-slate-800">{f}</span>
-                            <input 
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => setFranchiseFilter(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f])}
-                              className="sr-only"
-                            />
-                            <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
-                              checked ? 'bg-[#1867FF] border-[#1867FF] text-white' : 'border-slate-300 bg-white'
-                            }`}>
-                              {checked && <Check size={13} strokeWidth={3} />}
-                            </div>
-                          </label>
-                        );
-                      })}
-                    </div>
+                  {/* Regions */}
+                  <div className="flex flex-col gap-1.5">
+                    <QuickFilter
+                      label="Regions"
+                      options={['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA']}
+                      selected={regionFilter}
+                      onChange={setRegionFilter}
+                    />
                   </div>
 
-                  {/* Region Filter */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">Region</label>
-                    <div className="grid grid-cols-2 gap-2">
-                      {['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA'].map(r => {
-                        const checked = regionFilter.includes(r);
-                        return (
-                          <button
-                            key={r}
-                            type="button"
-                            onClick={() => setRegionFilter(prev => prev.includes(r) ? prev.filter(x => x !== r) : [...prev, r])}
-                            className={`px-3 py-1.5 rounded-xl border text-[12px] font-medium transition-all text-left truncate cursor-pointer ${
-                              checked 
-                                ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs' 
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                            }`}
-                          >
-                            {r}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  {/* Dealers */}
+                  <div className="flex flex-col gap-1.5">
+                    <QuickFilter
+                      label="Dealers"
+                      options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
+                      selected={dealerFilter}
+                      onChange={setDealerFilter}
+                    />
+                  </div>
+
+                  {/* Outlets */}
+                  <div className="flex flex-col gap-1.5">
+                    <QuickFilter
+                      label="Outlets"
+                      options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
+                      selected={outletFilter}
+                      onChange={setOutletFilter}
+                    />
                   </div>
 
                 </div>
@@ -664,10 +628,11 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      setCategoryFilter([]);
                       setZoneFilter([]);
                       setRegionFilter([]);
-                      setFranchiseFilter([]);
-                      setStatusFilter([]);
+                      setDealerFilter([]);
+                      setOutletFilter([]);
                     }}
                     className="px-4 py-2.5 rounded-xl border border-slate-300 text-[13px] font-semibold text-slate-700 hover:bg-white transition-all cursor-pointer"
                   >

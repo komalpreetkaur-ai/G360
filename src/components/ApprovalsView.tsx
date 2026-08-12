@@ -114,12 +114,34 @@ const FILTER_OPTIONS = {
   status: ['Published', 'Pending Approval', 'Rejected', 'Failed'],
   category: ['Dealer', 'AGL', 'Brands', 'Corporate'],
   zone: ['NORTH', 'SOUTH', 'EAST', 'WEST'],
-  region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'PENNSYLVANIA', 'TEXAS'],
-  dealer: ['Andrew Collins', 'Giriraj Vyas', 'Super Admin'],
+  region: ['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA'],
+  dealer: [
+    'Andrew Collins',
+    'Giriraj Vyas',
+    'Super Admin',
+    'Highway Motors Group',
+    'North Automotive Corp',
+    'Vegas Motor Sales',
+    'Kin Automotive Network',
+    'West Coast Dealers',
+    'Apex Auto Franchise',
+    'Summit Motors Inc',
+    'Pinnacle Auto Sales',
+    'Heritage Motors'
+  ],
   outlet: [
     'Highway Motors Mesa - 12426',
     'North Automotive Westwood - 12162',
-    'Kin Automotive Wynwood - U12382'
+    'Kin Automotive Wynwood - U12382',
+    'Vegas Motor Downtown - 10982',
+    'Highway Motors Phoenix - 14890',
+    'North Automotive Beverly Hills - 11045',
+    'Kin Automotive Brickell - U14890',
+    'Apex Auto Orlando - 15672',
+    'Summit Motors Austin - 18920',
+    'West Coast Motors San Jose - 13456',
+    'Pinnacle Auto Tampa - 16789',
+    'Heritage Motors Charlotte - 17890'
   ]
 };
 
@@ -991,6 +1013,7 @@ interface SocionixFilterBarProps {
 
 function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [dropdownSearch, setDropdownSearch] = useState('');
 
   const filterConfigs = [
     { key: 'category', label: 'Categories', options: FILTER_OPTIONS.category },
@@ -1009,12 +1032,18 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
           const isOpen = openDropdown === key;
           const isRightAligned = idx >= 3 || key === 'outlet' || key === 'dealer';
 
+          // Filtered options based on inline search
+          const filteredOptions = options.filter(opt =>
+            opt.toLowerCase().includes(dropdownSearch.toLowerCase())
+          );
+
           return (
             <div key={key} className={`relative flex-1 min-w-[130px] ${isOpen ? 'z-50' : 'z-10'}`}>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
+                  setDropdownSearch('');
                   setOpenDropdown(isOpen ? null : key);
                 }}
                 className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer select-none ${
@@ -1037,11 +1066,11 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
               {/* Dropdown Menu */}
               {isOpen && (
                 <>
-                  <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                  <div className={`absolute top-full mt-2 ${isRightAligned ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[280px] max-w-[340px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in`}>
+                  <div className="fixed inset-0 z-40" onClick={() => { setOpenDropdown(null); setDropdownSearch(''); }} />
+                  <div className={`absolute top-full mt-2 ${isRightAligned ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[280px] max-w-[340px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}>
                     
                     {/* Header */}
-                    <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white">
+                    <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
                       <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
                         {label}
                       </span>
@@ -1059,45 +1088,68 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                       )}
                     </div>
 
-                    {/* Options List */}
-                    <div className="p-2.5 max-h-[280px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
-                      {options.map(opt => {
-                        const isChecked = selectedArr.includes(opt);
-                        return (
-                          <label
-                            key={opt}
-                            className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
-                              isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
-                            }`}
+                    {/* Search Input for dropdowns with multiple options */}
+                    {options.length > 4 && (
+                      <div className="p-2.5 pb-1 border-b border-slate-100/80 bg-slate-50/50 shrink-0">
+                        <div className="relative">
+                          <input
+                            type="text"
+                            placeholder={`Search ${label.toLowerCase()}...`}
+                            value={dropdownSearch}
+                            onChange={(e) => setDropdownSearch(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
-                          >
-                            <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">
-                              {opt}
-                            </span>
-                            <input
-                              type="checkbox"
-                              className="sr-only"
-                              checked={isChecked}
-                              onChange={() => {
-                                setFilters(prev => {
-                                  const current = prev[key] || [];
-                                  const updated = current.includes(opt)
-                                    ? current.filter(item => item !== opt)
-                                    : [...current, opt];
-                                  return { ...prev, [key]: updated };
-                                });
-                              }}
-                            />
-                            <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
-                              isChecked 
-                                ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                                : 'border-slate-300 bg-white hover:border-slate-400'
-                            }`}>
-                              {isChecked && <Check size={13} strokeWidth={3} />}
-                            </div>
-                          </label>
-                        );
-                      })}
+                            className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 rounded-lg text-[12px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                          />
+                          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Options List with explicit Scrollbar */}
+                    <div className="p-2.5 max-h-[220px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
+                      {filteredOptions.length > 0 ? (
+                        filteredOptions.map(opt => {
+                          const isChecked = selectedArr.includes(opt);
+                          return (
+                            <label
+                              key={opt}
+                              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
+                                isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                              }`}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">
+                                {opt}
+                              </span>
+                              <input
+                                type="checkbox"
+                                className="sr-only"
+                                checked={isChecked}
+                                onChange={() => {
+                                  setFilters(prev => {
+                                    const current = prev[key] || [];
+                                    const updated = current.includes(opt)
+                                      ? current.filter(item => item !== opt)
+                                      : [...current, opt];
+                                    return { ...prev, [key]: updated };
+                                  });
+                                }}
+                              />
+                              <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                                isChecked 
+                                  ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                                  : 'border-slate-300 bg-white hover:border-slate-400'
+                              }`}>
+                                {isChecked && <Check size={13} strokeWidth={3} />}
+                              </div>
+                            </label>
+                          );
+                        })
+                      ) : (
+                        <div className="py-4 text-center text-[12.5px] text-slate-400 font-medium">
+                          No matching options found
+                        </div>
+                      )}
                     </div>
                   </div>
                 </>

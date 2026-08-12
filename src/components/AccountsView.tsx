@@ -115,12 +115,14 @@ function QuickFilter({
   alignRight?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState('');
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (ref.current && !ref.current.contains(event.target as Node)) {
         setIsOpen(false);
+        setSearch('');
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -132,11 +134,18 @@ function QuickFilter({
     onChange(next);
   };
 
+  const filteredOptions = options.filter(opt =>
+    opt.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className={`relative ${isOpen ? 'z-50' : 'z-20'} font-sans ${className}`} ref={ref}>
       <button 
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          setSearch('');
+          setIsOpen(!isOpen);
+        }}
         className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-semibold transition-all cursor-pointer select-none ${
           selected.length > 0 
             ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
@@ -155,9 +164,9 @@ function QuickFilter({
       </button>
 
       {isOpen && (
-        <div className={`absolute top-full mt-2 ${alignRight ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[260px] max-w-[320px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in`}>
+        <div className={`absolute top-full mt-2 ${alignRight ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[260px] max-w-[320px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}>
           {/* Header */}
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white">
+          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
             <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
               {label}
             </span>
@@ -172,35 +181,58 @@ function QuickFilter({
             )}
           </div>
 
-          {/* Options List */}
-          <div className="p-2.5 flex flex-col gap-1 max-h-[260px] overflow-y-auto custom-scrollbar">
-            {options.map(option => {
-              const isChecked = selected.includes(option);
-              return (
-                <label 
-                  key={option} 
-                  className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
-                    isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
-                  }`}
+          {/* Search Input for dropdowns with multiple options */}
+          {options.length > 4 && (
+            <div className="p-2.5 pb-1 border-b border-slate-100/80 bg-slate-50/50 shrink-0">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder={`Search ${label.toLowerCase()}...`}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                >
-                  <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">{option}</span>
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={isChecked}
-                    onChange={() => toggleOption(option)}
-                  />
-                  <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
-                    isChecked 
-                      ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                      : 'border-slate-300 bg-white hover:border-slate-400'
-                  }`}>
-                    {isChecked && <Check size={13} strokeWidth={3} />}
-                  </div>
-                </label>
-              );
-            })}
+                  className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 rounded-lg text-[12px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                />
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+          )}
+
+          {/* Options List */}
+          <div className="p-2.5 flex flex-col gap-1 max-h-[220px] overflow-y-auto custom-scrollbar">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map(option => {
+                const isChecked = selected.includes(option);
+                return (
+                  <label 
+                    key={option} 
+                    className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
+                      isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                    }`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="text-[13.5px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">{option}</span>
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={isChecked}
+                      onChange={() => toggleOption(option)}
+                    />
+                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                      isChecked 
+                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
+                        : 'border-slate-300 bg-white hover:border-slate-400'
+                    }`}>
+                      {isChecked && <Check size={13} strokeWidth={3} />}
+                    </div>
+                  </label>
+                );
+              })
+            ) : (
+              <div className="py-4 text-center text-[12.5px] text-slate-400 font-medium">
+                No matching options found
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -457,7 +489,20 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             />
             <QuickFilter
               label="Dealers"
-              options={['North Automotive', 'Vegas Motor', 'Kin Automotive', 'Highway Motors']}
+              options={[
+                'Andrew Collins',
+                'Giriraj Vyas',
+                'Super Admin',
+                'Highway Motors Group',
+                'North Automotive Corp',
+                'Vegas Motor Sales',
+                'Kin Automotive Network',
+                'West Coast Dealers',
+                'Apex Auto Franchise',
+                'Summit Motors Inc',
+                'Pinnacle Auto Sales',
+                'Heritage Motors'
+              ]}
               selected={dealerFilter}
               onChange={setDealerFilter}
               className="flex-1 min-w-[130px]"
@@ -465,7 +510,20 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             />
             <QuickFilter
               label="Outlets"
-              options={['Highway Motors Mesa - 12426', 'North Automotive Westwood - 12162', 'Kin Automotive Wynwood - U12382']}
+              options={[
+                'Highway Motors Mesa - 12426',
+                'North Automotive Westwood - 12162',
+                'Kin Automotive Wynwood - U12382',
+                'Vegas Motor Downtown - 10982',
+                'Highway Motors Phoenix - 14890',
+                'North Automotive Beverly Hills - 11045',
+                'Kin Automotive Brickell - U14890',
+                'Apex Auto Orlando - 15672',
+                'Summit Motors Austin - 18920',
+                'West Coast Motors San Jose - 13456',
+                'Pinnacle Auto Tampa - 16789',
+                'Heritage Motors Charlotte - 17890'
+              ]}
               selected={outletFilter}
               onChange={setOutletFilter}
               className="flex-1 min-w-[130px]"

@@ -1904,10 +1904,11 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
               <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
                 <FilterDropdown
-                  label="Categories"
-                  options={FILTER_OPTIONS.category}
-                  selected={filters.category}
-                  onChange={(val) => setFilters({ ...filters, category: val })}
+                  label="Channel"
+                  options={FILTER_OPTIONS.channel}
+                  selected={filters.channel}
+                  onChange={(val) => setFilters({ ...filters, channel: val })}
+                  searchPlaceholder="Search channel..."
                 />
                 <FilterDropdown
                   label="Zone"
@@ -1916,21 +1917,34 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                   onChange={(val) => setFilters({ ...filters, zone: val })}
                 />
                 <FilterDropdown
-                  label="Regions"
+                  label="Region"
                   options={FILTER_OPTIONS.region}
                   selected={filters.region}
                   onChange={(val) => setFilters({ ...filters, region: val })}
                   searchPlaceholder="Search region..."
                 />
                 <FilterDropdown
-                  label="Dealers"
+                  label="City"
+                  options={FILTER_OPTIONS.city}
+                  selected={filters.city}
+                  onChange={(val) => setFilters({ ...filters, city: val })}
+                  searchPlaceholder="Search city..."
+                />
+                <FilterDropdown
+                  label="Parent Dealer"
                   options={FILTER_OPTIONS.dealer}
                   selected={filters.dealer}
                   onChange={(val) => setFilters({ ...filters, dealer: val })}
-                  searchPlaceholder="Search dealers..."
+                  searchPlaceholder="Search parent dealer..."
                 />
                 <FilterDropdown
-                  label="Outlets"
+                  label="Service Type"
+                  options={FILTER_OPTIONS.serviceType}
+                  selected={filters.serviceType}
+                  onChange={(val) => setFilters({ ...filters, serviceType: val })}
+                />
+                <FilterDropdown
+                  label="Outlet"
                   options={FILTER_OPTIONS.outlet}
                   selected={filters.outlet}
                   onChange={(val) => setFilters({ ...filters, outlet: val })}

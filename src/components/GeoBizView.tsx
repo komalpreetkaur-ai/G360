@@ -4736,8 +4736,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <span className="text-[14px] font-bold text-slate-500">for 95 listings</span>
               </div>
 
-              {/* Group 1: General Info & Media (Light Lavender/Slate-Blue Tint Panel) */}
-              <div className="bg-[#F1F5F9]/60 border border-slate-200/70 rounded-[26px] p-5 shadow-2xs flex flex-col gap-4">
+              {/* Group 1: General Info & Media (Light Blue Tint Panel) */}
+              <div className="bg-[#F3F7FC] border border-[#E2EBF5] rounded-[26px] p-5 shadow-2xs flex flex-col gap-4">
                 
                 {/* Row 1 Grid: 6 Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
@@ -4804,7 +4804,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Photos</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">102 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">102 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">2</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4821,7 +4821,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Videos</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">3 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">3 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">52</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4846,14 +4846,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               {/* Group 2: Services, Products, Posts & Q&A (Light Mint Green Tint Panel) */}
-              <div className="bg-[#F0FDF4]/70 border border-emerald-100 rounded-[26px] p-5 shadow-2xs">
+              <div className="bg-[#F0FAF4] border border-[#D6F2DE] rounded-[26px] p-5 shadow-2xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
                   
                   {/* Services */}
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Services</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">2 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">2 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">81</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4863,7 +4863,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Products</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">85</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4873,7 +4873,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Description</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">29 Avg. Words</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">29 Avg. Words</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">32</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4883,7 +4883,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Q&A</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">94</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4893,7 +4893,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
                     <div className="flex items-center justify-between gap-1">
                       <span className="text-[13px] font-bold text-slate-900">Posts</span>
-                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">9 Avg.</span>
+                      <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">9 Avg.</span>
                     </div>
                     <span className="text-[32px] font-black text-slate-900 leading-none my-2">54</span>
                     <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
@@ -4902,23 +4902,25 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
               </div>
 
-              {/* Group 3: Protection & Auto-Reply Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                
-                {/* Auto Reply */}
-                <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                  <span className="text-[13px] font-bold text-slate-900">Auto Reply</span>
-                  <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
-                  <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                </div>
+              {/* Group 3: Protection & Auto-Reply Cards (Light Blue Tint Panel matching Group 1) */}
+              <div className="bg-[#F3F7FC] border border-[#E2EBF5] rounded-[26px] p-5 shadow-2xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                  
+                  {/* Auto Reply */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Auto Reply</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
 
-                {/* Profile Protection */}
-                <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                  <span className="text-[13px] font-bold text-slate-900">Profile Protection</span>
-                  <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
-                  <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                </div>
+                  {/* Profile Protection */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Profile Protection</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
 
+                </div>
               </div>
 
             </div>

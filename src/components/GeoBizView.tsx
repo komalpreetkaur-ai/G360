@@ -4727,6 +4727,202 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
             </div>
 
+            {/* 4.5 CONTENT DASHBOARD SECTION (MATCHING SCREENSHOT 100%) */}
+            <div className="flex flex-col gap-5 mb-8 select-none">
+              
+              {/* Header */}
+              <div className="flex items-baseline gap-2">
+                <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Content Dashboard</h2>
+                <span className="text-[14px] font-bold text-slate-500">for 95 listings</span>
+              </div>
+
+              {/* Group 1: General Info & Media (Light Lavender/Slate-Blue Tint Panel) */}
+              <div className="bg-[#F1F5F9]/60 border border-slate-200/70 rounded-[26px] p-5 shadow-2xs flex flex-col gap-4">
+                
+                {/* Row 1 Grid: 6 Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                  
+                  {/* Phone Number */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Phone Number</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">33</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Add. Categories */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Add. Categories</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">75</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Website Link */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Website Link</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">32</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Appointment Link */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Appointment Link</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">69</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Attributes */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Attributes</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">64</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Opening Date */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Opening Date</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                </div>
+
+                {/* Row 2 Grid: 6 Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                  
+                  {/* Opening Hours */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Opening Hours</span>
+                    <div className="my-2.5">
+                      <div className="w-7 h-7 rounded-full bg-[#2EBD6B] text-white flex items-center justify-center shadow-xs">
+                        <Check size={16} strokeWidth={3.5} />
+                      </div>
+                    </div>
+                    <span className="text-[11.5px] font-extrabold text-[#2EBD6B]">No Listing Missing</span>
+                  </div>
+
+                  {/* Photos */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Photos</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">102 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">2</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Cover Photo */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Cover Photo</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">2</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Videos */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Videos</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">3 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">52</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Business Logo */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Business Logo</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">46</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Social Links */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <span className="text-[13px] font-bold text-slate-900">Social Links</span>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">50</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                </div>
+
+              </div>
+
+              {/* Group 2: Services, Products, Posts & Q&A (Light Mint Green Tint Panel) */}
+              <div className="bg-[#F0FDF4]/70 border border-emerald-100 rounded-[26px] p-5 shadow-2xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                  
+                  {/* Services */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Services</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">2 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">81</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Products */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Products</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">85</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Description */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Description</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">29 Avg. Words</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">32</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Q&A */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Q&A</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">94</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                  {/* Posts */}
+                  <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[13px] font-bold text-slate-900">Posts</span>
+                      <span className="bg-slate-100 text-slate-600 text-[10.5px] font-black px-2 py-0.5 rounded-full shrink-0">9 Avg.</span>
+                    </div>
+                    <span className="text-[32px] font-black text-slate-900 leading-none my-2">54</span>
+                    <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  </div>
+
+                </div>
+              </div>
+
+              {/* Group 3: Protection & Auto-Reply Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                
+                {/* Auto Reply */}
+                <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                  <span className="text-[13px] font-bold text-slate-900">Auto Reply</span>
+                  <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
+                  <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                </div>
+
+                {/* Profile Protection */}
+                <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+                  <span className="text-[13px] font-bold text-slate-900">Profile Protection</span>
+                  <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
+                  <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                </div>
+
+              </div>
+
+            </div>
+
             {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}
             <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">

@@ -317,7 +317,7 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-bg-page text-text-primary overflow-hidden">
-      {currentView !== 'create-image-post' && (
+      {currentView !== 'create-image-post' && selectedWorkspace !== 'Mint360' && selectedWorkspace !== 'mint-360' && (
         <Sidebar 
           activeId={activeTab} 
           setActiveId={(tab) => {
@@ -341,9 +341,7 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
-        {selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
-          <Mint360View onSwitchWorkspace={(name) => setSelectedWorkspace(name)} />
-        ) : selectedWorkspace === 'BAM' ? (
+        {selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
             <BamRepositoryView />
           ) : activeBamTab === 'creative-approval' ? (
@@ -365,6 +363,8 @@ export default function App() {
           <TrendVizorView />
         ) : selectedWorkspace === 'GeoBiz' ? (
           <GeoBizView activeTab={activeTab} />
+        ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
+          <Mint360View onSwitchWorkspace={setSelectedWorkspace} />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {

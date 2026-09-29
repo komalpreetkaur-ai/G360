@@ -150,6 +150,24 @@ const BamLogo = ({ collapsed }: { collapsed?: boolean }) => (
   </div>
 );
 
+const Mint360Logo = ({ collapsed }: { collapsed?: boolean }) => (
+  <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
+    <div className="flex items-center gap-2 select-none">
+      <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7">
+          <path d="M12 2L15.5 8.5L22 12L15.5 15.5L12 22L8.5 15.5L2 12L8.5 8.5L12 2Z" fill="#F59E0B" />
+          <path d="M12 6L14 10.5L18 12L14 13.5L12 18L10 13.5L6 12L10 10.5L12 6Z" fill="#FBBF24" />
+        </svg>
+      </div>
+      {!collapsed && (
+        <span className="text-[20px] font-black text-slate-900 tracking-tight leading-none">
+          MINT<span className="text-[#D97706] font-bold">360</span>
+        </span>
+      )}
+    </div>
+  </div>
+);
+
 const bamMenuItems = [
   { id: 'repository', label: 'Repository', icon: Database },
   { id: 'creative-approval', label: 'Creative Approval', icon: Lightbulb },
@@ -187,6 +205,8 @@ export function Sidebar({
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [activeMintTab, setActiveMintTab] = useState<'dashboard' | 'leads' | 'followups' | 'lead-listing' | 'open-leads'>('dashboard');
+  const [isMintSettingsOpen, setIsMintSettingsOpen] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
@@ -280,6 +300,8 @@ export function Sidebar({
       <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
         {selectedWorkspace === 'BAM' ? (
           <BamLogo collapsed={isCollapsed} />
+        ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
+          <Mint360Logo collapsed={isCollapsed} />
         ) : (
           <SocionixLogo collapsed={isCollapsed} scale={1.05} />
         )}
@@ -292,11 +314,21 @@ export function Sidebar({
           className={`flex items-center ${
             isCollapsed 
               ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-              : 'justify-between w-full h-[60px] px-4 rounded-[18px]'
+              : 'justify-between w-full h-[54px] px-4 rounded-[16px]'
           } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
         >
           {isCollapsed ? (
             <SelectedIcon />
+          ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
+            <>
+              <div className="flex items-center gap-2.5">
+                <LayoutGrid size={18} className="text-slate-700" />
+                <span className="text-[13.5px] font-bold text-slate-800">
+                  Switch Platforms
+                </span>
+              </div>
+              <ChevronDown size={16} className={`text-slate-400 group-hover:text-slate-600 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+            </>
           ) : (
             <>
               <div className="flex flex-col items-start justify-center">
@@ -537,6 +569,138 @@ export function Sidebar({
               </button>
             );
           })
+        ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
+          <div className="flex flex-col gap-1.5 w-full">
+            {/* 1. Dashboard */}
+            <button
+              type="button"
+              onClick={() => setActiveMintTab('dashboard')}
+              className={`relative flex items-center justify-between group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
+                  : 'w-full px-3.5 h-11 rounded-xl'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeMintTab === 'dashboard' 
+                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Home size={18} className={activeMintTab === 'dashboard' ? 'text-[#0099FF]' : 'text-slate-600'} />
+                {!isCollapsed && <span className="text-[13.5px]">Dashboard</span>}
+              </div>
+              {activeMintTab === 'dashboard' && !isCollapsed && (
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
+              )}
+            </button>
+
+            {/* 2. Leads */}
+            <button
+              type="button"
+              onClick={() => setActiveMintTab('leads')}
+              className={`relative flex items-center justify-between group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
+                  : 'w-full px-3.5 h-11 rounded-xl'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeMintTab === 'leads' 
+                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <FileText size={18} className={activeMintTab === 'leads' ? 'text-[#0099FF]' : 'text-slate-600'} />
+                {!isCollapsed && <span className="text-[13.5px]">Leads</span>}
+              </div>
+              {activeMintTab === 'leads' && !isCollapsed && (
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
+              )}
+            </button>
+
+            {/* 3. Followups */}
+            <button
+              type="button"
+              onClick={() => setActiveMintTab('followups')}
+              className={`relative flex items-center justify-between group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
+                  : 'w-full px-3.5 h-11 rounded-xl'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeMintTab === 'followups' 
+                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <Repeat size={18} className={activeMintTab === 'followups' ? 'text-[#0099FF]' : 'text-slate-600'} />
+                {!isCollapsed && <span className="text-[13.5px]">Followups</span>}
+              </div>
+              {activeMintTab === 'followups' && !isCollapsed && (
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
+              )}
+            </button>
+
+            {/* 4. Settings Header */}
+            <div className="flex flex-col">
+              <button
+                type="button"
+                onClick={() => setIsMintSettingsOpen(!isMintSettingsOpen)}
+                className={`relative flex items-center justify-between group ${
+                  isCollapsed 
+                    ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
+                    : 'w-full px-3.5 h-11 rounded-xl'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold`}
+              >
+                <div className="flex items-center gap-3">
+                  <Settings size={18} className="text-slate-600" />
+                  {!isCollapsed && <span className="text-[13.5px]">Settings</span>}
+                </div>
+                {!isCollapsed && (
+                  <ChevronUp size={14} className={`text-slate-400 transition-transform duration-200 ${isMintSettingsOpen ? '' : 'rotate-180'}`} />
+                )}
+              </button>
+
+              {/* Settings Sub-items */}
+              {isMintSettingsOpen && !isCollapsed && (
+                <div className="my-1 px-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveMintTab('lead-listing')}
+                    className={`w-full py-2.5 px-4 rounded-xl text-[13px] font-bold text-center transition-all cursor-pointer ${
+                      activeMintTab === 'lead-listing'
+                        ? 'bg-[#FAFAFA] text-slate-900 font-extrabold shadow-2xs border border-slate-100'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    Lead Listing
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* 5. Open Leads */}
+            <button
+              type="button"
+              onClick={() => setActiveMintTab('open-leads')}
+              className={`relative flex items-center justify-between group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
+                  : 'w-full px-3.5 h-11 rounded-xl'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeMintTab === 'open-leads' 
+                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <FileText size={18} className={activeMintTab === 'open-leads' ? 'text-[#0099FF]' : 'text-slate-600'} />
+                {!isCollapsed && <span className="text-[13.5px]">Open Leads</span>}
+              </div>
+              {activeMintTab === 'open-leads' && !isCollapsed && (
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
+              )}
+            </button>
+          </div>
         ) : (
           menuByRole[userProfile].map((tabId) => {
             const item = allMenuItems.find(i => i.id === tabId);

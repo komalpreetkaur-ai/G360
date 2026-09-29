@@ -25,6 +25,7 @@ import BamRepositoryView from './components/BamRepositoryView';
 import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
 import { GeoBizView } from './components/GeoBizView';
+import { Mint360View } from './components/Mint360View';
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
     <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
@@ -340,7 +341,9 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
-        {selectedWorkspace === 'BAM' ? (
+        {selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
+          <Mint360View onSwitchWorkspace={(name) => setSelectedWorkspace(name)} />
+        ) : selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
             <BamRepositoryView />
           ) : activeBamTab === 'creative-approval' ? (

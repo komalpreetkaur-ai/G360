@@ -47,6 +47,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
   const [selectedWorkspace, setSelectedWorkspace] = useState<string>('GeoBiz');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
+  const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
   const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('publisher');
   const [filters, setFilters] = useState<{ postedBy: string[], platform: string[], postType: string[], dateRange: string }>({
@@ -317,7 +318,7 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-bg-page text-text-primary overflow-hidden">
-      {currentView !== 'create-image-post' && selectedWorkspace !== 'Mint360' && selectedWorkspace !== 'mint-360' && (
+      {currentView !== 'create-image-post' && (
         <Sidebar 
           activeId={activeTab} 
           setActiveId={(tab) => {
@@ -328,6 +329,8 @@ export default function App() {
           setSelectedWorkspace={setSelectedWorkspace}
           activeBamTab={activeBamTab}
           setActiveBamTab={setActiveBamTab}
+          activeMint360Tab={activeMint360Tab}
+          setActiveMint360Tab={setActiveMint360Tab}
           userProfile={userProfile}
           setUserProfile={setUserProfile}
         />
@@ -364,7 +367,11 @@ export default function App() {
         ) : selectedWorkspace === 'GeoBiz' ? (
           <GeoBizView activeTab={activeTab} />
         ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
-          <Mint360View onSwitchWorkspace={setSelectedWorkspace} />
+          <Mint360View 
+            onSwitchWorkspace={setSelectedWorkspace} 
+            activeNav={activeMint360Tab}
+            setActiveNav={setActiveMint360Tab}
+          />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 
             onBack={() => {

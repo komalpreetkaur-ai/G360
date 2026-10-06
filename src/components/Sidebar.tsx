@@ -21,7 +21,10 @@ import {
   Box,
   MessageSquare,
   Upload,
-  FileSearch
+  FileSearch,
+  Repeat,
+  FolderOpen,
+  ChevronUp
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -153,15 +156,15 @@ const BamLogo = ({ collapsed }: { collapsed?: boolean }) => (
 const Mint360Logo = ({ collapsed }: { collapsed?: boolean }) => (
   <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
     <div className="flex items-center gap-2 select-none">
-      <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
-        <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7">
-          <path d="M12 2L15.5 8.5L22 12L15.5 15.5L12 22L8.5 15.5L2 12L8.5 8.5L12 2Z" fill="#F59E0B" />
-          <path d="M12 6L14 10.5L18 12L14 13.5L12 18L10 13.5L6 12L10 10.5L12 6Z" fill="#FBBF24" />
+      <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 24 24" fill="none" className="w-8 h-8 filter drop-shadow-[0_2px_6px_rgba(255,90,31,0.25)]">
+          <path d="M12 2L15.5 8.5L22 12L15.5 15.5L12 22L8.5 15.5L2 12L8.5 8.5L12 2Z" fill="#FF5A1F" />
+          <path d="M12 6L14 10.5L18 12L14 13.5L12 18L10 13.5L6 12L10 10.5L12 6Z" fill="#FF8459" />
         </svg>
       </div>
       {!collapsed && (
-        <span className="text-[20px] font-black text-slate-900 tracking-tight leading-none">
-          MINT<span className="text-[#D97706] font-bold">360</span>
+        <span className="text-[22px] font-black text-slate-900 tracking-tight leading-none">
+          MINT<span className="text-primary font-bold">360</span>
         </span>
       )}
     </div>
@@ -190,6 +193,8 @@ export function Sidebar({
   setSelectedWorkspace,
   activeBamTab,
   setActiveBamTab,
+  activeMint360Tab = 'dashboard',
+  setActiveMint360Tab,
   userProfile,
   setUserProfile
 }: { 
@@ -199,14 +204,15 @@ export function Sidebar({
   setSelectedWorkspace: (workspace: string) => void;
   activeBamTab: 'repository' | 'creative-approval' | 'translation' | 'image-editor';
   setActiveBamTab: (tab: 'repository' | 'creative-approval' | 'translation' | 'image-editor') => void;
+  activeMint360Tab?: 'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads';
+  setActiveMint360Tab?: (tab: 'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads') => void;
   userProfile: 'publisher' | 'editor' | 'superadmin';
   setUserProfile: (profile: 'publisher' | 'editor' | 'superadmin') => void;
 }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [activeMintTab, setActiveMintTab] = useState<'dashboard' | 'leads' | 'followups' | 'lead-listing' | 'open-leads'>('dashboard');
-  const [isMintSettingsOpen, setIsMintSettingsOpen] = useState(true);
+  const [isMint360SettingsOpen, setIsMint360SettingsOpen] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
@@ -298,7 +304,7 @@ export function Sidebar({
 
       {/* 1. Static Logo Header */}
       <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
-        {selectedWorkspace === 'BAM' ? (
+        {selectedWorkspace.toLowerCase() === 'bam' ? (
           <BamLogo collapsed={isCollapsed} />
         ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
           <Mint360Logo collapsed={isCollapsed} />
@@ -314,21 +320,11 @@ export function Sidebar({
           className={`flex items-center ${
             isCollapsed 
               ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-              : 'justify-between w-full h-[54px] px-4 rounded-[16px]'
+              : 'justify-between w-full h-[60px] px-4 rounded-[18px]'
           } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
         >
           {isCollapsed ? (
             <SelectedIcon />
-          ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
-            <>
-              <div className="flex items-center gap-2.5">
-                <LayoutGrid size={18} className="text-slate-700" />
-                <span className="text-[13.5px] font-bold text-slate-800">
-                  Switch Platforms
-                </span>
-              </div>
-              <ChevronDown size={16} className={`text-slate-400 group-hover:text-slate-600 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-            </>
           ) : (
             <>
               <div className="flex flex-col items-start justify-center">
@@ -570,137 +566,126 @@ export function Sidebar({
             );
           })
         ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
-          <div className="flex flex-col gap-1.5 w-full">
-            {/* 1. Dashboard */}
-            <button
-              type="button"
-              onClick={() => setActiveMintTab('dashboard')}
-              className={`relative flex items-center justify-between group ${
-                isCollapsed 
-                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
-                  : 'w-full px-3.5 h-11 rounded-xl'
-              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                activeMintTab === 'dashboard' 
-                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Home size={18} className={activeMintTab === 'dashboard' ? 'text-[#0099FF]' : 'text-slate-600'} />
-                {!isCollapsed && <span className="text-[13.5px]">Dashboard</span>}
-              </div>
-              {activeMintTab === 'dashboard' && !isCollapsed && (
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
-              )}
-            </button>
+          [
+            { id: 'dashboard', label: 'Dashboard', icon: Home },
+            { id: 'leads', label: 'Leads', icon: FileText },
+            { id: 'settings', label: 'Settings', icon: Settings, isExpandable: true },
+          ].map((item) => {
+            const isActive = activeMint360Tab === item.id;
+            const IconComponent = item.icon;
 
-            {/* 2. Leads */}
-            <button
-              type="button"
-              onClick={() => setActiveMintTab('leads')}
-              className={`relative flex items-center justify-between group ${
-                isCollapsed 
-                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
-                  : 'w-full px-3.5 h-11 rounded-xl'
-              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                activeMintTab === 'leads' 
-                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <FileText size={18} className={activeMintTab === 'leads' ? 'text-[#0099FF]' : 'text-slate-600'} />
-                {!isCollapsed && <span className="text-[13.5px]">Leads</span>}
-              </div>
-              {activeMintTab === 'leads' && !isCollapsed && (
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
-              )}
-            </button>
-
-            {/* 3. Followups */}
-            <button
-              type="button"
-              onClick={() => setActiveMintTab('followups')}
-              className={`relative flex items-center justify-between group ${
-                isCollapsed 
-                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
-                  : 'w-full px-3.5 h-11 rounded-xl'
-              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                activeMintTab === 'followups' 
-                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Repeat size={18} className={activeMintTab === 'followups' ? 'text-[#0099FF]' : 'text-slate-600'} />
-                {!isCollapsed && <span className="text-[13.5px]">Followups</span>}
-              </div>
-              {activeMintTab === 'followups' && !isCollapsed && (
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
-              )}
-            </button>
-
-            {/* 4. Settings Header */}
-            <div className="flex flex-col">
-              <button
-                type="button"
-                onClick={() => setIsMintSettingsOpen(!isMintSettingsOpen)}
-                className={`relative flex items-center justify-between group ${
-                  isCollapsed 
-                    ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
-                    : 'w-full px-3.5 h-11 rounded-xl'
-                } transition-all duration-200 outline-none shrink-0 cursor-pointer text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold`}
-              >
-                <div className="flex items-center gap-3">
-                  <Settings size={18} className="text-slate-600" />
-                  {!isCollapsed && <span className="text-[13.5px]">Settings</span>}
-                </div>
-                {!isCollapsed && (
-                  <ChevronUp size={14} className={`text-slate-400 transition-transform duration-200 ${isMintSettingsOpen ? '' : 'rotate-180'}`} />
-                )}
-              </button>
-
-              {/* Settings Sub-items */}
-              {isMintSettingsOpen && !isCollapsed && (
-                <div className="my-1 px-2">
+            if (item.isExpandable) {
+              const isSubActive = activeMint360Tab === 'lead-listing';
+              const isParentActive = isActive || isSubActive;
+              return (
+                <div key={item.id} className="flex flex-col gap-1 w-full">
                   <button
                     type="button"
-                    onClick={() => setActiveMintTab('lead-listing')}
-                    className={`w-full py-2.5 px-4 rounded-xl text-[13px] font-bold text-center transition-all cursor-pointer ${
-                      activeMintTab === 'lead-listing'
-                        ? 'bg-[#FAFAFA] text-slate-900 font-extrabold shadow-2xs border border-slate-100'
-                        : 'text-slate-700 hover:bg-slate-50'
+                    onClick={() => setIsMint360SettingsOpen(!isMint360SettingsOpen)}
+                    className={`relative flex items-center group ${
+                      isCollapsed 
+                        ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                        : 'w-full px-5 h-12 rounded-[14px] gap-3.5 justify-between'
+                    } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                      isParentActive 
+                        ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                        : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
                     }`}
                   >
-                    Lead Listing
-                  </button>
-                </div>
-              )}
-            </div>
+                    {isParentActive && (
+                      <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                    )}
 
-            {/* 5. Open Leads */}
-            <button
-              type="button"
-              onClick={() => setActiveMintTab('open-leads')}
-              className={`relative flex items-center justify-between group ${
-                isCollapsed 
-                  ? 'justify-center w-12 h-12 mx-auto rounded-xl' 
-                  : 'w-full px-3.5 h-11 rounded-xl'
-              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                activeMintTab === 'open-leads' 
-                  ? 'bg-[#E6F6FF] text-[#0099FF] font-bold' 
-                  : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-semibold'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <FileText size={18} className={activeMintTab === 'open-leads' ? 'text-[#0099FF]' : 'text-slate-600'} />
-                {!isCollapsed && <span className="text-[13.5px]">Open Leads</span>}
-              </div>
-              {activeMintTab === 'open-leads' && !isCollapsed && (
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[5px] h-[26px] bg-[#0099FF] rounded-l-md" />
-              )}
-            </button>
-          </div>
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <IconComponent 
+                        size={20} 
+                        strokeWidth={isParentActive ? 2.5 : 2} 
+                        className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                          isParentActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                        }`} 
+                      />
+                      {!isCollapsed && (
+                        <span className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${isParentActive ? 'font-semibold' : 'font-medium'}`}>
+                          {item.label}
+                        </span>
+                      )}
+                    </div>
+                    {!isCollapsed && (
+                      <ChevronUp size={14} className={`text-text-tertiary transition-transform duration-200 ${isMint360SettingsOpen ? '' : 'rotate-180'}`} />
+                    )}
+                  </button>
+
+                  {!isCollapsed && isMint360SettingsOpen && (
+                    <div className="my-0.5 pl-6 pr-1 flex flex-col gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setActiveMint360Tab && setActiveMint360Tab('lead-listing')}
+                        className={`w-full py-2.5 px-4 rounded-[12px] text-[13px] transition-all cursor-pointer text-left flex items-center justify-between ${
+                          activeMint360Tab === 'lead-listing'
+                            ? 'bg-primary-container/60 text-primary font-bold border border-primary/20 shadow-2xs'
+                            : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary font-medium'
+                        }`}
+                      >
+                        <span>Lead Listing</span>
+                        {activeMint360Tab === 'lead-listing' && <Check size={14} className="text-primary shrink-0" strokeWidth={2.5} />}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveMint360Tab && setActiveMint360Tab(item.id as any)}
+                className={`relative flex items-center group ${
+                  isCollapsed 
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                  isActive 
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                )}
+
+                <IconComponent 
+                  size={20} 
+                  strokeWidth={isActive ? 2.5 : 2} 
+                  className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                    isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                  }`} 
+                />
+                
+                <AnimatePresence mode="wait">
+                  {!isCollapsed && (
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-semibold' : 'font-medium'
+                      }`}
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
         ) : (
           menuByRole[userProfile].map((tabId) => {
             const item = allMenuItems.find(i => i.id === tabId);

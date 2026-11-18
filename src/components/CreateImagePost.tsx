@@ -780,9 +780,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
     if (selectedPlatforms.length === 0) {
       errors.platform = 'Platform not selected';
     }
-    if (!selectedAccount) {
-      errors.account = 'Account not selected';
-    }
     if (!category) {
       errors.category = 'Category not selected';
     }
@@ -1369,6 +1366,43 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                           )}
                         </div>
 
+                        {/* Post Type Selection - Full Width */}
+                        <div className="flex flex-col gap-2 mb-5">
+                          <label className="text-[13px] font-semibold text-text-secondary">Post Type</label>
+                          <CustomSingleSelect
+                            value={postType}
+                            onChange={val => {
+                              setPostType(val);
+                              // Reset uploaded media when format changes to prevent type mismatches
+                              setUploadedImages([]);
+                              setUploadedVideo(null);
+                              setActiveCarouselIndex(0);
+                              
+                              // Update ratio automatically if story or reel is selected
+                              if (val === 'Story' || val === 'Reel') {
+                                setSelectedRatio('9:16');
+                              } else if (val === 'Carousel' || val === 'Image') {
+                                setSelectedRatio('4:5');
+                              } else if (val === 'Cover Image') {
+                                setSelectedRatio('1.91:1');
+                              } else if (val === 'Video') {
+                                setSelectedRatio('16:9');
+                              }
+                              setVideoCrop(null);
+                            }}
+                            options={[
+                              { value: 'Image', label: 'Image Post' },
+                              { value: 'Carousel', label: 'Carousel Post' },
+                              { value: 'Video', label: 'Video Post' },
+                              { value: 'Reel', label: 'Reels' },
+                              { value: 'Story', label: 'Story' },
+                              { value: 'Cover Image', label: 'Cover Image' }
+                            ]}
+                            placeholder="Select Post Type"
+                          />
+                          <span className="text-[11px] text-text-tertiary">Layout template adjustments will adapt to this.</span>
+                        </div>
+
                         {/* Publishing Outlet (Single Full-Width Section with Custom Search Dropdown) */}
                         <div className="flex flex-col gap-2 mb-5">
                           <label className="text-[13px] font-semibold text-text-secondary">Select Outlet</label>
@@ -1544,83 +1578,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                           <span className="text-[11px] text-text-tertiary">Select which franchise location publishes this. Click 'Filter' for advanced targeting.</span>
                         </div>
 
-                        {/* Content Format & Social Account Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                          
-                          {/* Post Type Selection - Emojis removed as requested */}
-                          <div className="flex flex-col gap-2">
-                            <label className="text-[13px] font-semibold text-text-secondary">Post Type</label>
-                            <CustomSingleSelect
-                              value={postType}
-                              onChange={val => {
-                                setPostType(val);
-                                // Reset uploaded media when format changes to prevent type mismatches
-                                setUploadedImages([]);
-                                setUploadedVideo(null);
-                                setActiveCarouselIndex(0);
-                                
-                                // Update ratio automatically if story or reel is selected
-                                if (val === 'Story' || val === 'Reel') {
-                                  setSelectedRatio('9:16');
-                                } else if (val === 'Carousel' || val === 'Image') {
-                                  setSelectedRatio('4:5');
-                                } else if (val === 'Cover Image') {
-                                  setSelectedRatio('1.91:1');
-                                } else if (val === 'Video') {
-                                  setSelectedRatio('16:9');
-                                }
-                                setVideoCrop(null);
-                              }}
-                              options={[
-                                { value: 'Image', label: 'Image Post' },
-                                { value: 'Carousel', label: 'Carousel Post' },
-                                { value: 'Video', label: 'Video Post' },
-                                { value: 'Reel', label: 'Reels' },
-                                { value: 'Story', label: 'Story' },
-                                { value: 'Cover Image', label: 'Cover Image' }
-                              ]}
-                              placeholder="Select Post Type"
-                            />
-                            <span className="text-[11px] text-text-tertiary">Layout template adjustments will adapt to this.</span>
-                          </div>
-
-                          {/* Social Account Select */}
-                          <div className="flex flex-col gap-2">
-                            <label className="text-[13px] font-semibold text-text-secondary">Social Account <span className="text-red-500">*</span></label>
-                            <CustomSingleSelect
-                              value={selectedAccount}
-                              onChange={val => {
-                                setSelectedAccount(val);
-                                if (val) {
-                                  setFormErrors(prev => {
-                                    const copy = { ...prev };
-                                    delete copy.account;
-                                    return copy;
-                                  });
-                                }
-                              }}
-                              options={[
-                                { value: 'Glocal Global (Main)', label: 'Glocal Global (Main)' },
-                                { value: 'Glocal Wynwood', label: 'Glocal Wynwood' },
-                                { value: 'Glocal Lincoln Park', label: 'Glocal Lincoln Park' },
-                                { value: 'Glocal Showroom', label: 'Glocal Showroom' }
-                              ]}
-                              placeholder="Select Social Account..."
-                              error={formErrors.account}
-                            />
-                            {formErrors.account ? (
-                              <span className="text-[11px] text-red-500 font-semibold">{formErrors.account}</span>
-                            ) : (
-                              <span className="text-[11px] text-text-tertiary">Select which profile/handle to post onto.</span>
-                            )}
-                          </div>
-
-                        </div>
-
                         {/* Content Category Select */}
                         <div className="flex flex-col gap-2">
                           <label className="text-[13px] font-semibold text-text-secondary">Select Category <span className="text-red-500">*</span></label>
-                          <div className="w-full md:w-[350px]">
+                          <div className="w-full">
                             <CustomSingleSelect
                               value={category}
                               onChange={val => {

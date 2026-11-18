@@ -5,7 +5,7 @@ import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { format } from 'date-fns';
 
-function DateFilter({ selected, onChange }: { selected: string, onChange: (selected: string) => void }) {
+export function DateFilter({ selected, onChange, align = 'right' }: { selected: string, onChange: (selected: string) => void, align?: 'left' | 'right' }) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const options = ['All Time', 'Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'Custom Date'];
@@ -162,7 +162,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px]"
+            className={`absolute top-full ${align === 'left' ? 'left-0' : 'right-0'} mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px] ${align === 'left' ? 'origin-top-left' : 'origin-top-right'}`}
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">

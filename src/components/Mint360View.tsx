@@ -1078,9 +1078,6 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
                       <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2,778</span>
-                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        +14.2%
-                      </span>
                     </div>
                     <div className="text-[12px] font-semibold text-slate-500 mt-2 flex items-center gap-3">
                       <span>Web: <strong className="text-slate-800">1,504</strong> (54%)</span>
@@ -1105,9 +1102,6 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
                       <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2</span>
-                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                        Action Needed
-                      </span>
                     </div>
                     <div className="text-[12px] font-semibold text-slate-500 mt-2">
                       <span>Followup Due Today: <strong className="text-slate-800">2</strong> • Pending: <strong className="text-slate-800">0</strong></span>
@@ -1132,9 +1126,6 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
                       <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2,579</span>
-                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        92.8% Conversion
-                      </span>
                     </div>
                     <div className="text-[12px] font-semibold text-slate-500 mt-2">
                       <span>Assigned: <strong className="text-slate-800">2,435</strong> • Lost: <strong className="text-slate-800">140</strong></span>
@@ -1156,9 +1147,6 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
                       <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">875</span>
-                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                        68.9% Answered
-                      </span>
                     </div>
                     <div className="text-[12px] font-semibold text-slate-500 mt-2">
                       <span>Missed Calls: <strong className="text-rose-600 font-bold">395</strong> • IVR Drop: <strong className="text-slate-800">2</strong></span>

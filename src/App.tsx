@@ -45,11 +45,11 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
-  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('GeoBiz');
+  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Socionix');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
-  const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('publisher');
+  const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('superadmin');
   const [filters, setFilters] = useState<{ postedBy: string[], platform: string[], postType: string[], dateRange: string }>({
     postedBy: [], platform: [], postType: [], dateRange: 'Last 30 Days'
   });

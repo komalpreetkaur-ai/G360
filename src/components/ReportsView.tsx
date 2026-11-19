@@ -837,8 +837,16 @@ export function ReportsView() {
   ) => {
     const isOpen = openDropdown === type;
     const isSelected = value !== 'All';
+    const widthClass = 
+      type === 'vertical' ? 'min-w-[145px] flex-1 max-w-[185px]' :
+      type === 'platform' ? 'min-w-[115px] flex-1 max-w-[150px]' :
+      type === 'zone' ? 'min-w-[105px] flex-1 max-w-[140px]' :
+      type === 'region' ? 'min-w-[115px] flex-1 max-w-[150px]' :
+      type === 'dealerGroup' ? 'min-w-[130px] flex-1 max-w-[170px]' :
+      'min-w-[115px] flex-1 max-w-[160px]';
+
     return (
-      <div className="relative min-w-[125px] flex-1 max-w-[170px]">
+      <div className={`relative ${widthClass}`}>
         <button
           type="button"
           onClick={() => setOpenDropdown(isOpen ? null : type)}
@@ -1338,26 +1346,26 @@ export function ReportsView() {
 
           </div>
 
-          {/* Bottom Row: Filter Sequence (Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Platform -> Apply -> Clear) */}
+          {/* Bottom Row: Filter Sequence (Platform -> Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             
-            {/* 1. Business Vertical */}
+            {/* 1. Platform (First) */}
+            {renderFilterDropdown('Platform', stagedPlatform, platformOptions, 'platform', setStagedPlatform)}
+
+            {/* 2. Business Vertical */}
             {renderFilterDropdown('Business Vertical', stagedVertical, verticalOptions, 'vertical', setStagedVertical)}
             
-            {/* 2. Zones */}
+            {/* 3. Zones */}
             {renderFilterDropdown('Zones', stagedZone, zoneOptions, 'zone', setStagedZone)}
             
-            {/* 3. Regions */}
+            {/* 4. Regions */}
             {renderFilterDropdown('Regions', stagedRegion, regionOptions, 'region', setStagedRegion)}
             
-            {/* 4. Dealer Group */}
+            {/* 5. Dealer Group */}
             {renderFilterDropdown('Dealer Group', stagedDealerGroup, dealerGroupOptions, 'dealerGroup', setStagedDealerGroup)}
             
-            {/* 5. Dealer */}
+            {/* 6. Dealer */}
             {renderFilterDropdown('Dealer', stagedDealer, dealerOptions, 'dealer', setStagedDealer)}
-
-            {/* 6. Platform */}
-            {renderFilterDropdown('Platform', stagedPlatform, platformOptions, 'platform', setStagedPlatform)}
 
             {/* Action Buttons: Apply & Clear (Blue buttons matching Image 1) */}
             <div className="flex items-center gap-2 shrink-0">

@@ -660,8 +660,7 @@ export function ReportsView() {
   // Open dropdown tracker
   const [openDropdown, setOpenDropdown] = useState<'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | null>(null);
 
-  // Platform and Search state
-  const [selectedPlatform, setSelectedPlatform] = useState<string>('All Platforms');
+  // Search state
   const [searchName, setSearchName] = useState<string>('');
 
   // Pagination state
@@ -691,7 +690,6 @@ export function ReportsView() {
     const list = Array.from(new Set(mockReportData.map(r => r.dealerOutlet))).sort();
     return ['All', ...list];
   }, []);
-  const platformOptions = ['All Platforms', 'Facebook', 'Instagram'];
 
   // Check if any filter is active
   const hasActiveFilters = Boolean(
@@ -702,7 +700,6 @@ export function ReportsView() {
     appliedFilters.region !== 'All' || 
     appliedFilters.dealerGroup !== 'All' || 
     appliedFilters.dealer !== 'All' || 
-    selectedPlatform !== 'All Platforms' ||
     searchName
   );
 
@@ -733,7 +730,6 @@ export function ReportsView() {
       dealerGroup: 'All',
       dealer: 'All',
     });
-    setSelectedPlatform('All Platforms');
     setSearchName('');
     setRange(undefined);
     setDatePreset('Select Period');
@@ -787,11 +783,7 @@ export function ReportsView() {
       if (appliedFilters.dealer !== 'All' && row.dealerOutlet !== appliedFilters.dealer) {
         return false;
       }
-      // 6. Platform Filter
-      if (selectedPlatform !== 'All Platforms' && row.platform !== selectedPlatform) {
-        return false;
-      }
-      // 7. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
+      // 6. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
       if (searchName) {
         const query = searchName.toLowerCase();
         const matchesName = row.dealerName.toLowerCase().includes(query);
@@ -801,7 +793,7 @@ export function ReportsView() {
           return false;
         }
       }
-      // 8. Date Range Filter
+      // 7. Date Range Filter
       if (range && range.from) {
         const periodDate = parsePeriod(row.period);
         const periodTime = periodDate.getTime();
@@ -822,7 +814,7 @@ export function ReportsView() {
       }
       return true;
     });
-  }, [appliedFilters, selectedPlatform, searchName, range]);
+  }, [appliedFilters, searchName, range]);
 
   // Dropdown render helper matching Image 1
   const renderFilterDropdown = (
@@ -1218,27 +1210,9 @@ export function ReportsView() {
               )}
             </div>
 
-            {/* Right: Date Range Selector & Platform */}
+            {/* Right: Date Range Selector */}
             <div className="flex items-center gap-2.5 shrink-0">
               
-              {/* Platform Selector */}
-              <div className="relative min-w-[130px]">
-                <select
-                  value={selectedPlatform}
-                  onChange={(e) => { setSelectedPlatform(e.target.value); setCurrentPage(1); }}
-                  className={`w-full appearance-none h-[38px] pl-3.5 pr-8 text-[12.5px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
-                    selectedPlatform !== 'All Platforms'
-                      ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
-                      : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400'
-                  }`}
-                >
-                  {platformOptions.map(p => (
-                    <option key={p} value={p}>{p}</option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-              </div>
-
               {/* Date Range Button */}
               <div className="relative" ref={calendarRef}>
                 <button

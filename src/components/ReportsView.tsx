@@ -1187,9 +1187,170 @@ export function ReportsView() {
       {/* Main Body */}
       <div className="flex-1 overflow-y-auto p-8 flex flex-col gap-6 custom-scrollbar">
         
-        {/* ─── SECTION 1: FILTER BAR (Sequence: Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear | Date Range) ─── */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs relative z-40">
-          <div className="flex flex-wrap items-center gap-2.5">
+        {/* ─── SECTION 1: SEARCH & FILTER BAR (Search Above Filters) ─────────────────────── */}
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs relative z-40 flex flex-col gap-3.5">
+          
+          {/* Top Row: Search (Above Filters) + Date Range + Platform */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+            
+            {/* Search Dealer Name or Code */}
+            <div className="relative flex-1 min-w-[240px] max-w-[440px]">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search dealer name or code..."
+                value={searchName}
+                onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
+                className={`w-full pl-10 pr-8 py-2 text-[13px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
+                  searchName
+                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/30 ring-2 ring-[#3B82F6]/10'
+                    : 'border-[#D0D5DD] text-slate-800 bg-white hover:border-slate-400 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/10'
+                }`}
+              />
+              {searchName && (
+                <button 
+                  type="button"
+                  onClick={() => setSearchName('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            {/* Right: Date Range Selector & Platform */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              
+              {/* Platform Selector */}
+              <div className="relative min-w-[130px]">
+                <select
+                  value={selectedPlatform}
+                  onChange={(e) => { setSelectedPlatform(e.target.value); setCurrentPage(1); }}
+                  className={`w-full appearance-none h-[38px] pl-3.5 pr-8 text-[12.5px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
+                    selectedPlatform !== 'All Platforms'
+                      ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
+                      : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400'
+                  }`}
+                >
+                  {platformOptions.map(p => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+              </div>
+
+              {/* Date Range Button */}
+              <div className="relative" ref={calendarRef}>
+                <button
+                  type="button"
+                  onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+                  className={`flex items-center gap-2.5 h-[38px] px-3.5 text-[13px] font-semibold rounded-xl border transition-all cursor-pointer bg-white ${
+                    range?.from || datePreset !== 'Select Period'
+                      ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs ring-2 ring-[#3B82F6]/10'
+                      : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                  }`}
+                >
+                  <Calendar className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                  <span>
+                    {range?.from ? (
+                      range.to ? (
+                        `${format(range.from, 'dd MMM yyyy')} - ${format(range.to, 'dd MMM yyyy')}`
+                      ) : (
+                        format(range.from, 'dd MMM yyyy')
+                      )
+                    ) : (
+                      datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
+                    )}
+                  </span>
+                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isCalendarOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
+                </button>
+
+                {/* Calendar Dropdown Popover */}
+                {isCalendarOpen && (
+                  <div className="absolute top-full right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col min-w-[340px]">
+                    <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
+                      <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
+                      <button 
+                        type="button"
+                        onClick={() => setIsCalendarOpen(false)}
+                        className="text-slate-400 hover:text-slate-600 p-1 rounded cursor-pointer"
+                      >
+                        <X size={15} />
+                      </button>
+                    </div>
+
+                    {/* Quick Presets */}
+                    <div className="flex flex-wrap gap-1.5 mb-3.5">
+                      {['Jun\' 2026', 'Last 30 Days', 'Last 7 Days', 'All Time'].map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => handleSelectDatePreset(preset)}
+                          className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+                            datePreset === preset && !range
+                              ? 'bg-[#3B82F6] text-white shadow-xs'
+                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          }`}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+
+                    <DayPicker
+                      mode="range"
+                      selected={range}
+                      onSelect={(newRange) => {
+                        setRange(newRange);
+                        setDatePreset('Custom Range');
+                        setCurrentPage(1);
+                      }}
+                      numberOfMonths={1}
+                      pagedNavigation
+                      className="text-[13px]"
+                      components={{
+                        Chevron: (props) => {
+                          const Icon = props.orientation === 'left' 
+                            ? ChevronLeft 
+                            : props.orientation === 'right' 
+                              ? ChevronRight 
+                              : ChevronDown;
+                          return <Icon className={props.className} />;
+                        }
+                      }}
+                    />
+                    
+                    <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E8F0] shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRange(undefined);
+                          setDatePreset('Select Period');
+                          setIsCalendarOpen(false);
+                          setCurrentPage(1);
+                        }}
+                        className="px-3.5 py-1.5 text-[12px] font-semibold text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
+                      >
+                        Reset
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setIsCalendarOpen(false)}
+                        className="px-4 py-1.5 bg-[#3B82F6] text-white text-[12px] font-bold rounded-lg hover:bg-[#2563EB] cursor-pointer transition-colors shadow-sm"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Bottom Row: Filter Sequence (Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             
             {/* 1. Business Vertical */}
             {renderFilterDropdown('Business Vertical', stagedVertical, verticalOptions, 'vertical', setStagedVertical)}
@@ -1224,159 +1385,8 @@ export function ReportsView() {
               </button>
             </div>
 
-            {/* Vertical Divider | matching Image 1 */}
-            <div className="h-6 w-[1.5px] bg-[#D0D5DD] shrink-0 mx-1 hidden sm:block" />
-
-            {/* Date Range Selector */}
-            <div className="relative shrink-0" ref={calendarRef}>
-              <button
-                type="button"
-                onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                className={`flex items-center gap-2.5 h-[38px] px-3.5 text-[13px] font-semibold rounded-lg border transition-all cursor-pointer bg-white ${
-                  range?.from || datePreset !== 'Select Period'
-                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
-                    : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50'
-                }`}
-              >
-                <Calendar className="w-4 h-4 text-[#3B82F6] shrink-0" />
-                <span className="truncate max-w-[170px]">
-                  {range?.from ? (
-                    range.to ? (
-                      `${format(range.from, 'dd MMM')} - ${format(range.to, 'dd MMM yyyy')}`
-                    ) : (
-                      format(range.from, 'dd MMM yyyy')
-                    )
-                  ) : (
-                    datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
-                  )}
-                </span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isCalendarOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
-              </button>
-
-              {/* Calendar Dropdown Popover */}
-              {isCalendarOpen && (
-                <div className="absolute top-full right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col min-w-[340px]">
-                  <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
-                    <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
-                    <button 
-                      type="button"
-                      onClick={() => setIsCalendarOpen(false)}
-                      className="text-slate-400 hover:text-slate-600 p-1 rounded cursor-pointer"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
-
-                  {/* Quick Presets */}
-                  <div className="flex flex-wrap gap-1.5 mb-3.5">
-                    {['Jun\' 2026', 'Last 30 Days', 'Last 7 Days', 'All Time'].map((preset) => (
-                      <button
-                        key={preset}
-                        type="button"
-                        onClick={() => handleSelectDatePreset(preset)}
-                        className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
-                          datePreset === preset && !range
-                            ? 'bg-[#3B82F6] text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        {preset}
-                      </button>
-                    ))}
-                  </div>
-
-                  <DayPicker
-                    mode="range"
-                    selected={range}
-                    onSelect={(newRange) => {
-                      setRange(newRange);
-                      setDatePreset('Custom Range');
-                      setCurrentPage(1);
-                    }}
-                    numberOfMonths={1}
-                    pagedNavigation
-                    className="text-[13px]"
-                    components={{
-                      Chevron: (props) => {
-                        const Icon = props.orientation === 'left' 
-                          ? ChevronLeft 
-                          : props.orientation === 'right' 
-                            ? ChevronRight 
-                            : ChevronDown;
-                        return <Icon className={props.className} />;
-                      }
-                    }}
-                  />
-                  
-                  <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E8F0] shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRange(undefined);
-                        setDatePreset('Select Period');
-                        setIsCalendarOpen(false);
-                        setCurrentPage(1);
-                      }}
-                      className="px-3.5 py-1.5 text-[12px] font-semibold text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
-                    >
-                      Reset
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsCalendarOpen(false)}
-                      className="px-4 py-1.5 bg-[#3B82F6] text-white text-[12px] font-bold rounded-lg hover:bg-[#2563EB] cursor-pointer transition-colors shadow-sm"
-                    >
-                      Apply
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Platform Selector */}
-            <div className="relative min-w-[125px] shrink-0">
-              <select
-                value={selectedPlatform}
-                onChange={(e) => { setSelectedPlatform(e.target.value); setCurrentPage(1); }}
-                className={`w-full appearance-none h-[38px] pl-3 pr-7 text-[12.5px] font-semibold rounded-lg border bg-white outline-none cursor-pointer transition-all ${
-                  selectedPlatform !== 'All Platforms'
-                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
-                    : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400'
-                }`}
-              >
-                {platformOptions.map(p => (
-                  <option key={p} value={p}>{p}</option>
-                ))}
-              </select>
-              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-            </div>
-
-            {/* Search Dealer Name or Code */}
-            <div className="relative min-w-[170px] max-w-[220px] flex-1 shrink-0">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search dealer..."
-                value={searchName}
-                onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
-                className={`w-full h-[38px] pl-8 pr-7 text-[12.5px] font-medium rounded-lg border outline-none transition-all placeholder-slate-400 ${
-                  searchName
-                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/30'
-                    : 'border-[#D0D5DD] text-slate-800 bg-white hover:border-slate-400 focus:border-[#3B82F6]'
-                }`}
-              />
-              {searchName && (
-                <button 
-                  type="button"
-                  onClick={() => setSearchName('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
-                >
-                  <X size={13} />
-                </button>
-              )}
-            </div>
-
           </div>
+
         </div>
 
         {/* ─── SECTION 2: CLEAN, SPACIOUS & UNDERSTANDABLE KPI SECTION ───────── */}

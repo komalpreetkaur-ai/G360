@@ -19,7 +19,6 @@ import {
   Building2,
   MapPin,
   Globe,
-  Hash,
   RotateCcw,
   SlidersHorizontal,
   X,
@@ -625,13 +624,10 @@ export function ReportsView() {
   // 4. State
   const [selectedState, setSelectedState] = useState<string>('All States');
 
-  // 5. Dealer Code
-  const [searchCode, setSearchCode] = useState<string>('');
-
-  // 6. Dealer Name
+  // 5. Dealer Name / Search
   const [searchName, setSearchName] = useState<string>('');
 
-  // 7. Platform (Facebook, Instagram, etc.)
+  // 6. Platform (Facebook, Instagram, etc.)
   const [selectedPlatform, setSelectedPlatform] = useState<string>('All Platforms');
 
   // Pagination state
@@ -666,7 +662,6 @@ export function ReportsView() {
     selectedOutlet !== 'All Outlets' || 
     selectedRegion !== 'All Regions' || 
     selectedState !== 'All States' || 
-    searchCode || 
     searchName || 
     selectedPlatform !== 'All Platforms'
   );
@@ -678,7 +673,6 @@ export function ReportsView() {
     setSelectedOutlet('All Outlets');
     setSelectedRegion('All Regions');
     setSelectedState('All States');
-    setSearchCode('');
     setSearchName('');
     setSelectedPlatform('All Platforms');
     setCurrentPage(1);
@@ -710,31 +704,33 @@ export function ReportsView() {
   // Filter Data Logic
   const filteredData = useMemo(() => {
     return mockReportData.filter(row => {
-      // 1. Dealer Name Filter (Matches dealerName or dealerOutlet)
-      if (searchName && !row.dealerName.toLowerCase().includes(searchName.toLowerCase()) && !row.dealerOutlet.toLowerCase().includes(searchName.toLowerCase())) {
-        return false;
+      // 1. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
+      if (searchName) {
+        const query = searchName.toLowerCase();
+        const matchesName = row.dealerName.toLowerCase().includes(query);
+        const matchesOutlet = row.dealerOutlet.toLowerCase().includes(query);
+        const matchesCode = row.dealerCode.toLowerCase().includes(query);
+        if (!matchesName && !matchesOutlet && !matchesCode) {
+          return false;
+        }
       }
-      // 2. Dealer Code Filter
-      if (searchCode && !row.dealerCode.includes(searchCode)) {
-        return false;
-      }
-      // 3. Outlet Name Filter
+      // 2. Outlet Name Filter
       if (selectedOutlet !== 'All Outlets' && row.dealerOutlet !== selectedOutlet) {
         return false;
       }
-      // 4. Region Filter
+      // 3. Region Filter
       if (selectedRegion !== 'All Regions' && row.region !== selectedRegion) {
         return false;
       }
-      // 5. State Filter
+      // 4. State Filter
       if (selectedState !== 'All States' && row.state !== selectedState) {
         return false;
       }
-      // 6. Platform Filter
+      // 5. Platform Filter
       if (selectedPlatform !== 'All Platforms' && row.platform !== selectedPlatform) {
         return false;
       }
-      // 7. Date Range Filter
+      // 6. Date Range Filter
       if (range && range.from) {
         const periodDate = parsePeriod(row.period);
         const periodTime = periodDate.getTime();
@@ -755,7 +751,7 @@ export function ReportsView() {
       }
       return true;
     });
-  }, [searchName, searchCode, selectedOutlet, selectedRegion, selectedState, selectedPlatform, range]);
+  }, [searchName, selectedOutlet, selectedRegion, selectedState, selectedPlatform, range]);
 
   // Aggregate Dashboard KPIs (7 required metrics with previous month comparison)
   const kpiStats = useMemo(() => {
@@ -1071,11 +1067,11 @@ export function ReportsView() {
             {/* Top Toolbar: Search Filters + Date Range + Reset */}
             <div className="flex flex-wrap items-center justify-between gap-3.5 pb-4 border-b border-slate-100">
               
-              {/* Left: Search by Dealer Name and Dealer Code */}
-              <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
+              {/* Left: Search by Dealer Name */}
+              <div className="flex items-center gap-3 flex-1 min-w-[260px]">
                 
                 {/* Search Dealer Name */}
-                <div className="relative flex-1 min-w-[200px] max-w-[340px]">
+                <div className="relative flex-1 min-w-[200px] max-w-[360px]">
                   <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
                     type="text"
@@ -1091,30 +1087,6 @@ export function ReportsView() {
                   {searchName && (
                     <button 
                       onClick={() => setSearchName('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </div>
-
-                {/* Search Dealer Code */}
-                <div className="relative w-[180px]">
-                  <Hash className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="text"
-                    placeholder="Dealer code..."
-                    value={searchCode}
-                    onChange={(e) => { setSearchCode(e.target.value); setCurrentPage(1); }}
-                    className={`w-full pl-9 pr-8 py-2.5 text-[13px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
-                      searchCode
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/30 ring-2 ring-[#1867FF]/10'
-                        : 'border-[#E2E8F0] text-slate-800 bg-white hover:border-slate-300 focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/10'
-                    }`}
-                  />
-                  {searchCode && (
-                    <button 
-                      onClick={() => setSearchCode('')}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
                     >
                       <X size={14} />

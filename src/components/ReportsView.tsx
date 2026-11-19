@@ -37,6 +37,8 @@ export interface ReportRow {
   dealerOutlet: string;
   dealerName: string;
   dealerCode: string;
+  vertical?: string;
+  dealerGroup?: string;
   zone: 'North' | 'South' | 'East' | 'West';
   region: string;
   state: string;
@@ -82,6 +84,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'RDB Suzuki - Naraina',
     dealerName: 'RDB Suzuki',
     dealerCode: '97109',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'RDB Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -125,6 +129,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Rohan Suzuki - Connaught Place',
     dealerName: 'Rohan Suzuki',
     dealerCode: '97129',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'Rohan Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -168,6 +174,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Sagar Suzuki - Okhla',
     dealerName: 'Sagar Suzuki',
     dealerCode: '97130',
+    vertical: 'Four Wheelers',
+    dealerGroup: 'Sagar Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -211,6 +219,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'GI Suzuki - Lajpat Nagar',
     dealerName: 'GI Suzuki',
     dealerCode: '97701',
+    vertical: 'Four Wheelers',
+    dealerGroup: 'GI Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -254,6 +264,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Dwarka Suzuki - Sector 10',
     dealerName: 'Dwarka Suzuki',
     dealerCode: '97201',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'Dwarka Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -297,6 +309,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Dwarka Suzuki - Sector 21',
     dealerName: 'Dwarka Suzuki',
     dealerCode: '97209',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'Dwarka Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -340,6 +354,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'RDB Suzuki - Mayapuri',
     dealerName: 'RDB Suzuki',
     dealerCode: '97204',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'RDB Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -383,6 +399,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Rohini Suzuki - Sector 7',
     dealerName: 'Rohini Suzuki',
     dealerCode: '97123',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'Rohini Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -426,6 +444,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Dharam Suzuki - Preet Vihar',
     dealerName: 'Dharam Suzuki',
     dealerCode: '97120',
+    vertical: 'Two Wheelers',
+    dealerGroup: 'Dharam Suzuki',
     zone: 'North',
     region: 'Delhi',
     state: 'Delhi NCR',
@@ -469,6 +489,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Apex Suzuki - Indiranagar',
     dealerName: 'Apex Suzuki',
     dealerCode: '97305',
+    vertical: 'Premium Motorcycles',
+    dealerGroup: 'Apex Suzuki',
     zone: 'South',
     region: 'Bangalore',
     state: 'Karnataka',
@@ -512,6 +534,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'Zenith Suzuki - Park Street',
     dealerName: 'Zenith Suzuki',
     dealerCode: '97402',
+    vertical: 'Four Wheelers',
+    dealerGroup: 'Zenith Suzuki',
     zone: 'East',
     region: 'Kolkata',
     state: 'West Bengal',
@@ -555,6 +579,8 @@ const mockReportData: ReportRow[] = [
     dealerOutlet: 'West End Suzuki - Bandra',
     dealerName: 'West End Suzuki',
     dealerCode: '97509',
+    vertical: 'Four Wheelers',
+    dealerGroup: 'West End Suzuki',
     zone: 'West',
     region: 'Mumbai',
     state: 'Maharashtra',
@@ -615,20 +641,28 @@ export function ReportsView() {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const calendarRef = useRef<HTMLDivElement>(null);
 
-  // 2. Outlet Name
-  const [selectedOutlet, setSelectedOutlet] = useState<string>('All Outlets');
+  // Staged filter states (matching the 5 dropdowns in Image 1 sequence)
+  const [stagedVertical, setStagedVertical] = useState<string>('All');
+  const [stagedZone, setStagedZone] = useState<string>('All');
+  const [stagedRegion, setStagedRegion] = useState<string>('All');
+  const [stagedDealerGroup, setStagedDealerGroup] = useState<string>('All');
+  const [stagedDealer, setStagedDealer] = useState<string>('All');
 
-  // 3. Region
-  const [selectedRegion, setSelectedRegion] = useState<string>('All Regions');
+  // Applied filter states (committed when user clicks "Apply")
+  const [appliedFilters, setAppliedFilters] = useState({
+    vertical: 'All',
+    zone: 'All',
+    region: 'All',
+    dealerGroup: 'All',
+    dealer: 'All',
+  });
 
-  // 4. State
-  const [selectedState, setSelectedState] = useState<string>('All States');
+  // Open dropdown tracker
+  const [openDropdown, setOpenDropdown] = useState<'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | null>(null);
 
-  // 5. Dealer Name / Search
-  const [searchName, setSearchName] = useState<string>('');
-
-  // 6. Platform (Facebook, Instagram, etc.)
+  // Platform and Search state
   const [selectedPlatform, setSelectedPlatform] = useState<string>('All Platforms');
+  const [searchName, setSearchName] = useState<string>('');
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -646,35 +680,64 @@ export function ReportsView() {
   }, []);
 
   // Filter Option Lists
-  const outletOptions = useMemo(() => {
-    const list = Array.from(new Set(mockReportData.map(r => r.dealerOutlet))).sort();
-    return ['All Outlets', ...list];
+  const verticalOptions = ['All', 'Two Wheelers', 'Four Wheelers', 'Premium Motorcycles'];
+  const zoneOptions = ['All', 'North', 'South', 'East', 'West'];
+  const regionOptions = ['All', 'Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
+  const dealerGroupOptions = useMemo(() => {
+    const list = Array.from(new Set(mockReportData.map(r => r.dealerGroup || r.dealerName))).sort();
+    return ['All', ...list];
   }, []);
-
-  const regionOptions = ['All Regions', 'Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
-  const stateOptions = ['All States', 'Delhi NCR', 'Karnataka', 'West Bengal', 'Maharashtra'];
+  const dealerOptions = useMemo(() => {
+    const list = Array.from(new Set(mockReportData.map(r => r.dealerOutlet))).sort();
+    return ['All', ...list];
+  }, []);
   const platformOptions = ['All Platforms', 'Facebook', 'Instagram'];
 
   // Check if any filter is active
   const hasActiveFilters = Boolean(
     range?.from || 
     datePreset !== 'Select Period' ||
-    selectedOutlet !== 'All Outlets' || 
-    selectedRegion !== 'All Regions' || 
-    selectedState !== 'All States' || 
-    searchName || 
-    selectedPlatform !== 'All Platforms'
+    appliedFilters.vertical !== 'All' || 
+    appliedFilters.zone !== 'All' || 
+    appliedFilters.region !== 'All' || 
+    appliedFilters.dealerGroup !== 'All' || 
+    appliedFilters.dealer !== 'All' || 
+    selectedPlatform !== 'All Platforms' ||
+    searchName
   );
 
+  // Apply filters handler
+  const handleApplyFilters = () => {
+    setAppliedFilters({
+      vertical: stagedVertical,
+      zone: stagedZone,
+      region: stagedRegion,
+      dealerGroup: stagedDealerGroup,
+      dealer: stagedDealer,
+    });
+    setOpenDropdown(null);
+    setCurrentPage(1);
+  };
+
   // Clear all filters handler
-  const handleClearAllFilters = () => {
+  const handleClearFilters = () => {
+    setStagedVertical('All');
+    setStagedZone('All');
+    setStagedRegion('All');
+    setStagedDealerGroup('All');
+    setStagedDealer('All');
+    setAppliedFilters({
+      vertical: 'All',
+      zone: 'All',
+      region: 'All',
+      dealerGroup: 'All',
+      dealer: 'All',
+    });
+    setSelectedPlatform('All Platforms');
+    setSearchName('');
     setRange(undefined);
     setDatePreset('Select Period');
-    setSelectedOutlet('All Outlets');
-    setSelectedRegion('All Regions');
-    setSelectedState('All States');
-    setSearchName('');
-    setSelectedPlatform('All Platforms');
+    setOpenDropdown(null);
     setCurrentPage(1);
   };
 
@@ -704,7 +767,31 @@ export function ReportsView() {
   // Filter Data Logic
   const filteredData = useMemo(() => {
     return mockReportData.filter(row => {
-      // 1. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
+      // 1. Business Vertical
+      if (appliedFilters.vertical !== 'All' && row.vertical !== appliedFilters.vertical) {
+        return false;
+      }
+      // 2. Zones
+      if (appliedFilters.zone !== 'All' && row.zone !== appliedFilters.zone) {
+        return false;
+      }
+      // 3. Regions
+      if (appliedFilters.region !== 'All' && row.region !== appliedFilters.region) {
+        return false;
+      }
+      // 4. Dealer Group
+      if (appliedFilters.dealerGroup !== 'All' && (row.dealerGroup || row.dealerName) !== appliedFilters.dealerGroup) {
+        return false;
+      }
+      // 5. Dealer
+      if (appliedFilters.dealer !== 'All' && row.dealerOutlet !== appliedFilters.dealer) {
+        return false;
+      }
+      // 6. Platform Filter
+      if (selectedPlatform !== 'All Platforms' && row.platform !== selectedPlatform) {
+        return false;
+      }
+      // 7. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
       if (searchName) {
         const query = searchName.toLowerCase();
         const matchesName = row.dealerName.toLowerCase().includes(query);
@@ -714,23 +801,7 @@ export function ReportsView() {
           return false;
         }
       }
-      // 2. Outlet Name Filter
-      if (selectedOutlet !== 'All Outlets' && row.dealerOutlet !== selectedOutlet) {
-        return false;
-      }
-      // 3. Region Filter
-      if (selectedRegion !== 'All Regions' && row.region !== selectedRegion) {
-        return false;
-      }
-      // 4. State Filter
-      if (selectedState !== 'All States' && row.state !== selectedState) {
-        return false;
-      }
-      // 5. Platform Filter
-      if (selectedPlatform !== 'All Platforms' && row.platform !== selectedPlatform) {
-        return false;
-      }
-      // 6. Date Range Filter
+      // 8. Date Range Filter
       if (range && range.from) {
         const periodDate = parsePeriod(row.period);
         const periodTime = periodDate.getTime();
@@ -751,7 +822,63 @@ export function ReportsView() {
       }
       return true;
     });
-  }, [searchName, selectedOutlet, selectedRegion, selectedState, selectedPlatform, range]);
+  }, [appliedFilters, selectedPlatform, searchName, range]);
+
+  // Dropdown render helper matching Image 1
+  const renderFilterDropdown = (
+    label: string, 
+    value: string, 
+    options: string[], 
+    type: 'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer',
+    setValue: (val: string) => void
+  ) => {
+    const isOpen = openDropdown === type;
+    const isSelected = value !== 'All';
+    return (
+      <div className="relative min-w-[130px] flex-1 max-w-[170px]">
+        <button
+          type="button"
+          onClick={() => setOpenDropdown(isOpen ? null : type)}
+          className={`flex items-center justify-between w-full h-[38px] px-3.5 rounded-lg border bg-white text-[13px] font-medium transition-all cursor-pointer select-none ${
+            isOpen 
+              ? 'border-[#3B82F6] ring-2 ring-[#3B82F6]/10 text-slate-900 shadow-xs' 
+              : isSelected 
+                ? 'border-[#3B82F6] text-[#2563EB] font-semibold bg-blue-50/20 shadow-2xs' 
+                : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50/50'
+          }`}
+        >
+          <span className="truncate">{isSelected ? value : label}</span>
+          <ChevronDown size={14} className={`text-slate-400 transition-transform duration-200 shrink-0 ml-1.5 ${isOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
+        </button>
+
+        {isOpen && (
+          <>
+            <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
+            <div className="absolute top-full left-0 mt-1.5 min-w-[180px] w-full bg-white border border-[#E2E8F0] shadow-xl rounded-xl max-h-[240px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
+              {options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => {
+                    setValue(option);
+                    setOpenDropdown(null);
+                  }}
+                  className={`flex items-center justify-between w-full px-3.5 py-2 text-left text-[12.5px] font-semibold transition-all cursor-pointer ${
+                    option === value 
+                      ? 'bg-blue-50 text-[#1867FF]' 
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  <span className="truncate">{option === 'All' ? `All ${label}` : option}</span>
+                  {option === value && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  };
 
   // Aggregate Dashboard KPIs (7 required metrics with previous month comparison)
   const kpiStats = useMemo(() => {
@@ -1060,265 +1187,193 @@ export function ReportsView() {
       {/* Main Body */}
       <div className="flex-1 overflow-y-auto p-8 flex flex-col gap-6 custom-scrollbar">
         
-        {/* ─── SECTION 1: CLEAN & SPACIOUS FILTERS CARD ─────────────────────── */}
+        {/* ─── SECTION 1: FILTER BAR (Sequence: Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear | Date Range) ─── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs relative z-40">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2.5">
             
-            {/* Top Toolbar: Search Filters + Date Range + Reset */}
-            <div className="flex flex-wrap items-center justify-between gap-3.5 pb-4 border-b border-slate-100">
-              
-              {/* Left: Search by Dealer Name */}
-              <div className="flex items-center gap-3 flex-1 min-w-[260px]">
-                
-                {/* Search Dealer Name */}
-                <div className="relative flex-1 min-w-[200px] max-w-[360px]">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="text"
-                    placeholder="Search dealer name..."
-                    value={searchName}
-                    onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
-                    className={`w-full pl-10 pr-8 py-2.5 text-[13px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
-                      searchName
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/30 ring-2 ring-[#1867FF]/10'
-                        : 'border-[#E2E8F0] text-slate-800 bg-white hover:border-slate-300 focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/10'
-                    }`}
-                  />
-                  {searchName && (
-                    <button 
-                      onClick={() => setSearchName('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </div>
+            {/* 1. Business Vertical */}
+            {renderFilterDropdown('Business Vertical', stagedVertical, verticalOptions, 'vertical', setStagedVertical)}
+            
+            {/* 2. Zones */}
+            {renderFilterDropdown('Zones', stagedZone, zoneOptions, 'zone', setStagedZone)}
+            
+            {/* 3. Regions */}
+            {renderFilterDropdown('Regions', stagedRegion, regionOptions, 'region', setStagedRegion)}
+            
+            {/* 4. Dealer Group */}
+            {renderFilterDropdown('Dealer Group', stagedDealerGroup, dealerGroupOptions, 'dealerGroup', setStagedDealerGroup)}
+            
+            {/* 5. Dealer */}
+            {renderFilterDropdown('Dealer', stagedDealer, dealerOptions, 'dealer', setStagedDealer)}
 
-              </div>
-
-              {/* Right: Date Range Selector & Action Buttons */}
-              <div className="flex items-center gap-3 shrink-0">
-                
-                {/* Date Range Button */}
-                <div className="relative" ref={calendarRef}>
-                  <button
-                    type="button"
-                    onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                    className={`flex items-center gap-2.5 px-4 py-2.5 text-[13px] font-semibold rounded-xl border transition-all cursor-pointer bg-white ${
-                      range?.from || datePreset !== 'Select Period'
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/40 shadow-xs ring-2 ring-[#1867FF]/10'
-                        : 'border-[#E2E8F0] text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                    }`}
-                  >
-                    <Calendar className="w-4 h-4 text-[#1867FF] shrink-0" />
-                    <span>
-                      {range?.from ? (
-                        range.to ? (
-                          `${format(range.from, 'dd MMM yyyy')} - ${format(range.to, 'dd MMM yyyy')}`
-                        ) : (
-                          format(range.from, 'dd MMM yyyy')
-                        )
-                      ) : (
-                        datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
-                      )}
-                    </span>
-                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isCalendarOpen ? 'rotate-180 text-[#1867FF]' : ''}`} />
-                  </button>
-
-                  {/* Calendar Dropdown Popover */}
-                  {isCalendarOpen && (
-                    <div className="absolute top-full right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col min-w-[340px]">
-                      <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
-                        <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
-                        <button 
-                          onClick={() => setIsCalendarOpen(false)}
-                          className="text-slate-400 hover:text-slate-600 p-1 rounded cursor-pointer"
-                        >
-                          <X size={15} />
-                        </button>
-                      </div>
-
-                      {/* Quick Presets */}
-                      <div className="flex flex-wrap gap-1.5 mb-3.5">
-                        {['Jun\' 2026', 'Last 30 Days', 'Last 7 Days', 'All Time'].map((preset) => (
-                          <button
-                            key={preset}
-                            type="button"
-                            onClick={() => handleSelectDatePreset(preset)}
-                            className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
-                              datePreset === preset && !range
-                                ? 'bg-[#1867FF] text-white shadow-xs'
-                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                            }`}
-                          >
-                            {preset}
-                          </button>
-                        ))}
-                      </div>
-
-                      <DayPicker
-                        mode="range"
-                        selected={range}
-                        onSelect={(newRange) => {
-                          setRange(newRange);
-                          setDatePreset('Custom Range');
-                          setCurrentPage(1);
-                        }}
-                        numberOfMonths={1}
-                        pagedNavigation
-                        className="text-[13px]"
-                        components={{
-                          Chevron: (props) => {
-                            const Icon = props.orientation === 'left' 
-                              ? ChevronLeft 
-                              : props.orientation === 'right' 
-                                ? ChevronRight 
-                                : ChevronDown;
-                            return <Icon className={props.className} />;
-                          }
-                        }}
-                      />
-                      
-                      <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E8F0] shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setRange(undefined);
-                            setDatePreset('Select Period');
-                            setIsCalendarOpen(false);
-                            setCurrentPage(1);
-                          }}
-                          className="px-3.5 py-1.5 text-[12px] font-semibold text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
-                        >
-                          Reset
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setIsCalendarOpen(false)}
-                          className="px-4 py-1.5 bg-[#1867FF] text-white text-[12px] font-bold rounded-lg hover:bg-[#0E57E8] cursor-pointer transition-colors shadow-sm"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Reset Filters CTA */}
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={handleClearAllFilters}
-                    className="flex items-center gap-1.5 px-3 py-2 text-[12.5px] font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer border border-rose-200"
-                    title="Clear all active filters"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reset</span>
-                  </button>
-                )}
-
-              </div>
+            {/* Action Buttons: Apply & Clear (Blue buttons matching Image 1) */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleApplyFilters}
+                className="h-[38px] px-5 bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.98] text-white text-[13px] font-bold rounded-lg shadow-sm transition-all cursor-pointer"
+              >
+                Apply
+              </button>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="h-[38px] px-5 bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.98] text-white text-[13px] font-bold rounded-lg shadow-sm transition-all cursor-pointer"
+              >
+                Clear
+              </button>
             </div>
 
-            {/* Bottom Row: Categorical Filter Dropdowns with Room to Breathe */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-0.5">
-              
-              {/* Filter 1: Outlet Name */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Building2 size={13} className="text-[#1867FF]" />
-                  <span>Outlet Name</span>
-                </span>
-                <div className="relative">
-                  <select
-                    value={selectedOutlet}
-                    onChange={(e) => { setSelectedOutlet(e.target.value); setCurrentPage(1); }}
-                    className={`w-full appearance-none pl-3.5 pr-8 py-2.5 text-[13px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
-                      selectedOutlet !== 'All Outlets'
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/40 shadow-xs'
-                        : 'border-[#E2E8F0] text-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {outletOptions.map(o => (
-                      <option key={o} value={o}>{o}</option>
-                    ))}
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
+            {/* Vertical Divider | matching Image 1 */}
+            <div className="h-6 w-[1.5px] bg-[#D0D5DD] shrink-0 mx-1 hidden sm:block" />
 
-              {/* Filter 2: Region */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <MapPin size={13} className="text-[#1867FF]" />
-                  <span>Region</span>
+            {/* Date Range Selector */}
+            <div className="relative shrink-0" ref={calendarRef}>
+              <button
+                type="button"
+                onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+                className={`flex items-center gap-2.5 h-[38px] px-3.5 text-[13px] font-semibold rounded-lg border transition-all cursor-pointer bg-white ${
+                  range?.from || datePreset !== 'Select Period'
+                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
+                    : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                }`}
+              >
+                <Calendar className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                <span className="truncate max-w-[170px]">
+                  {range?.from ? (
+                    range.to ? (
+                      `${format(range.from, 'dd MMM')} - ${format(range.to, 'dd MMM yyyy')}`
+                    ) : (
+                      format(range.from, 'dd MMM yyyy')
+                    )
+                  ) : (
+                    datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
+                  )}
                 </span>
-                <div className="relative">
-                  <select
-                    value={selectedRegion}
-                    onChange={(e) => { setSelectedRegion(e.target.value); setCurrentPage(1); }}
-                    className={`w-full appearance-none pl-3.5 pr-8 py-2.5 text-[13px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
-                      selectedRegion !== 'All Regions'
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/40 shadow-xs'
-                        : 'border-[#E2E8F0] text-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {regionOptions.map(r => (
-                      <option key={r} value={r}>{r}</option>
-                    ))}
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
+                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isCalendarOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
+              </button>
 
-              {/* Filter 3: State */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Globe size={13} className="text-[#1867FF]" />
-                  <span>State</span>
-                </span>
-                <div className="relative">
-                  <select
-                    value={selectedState}
-                    onChange={(e) => { setSelectedState(e.target.value); setCurrentPage(1); }}
-                    className={`w-full appearance-none pl-3.5 pr-8 py-2.5 text-[13px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
-                      selectedState !== 'All States'
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/40 shadow-xs'
-                        : 'border-[#E2E8F0] text-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {stateOptions.map(s => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
+              {/* Calendar Dropdown Popover */}
+              {isCalendarOpen && (
+                <div className="absolute top-full right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col min-w-[340px]">
+                  <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
+                    <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
+                    <button 
+                      type="button"
+                      onClick={() => setIsCalendarOpen(false)}
+                      className="text-slate-400 hover:text-slate-600 p-1 rounded cursor-pointer"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
 
-              {/* Filter 4: Platform */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                  <Share2 size={13} className="text-[#1867FF]" />
-                  <span>Platform</span>
-                </span>
-                <div className="relative">
-                  <select
-                    value={selectedPlatform}
-                    onChange={(e) => { setSelectedPlatform(e.target.value); setCurrentPage(1); }}
-                    className={`w-full appearance-none pl-3.5 pr-8 py-2.5 text-[13px] font-semibold rounded-xl border bg-white outline-none cursor-pointer transition-all ${
-                      selectedPlatform !== 'All Platforms'
-                        ? 'border-[#1867FF] text-[#1867FF] bg-blue-50/40 shadow-xs'
-                        : 'border-[#E2E8F0] text-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {platformOptions.map(p => (
-                      <option key={p} value={p}>{p}</option>
+                  {/* Quick Presets */}
+                  <div className="flex flex-wrap gap-1.5 mb-3.5">
+                    {['Jun\' 2026', 'Last 30 Days', 'Last 7 Days', 'All Time'].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => handleSelectDatePreset(preset)}
+                        className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+                          datePreset === preset && !range
+                            ? 'bg-[#3B82F6] text-white shadow-xs'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        }`}
+                      >
+                        {preset}
+                      </button>
                     ))}
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
+                  </div>
 
+                  <DayPicker
+                    mode="range"
+                    selected={range}
+                    onSelect={(newRange) => {
+                      setRange(newRange);
+                      setDatePreset('Custom Range');
+                      setCurrentPage(1);
+                    }}
+                    numberOfMonths={1}
+                    pagedNavigation
+                    className="text-[13px]"
+                    components={{
+                      Chevron: (props) => {
+                        const Icon = props.orientation === 'left' 
+                          ? ChevronLeft 
+                          : props.orientation === 'right' 
+                            ? ChevronRight 
+                            : ChevronDown;
+                        return <Icon className={props.className} />;
+                      }
+                    }}
+                  />
+                  
+                  <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E8F0] shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRange(undefined);
+                        setDatePreset('Select Period');
+                        setIsCalendarOpen(false);
+                        setCurrentPage(1);
+                      }}
+                      className="px-3.5 py-1.5 text-[12px] font-semibold text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
+                    >
+                      Reset
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsCalendarOpen(false)}
+                      className="px-4 py-1.5 bg-[#3B82F6] text-white text-[12px] font-bold rounded-lg hover:bg-[#2563EB] cursor-pointer transition-colors shadow-sm"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Platform Selector */}
+            <div className="relative min-w-[125px] shrink-0">
+              <select
+                value={selectedPlatform}
+                onChange={(e) => { setSelectedPlatform(e.target.value); setCurrentPage(1); }}
+                className={`w-full appearance-none h-[38px] pl-3 pr-7 text-[12.5px] font-semibold rounded-lg border bg-white outline-none cursor-pointer transition-all ${
+                  selectedPlatform !== 'All Platforms'
+                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs'
+                    : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400'
+                }`}
+              >
+                {platformOptions.map(p => (
+                  <option key={p} value={p}>{p}</option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+            </div>
+
+            {/* Search Dealer Name or Code */}
+            <div className="relative min-w-[170px] max-w-[220px] flex-1 shrink-0">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search dealer..."
+                value={searchName}
+                onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
+                className={`w-full h-[38px] pl-8 pr-7 text-[12.5px] font-medium rounded-lg border outline-none transition-all placeholder-slate-400 ${
+                  searchName
+                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/30'
+                    : 'border-[#D0D5DD] text-slate-800 bg-white hover:border-slate-400 focus:border-[#3B82F6]'
+                }`}
+              />
+              {searchName && (
+                <button 
+                  type="button"
+                  onClick={() => setSearchName('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
+                >
+                  <X size={13} />
+                </button>
+              )}
             </div>
 
           </div>

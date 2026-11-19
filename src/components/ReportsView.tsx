@@ -641,12 +641,13 @@ export function ReportsView() {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const calendarRef = useRef<HTMLDivElement>(null);
 
-  // Staged filter states (matching the 5 dropdowns in Image 1 sequence)
+  // Staged filter states (matching the dropdowns in filter sequence)
   const [stagedVertical, setStagedVertical] = useState<string>('All');
   const [stagedZone, setStagedZone] = useState<string>('All');
   const [stagedRegion, setStagedRegion] = useState<string>('All');
   const [stagedDealerGroup, setStagedDealerGroup] = useState<string>('All');
   const [stagedDealer, setStagedDealer] = useState<string>('All');
+  const [stagedPlatform, setStagedPlatform] = useState<string>('All');
 
   // Applied filter states (committed when user clicks "Apply")
   const [appliedFilters, setAppliedFilters] = useState({
@@ -655,10 +656,11 @@ export function ReportsView() {
     region: 'All',
     dealerGroup: 'All',
     dealer: 'All',
+    platform: 'All',
   });
 
   // Open dropdown tracker
-  const [openDropdown, setOpenDropdown] = useState<'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform' | null>(null);
 
   // Search state
   const [searchName, setSearchName] = useState<string>('');
@@ -690,6 +692,7 @@ export function ReportsView() {
     const list = Array.from(new Set(mockReportData.map(r => r.dealerOutlet))).sort();
     return ['All', ...list];
   }, []);
+  const platformOptions = ['All', 'Facebook', 'Instagram'];
 
   // Check if any filter is active
   const hasActiveFilters = Boolean(
@@ -700,6 +703,7 @@ export function ReportsView() {
     appliedFilters.region !== 'All' || 
     appliedFilters.dealerGroup !== 'All' || 
     appliedFilters.dealer !== 'All' || 
+    appliedFilters.platform !== 'All' || 
     searchName
   );
 
@@ -711,6 +715,7 @@ export function ReportsView() {
       region: stagedRegion,
       dealerGroup: stagedDealerGroup,
       dealer: stagedDealer,
+      platform: stagedPlatform,
     });
     setOpenDropdown(null);
     setCurrentPage(1);
@@ -723,12 +728,14 @@ export function ReportsView() {
     setStagedRegion('All');
     setStagedDealerGroup('All');
     setStagedDealer('All');
+    setStagedPlatform('All');
     setAppliedFilters({
       vertical: 'All',
       zone: 'All',
       region: 'All',
       dealerGroup: 'All',
       dealer: 'All',
+      platform: 'All',
     });
     setSearchName('');
     setRange(undefined);
@@ -783,7 +790,11 @@ export function ReportsView() {
       if (appliedFilters.dealer !== 'All' && row.dealerOutlet !== appliedFilters.dealer) {
         return false;
       }
-      // 6. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
+      // 6. Platform Filter
+      if (appliedFilters.platform !== 'All' && row.platform !== appliedFilters.platform) {
+        return false;
+      }
+      // 7. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
       if (searchName) {
         const query = searchName.toLowerCase();
         const matchesName = row.dealerName.toLowerCase().includes(query);
@@ -821,13 +832,13 @@ export function ReportsView() {
     label: string, 
     value: string, 
     options: string[], 
-    type: 'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer',
+    type: 'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform',
     setValue: (val: string) => void
   ) => {
     const isOpen = openDropdown === type;
     const isSelected = value !== 'All';
     return (
-      <div className="relative min-w-[130px] flex-1 max-w-[170px]">
+      <div className="relative min-w-[125px] flex-1 max-w-[170px]">
         <button
           type="button"
           onClick={() => setOpenDropdown(isOpen ? null : type)}
@@ -846,7 +857,7 @@ export function ReportsView() {
         {isOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-            <div className="absolute top-full left-0 mt-1.5 min-w-[180px] w-full bg-white border border-[#E2E8F0] shadow-xl rounded-xl max-h-[240px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
+            <div className="absolute top-full left-0 mt-1.5 min-w-[170px] w-full bg-white border border-[#E2E8F0] shadow-xl rounded-xl max-h-[240px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
               {options.map((option) => (
                 <button
                   key={option}
@@ -861,7 +872,11 @@ export function ReportsView() {
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
-                  <span className="truncate">{option === 'All' ? `All ${label}` : option}</span>
+                  <span className="truncate flex items-center gap-2">
+                    {option === 'Facebook' && <span className="w-2 h-2 rounded-full bg-[#1877F2]" />}
+                    {option === 'Instagram' && <span className="w-2 h-2 rounded-full bg-[#E4405F]" />}
+                    {option === 'All' ? (label === 'Platform' ? 'All Platforms' : `All ${label}`) : option}
+                  </span>
                   {option === value && <Check size={13} className="text-[#1867FF] shrink-0" />}
                 </button>
               ))}
@@ -1323,7 +1338,7 @@ export function ReportsView() {
 
           </div>
 
-          {/* Bottom Row: Filter Sequence (Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
+          {/* Bottom Row: Filter Sequence (Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Platform -> Apply -> Clear) */}
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             
             {/* 1. Business Vertical */}
@@ -1340,6 +1355,9 @@ export function ReportsView() {
             
             {/* 5. Dealer */}
             {renderFilterDropdown('Dealer', stagedDealer, dealerOptions, 'dealer', setStagedDealer)}
+
+            {/* 6. Platform */}
+            {renderFilterDropdown('Platform', stagedPlatform, platformOptions, 'platform', setStagedPlatform)}
 
             {/* Action Buttons: Apply & Clear (Blue buttons matching Image 1) */}
             <div className="flex items-center gap-2 shrink-0">

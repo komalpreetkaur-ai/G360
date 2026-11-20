@@ -26,6 +26,8 @@ export const mockPosts: Post[] = [
     status: 'Draft',
     publishedCount: 0,
     totalCount: 1,
+    reach: '11.4K',
+    er: '2.9%',
     isClone: false,
     outlets: [
       {
@@ -56,6 +58,8 @@ export const mockPosts: Post[] = [
     status: 'Draft',
     publishedCount: 0,
     totalCount: 10,
+    reach: '15.1K',
+    er: '3.6%',
     isClone: true,
     outlets: [
       {
@@ -360,6 +364,8 @@ export const mockPosts: Post[] = [
     status: 'Pending',
     publishedCount: 0,
     totalCount: 1,
+    reach: '19.2K',
+    er: '3.8%',
     outlets: [
       {
         id: 'o2',
@@ -446,6 +452,8 @@ export const mockPosts: Post[] = [
     status: 'Pending',
     publishedCount: 0,
     totalCount: 1,
+    reach: '16.4K',
+    er: '3.5%',
     outlets: [
       {
         id: 'o8',
@@ -494,6 +502,8 @@ export const mockPosts: Post[] = [
     status: 'Pending',
     publishedCount: 0,
     totalCount: 4,
+    reach: '21.0K',
+    er: '4.0%',
     outlets: [
       {
         id: 'o-editor-1',
@@ -557,6 +567,8 @@ export const mockPosts: Post[] = [
     rejectionReason: 'The text copy is missing the pricing details and active promo codes for the summer launch.',
     publishedCount: 0,
     totalCount: 1,
+    reach: '14.2K',
+    er: '2.8%',
     outlets: [
       {
         id: 'o-editor-2',

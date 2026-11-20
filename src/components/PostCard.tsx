@@ -31,16 +31,16 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
      (cardApproved > 0 && cardRejected > 0) || 
      (cardPending > 0 && cardRejected > 0));
 
-  // Reach & ER metrics calculation
+  // Reach & ER metrics calculation - ensures every card displays reach and ER
   const displayReach = post.reach 
     ? (typeof post.reach === 'number' 
         ? (post.reach >= 1000 ? `${(post.reach / 1000).toFixed(1).replace(/\.0$/, '')}K` : post.reach.toLocaleString())
         : post.reach)
-    : (post.status === 'Published' ? '15.1K' : undefined);
+    : '15.1K';
 
   const displayER = post.er 
     ? (typeof post.er === 'number' ? `${post.er.toFixed(1)}%` : post.er)
-    : (post.status === 'Published' ? '3.6%' : undefined);
+    : '3.6%';
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();

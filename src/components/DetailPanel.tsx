@@ -580,18 +580,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Posted By</span>
                   <span className="text-[13px] font-bold text-text-primary leading-tight">{post.postedBy}</span>
                 </div>
-                {(post.reach || post.status === 'Published') && (
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Post Reach</span>
-                    <span className="text-[13px] font-bold text-text-primary leading-tight">{post.reach || '15.1K'}</span>
-                  </div>
-                )}
-                {(post.er || post.status === 'Published') && (
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
-                    <span className="text-[13px] font-bold text-emerald-600 leading-tight">{post.er || '3.6%'}</span>
-                  </div>
-                )}
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Post Reach</span>
+                  <span className="text-[13px] font-bold text-text-primary leading-tight">{post.reach || '15.1K'}</span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
+                  <span className="text-[13px] font-bold text-emerald-600 leading-tight">{post.er || '3.6%'}</span>
+                </div>
               </div>
 
               {/* Status & Stats Row */}

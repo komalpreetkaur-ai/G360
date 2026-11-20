@@ -47,6 +47,30 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [outletToDelete, setOutletToDelete] = useState<{ id: string; name: string } | null>(null);
   const [selectedOutlets, setSelectedOutlets] = useState<string[]>([]);
   const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
+  const [expandedOutletId, setExpandedOutletId] = useState<string | null>(null);
+
+  const toggleOutletMetrics = (id: string) => {
+    setExpandedOutletId(prev => prev === id ? null : id);
+  };
+
+  const getOutletMetrics = (outlet: any) => {
+    const hash = (outlet.code || outlet.name || '0').split('').reduce((acc: number, char: string) => acc + char.charCodeAt(0), 0);
+    const reachDefault = `${(12 + (hash % 80) / 10).toFixed(1)}K`;
+    const erDefault = `${(3.0 + (hash % 200) / 100).toFixed(2)}%`;
+    const keepDefault = 25 + (hash % 30);
+    const niceDefault = 350 + (hash % 200);
+    const commentDefault = 20 + (hash % 25);
+    const shareDefault = 30 + (hash % 35);
+
+    return {
+      reach: outlet.reach || (outlet.status === 'Published' ? '15.1K' : reachDefault),
+      engagementRate: outlet.engagementRate || outlet.er || (outlet.status === 'Published' ? '3.65%' : erDefault),
+      keep: outlet.keep !== undefined ? outlet.keep : (outlet.status === 'Published' ? 39 : keepDefault),
+      nice: outlet.nice !== undefined ? outlet.nice : (outlet.status === 'Published' ? 433 : niceDefault),
+      comment: outlet.comment !== undefined ? outlet.comment : (outlet.status === 'Published' ? 30 : commentDefault),
+      share: outlet.share !== undefined ? outlet.share : (outlet.status === 'Published' ? 48 : shareDefault),
+    };
+  };
 
   useEffect(() => {
     setImageError(false);
@@ -60,6 +84,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     setOutletToDelete(null);
     setSelectedOutlets([]);
     setIsBulkDeleteModalOpen(false);
+    setExpandedOutletId(null);
   }, [post?.id, post?.image]);
 
   const handleDeleteOutlet = (outletId: string) => {
@@ -139,6 +164,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     onUpdatePost?.(updatedPost);
     setSelectedOutlets([]);
     setIsBulkDeleteModalOpen(false);
+    setExpandedOutletId(null);
   };
 
   const handleBulkApproveOutlets = () => {
@@ -844,7 +870,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 {/* Outlet Horizontal Scrolling Table */}
                 <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[11.5px] border-collapse select-none">
+                    <table className="w-full text-left text-[11.5px] border-collapse select-none whitespace-nowrap">
                       <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
                           {!isFullyPublished && (
@@ -866,65 +892,143 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-2.5 py-2.5">City</th>
                           <th className="px-2.5 py-2.5">Status</th>
                           <th className="px-2.5 py-2.5 text-right">Platform</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-l border-border-default/80">reach</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold text-emerald-700">Engagement rate</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">keep</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">nice</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">comment</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-r border-border-default/80">share</th>
+                          <th className="px-2 py-2.5 text-center w-14">Card</th>
                           <th className="px-2.5 py-2.5 text-center w-10">Actions</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white">
-                        {filteredOutlets.map((outlet) => (
-                          <tr 
-                            key={outlet.id}
-                            className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
-                          >
-                            {!isFullyPublished && (
-                              <td className="w-10 px-2.5 py-2.5 text-center align-middle">
-                                {outlet.status === 'Published' ? (
-                                  <input 
-                                    type="checkbox" 
-                                    disabled={true}
-                                    checked={false}
-                                    className="w-4 h-4 rounded border-slate-200 text-slate-300 bg-slate-50 cursor-not-allowed opacity-40 accent-slate-300" 
-                                    title="Approved outlets cannot be selected"
-                                  />
-                                ) : (
-                                  <input 
-                                    type="checkbox" 
-                                    checked={selectedOutlets.includes(outlet.id)} 
-                                    onChange={() => handleToggleOutlet(outlet.id)}
-                                    className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
-                                  />
-                                )}
-                              </td>
-                            )}
-                            <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
-                            <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
-                            <td className="px-2.5 py-2.5 text-text-secondary font-mono font-medium">{outlet.code}</td>
-                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.zone}</td>
-                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.region}</td>
-                            <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.city}</td>
-                            <td className="px-2.5 py-2.5">
-                              {getStatusBadge(outlet.status)}
-                            </td>
-                            <td className="px-2.5 py-2.5 text-right">
-                              <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
-                            </td>
-                            <td className="px-2.5 py-2.5 text-center">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setOutletToDelete({ id: outlet.id, name: outlet.name });
-                                }}
-                                className="p-1 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
-                                title="Delete outlet"
+                        {filteredOutlets.map((outlet) => {
+                          const metrics = getOutletMetrics(outlet);
+                          const isExpanded = expandedOutletId === outlet.id;
+                          return (
+                            <React.Fragment key={outlet.id}>
+                              <tr 
+                                className={`group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary cursor-pointer ${isExpanded ? 'bg-slate-50/80' : ''}`}
+                                onClick={() => toggleOutletMetrics(outlet.id)}
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                                {!isFullyPublished && (
+                                  <td className="w-10 px-2.5 py-2.5 text-center align-middle" onClick={(e) => e.stopPropagation()}>
+                                    {outlet.status === 'Published' ? (
+                                      <input 
+                                        type="checkbox" 
+                                        disabled={true}
+                                        checked={false}
+                                        className="w-4 h-4 rounded border-slate-200 text-slate-300 bg-slate-50 cursor-not-allowed opacity-40 accent-slate-300" 
+                                        title="Approved outlets cannot be selected"
+                                      />
+                                    ) : (
+                                      <input 
+                                        type="checkbox" 
+                                        checked={selectedOutlets.includes(outlet.id)} 
+                                        onChange={() => handleToggleOutlet(outlet.id)}
+                                        className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer accent-primary" 
+                                      />
+                                    )}
+                                  </td>
+                                )}
+                                <td className="px-2.5 py-2.5 text-text-primary font-bold">{outlet.name}</td>
+                                <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
+                                <td className="px-2.5 py-2.5 text-text-secondary font-mono font-medium">{outlet.code}</td>
+                                <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.zone}</td>
+                                <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.region}</td>
+                                <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.city}</td>
+                                <td className="px-2.5 py-2.5">
+                                  {getStatusBadge(outlet.status)}
+                                </td>
+                                <td className="px-2.5 py-2.5 text-right">
+                                  <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
+                                </td>
+                                <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-l border-border-default/60">{metrics.reach}</td>
+                                <td className="px-3 py-2.5 text-center font-bold text-emerald-600 bg-slate-50/40">{metrics.engagementRate}</td>
+                                <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.keep}</td>
+                                <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.nice}</td>
+                                <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.comment}</td>
+                                <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-r border-border-default/60">{metrics.share}</td>
+                                <td className="px-2 py-2.5 text-center" onClick={(e) => e.stopPropagation()}>
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleOutletMetrics(outlet.id)}
+                                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all border cursor-pointer ${
+                                      isExpanded 
+                                        ? 'bg-[#191b1f] text-white border-[#191b1f] shadow-xs' 
+                                        : 'bg-white text-text-secondary border-border-default hover:bg-slate-100 hover:text-primary'
+                                    }`}
+                                    title="View 6-parameters dark metrics card"
+                                  >
+                                    {isExpanded ? 'Hide' : 'Card'}
+                                  </button>
+                                </td>
+                                <td className="px-2.5 py-2.5 text-center" onClick={(e) => e.stopPropagation()}>
+                                  <button
+                                    type="button"
+                                    onClick={() => setOutletToDelete({ id: outlet.id, name: outlet.name })}
+                                    className="p-1 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
+                                    title="Delete outlet"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </td>
+                              </tr>
+                              {isExpanded && (
+                                <tr className="bg-[#0f1113]/5 border-b border-border-default">
+                                  <td colSpan={isFullyPublished ? 16 : 17} className="p-4 py-3 bg-slate-100/60">
+                                    <div className="max-w-2xl mx-auto rounded-[16px] bg-[#191b1f] border border-[#2e3337] overflow-hidden shadow-xl select-none">
+                                      <div className="px-4 py-2.5 border-b border-[#2e3337]/80 flex items-center justify-between text-[11px] text-[#878b92]">
+                                        <div className="flex items-center gap-2">
+                                          <span className="font-bold text-white text-[12px]">{outlet.name}</span>
+                                          <span className="font-mono text-[#878b92] text-[10.5px]">#{outlet.code}</span>
+                                          <span className="text-slate-500">•</span>
+                                          <span className="text-slate-300 text-[11px]">{outlet.city}, {outlet.region}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{outlet.platform}</span>
+                                          <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-white/10 text-white">{outlet.status}</span>
+                                        </div>
+                                      </div>
+                                      <div className="grid grid-cols-3 divide-x divide-[#2e3337] border-b border-[#2e3337]">
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">reach</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.reach}</span>
+                                        </div>
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">Engagement rate</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.engagementRate}</span>
+                                        </div>
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">keep</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.keep}</span>
+                                        </div>
+                                      </div>
+                                      <div className="grid grid-cols-3 divide-x divide-[#2e3337]">
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">nice</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.nice}</span>
+                                        </div>
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">comment</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.comment}</span>
+                                        </div>
+                                        <div className="p-4 py-3 flex flex-col gap-1.5">
+                                          <span className="text-[12px] text-[#878b92] font-medium leading-none">share</span>
+                                          <span className="text-[22px] font-bold text-[#eceef0] leading-tight tracking-tight">{metrics.share}</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                              )}
+                            </React.Fragment>
+                          );
+                        })}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={isFullyPublished ? 9 : 10} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={isFullyPublished ? 16 : 17} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

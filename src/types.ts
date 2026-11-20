@@ -12,6 +12,13 @@ export interface OutletDetail {
   city: string;
   status: PostStatus;
   platform: Platform;
+  reach?: string | number;
+  engagementRate?: string | number;
+  er?: string | number;
+  keep?: number | string;
+  nice?: number | string;
+  comment?: number | string;
+  share?: number | string;
 }
 
 export interface Post {

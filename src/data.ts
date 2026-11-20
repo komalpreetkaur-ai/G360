@@ -102,7 +102,13 @@ export const mockPosts: Post[] = [
         region: 'FLORIDA',
         city: 'MIAMI',
         status: 'Published',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '15.1K',
+        engagementRate: '3.65%',
+        keep: 39,
+        nice: 433,
+        comment: 30,
+        share: 48
       },
       {
         id: 'new-o2',
@@ -113,7 +119,13 @@ export const mockPosts: Post[] = [
         region: 'PENNSYLVANIA',
         city: 'ALLENTOWN',
         status: 'Published',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '18.4K',
+        engagementRate: '4.12%',
+        keep: 52,
+        nice: 512,
+        comment: 44,
+        share: 61
       },
       {
         id: 'new-o3',
@@ -124,7 +136,13 @@ export const mockPosts: Post[] = [
         region: 'MICHIGAN',
         city: 'LINCOLN PARK',
         status: 'Published',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '12.8K',
+        engagementRate: '3.20%',
+        keep: 28,
+        nice: 340,
+        comment: 22,
+        share: 36
       },
       {
         id: 'new-o4',
@@ -135,7 +153,13 @@ export const mockPosts: Post[] = [
         region: 'ARIZONA',
         city: 'MESA',
         status: 'Published',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '16.5K',
+        engagementRate: '3.90%',
+        keep: 44,
+        nice: 468,
+        comment: 35,
+        share: 55
       },
       {
         id: 'new-o5',
@@ -146,7 +170,13 @@ export const mockPosts: Post[] = [
         region: 'NORTH CAROLINA',
         city: 'BALLANTYNE',
         status: 'Published',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '14.2K',
+        engagementRate: '3.50%',
+        keep: 36,
+        nice: 395,
+        comment: 27,
+        share: 42
       },
       {
         id: 'new-o6',
@@ -157,7 +187,13 @@ export const mockPosts: Post[] = [
         region: 'NEVADA',
         city: 'MIDTOWN',
         status: 'Pending',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '10.5K',
+        engagementRate: '2.80%',
+        keep: 18,
+        nice: 210,
+        comment: 14,
+        share: 19
       },
       {
         id: 'new-o7',
@@ -168,7 +204,13 @@ export const mockPosts: Post[] = [
         region: 'NEW YORK',
         city: 'NEW YORK',
         status: 'Pending',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '11.2K',
+        engagementRate: '2.95%',
+        keep: 22,
+        nice: 245,
+        comment: 18,
+        share: 26
       },
       {
         id: 'new-o8',
@@ -179,7 +221,13 @@ export const mockPosts: Post[] = [
         region: 'CALIFORNIA',
         city: 'SAN FRANCISCO',
         status: 'Rejected',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '8.4K',
+        engagementRate: '2.10%',
+        keep: 12,
+        nice: 140,
+        comment: 9,
+        share: 14
       },
       {
         id: 'new-o9',
@@ -190,7 +238,13 @@ export const mockPosts: Post[] = [
         region: 'TEXAS',
         city: 'DALLAS',
         status: 'Rejected',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '9.1K',
+        engagementRate: '2.30%',
+        keep: 15,
+        nice: 165,
+        comment: 11,
+        share: 18
       },
       {
         id: 'new-o10',
@@ -201,7 +255,13 @@ export const mockPosts: Post[] = [
         region: 'OREGON',
         city: 'PORTLAND',
         status: 'Rejected',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '7.8K',
+        engagementRate: '1.95%',
+        keep: 10,
+        nice: 125,
+        comment: 8,
+        share: 12
       }
     ]
   },
@@ -376,7 +436,13 @@ export const mockPosts: Post[] = [
         region: 'CALIFORNIA',
         city: 'LOS ANGELES',
         status: 'Pending',
-        platform: 'instagram'
+        platform: 'instagram',
+        reach: '19.2K',
+        engagementRate: '3.80%',
+        keep: 42,
+        nice: 450,
+        comment: 32,
+        share: 46
       }
     ]
   },

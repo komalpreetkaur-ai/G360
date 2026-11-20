@@ -189,6 +189,8 @@ export default function App() {
       isClone: true, // Mark it as duplicate/clone
       status: 'Draft',
       publishedCount: 0,
+      reach: undefined,
+      er: undefined,
       date: new Date().toLocaleString('en-US', { 
         month: '2-digit', 
         day: '2-digit', 

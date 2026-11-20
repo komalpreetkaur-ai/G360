@@ -86,6 +86,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 5,
     totalCount: 10,
+    reach: '15.1K',
+    er: '3.6%',
     outlets: [
       {
         id: 'new-o1',
@@ -221,6 +223,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 5,
     totalCount: 10,
+    reach: '24.8K',
+    er: '4.2%',
     outlets: [
       {
         id: 'o1',
@@ -385,6 +389,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 1,
     totalCount: 1,
+    reach: '18.3K',
+    er: '3.1%',
     outlets: []
   },
   {
@@ -402,6 +408,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 5,
     totalCount: 5,
+    reach: '32.5K',
+    er: '5.4%',
     outlets: []
   },
   {
@@ -419,6 +427,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 1,
     totalCount: 1,
+    reach: '41.2K',
+    er: '6.8%',
     outlets: []
   },
   {
@@ -465,6 +475,8 @@ export const mockPosts: Post[] = [
     status: 'Published',
     publishedCount: 1,
     totalCount: 1,
+    reach: '12.0K',
+    er: '2.4%',
     outlets: []
   },
   {

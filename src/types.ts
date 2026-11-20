@@ -31,6 +31,8 @@ export interface Post {
   publishedCount: number;
   totalCount: number;
   outlets: OutletDetail[];
+  reach?: string | number;
+  er?: string | number;
   isClone?: boolean; // Flag to indicate if this is an unedited duplicate
   rejectionReason?: string; // Reason why the post was rejected
 }

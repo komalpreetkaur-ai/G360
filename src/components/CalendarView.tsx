@@ -994,6 +994,13 @@ export function CalendarView({
                                   </p>
                                 )}
 
+                                {(post.reach || post.status === 'Published') && (
+                                  <div className="flex items-center justify-between text-[9.5px] pt-1.5 border-t border-[#E8E8E8]/70 select-none">
+                                    <span className="font-bold text-[#1D1D1D]">{post.reach || '15.1K'} <span className="font-normal text-[#9E9E9E]">reach</span></span>
+                                    <span className="font-bold text-emerald-600">{post.er || '3.6%'} <span className="font-normal text-[#9E9E9E]">ER</span></span>
+                                  </div>
+                                )}
+
                                 <div className="flex flex-col gap-0.5 border-t border-[#E8E8E8] pt-2 mt-0.5 text-[9.5px] text-[#9E9E9E] font-bold uppercase tracking-wider leading-none">
                                   <div className="flex items-center gap-1 select-none">
                                     <i className="ti ti-user text-[10px] text-[#9E9E9E]" />
@@ -1117,6 +1124,17 @@ export function CalendarView({
                                   <p className="text-xs text-slate-600 line-clamp-2 font-normal mt-0.5">
                                     {post.caption}
                                   </p>
+                                )}
+
+                                {(post.reach || post.status === 'Published') && (
+                                  <div className="flex items-center gap-4 mt-1.5 text-[11px] select-none">
+                                    <span className="flex items-center gap-1 font-bold text-slate-800">
+                                      {post.reach || '15.1K'} <span className="font-normal text-slate-400">reach</span>
+                                    </span>
+                                    <span className="flex items-center gap-1 font-bold text-emerald-600">
+                                      {post.er || '3.6%'} <span className="font-normal text-slate-400">ER</span>
+                                    </span>
+                                  </div>
                                 )}
 
                                 <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-500 font-medium">

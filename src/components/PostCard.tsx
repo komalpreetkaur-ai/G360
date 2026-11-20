@@ -96,7 +96,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
   return (
     <div 
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[380px] ${cardBorderClass}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[435px] ${cardBorderClass}`}
       onClick={onClick}
       tabIndex={0}
       role="button"
@@ -267,6 +267,20 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
             <span>{post.category}</span>
           </div>
         </div>
+
+        {/* METRICS ROW OUTSIDE IMAGE / ON CARD - Matches reference */}
+        {(displayReach || displayER) && (
+          <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-border-default/60 select-none">
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Post Reach</span>
+              <span className="text-[13.5px] font-bold text-text-primary leading-tight">{displayReach || '15.1K'}</span>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
+              <span className="text-[13.5px] font-bold text-emerald-600 leading-tight">{displayER || '3.6%'}</span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* FOOTER ZONE */}

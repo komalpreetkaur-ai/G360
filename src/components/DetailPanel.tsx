@@ -885,9 +885,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-2.5 py-2.5">City</th>
                           <th className="px-2.5 py-2.5">Status</th>
                           <th className="px-2.5 py-2.5 text-right">Platform</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-l border-border-default/80">reach</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold text-emerald-700">Engagement rate</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">keep</th>
+                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-l border-border-default/80">keep</th>
                           <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">nice</th>
                           <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">comment</th>
                           <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-r border-border-default/80">share</th>
@@ -934,9 +932,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               <td className="px-2.5 py-2.5 text-right">
                                 <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
                               </td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-l border-border-default/60">{metrics.reach}</td>
-                              <td className="px-3 py-2.5 text-center font-bold text-emerald-600 bg-slate-50/40">{metrics.engagementRate}</td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.keep}</td>
+                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-l border-border-default/60">{metrics.keep}</td>
                               <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.nice}</td>
                               <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.comment}</td>
                               <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-r border-border-default/60">{metrics.share}</td>
@@ -955,7 +951,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                         })}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={isFullyPublished ? 15 : 16} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={isFullyPublished ? 13 : 14} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

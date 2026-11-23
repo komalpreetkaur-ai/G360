@@ -885,10 +885,10 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-2.5 py-2.5">City</th>
                           <th className="px-2.5 py-2.5">Status</th>
                           <th className="px-2.5 py-2.5 text-right">Platform</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-l border-border-default/80">keep</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">nice</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold">comment</th>
-                          <th className="px-3 py-2.5 text-center bg-slate-50 font-bold border-r border-border-default/80">share</th>
+                          <th className="px-2.5 py-2.5">Keep</th>
+                          <th className="px-2.5 py-2.5">Nice</th>
+                          <th className="px-2.5 py-2.5">Comment</th>
+                          <th className="px-2.5 py-2.5">Share</th>
                           <th className="px-2.5 py-2.5 text-center w-10">Actions</th>
                         </tr>
                       </thead>
@@ -932,10 +932,10 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               <td className="px-2.5 py-2.5 text-right">
                                 <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
                               </td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-l border-border-default/60">{metrics.keep}</td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.nice}</td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40">{metrics.comment}</td>
-                              <td className="px-3 py-2.5 text-center font-bold text-text-primary bg-slate-50/40 border-r border-border-default/60">{metrics.share}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.keep}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.nice}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.comment}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.share}</td>
                               <td className="px-2.5 py-2.5 text-center">
                                 <button
                                   type="button"

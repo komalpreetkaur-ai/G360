@@ -998,7 +998,331 @@ export function GeoBizKeywordTracker() {
       </div>
 
       {/* ==================================================================== */}
-      {/* 3. COMPETITOR RATING VS SHARE OF VOICE (Matching Image 1)            */}
+      {/* 3. SORT BY KEYWORDS CHIPS (Matching Image 2)                         */}
+      {/* ==================================================================== */}
+      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-4">
+        <div className="flex items-center justify-between">
+          <div className="text-[13px] font-bold text-text-secondary flex items-center gap-2">
+            <span>Sort by Keywords :</span>
+            <span className="text-[11.5px] font-normal text-text-tertiary">
+              Click a keyword to view ranked outlets using that keyword in Pincode {currentPincodeObj.pincode}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowAllKeywords(!showAllKeywords)}
+            className="text-[12px] font-bold text-[#10b981] hover:text-[#059669] flex items-center gap-1 cursor-pointer"
+          >
+            <span>{showAllKeywords ? 'See Less' : `See All (${currentPincodeObj.keywords.length})`}</span>
+            {showAllKeywords ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+
+        {/* Array of Green Rounded Pill Buttons with Checkmark (Matching Image 2) */}
+        <div className="flex flex-wrap gap-2 items-center">
+          {displayedKeywords.map((kw, idx) => {
+            const isSelected = selectedKeyword.toLowerCase() === kw.toLowerCase();
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => {
+                  setSelectedKeyword(kw);
+                  triggerToast(`Filtered outlets using keyword: "${kw}"`);
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981] shadow-2xs scale-102 ring-2 ring-[#10b981]/20'
+                    : 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] hover:bg-[#d1fae5]'
+                }`}
+              >
+                <Check className={`w-3.5 h-3.5 ${isSelected ? 'text-[#059669] stroke-[3]' : 'text-[#10b981]'}`} />
+                <span>{kw}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ==================================================================== */}
+      {/* 4. COMPETITORS RANKING ANALYSIS & GOOGLE VIEW (Matching Image 2)     */}
+      {/* ==================================================================== */}
+      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
+            <p className="text-[12px] text-text-secondary mt-0.5">
+              Showing outlets in Pincode <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">"{selectedKeyword}"</span>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* View Switcher: Table View vs Google Search View */}
+            <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
+                  viewMode === 'table' ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                Ranking Table
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('google')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
+                  viewMode === 'google' ? 'bg-white text-[#1a73e8] shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <span className="w-3.5 h-3.5 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[9px] font-bold">G</span>
+                <span>Google View</span>
+              </button>
+            </div>
+
+            {/* Sort By Pills matching Image 2 */}
+            <div className="flex items-center gap-1 text-[12px] text-text-secondary">
+              <span className="font-bold mr-1">Sort By :</span>
+              {(['Top 5', 'Top 10', 'Top 15', 'Top 20'] as const).map((tier) => (
+                <button
+                  key={tier}
+                  type="button"
+                  onClick={() => setTopSort(tier)}
+                  className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                    topSort === tier 
+                      ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981]' 
+                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  {topSort === tier ? `✓ ${tier}` : tier}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ------------------------------------------------------------------ */}
+        {/* VIEW A: COMPETITORS RANKING TABLE (Exact Image 2 layout)           */}
+        {/* ------------------------------------------------------------------ */}
+        {viewMode === 'table' ? (
+          <div className="overflow-x-auto rounded-[16px] border border-border-default">
+            <table className="w-full text-left text-[12.5px] border-collapse select-none">
+              <thead className="bg-[#f8fafc] text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-border-default">
+                <tr>
+                  <th className="px-4 py-3.5 w-24">
+                    <div className="flex items-center gap-1.5">
+                      <span>Rank</span>
+                      <Info className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+                  <th className="px-4 py-3.5">
+                    <div className="flex items-center gap-1.5">
+                      <span>Competitor</span>
+                      <Info className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+                  <th className="px-4 py-3.5 text-center w-28">
+                    <div className="flex items-center justify-center gap-1.5">
+                      <span>Distance</span>
+                      <Info className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+                  <th className="px-4 py-3.5 w-64">
+                    <div className="flex items-center gap-1.5">
+                      <span>Share of Voice</span>
+                      <Info className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-border-default">
+                {keywordFilteredOutlets.map((outlet) => (
+                  <tr key={outlet.id} className="hover:bg-slate-50/70 transition-colors">
+                    {/* Rank with pink/red background pill matching Image 2 */}
+                    <td className="px-4 py-3.5 align-middle">
+                      <span className="px-2.5 py-1 rounded text-[11.5px] font-black text-[#e11d48] bg-[#fff1f2] border border-rose-200 inline-block font-mono">
+                        {outlet.rank.toFixed(2)}
+                      </span>
+                    </td>
+
+                    {/* Competitor details matching Image 2 */}
+                    <td className="px-4 py-3.5 align-middle">
+                      <div className="flex flex-col gap-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-black text-slate-900 text-[13.5px]">{outlet.name}</span>
+                          {outlet.isYou && (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase tracking-wider shadow-2xs">
+                              You
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-3 text-[11.5px] text-slate-500">
+                          <div className="flex items-center gap-1 font-bold text-slate-700">
+                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            <span>{outlet.rating.toFixed(1)}</span>
+                            <span className="text-slate-400 font-normal">({outlet.reviews} Reviews)</span>
+                          </div>
+                          <span>•</span>
+                          <span className="text-slate-600 font-medium">{outlet.category}</span>
+                          <span>•</span>
+                          <button
+                            type="button"
+                            onClick={() => setInspectedOutlet(outlet)}
+                            className="text-[#6366f1] hover:underline font-bold text-[11px] cursor-pointer"
+                          >
+                            View Details
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Distance matching Image 2 */}
+                    <td className="px-4 py-3.5 align-middle text-center font-bold text-slate-700 font-mono">
+                      {outlet.distance}
+                    </td>
+
+                    {/* Share of Voice matching Image 2 */}
+                    <td className="px-4 py-3.5 align-middle">
+                      <div className="flex items-center gap-3">
+                        <span 
+                          className="w-2 h-2 rounded-full shrink-0" 
+                          style={{ backgroundColor: outlet.color }} 
+                        />
+                        <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                          <div 
+                            className="h-full rounded-full transition-all duration-500" 
+                            style={{ 
+                              width: `${Math.min(outlet.shareOfVoice * 4, 100)}%`, 
+                              backgroundColor: outlet.color 
+                            }} 
+                          />
+                        </div>
+                        <span className="text-[12px] font-bold text-slate-700 font-mono min-w-[42px] text-right">
+                          {outlet.shareOfVoice.toFixed(1)}%
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          /* ------------------------------------------------------------------ */
+          /* VIEW B: GOOGLE LOCAL 3-PACK / SEARCH VIEW ("Data as shown in Google")*/
+          /* ------------------------------------------------------------------ */
+          <div className="flex flex-col gap-4">
+            <div className="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3 flex items-center justify-between text-[12px] text-slate-600">
+              <div className="flex items-center gap-2">
+                <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-bold">G</span>
+                <span>Google Maps & Search Local Results Preview for: <strong className="text-slate-900">"{selectedKeyword} in {currentPincodeObj.pincode}"</strong></span>
+              </div>
+              <span className="text-[11px] text-slate-400">About {keywordFilteredOutlets.length} local results</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {keywordFilteredOutlets.map((outlet, idx) => (
+                <div 
+                  key={outlet.id}
+                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative"
+                >
+                  {/* Google rank badge #1, #2, etc. */}
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Rank #{idx + 1} on Google
+                      </div>
+                      <h3 
+                        className="text-[15px] font-black text-[#1a0dab] hover:underline cursor-pointer leading-tight mt-0.5"
+                        onClick={() => setInspectedOutlet(outlet)}
+                      >
+                        {outlet.name}
+                      </h3>
+                    </div>
+
+                    {outlet.isYou && (
+                      <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase shrink-0">
+                        You
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Rating & Reviews */}
+                  <div className="flex items-center gap-1.5 text-[12px] text-slate-600">
+                    <span className="font-bold text-slate-900">{outlet.rating.toFixed(1)}</span>
+                    <div className="flex text-amber-500">
+                      {[...Array(5)].map((_, i) => (
+                        <Star 
+                          key={i} 
+                          className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} 
+                        />
+                      ))}
+                    </div>
+                    <span>({outlet.reviews})</span>
+                    <span>•</span>
+                    <span className="text-slate-500">{outlet.category}</span>
+                  </div>
+
+                  {/* Matched keyword snippet */}
+                  <div className="text-[11.5px] text-[#059669] bg-[#ecfdf5] p-2 rounded-lg border border-emerald-200/80 font-medium flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Keyword Match: <strong>"{selectedKeyword}"</strong></span>
+                  </div>
+
+                  {/* Address & Hours */}
+                  <div className="text-[11.5px] text-slate-600 flex flex-col gap-1">
+                    <div className="flex items-start gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                      <span className="line-clamp-2">{outlet.address}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-emerald-700 font-semibold ml-5">
+                      <span>{outlet.openStatus}</span>
+                      <span>•</span>
+                      <span className="text-slate-500">{outlet.distance} away</span>
+                    </div>
+                  </div>
+
+                  {/* Google Action Buttons */}
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <a
+                      href={outlet.websiteUrl || '#'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <Globe className="w-3 h-3 text-[#1a73e8]" />
+                      <span>Website</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => triggerToast(`Opening Google Maps directions to ${outlet.name}...`)}
+                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <Navigation className="w-3 h-3 text-[#1a73e8]" />
+                      <span>Directions</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => triggerToast(`Calling ${outlet.phone}...`)}
+                      className="py-1.5 px-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center cursor-pointer"
+                      title={outlet.phone}
+                    >
+                      <Phone className="w-3 h-3 text-[#1a73e8]" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ==================================================================== */}
+      {/* 5. COMPETITOR RATING VS SHARE OF VOICE (Matching Image 1)            */}
       {/* ==================================================================== */}
       <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1274,330 +1598,6 @@ export function GeoBizKeywordTracker() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* ==================================================================== */}
-      {/* 4. SORT BY KEYWORDS CHIPS (Matching Image 2)                         */}
-      {/* ==================================================================== */}
-      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <div className="text-[13px] font-bold text-text-secondary flex items-center gap-2">
-            <span>Sort by Keywords :</span>
-            <span className="text-[11.5px] font-normal text-text-tertiary">
-              Click a keyword to view ranked outlets using that keyword in Pincode {currentPincodeObj.pincode}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setShowAllKeywords(!showAllKeywords)}
-            className="text-[12px] font-bold text-[#10b981] hover:text-[#059669] flex items-center gap-1 cursor-pointer"
-          >
-            <span>{showAllKeywords ? 'See Less' : `See All (${currentPincodeObj.keywords.length})`}</span>
-            {showAllKeywords ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          </button>
-        </div>
-
-        {/* Array of Green Rounded Pill Buttons with Checkmark (Matching Image 2) */}
-        <div className="flex flex-wrap gap-2 items-center">
-          {displayedKeywords.map((kw, idx) => {
-            const isSelected = selectedKeyword.toLowerCase() === kw.toLowerCase();
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => {
-                  setSelectedKeyword(kw);
-                  triggerToast(`Filtered outlets using keyword: "${kw}"`);
-                }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981] shadow-2xs scale-102 ring-2 ring-[#10b981]/20'
-                    : 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] hover:bg-[#d1fae5]'
-                }`}
-              >
-                <Check className={`w-3.5 h-3.5 ${isSelected ? 'text-[#059669] stroke-[3]' : 'text-[#10b981]'}`} />
-                <span>{kw}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ==================================================================== */}
-      {/* 5. COMPETITORS RANKING ANALYSIS & GOOGLE VIEW (Matching Image 2)     */}
-      {/* ==================================================================== */}
-      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
-            <p className="text-[12px] text-text-secondary mt-0.5">
-              Showing outlets in Pincode <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">"{selectedKeyword}"</span>
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {/* View Switcher: Table View vs Google Search View */}
-            <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200">
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                  viewMode === 'table' ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Ranking Table
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('google')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                  viewMode === 'google' ? 'bg-white text-[#1a73e8] shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                <span className="w-3.5 h-3.5 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[9px] font-bold">G</span>
-                <span>Google View</span>
-              </button>
-            </div>
-
-            {/* Sort By Pills matching Image 2 */}
-            <div className="flex items-center gap-1 text-[12px] text-text-secondary">
-              <span className="font-bold mr-1">Sort By :</span>
-              {(['Top 5', 'Top 10', 'Top 15', 'Top 20'] as const).map((tier) => (
-                <button
-                  key={tier}
-                  type="button"
-                  onClick={() => setTopSort(tier)}
-                  className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
-                    topSort === tier 
-                      ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981]' 
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {topSort === tier ? `✓ ${tier}` : tier}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* ------------------------------------------------------------------ */}
-        {/* VIEW A: COMPETITORS RANKING TABLE (Exact Image 2 layout)           */}
-        {/* ------------------------------------------------------------------ */}
-        {viewMode === 'table' ? (
-          <div className="overflow-x-auto rounded-[16px] border border-border-default">
-            <table className="w-full text-left text-[12.5px] border-collapse select-none">
-              <thead className="bg-[#f8fafc] text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-border-default">
-                <tr>
-                  <th className="px-4 py-3.5 w-24">
-                    <div className="flex items-center gap-1.5">
-                      <span>Rank</span>
-                      <Info className="w-3 h-3 text-slate-400" />
-                    </div>
-                  </th>
-                  <th className="px-4 py-3.5">
-                    <div className="flex items-center gap-1.5">
-                      <span>Competitor</span>
-                      <Info className="w-3 h-3 text-slate-400" />
-                    </div>
-                  </th>
-                  <th className="px-4 py-3.5 text-center w-28">
-                    <div className="flex items-center justify-center gap-1.5">
-                      <span>Distance</span>
-                      <Info className="w-3 h-3 text-slate-400" />
-                    </div>
-                  </th>
-                  <th className="px-4 py-3.5 w-64">
-                    <div className="flex items-center gap-1.5">
-                      <span>Share of Voice</span>
-                      <Info className="w-3 h-3 text-slate-400" />
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-border-default">
-                {keywordFilteredOutlets.map((outlet) => (
-                  <tr key={outlet.id} className="hover:bg-slate-50/70 transition-colors">
-                    {/* Rank with pink/red background pill matching Image 2 */}
-                    <td className="px-4 py-3.5 align-middle">
-                      <span className="px-2.5 py-1 rounded text-[11.5px] font-black text-[#e11d48] bg-[#fff1f2] border border-rose-200 inline-block font-mono">
-                        {outlet.rank.toFixed(2)}
-                      </span>
-                    </td>
-
-                    {/* Competitor details matching Image 2 */}
-                    <td className="px-4 py-3.5 align-middle">
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-black text-slate-900 text-[13.5px]">{outlet.name}</span>
-                          {outlet.isYou && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase tracking-wider shadow-2xs">
-                              You
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-3 text-[11.5px] text-slate-500">
-                          <div className="flex items-center gap-1 font-bold text-slate-700">
-                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                            <span>{outlet.rating.toFixed(1)}</span>
-                            <span className="text-slate-400 font-normal">({outlet.reviews} Reviews)</span>
-                          </div>
-                          <span>•</span>
-                          <span className="text-slate-600 font-medium">{outlet.category}</span>
-                          <span>•</span>
-                          <button
-                            type="button"
-                            onClick={() => setInspectedOutlet(outlet)}
-                            className="text-[#6366f1] hover:underline font-bold text-[11px] cursor-pointer"
-                          >
-                            View Details
-                          </button>
-                        </div>
-                      </div>
-                    </td>
-
-                    {/* Distance matching Image 2 */}
-                    <td className="px-4 py-3.5 align-middle text-center font-bold text-slate-700 font-mono">
-                      {outlet.distance}
-                    </td>
-
-                    {/* Share of Voice matching Image 2 */}
-                    <td className="px-4 py-3.5 align-middle">
-                      <div className="flex items-center gap-3">
-                        <span 
-                          className="w-2 h-2 rounded-full shrink-0" 
-                          style={{ backgroundColor: outlet.color }} 
-                        />
-                        <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                          <div 
-                            className="h-full rounded-full transition-all duration-500" 
-                            style={{ 
-                              width: `${Math.min(outlet.shareOfVoice * 4, 100)}%`, 
-                              backgroundColor: outlet.color 
-                            }} 
-                          />
-                        </div>
-                        <span className="text-[12px] font-bold text-slate-700 font-mono min-w-[42px] text-right">
-                          {outlet.shareOfVoice.toFixed(1)}%
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          /* ------------------------------------------------------------------ */
-          /* VIEW B: GOOGLE LOCAL 3-PACK / SEARCH VIEW ("Data as shown in Google")*/
-          /* ------------------------------------------------------------------ */
-          <div className="flex flex-col gap-4">
-            <div className="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3 flex items-center justify-between text-[12px] text-slate-600">
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-bold">G</span>
-                <span>Google Maps & Search Local Results Preview for: <strong className="text-slate-900">"{selectedKeyword} in {currentPincodeObj.pincode}"</strong></span>
-              </div>
-              <span className="text-[11px] text-slate-400">About {keywordFilteredOutlets.length} local results</span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {keywordFilteredOutlets.map((outlet, idx) => (
-                <div 
-                  key={outlet.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative"
-                >
-                  {/* Google rank badge #1, #2, etc. */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Rank #{idx + 1} on Google
-                      </div>
-                      <h3 
-                        className="text-[15px] font-black text-[#1a0dab] hover:underline cursor-pointer leading-tight mt-0.5"
-                        onClick={() => setInspectedOutlet(outlet)}
-                      >
-                        {outlet.name}
-                      </h3>
-                    </div>
-
-                    {outlet.isYou && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase shrink-0">
-                        You
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Rating & Reviews */}
-                  <div className="flex items-center gap-1.5 text-[12px] text-slate-600">
-                    <span className="font-bold text-slate-900">{outlet.rating.toFixed(1)}</span>
-                    <div className="flex text-amber-500">
-                      {[...Array(5)].map((_, i) => (
-                        <Star 
-                          key={i} 
-                          className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} 
-                        />
-                      ))}
-                    </div>
-                    <span>({outlet.reviews})</span>
-                    <span>•</span>
-                    <span className="text-slate-500">{outlet.category}</span>
-                  </div>
-
-                  {/* Matched keyword snippet */}
-                  <div className="text-[11.5px] text-[#059669] bg-[#ecfdf5] p-2 rounded-lg border border-emerald-200/80 font-medium flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Keyword Match: <strong>"{selectedKeyword}"</strong></span>
-                  </div>
-
-                  {/* Address & Hours */}
-                  <div className="text-[11.5px] text-slate-600 flex flex-col gap-1">
-                    <div className="flex items-start gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                      <span className="line-clamp-2">{outlet.address}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-emerald-700 font-semibold ml-5">
-                      <span>{outlet.openStatus}</span>
-                      <span>•</span>
-                      <span className="text-slate-500">{outlet.distance} away</span>
-                    </div>
-                  </div>
-
-                  {/* Google Action Buttons */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <a
-                      href={outlet.websiteUrl || '#'}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                    >
-                      <Globe className="w-3 h-3 text-[#1a73e8]" />
-                      <span>Website</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => triggerToast(`Opening Google Maps directions to ${outlet.name}...`)}
-                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                    >
-                      <Navigation className="w-3 h-3 text-[#1a73e8]" />
-                      <span>Directions</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => triggerToast(`Calling ${outlet.phone}...`)}
-                      className="py-1.5 px-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center cursor-pointer"
-                      title={outlet.phone}
-                    >
-                      <Phone className="w-3 h-3 text-[#1a73e8]" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* ==================================================================== */}

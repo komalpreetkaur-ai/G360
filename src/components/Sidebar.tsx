@@ -24,7 +24,8 @@ import {
   FileSearch,
   Repeat,
   FolderOpen,
-  ChevronUp
+  ChevronUp,
+  Search
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -506,6 +507,7 @@ export function Sidebar({
         ) : selectedWorkspace === 'GeoBiz' ? (
           [
             { id: 'recent', label: 'Dashboard', icon: Home },
+            { id: 'geobiz-keywords', label: 'Keyword Tracker', icon: Search },
             { id: 'geobiz-status', label: 'Status', icon: Box },
             { id: 'geobiz-reviews', label: 'Reviews', icon: MessageSquare },
             { id: 'geobiz-updates', label: 'Updates', icon: Upload },

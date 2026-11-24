@@ -51,6 +51,7 @@ import {
   Trash2,
   ExternalLink
 } from 'lucide-react';
+import { GeoBizKeywordTracker } from './GeoBizKeywordTracker';
 
 interface FolderItem {
   id: string;
@@ -741,6 +742,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
+  const [isKeywordTrackerView, setIsKeywordTrackerView] = useState(false);
   const [reportModalType, setReportModalType] = useState<string>('Custom');
   const [showReportModal, setShowReportModal] = useState(false);
 
@@ -4401,6 +4403,23 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             )}
 
           </div>
+        ) : activeTab === 'geobiz-keywords' || activeTab === 'geobiz-keyword-tracker' || isKeywordTrackerView ? (
+          /* SUB-VIEW: KEYWORD TRACKER & HYPERLOCAL RANKING SECTION */
+          <div className="flex flex-col gap-4 animate-fade-in -m-6 p-6 min-h-[calc(100vh-80px)] bg-[#f8f9fa]">
+            {isKeywordTrackerView && (
+              <div className="flex items-center gap-2 mb-1">
+                <button
+                  type="button"
+                  onClick={() => setIsKeywordTrackerView(false)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-[12px] font-bold shadow-2xs transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to GeoBiz Insights</span>
+                </button>
+              </div>
+            )}
+            <GeoBizKeywordTracker />
+          </div>
         ) : (
           /* DEFAULT: INSIGHTS DASHBOARD VIEW WITH QUICK FILTERS BAR */
           <>
@@ -4423,6 +4442,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   onChange={setDateRange} 
                   onApplyToast={showToast} 
                 />
+
+                {/* KEYWORD TRACKER BUTTON */}
+                <button
+                  onClick={() => setIsKeywordTrackerView(true)}
+                  className="flex h-[40px] items-center gap-2 rounded-xl bg-[#6366f1] px-4 text-[13px] font-extrabold text-white hover:bg-[#4f46e5] active:scale-95 transition-all shadow-sm shadow-indigo-500/10 cursor-pointer"
+                >
+                  <Search size={15} />
+                  <span>KEYWORD TRACKER</span>
+                </button>
 
                 {/* CREATE REPORT BUTTON */}
                 <button

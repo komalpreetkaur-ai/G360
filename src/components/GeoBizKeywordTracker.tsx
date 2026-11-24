@@ -10,8 +10,6 @@ import {
   Check, 
   ChevronDown, 
   ChevronUp, 
-  RefreshCw, 
-  Coins, 
   TrendingUp, 
   Info, 
   Sparkles, 
@@ -669,34 +667,6 @@ export function GeoBizKeywordTracker() {
                 </div>
               )}
             </div>
-          </div>
-
-          {/* Right Action Buttons matching Image 3 */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => triggerToast('Syncing latest rank and visibility metrics from Google...')}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-[12px] font-bold shadow-xs transition-colors cursor-pointer"
-            >
-              <span>Update Metrics</span>
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span className="inline-flex items-center gap-1 bg-white/20 px-1.5 py-0.5 rounded text-[10.5px]">
-                <Coins className="w-3 h-3 text-amber-300" />
-                <span>100</span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => triggerToast('Google Business Profile account is connected.')}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1a73e8] hover:bg-[#1557b0] text-white text-[12px] font-bold shadow-xs transition-colors cursor-pointer"
-            >
-              {/* Google G icon */}
-              <div className="w-4 h-4 bg-white rounded-full flex items-center justify-center text-[9px] font-bold text-[#1a73e8]">
-                G
-              </div>
-              <span>Connect With Google</span>
-            </button>
           </div>
         </div>
 

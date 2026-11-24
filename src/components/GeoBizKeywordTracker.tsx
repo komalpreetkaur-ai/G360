@@ -527,9 +527,6 @@ export function GeoBizKeywordTracker() {
   const [selectedListing, setSelectedListing] = useState<string>('TRIUMPH');
   const [isListingDropdownOpen, setIsListingDropdownOpen] = useState<boolean>(false);
 
-  // Active Sub-tab (Ranking Dashboard, Traffic Analysis, Keyword Researcher)
-  const [activeSubTab, setActiveSubTab] = useState<'ranking' | 'traffic' | 'researcher'>('ranking');
-
   // Selected Keyword (from the Sort by Keywords pill list)
   const [selectedKeyword, setSelectedKeyword] = useState<string>('helmet shop near me');
   const [showAllKeywords, setShowAllKeywords] = useState<boolean>(false);
@@ -788,54 +785,6 @@ export function GeoBizKeywordTracker() {
               </div>
             )}
           </div>
-        </div>
-
-        {/* Sub-navigation Tabs matching Image 3 */}
-        <div className="flex items-center gap-6 border-b border-border-default pt-1">
-          <button
-            type="button"
-            onClick={() => setActiveSubTab('ranking')}
-            className={`pb-2.5 text-[14px] font-bold transition-all relative cursor-pointer ${
-              activeSubTab === 'ranking' ? 'text-[#6366f1]' : 'text-text-secondary hover:text-text-primary'
-            }`}
-          >
-            <span>Ranking Dashboard</span>
-            {activeSubTab === 'ranking' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#6366f1] rounded-t-full" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveSubTab('traffic');
-              triggerToast('Traffic Analysis view activated.');
-            }}
-            className={`pb-2.5 text-[14px] font-bold transition-all relative cursor-pointer ${
-              activeSubTab === 'traffic' ? 'text-[#6366f1]' : 'text-text-secondary hover:text-text-primary'
-            }`}
-          >
-            <span>Traffic Analysis</span>
-            {activeSubTab === 'traffic' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#6366f1] rounded-t-full" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveSubTab('researcher');
-              triggerToast('Keyword Researcher view activated.');
-            }}
-            className={`pb-2.5 text-[14px] font-bold transition-all relative cursor-pointer ${
-              activeSubTab === 'researcher' ? 'text-[#6366f1]' : 'text-text-secondary hover:text-text-primary'
-            }`}
-          >
-            <span>Keyword Researcher</span>
-            {activeSubTab === 'researcher' && (
-              <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#6366f1] rounded-t-full" />
-            )}
-          </button>
         </div>
       </div>
 

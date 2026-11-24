@@ -6,26 +6,20 @@ import {
   Phone, 
   Globe, 
   Navigation, 
-  ExternalLink, 
   Check, 
   ChevronDown, 
   ChevronUp, 
   TrendingUp, 
   Info, 
   Sparkles, 
-  Building2, 
   X, 
-  SlidersHorizontal,
-  Bot,
-  PlayCircle,
-  HelpCircle,
-  Share2,
-  Bookmark,
-  CheckCircle2
+  Bot, 
+  PlayCircle, 
+  CheckCircle2 
 } from 'lucide-react';
 
 // ============================================================================
-// DATA STRUCTURES & MOCK DATA
+// DATA STRUCTURES & INTERFACES
 // ============================================================================
 
 export interface PincodeData {
@@ -41,6 +35,7 @@ export interface PincodeData {
 export interface CompetitorOutlet {
   id: string;
   name: string;
+  listingKey?: string; // Links to listing profile (e.g. 'TRIUMPH', 'RDB SUZUKI')
   rating: number;
   reviews: number;
   isYou?: boolean;
@@ -59,6 +54,900 @@ export interface CompetitorOutlet {
   websiteUrl?: string;
 }
 
+export interface ScatterBubble {
+  id: string;
+  name: string;
+  rating: number;
+  reviews: number;
+  shareOfVoice: number;
+  isYou?: boolean;
+  color: string;
+  borderColor: string;
+  textColor?: string;
+  left: string;
+  top: string;
+  sizePx: number;
+}
+
+export interface ListingProfile {
+  id: string;
+  name: string; // Key: 'TRIUMPH', 'RDB SUZUKI', 'JSB BAJAJ', 'ROYAL RIDERS', 'CHETAK HUB', 'MALPANI BAJAJ'
+  displayName: string;
+  brand: string;
+  outletName: string;
+  pincode: string;
+  area: string;
+  city: string;
+  state: string;
+  rating: number;
+  reviews: number;
+  rank: number;
+  keywordsTracked: number;
+  lastUpdated: string;
+  plan: string;
+  categoriesBreakdown: {
+    total: number;
+    branded: number;
+    navigational: number;
+    transactional: number;
+    informational: number;
+  };
+  avgRank: number;
+  rankWoW: string;
+  improvedKeywords: number;
+  decreasedKeywords: number;
+  visibilityScore: number;
+  visibilityWoW: string;
+  competitorStats: {
+    totalCompetitors: number;
+    density: 'Low' | 'Medium' | 'High';
+    densityPercent: number;
+    avgRating: number;
+    avgReviews: number;
+    mostDistantKm: string;
+    nearestKm: string;
+  };
+  topCategories: string[];
+  bubbles: ScatterBubble[];
+  xAxisTicks: {
+    t1: string;
+    t2: string;
+    you: string;
+    t4: string;
+  };
+}
+
+// ============================================================================
+// LISTING PROFILES (DYNAMIC DATA PER SELECTED LISTING)
+// ============================================================================
+
+export const LISTING_PROFILES: Record<string, ListingProfile> = {
+  'TRIUMPH': {
+    id: 'list-triumph',
+    name: 'TRIUMPH',
+    displayName: 'TRIUMPH',
+    brand: 'Triumph',
+    outletName: 'Triumph Ashok Nagar',
+    pincode: '110018',
+    area: 'Ashok Nagar / Tilak Nagar',
+    city: 'New Delhi',
+    state: 'Delhi NCR',
+    rating: 4.1,
+    reviews: 133,
+    rank: 19.15,
+    keywordsTracked: 27,
+    lastUpdated: '3 months ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 27,
+      branded: 0,
+      navigational: 7,
+      transactional: 20,
+      informational: 0
+    },
+    avgRank: 20.0,
+    rankWoW: '0%',
+    improvedKeywords: 0,
+    decreasedKeywords: 0,
+    visibilityScore: 10.00,
+    visibilityWoW: '+10.0%',
+    competitorStats: {
+      totalCompetitors: 31,
+      density: 'Medium',
+      densityPercent: 60,
+      avgRating: 4.35,
+      avgReviews: 639.1,
+      mostDistantKm: '6.10 km',
+      nearestKm: '0.26 km'
+    },
+    topCategories: [
+      'Two Wheeler Repair Shop',
+      'Helmet Shop',
+      'Two Wheeler Dealer',
+      'Motorcycle shop',
+      'Used motorcycle dealer',
+      'Motorcycle parts store',
+      'Finance broker',
+      'Motor scooter dealer',
+      'Motor vehicle dealer',
+      'Auto parts store'
+    ],
+    xAxisTicks: {
+      t1: '3.3',
+      t2: '3.7',
+      you: '4.1 (You)',
+      t4: '4.8'
+    },
+    bubbles: [
+      {
+        id: 'b-tz',
+        name: 'MotoZone Helmet Shopee',
+        rating: 4.7,
+        reviews: 1740,
+        shareOfVoice: 18.2,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '75%',
+        top: '8%',
+        sizePx: 64
+      },
+      {
+        id: 'b-re',
+        name: 'Royal Enfield Showroom - Rajouri & Ashok Nagar',
+        rating: 4.5,
+        reviews: 1120,
+        shareOfVoice: 14.8,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '86%',
+        top: '42%',
+        sizePx: 54
+      },
+      {
+        id: 'b-ss',
+        name: 'S.S Motors-Second-hand Motorcycle Dealer',
+        rating: 4.4,
+        reviews: 676,
+        shareOfVoice: 4.2,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '68%',
+        top: '62%',
+        sizePx: 84
+      },
+      {
+        id: 'b-speed',
+        name: 'Speed Auto 2 Wheeler Repair Shop',
+        rating: 4.8,
+        reviews: 340,
+        shareOfVoice: 8.5,
+        color: 'rgba(244, 114, 182, 0.45)',
+        borderColor: 'rgba(236, 72, 153, 0.8)',
+        textColor: 'text-pink-700',
+        left: '84%',
+        top: '78%',
+        sizePx: 60
+      },
+      {
+        id: 'b-green',
+        name: 'New Royal Enterprises',
+        rating: 4.8,
+        reviews: 180,
+        shareOfVoice: 6.8,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '78%',
+        top: '88%',
+        sizePx: 88
+      },
+      {
+        id: 'b-you',
+        name: 'Triumph Ashok Nagar',
+        rating: 4.1,
+        reviews: 133,
+        shareOfVoice: 2.5,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '52%',
+        top: '87%',
+        sizePx: 44
+      },
+      {
+        id: 'b-garage',
+        name: 'Independent Garage',
+        rating: 3.3,
+        reviews: 15,
+        shareOfVoice: 1.2,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '18%',
+        top: '94%',
+        sizePx: 36
+      }
+    ]
+  },
+  'RDB SUZUKI': {
+    id: 'list-rdb-suzuki',
+    name: 'RDB SUZUKI',
+    displayName: 'RDB SUZUKI',
+    brand: 'Suzuki',
+    outletName: 'RDB Suzuki - Naraina',
+    pincode: '110028',
+    area: 'Naraina Industrial Area / Vihar',
+    city: 'New Delhi',
+    state: 'Delhi NCR',
+    rating: 4.3,
+    reviews: 845,
+    rank: 1.00,
+    keywordsTracked: 18,
+    lastUpdated: '1 week ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 18,
+      branded: 4,
+      navigational: 4,
+      transactional: 10,
+      informational: 0
+    },
+    avgRank: 1.85,
+    rankWoW: '+18.5%',
+    improvedKeywords: 4,
+    decreasedKeywords: 0,
+    visibilityScore: 78.50,
+    visibilityWoW: '+14.2%',
+    competitorStats: {
+      totalCompetitors: 19,
+      density: 'High',
+      densityPercent: 85,
+      avgRating: 4.28,
+      avgReviews: 512.4,
+      mostDistantKm: '4.80 km',
+      nearestKm: '0.32 km'
+    },
+    topCategories: [
+      'Two Wheeler Dealer',
+      'Motor scooter dealer',
+      'Two Wheeler Repair Shop',
+      'Motorcycle parts store',
+      'Used motorcycle dealer',
+      'Motorcycle shop',
+      'Auto parts store'
+    ],
+    xAxisTicks: {
+      t1: '3.4',
+      t2: '3.9',
+      you: '4.3 (You)',
+      t4: '4.8'
+    },
+    bubbles: [
+      {
+        id: 'b-rdb-you',
+        name: 'RDB Suzuki - Naraina',
+        rating: 4.3,
+        reviews: 845,
+        shareOfVoice: 22.4,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '65%',
+        top: '53%',
+        sizePx: 64
+      },
+      {
+        id: 'b-apex-honda',
+        name: 'Apex Honda Two Wheelers',
+        rating: 4.4,
+        reviews: 1230,
+        shareOfVoice: 16.5,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '72%',
+        top: '35%',
+        sizePx: 68
+      },
+      {
+        id: 'b-naraina-sb',
+        name: 'Naraina Superbike Point',
+        rating: 4.8,
+        reviews: 1650,
+        shareOfVoice: 19.1,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '88%',
+        top: '12%',
+        sizePx: 62
+      },
+      {
+        id: 'b-maya-spares',
+        name: 'Maya Suzuki Spares',
+        rating: 4.5,
+        reviews: 540,
+        shareOfVoice: 8.8,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '76%',
+        top: '70%',
+        sizePx: 56
+      },
+      {
+        id: 'b-naraina-bp',
+        name: 'Naraina Bike Point & Mechanics',
+        rating: 4.2,
+        reviews: 312,
+        shareOfVoice: 6.2,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '60%',
+        top: '80%',
+        sizePx: 50
+      },
+      {
+        id: 'b-local-ws',
+        name: 'Local Workshop Naraina',
+        rating: 3.4,
+        reviews: 45,
+        shareOfVoice: 1.8,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '22%',
+        top: '93%',
+        sizePx: 38
+      }
+    ]
+  },
+  'JSB BAJAJ': {
+    id: 'list-jsb-bajaj',
+    name: 'JSB BAJAJ',
+    displayName: 'JSB BAJAJ',
+    brand: 'Bajaj MC',
+    outletName: 'JSB Bajaj, Sector 14, Gurugram',
+    pincode: '122001',
+    area: 'Sector 14 / Old DLF',
+    city: 'Gurugram',
+    state: 'Delhi NCR',
+    rating: 4.7,
+    reviews: 491,
+    rank: 2.40,
+    keywordsTracked: 24,
+    lastUpdated: '2 weeks ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 24,
+      branded: 6,
+      navigational: 6,
+      transactional: 12,
+      informational: 0
+    },
+    avgRank: 2.80,
+    rankWoW: '+12.4%',
+    improvedKeywords: 5,
+    decreasedKeywords: 1,
+    visibilityScore: 68.20,
+    visibilityWoW: '+8.6%',
+    competitorStats: {
+      totalCompetitors: 24,
+      density: 'Medium',
+      densityPercent: 65,
+      avgRating: 4.38,
+      avgReviews: 540.2,
+      mostDistantKm: '5.40 km',
+      nearestKm: '0.18 km'
+    },
+    topCategories: [
+      'Two Wheeler Dealer',
+      'Motorcycle shop',
+      'Two Wheeler Repair Shop',
+      'Motor scooter dealer',
+      'Helmet Shop',
+      'Auto parts store'
+    ],
+    xAxisTicks: {
+      t1: '3.5',
+      t2: '4.1',
+      you: '4.7 (You)',
+      t4: '4.9'
+    },
+    bubbles: [
+      {
+        id: 'b-jsb-you',
+        name: 'JSB Bajaj, Sector 14, Gurugram',
+        rating: 4.7,
+        reviews: 491,
+        shareOfVoice: 17.5,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '80%',
+        top: '72%',
+        sizePx: 58
+      },
+      {
+        id: 'b-bagga-bajaj',
+        name: 'Bagga Link Bajaj',
+        rating: 4.3,
+        reviews: 1150,
+        shareOfVoice: 15.2,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '64%',
+        top: '39%',
+        sizePx: 64
+      },
+      {
+        id: 'b-aryan-honda',
+        name: 'Aryan Honda Sector 14',
+        rating: 4.5,
+        reviews: 820,
+        shareOfVoice: 12.0,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '72%',
+        top: '56%',
+        sizePx: 56
+      },
+      {
+        id: 'b-ggn-helmet',
+        name: 'Gurugram Helmet Galleria',
+        rating: 4.8,
+        reviews: 1420,
+        shareOfVoice: 21.4,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '86%',
+        top: '23%',
+        sizePx: 60
+      },
+      {
+        id: 'b-dlf-care',
+        name: 'Old DLF Two Wheeler Care',
+        rating: 4.2,
+        reviews: 210,
+        shareOfVoice: 5.8,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '58%',
+        top: '85%',
+        sizePx: 46
+      },
+      {
+        id: 'b-dlf-quick',
+        name: 'DLF Quick Garage',
+        rating: 3.5,
+        reviews: 28,
+        shareOfVoice: 1.5,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '26%',
+        top: '94%',
+        sizePx: 36
+      }
+    ]
+  },
+  'ROYAL RIDERS': {
+    id: 'list-royal-riders',
+    name: 'ROYAL RIDERS',
+    displayName: 'ROYAL RIDERS',
+    brand: 'Royal Enfield',
+    outletName: 'Royal Enfield Showroom - Rajouri & Ashok Nagar',
+    pincode: '110018',
+    area: 'Ashok Nagar / Tilak Nagar',
+    city: 'New Delhi',
+    state: 'Delhi NCR',
+    rating: 4.5,
+    reviews: 1120,
+    rank: 4.20,
+    keywordsTracked: 32,
+    lastUpdated: '4 days ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 32,
+      branded: 10,
+      navigational: 8,
+      transactional: 14,
+      informational: 0
+    },
+    avgRank: 4.20,
+    rankWoW: '+8.0%',
+    improvedKeywords: 6,
+    decreasedKeywords: 1,
+    visibilityScore: 61.40,
+    visibilityWoW: '+9.1%',
+    competitorStats: {
+      totalCompetitors: 31,
+      density: 'Medium',
+      densityPercent: 60,
+      avgRating: 4.35,
+      avgReviews: 639.1,
+      mostDistantKm: '6.10 km',
+      nearestKm: '0.26 km'
+    },
+    topCategories: [
+      'Two Wheeler Dealer',
+      'Motorcycle shop',
+      'Helmet Shop',
+      'Motorcycle parts store',
+      'Two Wheeler Repair Shop',
+      'Auto parts store'
+    ],
+    xAxisTicks: {
+      t1: '3.3',
+      t2: '3.9',
+      you: '4.5 (You)',
+      t4: '4.8'
+    },
+    bubbles: [
+      {
+        id: 'b-re-you',
+        name: 'Royal Enfield Showroom - Rajouri & Ashok Nagar',
+        rating: 4.5,
+        reviews: 1120,
+        shareOfVoice: 14.8,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '74%',
+        top: '42%',
+        sizePx: 64
+      },
+      {
+        id: 'b-motozone',
+        name: 'MotoZone Helmet Shopee',
+        rating: 4.7,
+        reviews: 1740,
+        shareOfVoice: 18.2,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '84%',
+        top: '8%',
+        sizePx: 60
+      },
+      {
+        id: 'b-ssmotors',
+        name: 'S.S Motors-Second-hand Motorcycle Dealer',
+        rating: 4.4,
+        reviews: 676,
+        shareOfVoice: 4.2,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '68%',
+        top: '62%',
+        sizePx: 78
+      },
+      {
+        id: 'b-triumph-comp',
+        name: 'Triumph Ashok Nagar',
+        rating: 4.1,
+        reviews: 133,
+        shareOfVoice: 2.5,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '52%',
+        top: '87%',
+        sizePx: 44
+      },
+      {
+        id: 'b-speedauto',
+        name: 'Speed Auto 2 Wheeler Repair Shop',
+        rating: 4.8,
+        reviews: 340,
+        shareOfVoice: 8.5,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '88%',
+        top: '78%',
+        sizePx: 56
+      },
+      {
+        id: 'b-garage-ind',
+        name: 'Independent Garage',
+        rating: 3.3,
+        reviews: 15,
+        shareOfVoice: 1.2,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '18%',
+        top: '94%',
+        sizePx: 36
+      }
+    ]
+  },
+  'CHETAK HUB': {
+    id: 'list-chetak-hub',
+    name: 'CHETAK HUB',
+    displayName: 'CHETAK HUB',
+    brand: 'Chetak EV',
+    outletName: 'Chetak Experience Center, Indiranagar',
+    pincode: '560001',
+    area: 'MG Road / Ashok Nagar',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    rating: 4.8,
+    reviews: 340,
+    rank: 1.80,
+    keywordsTracked: 22,
+    lastUpdated: '3 days ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 22,
+      branded: 6,
+      navigational: 6,
+      transactional: 10,
+      informational: 0
+    },
+    avgRank: 1.80,
+    rankWoW: '+16.5%',
+    improvedKeywords: 7,
+    decreasedKeywords: 0,
+    visibilityScore: 82.00,
+    visibilityWoW: '+18.4%',
+    competitorStats: {
+      totalCompetitors: 14,
+      density: 'Low',
+      densityPercent: 35,
+      avgRating: 4.42,
+      avgReviews: 685.0,
+      mostDistantKm: '7.20 km',
+      nearestKm: '0.40 km'
+    },
+    topCategories: [
+      'Electric Motor Vehicle Dealer',
+      'Motor scooter dealer',
+      'Two Wheeler Dealer',
+      'EV Charging Station',
+      'Two Wheeler Repair Shop'
+    ],
+    xAxisTicks: {
+      t1: '3.6',
+      t2: '4.1',
+      you: '4.8 (You)',
+      t4: '5.0'
+    },
+    bubbles: [
+      {
+        id: 'b-chetak-you',
+        name: 'Chetak Experience Center, Indiranagar',
+        rating: 4.8,
+        reviews: 340,
+        shareOfVoice: 28.6,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '86%',
+        top: '80%',
+        sizePx: 58
+      },
+      {
+        id: 'b-ather',
+        name: 'Ather Space Indiranagar',
+        rating: 4.6,
+        reviews: 980,
+        shareOfVoice: 22.4,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '76%',
+        top: '48%',
+        sizePx: 64
+      },
+      {
+        id: 'b-ola-ev',
+        name: 'Ola Experience Center MG Road',
+        rating: 3.9,
+        reviews: 1450,
+        shareOfVoice: 16.2,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '45%',
+        top: '22%',
+        sizePx: 72
+      },
+      {
+        id: 'b-tvs-iqube',
+        name: 'TVS iQube Showroom Central',
+        rating: 4.3,
+        reviews: 520,
+        shareOfVoice: 12.5,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '65%',
+        top: '70%',
+        sizePx: 52
+      },
+      {
+        id: 'b-greendrive',
+        name: 'GreenDrive EV Care & Service',
+        rating: 4.5,
+        reviews: 210,
+        shareOfVoice: 7.2,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '72%',
+        top: '86%',
+        sizePx: 48
+      },
+      {
+        id: 'b-city-scooter',
+        name: 'City Scooter Repairs',
+        rating: 3.6,
+        reviews: 55,
+        shareOfVoice: 2.0,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '32%',
+        top: '92%',
+        sizePx: 38
+      }
+    ]
+  },
+  'MALPANI BAJAJ': {
+    id: 'list-malpani-bajaj',
+    name: 'MALPANI BAJAJ',
+    displayName: 'MALPANI BAJAJ',
+    brand: 'Bajaj MC',
+    outletName: 'Malpani Bajaj, Suyog Colony, Sangamner',
+    pincode: '422605',
+    area: 'Suyog Colony / Sangamner',
+    city: 'Sangamner',
+    state: 'Maharashtra',
+    rating: 4.1,
+    reviews: 466,
+    rank: 3.10,
+    keywordsTracked: 21,
+    lastUpdated: '5 days ago',
+    plan: 'Enterprise Plan',
+    categoriesBreakdown: {
+      total: 21,
+      branded: 4,
+      navigational: 5,
+      transactional: 12,
+      informational: 0
+    },
+    avgRank: 3.10,
+    rankWoW: '+5.2%',
+    improvedKeywords: 3,
+    decreasedKeywords: 1,
+    visibilityScore: 54.30,
+    visibilityWoW: '+6.0%',
+    competitorStats: {
+      totalCompetitors: 12,
+      density: 'Low',
+      densityPercent: 30,
+      avgRating: 4.22,
+      avgReviews: 342.8,
+      mostDistantKm: '9.50 km',
+      nearestKm: '0.55 km'
+    },
+    topCategories: [
+      'Two Wheeler Dealer',
+      'Motorcycle shop',
+      'Two Wheeler Repair Shop',
+      'Motorcycle parts store',
+      'Auto parts store'
+    ],
+    xAxisTicks: {
+      t1: '3.4',
+      t2: '3.8',
+      you: '4.1 (You)',
+      t4: '4.7'
+    },
+    bubbles: [
+      {
+        id: 'b-malpani-you',
+        name: 'Malpani Bajaj, Suyog Colony, Sangamner',
+        rating: 4.1,
+        reviews: 466,
+        shareOfVoice: 19.2,
+        isYou: true,
+        color: 'rgba(129, 140, 248, 0.55)',
+        borderColor: '#6366f1',
+        textColor: 'text-indigo-900',
+        left: '60%',
+        top: '74%',
+        sizePx: 60
+      },
+      {
+        id: 'b-sangamner-hero',
+        name: 'Sangamner Hero MotoCorp',
+        rating: 4.2,
+        reviews: 510,
+        shareOfVoice: 21.0,
+        color: 'rgba(253, 186, 116, 0.55)',
+        borderColor: 'rgba(249, 115, 22, 0.8)',
+        textColor: 'text-orange-700',
+        left: '65%',
+        top: '71%',
+        sizePx: 62
+      },
+      {
+        id: 'b-shree-ganesh',
+        name: 'Shree Ganesh Motors',
+        rating: 4.6,
+        reviews: 290,
+        shareOfVoice: 24.5,
+        color: 'rgba(232, 121, 249, 0.45)',
+        borderColor: 'rgba(217, 70, 239, 0.8)',
+        textColor: 'text-fuchsia-700',
+        left: '82%',
+        top: '82%',
+        sizePx: 52
+      },
+      {
+        id: 'b-shinde-spares',
+        name: 'Shinde Auto Spares & Helmet Shop',
+        rating: 4.4,
+        reviews: 180,
+        shareOfVoice: 11.2,
+        color: 'rgba(167, 243, 208, 0.55)',
+        borderColor: 'rgba(52, 211, 153, 0.7)',
+        textColor: 'text-emerald-800',
+        left: '74%',
+        top: '88%',
+        sizePx: 48
+      },
+      {
+        id: 'b-sai-service',
+        name: 'Sai Service Sangamner',
+        rating: 4.0,
+        reviews: 120,
+        shareOfVoice: 7.5,
+        color: 'rgba(254, 215, 170, 0.65)',
+        borderColor: 'rgba(251, 146, 60, 0.8)',
+        textColor: 'text-orange-800',
+        left: '54%',
+        top: '91%',
+        sizePx: 44
+      },
+      {
+        id: 'b-rural-garage',
+        name: 'Rural Garage Point',
+        rating: 3.4,
+        reviews: 32,
+        shareOfVoice: 2.8,
+        color: 'rgba(147, 197, 253, 0.6)',
+        borderColor: 'rgba(59, 130, 246, 0.8)',
+        textColor: 'text-blue-800',
+        left: '25%',
+        top: '95%',
+        sizePx: 36
+      }
+    ]
+  }
+};
+
+// ============================================================================
+// PINCODES DATA
+// ============================================================================
+
 export const PINCODES_DATA: PincodeData[] = [
   {
     pincode: '110018',
@@ -66,7 +955,7 @@ export const PINCODES_DATA: PincodeData[] = [
     city: 'New Delhi',
     state: 'Delhi NCR',
     zone: 'North',
-    totalTracked: 20,
+    totalTracked: 27,
     keywords: [
       'helmet shop near me',
       'royal enfield showroom near me',
@@ -116,6 +1005,27 @@ export const PINCODES_DATA: PincodeData[] = [
     ]
   },
   {
+    pincode: '122001',
+    area: 'Sector 14 / Old DLF',
+    city: 'Gurugram',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 24,
+    keywords: [
+      'two wheeler dealer near me',
+      'bajaj showroom near me',
+      'two wheeler dealer',
+      'suzuki bikes near me',
+      'sports bike',
+      '2 wheeler repair shop near me',
+      'two wheeler mechanic near me',
+      'motorcycle store',
+      'helmet shop near me',
+      'two wheeler spare parts near me',
+      'second hand bikes near me'
+    ]
+  },
+  {
     pincode: '560001',
     area: 'MG Road / Ashok Nagar',
     city: 'Bangalore',
@@ -123,16 +1033,33 @@ export const PINCODES_DATA: PincodeData[] = [
     zone: 'South',
     totalTracked: 22,
     keywords: [
+      'electric scooter showroom near me',
+      'chetak ev showroom near me',
       'sports bike',
       'two wheeler dealer near me',
       'helmet shop near me',
       'motorcycle store',
       'helmet branded',
-      'royal enfield showroom near me',
       'two wheeler mechanic near me',
-      'kawasaki bikes near me',
-      'two wheeler spare parts near me',
-      'second hand bikes near me'
+      'ev charging station near me',
+      'two wheeler spare parts near me'
+    ]
+  },
+  {
+    pincode: '422605',
+    area: 'Suyog Colony / Sangamner',
+    city: 'Sangamner',
+    state: 'Maharashtra',
+    zone: 'West',
+    totalTracked: 21,
+    keywords: [
+      'two wheeler dealer near me',
+      'bajaj showroom sangamner',
+      'motorcycle store',
+      'two wheeler mechanic near me',
+      'helmet shop near me',
+      '2 wheeler repair shop near me',
+      'two wheeler spare parts near me'
     ]
   },
   {
@@ -152,35 +1079,21 @@ export const PINCODES_DATA: PincodeData[] = [
       'motorcycle store',
       'helmet branded'
     ]
-  },
-  {
-    pincode: '122001',
-    area: 'Sector 14 / Old DLF',
-    city: 'Gurugram',
-    state: 'Delhi NCR',
-    zone: 'North',
-    totalTracked: 19,
-    keywords: [
-      'two wheeler dealer',
-      'two wheeler dealer near me',
-      'suzuki bikes near me',
-      'sports bike',
-      '2 wheeler repair shop near me',
-      'two wheeler mechanic near me',
-      'motorcycle store',
-      'helmet shop near me'
-    ]
   }
 ];
+
+// ============================================================================
+// OUTLETS BY PINCODE DATA
+// ============================================================================
 
 export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
   '110018': [
     {
-      id: 'out-1',
+      id: 'out-triumph-110018',
       name: 'Triumph Ashok Nagar',
+      listingKey: 'TRIUMPH',
       rating: 4.1,
       reviews: 133,
-      isYou: true,
       rank: 19.15,
       distance: '0 m',
       distanceKm: 0,
@@ -189,7 +1102,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       address: 'Plot 14/2, Main Najafgarh Road, Block 14, Ashok Nagar, New Delhi 110018',
       phone: '+91 11 4567 8901',
       openStatus: 'Open ⋅ Closes 8:00 PM',
-      color: '#8b5cf6', // purple
+      color: '#8b5cf6',
       bubbleX: 4.1,
       bubbleY: 133,
       websiteUrl: 'https://www.triumphmotorcycles.in',
@@ -204,7 +1117,108 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       ]
     },
     {
-      id: 'out-2',
+      id: 'out-re-110018',
+      name: 'Royal Enfield Showroom - Rajouri & Ashok Nagar',
+      listingKey: 'ROYAL RIDERS',
+      rating: 4.5,
+      reviews: 1120,
+      rank: 4.20,
+      distance: '0.8 km',
+      distanceKm: 0.8,
+      shareOfVoice: 14.8,
+      category: 'Two Wheeler Dealer',
+      address: 'C-12, Ring Road, Rajouri Garden / Ashok Nagar Border, New Delhi 110018',
+      phone: '+91 11 2543 8899',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#f43f5e',
+      bubbleX: 4.5,
+      bubbleY: 1120,
+      websiteUrl: 'https://royalenfield.com',
+      keywords: [
+        'royal enfield showroom near me',
+        'royal enfield accessories near me',
+        'royal enfield apparel',
+        'two wheeler dealer',
+        'helmet shop near me',
+        'sports bike'
+      ]
+    },
+    {
+      id: 'out-motozone-110018',
+      name: 'MotoZone Helmet Shopee',
+      rating: 4.7,
+      reviews: 1740,
+      rank: 1.00,
+      distance: '0.6 km',
+      distanceKm: 0.6,
+      shareOfVoice: 18.2,
+      category: 'Helmet Shop',
+      address: 'B-5, Central Market, Tilak Nagar, New Delhi 110018',
+      phone: '+91 99990 12345',
+      openStatus: 'Open ⋅ Closes 9:30 PM',
+      color: '#c084fc',
+      bubbleX: 4.7,
+      bubbleY: 1740,
+      websiteUrl: 'https://motozonehelmets.com',
+      keywords: [
+        'helmet shop near me',
+        'helmet shopee',
+        'helmet branded',
+        'royal enfield accessories near me',
+        'bike spare shop near me'
+      ]
+    },
+    {
+      id: 'out-speed-110018',
+      name: 'Speed Auto 2 Wheeler Repair Shop',
+      rating: 4.8,
+      reviews: 340,
+      rank: 2.10,
+      distance: '0.5 km',
+      distanceKm: 0.5,
+      shareOfVoice: 8.5,
+      category: 'Two Wheeler Repair Shop',
+      address: 'Shop 4, Old Jail Rd, Tilak Nagar, New Delhi 110018',
+      phone: '+91 98100 98765',
+      openStatus: 'Open ⋅ Closes 9:00 PM',
+      color: '#34d399',
+      bubbleX: 4.8,
+      bubbleY: 340,
+      websiteUrl: 'https://speedautorepair.in',
+      keywords: [
+        '2 wheeler repair shop near me',
+        'two wheeler mechanic near me',
+        'two wheeler spare parts near me',
+        'bike spare shop near me'
+      ]
+    },
+    {
+      id: 'out-ssmotors-110018',
+      name: 'S.S Motors-Second-hand Motorcycle Dealer',
+      rating: 4.4,
+      reviews: 676,
+      rank: 14.50,
+      distance: '1.1 km',
+      distanceKm: 1.1,
+      shareOfVoice: 4.2,
+      category: 'Used motorcycle dealer',
+      address: 'Shop 28, Community Centre, Ashok Nagar, New Delhi 110018',
+      phone: '+91 98731 23456',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#f97316',
+      bubbleX: 4.4,
+      bubbleY: 676,
+      websiteUrl: 'https://ssmotorsdelhi.com',
+      keywords: [
+        'second hand bikes near me',
+        'sports bike',
+        'two wheeler dealer near me',
+        're new bikes',
+        'two wheeler dealer'
+      ]
+    },
+    {
+      id: 'out-newroyal-110018',
       name: 'New Royal Enterprises',
       rating: 4.6,
       reviews: 66,
@@ -216,7 +1230,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       address: 'Metro Pillar 512, Main Najafgarh Rd, Ashok Nagar, New Delhi 110018',
       phone: '+91 98112 45678',
       openStatus: 'Open ⋅ Closes 9:00 PM',
-      color: '#10b981', // green
+      color: '#10b981',
       bubbleX: 4.6,
       bubbleY: 66,
       websiteUrl: 'https://royal-enterprises.in',
@@ -231,107 +1245,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       ]
     },
     {
-      id: 'out-3',
-      name: 'S.S Motors-Second-hand Motorcycle Dealer in...',
-      rating: 4.4,
-      reviews: 676,
-      rank: 14.50,
-      distance: '1.1 km',
-      distanceKm: 1.1,
-      shareOfVoice: 4.2,
-      category: 'Used motorcycle dealer',
-      address: 'Shop 28, Community Centre, Ashok Nagar, New Delhi 110018',
-      phone: '+91 98731 23456',
-      openStatus: 'Open ⋅ Closes 8:30 PM',
-      color: '#f97316', // orange
-      bubbleX: 4.4,
-      bubbleY: 676,
-      websiteUrl: 'https://ssmotorsdelhi.com',
-      keywords: [
-        'second hand bikes near me',
-        'sports bike',
-        'two wheeler dealer near me',
-        're new bikes',
-        'two wheeler dealer'
-      ]
-    },
-    {
-      id: 'out-4',
-      name: 'Royal Enfield Showroom - Rajouri & Ashok Nagar',
-      rating: 4.5,
-      reviews: 1120,
-      rank: 4.20,
-      distance: '0.8 km',
-      distanceKm: 0.8,
-      shareOfVoice: 14.8,
-      category: 'Two Wheeler Dealer',
-      address: 'C-12, Ring Road, Rajouri Garden / Ashok Nagar Border, New Delhi 110018',
-      phone: '+91 11 2543 8899',
-      openStatus: 'Open ⋅ Closes 8:00 PM',
-      color: '#f43f5e', // rose
-      bubbleX: 4.5,
-      bubbleY: 1120,
-      websiteUrl: 'https://royalenfield.com',
-      keywords: [
-        'royal enfield showroom near me',
-        'royal enfield accessories near me',
-        'royal enfield apparel',
-        'two wheeler dealer',
-        'helmet shop near me',
-        'sports bike'
-      ]
-    },
-    {
-      id: 'out-5',
-      name: 'MotoZone Helmet Shopee',
-      rating: 4.7,
-      reviews: 1740,
-      rank: 1.00,
-      distance: '0.6 km',
-      distanceKm: 0.6,
-      shareOfVoice: 18.2,
-      category: 'Helmet Shop',
-      address: 'B-5, Central Market, Tilak Nagar, New Delhi 110018',
-      phone: '+91 99990 12345',
-      openStatus: 'Open ⋅ Closes 9:30 PM',
-      color: '#c084fc', // purple pastel
-      bubbleX: 4.7,
-      bubbleY: 1740,
-      websiteUrl: 'https://motozonehelmets.com',
-      keywords: [
-        'helmet shop near me',
-        'helmet shopee',
-        'helmet branded',
-        'royal enfield accessories near me',
-        'bike spare shop near me'
-      ]
-    },
-    {
-      id: 'out-6',
-      name: 'Speed Auto 2 Wheeler Repair Shop',
-      rating: 4.8,
-      reviews: 340,
-      rank: 2.10,
-      distance: '0.5 km',
-      distanceKm: 0.5,
-      shareOfVoice: 8.5,
-      category: 'Two Wheeler Repair Shop',
-      address: 'Shop 4, Old Jail Rd, Tilak Nagar, New Delhi 110018',
-      phone: '+91 98100 98765',
-      openStatus: 'Open ⋅ Closes 9:00 PM',
-      color: '#34d399', // emerald
-      bubbleX: 4.8,
-      bubbleY: 340,
-      websiteUrl: 'https://speedautorepair.in',
-      keywords: [
-        '2 wheeler repair shop near me',
-        'two wheeler mechanic near me',
-        'two wheeler spare parts near me',
-        'bike spare shop near me'
-      ]
-    },
-    {
-      id: 'out-7',
+      id: 'out-capital-110018',
       name: 'Capital Two Wheeler Spare Parts Store',
       rating: 4.3,
       reviews: 210,
@@ -343,7 +1257,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       address: 'Shop 11, D Block Market, Ashok Nagar, New Delhi 110018',
       phone: '+91 11 2511 2233',
       openStatus: 'Open ⋅ Closes 8:30 PM',
-      color: '#38bdf8', // sky
+      color: '#38bdf8',
       bubbleX: 4.3,
       bubbleY: 210,
       keywords: [
@@ -354,7 +1268,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       ]
     },
     {
-      id: 'out-8',
+      id: 'out-suzuki-110018',
       name: 'Suzuki Superbikes & Commuters Tilak Nagar',
       rating: 4.2,
       reviews: 480,
@@ -366,7 +1280,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       address: 'Metro Pillar 498, Main Najafgarh Rd, Tilak Nagar 110018',
       phone: '+91 11 2599 8877',
       openStatus: 'Open ⋅ Closes 8:00 PM',
-      color: '#facc15', // yellow
+      color: '#facc15',
       bubbleX: 4.2,
       bubbleY: 480,
       keywords: [
@@ -381,9 +1295,9 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
     {
       id: 'out-naraina-1',
       name: 'RDB Suzuki - Naraina',
+      listingKey: 'RDB SUZUKI',
       rating: 4.3,
       reviews: 845,
-      isYou: true,
       rank: 1.00,
       distance: '0 m',
       distanceKm: 0,
@@ -395,6 +1309,7 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
       color: '#8b5cf6',
       bubbleX: 4.3,
       bubbleY: 845,
+      websiteUrl: 'https://rdbsuzuki.com',
       keywords: [
         'suzuki bikes near me',
         'two wheeler dealer near me',
@@ -406,28 +1321,6 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
     },
     {
       id: 'out-naraina-2',
-      name: 'Naraina Bike Point & Mechanics',
-      rating: 4.2,
-      reviews: 312,
-      rank: 5.50,
-      distance: '0.9 km',
-      distanceKm: 0.9,
-      shareOfVoice: 6.2,
-      category: 'Two Wheeler Repair Shop',
-      address: 'Shop 2, Phase-2 Commercial Complex, Naraina 110028',
-      phone: '+91 98110 33445',
-      openStatus: 'Open ⋅ Closes 8:30 PM',
-      color: '#34d399',
-      bubbleX: 4.2,
-      bubbleY: 312,
-      keywords: [
-        '2 wheeler repair shop near me',
-        'two wheeler mechanic near me',
-        'bike spare shop near me'
-      ]
-    },
-    {
-      id: 'out-naraina-3',
       name: 'Apex Honda Two Wheelers',
       rating: 4.4,
       reviews: 1230,
@@ -448,18 +1341,403 @@ export const OUTLETS_BY_PINCODE: Record<string, CompetitorOutlet[]> = {
         'two wheeler dealer near me',
         'sports bike'
       ]
+    },
+    {
+      id: 'out-naraina-3',
+      name: 'Naraina Superbike Point',
+      rating: 4.8,
+      reviews: 1650,
+      rank: 1.20,
+      distance: '0.7 km',
+      distanceKm: 0.7,
+      shareOfVoice: 19.1,
+      category: 'Motorcycle shop',
+      address: 'Shop 12, Main Central Market, Naraina Vihar 110028',
+      phone: '+91 98118 77665',
+      openStatus: 'Open ⋅ Closes 9:00 PM',
+      color: '#c084fc',
+      bubbleX: 4.8,
+      bubbleY: 1650,
+      keywords: [
+        'sports bike',
+        'motorcycle store',
+        'kawasaki bikes near me',
+        'helmet branded'
+      ]
+    },
+    {
+      id: 'out-naraina-4',
+      name: 'Maya Suzuki Spares',
+      rating: 4.5,
+      reviews: 540,
+      rank: 4.10,
+      distance: '1.1 km',
+      distanceKm: 1.1,
+      shareOfVoice: 8.8,
+      category: 'Motorcycle parts store',
+      address: 'Plot 8, Auto Market, Naraina Phase-2, New Delhi 110028',
+      phone: '+91 11 2589 1122',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#facc15',
+      bubbleX: 4.5,
+      bubbleY: 540,
+      keywords: [
+        'two wheeler spare parts near me',
+        'bike spare shop near me',
+        'suzuki bikes near me'
+      ]
+    },
+    {
+      id: 'out-naraina-5',
+      name: 'Naraina Bike Point & Mechanics',
+      rating: 4.2,
+      reviews: 312,
+      rank: 5.50,
+      distance: '0.9 km',
+      distanceKm: 0.9,
+      shareOfVoice: 6.2,
+      category: 'Two Wheeler Repair Shop',
+      address: 'Shop 2, Phase-2 Commercial Complex, Naraina 110028',
+      phone: '+91 98110 33445',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#34d399',
+      bubbleX: 4.2,
+      bubbleY: 312,
+      keywords: [
+        '2 wheeler repair shop near me',
+        'two wheeler mechanic near me',
+        'bike spare shop near me'
+      ]
+    }
+  ],
+  '122001': [
+    {
+      id: 'out-jsb-122001',
+      name: 'JSB Bajaj, Sector 14, Gurugram',
+      listingKey: 'JSB BAJAJ',
+      rating: 4.7,
+      reviews: 491,
+      rank: 2.40,
+      distance: '0 m',
+      distanceKm: 0,
+      shareOfVoice: 17.5,
+      category: 'Two Wheeler Dealer',
+      address: 'SCO 23-24, Main Market, Sector 14, Gurugram 122001',
+      phone: '+91 124 456 7890',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#8b5cf6',
+      bubbleX: 4.7,
+      bubbleY: 491,
+      websiteUrl: 'https://jsbbajaj.com',
+      keywords: [
+        'two wheeler dealer',
+        'two wheeler dealer near me',
+        'bajaj showroom near me',
+        'sports bike',
+        'motorcycle store'
+      ]
+    },
+    {
+      id: 'out-bagga-122001',
+      name: 'Bagga Link Bajaj',
+      rating: 4.3,
+      reviews: 1150,
+      rank: 3.80,
+      distance: '1.2 km',
+      distanceKm: 1.2,
+      shareOfVoice: 15.2,
+      category: 'Two Wheeler Dealer',
+      address: 'Old Delhi Road, Near Sector 14 Flyover, Gurugram 122001',
+      phone: '+91 124 232 1100',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#f97316',
+      bubbleX: 4.3,
+      bubbleY: 1150,
+      keywords: [
+        'two wheeler dealer near me',
+        'bajaj showroom near me',
+        'two wheeler dealer'
+      ]
+    },
+    {
+      id: 'out-aryan-122001',
+      name: 'Aryan Honda Sector 14',
+      rating: 4.5,
+      reviews: 820,
+      rank: 4.10,
+      distance: '0.8 km',
+      distanceKm: 0.8,
+      shareOfVoice: 12.0,
+      category: 'Two Wheeler Dealer',
+      address: 'Booth 15, Huda Commercial Complex, Sector 14, Gurugram',
+      phone: '+91 124 411 2233',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#facc15',
+      bubbleX: 4.5,
+      bubbleY: 820,
+      keywords: [
+        'two wheeler dealer near me',
+        'sports bike',
+        'motorcycle store'
+      ]
+    },
+    {
+      id: 'out-helmet-122001',
+      name: 'Gurugram Helmet Galleria',
+      rating: 4.8,
+      reviews: 1420,
+      rank: 1.10,
+      distance: '0.5 km',
+      distanceKm: 0.5,
+      shareOfVoice: 21.4,
+      category: 'Helmet Shop',
+      address: 'Shop 18, Sector 14 Market, Gurugram 122001',
+      phone: '+91 98188 99001',
+      openStatus: 'Open ⋅ Closes 9:30 PM',
+      color: '#c084fc',
+      bubbleX: 4.8,
+      bubbleY: 1420,
+      keywords: [
+        'helmet shop near me',
+        'sports bike',
+        'helmet branded'
+      ]
+    },
+    {
+      id: 'out-dlf-care-122001',
+      name: 'Old DLF Two Wheeler Care',
+      rating: 4.2,
+      reviews: 210,
+      rank: 6.50,
+      distance: '1.5 km',
+      distanceKm: 1.5,
+      shareOfVoice: 5.8,
+      category: 'Two Wheeler Repair Shop',
+      address: 'Shop 5, Old DLF Colony, Sector 14 Border, Gurugram',
+      phone: '+91 98119 55443',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#34d399',
+      bubbleX: 4.2,
+      bubbleY: 210,
+      keywords: [
+        '2 wheeler repair shop near me',
+        'two wheeler mechanic near me',
+        'two wheeler spare parts near me'
+      ]
+    }
+  ],
+  '560001': [
+    {
+      id: 'out-chetak-560001',
+      name: 'Chetak Experience Center, Indiranagar',
+      listingKey: 'CHETAK HUB',
+      rating: 4.8,
+      reviews: 340,
+      rank: 1.80,
+      distance: '0 m',
+      distanceKm: 0,
+      shareOfVoice: 28.6,
+      category: 'Electric Motor Vehicle Dealer',
+      address: '100 Feet Road, HAL 2nd Stage, Indiranagar, Bangalore 560001',
+      phone: '+91 80 4912 3456',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#8b5cf6',
+      bubbleX: 4.8,
+      bubbleY: 340,
+      websiteUrl: 'https://chetak.com',
+      keywords: [
+        'electric scooter showroom near me',
+        'chetak ev showroom near me',
+        'two wheeler dealer near me',
+        'ev charging station near me'
+      ]
+    },
+    {
+      id: 'out-ather-560001',
+      name: 'Ather Space Indiranagar',
+      rating: 4.6,
+      reviews: 980,
+      rank: 2.10,
+      distance: '0.9 km',
+      distanceKm: 0.9,
+      shareOfVoice: 22.4,
+      category: 'Electric Motor Vehicle Dealer',
+      address: 'Plot 45, 100 Feet Rd, Indiranagar, Bangalore 560038',
+      phone: '+91 80 6677 8899',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#f97316',
+      bubbleX: 4.6,
+      bubbleY: 980,
+      keywords: [
+        'electric scooter showroom near me',
+        'two wheeler dealer near me',
+        'sports bike'
+      ]
+    },
+    {
+      id: 'out-ola-560001',
+      name: 'Ola Experience Center MG Road',
+      rating: 3.9,
+      reviews: 1450,
+      rank: 4.50,
+      distance: '1.6 km',
+      distanceKm: 1.6,
+      shareOfVoice: 16.2,
+      category: 'Electric Motor Vehicle Dealer',
+      address: 'Brigade Road Junction, MG Road, Bangalore 560001',
+      phone: '+91 80 3344 5566',
+      openStatus: 'Open ⋅ Closes 9:00 PM',
+      color: '#c084fc',
+      bubbleX: 3.9,
+      bubbleY: 1450,
+      keywords: [
+        'electric scooter showroom near me',
+        'two wheeler dealer near me'
+      ]
+    },
+    {
+      id: 'out-tvs-560001',
+      name: 'TVS iQube Showroom Central',
+      rating: 4.3,
+      reviews: 520,
+      rank: 3.40,
+      distance: '1.2 km',
+      distanceKm: 1.2,
+      shareOfVoice: 12.5,
+      category: 'Motor scooter dealer',
+      address: 'Richmond Road Cross, Bangalore 560001',
+      phone: '+91 80 2211 4455',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#facc15',
+      bubbleX: 4.3,
+      bubbleY: 520,
+      keywords: [
+        'two wheeler dealer near me',
+        'electric scooter showroom near me'
+      ]
+    },
+    {
+      id: 'out-greendrive-560001',
+      name: 'GreenDrive EV Care & Service',
+      rating: 4.5,
+      reviews: 210,
+      rank: 5.10,
+      distance: '1.8 km',
+      distanceKm: 1.8,
+      shareOfVoice: 7.2,
+      category: 'Two Wheeler Repair Shop',
+      address: 'Old Madras Road, Near Ulsoor, Bangalore 560008',
+      phone: '+91 98801 23456',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#34d399',
+      bubbleX: 4.5,
+      bubbleY: 210,
+      keywords: [
+        'two wheeler mechanic near me',
+        'ev charging station near me',
+        'two wheeler spare parts near me'
+      ]
+    }
+  ],
+  '422605': [
+    {
+      id: 'out-malpani-422605',
+      name: 'Malpani Bajaj, Suyog Colony, Sangamner',
+      listingKey: 'MALPANI BAJAJ',
+      rating: 4.1,
+      reviews: 466,
+      rank: 3.10,
+      distance: '0 m',
+      distanceKm: 0,
+      shareOfVoice: 19.2,
+      category: 'Two Wheeler Dealer',
+      address: 'Plot 12, Suyog Colony, Akole Road, Sangamner 422605',
+      phone: '+91 2425 224 555',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#8b5cf6',
+      bubbleX: 4.1,
+      bubbleY: 466,
+      websiteUrl: 'https://malpanibajaj.in',
+      keywords: [
+        'two wheeler dealer near me',
+        'bajaj showroom sangamner',
+        'motorcycle store',
+        'two wheeler dealer'
+      ]
+    },
+    {
+      id: 'out-sangamner-hero',
+      name: 'Sangamner Hero MotoCorp',
+      rating: 4.2,
+      reviews: 510,
+      rank: 2.40,
+      distance: '1.1 km',
+      distanceKm: 1.1,
+      shareOfVoice: 21.0,
+      category: 'Two Wheeler Dealer',
+      address: 'Pune-Nashik Highway Bypass, Sangamner 422605',
+      phone: '+91 2425 223 111',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#f97316',
+      bubbleX: 4.2,
+      bubbleY: 510,
+      keywords: [
+        'two wheeler dealer near me',
+        'motorcycle store'
+      ]
+    },
+    {
+      id: 'out-shree-ganesh',
+      name: 'Shree Ganesh Motors',
+      rating: 4.6,
+      reviews: 290,
+      rank: 1.50,
+      distance: '0.8 km',
+      distanceKm: 0.8,
+      shareOfVoice: 24.5,
+      category: 'Two Wheeler Dealer',
+      address: 'Main Market Road, Sangamner 422605',
+      phone: '+91 94222 33445',
+      openStatus: 'Open ⋅ Closes 8:30 PM',
+      color: '#c084fc',
+      bubbleX: 4.6,
+      bubbleY: 290,
+      keywords: [
+        'two wheeler dealer near me',
+        'helmet shop near me'
+      ]
+    },
+    {
+      id: 'out-shinde-spares',
+      name: 'Shinde Auto Spares & Helmet Shop',
+      rating: 4.4,
+      reviews: 180,
+      rank: 4.20,
+      distance: '1.4 km',
+      distanceKm: 1.4,
+      shareOfVoice: 11.2,
+      category: 'Motorcycle parts store',
+      address: 'Near Old Bus Stand, Sangamner 422605',
+      phone: '+91 2425 221 889',
+      openStatus: 'Open ⋅ Closes 9:00 PM',
+      color: '#34d399',
+      bubbleX: 4.4,
+      bubbleY: 180,
+      keywords: [
+        'two wheeler spare parts near me',
+        'helmet shop near me'
+      ]
     }
   ]
 };
 
-// Fallback for other pincodes
+// Default fallback outlets
 const DEFAULT_OUTLETS: CompetitorOutlet[] = [
   {
     id: 'out-def-1',
     name: 'Triumph Experience Centre',
     rating: 4.5,
     reviews: 980,
-    isYou: true,
     rank: 1.50,
     distance: '0 m',
     distanceKm: 0,
@@ -516,14 +1794,19 @@ const DEFAULT_OUTLETS: CompetitorOutlet[] = [
 // ============================================================================
 
 export function GeoBizKeywordTracker() {
-  // Pincode & Keyword state
+  // Selected Listing state (defaults to TRIUMPH)
+  const [selectedListing, setSelectedListing] = useState<string>('TRIUMPH');
+  const [isListingDropdownOpen, setIsListingDropdownOpen] = useState<boolean>(false);
+
+  // Active Listing Profile object
+  const activeListing = useMemo(() => {
+    return LISTING_PROFILES[selectedListing] || LISTING_PROFILES['TRIUMPH'];
+  }, [selectedListing]);
+
+  // Pincode state (initialized with active listing's pincode)
   const [selectedPincode, setSelectedPincode] = useState<string>('110018');
   const [pincodeSearchQuery, setPincodeSearchQuery] = useState<string>('');
   const [isPincodeDropdownOpen, setIsPincodeDropdownOpen] = useState<boolean>(false);
-  
-  // Selected Listing
-  const [selectedListing, setSelectedListing] = useState<string>('TRIUMPH');
-  const [isListingDropdownOpen, setIsListingDropdownOpen] = useState<boolean>(false);
 
   // Selected Keyword (from the Sort by Keywords pill list)
   const [selectedKeyword, setSelectedKeyword] = useState<string>('helmet shop near me');
@@ -532,7 +1815,7 @@ export function GeoBizKeywordTracker() {
   // Sort By pills (Top 5, Top 10, Top 15, Top 20)
   const [topSort, setTopSort] = useState<'Top 5' | 'Top 10' | 'Top 15' | 'Top 20'>('Top 10');
 
-  // View Mode: 'table' (Competitors Ranking Analysis Table) vs 'google' (Google Search / Local 3-Pack preview)
+  // View Mode: 'table' vs 'google'
   const [viewMode, setViewMode] = useState<'table' | 'google'>('table');
 
   // Detail Modal for competitor
@@ -544,6 +1827,24 @@ export function GeoBizKeywordTracker() {
   const triggerToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  // Switch listing handler: updates listing, pincode, and default keyword simultaneously
+  const handleSelectListing = (brandKey: string) => {
+    const profile = LISTING_PROFILES[brandKey];
+    if (profile) {
+      setSelectedListing(brandKey);
+      setSelectedPincode(profile.pincode);
+      setIsListingDropdownOpen(false);
+
+      // Find keywords for this pincode
+      const pData = PINCODES_DATA.find(p => p.pincode === profile.pincode);
+      if (pData && pData.keywords.length > 0) {
+        setSelectedKeyword(pData.keywords[0]);
+      }
+
+      triggerToast(`Switched active listing to ${profile.displayName} (${profile.area})`);
+    }
   };
 
   // Current Pincode Object
@@ -567,24 +1868,34 @@ export function GeoBizKeywordTracker() {
     return OUTLETS_BY_PINCODE[selectedPincode] || DEFAULT_OUTLETS;
   }, [selectedPincode]);
 
-  // Filter outlets by selected keyword:
-  // If keyword selected, outlets that have this keyword or match category, sorted by rank
+  // Filter outlets by selected keyword and ensure the active listing is marked as "You":
   const keywordFilteredOutlets = useMemo(() => {
-    if (!selectedKeyword) return currentOutlets;
+    const rawOutlets = currentOutlets;
     
     // Sort outlets: outlets that explicitly use the keyword first, then by rank
-    const matches = currentOutlets.filter(outlet => 
+    const matches = rawOutlets.filter(outlet => 
       outlet.keywords.some(k => k.toLowerCase() === selectedKeyword.toLowerCase()) ||
       outlet.category.toLowerCase().includes(selectedKeyword.toLowerCase().replace('near me', '').trim())
     );
 
-    // If matches are fewer than 3, fallback to showing all currentOutlets with relevant rank
-    const resultList = matches.length > 0 ? matches : currentOutlets;
+    const resultList = matches.length > 0 ? matches : rawOutlets;
 
     // Apply Top N slice
     const limit = topSort === 'Top 5' ? 5 : topSort === 'Top 10' ? 10 : topSort === 'Top 15' ? 15 : 20;
-    return resultList.slice(0, limit);
-  }, [currentOutlets, selectedKeyword, topSort]);
+    
+    // Dynamically mark active listing as "You" with 0 m distance
+    return resultList.slice(0, limit).map(outlet => {
+      const isThisYou = outlet.listingKey === activeListing.name ||
+        outlet.name.toLowerCase().includes(activeListing.outletName.toLowerCase().slice(0, 8)) ||
+        (activeListing.name === 'ROYAL RIDERS' && outlet.name.toLowerCase().includes('royal enfield'));
+
+      return {
+        ...outlet,
+        isYou: isThisYou,
+        distance: isThisYou ? '0 m' : outlet.distance
+      };
+    });
+  }, [currentOutlets, selectedKeyword, topSort, activeListing]);
 
   // Keywords to display (first 10 or all)
   const displayedKeywords = useMemo(() => {
@@ -594,19 +1905,27 @@ export function GeoBizKeywordTracker() {
     return currentPincodeObj.keywords.slice(0, 10);
   }, [currentPincodeObj, showAllKeywords]);
 
-  // Top Categories from Image 1
-  const topCategories = [
-    'Two Wheeler Repair Shop',
-    'Helmet Shop',
-    'Two Wheeler Dealer',
-    'Motorcycle shop',
-    'Used motorcycle dealer',
-    'Motorcycle parts store',
-    'Finance broker',
-    'Motor scooter dealer',
-    'Motor vehicle dealer',
-    'Auto parts store'
-  ];
+  // Donut chart calculation for Card 1 (Keywords Tracked in 4 Categories)
+  const donutSlices = useMemo(() => {
+    const { total, branded, navigational, transactional, informational } = activeListing.categoriesBreakdown;
+    const safeTotal = total > 0 ? total : 1;
+
+    const brandedPct = Math.round((branded / safeTotal) * 100);
+    const navPct = Math.round((navigational / safeTotal) * 100);
+    const transPct = Math.round((transactional / safeTotal) * 100);
+    const infoPct = Math.round((informational / safeTotal) * 100);
+
+    return {
+      brandedPct,
+      navPct,
+      transPct,
+      infoPct,
+      // Offsets for stacked strokeDasharray on SVG circumference 100
+      offsetNav: -transPct,
+      offsetBranded: -(transPct + navPct),
+      offsetInfo: -(transPct + navPct + brandedPct)
+    };
+  }, [activeListing]);
 
   return (
     <div className="flex flex-col gap-6 animate-fade-in select-none pb-12">
@@ -636,7 +1955,7 @@ export function GeoBizKeywordTracker() {
                 onClick={() => setIsListingDropdownOpen(!isListingDropdownOpen)}
                 className="flex items-center gap-2 text-[20px] font-black text-text-primary hover:text-primary transition-colors cursor-pointer group"
               >
-                <span>Selected Listing: <span className="text-[#6366f1] underline decoration-dashed decoration-1 underline-offset-4">{selectedListing}</span></span>
+                <span>Selected Listing: <span className="text-[#6366f1] underline decoration-dashed decoration-1 underline-offset-4">{activeListing.displayName}</span></span>
                 {/* Google G Logo */}
                 <div className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] bg-white shadow-2xs border border-slate-200">
                   <span className="text-blue-500">G</span>
@@ -645,38 +1964,41 @@ export function GeoBizKeywordTracker() {
               </button>
 
               {isListingDropdownOpen && (
-                <div className="absolute left-0 top-full mt-2 w-64 bg-white border border-border-default rounded-xl shadow-xl z-50 p-1.5 animate-in fade-in zoom-in-95">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary px-3 py-1.5">Available Listings</div>
-                  {['TRIUMPH', 'RDB SUZUKI', 'JSB BAJAJ', 'ROYAL RIDERS', 'CHETAK HUB'].map((brand) => (
-                    <button
-                      key={brand}
-                      type="button"
-                      onClick={() => {
-                        setSelectedListing(brand);
-                        setIsListingDropdownOpen(false);
-                        triggerToast(`Switched active listing to ${brand}`);
-                      }}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
-                        selectedListing === brand ? 'bg-primary/10 text-primary font-bold' : 'text-text-secondary hover:bg-slate-50'
-                      }`}
-                    >
-                      <span>{brand}</span>
-                      {selectedListing === brand && <Check className="w-4 h-4 text-primary" />}
-                    </button>
-                  ))}
+                <div className="absolute left-0 top-full mt-2 w-72 bg-white border border-border-default rounded-xl shadow-xl z-50 p-1.5 animate-in fade-in zoom-in-95">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary px-3 py-1.5">Select Outlet Listing</div>
+                  {Object.keys(LISTING_PROFILES).map((brandKey) => {
+                    const prof = LISTING_PROFILES[brandKey];
+                    const isSelected = selectedListing === brandKey;
+                    return (
+                      <button
+                        key={brandKey}
+                        type="button"
+                        onClick={() => handleSelectListing(brandKey)}
+                        className={`w-full text-left px-3 py-2 rounded-lg text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                          isSelected ? 'bg-primary/10 text-primary font-bold' : 'text-text-secondary hover:bg-slate-50'
+                        }`}
+                      >
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900">{prof.displayName}</span>
+                          <span className="text-[11px] text-slate-500">{prof.area} • Pincode {prof.pincode}</span>
+                        </div>
+                        {isSelected && <Check className="w-4 h-4 text-primary shrink-0" />}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Metadata subline matching Image 3 */}
+        {/* Metadata subline dynamically derived from active listing */}
         <div className="flex flex-wrap items-center gap-4 text-[12px] text-text-tertiary font-medium pt-2 border-t border-border-default/60">
-          <div>Keywords Tracked : <span className="font-bold text-text-primary">{currentPincodeObj.totalTracked}</span></div>
+          <div>Keywords Tracked : <span className="font-bold text-text-primary">{activeListing.keywordsTracked}</span></div>
           <span>•</span>
-          <div>Last Update : <span className="font-bold text-text-primary">3 months ago</span></div>
+          <div>Last Update : <span className="font-bold text-text-primary">{activeListing.lastUpdated}</span></div>
           <span>•</span>
-          <div>Subscription Status : <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Enterprise Plan</span></div>
+          <div>Subscription Status : <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">{activeListing.plan}</span></div>
         </div>
 
         {/* ================================================================== */}
@@ -759,7 +2081,7 @@ export function GeoBizKeywordTracker() {
       </div>
 
       {/* ==================================================================== */}
-      {/* 2. HYPERLOCAL RANKING DATA: TOP 3 KPI CARDS (Matching Image 3)       */}
+      {/* 2. HYPERLOCAL RANKING DATA: TOP 3 KPI CARDS                          */}
       {/* ==================================================================== */}
       <div className="flex flex-col gap-3">
         <h2 className="text-[19px] font-black text-text-primary tracking-tight">HyperLocal Ranking Data</h2>
@@ -785,57 +2107,76 @@ export function GeoBizKeywordTracker() {
                     fill="none"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
-                  {/* Transactional Slice (orange 70%) */}
-                  <path
-                    className="text-[#ea580c]"
-                    strokeDasharray="70, 100"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                  {/* Navigational Slice (blue 25%) */}
-                  <path
-                    className="text-[#2563eb]"
-                    strokeDasharray="25, 100"
-                    strokeDashoffset="-70"
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
+                  {/* Transactional Slice (orange) */}
+                  {donutSlices.transPct > 0 && (
+                    <path
+                      className="text-[#ea580c]"
+                      strokeDasharray={`${donutSlices.transPct}, 100`}
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      stroke="currentColor"
+                      fill="none"
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                  )}
+                  {/* Navigational Slice (blue) */}
+                  {donutSlices.navPct > 0 && (
+                    <path
+                      className="text-[#2563eb]"
+                      strokeDasharray={`${donutSlices.navPct}, 100`}
+                      strokeDashoffset={donutSlices.offsetNav}
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      stroke="currentColor"
+                      fill="none"
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                  )}
+                  {/* Branded Slice (green) */}
+                  {donutSlices.brandedPct > 0 && (
+                    <path
+                      className="text-[#10b981]"
+                      strokeDasharray={`${donutSlices.brandedPct}, 100`}
+                      strokeDashoffset={donutSlices.offsetBranded}
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      stroke="currentColor"
+                      fill="none"
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                  )}
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-[18px] font-black text-text-primary leading-none">27</span>
+                  <span className="text-[18px] font-black text-text-primary leading-none">
+                    {activeListing.categoriesBreakdown.total}
+                  </span>
                   <span className="text-[9px] font-bold text-text-tertiary uppercase">Keywords</span>
                 </div>
               </div>
 
-              {/* Legend List matching Image 3 */}
+              {/* Legend List */}
               <div className="flex flex-col gap-2 text-[12px] font-medium text-text-secondary">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
-                  <span>Branded - <span className="font-bold text-text-primary">0</span></span>
+                  <span>Branded - <span className="font-bold text-text-primary">{activeListing.categoriesBreakdown.branded}</span></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#2563eb]" />
-                  <span>Navigational - <span className="font-bold text-text-primary">7</span></span>
+                  <span>Navigational - <span className="font-bold text-text-primary">{activeListing.categoriesBreakdown.navigational}</span></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]" />
-                  <span>Transactional - <span className="font-bold text-text-primary">20</span></span>
+                  <span>Transactional - <span className="font-bold text-text-primary">{activeListing.categoriesBreakdown.transactional}</span></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]" />
-                  <span>Informational - <span className="font-bold text-text-primary">0</span></span>
+                  <span>Informational - <span className="font-bold text-text-primary">{activeListing.categoriesBreakdown.informational}</span></span>
                 </div>
               </div>
             </div>
 
             <div className="text-[11px] text-text-tertiary text-center pt-2 border-t border-border-default/60">
-              Categorized for Pincode {currentPincodeObj.pincode}
+              Categorized for {activeListing.outletName}
             </div>
           </div>
 
@@ -844,27 +2185,29 @@ export function GeoBizKeywordTracker() {
             <div className="flex items-center gap-1.5 text-[14px] font-bold text-text-secondary pb-3 border-b border-border-default/60">
               <span>Average Rank</span>
               <Info className="w-3.5 h-3.5 text-text-tertiary" />
-              <span className="text-[12px] text-text-tertiary font-normal">for {currentPincodeObj.totalTracked} Keywords</span>
+              <span className="text-[12px] text-text-tertiary font-normal">for {activeListing.keywordsTracked} Keywords</span>
             </div>
 
             <div className="py-4 flex flex-col gap-2.5">
               <div className="flex items-baseline gap-3">
-                <span className="text-[44px] font-black text-text-primary leading-none tracking-tight">20.0</span>
-                <span className="text-[12px] font-bold text-text-tertiary">WoW : <span className="text-slate-600">0%</span></span>
+                <span className="text-[44px] font-black text-text-primary leading-none tracking-tight">
+                  {activeListing.avgRank.toFixed(1)}
+                </span>
+                <span className="text-[12px] font-bold text-text-tertiary">WoW : <span className="text-slate-600">{activeListing.rankWoW}</span></span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 mt-1">
                 <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#ecfdf5] text-[#059669] border border-emerald-200">
-                  Improved: +0 Keywords
+                  Improved: +{activeListing.improvedKeywords} Keywords
                 </span>
                 <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#fff1f2] text-[#e11d48] border border-rose-200">
-                  Decreased: -0 Keywords
+                  Decreased: -{activeListing.decreasedKeywords} Keywords
                 </span>
               </div>
             </div>
 
             <div className="text-[11px] text-text-tertiary text-center pt-2 border-t border-border-default/60">
-              Last Updated : 24 Apr
+              Last Updated : {activeListing.lastUpdated}
             </div>
           </div>
 
@@ -887,8 +2230,8 @@ export function GeoBizKeywordTracker() {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-[#6366f1]"
-                    strokeDasharray="10, 100"
+                    className="text-[#6366f1] transition-all duration-700 ease-out"
+                    strokeDasharray={`${Math.min(activeListing.visibilityScore, 100)}, 100`}
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     stroke="currentColor"
@@ -902,22 +2245,24 @@ export function GeoBizKeywordTracker() {
               </div>
 
               <div className="flex flex-col">
-                <span className="text-[36px] font-black text-text-primary leading-tight tracking-tight">10.00%</span>
+                <span className="text-[36px] font-black text-text-primary leading-tight tracking-tight">
+                  {activeListing.visibilityScore.toFixed(2)}%
+                </span>
                 <span className="text-[12px] font-bold text-emerald-600 flex items-center gap-1">
-                  WoW : +10.0%
+                  WoW : {activeListing.visibilityWoW}
                 </span>
               </div>
             </div>
 
             <div className="text-[11px] text-text-tertiary text-center pt-2 border-t border-border-default/60">
-              Last Updated : 24 Apr
+              Last Updated : {activeListing.lastUpdated}
             </div>
           </div>
         </div>
       </div>
 
       {/* ==================================================================== */}
-      {/* 3. SORT BY KEYWORDS CHIPS (Matching Image 2)                         */}
+      {/* 3. SORT BY KEYWORDS CHIPS                                            */}
       {/* ==================================================================== */}
       <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-4">
         <div className="flex items-center justify-between">
@@ -938,7 +2283,7 @@ export function GeoBizKeywordTracker() {
           </button>
         </div>
 
-        {/* Array of Green Rounded Pill Buttons with Checkmark (Matching Image 2) */}
+        {/* Array of Green Rounded Pill Buttons with Checkmark */}
         <div className="flex flex-wrap gap-2 items-center">
           {displayedKeywords.map((kw, idx) => {
             const isSelected = selectedKeyword.toLowerCase() === kw.toLowerCase();
@@ -965,7 +2310,7 @@ export function GeoBizKeywordTracker() {
       </div>
 
       {/* ==================================================================== */}
-      {/* 4. COMPETITORS RANKING ANALYSIS & GOOGLE VIEW (Matching Image 2)     */}
+      {/* 4. COMPETITORS RANKING ANALYSIS & GOOGLE VIEW                        */}
       {/* ==================================================================== */}
       <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -1000,7 +2345,7 @@ export function GeoBizKeywordTracker() {
               </button>
             </div>
 
-            {/* Sort By Pills matching Image 2 */}
+            {/* Sort By Pills */}
             <div className="flex items-center gap-1 text-[12px] text-text-secondary">
               <span className="font-bold mr-1">Sort By :</span>
               {(['Top 5', 'Top 10', 'Top 15', 'Top 20'] as const).map((tier) => (
@@ -1022,7 +2367,7 @@ export function GeoBizKeywordTracker() {
         </div>
 
         {/* ------------------------------------------------------------------ */}
-        {/* VIEW A: COMPETITORS RANKING TABLE (Exact Image 2 layout)           */}
+        {/* VIEW A: COMPETITORS RANKING TABLE                                  */}
         {/* ------------------------------------------------------------------ */}
         {viewMode === 'table' ? (
           <div className="overflow-x-auto rounded-[16px] border border-border-default">
@@ -1057,15 +2402,15 @@ export function GeoBizKeywordTracker() {
               </thead>
               <tbody className="bg-white divide-y divide-border-default">
                 {keywordFilteredOutlets.map((outlet) => (
-                  <tr key={outlet.id} className="hover:bg-slate-50/70 transition-colors">
-                    {/* Rank with pink/red background pill matching Image 2 */}
+                  <tr key={outlet.id} className={`hover:bg-slate-50/70 transition-colors ${outlet.isYou ? 'bg-indigo-50/20' : ''}`}>
+                    {/* Rank with pink/red background pill */}
                     <td className="px-4 py-3.5 align-middle">
                       <span className="px-2.5 py-1 rounded text-[11.5px] font-black text-[#e11d48] bg-[#fff1f2] border border-rose-200 inline-block font-mono">
                         {outlet.rank.toFixed(2)}
                       </span>
                     </td>
 
-                    {/* Competitor details matching Image 2 */}
+                    {/* Competitor details */}
                     <td className="px-4 py-3.5 align-middle">
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -1097,12 +2442,12 @@ export function GeoBizKeywordTracker() {
                       </div>
                     </td>
 
-                    {/* Distance matching Image 2 */}
+                    {/* Distance */}
                     <td className="px-4 py-3.5 align-middle text-center font-bold text-slate-700 font-mono">
                       {outlet.distance}
                     </td>
 
-                    {/* Share of Voice matching Image 2 */}
+                    {/* Share of Voice */}
                     <td className="px-4 py-3.5 align-middle">
                       <div className="flex items-center gap-3">
                         <span 
@@ -1113,7 +2458,7 @@ export function GeoBizKeywordTracker() {
                           <div 
                             className="h-full rounded-full transition-all duration-500" 
                             style={{ 
-                              width: `${Math.min(outlet.shareOfVoice * 4, 100)}%`, 
+                              width: `${Math.min(outlet.shareOfVoice * 3.5, 100)}%`, 
                               backgroundColor: outlet.color 
                             }} 
                           />
@@ -1130,7 +2475,7 @@ export function GeoBizKeywordTracker() {
           </div>
         ) : (
           /* ------------------------------------------------------------------ */
-          /* VIEW B: GOOGLE LOCAL 3-PACK / SEARCH VIEW ("Data as shown in Google")*/
+          /* VIEW B: GOOGLE LOCAL 3-PACK / SEARCH VIEW                          */
           /* ------------------------------------------------------------------ */
           <div className="flex flex-col gap-4">
             <div className="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3 flex items-center justify-between text-[12px] text-slate-600">
@@ -1145,7 +2490,9 @@ export function GeoBizKeywordTracker() {
               {keywordFilteredOutlets.map((outlet, idx) => (
                 <div 
                   key={outlet.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative"
+                  className={`bg-white border rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative ${
+                    outlet.isYou ? 'border-[#6366f1]/40 ring-1 ring-[#6366f1]/20' : 'border-slate-200'
+                  }`}
                 >
                   {/* Google rank badge #1, #2, etc. */}
                   <div className="flex items-start justify-between gap-2">
@@ -1241,7 +2588,7 @@ export function GeoBizKeywordTracker() {
       </div>
 
       {/* ==================================================================== */}
-      {/* 5. COMPETITOR RATING VS SHARE OF VOICE (Matching Image 1)            */}
+      {/* 5. COMPETITOR RATING VS SHARE OF VOICE (Dynamic per selected outlet) */}
       {/* ==================================================================== */}
       <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1249,21 +2596,21 @@ export function GeoBizKeywordTracker() {
             <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitor Rating vs Share of Voice</h2>
             <div className="flex items-center gap-2 mt-0.5 text-[12px] text-text-secondary font-medium">
               <span className="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]" />
-              <span>Size of Circle = Share of voice</span>
+              <span>Size of Circle = Share of voice • Active: <strong>{activeListing.outletName}</strong></span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => triggerToast('Connecting with Virtual CMO AI assistant...')}
+              onClick={() => triggerToast(`Connecting with Virtual CMO AI assistant for ${activeListing.displayName}...`)}
               className="px-3 py-1.5 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-[12px] font-bold text-slate-700 shadow-2xs transition-colors cursor-pointer"
             >
               Ask Virtual CMO
             </button>
             <button
               type="button"
-              onClick={() => triggerToast('Opening interactive GeoBiz demo tour...')}
+              onClick={() => triggerToast(`Opening interactive GeoBiz demo tour for ${activeListing.displayName}...`)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#6366f1] hover:bg-[#4f46e5] text-white text-[12px] font-bold shadow-xs transition-colors cursor-pointer"
             >
               <PlayCircle className="w-3.5 h-3.5" />
@@ -1291,7 +2638,7 @@ export function GeoBizKeywordTracker() {
                 <span>0</span>
               </div>
 
-              {/* Chart Grid & Bubbles Container */}
+              {/* Chart Grid & Dynamic Bubbles Container */}
               <div className="relative flex-1 h-full border-l border-b border-slate-300">
                 {/* Horizontal Dotted Grid Lines */}
                 <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
@@ -1300,7 +2647,7 @@ export function GeoBizKeywordTracker() {
                   ))}
                 </div>
 
-                {/* Vertical Dotted Grid Lines (Ratings 3.3, 3.7, 4.1, 4.8) */}
+                {/* Vertical Dotted Grid Lines */}
                 <div className="absolute inset-0 flex justify-between pointer-events-none px-6">
                   <div className="h-full border-r border-dashed border-slate-200" />
                   <div className="h-full border-r border-dashed border-slate-200" />
@@ -1308,159 +2655,100 @@ export function GeoBizKeywordTracker() {
                   <div className="h-full border-r border-dashed border-slate-200" />
                 </div>
 
-                {/* BUBBLE 1: MotoZone Helmet Shopee (Top pink/purple circle, 1.7K reviews, 4.7 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm group"
-                  style={{ 
-                    left: '75%', 
-                    top: '8%', 
-                    width: '64px', 
-                    height: '64px', 
-                    backgroundColor: 'rgba(232, 121, 249, 0.45)', 
-                    border: '1.5px solid rgba(217, 70, 239, 0.8)' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets.find(o => o.name.includes('MotoZone')) || currentOutlets[0])}
-                  title="MotoZone Helmet Shopee • Rating 4.7 • 1.7K Reviews • Share of voice: 18.2%"
-                >
-                  <span className="text-[10px] text-fuchsia-700 font-bold">+</span>
-                </div>
-
-                {/* BUBBLE 2: Royal Enfield Showroom (Right yellow-orange circle, 1.1K reviews, 4.5 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm group"
-                  style={{ 
-                    left: '86%', 
-                    top: '42%', 
-                    width: '54px', 
-                    height: '54px', 
-                    backgroundColor: 'rgba(253, 186, 116, 0.55)', 
-                    border: '1.5px solid rgba(249, 115, 22, 0.8)' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets.find(o => o.name.includes('Royal Enfield')) || currentOutlets[0])}
-                  title="Royal Enfield Showroom • Rating 4.5 • 1,120 Reviews • Share of voice: 14.8%"
-                >
-                  <span className="text-[10px] text-orange-700 font-bold">+</span>
-                </div>
-
-                {/* BUBBLE 3: S.S Motors (Big orange-peach circle, 676 reviews, 4.4 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm group"
-                  style={{ 
-                    left: '68%', 
-                    top: '62%', 
-                    width: '84px', 
-                    height: '84px', 
-                    backgroundColor: 'rgba(254, 215, 170, 0.65)', 
-                    border: '1.5px solid rgba(251, 146, 60, 0.8)' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets.find(o => o.name.includes('S.S Motors')) || currentOutlets[0])}
-                  title="S.S Motors • Rating 4.4 • 676 Reviews • Share of voice: 4.2%"
-                >
-                  <span className="text-[10px] text-orange-800 font-bold">+</span>
-                </div>
-
-                {/* BUBBLE 4: Competitor Pink Circle (340 reviews, 4.8 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm group"
-                  style={{ 
-                    left: '84%', 
-                    top: '78%', 
-                    width: '60px', 
-                    height: '60px', 
-                    backgroundColor: 'rgba(244, 114, 182, 0.45)', 
-                    border: '1.5px solid rgba(236, 72, 153, 0.8)' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets[2])}
-                  title="Speed Auto Repair • Rating 4.8 • 340 Reviews • Share of voice: 8.5%"
-                >
-                  <span className="text-[10px] text-pink-700 font-bold">+</span>
-                </div>
-
-                {/* BUBBLE 5: Competitor Green Circle (Large green aura at bottom right, 4.8 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm group"
-                  style={{ 
-                    left: '78%', 
-                    top: '88%', 
-                    width: '88px', 
-                    height: '88px', 
-                    backgroundColor: 'rgba(167, 243, 208, 0.55)', 
-                    border: '1.5px solid rgba(52, 211, 153, 0.7)' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets[1])}
-                >
-                  <span className="text-[10px] text-emerald-800 font-bold">+</span>
-                </div>
-
-                {/* BUBBLE 6: "You" (Triumph Ashok Nagar: purple badge, 4.1 rating, 133 reviews) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-115 flex items-center justify-center shadow-md z-30"
-                  style={{ 
-                    left: '52%', 
-                    top: '87%', 
-                    width: '44px', 
-                    height: '44px', 
-                    backgroundColor: 'rgba(129, 140, 248, 0.55)', 
-                    border: '2px solid #6366f1' 
-                  }}
-                  onClick={() => setInspectedOutlet(currentOutlets.find(o => o.isYou) || currentOutlets[0])}
-                  title="You (Triumph Ashok Nagar) • Rating 4.1 • 133 Reviews • Share of voice: 2.5%"
-                >
-                  {/* Purple Pill "You" Badge */}
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#5b21b6] text-white text-[10px] font-black px-2 py-0.5 rounded shadow-sm whitespace-nowrap">
-                    You
-                  </div>
-                  <span className="text-[11px] text-indigo-900 font-black">●</span>
-                </div>
-
-                {/* BUBBLE 7: Low review outlier (3.3 rating) */}
-                <div 
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center shadow-sm"
-                  style={{ 
-                    left: '18%', 
-                    top: '94%', 
-                    width: '36px', 
-                    height: '36px', 
-                    backgroundColor: 'rgba(147, 197, 253, 0.6)', 
-                    border: '1.5px solid rgba(59, 130, 246, 0.8)' 
-                  }}
-                  title="Independent Garage • Rating 3.3 • 15 Reviews"
-                >
-                  <span className="text-[9px] text-blue-800 font-bold">+</span>
-                </div>
+                {/* Render Dynamic Scatter Bubbles for the active listing */}
+                {activeListing.bubbles.map((bubble) => {
+                  const isYou = bubble.isYou;
+                  return (
+                    <div
+                      key={bubble.id}
+                      className={`absolute transform -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-transform hover:scale-110 flex items-center justify-center group ${
+                        isYou ? 'z-30 shadow-md ring-2 ring-indigo-400/50' : 'shadow-xs'
+                      }`}
+                      style={{
+                        left: bubble.left,
+                        top: bubble.top,
+                        width: `${bubble.sizePx}px`,
+                        height: `${bubble.sizePx}px`,
+                        backgroundColor: bubble.color,
+                        border: bubble.borderColor.includes('solid') ? bubble.borderColor : `1.5px solid ${bubble.borderColor}`
+                      }}
+                      onClick={() => {
+                        const target = currentOutlets.find(o => o.name.toLowerCase().includes(bubble.name.toLowerCase().slice(0, 8))) || currentOutlets[0];
+                        setInspectedOutlet({
+                          ...target,
+                          name: bubble.name,
+                          rating: bubble.rating,
+                          reviews: bubble.reviews,
+                          shareOfVoice: bubble.shareOfVoice,
+                          isYou: bubble.isYou
+                        });
+                      }}
+                      title={`${isYou ? 'You: ' : ''}${bubble.name} • Rating: ${bubble.rating} • ${bubble.reviews} Reviews • Share of voice: ${bubble.shareOfVoice}%`}
+                    >
+                      {/* Purple Pill "You" Badge above the bubble */}
+                      {isYou && (
+                        <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#5b21b6] text-white text-[10px] font-black px-2 py-0.5 rounded shadow-sm whitespace-nowrap animate-bounce-subtle">
+                          You
+                        </div>
+                      )}
+                      <span className={`text-[10px] font-bold ${bubble.textColor || 'text-slate-800'}`}>
+                        {isYou ? '●' : '+'}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* X-axis Labels (Ratings 3.3, 3.7, 4.1, 4.8) */}
+            {/* X-axis Labels */}
             <div className="flex justify-between pl-12 pr-6 text-[10.5px] font-bold text-slate-500 pt-1.5 select-none">
-              <span>3.3</span>
-              <span>3.7</span>
-              <span className="text-[#6366f1] font-black underline">4.1 (You)</span>
-              <span>4.8</span>
+              <span>{activeListing.xAxisTicks.t1}</span>
+              <span>{activeListing.xAxisTicks.t2}</span>
+              <span className="text-[#6366f1] font-black underline">{activeListing.xAxisTicks.you}</span>
+              <span>{activeListing.xAxisTicks.t4}</span>
             </div>
             <div className="text-center text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
               Rating (Google Reviews)
             </div>
           </div>
 
-          {/* RIGHT: 6 STAT BOXES + INDUSTRY COMPARISON (5 Cols matching Image 1) */}
+          {/* RIGHT: 6 STAT BOXES + INDUSTRY COMPARISON */}
           <div className="lg:col-span-5 flex flex-col gap-4">
-            {/* 2x3 Stat Cards */}
+            {/* 2x3 Stat Cards derived dynamically from active listing */}
             <div className="grid grid-cols-2 gap-3">
               {/* Total Competitor */}
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Total Competitor</span>
-                <span className="text-[26px] font-black text-[#6366f1] mt-1 leading-none">31</span>
+                <span className="text-[26px] font-black text-[#6366f1] mt-1 leading-none">
+                  {activeListing.competitorStats.totalCompetitors}
+                </span>
               </div>
 
               {/* Competitor Density */}
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Competitor Density</span>
                 <div className="flex items-center justify-between gap-2 mt-1">
-                  <span className="text-[20px] font-black text-[#dc2626]">Medium</span>
-                  {/* Amber bar */}
+                  <span className={`text-[20px] font-black ${
+                    activeListing.competitorStats.density === 'High' 
+                      ? 'text-[#dc2626]' 
+                      : activeListing.competitorStats.density === 'Medium' 
+                      ? 'text-[#ea580c]' 
+                      : 'text-[#16a34a]'
+                  }`}>
+                    {activeListing.competitorStats.density}
+                  </span>
+                  {/* Dynamic density bar */}
                   <div className="w-16 h-2 rounded-full bg-slate-200 overflow-hidden">
-                    <div className="w-2/3 h-full bg-amber-500 rounded-full" />
+                    <div 
+                      className={`h-full rounded-full transition-all duration-500 ${
+                        activeListing.competitorStats.density === 'High' 
+                          ? 'bg-rose-500' 
+                          : activeListing.competitorStats.density === 'Medium' 
+                          ? 'bg-amber-500' 
+                          : 'bg-emerald-500'
+                      }`}
+                      style={{ width: `${activeListing.competitorStats.densityPercent}%` }}
+                    />
                   </div>
                 </div>
               </div>
@@ -1469,13 +2757,20 @@ export function GeoBizKeywordTracker() {
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Average Rating</span>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="text-[24px] font-black text-slate-800 leading-none">4.35</span>
+                  <span className="text-[24px] font-black text-slate-800 leading-none">
+                    {activeListing.competitorStats.avgRating.toFixed(2)}
+                  </span>
                   <div className="flex text-amber-400 text-xs">
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    <Star className="w-3.5 h-3.5 text-slate-300" />
+                    {[...Array(5)].map((_, i) => (
+                      <Star 
+                        key={i} 
+                        className={`w-3.5 h-3.5 ${
+                          i < Math.floor(activeListing.competitorStats.avgRating) 
+                            ? 'fill-amber-400 text-amber-400' 
+                            : 'text-slate-300'
+                        }`} 
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
@@ -1483,29 +2778,35 @@ export function GeoBizKeywordTracker() {
               {/* Average Reviews */}
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Average Reviews</span>
-                <span className="text-[24px] font-black text-[#2563eb] mt-1 leading-none">639.1</span>
+                <span className="text-[24px] font-black text-[#2563eb] mt-1 leading-none">
+                  {activeListing.competitorStats.avgReviews.toFixed(1)}
+                </span>
               </div>
 
               {/* Most Distant Competitor */}
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Most Distant Competitor</span>
-                <span className="text-[20px] font-black text-[#4338ca] mt-1 leading-none">6.10 km</span>
+                <span className="text-[20px] font-black text-[#4338ca] mt-1 leading-none">
+                  {activeListing.competitorStats.mostDistantKm}
+                </span>
               </div>
 
               {/* Nearest Competitor */}
               <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-3.5 flex flex-col">
                 <span className="text-[12px] font-bold text-slate-600">Nearest Competitor</span>
-                <span className="text-[20px] font-black text-[#0284c7] mt-1 leading-none">0.26 km</span>
+                <span className="text-[20px] font-black text-[#0284c7] mt-1 leading-none">
+                  {activeListing.competitorStats.nearestKm}
+                </span>
               </div>
             </div>
 
             {/* Industry Comparison & Top Categories Pills */}
             <div className="bg-[#fcfdfe] border border-slate-200/90 rounded-xl p-4 flex flex-col gap-2.5">
               <h3 className="text-[14px] font-bold text-slate-800">Industry Comparison</h3>
-              <div className="text-[11.5px] font-semibold text-slate-500">Top Categories</div>
+              <div className="text-[11.5px] font-semibold text-slate-500">Top Categories for {activeListing.displayName}</div>
 
               <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto custom-scrollbar">
-                {topCategories.map((cat, idx) => (
+                {activeListing.topCategories.map((cat, idx) => (
                   <span
                     key={idx}
                     className="px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#2563eb] bg-[#eff6ff] border border-[#bfdbfe] hover:bg-blue-100 transition-colors"
@@ -1531,7 +2832,14 @@ export function GeoBizKeywordTracker() {
                   <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-bold">G</span>
                   <span>Google Business Profile Detail</span>
                 </div>
-                <h2 className="text-[20px] font-black text-slate-900 mt-1">{inspectedOutlet.name}</h2>
+                <div className="flex items-center gap-2 mt-1">
+                  <h2 className="text-[20px] font-black text-slate-900">{inspectedOutlet.name}</h2>
+                  {inspectedOutlet.isYou && (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase">
+                      You
+                    </span>
+                  )}
+                </div>
               </div>
               <button
                 type="button"
@@ -1564,7 +2872,7 @@ export function GeoBizKeywordTracker() {
               <div className="flex items-center gap-2">
                 <span className="text-emerald-700 font-bold ml-6">{inspectedOutlet.openStatus}</span>
                 <span>•</span>
-                <span className="text-slate-500">{inspectedOutlet.distance} from your location</span>
+                <span className="text-slate-500">{inspectedOutlet.distance} from location</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
@@ -1608,7 +2916,7 @@ export function GeoBizKeywordTracker() {
               <button
                 type="button"
                 onClick={() => setInspectedOutlet(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-[12px] font-bold hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-[12px] font-bold hover:bg-slate-50 cursor-pointer"
               >
                 Close
               </button>
@@ -1618,7 +2926,7 @@ export function GeoBizKeywordTracker() {
                   triggerToast(`Exporting competitor intelligence report for ${inspectedOutlet.name}...`);
                   setInspectedOutlet(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#6366f1] text-white text-[12px] font-bold hover:bg-[#4f46e5] shadow-xs"
+                className="px-4 py-2 rounded-xl bg-[#6366f1] text-white text-[12px] font-bold hover:bg-[#4f46e5] shadow-xs cursor-pointer"
               >
                 Export Report
               </button>

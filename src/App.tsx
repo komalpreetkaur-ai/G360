@@ -347,9 +347,7 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
-        {activeTab === 'learning' ? (
-          <LearningView setToast={setToast} />
-        ) : selectedWorkspace === 'BAM' ? (
+        {selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
             <BamRepositoryView />
           ) : activeBamTab === 'creative-approval' ? (

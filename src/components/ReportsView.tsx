@@ -1847,12 +1847,12 @@ export function ReportsView() {
 
         </div>
 
-        {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
+        {/* ─── SECTION 3: ENGAGEMENT RATE BREAKDOWN (Above Data Table) ─────────── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">ER by format</h2>
+              <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">Engagement rate</h2>
               <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                 {periodBadgeText}
               </span>
@@ -1885,10 +1885,6 @@ export function ReportsView() {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1877f2]" />
                   <span>Facebook</span>
                 </button>
-              </div>
-
-              <div className="text-[13px] text-slate-400 font-medium">
-                By medium
               </div>
             </div>
           </div>

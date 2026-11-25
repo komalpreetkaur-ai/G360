@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { 
   GraduationCap, 
   Plus, 
@@ -19,6 +19,8 @@ import {
   Lightbulb, 
   Check, 
   Upload, 
+  UploadCloud,
+  Trash2,
   Eye, 
   TrendingUp, 
   Smartphone, 
@@ -285,6 +287,10 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [newLevel, setNewLevel] = useState<'Beginner' | 'Intermediate' | 'Advanced'>('Intermediate');
   const [newReadTime, setNewReadTime] = useState('4 min read');
   const [imagePreview, setImagePreview] = useState<string>(PRESET_IMAGES[0].url);
+  const [uploadedFileName, setUploadedFileName] = useState<string>('cover-image.jpg');
+  const [uploadedFileSize, setUploadedFileSize] = useState<string>('1.24 MB');
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Filter lessons
   const filteredLessons = useMemo(() => {
@@ -364,17 +370,53 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
     }
   };
 
+  // Image uploader handlers
+  const processFile = (file: File) => {
+    setUploadedFileName(file.name);
+    setUploadedFileSize((file.size / (1024 * 1024)).toFixed(2) + ' MB');
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const result = event.target?.result as string;
+      setNewImageUrl(result);
+      setImagePreview(result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      processFile(file);
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setImagePreview('');
+    setNewImageUrl('');
+    setUploadedFileName('');
+    setUploadedFileSize('');
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   // Handle Image Upload
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const result = event.target?.result as string;
-        setNewImageUrl(result);
-        setImagePreview(result);
-      };
-      reader.readAsDataURL(file);
+      processFile(file);
     }
   };
 
@@ -672,7 +714,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
             {/* Right Column: Cover Image & Live Card Preview (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
-              {/* Cover Image Selector */}
+              {/* Dedicated Image Uploader */}
               <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
@@ -681,74 +723,112 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   <span className="text-[11px] text-[#94A3B8]">16:9 or 4:3 Ratio</span>
                 </div>
 
-                {/* Preview Frame */}
-                <div className="w-full h-48 rounded-xl bg-slate-100 border border-[#E2E8F0] overflow-hidden relative group">
-                  <img
-                    src={imagePreview}
-                    alt="Cover Preview"
-                    className="w-full h-full object-cover"
-                    onError={() => setImagePreview(PRESET_IMAGES[0].url)}
-                  />
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-[10px] font-bold bg-black/60 text-white backdrop-blur-xs">
-                    Image Preview
+                {imagePreview ? (
+                  /* Active Uploaded Image State */
+                  <div className="space-y-3">
+                    <div 
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      onDrop={handleDrop}
+                      className="relative w-full h-52 rounded-2xl bg-slate-100 border border-[#E2E8F0] overflow-hidden group shadow-inner"
+                    >
+                      <img
+                        src={imagePreview}
+                        alt="Cover Preview"
+                        className="w-full h-full object-cover transition-transform group-hover:scale-102 duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          className="px-4 py-2 bg-white text-[#0F172A] rounded-xl text-xs font-bold shadow-md hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
+                          Change Image
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition-all flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                      <div className="flex items-center gap-2.5 overflow-hidden">
+                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
+                          <ImageIcon className="w-4 h-4" />
+                        </div>
+                        <div className="truncate">
+                          <p className="text-xs font-bold text-[#0F172A] truncate">
+                            {uploadedFileName || 'Cover Image Selected'}
+                          </p>
+                          <p className="text-[10px] text-[#94A3B8] font-medium">
+                            {uploadedFileSize || 'Ready for publishing'}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
+                        >
+                          Replace
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                          title="Remove image"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                {/* URL input */}
-                <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-[#64748B]">Image URL</label>
-                  <input
-                    type="url"
-                    placeholder="Paste image URL (e.g. https://images.unsplash.com/...)"
-                    value={newImageUrl}
-                    onChange={(e) => {
-                      setNewImageUrl(e.target.value);
-                      setImagePreview(e.target.value);
-                    }}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
-                  />
-                </div>
-
-                {/* File Upload Button */}
-                <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-xs font-semibold cursor-pointer transition-colors">
-                    <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
-                    <span>Upload Custom Photo</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={handleFileUpload}
-                    />
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8]">or pick a preset below</span>
-                </div>
-
-                {/* Presets */}
-                <div className="space-y-2 pt-2 border-t border-[#F1F5F9]">
-                  <label className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider block">
-                    Quick Preset Covers
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {PRESET_IMAGES.map((preset, idx) => (
-                      <button
-                        type="button"
-                        key={idx}
-                        onClick={() => {
-                          setNewImageUrl(preset.url);
-                          setImagePreview(preset.url);
-                        }}
-                        className={`text-[11px] px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
-                          newImageUrl === preset.url
-                            ? 'bg-[#1867FF] text-white font-bold shadow-xs'
-                            : 'bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]'
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
+                ) : (
+                  /* Empty Dropzone State */
+                  <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    onClick={() => fileInputRef.current?.click()}
+                    className={`group relative flex h-52 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed transition-all overflow-hidden ${
+                      isDragging 
+                        ? 'border-[#1867FF] bg-blue-50/60 scale-[1.01]' 
+                        : 'border-[#CBD5E1] hover:border-[#1867FF] hover:bg-blue-50/20 bg-[#F8FAFC]'
+                    }`}
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm flex items-center justify-center text-[#1867FF] group-hover:scale-110 transition-transform">
+                      <UploadCloud className="w-6 h-6" />
+                    </div>
+                    <div className="text-center space-y-0.5">
+                      <p className="text-xs md:text-sm font-bold text-[#0F172A]">
+                        Click to upload or drag & drop
+                      </p>
+                      <p className="text-[11px] text-[#64748B]">
+                        PNG, JPG, WEBP, GIF or SVG (max 10MB)
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full mt-1">
+                      Recommended 16:9 ratio
+                    </span>
                   </div>
-                </div>
+                )}
+
+                {/* Hidden File Input */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleFileUpload}
+                />
               </div>
 
               {/* Live Feed Card Preview */}

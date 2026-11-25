@@ -916,76 +916,127 @@ export function ReportsView() {
     // Slight recency boost for shorter date windows (active engagement momentum)
     const recencyBoost = daysFactor < 0.1 ? 1.04 : daysFactor < 0.3 ? 1.02 : 1.0;
 
-    // Base mock items matching the exact reference image
+    // Base items for Instagram & Facebook only matching the exact post types:
+    // Image Post, Carousel Post, Video Post, Reels, Story, Cover Image
     const baseItems = [
       {
-        id: 'tt-video',
-        platform: 'TikTok',
-        platformBadge: 'TT',
-        badgeBg: 'bg-[#00c4cc]',
-        format: 'Video',
-        baseCount: 107,
-        baseRate: 5.62,
-        color: '#00e5ff'
-      },
-      {
-        id: 'ig-reel',
+        id: 'ig-reels',
         platform: 'Instagram',
         platformBadge: 'IG',
         badgeBg: 'bg-[#e1306c]',
-        format: 'Reel',
+        format: 'Reels',
         baseCount: 95,
         baseRate: 5.39,
         color: '#e1306c'
       },
       {
-        id: 'ig-carousel',
+        id: 'ig-video-post',
         platform: 'Instagram',
         platformBadge: 'IG',
         badgeBg: 'bg-[#e1306c]',
-        format: 'Carousel',
+        format: 'Video Post',
+        baseCount: 64,
+        baseRate: 4.85,
+        color: '#e1306c'
+      },
+      {
+        id: 'ig-carousel-post',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Carousel Post',
         baseCount: 44,
         baseRate: 3.97,
         color: '#e1306c'
       },
       {
-        id: 'ig-static',
+        id: 'ig-image-post',
         platform: 'Instagram',
         platformBadge: 'IG',
         badgeBg: 'bg-[#e1306c]',
-        format: 'Static',
+        format: 'Image Post',
         baseCount: 47,
         baseRate: 3.63,
         color: '#e1306c'
       },
       {
-        id: 'fb-video',
+        id: 'ig-story',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Story',
+        baseCount: 58,
+        baseRate: 2.84,
+        color: '#e1306c'
+      },
+      {
+        id: 'fb-reels',
         platform: 'Facebook',
         platformBadge: 'FB',
         badgeBg: 'bg-[#1877f2]',
-        format: 'Video',
+        format: 'Reels',
+        baseCount: 82,
+        baseRate: 2.28,
+        color: '#1877f2'
+      },
+      {
+        id: 'ig-cover-image',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Cover Image',
+        baseCount: 14,
+        baseRate: 2.15,
+        color: '#e1306c'
+      },
+      {
+        id: 'fb-video-post',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Video Post',
         baseCount: 109,
         baseRate: 1.81,
         color: '#1877f2'
       },
       {
-        id: 'fb-carousel',
+        id: 'fb-carousel-post',
         platform: 'Facebook',
         platformBadge: 'FB',
         badgeBg: 'bg-[#1877f2]',
-        format: 'Carousel',
+        format: 'Carousel Post',
         baseCount: 68,
         baseRate: 1.78,
         color: '#1877f2'
       },
       {
-        id: 'fb-static',
+        id: 'fb-image-post',
         platform: 'Facebook',
         platformBadge: 'FB',
         badgeBg: 'bg-[#1877f2]',
-        format: 'Static',
+        format: 'Image Post',
         baseCount: 97,
         baseRate: 1.31,
+        color: '#1877f2'
+      },
+      {
+        id: 'fb-story',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Story',
+        baseCount: 36,
+        baseRate: 1.12,
+        color: '#1877f2'
+      },
+      {
+        id: 'fb-cover-image',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Cover Image',
+        baseCount: 18,
+        baseRate: 0.85,
         color: '#1877f2'
       }
     ];
@@ -1795,27 +1846,73 @@ export function ReportsView() {
         {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">ER by format</h2>
               <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                 {periodBadgeText}
               </span>
-              {appliedFilters.platform !== 'All' && (
-                <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50/80 px-2.5 py-0.5 rounded-full border border-blue-200">
-                  {appliedFilters.platform}
-                </span>
-              )}
             </div>
-            <div className="text-[13px] text-slate-400 font-medium">
-              By medium
+
+            <div className="flex items-center gap-3">
+              {/* Quick Platform Switcher */}
+              <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedFilters(prev => ({ ...prev, platform: 'All' }));
+                    setStagedPlatform('All');
+                  }}
+                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    appliedFilters.platform === 'All' 
+                      ? 'bg-white text-slate-900 shadow-2xs font-bold' 
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  All Platforms
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedFilters(prev => ({ ...prev, platform: 'Instagram' }));
+                    setStagedPlatform('Instagram');
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    appliedFilters.platform === 'Instagram' 
+                      ? 'bg-white text-[#e1306c] shadow-2xs font-bold' 
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e1306c]" />
+                  <span>Instagram</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedFilters(prev => ({ ...prev, platform: 'Facebook' }));
+                    setStagedPlatform('Facebook');
+                  }}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    appliedFilters.platform === 'Facebook' 
+                      ? 'bg-white text-[#1877f2] shadow-2xs font-bold' 
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1877f2]" />
+                  <span>Facebook</span>
+                </button>
+              </div>
+
+              <div className="text-[13px] text-slate-400 font-medium">
+                By medium
+              </div>
             </div>
           </div>
 
           {/* Formats Progress Rows */}
           <div className="flex flex-col gap-3.5">
             {erByFormatData.map((item) => {
-              // Calculate width against standard 6.0% ceiling so 5.62% reaches ~94%
+              // Calculate width against standard 6.0% ceiling so 5.39% reaches ~90%
               const maxRate = Math.max(...erByFormatData.map(f => f.rate), 6.0);
               const barWidthPercent = Math.min((item.rate / maxRate) * 100, 100);
 
@@ -1826,7 +1923,7 @@ export function ReportsView() {
                   title={`${item.platformBadge} ${item.format} • Count: ${item.count} • ER: ${item.rate.toFixed(2)}%`}
                 >
                   {/* Left Label: Platform Badge + Format Name + Count */}
-                  <div className="flex items-center gap-2.5 w-[150px] sm:w-[170px] shrink-0">
+                  <div className="flex items-center gap-2.5 w-[170px] sm:w-[195px] shrink-0">
                     <span 
                       className={`w-[22px] h-[22px] rounded-[6px] flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs ${item.badgeBg}`}
                     >

@@ -1,0 +1,1176 @@
+import React, { useState, useMemo } from 'react';
+import { 
+  GraduationCap, 
+  Plus, 
+  Search, 
+  BookOpen, 
+  Sparkles, 
+  Clock, 
+  Heart, 
+  CheckCircle2, 
+  X, 
+  ChevronRight, 
+  Image as ImageIcon, 
+  Filter, 
+  Layers, 
+  Tag, 
+  Share2, 
+  Bookmark, 
+  Lightbulb, 
+  Check, 
+  Upload, 
+  Eye, 
+  TrendingUp, 
+  Smartphone, 
+  Flame, 
+  Award,
+  ArrowRight
+} from 'lucide-react';
+
+export interface Lesson {
+  id: string;
+  title: string;
+  category: string;
+  platform: 'Instagram' | 'Facebook' | 'Both';
+  image: string;
+  description: string;
+  readTime: string;
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
+  date: string;
+  likes: number;
+  views: number;
+  isBookmarked?: boolean;
+  isCompleted?: boolean;
+  takeaways?: string[];
+  actionChecklist?: string[];
+  proTip?: string;
+}
+
+interface LearningViewProps {
+  setToast?: (toast: { message: string; type: 'success' | 'info' | 'error' } | null) => void;
+}
+
+const PRESET_IMAGES = [
+  { label: 'Reels Creator', url: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Carousel Studio', url: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Dealership Showroom', url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Analytics & Growth', url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Mobile Photography', url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80' },
+  { label: 'Social Strategy', url: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop&q=80' },
+];
+
+const INITIAL_LESSONS: Lesson[] = [
+  {
+    id: 'lesson-1',
+    title: 'The 3-Second Hook Rule: Skyrocketing Instagram & Facebook Reel Retention',
+    category: 'Reels & Short Video',
+    platform: 'Both',
+    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=80',
+    description: 'Master the art of stopping the endless scroll. Learn visual curiosity hooks, on-screen text framing, and audio sync methods that compel viewers to watch your car showcase or dealership highlight through the 15-second completion mark.',
+    readTime: '4 min read',
+    level: 'Intermediate',
+    date: 'Nov 2026',
+    likes: 142,
+    views: 1250,
+    takeaways: [
+      'Hook the audience within 1.5 seconds using unexpected motion or text overlays',
+      'Keep cuts brisk (every 1.5 - 2.5 seconds) to maintain elevated watch velocity',
+      'Use high-contrast closed captions placed in the middle third of the vertical frame'
+    ],
+    actionChecklist: [
+      'Record 3 alternate 2-second intros for your next inventory walkthrough',
+      'Add animated auto-captions with highlighted keywords',
+      'Test trending commercial-licensed background audio at 10-15% volume'
+    ],
+    proTip: 'Never start a Reel with a slow logo animation or a boring "Hey guys" greeting. Jump immediately into the payoff or an intriguing question!'
+  },
+  {
+    id: 'lesson-2',
+    title: 'High-Converting Instagram Carousels: The 7-Slide Storyboard Blueprint',
+    category: 'Carousel Strategies',
+    platform: 'Instagram',
+    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80',
+    description: 'Instagram carousels generate 3.1x higher engagement and bookmark rates than single image posts. Explore the proven 7-slide layout: Hook Slide, Problem Identification, Feature Deep Dives, Real-Life Proof, and the Final Action CTA.',
+    readTime: '5 min read',
+    level: 'Advanced',
+    date: 'Nov 2026',
+    likes: 189,
+    views: 1820,
+    takeaways: [
+      'Slide 1 is strictly for click-through; keep design bold, clean, and uncluttered',
+      'Use visual bridge lines or arrows connecting slides to trigger natural swiping',
+      'Slide 7 must feature a specific prompt: "Save for later" or "DM us for pricing"'
+    ],
+    actionChecklist: [
+      'Design a 5 to 7 slide walkthrough of a featured new arrival model',
+      'Ensure every slide maintains consistent font hierarchy and branded colors',
+      'Include a swipe indicator badge on the bottom-right of slide 1'
+    ],
+    proTip: 'If a user scrolls past your carousel without swiping, Instagram often shows them the 2nd slide on their next feed refresh! Make Slide 2 just as visually magnetic as Slide 1.'
+  },
+  {
+    id: 'lesson-3',
+    title: 'Facebook Local Community Engagement: Turning Page Fans into Foot Traffic',
+    category: 'Community & Audience',
+    platform: 'Facebook',
+    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80',
+    description: 'Facebook users strongly favor local community discussions, customer happy-handover photos, and authentic service advice over sterile corporate ads. Discover how to build authentic local dealership loyalty that converts.',
+    readTime: '6 min read',
+    level: 'Beginner',
+    date: 'Nov 2026',
+    likes: 95,
+    views: 940,
+    takeaways: [
+      'Customer delivery milestone photos receive 4.5x more comments from local friends',
+      'Tag local town locations, landmarks, and relevant partner businesses',
+      'Ask conversational questions at the end of each post to prompt comment discussions'
+    ],
+    actionChecklist: [
+      'Publish a "Customer of the Week" spotlight photo with customer permission',
+      'Pin your top promotional campaign or warranty guarantee to the top of your Facebook Page',
+      'Respond to all comments within 30 minutes to boost feed algorithm velocity'
+    ],
+    proTip: 'Facebook prioritizes posts that spark back-and-forth comment conversations between users. Ask polarizing but fun questions like "Automatic or Manual: Which do you prefer for weekend road trips?"'
+  },
+  {
+    id: 'lesson-4',
+    title: 'Cracking the 2026 Instagram Algorithm: The "Sends & Shares" Ranking Factor',
+    category: 'Algorithm & Growth',
+    platform: 'Instagram',
+    image: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop&q=80',
+    description: 'Head of Instagram Adam Mosseri revealed that "Sends per Reach" (sharing via DM) is the single heaviest ranking factor for viral reach. Learn how to craft content so relatable or valuable that users instinctively send it to their group chats.',
+    readTime: '5 min read',
+    level: 'Advanced',
+    date: 'Nov 2026',
+    likes: 245,
+    views: 2410,
+    takeaways: [
+      'Content that solves a problem or is highly humorous generates the highest DM share rate',
+      'Educational checklists and comparison infographics earn the highest bookmark rates',
+      'Aim for a Send-to-Reach ratio above 3% for algorithmic Explore Page promotion'
+    ],
+    actionChecklist: [
+      'Create a "5 Things to Inspect Before Buying a Used Vehicle" shareable graphic',
+      'Include an explicit prompt: "Send this to a friend who is shopping for a car!"',
+      'Review your Insights tab weekly to sort posts by "Shares"'
+    ],
+    proTip: 'Testimonial posts rarely get sent in DMs. Utility posts (tips, maintenance guides, price drops, secret vehicle features) get shared constantly.'
+  },
+  {
+    id: 'lesson-5',
+    title: 'Optimal Posting Times & Frequency: Maximum Dealership Reach & Impressions',
+    category: 'Posting Times & Schedule',
+    platform: 'Both',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
+    description: 'Timing matters more than ever. Across 500,000+ retail automotive posts, discover prime morning commute windows, midday lunch breaks, and weekend leisure browsing patterns to maximize initial organic velocity.',
+    readTime: '3 min read',
+    level: 'Beginner',
+    date: 'Nov 2026',
+    likes: 112,
+    views: 870,
+    takeaways: [
+      'Peak Instagram engagement windows: 11:30 AM - 1:30 PM and 7:00 PM - 9:30 PM',
+      'Peak Facebook engagement windows: 8:00 AM - 10:00 AM and 1:00 PM - 3:00 PM',
+      'Consistency trumps volume: 3 to 4 premium posts per week outperform 2 low-effort daily posts'
+    ],
+    actionChecklist: [
+      'Schedule your top weekly inventory video for Wednesday lunch hour',
+      'Reserve Friday evening for weekend promotional event announcements',
+      'Check your Socionix Analytics tab to identify your specific followers’ active hours'
+    ],
+    proTip: 'Schedule posts 15 minutes before the peak hour (e.g. 11:45 AM instead of 12:00 PM) so initial indexing occurs right as audiences open their apps.'
+  },
+  {
+    id: 'lesson-6',
+    title: 'Hashtags vs Keyword SEO: How Users Actually Find Your Content on Meta',
+    category: 'Captions & SEO',
+    platform: 'Instagram',
+    image: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&auto=format&fit=crop&q=80',
+    description: 'The era of pasting 30 generic hashtags is officially over. Meta’s AI now indexes audio transcriptions, caption keywords, and visual computer vision tags. Master semantic keyword copywriting that appears in top search results.',
+    readTime: '4 min read',
+    level: 'Intermediate',
+    date: 'Nov 2026',
+    likes: 134,
+    views: 1140,
+    takeaways: [
+      'Limit hashtags to 3-5 hyper-specific terms (e.g. #ChicagoCarDealer #PreOwnedSUVs)',
+      'Include search intent keywords naturally in the first two lines of your caption',
+      'Say key terms aloud in your Reels so automated audio captioning registers them'
+    ],
+    actionChecklist: [
+      'Audit your recent 5 post captions and remove spammy block hashtags',
+      'Incorporate location keywords ("Austin Texas car detailing") into your bio and captions',
+      'Search your top keywords in Instagram Explore to see what current ranking posts look like'
+    ],
+    proTip: 'Avoid banned or flagged generic hashtags like #cars or #followme. They trigger spam filters and can shadow-restrict your distribution.'
+  },
+  {
+    id: 'lesson-7',
+    title: 'Instagram Stories: Interactive Polls, Quizzes, and Lead Nurturing',
+    category: 'Stories & Interactive',
+    platform: 'Instagram',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+    description: 'Feed posts attract new followers, but Stories convert existing followers into paying customers. Learn the 3-part daily story arc: Behind-the-scenes teaser, interactive poll sticker, and direct message enquiry link.',
+    readTime: '4 min read',
+    level: 'Intermediate',
+    date: 'Nov 2026',
+    likes: 156,
+    views: 1390,
+    takeaways: [
+      'Interactive stickers (Polls, Emoji sliders, Quizzes) increase story completion by 40%',
+      'Keep stories raw, vertical, and personal rather than overly polished graphic ads',
+      'Use the Link sticker with high-intent CTA copy ("Book Test Drive", "View Window Sticker")'
+    ],
+    actionChecklist: [
+      'Post a daily morning Story featuring new stock arrival prep in the service bay',
+      'Add a 2-option poll: "Would you take this in Midnight Black or Glacier White?"',
+      'Follow up via DM with users who interact with your purchase intent polls'
+    ],
+    proTip: 'Never post 20 stories at once. Space 3 to 4 stories across morning, afternoon, and evening to keep your red story ring at the front of followers’ top trays.'
+  },
+  {
+    id: 'lesson-8',
+    title: 'Winning Facebook Ad Creatives & Thumbnails: Maximizing Click-Through Rates',
+    category: 'Creative & Copywriting',
+    platform: 'Facebook',
+    image: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&auto=format&fit=crop&q=80',
+    description: 'Design Facebook visual assets that break through feed fatigue. Understand how framing, color temperature, authentic dealership faces, and clear benefit callouts drive down Cost-Per-Lead (CPL) by up to 48%.',
+    readTime: '5 min read',
+    level: 'Advanced',
+    date: 'Nov 2026',
+    likes: 121,
+    views: 1030,
+    takeaways: [
+      'Images with real human staff members outperform generic stock photography by 2.8x',
+      'Maintain 4:5 or 1:1 aspect ratio for optimal desktop and mobile feed screen real estate',
+      'Place compelling warranty or pricing offers in high-contrast corner badge stickers'
+    ],
+    actionChecklist: [
+      'Photograph your real sales or technician team in clean uniform next to featured vehicles',
+      'A/B test a bright natural daylight shot against an indoor studio shot',
+      'Ensure primary headline text is concise (under 8 words) for instant readability'
+    ],
+    proTip: 'Avoid using manufacturer press photos alone. Local customers immediately recognise and trust real photos taken on your actual dealership lot.'
+  }
+];
+
+const CATEGORIES = [
+  'All Categories',
+  'Reels & Short Video',
+  'Carousel Strategies',
+  'Community & Audience',
+  'Algorithm & Growth',
+  'Posting Times & Schedule',
+  'Captions & SEO',
+  'Stories & Interactive',
+  'Creative & Copywriting'
+];
+
+export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
+  const [lessons, setLessons] = useState<Lesson[]>(INITIAL_LESSONS);
+  const [selectedPlatform, setSelectedPlatform] = useState<'All' | 'Instagram' | 'Facebook'>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All Categories');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  // New Lesson Form State
+  const [newTitle, setNewTitle] = useState('');
+  const [newCategory, setNewCategory] = useState('Reels & Short Video');
+  const [newCustomCategory, setNewCustomCategory] = useState('');
+  const [newPlatform, setNewPlatform] = useState<'Instagram' | 'Facebook' | 'Both'>('Both');
+  const [newImageUrl, setNewImageUrl] = useState(PRESET_IMAGES[0].url);
+  const [newDescription, setNewDescription] = useState('');
+  const [newLevel, setNewLevel] = useState<'Beginner' | 'Intermediate' | 'Advanced'>('Intermediate');
+  const [newReadTime, setNewReadTime] = useState('4 min read');
+  const [imagePreview, setImagePreview] = useState<string>(PRESET_IMAGES[0].url);
+
+  // Filter lessons
+  const filteredLessons = useMemo(() => {
+    return lessons.filter(lesson => {
+      // Platform filter
+      if (selectedPlatform === 'Instagram' && lesson.platform !== 'Instagram' && lesson.platform !== 'Both') {
+        return false;
+      }
+      if (selectedPlatform === 'Facebook' && lesson.platform !== 'Facebook' && lesson.platform !== 'Both') {
+        return false;
+      }
+
+      // Category filter
+      if (selectedCategory !== 'All Categories' && lesson.category !== selectedCategory) {
+        return false;
+      }
+
+      // Search query
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase();
+        const matchesTitle = lesson.title.toLowerCase().includes(query);
+        const matchesDesc = lesson.description.toLowerCase().includes(query);
+        const matchesCat = lesson.category.toLowerCase().includes(query);
+        const matchesPlatform = lesson.platform.toLowerCase().includes(query);
+        if (!matchesTitle && !matchesDesc && !matchesCat && !matchesPlatform) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [lessons, selectedPlatform, selectedCategory, searchQuery]);
+
+  // Handle Like
+  const handleLikeLesson = (id: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setLessons(prev => prev.map(l => {
+      if (l.id === id) {
+        const isCurrentlyLiked = (l as any)._userLiked;
+        return {
+          ...l,
+          likes: isCurrentlyLiked ? l.likes - 1 : l.likes + 1,
+          _userLiked: !isCurrentlyLiked
+        };
+      }
+      return l;
+    }));
+
+    if (activeLesson && activeLesson.id === id) {
+      setActiveLesson(prev => prev ? {
+        ...prev,
+        likes: (prev as any)._userLiked ? prev.likes - 1 : prev.likes + 1,
+        _userLiked: !(prev as any)._userLiked
+      } : null);
+    }
+  };
+
+  // Handle Bookmark
+  const handleBookmark = (id: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setLessons(prev => prev.map(l => {
+      if (l.id === id) {
+        const nextState = !l.isBookmarked;
+        if (setToast) {
+          setToast({
+            message: nextState ? 'Lesson bookmarked to your saved guides!' : 'Lesson removed from bookmarks',
+            type: 'info'
+          });
+        }
+        return { ...l, isBookmarked: nextState };
+      }
+      return l;
+    }));
+
+    if (activeLesson && activeLesson.id === id) {
+      setActiveLesson(prev => prev ? { ...prev, isBookmarked: !prev.isBookmarked } : null);
+    }
+  };
+
+  // Handle Image Upload
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        setNewImageUrl(result);
+        setImagePreview(result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Handle Add Lesson Submit
+  const handleCreateLesson = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTitle.trim()) {
+      alert('Please enter a lesson title.');
+      return;
+    }
+    if (!newDescription.trim()) {
+      alert('Please enter a lesson description.');
+      return;
+    }
+
+    const finalCategory = newCategory === 'Other' && newCustomCategory.trim() 
+      ? newCustomCategory.trim() 
+      : newCategory;
+
+    const createdLesson: Lesson = {
+      id: `lesson-${Date.now()}`,
+      title: newTitle.trim(),
+      category: finalCategory,
+      platform: newPlatform,
+      image: newImageUrl.trim() || PRESET_IMAGES[0].url,
+      description: newDescription.trim(),
+      readTime: newReadTime || '5 min read',
+      level: newLevel,
+      date: 'Just now',
+      likes: 1,
+      views: 1,
+      takeaways: [
+        'Understand the core methodology outlined in this posting lesson',
+        'Execute consistent testing across your weekly content schedule',
+        'Analyze your engagement analytics within the Socionix Reports tab'
+      ],
+      actionChecklist: [
+        'Create a draft post incorporating this technique in Socionix',
+        'Check format guidelines for optimal mobile resolution',
+        'Publish or submit for dealer approval'
+      ],
+      proTip: 'Consistency and testing different creative angles is key to mastering organic social distribution on Meta platforms.'
+    };
+
+    setLessons(prev => [createdLesson, ...prev]);
+    setIsAddModalOpen(false);
+
+    // Reset Form
+    setNewTitle('');
+    setNewCategory('Reels & Short Video');
+    setNewCustomCategory('');
+    setNewPlatform('Both');
+    setNewImageUrl(PRESET_IMAGES[0].url);
+    setImagePreview(PRESET_IMAGES[0].url);
+    setNewDescription('');
+
+    if (setToast) {
+      setToast({
+        message: 'New lesson added successfully to Socionix Learning Hub!',
+        type: 'success'
+      });
+    }
+  };
+
+  return (
+    <div className="flex-1 bg-[#F8FAFC] min-h-screen p-6 md:p-8 font-sans">
+      {/* Top Banner / Header */}
+      <div className="max-w-7xl mx-auto space-y-6">
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
+          {/* Subtle background decoration */}
+          <div className="absolute -top-12 -right-12 w-64 h-64 bg-linear-to-br from-blue-50 to-indigo-50/50 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-linear-to-tr from-pink-50/40 to-blue-50/30 rounded-full blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Socionix Academy</span>
+              </div>
+              <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
+                Instagram & Facebook Learning Hub
+              </h1>
+              <p className="text-sm md:text-[14.5px] text-[#64748B] leading-relaxed">
+                Empower your dealership and marketing teams with actionable strategies, hook formulas, carousel frameworks, and algorithm insights for maximum reach and conversion.
+              </p>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setIsAddModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <span>Add Lesson</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Metrics Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#F1F5F9]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center font-bold">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-[#64748B]">Total Lessons</p>
+                <p className="text-lg font-bold text-[#0F172A]">{lessons.length}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#E1306C] flex items-center justify-center font-bold">
+                <Smartphone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-[#64748B]">Instagram Guides</p>
+                <p className="text-lg font-bold text-[#0F172A]">
+                  {lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1877F2] flex items-center justify-center font-bold">
+                <Share2 className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-[#64748B]">Facebook Guides</p>
+                <p className="text-lg font-bold text-[#0F172A]">
+                  {lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-[#64748B]">Avg Read Time</p>
+                <p className="text-lg font-bold text-[#0F172A]">4.5 mins</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Filter Controls Bar */}
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            {/* Platform Selector Tabs */}
+            <div className="flex items-center bg-[#F1F5F9] p-1 rounded-xl w-fit">
+              <button
+                onClick={() => setSelectedPlatform('All')}
+                className={`px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                  selectedPlatform === 'All'
+                    ? 'bg-white text-[#0F172A] shadow-xs'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
+                }`}
+              >
+                All Platforms ({lessons.length})
+              </button>
+              <button
+                onClick={() => setSelectedPlatform('Instagram')}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                  selectedPlatform === 'Instagram'
+                    ? 'bg-white text-[#E1306C] shadow-xs'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#E1306C]" />
+                Instagram ({lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length})
+              </button>
+              <button
+                onClick={() => setSelectedPlatform('Facebook')}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                  selectedPlatform === 'Facebook'
+                    ? 'bg-white text-[#1877F2] shadow-xs'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#1877F2]" />
+                Facebook ({lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length})
+              </button>
+            </div>
+
+            {/* Search Input */}
+            <div className="relative min-w-[280px] sm:min-w-[320px]">
+              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search strategies, reels, captions..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-[#0F172A] text-xs md:text-sm pl-10 pr-9 py-2.5 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
+            <span className="text-xs font-semibold text-[#64748B] shrink-0 mr-1 flex items-center gap-1">
+              <Filter className="w-3 h-3" /> Category:
+            </span>
+            {CATEGORIES.map((cat) => {
+              const count = cat === 'All Categories' 
+                ? lessons.length 
+                : lessons.filter(l => l.category === cat).length;
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#0F172A] text-white shadow-xs'
+                      : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {cat} {count > 0 && <span className="opacity-70 text-[10px] ml-1">({count})</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Lesson Cards Grid */}
+        {filteredLessons.length === 0 ? (
+          <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-12 text-center shadow-xs space-y-4">
+            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#1867FF] mx-auto flex items-center justify-center">
+              <BookOpen className="w-8 h-8" />
+            </div>
+            <div className="space-y-1 max-w-md mx-auto">
+              <h3 className="text-lg font-bold text-[#0F172A]">No matching lessons found</h3>
+              <p className="text-xs md:text-sm text-[#64748B]">
+                We couldn't find any lessons matching your search query or filters. Try adjusting your search or add a new lesson!
+              </p>
+            </div>
+            <div className="pt-2">
+              <button
+                onClick={() => {
+                  setSelectedPlatform('All');
+                  setSelectedCategory('All Categories');
+                  setSearchQuery('');
+                }}
+                className="px-4 py-2 text-xs font-bold text-[#1867FF] bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer mr-3"
+              >
+                Reset Filters
+              </button>
+              <button
+                onClick={() => setIsAddModalOpen(true)}
+                className="px-4 py-2 text-xs font-bold text-white bg-[#1867FF] hover:bg-[#0E57E8] rounded-lg transition-colors cursor-pointer"
+              >
+                + Add Lesson
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredLessons.map((lesson) => (
+              <div
+                key={lesson.id}
+                onClick={() => setActiveLesson(lesson)}
+                className="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-[22px] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group cursor-pointer"
+              >
+                {/* Lesson Thumbnail */}
+                <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={lesson.image}
+                    alt={lesson.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = PRESET_IMAGES[0].url;
+                    }}
+                  />
+                  {/* Platform Tag Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                    {lesson.platform === 'Instagram' && (
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#E1306C] shadow-sm backdrop-blur-xs flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E1306C]" />
+                        Instagram
+                      </span>
+                    )}
+                    {lesson.platform === 'Facebook' && (
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1877F2] shadow-sm backdrop-blur-xs flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1877F2]" />
+                        Facebook
+                      </span>
+                    )}
+                    {lesson.platform === 'Both' && (
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#0F172A] shadow-sm backdrop-blur-xs flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-amber-500" />
+                        IG & FB
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Level & Read Time */}
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur-xs">
+                      {lesson.readTime}
+                    </span>
+                  </div>
+
+                  {/* Category Pill Over Image Bottom */}
+                  <div className="absolute bottom-3 left-3">
+                    <span className="px-2.5 py-1 rounded-md text-[10.5px] font-bold tracking-wide uppercase bg-slate-900/80 text-white backdrop-blur-xs">
+                      {lesson.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#1867FF] transition-colors leading-snug line-clamp-2">
+                      {lesson.title}
+                    </h3>
+                    <p className="text-xs text-[#64748B] line-clamp-3 leading-relaxed">
+                      {lesson.description}
+                    </p>
+                  </div>
+
+                  {/* Footer Meta */}
+                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={(e) => handleLikeLesson(lesson.id, e)}
+                        className={`flex items-center gap-1 text-xs font-semibold transition-colors cursor-pointer ${
+                          (lesson as any)._userLiked ? 'text-red-500' : 'text-[#64748B] hover:text-red-500'
+                        }`}
+                        title="Like this lesson"
+                      >
+                        <Heart className={`w-3.5 h-3.5 ${(lesson as any)._userLiked ? 'fill-current' : ''}`} />
+                        <span>{lesson.likes}</span>
+                      </button>
+
+                      <button
+                        onClick={(e) => handleBookmark(lesson.id, e)}
+                        className={`text-xs transition-colors cursor-pointer ${
+                          lesson.isBookmarked ? 'text-[#1867FF]' : 'text-[#64748B] hover:text-[#1867FF]'
+                        }`}
+                        title="Bookmark"
+                      >
+                        <Bookmark className={`w-3.5 h-3.5 ${lesson.isBookmarked ? 'fill-current' : ''}`} />
+                      </button>
+
+                      <span className="text-[11px] text-[#94A3B8] font-medium">
+                        {lesson.level}
+                      </span>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1 text-xs font-bold text-[#1867FF] group-hover:translate-x-0.5 transition-transform">
+                      <span>Read</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ===================== ADD LESSON MODAL ===================== */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-white rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E2E8F0] p-6 md:p-8 space-y-6">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between pb-4 border-b border-[#F1F5F9]">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1867FF] uppercase tracking-wide">
+                  <GraduationCap className="w-4 h-4" />
+                  <span>Create Education Content</span>
+                </div>
+                <h2 className="text-xl font-black text-[#0F172A]">Add New Learning Lesson</h2>
+              </div>
+              <button
+                onClick={() => setIsAddModalOpen(false)}
+                className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Form */}
+            <form onSubmit={handleCreateLesson} className="space-y-5">
+              {/* Image Input Section */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Lesson Cover Image *
+                </label>
+                <div className="flex flex-col sm:flex-row gap-4 items-start">
+                  {/* Image Preview */}
+                  <div className="w-full sm:w-44 h-28 rounded-xl bg-slate-100 border border-[#E2E8F0] overflow-hidden shrink-0 relative group">
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                      onError={() => setImagePreview(PRESET_IMAGES[0].url)}
+                    />
+                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                      Live Preview
+                    </div>
+                  </div>
+
+                  <div className="flex-1 space-y-3 w-full">
+                    <div>
+                      <input
+                        type="url"
+                        placeholder="Paste image URL (e.g. https://images.unsplash.com/...)"
+                        value={newImageUrl}
+                        onChange={(e) => {
+                          setNewImageUrl(e.target.value);
+                          setImagePreview(e.target.value);
+                        }}
+                        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A]"
+                      />
+                    </div>
+
+                    {/* Local upload file trigger */}
+                    <div className="flex items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-lg text-xs font-semibold cursor-pointer transition-colors">
+                        <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
+                        <span>Upload Custom Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleFileUpload}
+                        />
+                      </label>
+                      <span className="text-[11px] text-[#94A3B8]">or pick a preset below</span>
+                    </div>
+
+                    {/* Quick Presets */}
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                      {PRESET_IMAGES.map((preset, idx) => (
+                        <button
+                          type="button"
+                          key={idx}
+                          onClick={() => {
+                            setNewImageUrl(preset.url);
+                            setImagePreview(preset.url);
+                          }}
+                          className={`text-[10.5px] px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-all cursor-pointer ${
+                            newImageUrl === preset.url
+                              ? 'bg-[#1867FF] text-white'
+                              : 'bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Title Input */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Lesson Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
+                />
+              </div>
+
+              {/* Platform & Category Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Platform Selection */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Platform *
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Both')}
+                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Both'
+                          ? 'bg-[#0F172A] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Both (IG & FB)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Instagram')}
+                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Instagram'
+                          ? 'bg-[#E1306C] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Instagram
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Facebook')}
+                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Facebook'
+                          ? 'bg-[#1877F2] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Facebook
+                    </button>
+                  </div>
+                </div>
+
+                {/* Category Selection */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Category *
+                  </label>
+                  <select
+                    value={newCategory}
+                    onChange={(e) => setNewCategory(e.target.value)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
+                  >
+                    {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                    <option value="Other">Other (Custom Category)</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* If "Other" category is chosen */}
+              {newCategory === 'Other' && (
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Custom Category Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter custom category name"
+                    value={newCustomCategory}
+                    onChange={(e) => setNewCustomCategory(e.target.value)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A]"
+                  />
+                </div>
+              )}
+
+              {/* Description Input */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Lesson Description & Instructions *
+                  </label>
+                  <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
+                </div>
+                <textarea
+                  required
+                  rows={5}
+                  placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
+                  value={newDescription}
+                  onChange={(e) => setNewDescription(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-3.5 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y"
+                />
+              </div>
+
+              {/* Read Time & Skill Level */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Experience Level
+                  </label>
+                  <select
+                    value={newLevel}
+                    onChange={(e) => setNewLevel(e.target.value as any)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2 rounded-xl outline-hidden text-[#0F172A]"
+                  >
+                    <option value="Beginner">Beginner (Foundational)</option>
+                    <option value="Intermediate">Intermediate (Practitioner)</option>
+                    <option value="Advanced">Advanced (Growth Hacker)</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Estimated Read Time
+                  </label>
+                  <input
+                    type="text"
+                    value={newReadTime}
+                    onChange={(e) => setNewReadTime(e.target.value)}
+                    placeholder="e.g. 4 min read"
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2 rounded-xl outline-hidden text-[#0F172A]"
+                  />
+                </div>
+              </div>
+
+              {/* Submit Buttons */}
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#F1F5F9]">
+                <button
+                  type="button"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+                >
+                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                  <span>Publish Lesson</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ===================== LESSON READER MODAL ===================== */}
+      {activeLesson && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="bg-white rounded-[24px] max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E2E8F0] p-6 md:p-8 space-y-6">
+            {/* Header / Nav */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1867FF] border border-blue-200">
+                  {activeLesson.category}
+                </span>
+                <span className="text-xs text-[#94A3B8] font-medium">•</span>
+                <span className="text-xs text-[#64748B] font-semibold">{activeLesson.readTime}</span>
+                <span className="text-xs text-[#94A3B8] font-medium">•</span>
+                <span className="text-xs text-[#64748B] font-semibold">{activeLesson.level}</span>
+              </div>
+              <button
+                onClick={() => setActiveLesson(null)}
+                className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Cover Image */}
+            <div className="relative h-64 md:h-72 w-full rounded-2xl overflow-hidden bg-slate-100">
+              <img
+                src={activeLesson.image}
+                alt={activeLesson.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <div className="flex items-center gap-2 mb-2">
+                  {activeLesson.platform === 'Instagram' && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1306C] text-white">
+                      Instagram Focused
+                    </span>
+                  )}
+                  {activeLesson.platform === 'Facebook' && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1877F2] text-white">
+                      Facebook Focused
+                    </span>
+                  )}
+                  {activeLesson.platform === 'Both' && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">
+                      Meta Cross-Platform
+                    </span>
+                  )}
+                </div>
+                <h2 className="text-xl md:text-2xl font-black text-white tracking-tight leading-tight">
+                  {activeLesson.title}
+                </h2>
+              </div>
+            </div>
+
+            {/* Content Body */}
+            <div className="space-y-6 text-[#0F172A]">
+              {/* Detailed Description */}
+              <div className="space-y-3">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Strategy Breakdown</h4>
+                <p className="text-sm md:text-[15px] leading-relaxed text-[#334155] font-normal whitespace-pre-line">
+                  {activeLesson.description}
+                </p>
+              </div>
+
+              {/* Key Takeaways */}
+              {activeLesson.takeaways && activeLesson.takeaways.length > 0 && (
+                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#1867FF] flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    Key Takeaways & Formulas
+                  </h4>
+                  <ul className="space-y-2">
+                    {activeLesson.takeaways.map((takeaway, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-[#334155]">
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                        <span>{takeaway}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Action Checklist */}
+              {activeLesson.actionChecklist && activeLesson.actionChecklist.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Execution Checklist</h4>
+                  <div className="space-y-2">
+                    {activeLesson.actionChecklist.map((item, idx) => (
+                      <label
+                        key={idx}
+                        className="flex items-start gap-3 p-3 rounded-xl border border-[#E2E8F0] hover:bg-[#F8FAFC] cursor-pointer transition-colors"
+                      >
+                        <input
+                          type="checkbox"
+                          className="mt-0.5 h-4 w-4 rounded-md border-gray-300 text-[#1867FF] focus:ring-[#1867FF]"
+                        />
+                        <span className="text-xs md:text-sm text-[#334155] leading-snug">{item}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Pro Tip Callout */}
+              {activeLesson.proTip && (
+                <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
+                  <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-bold text-amber-900 uppercase tracking-wider">Expert Pro Tip</p>
+                    <p className="text-xs md:text-[13px] text-amber-800 leading-relaxed">{activeLesson.proTip}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Reader Footer Actions */}
+            <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => handleLikeLesson(activeLesson.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    (activeLesson as any)._userLiked
+                      ? 'bg-red-50 border-red-200 text-red-600'
+                      : 'border-[#E2E8F0] text-[#64748B] hover:text-red-600'
+                  }`}
+                >
+                  <Heart className={`w-4 h-4 ${(activeLesson as any)._userLiked ? 'fill-current' : ''}`} />
+                  <span>{activeLesson.likes} Likes</span>
+                </button>
+
+                <button
+                  onClick={() => handleBookmark(activeLesson.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    activeLesson.isBookmarked
+                      ? 'bg-blue-50 border-blue-200 text-[#1867FF]'
+                      : 'border-[#E2E8F0] text-[#64748B] hover:text-[#1867FF]'
+                  }`}
+                >
+                  <Bookmark className={`w-4 h-4 ${activeLesson.isBookmarked ? 'fill-current' : ''}`} />
+                  <span>{activeLesson.isBookmarked ? 'Saved' : 'Bookmark'}</span>
+                </button>
+              </div>
+
+              <button
+                onClick={() => {
+                  if (setToast) {
+                    setToast({
+                      message: 'Great job! You have completed this lesson.',
+                      type: 'success'
+                    });
+                  }
+                  setActiveLesson(null);
+                }}
+                className="px-5 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Mark as Finished</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+export default LearningView;

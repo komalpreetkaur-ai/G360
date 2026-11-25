@@ -14,6 +14,7 @@ import { AccountsView } from './components/AccountsView';
 import { ActivityLogView } from './components/ActivityLogView';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { ReportsView } from './components/ReportsView';
+import { LearningView } from './components/LearningView';
 import { DuplicateConfirmModal } from './components/DuplicateConfirmModal';
 import { RejectReasonModal } from './components/RejectReasonModal';
 import { Toast } from './components/Toast';
@@ -44,7 +45,7 @@ export default function App() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
-  const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'>('recent');
+  const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs' | 'learning'>('recent');
   const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Socionix');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
@@ -404,6 +405,8 @@ export default function App() {
           <AccountsView setToast={setToast} />
         ) : activeTab === 'reports' ? (
           <ReportsView />
+        ) : activeTab === 'learning' ? (
+          <LearningView setToast={setToast} />
         ) : activeTab === 'activity-logs' ? (
           <ActivityLogView setToast={setToast} />
         ) : (

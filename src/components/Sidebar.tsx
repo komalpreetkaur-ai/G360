@@ -25,7 +25,8 @@ import {
   Repeat,
   FolderOpen,
   ChevronUp,
-  Search
+  Search,
+  GraduationCap
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -199,8 +200,8 @@ export function Sidebar({
   userProfile,
   setUserProfile
 }: { 
-  activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs'; 
-  setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs') => void; 
+  activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs' | 'learning'; 
+  setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs' | 'learning') => void; 
   selectedWorkspace: string;
   setSelectedWorkspace: (workspace: string) => void;
   activeBamTab: 'repository' | 'creative-approval' | 'translation' | 'image-editor';
@@ -246,6 +247,7 @@ export function Sidebar({
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'accounts', label: 'Accounts', icon: UserCog },
     { id: 'reports', label: 'Reports', icon: FileText },
+    { id: 'learning', label: 'Learning', icon: GraduationCap },
     { id: 'approvals', label: 'Approvals', icon: CalendarCheck },
     { id: 'activity-logs', label: 'Activity Logs', icon: List }
   ] as const;
@@ -253,9 +255,9 @@ export function Sidebar({
   type MenuTabId = typeof allMenuItems[number]['id'];
 
   const menuByRole: Record<'publisher' | 'editor' | 'superadmin', readonly MenuTabId[]> = {
-    publisher: ['recent', 'approvals'],
-    editor: ['recent', 'approvals'],
-    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'approvals', 'activity-logs']
+    publisher: ['recent', 'approvals', 'learning'],
+    editor: ['recent', 'approvals', 'learning'],
+    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'learning', 'approvals', 'activity-logs']
   };
 
   const platforms = [

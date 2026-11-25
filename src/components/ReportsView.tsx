@@ -1002,9 +1002,12 @@ export function ReportsView() {
     });
 
     // Compute dynamic count & rate
+    const isDefaultPeriod = (datePreset === "Jun' 2026" || datePreset === "Select Period" || datePreset === "All Time") && !range?.from;
+    const isDefaultFilters = filterRatio === 1.0 && appliedFilters.zone === 'All' && appliedFilters.region === 'All' && appliedFilters.dealer === 'All' && !searchName;
+
     return platformFiltered.map(item => {
-      // If default 30-day baseline and full outlet set, keep exact numbers from screenshot
-      if (daysFactor === 1.0 && filterRatio === 1.0 && erFactor === 1.0) {
+      // If default baseline and full outlet set, keep exact numbers from reference design
+      if (isDefaultPeriod && isDefaultFilters) {
         return {
           ...item,
           count: item.baseCount,
@@ -1021,7 +1024,7 @@ export function ReportsView() {
         rate: calculatedRate
       };
     });
-  }, [datePreset, range, filteredData, appliedFilters.platform]);
+  }, [datePreset, range, filteredData, appliedFilters.platform, appliedFilters.zone, appliedFilters.region, appliedFilters.dealer, searchName]);
 
   // Dropdown render helper matching Image 1
   const renderFilterDropdown = (
@@ -1790,21 +1793,21 @@ export function ReportsView() {
         </div>
 
         {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
-        <div className="bg-[#111722] border border-[#1e293b] rounded-[22px] p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <h2 className="text-[16px] font-bold text-white tracking-tight">ER by format</h2>
-              <span className="text-[11px] font-semibold text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-full border border-slate-700/80">
+              <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">ER by format</h2>
+              <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                 {periodBadgeText}
               </span>
               {appliedFilters.platform !== 'All' && (
-                <span className="text-[11px] font-semibold text-blue-400 bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-800/50">
+                <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50/80 px-2.5 py-0.5 rounded-full border border-blue-200">
                   {appliedFilters.platform}
                 </span>
               )}
             </div>
-            <div className="text-[13px] text-slate-400 font-normal">
+            <div className="text-[13px] text-slate-400 font-medium">
               By medium
             </div>
           </div>
@@ -1812,33 +1815,33 @@ export function ReportsView() {
           {/* Formats Progress Rows */}
           <div className="flex flex-col gap-3.5">
             {erByFormatData.map((item) => {
-              // Calculate width against max value or standard 6.0% ceiling so 5.62% reaches ~94%
+              // Calculate width against standard 6.0% ceiling so 5.62% reaches ~94%
               const maxRate = Math.max(...erByFormatData.map(f => f.rate), 6.0);
               const barWidthPercent = Math.min((item.rate / maxRate) * 100, 100);
 
               return (
                 <div 
                   key={item.id} 
-                  className="flex items-center gap-4 text-[13px] py-0.5 px-1.5 rounded-lg hover:bg-slate-800/30 transition-colors group"
+                  className="flex items-center gap-4 text-[13px] py-1 px-2 rounded-xl hover:bg-slate-50/80 transition-colors group"
                   title={`${item.platformBadge} ${item.format} • Count: ${item.count} • ER: ${item.rate.toFixed(2)}%`}
                 >
                   {/* Left Label: Platform Badge + Format Name + Count */}
                   <div className="flex items-center gap-2.5 w-[150px] sm:w-[170px] shrink-0">
                     <span 
-                      className={`w-[22px] h-[22px] rounded-[5px] flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs ${item.badgeBg}`}
+                      className={`w-[22px] h-[22px] rounded-[6px] flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs ${item.badgeBg}`}
                     >
                       {item.platformBadge}
                     </span>
-                    <span className="font-medium text-slate-200 text-[13.5px]">
+                    <span className="font-semibold text-slate-800 text-[13.5px]">
                       {item.format}
                     </span>
-                    <span className="text-[12px] text-slate-500 font-normal ml-0.5">
+                    <span className="text-[12px] text-slate-400 font-normal ml-0.5">
                       {item.count}
                     </span>
                   </div>
 
                   {/* Middle Progress Track & Bar */}
-                  <div className="flex-1 h-[7px] bg-[#1a2333] rounded-full overflow-hidden relative">
+                  <div className="flex-1 h-[8px] bg-slate-100 rounded-full overflow-hidden relative border border-slate-200/50">
                     <div 
                       className="h-full rounded-full transition-all duration-700 ease-out"
                       style={{ 
@@ -1849,7 +1852,7 @@ export function ReportsView() {
                   </div>
 
                   {/* Right Percentage */}
-                  <div className="w-[60px] text-right text-[13.5px] font-semibold text-slate-200 shrink-0 font-mono">
+                  <div className="w-[60px] text-right text-[13.5px] font-bold text-slate-800 shrink-0 font-mono">
                     {item.rate.toFixed(2)}%
                   </div>
                 </div>

@@ -769,63 +769,259 @@ export function ReportsView() {
 
   // Filter Data Logic
   const filteredData = useMemo(() => {
-    return mockReportData.filter(row => {
-      // 1. Business Vertical
-      if (appliedFilters.vertical !== 'All' && row.vertical !== appliedFilters.vertical) {
-        return false;
+    // Determine date range multiplier and label
+    let daysMultiplier = 1.0;
+    let periodLabel = "Jun' 2026";
+
+    if (datePreset === 'Today' || (range?.from && !range.to && range.from.toDateString() === new Date().toDateString())) {
+      daysMultiplier = 1 / 30;
+      periodLabel = 'Today';
+    } else if (datePreset === 'Last 7 Days') {
+      daysMultiplier = 7 / 30;
+      periodLabel = 'Last 7 Days';
+    } else if (datePreset === 'Last 30 Days') {
+      daysMultiplier = 1.0;
+      periodLabel = 'Last 30 Days';
+    } else if (datePreset === 'Jun\' 2026') {
+      daysMultiplier = 1.0;
+      periodLabel = "Jun' 2026";
+    } else if (range?.from) {
+      if (range.to) {
+        const diffMs = Math.abs(range.to.getTime() - range.from.getTime());
+        const days = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)) + 1);
+        daysMultiplier = days / 30;
+        periodLabel = `${format(range.from, 'dd MMM')} - ${format(range.to, 'dd MMM yyyy')}`;
+      } else {
+        daysMultiplier = 1 / 30;
+        periodLabel = format(range.from, 'dd MMM yyyy');
       }
-      // 2. Zones
-      if (appliedFilters.zone !== 'All' && row.zone !== appliedFilters.zone) {
-        return false;
-      }
-      // 3. Regions
-      if (appliedFilters.region !== 'All' && row.region !== appliedFilters.region) {
-        return false;
-      }
-      // 4. Dealer Group
-      if (appliedFilters.dealerGroup !== 'All' && (row.dealerGroup || row.dealerName) !== appliedFilters.dealerGroup) {
-        return false;
-      }
-      // 5. Dealer
-      if (appliedFilters.dealer !== 'All' && row.dealerOutlet !== appliedFilters.dealer) {
-        return false;
-      }
-      // 6. Platform Filter
-      if (appliedFilters.platform !== 'All' && row.platform !== appliedFilters.platform) {
-        return false;
-      }
-      // 7. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
-      if (searchName) {
-        const query = searchName.toLowerCase();
-        const matchesName = row.dealerName.toLowerCase().includes(query);
-        const matchesOutlet = row.dealerOutlet.toLowerCase().includes(query);
-        const matchesCode = row.dealerCode.toLowerCase().includes(query);
-        if (!matchesName && !matchesOutlet && !matchesCode) {
+    }
+
+    return mockReportData
+      .filter(row => {
+        // 1. Business Vertical
+        if (appliedFilters.vertical !== 'All' && row.vertical !== appliedFilters.vertical) {
           return false;
         }
-      }
-      // 7. Date Range Filter
-      if (range && range.from) {
-        const periodDate = parsePeriod(row.period);
-        const periodTime = periodDate.getTime();
-        const fromDate = new Date(range.from.getFullYear(), range.from.getMonth(), 1);
-        const fromTime = fromDate.getTime();
-        
-        if (range.to) {
-          const toDate = new Date(range.to.getFullYear(), range.to.getMonth(), 1);
-          const toTime = toDate.getTime();
-          if (periodTime < fromTime || periodTime > toTime) {
-            return false;
-          }
-        } else {
-          if (periodTime !== fromTime) {
+        // 2. Zones
+        if (appliedFilters.zone !== 'All' && row.zone !== appliedFilters.zone) {
+          return false;
+        }
+        // 3. Regions
+        if (appliedFilters.region !== 'All' && row.region !== appliedFilters.region) {
+          return false;
+        }
+        // 4. Dealer Group
+        if (appliedFilters.dealerGroup !== 'All' && (row.dealerGroup || row.dealerName) !== appliedFilters.dealerGroup) {
+          return false;
+        }
+        // 5. Dealer
+        if (appliedFilters.dealer !== 'All' && row.dealerOutlet !== appliedFilters.dealer) {
+          return false;
+        }
+        // 6. Platform Filter
+        if (appliedFilters.platform !== 'All' && row.platform !== appliedFilters.platform) {
+          return false;
+        }
+        // 7. Search Filter (Matches dealerName, dealerOutlet, or dealerCode)
+        if (searchName) {
+          const query = searchName.toLowerCase();
+          const matchesName = row.dealerName.toLowerCase().includes(query);
+          const matchesOutlet = row.dealerOutlet.toLowerCase().includes(query);
+          const matchesCode = row.dealerCode.toLowerCase().includes(query);
+          if (!matchesName && !matchesOutlet && !matchesCode) {
             return false;
           }
         }
+        return true;
+      })
+      .map(row => {
+        // Adapt metrics dynamically when date range is selected
+        if (daysMultiplier !== 1.0 || (periodLabel !== "Jun' 2026" && datePreset !== 'Select Period')) {
+          return {
+            ...row,
+            period: periodLabel,
+            publishedPost: Math.max(1, Math.round(row.publishedPost * daysMultiplier)),
+            publishedStaticPost: Math.round(row.publishedStaticPost * daysMultiplier),
+            publishedVideoPost: Math.round(row.publishedVideoPost * daysMultiplier),
+            totalPagePost: Math.max(1, Math.round(row.totalPagePost * daysMultiplier)),
+            reach: Math.round(row.reach * daysMultiplier),
+            engagements: Math.round(row.engagements * daysMultiplier),
+            likes: Math.round(row.likes * daysMultiplier),
+            comments: Math.round(row.comments * daysMultiplier),
+            shares: Math.round(row.shares * daysMultiplier),
+            reachPaid: Math.round(row.reachPaid * daysMultiplier),
+            reachOrganic: Math.round(row.reachOrganic * daysMultiplier),
+            prevMonthPosts: Math.round(row.prevMonthPosts * daysMultiplier),
+            prevMonthEngagements: Math.round(row.prevMonthEngagements * daysMultiplier),
+            prevMonthReach: Math.round(row.prevMonthReach * daysMultiplier)
+          };
+        }
+        return row;
+      });
+  }, [appliedFilters, searchName, range, datePreset]);
+
+  // Active period display label for the ER by format section
+  const periodBadgeText = useMemo(() => {
+    if (datePreset === 'Today') return 'Today';
+    if (datePreset === 'Last 7 Days') return 'Last 7 Days';
+    if (datePreset === 'Last 30 Days') return 'Last 30 Days';
+    if (datePreset === 'Jun\' 2026') return "Jun' 2026";
+    if (range?.from) {
+      if (range.to) {
+        return `${format(range.from, 'dd MMM')} - ${format(range.to, 'dd MMM yyyy')}`;
       }
-      return true;
+      return format(range.from, 'dd MMM yyyy');
+    }
+    return datePreset !== 'Select Period' ? datePreset : "Jun' 2026";
+  }, [datePreset, range]);
+
+  // ER by Format calculation responding dynamically to Date Range, Platform & Outlet filters
+  const erByFormatData = useMemo(() => {
+    // 1. Calculate time window factor based on selected date range / preset
+    let daysFactor = 1.0;
+    if (datePreset === 'Today' || (range?.from && !range.to && range.from.toDateString() === new Date().toDateString())) {
+      daysFactor = 1 / 30;
+    } else if (datePreset === 'Last 7 Days') {
+      daysFactor = 7 / 30;
+    } else if (datePreset === 'Last 30 Days' || datePreset === "Jun' 2026" || datePreset === 'All Time' || datePreset === 'Select Period') {
+      daysFactor = 1.0;
+    } else if (range?.from) {
+      if (range.to) {
+        const diffMs = Math.abs(range.to.getTime() - range.from.getTime());
+        const days = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)) + 1);
+        daysFactor = days / 30;
+      } else {
+        daysFactor = 1 / 30;
+      }
+    }
+
+    // 2. Calculate filter ratio (outlets filtered vs total)
+    const totalOutlets = mockReportData.length || 12;
+    const activeOutlets = filteredData.length;
+    const filterRatio = activeOutlets > 0 ? (activeOutlets / totalOutlets) : 1.0;
+
+    // 3. Compute ER adjustment based on engagement rate in current filtered data vs baseline
+    let erFactor = 1.0;
+    if (activeOutlets > 0) {
+      const totalEng = filteredData.reduce((acc, r) => acc + (r.engagements || 0), 0);
+      const totalRch = filteredData.reduce((acc, r) => acc + (r.reach || 0), 0);
+      if (totalRch > 0 && totalEng > 0) {
+        const currentAvgEr = (totalEng / totalRch) * 100;
+        // Smoothly adjust centered at 10.34% baseline
+        erFactor = Math.max(0.75, Math.min(1.35, currentAvgEr / 10.34));
+      }
+    }
+
+    // Slight recency boost for shorter date windows (active engagement momentum)
+    const recencyBoost = daysFactor < 0.1 ? 1.04 : daysFactor < 0.3 ? 1.02 : 1.0;
+
+    // Base mock items matching the exact reference image
+    const baseItems = [
+      {
+        id: 'tt-video',
+        platform: 'TikTok',
+        platformBadge: 'TT',
+        badgeBg: 'bg-[#00c4cc]',
+        format: 'Video',
+        baseCount: 107,
+        baseRate: 5.62,
+        color: '#00e5ff'
+      },
+      {
+        id: 'ig-reel',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Reel',
+        baseCount: 95,
+        baseRate: 5.39,
+        color: '#e1306c'
+      },
+      {
+        id: 'ig-carousel',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Carousel',
+        baseCount: 44,
+        baseRate: 3.97,
+        color: '#e1306c'
+      },
+      {
+        id: 'ig-static',
+        platform: 'Instagram',
+        platformBadge: 'IG',
+        badgeBg: 'bg-[#e1306c]',
+        format: 'Static',
+        baseCount: 47,
+        baseRate: 3.63,
+        color: '#e1306c'
+      },
+      {
+        id: 'fb-video',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Video',
+        baseCount: 109,
+        baseRate: 1.81,
+        color: '#1877f2'
+      },
+      {
+        id: 'fb-carousel',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Carousel',
+        baseCount: 68,
+        baseRate: 1.78,
+        color: '#1877f2'
+      },
+      {
+        id: 'fb-static',
+        platform: 'Facebook',
+        platformBadge: 'FB',
+        badgeBg: 'bg-[#1877f2]',
+        format: 'Static',
+        baseCount: 97,
+        baseRate: 1.31,
+        color: '#1877f2'
+      }
+    ];
+
+    // Filter by active platform dropdown selection
+    const platformFiltered = baseItems.filter(item => {
+      if (appliedFilters.platform === 'Facebook') {
+        return item.platform === 'Facebook';
+      }
+      if (appliedFilters.platform === 'Instagram') {
+        return item.platform === 'Instagram';
+      }
+      return true; // 'All'
     });
-  }, [appliedFilters, searchName, range]);
+
+    // Compute dynamic count & rate
+    return platformFiltered.map(item => {
+      // If default 30-day baseline and full outlet set, keep exact numbers from screenshot
+      if (daysFactor === 1.0 && filterRatio === 1.0 && erFactor === 1.0) {
+        return {
+          ...item,
+          count: item.baseCount,
+          rate: item.baseRate
+        };
+      }
+
+      const calculatedCount = Math.max(1, Math.round(item.baseCount * daysFactor * filterRatio));
+      const calculatedRate = Number((item.baseRate * erFactor * recencyBoost).toFixed(2));
+
+      return {
+        ...item,
+        count: calculatedCount,
+        rate: calculatedRate
+      };
+    });
+  }, [datePreset, range, filteredData, appliedFilters.platform]);
 
   // Dropdown render helper matching Image 1
   const renderFilterDropdown = (
@@ -1593,7 +1789,76 @@ export function ReportsView() {
 
         </div>
 
-        {/* ─── SECTION 3: EXPANDED COLUMNS & ROOMY DATA TABLE ───────────────── */}
+        {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
+        <div className="bg-[#111722] border border-[#1e293b] rounded-[22px] p-6 shadow-sm flex flex-col gap-5">
+          {/* Header */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <h2 className="text-[16px] font-bold text-white tracking-tight">ER by format</h2>
+              <span className="text-[11px] font-semibold text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-full border border-slate-700/80">
+                {periodBadgeText}
+              </span>
+              {appliedFilters.platform !== 'All' && (
+                <span className="text-[11px] font-semibold text-blue-400 bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-800/50">
+                  {appliedFilters.platform}
+                </span>
+              )}
+            </div>
+            <div className="text-[13px] text-slate-400 font-normal">
+              By medium
+            </div>
+          </div>
+
+          {/* Formats Progress Rows */}
+          <div className="flex flex-col gap-3.5">
+            {erByFormatData.map((item) => {
+              // Calculate width against max value or standard 6.0% ceiling so 5.62% reaches ~94%
+              const maxRate = Math.max(...erByFormatData.map(f => f.rate), 6.0);
+              const barWidthPercent = Math.min((item.rate / maxRate) * 100, 100);
+
+              return (
+                <div 
+                  key={item.id} 
+                  className="flex items-center gap-4 text-[13px] py-0.5 px-1.5 rounded-lg hover:bg-slate-800/30 transition-colors group"
+                  title={`${item.platformBadge} ${item.format} • Count: ${item.count} • ER: ${item.rate.toFixed(2)}%`}
+                >
+                  {/* Left Label: Platform Badge + Format Name + Count */}
+                  <div className="flex items-center gap-2.5 w-[150px] sm:w-[170px] shrink-0">
+                    <span 
+                      className={`w-[22px] h-[22px] rounded-[5px] flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs ${item.badgeBg}`}
+                    >
+                      {item.platformBadge}
+                    </span>
+                    <span className="font-medium text-slate-200 text-[13.5px]">
+                      {item.format}
+                    </span>
+                    <span className="text-[12px] text-slate-500 font-normal ml-0.5">
+                      {item.count}
+                    </span>
+                  </div>
+
+                  {/* Middle Progress Track & Bar */}
+                  <div className="flex-1 h-[7px] bg-[#1a2333] rounded-full overflow-hidden relative">
+                    <div 
+                      className="h-full rounded-full transition-all duration-700 ease-out"
+                      style={{ 
+                        width: `${barWidthPercent}%`, 
+                        backgroundColor: item.color 
+                      }} 
+                    />
+                  </div>
+
+                  {/* Right Percentage */}
+                  <div className="w-[60px] text-right text-[13.5px] font-semibold text-slate-200 shrink-0 font-mono">
+                    {item.rate.toFixed(2)}%
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ─── SECTION 4: EXPANDED COLUMNS & ROOMY DATA TABLE ───────────────── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] shadow-sm overflow-hidden flex flex-col shrink-0 min-h-[580px]">
           <div className="w-full overflow-x-auto relative flex-1 min-h-[500px] table-scroll-container">
             <table className="w-full reports-table text-left text-[13px] min-w-max">

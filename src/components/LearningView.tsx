@@ -24,7 +24,8 @@ import {
   Smartphone, 
   Flame, 
   Award,
-  ArrowRight
+  ArrowRight,
+  ArrowLeft
 } from 'lucide-react';
 
 export interface Lesson {
@@ -272,7 +273,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All Categories');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [currentScreen, setCurrentScreen] = useState<'hub' | 'create-lesson'>('hub');
 
   // New Lesson Form State
   const [newTitle, setNewTitle] = useState('');
@@ -419,7 +420,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
     };
 
     setLessons(prev => [createdLesson, ...prev]);
-    setIsAddModalOpen(false);
+    setCurrentScreen('hub');
 
     // Reset Form
     setNewTitle('');
@@ -437,6 +438,381 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       });
     }
   };
+
+  if (currentScreen === 'create-lesson') {
+    return (
+      <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
+        <div className="max-w-7xl mx-auto space-y-6 pb-24">
+          {/* Top Bar with Back and Actions */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCurrentScreen('hub')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] hover:bg-slate-50 text-xs font-bold transition-all shadow-xs cursor-pointer group"
+              >
+                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+                <span>Back to Learning Hub</span>
+              </button>
+              <div className="h-4 w-[1px] bg-[#CBD5E1] hidden sm:block" />
+              <div className="text-xs font-semibold text-[#64748B] hidden sm:flex items-center gap-1.5">
+                <span>Socionix</span>
+                <span>/</span>
+                <span>Learning Hub</span>
+                <span>/</span>
+                <span className="text-[#0F172A] font-bold">Add New Lesson</span>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCurrentScreen('hub')}
+                className="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleCreateLesson}
+                className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <span>Publish Lesson</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Screen Title Banner */}
+          <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Create Education Content</span>
+              </div>
+              <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
+                Add New Learning Lesson
+              </h1>
+              <p className="text-xs md:text-sm text-[#64748B] leading-relaxed">
+                Design and publish actionable strategies, hook formulas, carousel storyboards, and algorithm insights for Instagram & Facebook dealership workflows.
+              </p>
+            </div>
+          </div>
+
+          {/* Form & Live Preview Grid */}
+          <form onSubmit={handleCreateLesson} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Column: Form Fields (7 cols) */}
+            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs space-y-6">
+              {/* Title */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Lesson Title *
+                  </label>
+                  <span className="text-[11px] text-[#94A3B8]">{newTitle.length}/100</span>
+                </div>
+                <input
+                  type="text"
+                  required
+                  maxLength={100}
+                  placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-sm md:text-[15px] px-4 py-3 rounded-xl outline-hidden transition-all text-[#0F172A] font-semibold placeholder:text-[#94A3B8]"
+                />
+              </div>
+
+              {/* Platform & Category */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Platform */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Platform *
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Both')}
+                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Both'
+                          ? 'bg-[#0F172A] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Both (IG & FB)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Instagram')}
+                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Instagram'
+                          ? 'bg-[#E1306C] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Instagram
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewPlatform('Facebook')}
+                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                        newPlatform === 'Facebook'
+                          ? 'bg-[#1877F2] text-white shadow-xs'
+                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      Facebook
+                    </button>
+                  </div>
+                </div>
+
+                {/* Category */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Category *
+                  </label>
+                  <select
+                    value={newCategory}
+                    onChange={(e) => setNewCategory(e.target.value)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
+                  >
+                    {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                    <option value="Other">Other (Custom Category)</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Custom Category if "Other" */}
+              {newCategory === 'Other' && (
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Custom Category Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter custom category name"
+                    value={newCustomCategory}
+                    onChange={(e) => setNewCustomCategory(e.target.value)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  />
+                </div>
+              )}
+
+              {/* Description */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Lesson Description & Instructions *
+                  </label>
+                  <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
+                </div>
+                <textarea
+                  required
+                  rows={6}
+                  placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
+                  value={newDescription}
+                  onChange={(e) => setNewDescription(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y font-normal"
+                />
+              </div>
+
+              {/* Level & Read Time */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Experience Level
+                  </label>
+                  <select
+                    value={newLevel}
+                    onChange={(e) => setNewLevel(e.target.value as any)}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  >
+                    <option value="Beginner">Beginner (Foundational)</option>
+                    <option value="Intermediate">Intermediate (Practitioner)</option>
+                    <option value="Advanced">Advanced (Growth Hacker)</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Estimated Read Time
+                  </label>
+                  <input
+                    type="text"
+                    value={newReadTime}
+                    onChange={(e) => setNewReadTime(e.target.value)}
+                    placeholder="e.g. 4 min read"
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  />
+                </div>
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#F1F5F9]">
+                <button
+                  type="button"
+                  onClick={() => setCurrentScreen('hub')}
+                  className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+                >
+                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                  <span>Publish Lesson</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Cover Image & Live Card Preview (5 cols) */}
+            <div className="lg:col-span-5 space-y-6">
+              {/* Cover Image Selector */}
+              <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                    Lesson Cover Image *
+                  </label>
+                  <span className="text-[11px] text-[#94A3B8]">16:9 or 4:3 Ratio</span>
+                </div>
+
+                {/* Preview Frame */}
+                <div className="w-full h-48 rounded-xl bg-slate-100 border border-[#E2E8F0] overflow-hidden relative group">
+                  <img
+                    src={imagePreview}
+                    alt="Cover Preview"
+                    className="w-full h-full object-cover"
+                    onError={() => setImagePreview(PRESET_IMAGES[0].url)}
+                  />
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-[10px] font-bold bg-black/60 text-white backdrop-blur-xs">
+                    Image Preview
+                  </div>
+                </div>
+
+                {/* URL input */}
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-[#64748B]">Image URL</label>
+                  <input
+                    type="url"
+                    placeholder="Paste image URL (e.g. https://images.unsplash.com/...)"
+                    value={newImageUrl}
+                    onChange={(e) => {
+                      setNewImageUrl(e.target.value);
+                      setImagePreview(e.target.value);
+                    }}
+                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  />
+                </div>
+
+                {/* File Upload Button */}
+                <div className="flex items-center gap-3">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-xs font-semibold cursor-pointer transition-colors">
+                    <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
+                    <span>Upload Custom Photo</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handleFileUpload}
+                    />
+                  </label>
+                  <span className="text-[11px] text-[#94A3B8]">or pick a preset below</span>
+                </div>
+
+                {/* Presets */}
+                <div className="space-y-2 pt-2 border-t border-[#F1F5F9]">
+                  <label className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider block">
+                    Quick Preset Covers
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {PRESET_IMAGES.map((preset, idx) => (
+                      <button
+                        type="button"
+                        key={idx}
+                        onClick={() => {
+                          setNewImageUrl(preset.url);
+                          setImagePreview(preset.url);
+                        }}
+                        className={`text-[11px] px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
+                          newImageUrl === preset.url
+                            ? 'bg-[#1867FF] text-white font-bold shadow-xs'
+                            : 'bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Live Feed Card Preview */}
+              <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
+                    <Eye className="w-3.5 h-3.5 text-[#1867FF]" />
+                    Live Feed Card Preview
+                  </span>
+                  <span className="text-[10px] font-bold text-[#1867FF] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                    Realtime
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#94A3B8]">
+                  How your card will display to team members on the Learning Hub:
+                </p>
+
+                {/* Mock Card */}
+                <div className="border border-[#E2E8F0] rounded-[20px] overflow-hidden shadow-xs bg-white flex flex-col">
+                  <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                    <img
+                      src={imagePreview}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-2.5 left-2.5">
+                      <span className="px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-white/95 text-[#0F172A] shadow-xs">
+                        {newPlatform === 'Both' ? 'IG & FB' : newPlatform}
+                      </span>
+                    </div>
+                    <div className="absolute top-2.5 right-2.5">
+                      <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-black/60 text-white">
+                        {newReadTime || '4 min read'}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-2.5 left-2.5">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-900/80 text-white">
+                        {newCategory === 'Other' ? (newCustomCategory || 'Custom') : newCategory}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 space-y-2">
+                    <h4 className="text-sm font-bold text-[#0F172A] line-clamp-2">
+                      {newTitle || 'Your Lesson Title Here'}
+                    </h4>
+                    <p className="text-[11.5px] text-[#64748B] line-clamp-2 leading-relaxed">
+                      {newDescription || 'Add a description to summarize what the audience will learn from this guide.'}
+                    </p>
+                    <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
+                      <span className="text-[10.5px] font-medium text-[#94A3B8]">{newLevel}</span>
+                      <span className="text-[11px] font-bold text-[#1867FF] flex items-center gap-1">
+                        Read Lesson <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
@@ -464,7 +840,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             {/* Quick Actions */}
             <div className="flex items-center gap-3">
               <button
-                onClick={() => setIsAddModalOpen(true)}
+                onClick={() => setCurrentScreen('create-lesson')}
                 className="inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -632,7 +1008,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 Reset Filters
               </button>
               <button
-                onClick={() => setIsAddModalOpen(true)}
+                onClick={() => setCurrentScreen('create-lesson')}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#1867FF] hover:bg-[#0E57E8] rounded-lg transition-colors cursor-pointer"
               >
                 + Add Lesson
@@ -747,265 +1123,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
         )}
       </div>
 
-      {/* ===================== ADD LESSON MODAL ===================== */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E2E8F0] p-6 md:p-8 space-y-6">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#F1F5F9]">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1867FF] uppercase tracking-wide">
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Create Education Content</span>
-                </div>
-                <h2 className="text-xl font-black text-[#0F172A]">Add New Learning Lesson</h2>
-              </div>
-              <button
-                onClick={() => setIsAddModalOpen(false)}
-                className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            {/* Modal Form */}
-            <form onSubmit={handleCreateLesson} className="space-y-5">
-              {/* Image Input Section */}
-              <div className="space-y-2">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                  Lesson Cover Image *
-                </label>
-                <div className="flex flex-col sm:flex-row gap-4 items-start">
-                  {/* Image Preview */}
-                  <div className="w-full sm:w-44 h-28 rounded-xl bg-slate-100 border border-[#E2E8F0] overflow-hidden shrink-0 relative group">
-                    <img
-                      src={imagePreview}
-                      alt="Preview"
-                      className="w-full h-full object-cover"
-                      onError={() => setImagePreview(PRESET_IMAGES[0].url)}
-                    />
-                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                      Live Preview
-                    </div>
-                  </div>
-
-                  <div className="flex-1 space-y-3 w-full">
-                    <div>
-                      <input
-                        type="url"
-                        placeholder="Paste image URL (e.g. https://images.unsplash.com/...)"
-                        value={newImageUrl}
-                        onChange={(e) => {
-                          setNewImageUrl(e.target.value);
-                          setImagePreview(e.target.value);
-                        }}
-                        className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A]"
-                      />
-                    </div>
-
-                    {/* Local upload file trigger */}
-                    <div className="flex items-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-lg text-xs font-semibold cursor-pointer transition-colors">
-                        <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
-                        <span>Upload Custom Photo</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={handleFileUpload}
-                        />
-                      </label>
-                      <span className="text-[11px] text-[#94A3B8]">or pick a preset below</span>
-                    </div>
-
-                    {/* Quick Presets */}
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                      {PRESET_IMAGES.map((preset, idx) => (
-                        <button
-                          type="button"
-                          key={idx}
-                          onClick={() => {
-                            setNewImageUrl(preset.url);
-                            setImagePreview(preset.url);
-                          }}
-                          className={`text-[10.5px] px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-all cursor-pointer ${
-                            newImageUrl === preset.url
-                              ? 'bg-[#1867FF] text-white'
-                              : 'bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A]'
-                          }`}
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Title Input */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                  Lesson Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
-                />
-              </div>
-
-              {/* Platform & Category Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Platform Selection */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Platform *
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Both')}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Both'
-                          ? 'bg-[#0F172A] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Both (IG & FB)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Instagram')}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Instagram'
-                          ? 'bg-[#E1306C] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Instagram
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Facebook')}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Facebook'
-                          ? 'bg-[#1877F2] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Facebook
-                    </button>
-                  </div>
-                </div>
-
-                {/* Category Selection */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Category *
-                  </label>
-                  <select
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
-                  >
-                    {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                    <option value="Other">Other (Custom Category)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* If "Other" category is chosen */}
-              {newCategory === 'Other' && (
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Custom Category Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Enter custom category name"
-                    value={newCustomCategory}
-                    onChange={(e) => setNewCustomCategory(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A]"
-                  />
-                </div>
-              )}
-
-              {/* Description Input */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Lesson Description & Instructions *
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
-                </div>
-                <textarea
-                  required
-                  rows={5}
-                  placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
-                  value={newDescription}
-                  onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-3.5 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y"
-                />
-              </div>
-
-              {/* Read Time & Skill Level */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Experience Level
-                  </label>
-                  <select
-                    value={newLevel}
-                    onChange={(e) => setNewLevel(e.target.value as any)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2 rounded-xl outline-hidden text-[#0F172A]"
-                  >
-                    <option value="Beginner">Beginner (Foundational)</option>
-                    <option value="Intermediate">Intermediate (Practitioner)</option>
-                    <option value="Advanced">Advanced (Growth Hacker)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Estimated Read Time
-                  </label>
-                  <input
-                    type="text"
-                    value={newReadTime}
-                    onChange={(e) => setNewReadTime(e.target.value)}
-                    placeholder="e.g. 4 min read"
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2 rounded-xl outline-hidden text-[#0F172A]"
-                  />
-                </div>
-              </div>
-
-              {/* Submit Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#F1F5F9]">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
-                >
-                  <Plus className="w-4 h-4 stroke-[2.5]" />
-                  <span>Publish Lesson</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ===================== LESSON READER MODAL ===================== */}
       {activeLesson && (

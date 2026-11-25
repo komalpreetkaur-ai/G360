@@ -1846,7 +1846,7 @@ export function ReportsView() {
         {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">ER by format</h2>
               <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
@@ -1854,58 +1854,8 @@ export function ReportsView() {
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
-              {/* Quick Platform Switcher */}
-              <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAppliedFilters(prev => ({ ...prev, platform: 'All' }));
-                    setStagedPlatform('All');
-                  }}
-                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                    appliedFilters.platform === 'All' 
-                      ? 'bg-white text-slate-900 shadow-2xs font-bold' 
-                      : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  All Platforms
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAppliedFilters(prev => ({ ...prev, platform: 'Instagram' }));
-                    setStagedPlatform('Instagram');
-                  }}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                    appliedFilters.platform === 'Instagram' 
-                      ? 'bg-white text-[#e1306c] shadow-2xs font-bold' 
-                      : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e1306c]" />
-                  <span>Instagram</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAppliedFilters(prev => ({ ...prev, platform: 'Facebook' }));
-                    setStagedPlatform('Facebook');
-                  }}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                    appliedFilters.platform === 'Facebook' 
-                      ? 'bg-white text-[#1877f2] shadow-2xs font-bold' 
-                      : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1877f2]" />
-                  <span>Facebook</span>
-                </button>
-              </div>
-
-              <div className="text-[13px] text-slate-400 font-medium">
-                By medium
-              </div>
+            <div className="text-[13px] text-slate-400 font-medium">
+              By medium
             </div>
           </div>
 

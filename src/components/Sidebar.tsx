@@ -247,7 +247,6 @@ export function Sidebar({
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'accounts', label: 'Accounts', icon: UserCog },
     { id: 'reports', label: 'Reports', icon: FileText },
-    { id: 'learning', label: 'Learning', icon: GraduationCap },
     { id: 'approvals', label: 'Approvals', icon: CalendarCheck },
     { id: 'activity-logs', label: 'Activity Logs', icon: List }
   ] as const;
@@ -255,9 +254,9 @@ export function Sidebar({
   type MenuTabId = typeof allMenuItems[number]['id'];
 
   const menuByRole: Record<'publisher' | 'editor' | 'superadmin', readonly MenuTabId[]> = {
-    publisher: ['recent', 'approvals', 'learning'],
-    editor: ['recent', 'approvals', 'learning'],
-    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'learning', 'approvals', 'activity-logs']
+    publisher: ['recent', 'approvals'],
+    editor: ['recent', 'approvals'],
+    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'approvals', 'activity-logs']
   };
 
   const platforms = [
@@ -691,63 +690,215 @@ export function Sidebar({
             );
           })
         ) : (
-          menuByRole[userProfile].map((tabId) => {
-            const item = allMenuItems.find(i => i.id === tabId);
-            if (!item) return null;
-            const IconComponent = item.icon;
-            const isActive = activeId === tabId;
+          <div className="flex flex-col gap-1.5 w-full">
+            {!isCollapsed && (
+              <div className="px-4 pb-1 pt-0.5">
+                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                  Main Menu
+                </span>
+              </div>
+            )}
+            {menuByRole[userProfile].map((tabId) => {
+              const item = allMenuItems.find(i => i.id === tabId);
+              if (!item) return null;
+              const IconComponent = item.icon;
+              const isActive = activeId === tabId;
 
-            return (
-              <button
-                key={tabId}
-                type="button"
-                onClick={() => setActiveId(tabId)}
-                className={`relative flex items-center group ${
-                  isCollapsed 
-                    ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
-                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
-                  isActive 
-                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
-                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
-                }`}
-              >
-                {isActive && (
-                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
-                )}
+              return (
+                <button
+                  key={tabId}
+                  type="button"
+                  onClick={() => setActiveId(tabId)}
+                  className={`relative flex items-center group ${
+                    isCollapsed 
+                      ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                      : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                  } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                    isActive 
+                      ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                      : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                  }`}
+                >
+                  {isActive && (
+                    <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                  )}
 
-                <IconComponent 
-                  size={20} 
-                  strokeWidth={isActive ? 2.5 : 2} 
-                  className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
-                    isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
-                  }`} 
-                />
-                
-                <AnimatePresence mode="wait">
-                  {!isCollapsed && (
+                  <IconComponent 
+                    size={20} 
+                    strokeWidth={isActive ? 2.5 : 2} 
+                    className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                      isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                    }`} 
+                  />
+                  
+                  <AnimatePresence mode="wait">
+                    {!isCollapsed && (
+                      <motion.span 
+                        initial={{ opacity: 0, width: 0 }}
+                        animate={{ opacity: 1, width: 'auto' }}
+                        exit={{ opacity: 0, width: 0 }}
+                        className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                          isActive ? 'font-semibold' : 'font-medium'
+                        }`}
+                      >
+                        {item.label}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+
+                  {isCollapsed && (
+                    <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                      {item.label}
+                      <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+
+            {/* SEPARATE LEARNING SECTION */}
+            <div className="pt-3 pb-1">
+              <div className="h-[1px] bg-border-default/80 mx-2 mb-2" />
+              {!isCollapsed && (
+                <div className="px-4 py-1 flex items-center justify-between">
+                  <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                    Learning & Academy
+                  </span>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
+                    New
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedWorkspace('Socionix');
+                setActiveId('learning');
+              }}
+              className={`relative flex items-center group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                  : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeId === 'learning' 
+                  ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+              }`}
+            >
+              {activeId === 'learning' && (
+                <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+              )}
+
+              <GraduationCap 
+                size={20} 
+                strokeWidth={activeId === 'learning' ? 2.5 : 2} 
+                className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                  activeId === 'learning' ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                }`} 
+              />
+              
+              <AnimatePresence mode="wait">
+                {!isCollapsed && (
+                  <div className="flex items-center justify-between flex-1 overflow-hidden">
                     <motion.span 
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
                       className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                        isActive ? 'font-semibold' : 'font-medium'
+                        activeId === 'learning' ? 'font-semibold' : 'font-medium'
                       }`}
                     >
-                      {item.label}
+                      Learning
                     </motion.span>
-                  )}
-                </AnimatePresence>
-
-                {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
-                    {item.label}
-                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                    <span className="text-[9.5px] font-bold text-primary bg-primary-container/90 border border-primary/20 px-2 py-0.5 rounded-md">
+                      Hub
+                    </span>
                   </div>
                 )}
-              </button>
-            );
-          })
+              </AnimatePresence>
+
+              {isCollapsed && (
+                <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  Learning Hub
+                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                </div>
+              )}
+            </button>
+          </div>
+        )}
+
+        {/* Global Learning Section for Other Workspaces */}
+        {selectedWorkspace !== 'Socionix' && (
+          <div className="mt-auto pt-2 shrink-0">
+            <div className="h-[1px] bg-border-default/80 mx-2 mb-2" />
+            {!isCollapsed && (
+              <div className="px-4 py-1 flex items-center justify-between">
+                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                  Learning & Academy
+                </span>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
+                  New
+                </span>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedWorkspace('Socionix');
+                setActiveId('learning');
+              }}
+              className={`relative flex items-center group ${
+                isCollapsed 
+                  ? 'justify-center w-12 h-12 mx-auto rounded-full' 
+                  : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+              } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                activeId === 'learning' 
+                  ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5' 
+                  : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+              }`}
+            >
+              {activeId === 'learning' && (
+                <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+              )}
+
+              <GraduationCap 
+                size={20} 
+                strokeWidth={activeId === 'learning' ? 2.5 : 2} 
+                className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                  activeId === 'learning' ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                }`} 
+              />
+              
+              <AnimatePresence mode="wait">
+                {!isCollapsed && (
+                  <div className="flex items-center justify-between flex-1 overflow-hidden">
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        activeId === 'learning' ? 'font-semibold' : 'font-medium'
+                      }`}
+                    >
+                      Learning
+                    </motion.span>
+                    <span className="text-[9.5px] font-bold text-primary bg-primary-container/90 border border-primary/20 px-2 py-0.5 rounded-md">
+                      Hub
+                    </span>
+                  </div>
+                )}
+              </AnimatePresence>
+
+              {isCollapsed && (
+                <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  Learning Hub
+                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                </div>
+              )}
+            </button>
+          </div>
         )}
       </div>
       {/* 4. Premium Profile Footer */}

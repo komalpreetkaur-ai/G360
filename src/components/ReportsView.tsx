@@ -669,6 +669,18 @@ export function ReportsView() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
 
+  // Active platform tab inside the ER by format section (Instagram vs Facebook only)
+  const [formatPlatformTab, setFormatPlatformTab] = useState<'Instagram' | 'Facebook'>('Instagram');
+
+  // Sync formatPlatformTab with appliedFilters.platform if specific platform filtered
+  useEffect(() => {
+    if (appliedFilters.platform === 'Facebook') {
+      setFormatPlatformTab('Facebook');
+    } else if (appliedFilters.platform === 'Instagram') {
+      setFormatPlatformTab('Instagram');
+    }
+  }, [appliedFilters.platform]);
+
   // Click outside listener for date picker popover
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -1041,16 +1053,8 @@ export function ReportsView() {
       }
     ];
 
-    // Filter by active platform dropdown selection
-    const platformFiltered = baseItems.filter(item => {
-      if (appliedFilters.platform === 'Facebook') {
-        return item.platform === 'Facebook';
-      }
-      if (appliedFilters.platform === 'Instagram') {
-        return item.platform === 'Instagram';
-      }
-      return true; // 'All'
-    });
+    // Filter by active platform tab selection (Instagram vs Facebook only)
+    const platformFiltered = baseItems.filter(item => item.platform === formatPlatformTab);
 
     // Compute dynamic count & rate
     const isDefaultPeriod = (datePreset === "Jun' 2026" || datePreset === "Select Period" || datePreset === "All Time") && !range?.from;
@@ -1075,7 +1079,7 @@ export function ReportsView() {
         rate: calculatedRate
       };
     });
-  }, [datePreset, range, filteredData, appliedFilters.platform, appliedFilters.zone, appliedFilters.region, appliedFilters.dealer, searchName]);
+  }, [datePreset, range, filteredData, formatPlatformTab, appliedFilters.zone, appliedFilters.region, appliedFilters.dealer, searchName]);
 
   // Dropdown render helper matching Image 1
   const renderFilterDropdown = (
@@ -1846,7 +1850,7 @@ export function ReportsView() {
         {/* ─── SECTION 3: ER BY FORMAT BREAKDOWN (Above Data Table) ─────────── */}
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">ER by format</h2>
               <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
@@ -1854,8 +1858,38 @@ export function ReportsView() {
               </span>
             </div>
 
-            <div className="text-[13px] text-slate-400 font-medium">
-              By medium
+            <div className="flex items-center gap-3">
+              {/* Platform Switcher (Instagram and Facebook tabs only) */}
+              <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setFormatPlatformTab('Instagram')}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
+                    formatPlatformTab === 'Instagram' 
+                      ? 'bg-white text-[#e1306c] shadow-2xs font-bold' 
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e1306c]" />
+                  <span>Instagram</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormatPlatformTab('Facebook')}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
+                    formatPlatformTab === 'Facebook' 
+                      ? 'bg-white text-[#1877f2] shadow-2xs font-bold' 
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1877f2]" />
+                  <span>Facebook</span>
+                </button>
+              </div>
+
+              <div className="text-[13px] text-slate-400 font-medium">
+                By medium
+              </div>
             </div>
           </div>
 

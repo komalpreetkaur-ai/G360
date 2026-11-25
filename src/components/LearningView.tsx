@@ -439,9 +439,9 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   };
 
   return (
-    <div className="flex-1 bg-[#F8FAFC] min-h-screen p-6 md:p-8 font-sans">
+    <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
       {/* Top Banner / Header */}
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="max-w-7xl mx-auto space-y-6 pb-20">
         <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
           {/* Subtle background decoration */}
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-linear-to-br from-blue-50 to-indigo-50/50 rounded-full blur-2xl pointer-events-none" />

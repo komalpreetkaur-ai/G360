@@ -340,7 +340,7 @@ export default function App() {
       )}
       
       <motion.main 
-        className="relative flex-1 flex flex-col min-w-0 bg-bg-page origin-right transition-transform"
+        className="relative flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-bg-page origin-right transition-transform"
         animate={{ scale: mainScale }}
         transition={{ type: 'tween', ease: [0.34, 1.56, 0.64, 1], duration: 0.3 }}
       >

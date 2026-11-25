@@ -484,7 +484,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   if (currentScreen === 'create-lesson') {
     return (
       <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
-        <div className="max-w-7xl mx-auto space-y-6 pb-24">
+        <div className="max-w-4xl mx-auto space-y-6 pb-24">
           {/* Top Bar with Back and Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
             <div className="flex items-center gap-3">
@@ -542,351 +542,288 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
           </div>
 
-          {/* Form & Live Preview Grid */}
-          <form onSubmit={handleCreateLesson} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Column: Form Fields (7 cols) */}
-            <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs space-y-6">
-              {/* Title */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Lesson Title *
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8]">{newTitle.length}/100</span>
-                </div>
-                <input
-                  type="text"
-                  required
-                  maxLength={100}
-                  placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-sm md:text-[15px] px-4 py-3 rounded-xl outline-hidden transition-all text-[#0F172A] font-semibold placeholder:text-[#94A3B8]"
-                />
+          {/* Form Container */}
+          <form onSubmit={handleCreateLesson} className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs space-y-6">
+            {/* Title */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Lesson Title *
+                </label>
+                <span className="text-[11px] text-[#94A3B8]">{newTitle.length}/100</span>
               </div>
-
-              {/* Platform & Category */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Platform */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Platform *
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Both')}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Both'
-                          ? 'bg-[#0F172A] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Both (IG & FB)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Instagram')}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Instagram'
-                          ? 'bg-[#E1306C] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Instagram
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setNewPlatform('Facebook')}
-                      className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                        newPlatform === 'Facebook'
-                          ? 'bg-[#1877F2] text-white shadow-xs'
-                          : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                      }`}
-                    >
-                      Facebook
-                    </button>
-                  </div>
-                </div>
-
-                {/* Category */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Category *
-                  </label>
-                  <select
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
-                  >
-                    {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                    <option value="Other">Other (Custom Category)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Custom Category if "Other" */}
-              {newCategory === 'Other' && (
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Custom Category Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Enter custom category name"
-                    value={newCustomCategory}
-                    onChange={(e) => setNewCustomCategory(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
-                  />
-                </div>
-              )}
-
-              {/* Description */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Lesson Description & Instructions *
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
-                </div>
-                <textarea
-                  required
-                  rows={6}
-                  placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
-                  value={newDescription}
-                  onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y font-normal"
-                />
-              </div>
-
-              {/* Level & Read Time */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Experience Level
-                  </label>
-                  <select
-                    value={newLevel}
-                    onChange={(e) => setNewLevel(e.target.value as any)}
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
-                  >
-                    <option value="Beginner">Beginner (Foundational)</option>
-                    <option value="Intermediate">Intermediate (Practitioner)</option>
-                    <option value="Advanced">Advanced (Growth Hacker)</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Estimated Read Time
-                  </label>
-                  <input
-                    type="text"
-                    value={newReadTime}
-                    onChange={(e) => setNewReadTime(e.target.value)}
-                    placeholder="e.g. 4 min read"
-                    className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
-                  />
-                </div>
-              </div>
-
-              {/* Bottom Actions */}
-              <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#F1F5F9]">
-                <button
-                  type="button"
-                  onClick={() => setCurrentScreen('hub')}
-                  className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
-                >
-                  <Plus className="w-4 h-4 stroke-[2.5]" />
-                  <span>Publish Lesson</span>
-                </button>
-              </div>
+              <input
+                type="text"
+                required
+                maxLength={100}
+                placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-sm md:text-[15px] px-4 py-3 rounded-xl outline-hidden transition-all text-[#0F172A] font-semibold placeholder:text-[#94A3B8]"
+              />
             </div>
 
-            {/* Right Column: Cover Image & Live Card Preview (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              {/* Dedicated Image Uploader */}
-              <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                    Lesson Cover Image *
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8]">16:9 or 4:3 Ratio</span>
-                </div>
+            {/* Dedicated Image Uploader */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Lesson Cover Image *
+                </label>
+                <span className="text-[11px] text-[#94A3B8]">PNG, JPG, WEBP (max 10MB)</span>
+              </div>
 
-                {imagePreview ? (
-                  /* Active Uploaded Image State */
-                  <div className="space-y-3">
-                    <div 
-                      onDragOver={handleDragOver}
-                      onDragLeave={handleDragLeave}
-                      onDrop={handleDrop}
-                      className="relative w-full h-52 rounded-2xl bg-slate-100 border border-[#E2E8F0] overflow-hidden group shadow-inner"
-                    >
-                      <img
-                        src={imagePreview}
-                        alt="Cover Preview"
-                        className="w-full h-full object-cover transition-transform group-hover:scale-102 duration-300"
-                      />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="px-4 py-2 bg-white text-[#0F172A] rounded-xl text-xs font-bold shadow-md hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
-                          Change Image
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleRemoveImage}
-                          className="px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition-all flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                      <div className="flex items-center gap-2.5 overflow-hidden">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
-                          <ImageIcon className="w-4 h-4" />
-                        </div>
-                        <div className="truncate">
-                          <p className="text-xs font-bold text-[#0F172A] truncate">
-                            {uploadedFileName || 'Cover Image Selected'}
-                          </p>
-                          <p className="text-[10px] text-[#94A3B8] font-medium">
-                            {uploadedFileSize || 'Ready for publishing'}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
-                        >
-                          Replace
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleRemoveImage}
-                          className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
-                          title="Remove image"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* Empty Dropzone State */
-                  <div
+              {imagePreview ? (
+                /* Uploaded Image State */
+                <div className="space-y-3">
+                  <div 
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
-                    onClick={() => fileInputRef.current?.click()}
-                    className={`group relative flex h-52 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed transition-all overflow-hidden ${
-                      isDragging 
-                        ? 'border-[#1867FF] bg-blue-50/60 scale-[1.01]' 
-                        : 'border-[#CBD5E1] hover:border-[#1867FF] hover:bg-blue-50/20 bg-[#F8FAFC]'
-                    }`}
+                    className="relative w-full h-56 rounded-2xl bg-slate-100 border border-[#E2E8F0] overflow-hidden group shadow-inner"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm flex items-center justify-center text-[#1867FF] group-hover:scale-110 transition-transform">
-                      <UploadCloud className="w-6 h-6" />
-                    </div>
-                    <div className="text-center space-y-0.5">
-                      <p className="text-xs md:text-sm font-bold text-[#0F172A]">
-                        Click to upload or drag & drop
-                      </p>
-                      <p className="text-[11px] text-[#64748B]">
-                        PNG, JPG, WEBP, GIF or SVG (max 10MB)
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full mt-1">
-                      Recommended 16:9 ratio
-                    </span>
-                  </div>
-                )}
-
-                {/* Hidden File Input */}
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleFileUpload}
-                />
-              </div>
-
-              {/* Live Feed Card Preview */}
-              <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
-                    <Eye className="w-3.5 h-3.5 text-[#1867FF]" />
-                    Live Feed Card Preview
-                  </span>
-                  <span className="text-[10px] font-bold text-[#1867FF] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
-                    Realtime
-                  </span>
-                </div>
-                <p className="text-[11px] text-[#94A3B8]">
-                  How your card will display to team members on the Learning Hub:
-                </p>
-
-                {/* Mock Card */}
-                <div className="border border-[#E2E8F0] rounded-[20px] overflow-hidden shadow-xs bg-white flex flex-col">
-                  <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
                     <img
                       src={imagePreview}
-                      alt="Preview"
-                      className="w-full h-full object-cover"
+                      alt="Cover Preview"
+                      className="w-full h-full object-cover transition-transform group-hover:scale-102 duration-300"
                     />
-                    <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-white/95 text-[#0F172A] shadow-xs">
-                        {newPlatform === 'Both' ? 'IG & FB' : newPlatform}
-                      </span>
-                    </div>
-                    <div className="absolute top-2.5 right-2.5">
-                      <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-black/60 text-white">
-                        {newReadTime || '4 min read'}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-2.5 left-2.5">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-900/80 text-white">
-                        {newCategory === 'Other' ? (newCustomCategory || 'Custom') : newCategory}
-                      </span>
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-4 py-2 bg-white text-[#0F172A] rounded-xl text-xs font-bold shadow-md hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
+                        Change Image
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRemoveImage}
+                        className="px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition-all flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Remove
+                      </button>
                     </div>
                   </div>
 
-                  <div className="p-4 space-y-2">
-                    <h4 className="text-sm font-bold text-[#0F172A] line-clamp-2">
-                      {newTitle || 'Your Lesson Title Here'}
-                    </h4>
-                    <p className="text-[11.5px] text-[#64748B] line-clamp-2 leading-relaxed">
-                      {newDescription || 'Add a description to summarize what the audience will learn from this guide.'}
-                    </p>
-                    <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-xs">
-                      <span className="text-[10.5px] font-medium text-[#94A3B8]">{newLevel}</span>
-                      <span className="text-[11px] font-bold text-[#1867FF] flex items-center gap-1">
-                        Read Lesson <ArrowRight className="w-3 h-3" />
-                      </span>
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="flex items-center gap-3 overflow-hidden">
+                      <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
+                        <ImageIcon className="w-4 h-4" />
+                      </div>
+                      <div className="truncate">
+                        <p className="text-xs font-bold text-[#0F172A] truncate">
+                          {uploadedFileName || 'lesson-cover.jpg'}
+                        </p>
+                        <p className="text-[10.5px] text-[#94A3B8] font-medium">
+                          {uploadedFileSize || 'Image ready to publish'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
+                      >
+                        Change
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRemoveImage}
+                        className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                        title="Remove image"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
                 </div>
+              ) : (
+                /* Empty Dropzone State */
+                <div
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`group relative flex h-48 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed transition-all overflow-hidden ${
+                    isDragging 
+                      ? 'border-[#1867FF] bg-blue-50/60 scale-[1.01]' 
+                      : 'border-[#CBD5E1] hover:border-[#1867FF] hover:bg-blue-50/20 bg-[#F8FAFC]'
+                  }`}
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm flex items-center justify-center text-[#1867FF] group-hover:scale-110 transition-transform">
+                    <UploadCloud className="w-6 h-6" />
+                  </div>
+                  <div className="text-center space-y-0.5">
+                    <p className="text-xs md:text-sm font-bold text-[#0F172A]">
+                      Click to upload image or drag & drop
+                    </p>
+                    <p className="text-[11px] text-[#64748B]">
+                      PNG, JPG, WEBP, GIF or SVG (max 10MB)
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mt-1">
+                    Upload Cover Image
+                  </span>
+                </div>
+              )}
+
+              {/* Hidden File Input */}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleFileUpload}
+              />
+            </div>
+
+            {/* Platform & Category */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Platform */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Platform *
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setNewPlatform('Both')}
+                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                      newPlatform === 'Both'
+                        ? 'bg-[#0F172A] text-white shadow-xs'
+                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                    }`}
+                  >
+                    Both (IG & FB)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNewPlatform('Instagram')}
+                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                      newPlatform === 'Instagram'
+                        ? 'bg-[#E1306C] text-white shadow-xs'
+                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                    }`}
+                  >
+                    Instagram
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNewPlatform('Facebook')}
+                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
+                      newPlatform === 'Facebook'
+                        ? 'bg-[#1877F2] text-white shadow-xs'
+                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
+                    }`}
+                  >
+                    Facebook
+                  </button>
+                </div>
               </div>
+
+              {/* Category */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Category *
+                </label>
+                <select
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
+                >
+                  {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                  <option value="Other">Other (Custom Category)</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Custom Category if "Other" */}
+            {newCategory === 'Other' && (
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Custom Category Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter custom category name"
+                  value={newCustomCategory}
+                  onChange={(e) => setNewCustomCategory(e.target.value)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                />
+              </div>
+            )}
+
+            {/* Description */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Lesson Description & Instructions *
+                </label>
+                <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
+              </div>
+              <textarea
+                required
+                rows={6}
+                placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
+                value={newDescription}
+                onChange={(e) => setNewDescription(e.target.value)}
+                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y font-normal"
+              />
+            </div>
+
+            {/* Level & Read Time */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Experience Level
+                </label>
+                <select
+                  value={newLevel}
+                  onChange={(e) => setNewLevel(e.target.value as any)}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                >
+                  <option value="Beginner">Beginner (Foundational)</option>
+                  <option value="Intermediate">Intermediate (Practitioner)</option>
+                  <option value="Advanced">Advanced (Growth Hacker)</option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                  Estimated Read Time
+                </label>
+                <input
+                  type="text"
+                  value={newReadTime}
+                  onChange={(e) => setNewReadTime(e.target.value)}
+                  placeholder="e.g. 4 min read"
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                />
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#F1F5F9]">
+              <button
+                type="button"
+                onClick={() => setCurrentScreen('hub')}
+                className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <span>Publish Lesson</span>
+              </button>
             </div>
           </form>
         </div>

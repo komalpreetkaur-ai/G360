@@ -80,6 +80,7 @@ export interface ListingProfile {
   area: string;
   city: string;
   state: string;
+  assignedPincodes: string[];
   rating: number;
   reviews: number;
   rank: number;
@@ -133,6 +134,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'Ashok Nagar / Tilak Nagar',
     city: 'New Delhi',
     state: 'Delhi NCR',
+    assignedPincodes: ['110018', '110027', '110015', '110028', '110001', '110005', '110020'],
     rating: 4.1,
     reviews: 133,
     rank: 19.15,
@@ -284,6 +286,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'Naraina Industrial Area / Vihar',
     city: 'New Delhi',
     state: 'Delhi NCR',
+    assignedPincodes: ['110028', '110018', '110027', '110015', '110008', '110045'],
     rating: 4.3,
     reviews: 845,
     rank: 1.00,
@@ -419,6 +422,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'Sector 14 / Old DLF',
     city: 'Gurugram',
     state: 'Delhi NCR',
+    assignedPincodes: ['122001', '122002', '122018', '122003', '122016'],
     rating: 4.7,
     reviews: 491,
     rank: 2.40,
@@ -553,6 +557,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'Ashok Nagar / Tilak Nagar',
     city: 'New Delhi',
     state: 'Delhi NCR',
+    assignedPincodes: ['110018', '110027', '110015', '110005', '110001', '110028'],
     rating: 4.5,
     reviews: 1120,
     rank: 4.20,
@@ -687,6 +692,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'MG Road / Ashok Nagar',
     city: 'Bangalore',
     state: 'Karnataka',
+    assignedPincodes: ['560001', '560038', '560034', '560025', '560008', '560102'],
     rating: 4.8,
     reviews: 340,
     rank: 1.80,
@@ -820,6 +826,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
     area: 'Suyog Colony / Sangamner',
     city: 'Sangamner',
     state: 'Maharashtra',
+    assignedPincodes: ['422605', '422606', '422601', '423107', '422209'],
     rating: 4.1,
     reviews: 466,
     rank: 3.10,
@@ -1178,6 +1185,219 @@ export const PINCODES_DATA: PincodeData[] = [
       'helmet shop near me',
       '2 wheeler repair shop near me',
       'two wheeler spare parts near me'
+    ]
+  },
+  {
+    pincode: '110008',
+    area: 'Patel Nagar / Shadipur',
+    city: 'New Delhi',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 22,
+    keywords: [
+      'two wheeler dealer near me',
+      'suzuki bikes near me',
+      'sports bike',
+      'bike service center near me',
+      'helmet shop near me',
+      'motorcycle store',
+      'two wheeler spare parts near me'
+    ]
+  },
+  {
+    pincode: '110045',
+    area: 'Delhi Cantt / Palam Colony',
+    city: 'New Delhi',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 20,
+    keywords: [
+      'two wheeler dealer near me',
+      'suzuki scooter showroom',
+      'sports bike',
+      'two wheeler mechanic near me',
+      'helmet shop near me',
+      '2 wheeler repair shop near me'
+    ]
+  },
+  {
+    pincode: '122018',
+    area: 'Sohna Road / Badshahpur',
+    city: 'Gurugram',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 21,
+    keywords: [
+      'bajaj showroom sohna road',
+      'two wheeler dealer near me',
+      'sports bike',
+      'motorcycle store',
+      'two wheeler mechanic near me',
+      'helmet shop near me'
+    ]
+  },
+  {
+    pincode: '122003',
+    area: 'Sector 49 / South City 2',
+    city: 'Gurugram',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 23,
+    keywords: [
+      'two wheeler dealer near me',
+      'bajaj showroom near me',
+      'sports bike',
+      'two wheeler spare parts near me',
+      'bike service center gurugram'
+    ]
+  },
+  {
+    pincode: '122016',
+    area: 'Golf Course Ext / Sector 56',
+    city: 'Gurugram',
+    state: 'Delhi NCR',
+    zone: 'North',
+    totalTracked: 20,
+    keywords: [
+      'superbike showroom gurugram',
+      'two wheeler dealer near me',
+      'sports bike',
+      'motorcycle store',
+      'helmet shop near me'
+    ]
+  },
+  {
+    pincode: '560038',
+    area: 'Indiranagar / CMH Road',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    zone: 'South',
+    totalTracked: 24,
+    keywords: [
+      'chetak ev showroom indiranagar',
+      'electric scooter showroom near me',
+      'sports bike',
+      'ev charging station near me',
+      'two wheeler dealer near me',
+      'helmet shop near me'
+    ]
+  },
+  {
+    pincode: '560034',
+    area: 'Koramangala / 5th Block',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    zone: 'South',
+    totalTracked: 25,
+    keywords: [
+      'electric scooter showroom koramangala',
+      'chetak ev experience center',
+      'sports bike',
+      'two wheeler dealer near me',
+      'helmet shop near me',
+      'motorcycle store'
+    ]
+  },
+  {
+    pincode: '560025',
+    area: 'Richmond Town / Shantala Nagar',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    zone: 'South',
+    totalTracked: 21,
+    keywords: [
+      'electric two wheeler dealer',
+      'chetak showroom near me',
+      'sports bike',
+      'two wheeler spare parts near me',
+      'motorcycle store'
+    ]
+  },
+  {
+    pincode: '560008',
+    area: 'Halasuru / Ulsoor',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    zone: 'South',
+    totalTracked: 22,
+    keywords: [
+      'two wheeler dealer near me',
+      'chetak ev showroom',
+      'sports bike',
+      'helmet shop near me',
+      'two wheeler mechanic near me'
+    ]
+  },
+  {
+    pincode: '560102',
+    area: 'HSR Layout / Sector 1-4',
+    city: 'Bangalore',
+    state: 'Karnataka',
+    zone: 'South',
+    totalTracked: 23,
+    keywords: [
+      'electric scooter showroom hsr layout',
+      'chetak ev dealer',
+      'sports bike',
+      'two wheeler dealer near me',
+      'helmet branded'
+    ]
+  },
+  {
+    pincode: '422606',
+    area: 'Gunjalwadi / Akole Road',
+    city: 'Sangamner',
+    state: 'Maharashtra',
+    zone: 'West',
+    totalTracked: 18,
+    keywords: [
+      'bajaj showroom near me',
+      'two wheeler dealer sangamner',
+      'two wheeler mechanic near me',
+      'motorcycle store',
+      'two wheeler spare parts near me'
+    ]
+  },
+  {
+    pincode: '422601',
+    area: 'Akole / Kotul Road',
+    city: 'Ahmednagar',
+    state: 'Maharashtra',
+    zone: 'West',
+    totalTracked: 19,
+    keywords: [
+      'bajaj dealership akole',
+      'two wheeler dealer near me',
+      'motorcycle store',
+      'two wheeler repair shop near me'
+    ]
+  },
+  {
+    pincode: '423107',
+    area: 'Shirdi / Temple Road',
+    city: 'Rahata',
+    state: 'Maharashtra',
+    zone: 'West',
+    totalTracked: 20,
+    keywords: [
+      'two wheeler showroom shirdi',
+      'bajaj motorcycle dealer',
+      'two wheeler mechanic near me',
+      'helmet shop near me'
+    ]
+  },
+  {
+    pincode: '422209',
+    area: 'Sinnar MIDC / Industrial Area',
+    city: 'Nashik',
+    state: 'Maharashtra',
+    zone: 'West',
+    totalTracked: 22,
+    keywords: [
+      'two wheeler dealer sinnar',
+      'bajaj showroom midc',
+      'two wheeler spare parts near me',
+      'sports bike'
     ]
   },
   {
@@ -2009,7 +2229,9 @@ export function GeoBizKeywordTracker() {
     const profile = LISTING_PROFILES[brandKey];
     if (profile) {
       setSelectedListing(brandKey);
+      // Immediately set selected pincode to this outlet's base/primary assigned pincode
       setSelectedPincode(profile.pincode);
+      setPincodeSearchQuery('');
       setIsListingDropdownOpen(false);
 
       // Find keywords for this pincode
@@ -2018,7 +2240,7 @@ export function GeoBizKeywordTracker() {
         setSelectedKeyword(pData.keywords[0]);
       }
 
-      triggerToast(`Selected Outlet: ${profile.displayName} — Filtered to Pincode ${profile.pincode}`);
+      triggerToast(`Selected Outlet: ${profile.displayName} — Loaded ${profile.assignedPincodes?.length || 1} assigned pincodes`);
     }
   };
 
@@ -2035,12 +2257,15 @@ export function GeoBizKeywordTracker() {
     triggerToast(`Selected Pincode: ${pincode} (${pData?.area || ''}) — Filtered rankings`);
   };
 
-  // Custom Pincode search & track handler
+  // Custom Pincode search & assign handler
   const handleSelectCustomPincode = (query: string) => {
     const q = query.trim();
     if (!q) return;
     const existing = pincodesList.find(p => p.pincode === q || p.area.toLowerCase().includes(q.toLowerCase()));
     if (existing) {
+      if (!activeListing.assignedPincodes.includes(existing.pincode)) {
+        activeListing.assignedPincodes.push(existing.pincode);
+      }
       handleSelectPincode(existing.pincode);
       return;
     }
@@ -2051,8 +2276,8 @@ export function GeoBizKeywordTracker() {
     const newEntry: PincodeData = {
       pincode: pin,
       area: areaName,
-      city: 'Delhi NCR',
-      state: 'Delhi',
+      city: activeListing.city,
+      state: activeListing.state,
       zone: 'North',
       totalTracked: 22,
       keywords: [
@@ -2069,29 +2294,42 @@ export function GeoBizKeywordTracker() {
       ]
     };
 
+    if (!activeListing.assignedPincodes.includes(pin)) {
+      activeListing.assignedPincodes.push(pin);
+    }
+
     setPincodesList(prev => [newEntry, ...prev]);
     setSelectedPincode(pin);
     setSelectedKeyword(newEntry.keywords[0]);
     setPincodeSearchQuery('');
     setIsPincodeDropdownOpen(false);
-    triggerToast(`Added & filtered to Pincode: ${pin} (${areaName})`);
+    triggerToast(`Assigned & filtered Pincode: ${pin} (${areaName}) to ${activeListing.displayName}`);
   };
+
+  // Pincodes assigned to the currently selected outlet
+  const assignedPincodesList = useMemo(() => {
+    const assignedCodes = activeListing.assignedPincodes || [activeListing.pincode];
+    const matches = pincodesList.filter(p => assignedCodes.includes(p.pincode));
+    if (matches.length > 0) return matches;
+    const fallback = pincodesList.find(p => p.pincode === activeListing.pincode) || PINCODES_DATA[0];
+    return [fallback];
+  }, [activeListing, pincodesList]);
 
   // Current Pincode Object
   const currentPincodeObj = useMemo(() => {
-    return pincodesList.find(p => p.pincode === selectedPincode) || pincodesList[0] || PINCODES_DATA[0];
-  }, [selectedPincode, pincodesList]);
+    return pincodesList.find(p => p.pincode === selectedPincode) || assignedPincodesList[0] || PINCODES_DATA[0];
+  }, [selectedPincode, pincodesList, assignedPincodesList]);
 
-  // Filtered pincodes for the search dropdown
+  // Filtered pincodes for the search dropdown — scoped to the active outlet's assigned pincodes
   const filteredPincodes = useMemo(() => {
-    if (!pincodeSearchQuery.trim()) return pincodesList;
+    if (!pincodeSearchQuery.trim()) return assignedPincodesList;
     const q = pincodeSearchQuery.toLowerCase();
-    return pincodesList.filter(p => 
+    return assignedPincodesList.filter(p => 
       p.pincode.includes(q) || 
       p.area.toLowerCase().includes(q) || 
       p.city.toLowerCase().includes(q)
     );
-  }, [pincodeSearchQuery, pincodesList]);
+  }, [pincodeSearchQuery, assignedPincodesList]);
 
   // Outlets in this pincode
   const currentOutlets = useMemo(() => {
@@ -2323,12 +2561,12 @@ export function GeoBizKeywordTracker() {
             </div>
           </div>
 
-          {/* CONTROL CARD 2: SEARCH & SELECT PINCODE */}
+          {/* CONTROL CARD 2: SEARCH & SELECT PINCODE (ASSIGNED TO OUTLET) */}
           <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between gap-3 relative" ref={pincodeDropdownRef}>
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
-                <span>Step 2 · Search & Select Pincode</span>
+                <span>Step 2 · Assigned Pincodes ({assignedPincodesList.length})</span>
               </span>
               <span className="text-[11px] font-bold text-[#6366f1] bg-[#6366f1]/10 px-2 py-0.5 rounded-md border border-[#6366f1]/20">
                 Active: {currentPincodeObj.pincode}
@@ -2347,7 +2585,7 @@ export function GeoBizKeywordTracker() {
                     setIsPincodeDropdownOpen(true);
                   }}
                   onFocus={() => setIsPincodeDropdownOpen(true)}
-                  placeholder="Search pincode (e.g. 110018) or area (e.g. Ashok Nagar, Gurugram)..."
+                  placeholder={`Search ${assignedPincodesList.length} assigned pincodes for ${activeListing.displayName}...`}
                   className="w-full text-[13px] text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
                 />
                 {pincodeSearchQuery && (
@@ -2377,47 +2615,57 @@ export function GeoBizKeywordTracker() {
               {isPincodeDropdownOpen && (
                 <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-2.5 animate-in fade-in zoom-in-95">
                   <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
-                    <span>{pincodeSearchQuery ? 'Matching Search Results' : 'Available Pincodes'}</span>
+                    <span>{pincodeSearchQuery ? 'Matching Assigned Pincodes' : `Assigned to ${activeListing.displayName}`}</span>
                     <span>{filteredPincodes.length} Pincodes</span>
                   </div>
 
                   <div className="flex flex-col gap-1 max-h-60 overflow-y-auto custom-scrollbar">
-                    {filteredPincodes.map((p) => {
-                      const isSelected = selectedPincode === p.pincode;
-                      const isOutletLocation = p.pincode === activeListing.pincode;
-                      return (
-                        <button
-                          key={p.pincode}
-                          type="button"
-                          onClick={() => handleSelectPincode(p.pincode)}
-                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[12.5px] flex items-center justify-between transition-all cursor-pointer ${
-                            isSelected 
-                              ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
-                              : 'text-slate-700 hover:bg-slate-50 border border-transparent'
-                          }`}
-                        >
-                          <div>
-                            <div className="font-bold flex items-center gap-1.5">
-                              <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#6366f1]' : 'text-slate-400'}`} />
-                              <span className="text-[13px]">{p.pincode}</span>
-                              <span className="text-slate-500 font-normal">({p.area})</span>
-                              {isOutletLocation && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
-                                  Base Outlet
-                                </span>
-                              )}
+                    {filteredPincodes.length > 0 ? (
+                      filteredPincodes.map((p) => {
+                        const isSelected = selectedPincode === p.pincode;
+                        const isOutletLocation = p.pincode === activeListing.pincode;
+                        return (
+                          <button
+                            key={p.pincode}
+                            type="button"
+                            onClick={() => handleSelectPincode(p.pincode)}
+                            className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[12.5px] flex items-center justify-between transition-all cursor-pointer ${
+                              isSelected 
+                                ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
+                                : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                            }`}
+                          >
+                            <div>
+                              <div className="font-bold flex items-center gap-1.5">
+                                <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#6366f1]' : 'text-slate-400'}`} />
+                                <span className="text-[13px]">{p.pincode}</span>
+                                <span className="text-slate-500 font-normal">({p.area})</span>
+                                {isOutletLocation ? (
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    Base Outlet
+                                  </span>
+                                ) : (
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
+                                    Assigned
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[10.5px] text-slate-500 ml-5 mt-0.5">
+                                {p.city}, {p.state} • <span className="font-semibold text-slate-700">{p.totalTracked} keywords tracked</span>
+                              </div>
                             </div>
-                            <div className="text-[10.5px] text-slate-500 ml-5 mt-0.5">
-                              {p.city}, {p.state} • <span className="font-semibold text-slate-700">{p.totalTracked} keywords tracked</span>
-                            </div>
-                          </div>
-                          {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
-                        </button>
-                      );
-                    })}
+                            {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <div className="py-3 px-3 text-center text-[12px] text-slate-400">
+                        No assigned pincode matches "{pincodeSearchQuery}" for this outlet
+                      </div>
+                    )}
 
-                    {/* If custom query entered */}
-                    {pincodeSearchQuery.trim().length >= 3 && !pincodesList.some(p => p.pincode === pincodeSearchQuery.trim()) && (
+                    {/* If custom query entered, allow assigning to this outlet */}
+                    {pincodeSearchQuery.trim().length >= 3 && (
                       <button
                         type="button"
                         onClick={() => handleSelectCustomPincode(pincodeSearchQuery.trim())}
@@ -2425,10 +2673,10 @@ export function GeoBizKeywordTracker() {
                       >
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-3.5 h-3.5 text-[#6366f1]" />
-                          <span>Track custom pincode/area <strong>"{pincodeSearchQuery.trim()}"</strong></span>
+                          <span>Assign & track pincode/area <strong>"{pincodeSearchQuery.trim()}"</strong></span>
                         </div>
                         <span className="text-[10.5px] bg-white px-2 py-0.5 rounded border border-[#6366f1]/30">
-                          Apply Filter
+                          + Assign to {activeListing.displayName}
                         </span>
                       </button>
                     )}
@@ -2437,25 +2685,31 @@ export function GeoBizKeywordTracker() {
               )}
             </div>
 
-            {/* Quick Pincode Pills for 1-click switching */}
+            {/* Quick Pincode Pills for 1-click switching (Only assigned pincodes for this outlet) */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
               <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">
-                Quick:
+                Assigned:
               </span>
-              {pincodesList.slice(0, 5).map((p) => {
+              {assignedPincodesList.map((p) => {
                 const isSelected = selectedPincode === p.pincode;
+                const isBase = p.pincode === activeListing.pincode;
                 return (
                   <button
                     key={p.pincode}
                     type="button"
                     onClick={() => handleSelectPincode(p.pincode)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                       isSelected
                         ? 'bg-[#6366f1] text-white shadow-2xs font-bold'
                         : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                   >
                     <span>{p.pincode}</span>
+                    {isBase && (
+                      <span className={`text-[8.5px] px-1 py-0.2 rounded font-bold uppercase ${isSelected ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
+                        Base
+                      </span>
+                    )}
                     <span className={`text-[10px] ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
                       ({p.area.split('/')[0].trim().slice(0, 10)})
                     </span>

@@ -1788,6 +1788,34 @@ const DEFAULT_OUTLETS: CompetitorOutlet[] = [
   }
 ];
 
+// Rich Pool of Regional Competitors to ensure Top 5, Top 10, Top 15, and Top 20 show complete data
+const REGIONAL_COMPETITORS_POOL = [
+  { name: 'Royal Enfield Experience Studio', cat: 'Two Wheeler Dealer', rating: 4.6, reviews: 1420, baseDist: 0.6, web: 'https://royalenfield.com', phone: '+91 11 4111 2233' },
+  { name: 'Apex Honda Two Wheelers', cat: 'Two Wheeler Dealer', rating: 4.4, reviews: 1250, baseDist: 1.1, web: 'https://www.honda2wheelersindia.com', phone: '+91 11 2577 9900' },
+  { name: 'KTM & Husqvarna Showroom', cat: 'Two Wheeler Dealer', rating: 4.5, reviews: 890, baseDist: 1.5, web: 'https://www.ktm.com', phone: '+91 11 4545 6789' },
+  { name: 'Delhi Helmet House & Riding Gears', cat: 'Helmet Shop', rating: 4.7, reviews: 960, baseDist: 1.8, web: 'https://www.studds.com', phone: '+91 98111 23456' },
+  { name: 'Yamaha Blue Square Pavilion', cat: 'Two Wheeler Dealer', rating: 4.3, reviews: 780, baseDist: 2.2, web: 'https://www.yamaha-motor-india.com', phone: '+91 11 2875 4400' },
+  { name: 'Bawa Two Wheelers & Trade-in', cat: 'Used motorcycle dealer', rating: 4.2, reviews: 540, baseDist: 2.5, web: 'https://www.bikewale.com', phone: '+91 98100 55667' },
+  { name: 'Speed Motors & Performance Bikes', cat: 'Motorcycle store', rating: 4.5, reviews: 670, baseDist: 2.9, web: 'https://kawasaki-india.com', phone: '+91 11 4755 8899' },
+  { name: 'Hero MotoCorp Authorized Agency', cat: 'Two Wheeler Dealer', rating: 4.1, reviews: 1100, baseDist: 3.2, web: 'https://www.heromotocorp.com', phone: '+91 11 2544 3322' },
+  { name: 'TVS Superbike & Scooter Lounge', cat: 'Two Wheeler Dealer', rating: 4.3, reviews: 820, baseDist: 3.6, web: 'https://www.tvsmotor.com', phone: '+91 11 2599 1100' },
+  { name: 'Chawla Auto Spare Parts & Accessories', cat: 'Motorcycle parts store', rating: 4.6, reviews: 430, baseDist: 3.9, web: 'https://www.bikedekho.com', phone: '+91 98102 33445' },
+  { name: 'A-One Helmet Zone & Touring Gears', cat: 'Helmet Shop', rating: 4.8, reviews: 510, baseDist: 4.2, web: 'https://www.axorhelmets.com', phone: '+91 98765 43210' },
+  { name: 'Ride On Motors & Pre-Owned Bikes', cat: 'Used motorcycle dealer', rating: 4.3, reviews: 390, baseDist: 4.6, web: 'https://www.droom.in', phone: '+91 98112 99887' },
+  { name: 'Castrol Bike Point & Quick Service', cat: 'Two Wheeler Repair Shop', rating: 4.5, reviews: 620, baseDist: 4.9, web: 'https://www.castrol.com', phone: '+91 97111 44556' },
+  { name: 'Sharma Motorcycle Mechanics & Care', cat: 'Two Wheeler Repair Shop', rating: 4.4, reviews: 310, baseDist: 5.2, web: 'https://www.google.com/search?q=bike+mechanic', phone: '+91 98990 12345' },
+  { name: 'Vespa & Aprilia Motoplex Store', cat: 'Two Wheeler Dealer', rating: 4.4, reviews: 480, baseDist: 5.5, web: 'https://www.apriliaindia.com', phone: '+91 11 4655 7788' },
+  { name: 'Ather Space Electric Scooter Hub', cat: 'Two Wheeler Dealer', rating: 4.7, reviews: 920, baseDist: 5.8, web: 'https://www.atherenergy.com', phone: '+91 80 6666 7777' },
+  { name: 'Chetak EV Experience Lounge', cat: 'Two Wheeler Dealer', rating: 4.6, reviews: 740, baseDist: 6.2, web: 'https://www.chetak.com', phone: '+91 11 4333 8899' },
+  { name: 'Ola Electric Experience Center', cat: 'Two Wheeler Dealer', rating: 4.2, reviews: 1350, baseDist: 6.6, web: 'https://www.olaelectric.com', phone: '+91 11 4999 0000' },
+  { name: 'Biker\'s Den Safety Gears & Helmets', cat: 'Helmet Shop', rating: 4.9, reviews: 380, baseDist: 7.0, web: 'https://www.smkhelmets.com', phone: '+91 98188 77665' },
+  { name: 'National Auto Electricals & Batteries', cat: 'Motorcycle parts store', rating: 4.4, reviews: 290, baseDist: 7.4, web: 'https://www.exideindustries.com', phone: '+91 98115 44332' },
+  { name: 'Kawasaki Superbike Lounge', cat: 'Two Wheeler Dealer', rating: 4.8, reviews: 460, baseDist: 7.8, web: 'https://kawasaki-india.com', phone: '+91 11 4888 9900' },
+  { name: 'Suzuki Motorcycle Pavilion', cat: 'Two Wheeler Dealer', rating: 4.3, reviews: 670, baseDist: 8.2, web: 'https://www.suzukimotorcycle.co.in', phone: '+91 11 4222 3344' },
+  { name: 'Precision Auto Tuning & Dyno Lab', cat: 'Two Wheeler Repair Shop', rating: 4.7, reviews: 340, baseDist: 8.6, web: 'https://www.google.com/search?q=dyno+tuning', phone: '+91 98711 22334' },
+  { name: 'Revolt Electric Hub & Service', cat: 'Two Wheeler Dealer', rating: 4.1, reviews: 520, baseDist: 9.0, web: 'https://www.revoltmotors.com', phone: '+91 11 4111 8877' }
+];
+
 // ============================================================================
 // MAIN COMPONENT
 // ============================================================================
@@ -1910,59 +1938,88 @@ export function GeoBizKeywordTracker() {
   const keywordFilteredOutlets = useMemo(() => {
     const rawOutlets = currentOutlets;
     
-    // Sort outlets: outlets that explicitly use the keyword first, then by rank
-    const matches = rawOutlets.filter(outlet => 
-      outlet.keywords.some(k => k.toLowerCase() === selectedKeyword.toLowerCase()) ||
-      outlet.category.toLowerCase().includes(selectedKeyword.toLowerCase().replace('near me', '').trim())
-    );
-
-    const resultList = matches.length > 0 ? matches : rawOutlets;
-
-    // Check if active listing is in resultList
-    const hasActiveListing = resultList.some(outlet => 
+    // Check if active listing is in rawOutlets
+    const hasActiveListing = rawOutlets.some(outlet => 
       outlet.listingKey === activeListing.name ||
       outlet.name.toLowerCase().includes(activeListing.outletName.toLowerCase().slice(0, 8)) ||
       (activeListing.name === 'ROYAL RIDERS' && outlet.name.toLowerCase().includes('royal enfield'))
     );
 
-    let listWithActive = [...resultList];
-    if (!hasActiveListing) {
-      const isSamePincode = activeListing.pincode === selectedPincode;
-      const dist = isSamePincode ? '0 m' : '3.8 km';
-      const activeEntry: CompetitorOutlet = {
-        id: `out-active-${activeListing.name.toLowerCase()}-${selectedPincode}`,
-        name: activeListing.outletName,
-        listingKey: activeListing.name,
-        rating: activeListing.rating,
-        reviews: activeListing.reviews,
-        rank: activeListing.rank,
-        distance: dist,
-        distanceKm: isSamePincode ? 0 : 3.8,
-        shareOfVoice: 6.8,
-        category: 'Two Wheeler Dealer',
-        address: `${activeListing.area}, ${activeListing.city} - ${activeListing.pincode}`,
-        phone: '+91 11 4567 8901',
-        openStatus: 'Open ⋅ Closes 8:00 PM',
-        color: '#8b5cf6',
-        bubbleX: activeListing.rating,
-        bubbleY: activeListing.reviews,
-        websiteUrl: 'https://www.triumphmotorcycles.in',
-        keywords: currentPincodeObj.keywords.slice(0, 7),
-        isYou: true
-      };
-      listWithActive = [activeEntry, ...listWithActive];
+    const isSamePincode = activeListing.pincode === selectedPincode;
+    const activeEntry: CompetitorOutlet = {
+      id: `out-active-${activeListing.name.toLowerCase()}-${selectedPincode}`,
+      name: activeListing.outletName,
+      listingKey: activeListing.name,
+      rating: activeListing.rating,
+      reviews: activeListing.reviews,
+      rank: activeListing.rank,
+      distance: isSamePincode ? '0 m' : '3.8 km',
+      distanceKm: isSamePincode ? 0 : 3.8,
+      shareOfVoice: 6.8,
+      category: 'Two Wheeler Dealer',
+      address: `${activeListing.area}, ${activeListing.city} - ${activeListing.pincode}`,
+      phone: '+91 11 4567 8901',
+      openStatus: 'Open ⋅ Closes 8:00 PM',
+      color: '#8b5cf6',
+      bubbleX: activeListing.rating,
+      bubbleY: activeListing.reviews,
+      websiteUrl: 'https://www.triumphmotorcycles.in',
+      keywords: currentPincodeObj.keywords,
+      isYou: true
+    };
+
+    // Separate matching and non-matching outlets from the primary pincode list
+    const primaryMatches = rawOutlets.filter(outlet => 
+      outlet.keywords.some(k => k.toLowerCase() === selectedKeyword.toLowerCase()) ||
+      outlet.category.toLowerCase().includes(selectedKeyword.toLowerCase().replace('near me', '').trim())
+    );
+    const primaryOthers = rawOutlets.filter(outlet => !primaryMatches.includes(outlet));
+
+    // Combine primary matches and others
+    let combinedPool: CompetitorOutlet[] = hasActiveListing 
+      ? [...primaryMatches, ...primaryOthers]
+      : [activeEntry, ...primaryMatches, ...primaryOthers];
+
+    // Supplement from regional competitors pool to guarantee at least 25 items for Top 5, 10, 15, 20
+    if (combinedPool.length < 25) {
+      REGIONAL_COMPETITORS_POOL.forEach((item, idx) => {
+        const id = `out-pool-${selectedPincode}-${idx}`;
+        if (!combinedPool.some(p => p.name.toLowerCase().includes(item.name.toLowerCase().slice(0, 10)))) {
+          combinedPool.push({
+            id,
+            name: `${item.name} - ${currentPincodeObj.area}`,
+            rating: item.rating,
+            reviews: item.reviews,
+            rank: +(idx + 2.15).toFixed(2),
+            distance: `${item.baseDist.toFixed(1)} km`,
+            distanceKm: item.baseDist,
+            shareOfVoice: +(18 / (idx + 2)).toFixed(1),
+            category: item.cat,
+            address: `${currentPincodeObj.area}, ${currentPincodeObj.city} - ${selectedPincode}`,
+            phone: item.phone,
+            openStatus: 'Open ⋅ Closes 8:00 PM',
+            color: idx % 2 === 0 ? '#f43f5e' : '#3b82f6',
+            bubbleX: item.rating,
+            bubbleY: item.reviews,
+            websiteUrl: item.web,
+            keywords: [selectedKeyword, ...currentPincodeObj.keywords]
+          });
+        }
+      });
     }
 
-    // Apply Top N slice
-    const limit = topSort === 'Top 5' ? 5 : topSort === 'Top 10' ? 10 : topSort === 'Top 15' ? 15 : 20;
-    
-    // Dynamically mark active listing as "You" with 0 m distance if same pincode
-    return listWithActive.slice(0, limit).map(outlet => {
+    // Determine target count from topSort
+    const targetLimit = topSort === 'Top 5' ? 5 : topSort === 'Top 10' ? 10 : topSort === 'Top 15' ? 15 : 20;
+
+    // Slice to exact target limit so Top 5 = 5, Top 10 = 10, Top 15 = 15, Top 20 = 20
+    const sliced = combinedPool.slice(0, targetLimit);
+
+    // Ensure active listing is properly marked as "You" with distance
+    return sliced.map(outlet => {
       const isThisYou = outlet.listingKey === activeListing.name ||
         outlet.name.toLowerCase().includes(activeListing.outletName.toLowerCase().slice(0, 8)) ||
         (activeListing.name === 'ROYAL RIDERS' && outlet.name.toLowerCase().includes('royal enfield'));
 
-      const isSamePincode = activeListing.pincode === selectedPincode;
       return {
         ...outlet,
         isYou: isThisYou,
@@ -2236,7 +2293,7 @@ export function GeoBizKeywordTracker() {
           <div>
             <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
             <p className="text-[12px] text-text-secondary mt-0.5">
-              Showing outlets in Pincode <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">"{selectedKeyword}"</span>
+              Showing <strong className="text-slate-900 font-bold">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">"{selectedKeyword}"</span>
             </p>
           </div>
 
@@ -2271,7 +2328,10 @@ export function GeoBizKeywordTracker() {
                 <button
                   key={tier}
                   type="button"
-                  onClick={() => setTopSort(tier)}
+                  onClick={() => {
+                    setTopSort(tier);
+                    triggerToast(`Filtering to ${tier} competitors for "${selectedKeyword}"`);
+                  }}
                   className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                     topSort === tier 
                       ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981]' 

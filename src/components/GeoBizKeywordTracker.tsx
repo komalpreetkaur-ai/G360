@@ -2316,12 +2316,6 @@ export function GeoBizKeywordTracker() {
                       <Info className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
-                  <th className="px-4 py-3.5 w-52">
-                    <div className="flex items-center gap-1.5">
-                      <span>Share of Voice</span>
-                      <Info className="w-3 h-3 text-slate-400" />
-                    </div>
-                  </th>
                   <th className="px-4 py-3.5 w-32 text-center">
                     <div className="flex items-center justify-center gap-1.5">
                       <span>Website Link</span>
@@ -2391,28 +2385,6 @@ export function GeoBizKeywordTracker() {
                     {/* Distance */}
                     <td className="px-4 py-3.5 align-middle text-center font-bold text-slate-700 font-mono">
                       {outlet.distance}
-                    </td>
-
-                    {/* Share of Voice */}
-                    <td className="px-4 py-3.5 align-middle">
-                      <div className="flex items-center gap-3">
-                        <span 
-                          className="w-2 h-2 rounded-full shrink-0" 
-                          style={{ backgroundColor: outlet.color }} 
-                        />
-                        <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                          <div 
-                            className="h-full rounded-full transition-all duration-500" 
-                            style={{ 
-                              width: `${Math.min(outlet.shareOfVoice * 3.5, 100)}%`, 
-                              backgroundColor: outlet.color 
-                            }} 
-                          />
-                        </div>
-                        <span className="text-[12px] font-bold text-slate-700 font-mono min-w-[42px] text-right">
-                          {outlet.shareOfVoice.toFixed(1)}%
-                        </span>
-                      </div>
                     </td>
 
                     {/* Website Link */}

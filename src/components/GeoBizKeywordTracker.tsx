@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   Search, 
   MapPin, 
@@ -9,6 +9,7 @@ import {
   Check, 
   ChevronDown, 
   ChevronUp, 
+  ChevronRight,
   Info, 
   Sparkles, 
   X, 
@@ -1826,7 +1827,33 @@ export function GeoBizKeywordTracker() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  // Switch listing handler: updates listing, pincode, and default keyword simultaneously
+  // Dropdown refs for click-outside detection
+  const listingDropdownRef = useRef<HTMLDivElement>(null);
+  const pincodeDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        listingDropdownRef.current && 
+        !listingDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsListingDropdownOpen(false);
+      }
+      if (
+        pincodeDropdownRef.current && 
+        !pincodeDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsPincodeDropdownOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  // Switch listing handler: updates outlet, sets its primary pincode, and default keyword simultaneously
   const handleSelectListing = (brandKey: string) => {
     const profile = LISTING_PROFILES[brandKey];
     if (profile) {
@@ -1840,8 +1867,21 @@ export function GeoBizKeywordTracker() {
         setSelectedKeyword(pData.keywords[0]);
       }
 
-      triggerToast(`Switched active listing to ${profile.displayName} (${profile.area})`);
+      triggerToast(`Selected Outlet: ${profile.displayName} — Filtered to Pincode ${profile.pincode}`);
     }
+  };
+
+  // Switch pincode handler: updates pincode and filters data below
+  const handleSelectPincode = (pincode: string) => {
+    setSelectedPincode(pincode);
+    setPincodeSearchQuery('');
+    setIsPincodeDropdownOpen(false);
+
+    const pData = PINCODES_DATA.find(p => p.pincode === pincode);
+    if (pData && pData.keywords.length > 0) {
+      setSelectedKeyword(pData.keywords[0]);
+    }
+    triggerToast(`Selected Pincode: ${pincode} (${pData?.area || ''}) — Filtered rankings`);
   };
 
   // Current Pincode Object
@@ -1877,22 +1917,58 @@ export function GeoBizKeywordTracker() {
 
     const resultList = matches.length > 0 ? matches : rawOutlets;
 
+    // Check if active listing is in resultList
+    const hasActiveListing = resultList.some(outlet => 
+      outlet.listingKey === activeListing.name ||
+      outlet.name.toLowerCase().includes(activeListing.outletName.toLowerCase().slice(0, 8)) ||
+      (activeListing.name === 'ROYAL RIDERS' && outlet.name.toLowerCase().includes('royal enfield'))
+    );
+
+    let listWithActive = [...resultList];
+    if (!hasActiveListing) {
+      const isSamePincode = activeListing.pincode === selectedPincode;
+      const dist = isSamePincode ? '0 m' : '3.8 km';
+      const activeEntry: CompetitorOutlet = {
+        id: `out-active-${activeListing.name.toLowerCase()}-${selectedPincode}`,
+        name: activeListing.outletName,
+        listingKey: activeListing.name,
+        rating: activeListing.rating,
+        reviews: activeListing.reviews,
+        rank: activeListing.rank,
+        distance: dist,
+        distanceKm: isSamePincode ? 0 : 3.8,
+        shareOfVoice: 6.8,
+        category: 'Two Wheeler Dealer',
+        address: `${activeListing.area}, ${activeListing.city} - ${activeListing.pincode}`,
+        phone: '+91 11 4567 8901',
+        openStatus: 'Open ⋅ Closes 8:00 PM',
+        color: '#8b5cf6',
+        bubbleX: activeListing.rating,
+        bubbleY: activeListing.reviews,
+        websiteUrl: 'https://www.triumphmotorcycles.in',
+        keywords: currentPincodeObj.keywords.slice(0, 7),
+        isYou: true
+      };
+      listWithActive = [activeEntry, ...listWithActive];
+    }
+
     // Apply Top N slice
     const limit = topSort === 'Top 5' ? 5 : topSort === 'Top 10' ? 10 : topSort === 'Top 15' ? 15 : 20;
     
-    // Dynamically mark active listing as "You" with 0 m distance
-    return resultList.slice(0, limit).map(outlet => {
+    // Dynamically mark active listing as "You" with 0 m distance if same pincode
+    return listWithActive.slice(0, limit).map(outlet => {
       const isThisYou = outlet.listingKey === activeListing.name ||
         outlet.name.toLowerCase().includes(activeListing.outletName.toLowerCase().slice(0, 8)) ||
         (activeListing.name === 'ROYAL RIDERS' && outlet.name.toLowerCase().includes('royal enfield'));
 
+      const isSamePincode = activeListing.pincode === selectedPincode;
       return {
         ...outlet,
         isYou: isThisYou,
-        distance: isThisYou ? '0 m' : outlet.distance
+        distance: isThisYou ? (isSamePincode ? '0 m' : outlet.distance || '3.8 km') : outlet.distance
       };
     });
-  }, [currentOutlets, selectedKeyword, topSort, activeListing]);
+  }, [currentOutlets, selectedKeyword, topSort, activeListing, selectedPincode, currentPincodeObj]);
 
   // Keywords to display (first 10 or all)
   const displayedKeywords = useMemo(() => {
@@ -1913,145 +1989,193 @@ export function GeoBizKeywordTracker() {
       )}
 
       {/* ==================================================================== */}
-      {/* 1. TOP HEADER & PINCODE SEARCH BAR                                   */}
+      {/* 1. TOP HEADER & TWO-STEP FILTER BAR (OUTLET SELECT -> PINCODE SELECT)*/}
       {/* ==================================================================== */}
       <div className="bg-white border border-border-default rounded-[22px] p-5 shadow-xs flex flex-col gap-4">
+        {/* Top Header Row */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-[12px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
+          <div className="flex flex-col gap-2">
+            <div className="text-[11.5px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span>Keyword Tracker</span>
+              <span>Keyword Tracker & Local Rankings</span>
             </div>
             
-            {/* Selected Listing with Google Icon dropdown */}
-            <div className="relative inline-block mt-1">
-              <button
-                type="button"
-                onClick={() => setIsListingDropdownOpen(!isListingDropdownOpen)}
-                className="flex items-center gap-2 text-[20px] font-black text-text-primary hover:text-primary transition-colors cursor-pointer group"
-              >
-                <span>Selected Listing: <span className="text-[#6366f1] underline decoration-dashed decoration-1 underline-offset-4">{activeListing.displayName}</span></span>
-                {/* Google G Logo */}
-                <div className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] bg-white shadow-2xs border border-slate-200">
-                  <span className="text-blue-500">G</span>
-                </div>
-                <ChevronDown className="w-4 h-4 text-text-tertiary group-hover:text-primary transition-transform" />
-              </button>
-
-              {isListingDropdownOpen && (
-                <div className="absolute left-0 top-full mt-2 w-72 bg-white border border-border-default rounded-xl shadow-xl z-50 p-1.5 animate-in fade-in zoom-in-95">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary px-3 py-1.5">Select Outlet Listing</div>
-                  {Object.keys(LISTING_PROFILES).map((brandKey) => {
-                    const prof = LISTING_PROFILES[brandKey];
-                    const isSelected = selectedListing === brandKey;
-                    return (
-                      <button
-                        key={brandKey}
-                        type="button"
-                        onClick={() => handleSelectListing(brandKey)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer ${
-                          isSelected ? 'bg-primary/10 text-primary font-bold' : 'text-text-secondary hover:bg-slate-50'
-                        }`}
-                      >
-                        <div className="flex flex-col">
-                          <span className="font-bold text-slate-900">{prof.displayName}</span>
-                          <span className="text-[11px] text-slate-500">{prof.area} • Pincode {prof.pincode}</span>
-                        </div>
-                        {isSelected && <Check className="w-4 h-4 text-primary shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Metadata subline dynamically derived from active listing */}
-        <div className="flex flex-wrap items-center gap-4 text-[12px] text-text-tertiary font-medium pt-2 border-t border-border-default/60">
-          <div>Keywords Tracked : <span className="font-bold text-text-primary">{activeListing.keywordsTracked}</span></div>
-          <span>•</span>
-          <div>Last Update : <span className="font-bold text-text-primary">{activeListing.lastUpdated}</span></div>
-          <span>•</span>
-          <div>Subscription Status : <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">{activeListing.plan}</span></div>
-        </div>
-
-        {/* ================================================================== */}
-        {/* PINCODE SEARCH AND SELECTION BAR                                   */}
-        {/* ================================================================== */}
-        <div className="mt-1 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#6366f1]/10 text-[#6366f1] flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Search by Pincode</div>
-              <div className="text-[13.5px] font-bold text-slate-800">
-                Pincode: <span className="text-[#6366f1] font-black">{currentPincodeObj.pincode}</span> — {currentPincodeObj.area}, {currentPincodeObj.city} ({currentPincodeObj.state})
-              </div>
-            </div>
-          </div>
-
-          <div className="relative min-w-[280px]">
-            <div className="flex items-center bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-2xs focus-within:border-[#6366f1] focus-within:ring-2 focus-within:ring-[#6366f1]/20">
-              <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
-              <input
-                type="text"
-                placeholder="Search pincode or area (e.g. 110018)..."
-                value={pincodeSearchQuery}
-                onChange={(e) => {
-                  setPincodeSearchQuery(e.target.value);
-                  setIsPincodeDropdownOpen(true);
-                }}
-                onFocus={() => setIsPincodeDropdownOpen(true)}
-                className="w-full text-[12.5px] text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
-              />
-              {pincodeSearchQuery && (
+            {/* LINKED SELECTION CONTROLS: 1. OUTLET SELECT -> 2. PINCODE SELECTION */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
+              
+              {/* 1. OUTLET SELECT */}
+              <div className="relative inline-block" ref={listingDropdownRef}>
                 <button
                   type="button"
-                  onClick={() => setPincodeSearchQuery('')}
-                  className="text-slate-400 hover:text-slate-600 p-0.5"
+                  onClick={() => {
+                    setIsListingDropdownOpen(!isListingDropdownOpen);
+                    setIsPincodeDropdownOpen(false);
+                  }}
+                  className="flex items-center gap-2 text-[20px] font-black text-text-primary hover:text-primary transition-colors cursor-pointer group"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <span>Selected Outlet: <span className="text-[#6366f1] underline decoration-dashed decoration-1 underline-offset-4">{activeListing.displayName}</span></span>
+                  
+                  {/* Google G Logo */}
+                  <div className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] bg-white shadow-2xs border border-slate-200">
+                    <span className="text-blue-500">G</span>
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-text-tertiary group-hover:text-primary transition-transform ${isListingDropdownOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
-              )}
-            </div>
 
-            {/* Pincode Search Suggestions Dropdown */}
-            {isPincodeDropdownOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-full md:w-80 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-1.5 animate-in fade-in zoom-in-95 max-h-60 overflow-y-auto">
-                <div className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1">Available Pincodes</div>
-                {filteredPincodes.map((p) => (
-                  <button
-                    key={p.pincode}
-                    type="button"
-                    onClick={() => {
-                      setSelectedPincode(p.pincode);
-                      setPincodeSearchQuery('');
-                      setIsPincodeDropdownOpen(false);
-                      if (p.keywords.length > 0) {
-                        setSelectedKeyword(p.keywords[0]);
-                      }
-                      triggerToast(`Switched to Pincode ${p.pincode} (${p.area})`);
-                    }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-[12.5px] flex items-center justify-between transition-colors cursor-pointer ${
-                      selectedPincode === p.pincode ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold' : 'text-slate-700 hover:bg-slate-50 font-medium'
-                    }`}
-                  >
-                    <div>
-                      <div className="font-bold flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
-                        <span>{p.pincode}</span>
-                        <span className="text-slate-400 font-normal">({p.area})</span>
-                      </div>
-                      <div className="text-[10.5px] text-slate-500 ml-5">{p.city}, {p.state} • {p.totalTracked} keywords</div>
+                {/* Outlet Dropdown Menu */}
+                {isListingDropdownOpen && (
+                  <div className="absolute left-0 top-full mt-2 w-80 bg-white border border-border-default rounded-2xl shadow-xl z-50 p-2 animate-in fade-in zoom-in-95">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary px-3 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1">
+                      <span>Step 1: Select Outlet</span>
+                      <span className="text-slate-400 font-normal">{Object.keys(LISTING_PROFILES).length} Outlets</span>
                     </div>
-                    {selectedPincode === p.pincode && <Check className="w-4 h-4 text-[#6366f1]" />}
-                  </button>
-                ))}
+                    <div className="flex flex-col gap-1 max-h-72 overflow-y-auto custom-scrollbar">
+                      {Object.keys(LISTING_PROFILES).map((brandKey) => {
+                        const prof = LISTING_PROFILES[brandKey];
+                        const isSelected = selectedListing === brandKey;
+                        return (
+                          <button
+                            key={brandKey}
+                            type="button"
+                            onClick={() => handleSelectListing(brandKey)}
+                            className={`w-full text-left px-3 py-2.5 rounded-xl text-[13px] flex items-center justify-between transition-all cursor-pointer ${
+                              isSelected ? 'bg-primary/10 text-primary font-bold border border-primary/20' : 'text-text-secondary hover:bg-slate-50 border border-transparent'
+                            }`}
+                          >
+                            <div className="flex flex-col">
+                              <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                                <span>{prof.displayName}</span>
+                                <span className="text-[10px] font-bold text-slate-400 font-normal">({prof.brand})</span>
+                              </span>
+                              <span className="text-[11px] text-slate-500">{prof.area} • Pincode {prof.pincode}</span>
+                            </div>
+                            {isSelected && <Check className="w-4 h-4 text-primary shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
+
+              {/* Arrow Divider */}
+              <div className="hidden sm:flex items-center text-slate-300">
+                <ChevronRight className="w-5 h-5 text-slate-400" />
+              </div>
+
+              {/* 2. PINCODE SELECTION */}
+              <div className="relative inline-block" ref={pincodeDropdownRef}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPincodeDropdownOpen(!isPincodeDropdownOpen);
+                    setIsListingDropdownOpen(false);
+                  }}
+                  className="flex items-center gap-2 text-[20px] font-black text-text-primary hover:text-primary transition-colors cursor-pointer group"
+                >
+                  <span>Pincode: <span className="text-[#6366f1] underline decoration-dashed decoration-1 underline-offset-4">{currentPincodeObj.pincode}</span></span>
+                  
+                  {/* Pincode MapPin Icon */}
+                  <div className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] bg-[#6366f1]/10 text-[#6366f1] shadow-2xs border border-[#6366f1]/20">
+                    <MapPin className="w-3 h-3 text-[#6366f1]" />
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-text-tertiary group-hover:text-primary transition-transform ${isPincodeDropdownOpen ? 'rotate-180 text-primary' : ''}`} />
+                </button>
+
+                {/* Pincode Dropdown Menu */}
+                {isPincodeDropdownOpen && (
+                  <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-84 bg-white border border-border-default rounded-2xl shadow-xl z-50 p-2.5 animate-in fade-in zoom-in-95">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary px-3 py-1 flex items-center justify-between">
+                      <span>Step 2: Select Pincode</span>
+                      <span className="text-slate-400 font-normal">{filteredPincodes.length} Pincodes</span>
+                    </div>
+
+                    {/* Quick Search inside Dropdown */}
+                    <div className="my-2 px-1">
+                      <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+                        <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                        <input
+                          type="text"
+                          placeholder="Search pincode or area (e.g. 110018)..."
+                          value={pincodeSearchQuery}
+                          onChange={(e) => setPincodeSearchQuery(e.target.value)}
+                          className="w-full text-[12px] text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
+                          autoFocus
+                        />
+                        {pincodeSearchQuery && (
+                          <button
+                            type="button"
+                            onClick={() => setPincodeSearchQuery('')}
+                            className="text-slate-400 hover:text-slate-600 p-0.5"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1 max-h-64 overflow-y-auto custom-scrollbar">
+                      {filteredPincodes.map((p) => {
+                        const isSelected = selectedPincode === p.pincode;
+                        const isOutletLocation = p.pincode === activeListing.pincode;
+                        return (
+                          <button
+                            key={p.pincode}
+                            type="button"
+                            onClick={() => handleSelectPincode(p.pincode)}
+                            className={`w-full text-left px-3 py-2 rounded-xl text-[12.5px] flex items-center justify-between transition-all cursor-pointer ${
+                              isSelected ? 'bg-primary/10 text-primary font-bold border border-primary/20' : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                            }`}
+                          >
+                            <div>
+                              <div className="font-bold flex items-center gap-1.5">
+                                <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-primary' : 'text-[#6366f1]'}`} />
+                                <span>{p.pincode}</span>
+                                <span className="text-slate-400 font-normal">({p.area})</span>
+                                {isOutletLocation && (
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
+                                    Base Location
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[10.5px] text-slate-500 ml-5">
+                                {p.city}, {p.state} • <span className="font-semibold text-slate-700">{p.totalTracked} keywords</span>
+                              </div>
+                            </div>
+                            {isSelected && <Check className="w-4 h-4 text-primary shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+            </div>
           </div>
+
+          {/* Active Filter Pill */}
+          <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl text-[12px] shadow-2xs">
+            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-medium text-slate-500">Active Filter:</span>
+            <span className="font-bold text-slate-900">{activeListing.outletName}</span>
+            <span className="text-slate-300">/</span>
+            <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span>
+            <span className="text-slate-500 font-medium">({currentPincodeObj.area})</span>
+          </div>
+        </div>
+
+        {/* Dynamic Metadata Subline */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] text-text-tertiary font-medium pt-2.5 border-t border-border-default/60">
+          <div className="flex flex-wrap items-center gap-3">
+            <div>Keywords in Pincode : <span className="font-bold text-text-primary">{currentPincodeObj.keywords.length}</span></div>
+            <span>•</span>
+            <div>Area : <span className="font-bold text-text-primary">{currentPincodeObj.area}, {currentPincodeObj.city}</span></div>
+            <span>•</span>
+            <div>Outlet Rating : <span className="font-bold text-amber-600">★ {activeListing.rating}</span> <span className="text-slate-400">({activeListing.reviews} reviews)</span></div>
+          </div>
+
+          <div>Subscription Status : <span className="font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">{activeListing.plan}</span></div>
         </div>
       </div>
 

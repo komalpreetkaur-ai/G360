@@ -82,7 +82,7 @@ export const mockPosts: Post[] = [
     type: 'IMAGE',
     platform: 'instagram',
     image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800',
-    caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted event. This card highlights the active multi-outlet publishing process (5 Approved, 2 Pending, 3 Rejected).',
+    caption: 'Following the media launch of the ADV 390 in Bangalore, we collaborated with an FMSCI-promoted event.',
     hashtags: ['#KTMAdventure', '#ADV390', '#Publishing'],
     outletsCount: 10,
     category: 'Brands',

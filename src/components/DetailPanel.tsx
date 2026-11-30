@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, ChevronLeft, ChevronRight, Star, Settings2, Share, 
@@ -30,11 +30,11 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [filterZone, setFilterZone] = useState('');
 
   // Dynamic status breakdown calculations
-  const totalOutletsCount = post ? post.outlets.length : 0;
-  const approvedCount = post ? post.outlets.filter(o => o.status === 'Published').length : 0;
-  const pendingCount = post ? post.outlets.filter(o => o.status === 'Pending').length : 0;
-  const rejectedCount = post ? post.outlets.filter(o => o.status === 'Rejected').length : 0;
-  const failedCount = post ? post.outlets.filter(o => o.status === 'Failed').length : 0;
+  const totalOutletsCount = post?.outlets?.length || 0;
+  const approvedCount = post?.outlets?.filter(o => o.status === 'Published').length || 0;
+  const pendingCount = post?.outlets?.filter(o => o.status === 'Pending').length || 0;
+  const rejectedCount = post?.outlets?.filter(o => o.status === 'Rejected').length || 0;
+  const failedCount = post?.outlets?.filter(o => o.status === 'Failed').length || 0;
 
   // Percentages for the progress bar
   const approvedPct = totalOutletsCount > 0 ? (approvedCount / totalOutletsCount) * 100 : 0;
@@ -583,24 +583,12 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                   {post.caption}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[11.5px] font-bold text-primary shadow-2xs">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[11.5px] font-bold text-primary shadow-xs">
                     <span>{postHashtags.length} hashtags:</span>
                     <span className="font-semibold text-[#1867FF]">
                       {postHashtags.length > 0 ? postHashtags.join(' ') : 'None'}
                     </span>
                   </div>
-                  {postHashtags.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {postHashtags.map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 text-[11px] font-bold text-[#1867FF]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </div>
 

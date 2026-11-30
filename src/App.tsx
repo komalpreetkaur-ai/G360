@@ -405,7 +405,7 @@ export default function App() {
           <AccountsView setToast={setToast} />
         ) : activeTab === 'reports' ? (
           <ReportsView />
-        ) : activeTab === 'learning' ? (
+        ) : activeTab === 'learning' && selectedWorkspace.toLowerCase() === 'socionix' ? (
           <LearningView setToast={setToast} />
         ) : activeTab === 'activity-logs' ? (
           <ActivityLogView setToast={setToast} />

@@ -563,8 +563,25 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 <div className="text-[12.5px] leading-relaxed text-text-secondary">
                   {post.caption}
                 </div>
-                <div className="inline-flex items-center rounded-full bg-primary-container px-3 py-1 text-[11px] font-bold text-primary">
-                  {post.hashtags.length} hashtags
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center rounded-full bg-primary-container px-3 py-1 text-[11px] font-bold text-primary">
+                    {(post.hashtags || []).length} hashtags
+                  </div>
+                  {post.hashtags && post.hashtags.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {post.hashtags.map((tag, idx) => {
+                        const formattedTag = tag.startsWith('#') ? tag : `#${tag}`;
+                        return (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-[#1867FF]"
+                          >
+                            {formattedTag}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
 

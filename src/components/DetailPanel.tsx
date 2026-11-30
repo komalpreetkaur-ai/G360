@@ -885,11 +885,8 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-2.5 py-2.5">City</th>
                           <th className="px-2.5 py-2.5">Status</th>
                           <th className="px-2.5 py-2.5 text-right">Platform</th>
-                          <th className="px-2.5 py-2.5">Keep</th>
-                          <th className="px-2.5 py-2.5">Nice</th>
-                          <th className="px-2.5 py-2.5">Comment</th>
-                          <th className="px-2.5 py-2.5">Share</th>
-                          <th className="px-2.5 py-2.5 text-center w-10">Actions</th>
+                          <th className="px-2.5 py-2.5">Reach</th>
+                          <th className="px-2.5 py-2.5">ER</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white">
@@ -932,26 +929,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               <td className="px-2.5 py-2.5 text-right">
                                 <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
                               </td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.keep}</td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.nice}</td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.comment}</td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.share}</td>
-                              <td className="px-2.5 py-2.5 text-center">
-                                <button
-                                  type="button"
-                                  onClick={() => setOutletToDelete({ id: outlet.id, name: outlet.name })}
-                                  className="p-1 rounded-lg hover:bg-red-50 text-text-secondary hover:text-red-600 transition-colors cursor-pointer"
-                                  title="Delete outlet"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.reach}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.engagementRate}</td>
                             </tr>
                           );
                         })}
                         {filteredOutlets.length === 0 && (
                           <tr>
-                            <td colSpan={isFullyPublished ? 13 : 14} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
+                            <td colSpan={isFullyPublished ? 10 : 11} className="py-12 text-center text-text-tertiary text-[12.5px] bg-bg-surface-secondary/10 font-medium">
                               No matching outlets found.
                             </td>
                           </tr>

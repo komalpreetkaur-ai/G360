@@ -2201,6 +2201,14 @@ export function GeoBizKeywordTracker() {
   // Dropdown refs for click-outside detection
   const listingDropdownRef = useRef<HTMLDivElement>(null);
   const pincodeDropdownRef = useRef<HTMLDivElement>(null);
+  const globalSearchRef = useRef<HTMLDivElement>(null);
+
+  // Global Search state (searches all outlets and pincodes across the whole screen)
+  const [globalSearchQuery, setGlobalSearchQuery] = useState<string>('');
+  const [isGlobalSearchOpen, setIsGlobalSearchOpen] = useState<boolean>(false);
+
+  // Outlet dropdown search query inside Step 1
+  const [outletSearchQuery, setOutletSearchQuery] = useState<string>('');
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -2216,6 +2224,12 @@ export function GeoBizKeywordTracker() {
       ) {
         setIsPincodeDropdownOpen(false);
       }
+      if (
+        globalSearchRef.current && 
+        !globalSearchRef.current.contains(event.target as Node)
+      ) {
+        setIsGlobalSearchOpen(false);
+      }
     }
 
     document.addEventListener('mousedown', handleClickOutside);
@@ -2225,22 +2239,26 @@ export function GeoBizKeywordTracker() {
   }, []);
 
   // Switch listing handler: updates outlet, sets its primary pincode, and default keyword simultaneously
-  const handleSelectListing = (brandKey: string) => {
+  const handleSelectListing = (brandKey: string, targetPincode?: string) => {
     const profile = LISTING_PROFILES[brandKey];
     if (profile) {
       setSelectedListing(brandKey);
-      // Immediately set selected pincode to this outlet's base/primary assigned pincode
-      setSelectedPincode(profile.pincode);
+      // Immediately set selected pincode to specified pincode or this outlet's base/primary assigned pincode
+      const chosenPin = targetPincode || profile.pincode;
+      setSelectedPincode(chosenPin);
       setPincodeSearchQuery('');
+      setGlobalSearchQuery('');
+      setOutletSearchQuery('');
       setIsListingDropdownOpen(false);
+      setIsGlobalSearchOpen(false);
 
       // Find keywords for this pincode
-      const pData = pincodesList.find(p => p.pincode === profile.pincode) || PINCODES_DATA.find(p => p.pincode === profile.pincode);
+      const pData = pincodesList.find(p => p.pincode === chosenPin) || PINCODES_DATA.find(p => p.pincode === chosenPin);
       if (pData && pData.keywords.length > 0) {
         setSelectedKeyword(pData.keywords[0]);
       }
 
-      triggerToast(`Selected Outlet: ${profile.displayName} — Loaded ${profile.assignedPincodes?.length || 1} assigned pincodes`);
+      triggerToast(`Selected Outlet: ${profile.displayName} — Loaded ${profile.assignedPincodes?.length || 1} associated pincodes`);
     }
   };
 
@@ -2319,6 +2337,67 @@ export function GeoBizKeywordTracker() {
   const currentPincodeObj = useMemo(() => {
     return pincodesList.find(p => p.pincode === selectedPincode) || assignedPincodesList[0] || PINCODES_DATA[0];
   }, [selectedPincode, pincodesList, assignedPincodesList]);
+
+  // Global search matching outlets & pincodes across the whole screen
+  const globalSearchResults = useMemo(() => {
+    const q = globalSearchQuery.trim().toLowerCase();
+    const allOutletKeys = Object.keys(LISTING_PROFILES);
+
+    if (!q) {
+      return {
+        matchingOutlets: allOutletKeys.map(k => ({ key: k, profile: LISTING_PROFILES[k] })),
+        matchingPincodes: []
+      };
+    }
+
+    const matchingOutlets = allOutletKeys
+      .map(k => ({ key: k, profile: LISTING_PROFILES[k] }))
+      .filter(({ key, profile }) => {
+        return (
+          key.toLowerCase().includes(q) ||
+          profile.displayName.toLowerCase().includes(q) ||
+          profile.brand.toLowerCase().includes(q) ||
+          profile.outletName.toLowerCase().includes(q) ||
+          profile.area.toLowerCase().includes(q) ||
+          profile.city.toLowerCase().includes(q) ||
+          profile.pincode.includes(q) ||
+          profile.assignedPincodes.some(pin => pin.includes(q))
+        );
+      });
+
+    const matchingPincodes = pincodesList
+      .filter(p => p.pincode.includes(q) || p.area.toLowerCase().includes(q) || p.city.toLowerCase().includes(q))
+      .map(p => {
+        const associatedOutlets = allOutletKeys
+          .filter(k => LISTING_PROFILES[k].assignedPincodes.includes(p.pincode) || LISTING_PROFILES[k].pincode === p.pincode)
+          .map(k => ({ key: k, profile: LISTING_PROFILES[k] }));
+        return {
+          ...p,
+          associatedOutlets
+        };
+      });
+
+    return { matchingOutlets, matchingPincodes };
+  }, [globalSearchQuery, pincodesList]);
+
+  // Filtered outlets for Step 1 dropdown
+  const filteredStep1Outlets = useMemo(() => {
+    const q = outletSearchQuery.trim().toLowerCase();
+    const allKeys = Object.keys(LISTING_PROFILES);
+    if (!q) return allKeys;
+    return allKeys.filter(k => {
+      const p = LISTING_PROFILES[k];
+      return (
+        k.toLowerCase().includes(q) ||
+        p.displayName.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.outletName.toLowerCase().includes(q) ||
+        p.area.toLowerCase().includes(q) ||
+        p.city.toLowerCase().includes(q) ||
+        p.pincode.includes(q)
+      );
+    });
+  }, [outletSearchQuery]);
 
   // Filtered pincodes for the search dropdown — scoped to the active outlet's assigned pincodes
   const filteredPincodes = useMemo(() => {
@@ -2474,6 +2553,193 @@ export function GeoBizKeywordTracker() {
           </div>
         </div>
 
+        {/* ==================================================================== */}
+        {/* GLOBAL SEARCH: SEARCH ANY OUTLET OR PINCODE                          */}
+        {/* ==================================================================== */}
+        <div className="relative w-full" ref={globalSearchRef}>
+          <div className="relative flex items-center bg-slate-50/90 hover:bg-white focus-within:bg-white border-2 border-slate-200/90 hover:border-[#6366f1] focus-within:border-[#6366f1] focus-within:ring-4 focus-within:ring-[#6366f1]/15 rounded-2xl px-4 py-3 shadow-2xs transition-all">
+            <Search className="w-5 h-5 text-[#6366f1] mr-3 shrink-0" />
+            <input
+              type="text"
+              value={globalSearchQuery}
+              onChange={(e) => {
+                setGlobalSearchQuery(e.target.value);
+                setIsGlobalSearchOpen(true);
+              }}
+              onFocus={() => setIsGlobalSearchOpen(true)}
+              onClick={() => setIsGlobalSearchOpen(true)}
+              placeholder="Global Search: Search dealership outlet, brand, area, city or pincode..."
+              className="w-full text-[13.5px] text-slate-900 bg-transparent outline-none placeholder:text-slate-400 font-semibold"
+            />
+            {globalSearchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setGlobalSearchQuery('');
+                  setIsGlobalSearchOpen(false);
+                }}
+                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors mr-2 cursor-pointer"
+                title="Clear global search"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shrink-0 shadow-2xs">
+              <Store className="w-3.5 h-3.5 text-[#6366f1]" />
+              <span>Global Search</span>
+            </div>
+          </div>
+
+          {/* GLOBAL SEARCH RESULTS POPOVER */}
+          {isGlobalSearchOpen && (
+            <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-3 max-h-96 overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95">
+              {/* Matching Outlets Section */}
+              {globalSearchResults.matchingOutlets.length > 0 && (
+                <div className="mb-3">
+                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
+                    <span className="flex items-center gap-1.5 text-[#6366f1]">
+                      <Store className="w-3.5 h-3.5" />
+                      <span>Dealership Outlets ({globalSearchResults.matchingOutlets.length}) — Click to Select & Load Pincodes</span>
+                    </span>
+                    <span>{globalSearchResults.matchingOutlets.length} Outlets</span>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    {globalSearchResults.matchingOutlets.map(({ key, profile }) => {
+                      const isSelected = selectedListing === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handleSelectListing(key)}
+                          className={`w-full text-left p-3 rounded-xl transition-all border flex flex-col gap-2 cursor-pointer ${
+                            isSelected 
+                              ? 'bg-indigo-50/70 border-indigo-200 text-[#6366f1] shadow-2xs' 
+                              : 'bg-white hover:bg-slate-50/80 border-slate-100 hover:border-slate-200 text-slate-800'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="w-8 h-8 rounded-lg bg-indigo-100/70 text-[#6366f1] font-black text-[13px] flex items-center justify-center shrink-0">
+                                G
+                              </div>
+                              <div className="flex flex-col min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-extrabold text-[13.5px] text-slate-900 truncate">
+                                    {profile.displayName}
+                                  </span>
+                                  <span className="text-[11px] text-slate-500 font-semibold">
+                                    ({profile.brand})
+                                  </span>
+                                  {isSelected && (
+                                    <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800">
+                                      Active
+                                    </span>
+                                  )}
+                                </div>
+                                <span className="text-[11.5px] text-slate-500 truncate">
+                                  {profile.outletName} • {profile.city}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="text-[11px] font-bold text-amber-600">
+                                ★ {profile.rating}
+                              </span>
+                              <div className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#6366f1] text-white flex items-center gap-1 shadow-2xs">
+                                <span>Select Outlet</span>
+                                <ChevronRight className="w-3.5 h-3.5" />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Preview of Associated Pincodes for this Outlet */}
+                          <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-100/80 text-[11px]">
+                            <span className="text-slate-400 font-medium">
+                              Associated Pincodes ({profile.assignedPincodes.length}):
+                            </span>
+                            {profile.assignedPincodes.map(pin => (
+                              <span
+                                key={pin}
+                                className={`px-2 py-0.5 rounded font-mono text-[10.5px] font-bold ${
+                                  pin === profile.pincode
+                                    ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {pin} {pin === profile.pincode && '★ Base'}
+                              </span>
+                            ))}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Matching Pincodes Section */}
+              {globalSearchResults.matchingPincodes.length > 0 && (
+                <div>
+                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
+                    <span className="flex items-center gap-1.5 text-emerald-600">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>Matching Pincodes & Associated Outlets</span>
+                    </span>
+                    <span>{globalSearchResults.matchingPincodes.length} Pincodes</span>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    {globalSearchResults.matchingPincodes.map(p => {
+                      const firstAssociated = p.associatedOutlets[0];
+                      return (
+                        <div
+                          key={p.pincode}
+                          className="p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-white hover:bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px]"
+                        >
+                          <div className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4 text-[#6366f1] shrink-0" />
+                            <div className="flex flex-col">
+                              <span className="font-bold text-slate-900 font-mono text-[13px]">
+                                {p.pincode} <span className="font-sans font-medium text-slate-600 text-[12px]">({p.area}, {p.city})</span>
+                              </span>
+                              <span className="text-[11px] text-slate-400">
+                                {p.associatedOutlets.length > 0 
+                                  ? `Associated Outlets: ${p.associatedOutlets.map(o => o.profile.displayName).join(', ')}`
+                                  : 'General Pincode'}
+                              </span>
+                            </div>
+                          </div>
+
+                          {firstAssociated && (
+                            <button
+                              type="button"
+                              onClick={() => handleSelectListing(firstAssociated.key, p.pincode)}
+                              className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-[#6366f1] text-[#6366f1] hover:text-white font-bold text-[11px] transition-colors border border-indigo-200 hover:border-[#6366f1] shrink-0 cursor-pointer text-center"
+                            >
+                              Select {firstAssociated.profile.displayName} & Show Pincodes →
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {globalSearchResults.matchingOutlets.length === 0 && globalSearchResults.matchingPincodes.length === 0 && (
+                <div className="p-6 text-center text-slate-400 text-[13px] font-medium">
+                  No outlets or pincodes matching "{globalSearchQuery}".
+                  <div className="mt-1 text-[11.5px] text-slate-400">
+                    Try searching: <strong>RDB Suzuki</strong>, <strong>Triumph</strong>, <strong>Bajaj</strong>, <strong>110028</strong>, or <strong>110018</strong>.
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Structured Two-Column Control Center */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           
@@ -2519,10 +2785,38 @@ export function GeoBizKeywordTracker() {
               <div className="absolute left-4 right-4 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-2.5 animate-in fade-in zoom-in-95">
                 <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1.5">
                   <span>Choose Dealership</span>
-                  <span>{Object.keys(LISTING_PROFILES).length} Locations</span>
+                  <span>{filteredStep1Outlets.length} Locations</span>
                 </div>
+
+                {/* Search filter input inside Step 1 dropdown */}
+                <div className="px-1 pb-2">
+                  <div className="flex items-center bg-slate-50 border border-slate-200 focus-within:border-[#6366f1] rounded-xl px-2.5 py-1.5">
+                    <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                    <input
+                      type="text"
+                      value={outletSearchQuery}
+                      onChange={(e) => setOutletSearchQuery(e.target.value)}
+                      placeholder="Filter dealership outlets..."
+                      className="w-full text-[12px] bg-transparent outline-none placeholder:text-slate-400 font-medium"
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                    {outletSearchQuery && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOutletSearchQuery('');
+                        }}
+                        className="text-slate-400 hover:text-slate-600 p-0.5"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-1 max-h-72 overflow-y-auto custom-scrollbar">
-                  {Object.keys(LISTING_PROFILES).map((brandKey) => {
+                  {filteredStep1Outlets.map((brandKey) => {
                     const prof = LISTING_PROFILES[brandKey];
                     const isSelected = selectedListing === brandKey;
                     return (
@@ -2541,12 +2835,20 @@ export function GeoBizKeywordTracker() {
                             <span>{prof.displayName}</span>
                             <span className="text-[11px] text-slate-400 font-normal">({prof.brand})</span>
                           </span>
-                          <span className="text-[11px] text-slate-500">{prof.area} • Pincode {prof.pincode}</span>
+                          <span className="text-[11px] text-slate-500">{prof.area} • Base {prof.pincode}</span>
+                          <span className="text-[10.5px] text-indigo-600 font-semibold mt-0.5">
+                            {prof.assignedPincodes.length} Associated Pincodes
+                          </span>
                         </div>
                         {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
                       </button>
                     );
                   })}
+                  {filteredStep1Outlets.length === 0 && (
+                    <div className="py-4 text-center text-slate-400 text-[12px]">
+                      No outlets match "{outletSearchQuery}"
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -2570,6 +2872,16 @@ export function GeoBizKeywordTracker() {
               </span>
               <span className="text-[11px] font-bold text-[#6366f1] bg-[#6366f1]/10 px-2 py-0.5 rounded-md border border-[#6366f1]/20">
                 Active: {currentPincodeObj.pincode}
+              </span>
+            </div>
+
+            {/* Outlet Associated Pincode Indicator Banner */}
+            <div className="text-[11px] text-indigo-700 bg-indigo-50/80 border border-indigo-200/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+              <span className="truncate">
+                Showing <strong>{assignedPincodesList.length} pincodes</strong> mapped to <strong>{activeListing.displayName}</strong>
+              </span>
+              <span className="text-[9.5px] font-bold bg-[#6366f1] text-white px-2 py-0.5 rounded-md shrink-0 ml-1 shadow-2xs">
+                Outlet Filtered
               </span>
             </div>
 

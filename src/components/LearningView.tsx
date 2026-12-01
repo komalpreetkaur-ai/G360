@@ -285,6 +285,8 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [newPlatform, setNewPlatform] = useState<'Instagram' | 'Facebook' | 'Both'>('Both');
   const [newImageUrl, setNewImageUrl] = useState(PRESET_IMAGES[0].url);
   const [newDescription, setNewDescription] = useState('');
+  const [newTakeaways, setNewTakeaways] = useState<string[]>(['']);
+  const [newProTip, setNewProTip] = useState('');
   const [newLevel, setNewLevel] = useState<'Beginner' | 'Intermediate' | 'Advanced'>('Intermediate');
   const [newReadTime, setNewReadTime] = useState('4 min read');
   const [imagePreview, setImagePreview] = useState<string>(PRESET_IMAGES[0].url);
@@ -437,6 +439,9 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       ? newCustomCategory.trim() 
       : newCategory;
 
+    const cleanedTakeaways = newTakeaways.map(t => t.trim()).filter(Boolean);
+    const cleanedProTip = newProTip.trim();
+
     const createdLesson: Lesson = {
       id: `lesson-${Date.now()}`,
       title: newTitle.trim(),
@@ -449,17 +454,8 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       date: 'Just now',
       likes: 1,
       views: 1,
-      takeaways: [
-        'Understand the core methodology outlined in this posting lesson',
-        'Execute consistent testing across your weekly content schedule',
-        'Analyze your engagement analytics within the Socionix Reports tab'
-      ],
-      actionChecklist: [
-        'Create a draft post incorporating this technique in Socionix',
-        'Check format guidelines for optimal mobile resolution',
-        'Publish or submit for dealer approval'
-      ],
-      proTip: 'Consistency and testing different creative angles is key to mastering organic social distribution on Meta platforms.'
+      takeaways: cleanedTakeaways.length > 0 ? cleanedTakeaways : undefined,
+      proTip: cleanedProTip || undefined
     };
 
     setLessons(prev => [createdLesson, ...prev]);
@@ -473,6 +469,8 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
     setNewImageUrl(PRESET_IMAGES[0].url);
     setImagePreview(PRESET_IMAGES[0].url);
     setNewDescription('');
+    setNewTakeaways(['']);
+    setNewProTip('');
 
     if (setToast) {
       setToast({
@@ -749,6 +747,79 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 value={newDescription}
                 onChange={(e) => setNewDescription(e.target.value)}
                 className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y font-normal"
+              />
+            </div>
+
+            {/* Key Takeaways & Formulas */}
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#1867FF]">
+                    Key Takeaways & Formulas
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setNewTakeaways(prev => [...prev, ''])}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#1867FF] text-[#1867FF] text-[11.5px] font-bold transition-colors cursor-pointer shadow-2xs"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Takeaway</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-[#64748B]">
+                Add concise bullet points highlighting the key takeaways readers should remember.
+              </p>
+              <div className="space-y-2.5">
+                {newTakeaways.map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5">
+                    <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2.5]" />
+                    </div>
+                    <input
+                      type="text"
+                      value={item}
+                      onChange={(e) => {
+                        const updated = [...newTakeaways];
+                        updated[idx] = e.target.value;
+                        setNewTakeaways(updated);
+                      }}
+                      placeholder={`Key takeaway #${idx + 1} (e.g. Hook viewers within 1.5 seconds using motion)`}
+                      className="flex-1 bg-white border border-[#E2E8F0] focus:border-[#1867FF] text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] placeholder:text-[#94A3B8]"
+                    />
+                    {newTakeaways.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setNewTakeaways(prev => prev.filter((_, i) => i !== idx))}
+                        className="p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-red-600 hover:border-red-200 transition-colors cursor-pointer shrink-0"
+                        title="Remove takeaway"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Expert Pro Tip */}
+            <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
+                  <label className="text-xs font-bold text-amber-900 uppercase tracking-wider">
+                    Expert Pro Tip
+                  </label>
+                </div>
+                <span className="text-[11px] text-amber-700/80 font-medium">Highlighted callout at bottom of lesson</span>
+              </div>
+              <textarea
+                rows={3}
+                value={newProTip}
+                onChange={(e) => setNewProTip(e.target.value)}
+                placeholder="e.g. Never start a Reel with a slow logo animation. Jump straight into the visual hook in the first frame..."
+                className="w-full bg-white border border-amber-200/90 focus:border-amber-500 text-xs md:text-sm p-3.5 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y placeholder:text-amber-700/45"
               />
             </div>
 

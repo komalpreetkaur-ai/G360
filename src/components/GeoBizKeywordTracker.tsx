@@ -2590,16 +2590,12 @@ export function GeoBizKeywordTracker() {
                   setGlobalSearchQuery('');
                   setIsGlobalSearchOpen(false);
                 }}
-                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors mr-2 cursor-pointer"
+                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors ml-2 cursor-pointer"
                 title="Clear global search"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
-            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-bold text-slate-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shrink-0 shadow-2xs">
-              <Store className="w-3.5 h-3.5 text-[#6366f1]" />
-              <span>Global Search</span>
-            </div>
           </div>
 
           {/* GLOBAL SEARCH RESULTS POPOVER */}

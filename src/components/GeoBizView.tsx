@@ -4466,22 +4466,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </select>
                   </div>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => showToast('Downloading Audit Report PDF...')}
-                      className="flex h-[38px] items-center gap-1.5 px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
-                    >
-                      <Download size={14} className="text-slate-500" />
-                      <span>Download PDF</span>
-                    </button>
+                  <div className="flex items-center shrink-0">
                     <button
                       type="button"
                       onClick={handleDownloadScoresCSV}
-                      className="flex h-[38px] items-center gap-1.5 px-4 rounded-xl bg-[#1867FF] hover:bg-blue-700 text-white text-[12px] font-bold shadow-2xs transition-all cursor-pointer"
+                      className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer"
+                      title="Download Table (CSV)"
+                      aria-label="Download Data"
                     >
-                      <Download size={14} />
-                      <span>Download Table (CSV)</span>
+                      <Download size={16} />
                     </button>
                   </div>
                 </div>

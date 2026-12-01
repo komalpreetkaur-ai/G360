@@ -3083,7 +3083,7 @@ export function GeoBizKeywordTracker() {
                           <button
                             type="button"
                             onClick={() => setInspectedOutlet(outlet)}
-                            className="text-[#6366f1] hover:underline font-bold text-[11px] cursor-pointer"
+                            className="text-[#1867FF] hover:text-blue-700 hover:underline font-bold text-[11px] cursor-pointer"
                           >
                             View Details
                           </button>

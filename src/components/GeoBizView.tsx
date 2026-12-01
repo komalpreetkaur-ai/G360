@@ -9,6 +9,7 @@ import {
   Navigation, 
   BarChart2, 
   FileText, 
+  FileCheck,
   Store, 
   Calendar as CalendarIcon, 
   ChevronDown, 
@@ -4365,14 +4366,68 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
           </div>
         ) : activeTab === 'geobiz-audit' ? (
           /* SUB-VIEW: AUDIT REPORT MATCHING PRODUCT DESIGN SCREENSHOTS 100% */
-          <div className="flex flex-col gap-5 animate-fade-in bg-[#f8f9fa] -m-6 p-6 min-h-[calc(100vh-80px)]">
+          <div className="flex flex-col gap-5 animate-fade-in">
             
-            {/* Top Bar: Title */}
-            <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
-              <span className="text-[15px] font-bold text-slate-800 tracking-tight">Audit Report</span>
+            {/* 1. CLEAN PAGE HEADER WITH SEGMENTED VIEW SWITCHER */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1867FF] to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/15 shrink-0">
+                  <FileCheck size={20} />
+                </div>
+                <div>
+                  <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">Audit Report</h1>
+                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">
+                    Monitor Google Business Profile completeness scores and profile change logs across all outlets.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">
+                {auditSubTab === 'PROFILE CRAWLER' && (
+                  <button
+                    type="button"
+                    onClick={() => showToast('Opening Email Recipients configuration...')}
+                    className="flex h-[40px] items-center gap-1.5 px-4 rounded-xl bg-[#1867FF] text-white text-[12px] font-bold shadow-2xs hover:bg-blue-700 active:scale-95 transition-all cursor-pointer"
+                  >
+                    <span>⚙</span>
+                    <span>Email Recipients</span>
+                  </button>
+                )}
+
+                {/* Segmented Sub-Tab Switcher */}
+                <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setAuditSubTab('SCORES')}
+                    className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[12px] font-extrabold tracking-wide transition-all cursor-pointer ${
+                      auditSubTab === 'SCORES'
+                        ? 'bg-white text-[#1867FF] shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    <span>Scores</span>
+                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                      auditSubTab === 'SCORES' ? 'bg-blue-50 text-[#1867FF]' : 'bg-slate-200/70 text-slate-600'
+                    }`}>
+                      {tableAuditStores.length}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAuditSubTab('PROFILE CRAWLER')}
+                    className={`px-4 py-1.5 rounded-lg text-[12px] font-extrabold tracking-wide transition-all cursor-pointer ${
+                      auditSubTab === 'PROFILE CRAWLER'
+                        ? 'bg-white text-[#1867FF] shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    Profile Crawler
+                  </button>
+                </div>
+              </div>
             </div>
 
-            {/* TOP LOCATION FILTERS BAR */}
+            {/* 2. TOP LOCATION FILTERS BAR */}
             <GeoBizFilterBar
               filters={filters}
               setFilters={setFilters}
@@ -4383,47 +4438,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               onClearFilters={handleClearFilters}
             />
 
-            {/* SUB-TABS NAVIGATION BAR (SCORES | PROFILE CRAWLER) MATCHING REVIEW SCREEN TABS */}
-            <div className="flex items-center gap-8 border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4">
-              <button
-                type="button"
-                onClick={() => setAuditSubTab('SCORES')}
-                className={`py-3.5 px-1 text-[13px] font-extrabold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
-                  auditSubTab === 'SCORES' 
-                    ? 'border-primary text-primary font-black' 
-                    : 'border-transparent text-slate-400 hover:text-slate-800'
-                }`}
-              >
-                SCORES
-              </button>
-              <button
-                type="button"
-                onClick={() => setAuditSubTab('PROFILE CRAWLER')}
-                className={`py-3.5 px-1 text-[13px] font-extrabold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
-                  auditSubTab === 'PROFILE CRAWLER' 
-                    ? 'border-primary text-primary font-black' 
-                    : 'border-transparent text-slate-400 hover:text-slate-800'
-                }`}
-              >
-                PROFILE CRAWLER
-              </button>
-            </div>
-
-            {/* 1. SCORES SUB-TAB VIEW (TABLE FORMAT WITH DOWNLOAD OPTION) */}
+            {/* 3A. SCORES SUB-TAB: UNIFIED CARD WITH INTEGRATED TOOLBAR + TABLE */}
             {auditSubTab === 'SCORES' && (
-              <div className="flex flex-col gap-4 animate-fade-in">
-
-                {/* Scores Table Toolbar (Search & Download Icon) */}
-                <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
-                    <div className="relative flex-1 max-w-xs min-w-[200px]">
-                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs animate-fade-in">
+                {/* Integrated Search & Download Toolbar */}
+                <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+                    <div className="relative w-full max-w-xs min-w-[220px]">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         placeholder="Search outlet name, code, city..."
                         value={scoresSearch}
                         onChange={(e) => setScoresSearch(e.target.value)}
-                        className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF]"
+                        className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF] transition-colors"
                       />
                       {scoresSearch && (
                         <button
@@ -4435,25 +4463,33 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </button>
                       )}
                     </div>
+
+                    <div className="hidden sm:flex items-center gap-2 text-[11.5px] font-semibold text-slate-500">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700 font-bold">
+                        {tableAuditStores.length} {tableAuditStores.length === 1 ? 'Outlet' : 'Outlets'}
+                      </span>
+                      {tableAuditStores.length > 0 && (
+                        <span className="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-200/60 text-[#1867FF] font-bold">
+                          Avg Score: {Math.round(tableAuditStores.reduce((acc, s) => acc + s.percent, 0) / tableAuditStores.length)}%
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="flex items-center shrink-0">
-                    <button
-                      type="button"
-                      onClick={handleDownloadScoresCSV}
-                      className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer"
-                      title="Download Table (CSV)"
-                      aria-label="Download Data"
-                    >
-                      <Download size={16} />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadScoresCSV}
+                    className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer shrink-0"
+                    title="Download Table (CSV)"
+                    aria-label="Download Data"
+                  >
+                    <Download size={16} />
+                  </button>
                 </div>
 
                 {/* All Outlets Audit Scores Data Table */}
-                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
-                  <div className="overflow-x-auto custom-scrollbar">
-                    <table className="w-full text-left border-collapse min-w-[1650px]">
+                <div className="overflow-x-auto custom-scrollbar">
+                  <table className="w-full text-left border-collapse min-w-[1650px]">
                       <thead>
                         <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
                           <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-slate-50 w-12">S.No.</th>
@@ -4554,28 +4590,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </table>
                   </div>
                 </div>
-
-              </div>
             )}
 
-            {/* 2. PROFILE CRAWLER SUB-TAB VIEW (MATCHING IMAGES 2 & 3 SCREENSHOTS EXACTLY) */}
+            {/* 3B. PROFILE CRAWLER SUB-TAB VIEW */}
             {auditSubTab === 'PROFILE CRAWLER' && (
               <div className="flex flex-col gap-5 animate-fade-in">
-                
-                {/* Title & Email Recipients Action Button */}
-                <div className="flex items-center justify-between pt-1">
-                  <h2 className="text-[15px] font-black text-slate-900">Profile Crawler</h2>
-                  <button
-                    type="button"
-                    onClick={() => showToast('Opening Email Recipients configuration...')}
-                    className="px-3.5 py-2 rounded-lg bg-[#3B82F6] text-white text-[12px] font-bold shadow-2xs hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>⚙</span>
-                    <span>Email Recipients</span>
-                  </button>
-                </div>
 
-                {/* 4 Metric Summary Cards matching Image 2 */}
+                {/* 4 Metric Summary Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     { label: 'Name Changes', val: 165, icon: '✨', bg: 'bg-pink-50 text-pink-500' },
@@ -4583,7 +4604,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     { label: 'Website Changes', val: 63, icon: '🌐', bg: 'bg-blue-50 text-blue-600' },
                     { label: 'Phone Changes', val: 117, icon: '📞', bg: 'bg-sky-50 text-sky-600' }
                   ].map((card, idx) => (
-                    <div key={idx} className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-2xs flex items-center gap-4">
+                    <div key={idx} className="bg-white border border-slate-200/90 rounded-[20px] p-5 shadow-2xs flex items-center gap-4">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-[16px] shrink-0 ${card.bg}`}>
                         {card.icon}
                       </div>
@@ -4595,47 +4616,49 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   ))}
                 </div>
 
-                {/* Search & Toggle Toolbar matching Image 2 & 3 */}
-                <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="w-full sm:w-72">
-                    <input
-                      type="text"
-                      placeholder="Search"
-                      value={crawlerSearch}
-                      onChange={(e) => setCrawlerSearch(e.target.value)}
-                      className="w-full h-[36px] px-3 rounded-lg border border-slate-200 text-[12px] font-medium text-slate-700 outline-none focus:border-blue-600"
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-4 self-end sm:self-auto">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-[12px] font-bold text-slate-700">Hide All Matched Records</span>
-                      <button
-                        type="button"
-                        onClick={() => setHideMatchedRecords(!hideMatchedRecords)}
-                        className={`w-10 h-5 rounded-full p-0.5 transition-colors cursor-pointer ${
-                          hideMatchedRecords ? 'bg-blue-600' : 'bg-slate-300'
-                        }`}
-                      >
-                        <div className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
-                          hideMatchedRecords ? 'translate-x-5' : 'translate-x-0'
-                        }`} />
-                      </button>
+                {/* Unified Crawler Table Card */}
+                <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
+                  {/* Integrated Search & Toggle Toolbar */}
+                  <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="relative w-full sm:w-72">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        placeholder="Search crawler records..."
+                        value={crawlerSearch}
+                        onChange={(e) => setCrawlerSearch(e.target.value)}
+                        className="w-full h-[38px] pl-9 pr-4 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF] transition-colors"
+                      />
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => showToast('Exporting crawler report dataset...')}
-                      className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
-                      title="Download Data"
-                    >
-                      <Download size={14} />
-                    </button>
-                  </div>
-                </div>
+                    <div className="flex items-center gap-4 self-end sm:self-auto">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-[12px] font-bold text-slate-700">Hide All Matched Records</span>
+                        <button
+                          type="button"
+                          onClick={() => setHideMatchedRecords(!hideMatchedRecords)}
+                          className={`w-10 h-5 rounded-full p-0.5 transition-colors cursor-pointer ${
+                            hideMatchedRecords ? 'bg-blue-600' : 'bg-slate-300'
+                          }`}
+                        >
+                          <div className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
+                            hideMatchedRecords ? 'translate-x-5' : 'translate-x-0'
+                          }`} />
+                        </button>
+                      </div>
 
-                {/* Data Table matching Images 2 & 3 */}
-                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                      <button
+                        type="button"
+                        onClick={() => showToast('Exporting crawler report dataset...')}
+                        className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer"
+                        title="Download Data"
+                      >
+                        <Download size={16} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Data Table */}
                   <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse min-w-[1100px]">
                       <thead>

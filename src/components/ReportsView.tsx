@@ -727,7 +727,6 @@ export function ReportsView() {
       dealer: stagedDealer,
       platform: stagedPlatform,
     });
-    setOpenDropdown(null);
     setCurrentPage(1);
   };
 
@@ -750,7 +749,6 @@ export function ReportsView() {
     setSearchName('');
     setRange(undefined);
     setDatePreset('Select Period');
-    setOpenDropdown(null);
     setCurrentPage(1);
   };
 

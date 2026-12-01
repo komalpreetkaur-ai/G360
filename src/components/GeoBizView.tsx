@@ -1316,14 +1316,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   }, [filteredAuditStores, auditStoreSelect]);
 
   const [scoresSearch, setScoresSearch] = useState<string>('');
-  const [scoresGradeFilter, setScoresGradeFilter] = useState<string>('All');
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
   const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
 
   const tableAuditStores = useMemo(() => {
     const base = filteredAuditStores.length > 0 ? filteredAuditStores : [];
     return base.filter(store => {
-      if (scoresGradeFilter !== 'All' && store.grade !== scoresGradeFilter) return false;
       if (scoresSearch.trim() !== '') {
         const q = scoresSearch.toLowerCase();
         return (
@@ -1337,7 +1335,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [filteredAuditStores, scoresGradeFilter, scoresSearch]);
+  }, [filteredAuditStores, scoresSearch]);
 
   const handleDownloadScoresCSV = () => {
     const headers = [
@@ -4369,25 +4367,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
           /* SUB-VIEW: AUDIT REPORT MATCHING PRODUCT DESIGN SCREENSHOTS 100% */
           <div className="flex flex-col gap-5 animate-fade-in bg-[#f8f9fa] -m-6 p-6 min-h-[calc(100vh-80px)]">
             
-            {/* Top Bar: Title & Store Selector */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
+            {/* Top Bar: Title */}
+            <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-2xs">
               <span className="text-[15px] font-bold text-slate-800 tracking-tight">Audit Report</span>
-
-              <select
-                value={auditStoreSelect}
-                onChange={(e) => setAuditStoreSelect(e.target.value)}
-                className="h-[36px] px-3 rounded-lg border border-slate-300 bg-white text-[12.5px] font-semibold text-slate-700 outline-none focus:border-blue-600 cursor-pointer min-w-[220px]"
-              >
-                {filteredAuditStores.length > 0 ? (
-                  filteredAuditStores.map(store => (
-                    <option key={store.code} value={`${store.name} - ${store.code}`}>
-                      {store.name} - {store.code}
-                    </option>
-                  ))
-                ) : (
-                  <option value="No stores match filters">No stores match filters</option>
-                )}
-              </select>
             </div>
 
             {/* TOP LOCATION FILTERS BAR */}
@@ -4431,7 +4413,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-4 animate-fade-in">
 
-                {/* Scores Table Toolbar (Search, Grade Filter & Download Table Button) */}
+                {/* Scores Table Toolbar (Search & Download Icon) */}
                 <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
                     <div className="relative flex-1 max-w-xs min-w-[200px]">
@@ -4453,17 +4435,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </button>
                       )}
                     </div>
-
-                    <select
-                      value={scoresGradeFilter}
-                      onChange={(e) => setScoresGradeFilter(e.target.value)}
-                      className="h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] cursor-pointer"
-                    >
-                      <option value="All">All Grades ({filteredAuditStores.length} Outlets)</option>
-                      <option value="Grade A">Grade A</option>
-                      <option value="Grade B">Grade B</option>
-                      <option value="Grade C">Grade C</option>
-                    </select>
                   </div>
 
                   <div className="flex items-center shrink-0">

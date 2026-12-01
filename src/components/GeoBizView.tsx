@@ -4468,11 +4468,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700 font-bold">
                         {tableAuditStores.length} {tableAuditStores.length === 1 ? 'Outlet' : 'Outlets'}
                       </span>
-                      {tableAuditStores.length > 0 && (
-                        <span className="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-200/60 text-[#1867FF] font-bold">
-                          Avg Score: {Math.round(tableAuditStores.reduce((acc, s) => acc + s.percent, 0) / tableAuditStores.length)}%
-                        </span>
-                      )}
                     </div>
                   </div>
 

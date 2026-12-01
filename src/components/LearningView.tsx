@@ -685,43 +685,17 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               {/* Platform */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-                  Platform *
+                  Platform Type *
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setNewPlatform('Both')}
-                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                      newPlatform === 'Both'
-                        ? 'bg-[#0F172A] text-white shadow-xs'
-                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                    }`}
-                  >
-                    Both (IG & FB)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNewPlatform('Instagram')}
-                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                      newPlatform === 'Instagram'
-                        ? 'bg-[#E1306C] text-white shadow-xs'
-                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                    }`}
-                  >
-                    Instagram
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNewPlatform('Facebook')}
-                    className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
-                      newPlatform === 'Facebook'
-                        ? 'bg-[#1877F2] text-white shadow-xs'
-                        : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]'
-                    }`}
-                  >
-                    Facebook
-                  </button>
-                </div>
+                <select
+                  value={newPlatform}
+                  onChange={(e) => setNewPlatform(e.target.value as 'Instagram' | 'Facebook' | 'Both')}
+                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium cursor-pointer"
+                >
+                  <option value="Both">Both (Instagram & Facebook)</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                </select>
               </div>
 
               {/* Category */}

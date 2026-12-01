@@ -941,7 +941,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     showToast('Cleared all location filters.');
   };
 
-  // Dynamic Audit Stores Data List with location tags for real filtering
+  // Dynamic Audit Stores Data List covering all GeoBiz outlets with full audit metrics
   const auditStoresList = [
     {
       name: 'Triumph Imphal',
@@ -955,7 +955,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       grade: 'Grade C',
       percent: 65,
       verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
       website: 'No',
+      phone: 'Yes',
+      description: 'Yes',
       rating: '5.00',
       resp: '0.00%',
       rev7: '0',
@@ -977,7 +986,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       grade: 'Grade A',
       percent: 94,
       verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
       website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
       rating: '4.80',
       resp: '95.00%',
       rev7: '4',
@@ -999,7 +1017,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       grade: 'Grade B',
       percent: 82,
       verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
       website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
       rating: '4.20',
       resp: '80.00%',
       rev7: '1',
@@ -1021,7 +1048,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       grade: 'Grade B',
       percent: 79,
       verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'No',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
       website: 'No',
+      phone: 'Yes',
+      description: 'Yes',
       rating: '4.50',
       resp: '50.00%',
       rev7: '0',
@@ -1029,6 +1065,223 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '5',
       post: 'No',
       address: 'Badnera Rd, behind Bhartiya College, Sharda Nagar, Amravati, Maharashtra 444605',
+      channel: 'Google Search'
+    },
+    {
+      name: 'KTM BANGAON',
+      code: 'A12406',
+      zone: 'NORTH',
+      region: 'WEST BENGAL',
+      city: 'BANGAON',
+      parentDealer: 'KTM India',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Bangaon Main Branch',
+      grade: 'Grade B',
+      percent: 84,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
+      rating: '5.00',
+      resp: '64.00%',
+      rev7: '2',
+      rev15: '5',
+      rev30: '11',
+      post: 'Yes',
+      address: 'Subhas Pally Rd, Bangaon, West Bengal 743235',
+      channel: 'Google Maps'
+    },
+    {
+      name: 'Triumph Nagaon',
+      code: '14248',
+      zone: 'EAST',
+      region: 'ASSAM',
+      city: 'NAGAON',
+      parentDealer: 'Triumph India',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Nagaon Dealer Outlet',
+      grade: 'Grade C',
+      percent: 61,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'No',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'No',
+      phone: 'Yes',
+      description: 'No',
+      rating: '4.10',
+      resp: '0.00%',
+      rev7: '0',
+      rev15: '0',
+      rev30: '1',
+      post: 'No',
+      address: 'AT Road Nagaon, Sensuwa, Assam, 782002',
+      channel: 'Google Search'
+    },
+    {
+      name: 'JSB Bajaj Gurugram',
+      code: '13565',
+      zone: 'NORTH',
+      region: 'DELHI NCR',
+      city: 'GURUGRAM',
+      parentDealer: 'JSB Bajaj',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Sector 14 Outlet',
+      grade: 'Grade A',
+      percent: 96,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
+      rating: '4.70',
+      resp: '92.00%',
+      rev7: '6',
+      rev15: '14',
+      rev30: '29',
+      post: 'Yes',
+      address: 'Ground Floor, Surya Kiran Complex, Sector 14, Gurugram, Haryana, 122007',
+      channel: 'Google Search'
+    },
+    {
+      name: 'Malpani Bajaj Sangamner',
+      code: '13334',
+      zone: 'WEST',
+      region: 'MAHARASHTRA',
+      city: 'SANGAMNER',
+      parentDealer: 'Malpani Bajaj',
+      serviceType: 'Service & Spares',
+      outlet: 'Suyog Colony Branch',
+      grade: 'Grade B',
+      percent: 86,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
+      rating: '4.10',
+      resp: '74.50%',
+      rev7: '3',
+      rev15: '7',
+      rev30: '16',
+      post: 'Yes',
+      address: 'Nashik - Pune Hwy, opposite Market Yard, Sangamner, Maharashtra, 422605',
+      channel: 'Google Maps'
+    },
+    {
+      name: 'Triumph Devanahalli',
+      code: 'S14192',
+      zone: 'SOUTH',
+      region: 'KARNATAKA',
+      city: 'BANGALORE',
+      parentDealer: 'Triumph India',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Devanahalli Flagship',
+      grade: 'Grade C',
+      percent: 68,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'No',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'Yes',
+      phone: 'Yes',
+      description: 'No',
+      rating: '4.30',
+      resp: '20.00%',
+      rev7: '0',
+      rev15: '1',
+      rev30: '3',
+      post: 'No',
+      address: 'NH-44 Airport Approach Road, Devanahalli, Bengaluru, Karnataka, 562110',
+      channel: 'Google Search'
+    },
+    {
+      name: 'Siddhi Bajaj Satana',
+      code: '13056',
+      zone: 'WEST',
+      region: 'MAHARASHTRA',
+      city: 'SATANA',
+      parentDealer: 'Siddhi Bajaj',
+      serviceType: 'Sales & Showroom',
+      outlet: 'Deep Nagar Outlet',
+      grade: 'Grade C',
+      percent: 58,
+      verified: 'No',
+      logo: 'Yes',
+      cover: 'No',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'No',
+      website: 'No',
+      phone: 'Yes',
+      description: 'Yes',
+      rating: '3.70',
+      resp: '12.00%',
+      rev7: '0',
+      rev15: '1',
+      rev30: '4',
+      post: 'No',
+      address: 'Tahsil Road, Deep Nagar, Satana, Maharashtra 423301',
+      channel: 'Google Maps'
+    },
+    {
+      name: 'Chetak Experience Center',
+      code: 'CH8801',
+      zone: 'SOUTH',
+      region: 'KARNATAKA',
+      city: 'BANGALORE',
+      parentDealer: 'Chetak Hub',
+      serviceType: 'EV Experience Center',
+      outlet: 'Indiranagar Hub',
+      grade: 'Grade A',
+      percent: 98,
+      verified: 'Yes',
+      logo: 'Yes',
+      cover: 'Yes',
+      customerImages: 'Yes',
+      nameCheck: 'Yes',
+      categoryCheck: 'Yes',
+      addressCheck: 'Yes',
+      hours: 'Yes',
+      website: 'Yes',
+      phone: 'Yes',
+      description: 'Yes',
+      rating: '4.80',
+      resp: '96.00%',
+      rev7: '5',
+      rev15: '16',
+      rev30: '38',
+      post: 'Yes',
+      address: '100 Feet Rd, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
       channel: 'Google Search'
     }
   ];
@@ -1067,71 +1320,95 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     return auditStoresList.find(s => `${s.name} - ${s.code}` === auditStoreSelect) || auditStoresList[0];
   }, [auditStoreSelect]);
   const [scoresSearch, setScoresSearch] = useState<string>('');
-  const [scoresCategoryFilter, setScoresCategoryFilter] = useState<string>('All');
+  const [scoresGradeFilter, setScoresGradeFilter] = useState<string>('All');
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
   const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
 
-  const auditScoreRows = useMemo(() => {
-    const s = selectedAuditStoreObj;
-    const allRows = [
-      { category: 'Listing Status', parameter: 'Verified', value: s.verified, ok: s.verified === 'Yes' },
-      { category: 'Business Images', parameter: 'Logo', value: 'Yes', ok: true },
-      { category: 'Business Images', parameter: 'Cover', value: 'Yes', ok: true },
-      { category: 'Business Images', parameter: 'Customer Images', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Name', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Category', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Address', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Hours', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Website', value: s.website, ok: s.website === 'Yes' },
-      { category: 'Business Details', parameter: 'Phone', value: 'Yes', ok: true },
-      { category: 'Business Details', parameter: 'Description', value: 'Yes', ok: true },
-      { category: 'Business Reputation', parameter: 'Rating', value: s.rating, ok: true },
-      { category: 'Business Reputation', parameter: 'Reviews Responding percentage', value: s.resp, ok: s.resp !== '0.00%' },
-      { category: 'Business Reputation', parameter: 'Reviews since last 7 days', value: s.rev7, ok: s.rev7 !== '0' },
-      { category: 'Business Reputation', parameter: 'Reviews since last 15 days', value: s.rev15, ok: s.rev15 !== '0' },
-      { category: 'Business Reputation', parameter: 'Reviews since last 30 days', value: s.rev30, ok: true },
-      { category: 'Content', parameter: 'Post', value: s.post, ok: s.post === 'Yes' }
-    ];
-
-    return allRows.filter(row => {
-      if (scoresCategoryFilter !== 'All' && row.category !== scoresCategoryFilter) return false;
+  const tableAuditStores = useMemo(() => {
+    const base = filteredAuditStores.length > 0 ? filteredAuditStores : [];
+    return base.filter(store => {
+      if (scoresGradeFilter !== 'All' && store.grade !== scoresGradeFilter) return false;
       if (scoresSearch.trim() !== '') {
         const q = scoresSearch.toLowerCase();
         return (
-          row.category.toLowerCase().includes(q) ||
-          row.parameter.toLowerCase().includes(q) ||
-          row.value.toLowerCase().includes(q)
+          store.name.toLowerCase().includes(q) ||
+          store.code.toLowerCase().includes(q) ||
+          store.city.toLowerCase().includes(q) ||
+          store.region.toLowerCase().includes(q) ||
+          store.zone.toLowerCase().includes(q) ||
+          store.grade.toLowerCase().includes(q)
         );
       }
       return true;
     });
-  }, [selectedAuditStoreObj, scoresCategoryFilter, scoresSearch]);
+  }, [filteredAuditStores, scoresGradeFilter, scoresSearch]);
 
   const handleDownloadScoresCSV = () => {
-    const s = selectedAuditStoreObj;
-    const headers = ['S.No.', 'Store Name', 'Store Code', 'Overall Grade', 'Category', 'Audit Parameter', 'Value', 'Health'];
-    const csvRows = auditScoreRows.map((row, idx) => [
+    const headers = [
+      'S.No.',
+      'Outlet Name',
+      'Store Code',
+      'Zone',
+      'Region',
+      'City',
+      'Grade',
+      'Score %',
+      'Verified',
+      'Logo',
+      'Cover',
+      'Customer Images',
+      'Name',
+      'Category',
+      'Address',
+      'Hours',
+      'Website',
+      'Phone',
+      'Description',
+      'Rating',
+      'Reviews Responding %',
+      'Reviews (7d)',
+      'Reviews (15d)',
+      'Reviews (30d)',
+      'Post'
+    ];
+    const csvRows = tableAuditStores.map((s, idx) => [
       idx + 1,
       `"${s.name}"`,
       `"${s.code}"`,
+      `"${s.zone}"`,
+      `"${s.region}"`,
+      `"${s.city}"`,
       `"${s.grade}"`,
-      `"${row.category}"`,
-      `"${row.parameter}"`,
-      `"${row.value}"`,
-      `"${row.ok ? 'Passed' : 'Needs Attention'}"`
+      `${s.percent}%`,
+      `"${s.verified}"`,
+      `"${s.logo}"`,
+      `"${s.cover}"`,
+      `"${s.customerImages}"`,
+      `"${s.nameCheck}"`,
+      `"${s.categoryCheck}"`,
+      `"${s.addressCheck}"`,
+      `"${s.hours}"`,
+      `"${s.website}"`,
+      `"${s.phone}"`,
+      `"${s.description}"`,
+      s.rating,
+      `"${s.resp}"`,
+      s.rev7,
+      s.rev15,
+      s.rev30,
+      `"${s.post}"`
     ]);
     const csvContent = [headers.join(','), ...csvRows.map(r => r.join(','))].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    const safeStoreName = s.name.replace(/[^a-z0-9]/gi, '_');
-    link.setAttribute('download', `GeoBiz_Audit_Scores_${safeStoreName}_${s.code}.csv`);
+    link.setAttribute('download', `GeoBiz_All_Outlets_Audit_Scores.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    showToast(`Downloaded Audit Scores table for ${s.name} (CSV)`);
+    showToast(`Downloaded Audit Scores table for ${tableAuditStores.length} outlets (CSV)`);
   };
 
   // Hover state for line chart tooltip
@@ -4214,14 +4491,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 </div>
 
-                {/* Scores Table Toolbar (Search, Category Filter & Download Table Button) */}
+                {/* Scores Table Toolbar (Search, Grade Filter & Download Table Button) */}
                 <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
                     <div className="relative flex-1 max-w-xs min-w-[200px]">
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
-                        placeholder="Search audit metrics..."
+                        placeholder="Search outlet name, code, city..."
                         value={scoresSearch}
                         onChange={(e) => setScoresSearch(e.target.value)}
                         className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF]"
@@ -4238,16 +4515,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </div>
 
                     <select
-                      value={scoresCategoryFilter}
-                      onChange={(e) => setScoresCategoryFilter(e.target.value)}
+                      value={scoresGradeFilter}
+                      onChange={(e) => setScoresGradeFilter(e.target.value)}
                       className="h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] cursor-pointer"
                     >
-                      <option value="All">All Categories ({17})</option>
-                      <option value="Listing Status">Listing Status</option>
-                      <option value="Business Images">Business Images</option>
-                      <option value="Business Details">Business Details</option>
-                      <option value="Business Reputation">Business Reputation</option>
-                      <option value="Content">Content</option>
+                      <option value="All">All Grades ({filteredAuditStores.length} Outlets)</option>
+                      <option value="Grade A">Grade A</option>
+                      <option value="Grade B">Grade B</option>
+                      <option value="Grade C">Grade C</option>
                     </select>
                   </div>
 
@@ -4271,57 +4546,103 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
 
-                {/* Scores Audit Data Table */}
+                {/* All Outlets Audit Scores Data Table */}
                 <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
                   <div className="overflow-x-auto custom-scrollbar">
-                    <table className="w-full text-left border-collapse min-w-[700px]">
+                    <table className="w-full text-left border-collapse min-w-[1650px]">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
-                          <th className="py-3.5 px-4 w-16 text-center">S.No.</th>
-                          <th className="py-3.5 px-4 w-56">Category</th>
-                          <th className="py-3.5 px-4">Audit Parameter</th>
-                          <th className="py-3.5 px-4 w-44 text-center">Score / Value</th>
-                          <th className="py-3.5 px-4 w-44 text-center">Health Status</th>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                          <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-slate-50 w-12">S.No.</th>
+                          <th className="py-3.5 px-4 sticky left-12 z-20 bg-slate-50 min-w-[230px] border-r border-slate-200/80">Outlet Name & Code</th>
+                          <th className="py-3.5 px-3 text-center">Grade</th>
+                          <th className="py-3.5 px-3 text-center">Verified</th>
+                          <th className="py-3.5 px-3 text-center">Logo</th>
+                          <th className="py-3.5 px-3 text-center">Cover</th>
+                          <th className="py-3.5 px-3 text-center">Cust. Images</th>
+                          <th className="py-3.5 px-3 text-center">Name</th>
+                          <th className="py-3.5 px-3 text-center">Category</th>
+                          <th className="py-3.5 px-3 text-center">Address</th>
+                          <th className="py-3.5 px-3 text-center">Hours</th>
+                          <th className="py-3.5 px-3 text-center">Website</th>
+                          <th className="py-3.5 px-3 text-center">Phone</th>
+                          <th className="py-3.5 px-3 text-center">Description</th>
+                          <th className="py-3.5 px-3 text-center">Rating</th>
+                          <th className="py-3.5 px-3 text-center">Resp. %</th>
+                          <th className="py-3.5 px-3 text-center">Rev 7d</th>
+                          <th className="py-3.5 px-3 text-center">Rev 15d</th>
+                          <th className="py-3.5 px-3 text-center">Rev 30d</th>
+                          <th className="py-3.5 px-3 text-center">Post</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 text-[12.5px]">
-                        {auditScoreRows.length > 0 ? (
-                          auditScoreRows.map((row, idx) => (
-                            <tr key={`${row.category}-${row.parameter}`} className="hover:bg-slate-50/70 transition-colors">
-                              <td className="py-3 px-4 text-center font-mono font-bold text-slate-500 text-[12px]">
-                                {idx + 1}
-                              </td>
-                              <td className="py-3 px-4">
-                                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11.5px] font-bold">
-                                  {row.category}
-                                </span>
-                              </td>
-                              <td className="py-3 px-4 font-bold text-slate-800">
-                                {row.parameter}
-                              </td>
-                              <td className="py-3 px-4 text-center">
-                                <span className={`inline-flex items-center justify-center min-w-[52px] px-3 py-0.5 rounded-full text-[11.5px] font-bold text-white ${
-                                  row.ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                      <tbody className="divide-y divide-slate-100 text-[12px]">
+                        {tableAuditStores.length > 0 ? (
+                          tableAuditStores.map((store, idx) => {
+                            const isSelectedRow = `${store.name} - ${store.code}` === auditStoreSelect;
+                            const renderBadge = (val: string, ok: boolean) => (
+                              <span className={`inline-flex items-center justify-center min-w-[42px] px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white ${
+                                ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                              }`}>
+                                {val}
+                              </span>
+                            );
+                            return (
+                              <tr
+                                key={store.code}
+                                onClick={() => setAuditStoreSelect(`${store.name} - ${store.code}`)}
+                                className={`cursor-pointer transition-colors ${
+                                  isSelectedRow ? 'bg-blue-50/50 hover:bg-blue-50/70' : 'bg-white hover:bg-slate-50/80'
+                                }`}
+                              >
+                                <td className={`py-3 px-3 text-center font-mono font-bold text-slate-500 sticky left-0 z-10 ${
+                                  isSelectedRow ? 'bg-[#EFF6FF]' : 'bg-white'
                                 }`}>
-                                  {row.value}
-                                </span>
-                              </td>
-                              <td className="py-3 px-4 text-center">
-                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                                  row.ok
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-red-50 text-red-700 border border-red-200'
+                                  {idx + 1}
+                                </td>
+                                <td className={`py-3 px-4 sticky left-12 z-10 border-r border-slate-100 ${
+                                  isSelectedRow ? 'bg-[#EFF6FF]' : 'bg-white'
                                 }`}>
-                                  <span className={`w-1.5 h-1.5 rounded-full ${row.ok ? 'bg-emerald-500' : 'bg-red-500'}`} />
-                                  {row.ok ? 'Passed' : 'Action Needed'}
-                                </span>
-                              </td>
-                            </tr>
-                          ))
+                                  <div className="flex flex-col">
+                                    <span className="font-bold text-slate-900 text-[12.5px] leading-snug">{store.name}</span>
+                                    <span className="text-[11px] text-slate-400 font-medium">
+                                      Code: <span className="font-mono text-slate-600">{store.code}</span> • {store.city}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-3 text-center whitespace-nowrap">
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                    store.grade === 'Grade A'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : store.grade === 'Grade B'
+                                        ? 'bg-blue-50 text-[#1867FF] border border-blue-200'
+                                        : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                  }`}>
+                                    {store.grade} ({store.percent}%)
+                                  </span>
+                                </td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.verified, store.verified === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.logo, store.logo === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.cover, store.cover === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.customerImages, store.customerImages === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.nameCheck, store.nameCheck === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.categoryCheck, store.categoryCheck === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.addressCheck, store.addressCheck === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.hours, store.hours === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.website, store.website === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.phone, store.phone === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.description, store.description === 'Yes')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.rating, Number(store.rating) >= 4.0)}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.resp, store.resp !== '0.00%')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.rev7, store.rev7 !== '0')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.rev15, store.rev15 !== '0')}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.rev30, Number(store.rev30) > 0)}</td>
+                                <td className="py-3 px-3 text-center">{renderBadge(store.post, store.post === 'Yes')}</td>
+                              </tr>
+                            );
+                          })
                         ) : (
                           <tr>
-                            <td colSpan={5} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
-                              No audit metrics match "{scoresSearch}".
+                            <td colSpan={20} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                              No outlets match your current filters or search.
                             </td>
                           </tr>
                         )}

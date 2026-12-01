@@ -2885,36 +2885,6 @@ export function GeoBizKeywordTracker() {
                 </div>
               )}
             </div>
-
-            {/* Quick Outlet Switcher Pills */}
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">
-                Outlets:
-              </span>
-              {Object.keys(LISTING_PROFILES).map((brandKey) => {
-                const prof = LISTING_PROFILES[brandKey];
-                const isSelected = selectedListing === brandKey;
-                return (
-                  <button
-                    key={brandKey}
-                    type="button"
-                    onClick={() => handleSelectListing(brandKey)}
-                    className={`px-3 py-1.5 rounded-xl text-[12px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
-                      isSelected
-                        ? 'bg-[#6366f1] text-white border-[#6366f1] shadow-xs font-bold'
-                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#6366f1]/50 hover:text-[#6366f1] hover:bg-indigo-50/40'
-                    }`}
-                  >
-                    <span>{prof.displayName}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                    }`}>
-                      {prof.assignedPincodes.length}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
 

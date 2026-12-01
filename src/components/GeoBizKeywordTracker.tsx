@@ -2550,12 +2550,6 @@ export function GeoBizKeywordTracker() {
               Select your dealership outlet and target pincode to analyze local Google 3-pack visibility and competitor rankings.
             </p>
           </div>
-
-          {/* Live Status Badge */}
-          <div className="flex items-center gap-2 bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-emerald-800 shadow-2xs">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Live Local Tracking</span>
-          </div>
         </div>
 
         {/* ==================================================================== */}

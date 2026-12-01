@@ -1066,8 +1066,73 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const selectedAuditStoreObj = useMemo(() => {
     return auditStoresList.find(s => `${s.name} - ${s.code}` === auditStoreSelect) || auditStoresList[0];
   }, [auditStoreSelect]);
+  const [scoresSearch, setScoresSearch] = useState<string>('');
+  const [scoresCategoryFilter, setScoresCategoryFilter] = useState<string>('All');
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
   const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
+
+  const auditScoreRows = useMemo(() => {
+    const s = selectedAuditStoreObj;
+    const allRows = [
+      { category: 'Listing Status', parameter: 'Verified', value: s.verified, ok: s.verified === 'Yes' },
+      { category: 'Business Images', parameter: 'Logo', value: 'Yes', ok: true },
+      { category: 'Business Images', parameter: 'Cover', value: 'Yes', ok: true },
+      { category: 'Business Images', parameter: 'Customer Images', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Name', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Category', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Address', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Hours', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Website', value: s.website, ok: s.website === 'Yes' },
+      { category: 'Business Details', parameter: 'Phone', value: 'Yes', ok: true },
+      { category: 'Business Details', parameter: 'Description', value: 'Yes', ok: true },
+      { category: 'Business Reputation', parameter: 'Rating', value: s.rating, ok: true },
+      { category: 'Business Reputation', parameter: 'Reviews Responding percentage', value: s.resp, ok: s.resp !== '0.00%' },
+      { category: 'Business Reputation', parameter: 'Reviews since last 7 days', value: s.rev7, ok: s.rev7 !== '0' },
+      { category: 'Business Reputation', parameter: 'Reviews since last 15 days', value: s.rev15, ok: s.rev15 !== '0' },
+      { category: 'Business Reputation', parameter: 'Reviews since last 30 days', value: s.rev30, ok: true },
+      { category: 'Content', parameter: 'Post', value: s.post, ok: s.post === 'Yes' }
+    ];
+
+    return allRows.filter(row => {
+      if (scoresCategoryFilter !== 'All' && row.category !== scoresCategoryFilter) return false;
+      if (scoresSearch.trim() !== '') {
+        const q = scoresSearch.toLowerCase();
+        return (
+          row.category.toLowerCase().includes(q) ||
+          row.parameter.toLowerCase().includes(q) ||
+          row.value.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [selectedAuditStoreObj, scoresCategoryFilter, scoresSearch]);
+
+  const handleDownloadScoresCSV = () => {
+    const s = selectedAuditStoreObj;
+    const headers = ['S.No.', 'Store Name', 'Store Code', 'Overall Grade', 'Category', 'Audit Parameter', 'Value', 'Health'];
+    const csvRows = auditScoreRows.map((row, idx) => [
+      idx + 1,
+      `"${s.name}"`,
+      `"${s.code}"`,
+      `"${s.grade}"`,
+      `"${row.category}"`,
+      `"${row.parameter}"`,
+      `"${row.value}"`,
+      `"${row.ok ? 'Passed' : 'Needs Attention'}"`
+    ]);
+    const csvContent = [headers.join(','), ...csvRows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    const safeStoreName = s.name.replace(/[^a-z0-9]/gi, '_');
+    link.setAttribute('download', `GeoBiz_Audit_Scores_${safeStoreName}_${s.code}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast(`Downloaded Audit Scores table for ${s.name} (CSV)`);
+  };
 
   // Hover state for line chart tooltip
   const [chartTooltip, setChartTooltip] = useState<{ x: number; y: number; date: string; val: number } | null>(null);
@@ -4089,23 +4154,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </button>
             </div>
 
-            {/* 1. SCORES SUB-TAB VIEW (MATCHING IMAGE 1 SCREENSHOT EXACTLY) */}
+            {/* 1. SCORES SUB-TAB VIEW (TABLE FORMAT WITH DOWNLOAD OPTION) */}
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-4 animate-fade-in">
                 
-                {/* Download as a PDF Link */}
-                <div className="flex justify-end pr-1">
-                  <button
-                    type="button"
-                    onClick={() => showToast('Downloading Audit Report PDF...')}
-                    className="flex items-center gap-1.5 text-[12.5px] font-bold text-slate-700 hover:text-blue-600 transition-colors cursor-pointer"
-                  >
-                    <Download size={14} className="text-slate-500" />
-                    <span>Download as a PDF</span>
-                  </button>
-                </div>
-
-                {/* Hero Header Card matching Image 1 */}
+                {/* Hero Header Card */}
                 <div className="bg-white border border-slate-200/90 rounded-xl p-6 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
                   
                   <div className="flex flex-col md:flex-row items-center gap-8">
@@ -4161,96 +4214,120 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 </div>
 
-                {/* Audit Cards Grid matching Image 1 */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                  
-                  {/* Column 1: Listing Status & Business Images */}
-                  <div className="flex flex-col gap-4">
-                    {/* Listing Status */}
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
-                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Listing Status</h3>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[12.5px] font-bold text-slate-700">Verified</span>
-                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
-                          selectedAuditStoreObj.verified === 'Yes' ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
-                        }`}>
-                          {selectedAuditStoreObj.verified}
-                        </span>
-                      </div>
+                {/* Scores Table Toolbar (Search, Category Filter & Download Table Button) */}
+                <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
+                    <div className="relative flex-1 max-w-xs min-w-[200px]">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="text"
+                        placeholder="Search audit metrics..."
+                        value={scoresSearch}
+                        onChange={(e) => setScoresSearch(e.target.value)}
+                        className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF]"
+                      />
+                      {scoresSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setScoresSearch('')}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        >
+                          <X size={13} />
+                        </button>
+                      )}
                     </div>
 
-                    {/* Business Images */}
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
-                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Images</h3>
-                      {[
-                        { label: 'Logo', status: 'Yes' },
-                        { label: 'Cover', status: 'Yes' },
-                        { label: 'Customer Images', status: 'Yes' }
-                      ].map((item, i) => (
-                        <div key={i} className="flex items-center justify-between">
-                          <span className="text-[12.5px] font-bold text-slate-700">{item.label}</span>
-                          <span className="px-3 py-0.5 rounded-full bg-[#4CAF50] text-white text-[11px] font-bold">{item.status}</span>
-                        </div>
-                      ))}
-                    </div>
+                    <select
+                      value={scoresCategoryFilter}
+                      onChange={(e) => setScoresCategoryFilter(e.target.value)}
+                      className="h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] cursor-pointer"
+                    >
+                      <option value="All">All Categories ({17})</option>
+                      <option value="Listing Status">Listing Status</option>
+                      <option value="Business Images">Business Images</option>
+                      <option value="Business Details">Business Details</option>
+                      <option value="Business Reputation">Business Reputation</option>
+                      <option value="Content">Content</option>
+                    </select>
                   </div>
 
-                  {/* Column 2: Business Details */}
-                  <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
-                    <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Details</h3>
-                    {[
-                      { label: 'Name', status: 'Yes', ok: true },
-                      { label: 'Category', status: 'Yes', ok: true },
-                      { label: 'Address', status: 'Yes', ok: true },
-                      { label: 'Hours', status: 'Yes', ok: true },
-                      { label: 'Website', status: selectedAuditStoreObj.website, ok: selectedAuditStoreObj.website === 'Yes' },
-                      { label: 'Phone', status: 'Yes', ok: true },
-                      { label: 'Description', status: 'Yes', ok: true }
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-center justify-between">
-                        <span className="text-[12.5px] font-bold text-slate-700">{item.label}</span>
-                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
-                          item.ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
-                        }`}>
-                          {item.status}
-                        </span>
-                      </div>
-                    ))}
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => showToast('Downloading Audit Report PDF...')}
+                      className="flex h-[38px] items-center gap-1.5 px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                    >
+                      <Download size={14} className="text-slate-500" />
+                      <span>Download PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownloadScoresCSV}
+                      className="flex h-[38px] items-center gap-1.5 px-4 rounded-xl bg-[#1867FF] hover:bg-blue-700 text-white text-[12px] font-bold shadow-2xs transition-all cursor-pointer"
+                    >
+                      <Download size={14} />
+                      <span>Download Table (CSV)</span>
+                    </button>
                   </div>
+                </div>
 
-                  {/* Column 3: Business Reputation & Content */}
-                  <div className="flex flex-col gap-4">
-                    {/* Business Reputation */}
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
-                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Business Reputation</h3>
-                      {[
-                        { label: 'Rating', val: selectedAuditStoreObj.rating, color: 'bg-[#4CAF50] text-white' },
-                        { label: 'Reviews Responding percentage', val: selectedAuditStoreObj.resp, color: selectedAuditStoreObj.resp !== '0.00%' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
-                        { label: 'Reviews since last 7 days', val: selectedAuditStoreObj.rev7, color: selectedAuditStoreObj.rev7 !== '0' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
-                        { label: 'Reviews since last 15 days', val: selectedAuditStoreObj.rev15, color: selectedAuditStoreObj.rev15 !== '0' ? 'bg-[#4CAF50] text-white' : 'bg-[#FF3B30] text-white' },
-                        { label: 'Reviews since last 30 days', val: selectedAuditStoreObj.rev30, color: 'bg-[#4CAF50] text-white' }
-                      ].map((item, i) => (
-                        <div key={i} className="flex items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-bold text-slate-700 truncate">{item.label}</span>
-                          <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold shrink-0 ${item.color}`}>
-                            {item.val}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Content */}
-                    <div className="bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex flex-col gap-3">
-                      <h3 className="text-[13.5px] font-black text-slate-900 border-b border-slate-100 pb-2">Content</h3>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[12.5px] font-bold text-slate-700">Post</span>
-                        <span className={`px-3 py-0.5 rounded-full text-[11px] font-bold text-white ${
-                          selectedAuditStoreObj.post === 'Yes' ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
-                        }`}>{selectedAuditStoreObj.post}</span>
-                      </div>
-                    </div>
+                {/* Scores Audit Data Table */}
+                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                  <div className="overflow-x-auto custom-scrollbar">
+                    <table className="w-full text-left border-collapse min-w-[700px]">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+                          <th className="py-3.5 px-4 w-16 text-center">S.No.</th>
+                          <th className="py-3.5 px-4 w-56">Category</th>
+                          <th className="py-3.5 px-4">Audit Parameter</th>
+                          <th className="py-3.5 px-4 w-44 text-center">Score / Value</th>
+                          <th className="py-3.5 px-4 w-44 text-center">Health Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-[12.5px]">
+                        {auditScoreRows.length > 0 ? (
+                          auditScoreRows.map((row, idx) => (
+                            <tr key={`${row.category}-${row.parameter}`} className="hover:bg-slate-50/70 transition-colors">
+                              <td className="py-3 px-4 text-center font-mono font-bold text-slate-500 text-[12px]">
+                                {idx + 1}
+                              </td>
+                              <td className="py-3 px-4">
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11.5px] font-bold">
+                                  {row.category}
+                                </span>
+                              </td>
+                              <td className="py-3 px-4 font-bold text-slate-800">
+                                {row.parameter}
+                              </td>
+                              <td className="py-3 px-4 text-center">
+                                <span className={`inline-flex items-center justify-center min-w-[52px] px-3 py-0.5 rounded-full text-[11.5px] font-bold text-white ${
+                                  row.ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
+                                }`}>
+                                  {row.value}
+                                </span>
+                              </td>
+                              <td className="py-3 px-4 text-center">
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                  row.ok
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-red-50 text-red-700 border border-red-200'
+                                }`}>
+                                  <span className={`w-1.5 h-1.5 rounded-full ${row.ok ? 'bg-emerald-500' : 'bg-red-500'}`} />
+                                  {row.ok ? 'Passed' : 'Action Needed'}
+                                </span>
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={5} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                              No audit metrics match "{scoresSearch}".
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
                   </div>
-
                 </div>
 
               </div>

@@ -4442,24 +4442,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   onChange={setDateRange} 
                   onApplyToast={showToast} 
                 />
-
-                {/* KEYWORD TRACKER BUTTON */}
-                <button
-                  onClick={() => setIsKeywordTrackerView(true)}
-                  className="flex h-[40px] items-center gap-2 rounded-xl bg-[#6366f1] px-4 text-[13px] font-extrabold text-white hover:bg-[#4f46e5] active:scale-95 transition-all shadow-sm shadow-indigo-500/10 cursor-pointer"
-                >
-                  <Search size={15} />
-                  <span>KEYWORD TRACKER</span>
-                </button>
-
-                {/* CREATE REPORT BUTTON */}
-                <button
-                  onClick={() => setIsCreateReportView(true)}
-                  className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
-                >
-                  <FileSpreadsheet size={15} />
-                  <span>CREATE REPORT</span>
-                </button>
               </div>
             </div>
 

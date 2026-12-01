@@ -29,6 +29,7 @@ import {
   ArrowRight,
   ArrowLeft
 } from 'lucide-react';
+import { SocionixSingleFilter } from './SocionixFilterDropdown';
 
 export interface Lesson {
   id: string;
@@ -841,57 +842,52 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           </div>
         </div>
 
-        {/* Filter Controls Bar */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            {/* Platform Selector Tabs */}
-            <div className="flex items-center bg-[#F1F5F9] p-1 rounded-xl w-fit">
-              <button
-                onClick={() => setSelectedPlatform('All')}
-                className={`px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
-                  selectedPlatform === 'All'
-                    ? 'bg-white text-[#0F172A] shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
-                }`}
-              >
-                All Platforms ({lessons.length})
-              </button>
-              <button
-                onClick={() => setSelectedPlatform('Instagram')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
-                  selectedPlatform === 'Instagram'
-                    ? 'bg-white text-[#E1306C] shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-[#E1306C]" />
-                Instagram ({lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length})
-              </button>
-              <button
-                onClick={() => setSelectedPlatform('Facebook')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs md:text-sm font-bold transition-all cursor-pointer ${
-                  selectedPlatform === 'Facebook'
-                    ? 'bg-white text-[#1877F2] shadow-xs'
-                    : 'text-[#64748B] hover:text-[#0F172A]'
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-[#1877F2]" />
-                Facebook ({lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length})
-              </button>
-            </div>
+        {/* Filter Controls Bar (Canonical Socionix Design) */}
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+            <SocionixSingleFilter
+              label="Platform"
+              value={selectedPlatform}
+              defaultValue="All"
+              onChange={(val) => setSelectedPlatform(val as 'All' | 'Instagram' | 'Facebook')}
+              options={[
+                { value: 'All', label: `All Platforms (${lessons.length})` },
+                { value: 'Instagram', label: `Instagram (${lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length})`, dotColor: '#E1306C' },
+                { value: 'Facebook', label: `Facebook (${lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length})`, dotColor: '#1877F2' }
+              ]}
+              className="flex-1 min-w-[160px] lg:max-w-[220px]"
+            />
+
+            <SocionixSingleFilter
+              label="Category"
+              value={selectedCategory}
+              defaultValue="All Categories"
+              onChange={(val) => setSelectedCategory(val)}
+              options={CATEGORIES.map((cat) => {
+                const count = cat === 'All Categories'
+                  ? lessons.length
+                  : lessons.filter(l => l.category === cat).length;
+                return {
+                  value: cat,
+                  label: `${cat} (${count})`
+                };
+              })}
+              className="flex-1 min-w-[180px] lg:max-w-[260px]"
+            />
 
             {/* Search Input */}
-            <div className="relative min-w-[280px] sm:min-w-[320px]">
+            <div className="relative flex-1 min-w-[240px]">
               <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search strategies, reels, captions..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-[#0F172A] text-xs md:text-sm pl-10 pr-9 py-2.5 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
+                className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
                 >
@@ -899,32 +895,20 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 </button>
               )}
             </div>
-          </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
-            <span className="text-xs font-semibold text-[#64748B] shrink-0 mr-1 flex items-center gap-1">
-              <Filter className="w-3 h-3" /> Category:
-            </span>
-            {CATEGORIES.map((cat) => {
-              const count = cat === 'All Categories' 
-                ? lessons.length 
-                : lessons.filter(l => l.category === cat).length;
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#0F172A] text-white shadow-xs'
-                      : 'bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A]'
-                  }`}
-                >
-                  {cat} {count > 0 && <span className="opacity-70 text-[10px] ml-1">({count})</span>}
-                </button>
-              );
-            })}
+            {(selectedPlatform !== 'All' || selectedCategory !== 'All Categories' || searchQuery !== '') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedPlatform('All');
+                  setSelectedCategory('All Categories');
+                  setSearchQuery('');
+                }}
+                className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
+              >
+                Clear Filters
+              </button>
+            )}
           </div>
         </div>
 

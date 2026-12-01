@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { Post, PostStatus, Platform } from '../types';
 import { DateFilter } from './UtilityRow';
+import { SocionixMultiFilter } from './SocionixFilterDropdown';
 
 interface CalendarViewProps {
   posts: Post[];
@@ -149,104 +150,6 @@ const getPostTypeLabel = (type: string) => {
     default: return type;
   }
 };
-
-interface QuickFilterProps {
-  label: string;
-  options: { id: string; label: string }[];
-  selected: string[];
-  onChange: (selected: string[]) => void;
-}
-
-function QuickFilter({ label, options, selected, onChange }: QuickFilterProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const toggleOption = (id: string) => {
-    const next = selected.includes(id) 
-      ? selected.filter(x => x !== id) 
-      : [...selected, id];
-    onChange(next);
-  };
-
-  return (
-    <div className="relative z-20" ref={ref}>
-      <button 
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
-          selected.length > 0 
-            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
-        }`}
-      >
-        <span>{label}</span>
-        {selected.length > 0 && (
-          <span className="flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-bold">
-            {selected.length}
-          </span>
-        )}
-        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
-      </button>
-
-      {isOpen && (
-        <div className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
-              {label}
-            </span>
-            {selected.length > 0 && (
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          <div className="p-3 flex flex-col gap-0.5">
-            {options.map(option => {
-              const isChecked = selected.includes(option.id);
-              return (
-                <label 
-                  key={option.id} 
-                  className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <span className="text-[14px] font-medium text-slate-800">{option.label}</span>
-                  <input 
-                    type="checkbox" 
-                    className="sr-only" 
-                    checked={isChecked}
-                    onChange={() => toggleOption(option.id)}
-                  />
-                  <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
-                    isChecked 
-                      ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                      : 'border-slate-300 bg-white hover:border-slate-400'
-                  }`}>
-                    {isChecked && <Check size={13} strokeWidth={3} />}
-                  </div>
-                </label>
-              );
-            })}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function CalendarView({ 
   posts, 
@@ -692,10 +595,6 @@ export function CalendarView({
         {/* ─── QUICK FILTERS & DATE FILTER BAR ────────────────────────────────────── */}
         <div className="px-6 py-3 border-b border-border-default flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 select-none">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mr-1">
-              Filters
-            </span>
-
             {/* Product Standard Date Filter Component */}
             <DateFilter 
               selected={dateFilter} 
@@ -703,40 +602,43 @@ export function CalendarView({
               align="left"
             />
 
-            {/* Posted By Quick Filter */}
-            <QuickFilter 
-              label="Posted By" 
+            {/* Posted By Filter */}
+            <SocionixMultiFilter
+              label="Posted By"
               options={[
-                { id: 'AGL', label: 'AGL' },
-                { id: 'Brands', label: 'Brands' },
-                { id: 'Dealer', label: 'Dealer' }
+                { value: 'AGL', label: 'AGL' },
+                { value: 'Brands', label: 'Brands' },
+                { value: 'Dealer', label: 'Dealer' }
               ]}
               selected={selectedPostedBy}
               onChange={setSelectedPostedBy}
+              className="min-w-[130px]"
             />
 
-            {/* Platform Quick Filter */}
-            <QuickFilter 
-              label="Platform" 
+            {/* Platform Filter */}
+            <SocionixMultiFilter
+              label="Platform"
               options={[
-                { id: 'facebook', label: 'Facebook' },
-                { id: 'instagram', label: 'Instagram' }
+                { value: 'facebook', label: 'Facebook' },
+                { value: 'instagram', label: 'Instagram' }
               ]}
               selected={selectedPlatforms}
               onChange={setSelectedPlatforms}
+              className="min-w-[130px]"
             />
 
             {/* Status Filter */}
-            <QuickFilter 
-              label="Status" 
+            <SocionixMultiFilter
+              label="Status"
               options={[
-                { id: 'Published', label: 'Published' },
-                { id: 'Scheduled', label: 'Scheduled' },
-                { id: 'Failed', label: 'Failed' },
-                { id: 'Draft', label: 'Draft' }
+                { value: 'Published', label: 'Published' },
+                { value: 'Scheduled', label: 'Scheduled' },
+                { value: 'Failed', label: 'Failed' },
+                { value: 'Draft', label: 'Draft' }
               ]}
               selected={selectedStatus}
               onChange={setSelectedStatus}
+              className="min-w-[130px]"
             />
           </div>
           
@@ -744,13 +646,13 @@ export function CalendarView({
           <div className="flex items-center gap-3">
             {/* Instant Search Bar */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input 
                 type="text" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search posts or captions..."
-                className="pl-9 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all w-52"
+                className="h-[40px] pl-10 pr-8 bg-slate-50 border border-slate-200/80 rounded-xl text-[12px] font-medium text-slate-800 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all w-56"
               />
               {searchQuery && (
                 <button 
@@ -766,7 +668,7 @@ export function CalendarView({
               <button 
                 type="button" 
                 onClick={handleClearFilters}
-                className="text-[12px] font-bold text-rose-600 hover:text-rose-700 hover:underline transition-colors cursor-pointer"
+                className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>

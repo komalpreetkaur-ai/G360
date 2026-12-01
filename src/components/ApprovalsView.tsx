@@ -550,11 +550,11 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 text-[12px] font-bold leading-[18px] tracking-normal text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none socionix-filter-font"
+        className="flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
       >
-        <Calendar className="w-4 h-4 text-primary" />
-        <span className="socionix-filter-font">{labelText}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <Calendar className="w-4 h-4 text-primary shrink-0" />
+        <span className="font-bold socionix-filter-font">{labelText}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
       </button>
 
       <AnimatePresence>

@@ -6,10 +6,8 @@ import {
   ChevronDown, 
   ChevronLeft,
   ChevronRight,
-  Filter,
   Calendar,
   X,
-  Check,
   Eye,
   FileCheck
 } from 'lucide-react';
@@ -17,6 +15,7 @@ import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { format, isWithinInterval, parse } from 'date-fns';
 import { motion, AnimatePresence } from 'motion/react';
+import { SocionixMultiFilter } from './SocionixFilterDropdown';
 
 interface ActivityLog {
   sNo: number;
@@ -322,12 +321,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
 
-  // Column header filter popover state ( funnel filter icon)
-  const [isFilterPopoverOpen, setIsFilterPopoverOpen] = useState(false);
+  // Filter states
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [selectedPostTypes, setSelectedPostTypes] = useState<string[]>([]);
   const [selectedActionTypes, setSelectedActionTypes] = useState<string[]>([]);
-  const filterRef = useRef<HTMLDivElement>(null);
 
   // Pagination states
   const [currentPage, setCurrentPage] = useState(1);
@@ -350,9 +347,6 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
       }
       if (datePickerRef.current && !datePickerRef.current.contains(event.target as Node)) {
         setIsDatePickerOpen(false);
-      }
-      if (filterRef.current && !filterRef.current.contains(event.target as Node)) {
-        setIsFilterPopoverOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -543,24 +537,6 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
       : <ChevronDown className="w-3.5 h-3.5 text-primary ml-1" />;
   };
 
-  const handleTogglePlatformFilter = (platform: string) => {
-    setSelectedPlatforms(prev => 
-      prev.includes(platform) ? prev.filter(p => p !== platform) : [...prev, platform]
-    );
-  };
-
-  const handleTogglePostTypeFilter = (type: string) => {
-    setSelectedPostTypes(prev => 
-      prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
-    );
-  };
-
-  const handleToggleActionTypeFilter = (action: string) => {
-    setSelectedActionTypes(prev => 
-      prev.includes(action) ? prev.filter(a => a !== action) : [...prev, action]
-    );
-  };
-
   const clearAllFilters = () => {
     setSelectedPlatforms([]);
     setSelectedPostTypes([]);
@@ -570,7 +546,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
     setSearchQuery('');
   };
 
-  const hasAnyFilters = selectedPlatforms.length > 0 || selectedPostTypes.length > 0 || selectedActionTypes.length > 0 || searchQuery !== '' || range?.from !== defaultFrom;
+  const hasAnyFilters = selectedPlatforms.length > 0 || selectedPostTypes.length > 0 || selectedActionTypes.length > 0 || searchQuery !== '' || dateFilterLabel !== '12 May - 11 Jun';
 
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
@@ -579,216 +555,8 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
       <header className="h-[72px] px-8 flex items-center justify-between bg-white shrink-0 border-b border-border-default z-20 relative select-none">
         <h1 className="text-[20px] font-medium tracking-tight text-text-primary">Activity log</h1>
         
-        {/* Right side controls: Date Picker + Filter Funnel + Download CSV */}
+        {/* Right side controls: Download CSV */}
         <div className="flex items-center gap-3">
-          
-          {/* 1. Date Range Picker Dropdown Button */}
-          <div className="relative" ref={datePickerRef}>
-            <button
-              onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-              className={`flex h-10 items-center gap-2 border px-4 rounded-xl text-[12.5px] font-semibold transition-all cursor-pointer shadow-sm ${
-                isDatePickerOpen 
-                  ? 'border-primary bg-primary-container/10 text-primary' 
-                  : 'border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary'
-              }`}
-            >
-              <Calendar size={14} className="text-text-tertiary" />
-              <span>Date Range : {dateFilterLabel}</span>
-              <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: isDatePickerOpen ? 'rotate(180deg)' : '' }} />
-            </button>
-
-            <AnimatePresence>
-              {isDatePickerOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                  transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 overflow-hidden flex flex-col md:flex-row w-[560px]"
-                >
-                  {/* Presets List */}
-                  <div className="w-[180px] bg-bg-surface-secondary/70 py-4 flex flex-col shrink-0 border-r border-border-default">
-                    <div className="px-4 pb-2 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
-                      Presets
-                    </div>
-                    {['Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'All Time'].map(preset => (
-                      <button
-                        key={preset}
-                        onClick={() => handleSelectPreset(preset)}
-                        className="px-4 py-2.5 text-left text-[12.5px] font-medium text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
-                      >
-                        {preset}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Calendar Widget */}
-                  <div className="p-4 flex flex-col bg-white flex-1" onClick={(e) => e.stopPropagation()}>
-                    <h4 className="text-[13.5px] font-bold text-text-primary mb-1">Custom range</h4>
-                    <p className="text-[11px] text-text-tertiary mb-3">Select start and end dates</p>
-                    
-                    <div className="flex justify-center border border-border-default/50 rounded-xl p-2 bg-bg-surface-secondary/30">
-                      <DayPicker
-                        mode="range"
-                        selected={range}
-                        onSelect={setRange}
-                        className="text-[12px]"
-                        components={{
-                          Chevron: (props) => {
-                            const Icon = props.orientation === 'left' 
-                              ? ChevronLeft 
-                              : props.orientation === 'right' 
-                                ? ChevronRight 
-                                : ChevronDown;
-                            return <Icon className={props.className} />;
-                          }
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-border-default shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => { setRange(undefined); setDateFilterLabel('All Time'); setIsDatePickerOpen(false); }}
-                        className="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
-                      >
-                        Clear
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleApplyCustomRange}
-                        disabled={!range?.from}
-                        className="bg-primary hover:bg-primary-dark disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-4 py-1.5 rounded-lg text-[12px] font-bold transition-all shadow-sm cursor-pointer"
-                      >
-                        Apply
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 2. Filter Funnel Popover Button */}
-          <div className="relative" ref={filterRef}>
-            <button
-              onClick={() => setIsFilterPopoverOpen(!isFilterPopoverOpen)}
-              className={`flex h-10 w-10 items-center justify-center border rounded-xl transition-all cursor-pointer shadow-sm ${
-                isFilterPopoverOpen || selectedPlatforms.length > 0 || selectedPostTypes.length > 0 || selectedActionTypes.length > 0
-                  ? 'border-primary bg-primary-container/15 text-primary' 
-                  : 'border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary'
-              }`}
-              title="Filter logs"
-            >
-              <Filter size={15} />
-            </button>
-
-            <AnimatePresence>
-              {isFilterPopoverOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                  transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 p-5 w-80 flex flex-col gap-4"
-                >
-                  <div className="flex items-center justify-between border-b border-border-default pb-2.5">
-                    <span className="text-[13.5px] font-bold text-text-primary">Filters</span>
-                    <button 
-                      onClick={clearAllFilters}
-                      className="text-[11px] font-bold text-primary hover:underline cursor-pointer"
-                    >
-                      Reset All
-                    </button>
-                  </div>
-
-                  {/* Filter Groups */}
-                  <div className="flex flex-col gap-4 overflow-y-auto max-h-[300px] pr-1">
-                    {/* Platforms group */}
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Platform</span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['facebook', 'instagram'].map(p => {
-                          const active = selectedPlatforms.includes(p);
-                          return (
-                            <button
-                              key={p}
-                              onClick={() => handleTogglePlatformFilter(p)}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer capitalize ${
-                                active 
-                                  ? 'bg-primary-container text-primary border-primary/25' 
-                                  : 'bg-white text-text-secondary border-border-default hover:bg-bg-surface-secondary'
-                              }`}
-                            >
-                              {p}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Post Types group */}
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Post Type</span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Image', 'Carousel', 'Video'].map(t => {
-                          const active = selectedPostTypes.includes(t);
-                          return (
-                            <button
-                              key={t}
-                              onClick={() => handleTogglePostTypeFilter(t)}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
-                                active 
-                                  ? 'bg-primary-container text-primary border-primary/25' 
-                                  : 'bg-white text-text-secondary border-border-default hover:bg-bg-surface-secondary'
-                              }`}
-                            >
-                              {t}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Action Types group */}
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Action Type</span>
-                      <div className="flex flex-col gap-1">
-                        {['Approval Pending', 'Rejected', 'Approved', 'Published'].map(a => {
-                          const active = selectedActionTypes.includes(a);
-                          return (
-                            <button
-                              key={a}
-                              onClick={() => handleToggleActionTypeFilter(a)}
-                              className={`flex items-center justify-between px-3 py-1.5 w-full rounded-lg text-[11.5px] font-semibold border transition-all text-left cursor-pointer ${
-                                active 
-                                  ? 'bg-primary-container/60 text-primary border-primary/20' 
-                                  : 'bg-white text-text-secondary border-border-default hover:bg-bg-surface-secondary/50'
-                              }`}
-                            >
-                              <span>{a}</span>
-                              {active && <Check size={12} className="text-primary" strokeWidth={2.5} />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex border-t border-border-default pt-3 mt-1.5 justify-end">
-                    <button
-                      onClick={() => setIsFilterPopoverOpen(false)}
-                      className="bg-primary hover:bg-primary-dark text-white text-[12px] font-bold px-4 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer"
-                    >
-                      Done
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* 3. Export CSV Button */}
           <button
             type="button"
             onClick={handleDownloadCSV}
@@ -801,8 +569,131 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
         </div>
       </header>
 
+      {/* ─── Horizontal Filter Card Bar (Canonical Socionix Design) ─────────────── */}
+      <div className="bg-white px-8 pt-6 pb-2 shrink-0 select-none relative z-30">
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+            <SocionixMultiFilter
+              label="Platform"
+              options={[
+                { value: 'facebook', label: 'Facebook' },
+                { value: 'instagram', label: 'Instagram' }
+              ]}
+              selected={selectedPlatforms}
+              onChange={setSelectedPlatforms}
+              className="flex-1 min-w-[140px]"
+            />
+            <SocionixMultiFilter
+              label="Post Type"
+              options={['Image', 'Carousel', 'Video']}
+              selected={selectedPostTypes}
+              onChange={setSelectedPostTypes}
+              className="flex-1 min-w-[140px]"
+            />
+            <SocionixMultiFilter
+              label="Action Type"
+              options={['Approval Pending', 'Rejected', 'Approved', 'Published']}
+              selected={selectedActionTypes}
+              onChange={setSelectedActionTypes}
+              className="flex-1 min-w-[140px]"
+            />
+
+            {/* Date Range Picker Dropdown Button */}
+            <div className={`relative flex-1 min-w-[190px] ${isDatePickerOpen ? 'z-50' : 'z-10'}`} ref={datePickerRef}>
+              <button
+                type="button"
+                onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none whitespace-nowrap ${
+                  isDatePickerOpen || dateFilterLabel !== '12 May - 11 Jun'
+                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
+                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                }`}
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <Calendar size={14} className="text-primary shrink-0" />
+                  <span className="truncate font-bold socionix-filter-font">Date Range: {dateFilterLabel}</span>
+                </span>
+                <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isDatePickerOpen ? 'rotate-180 text-blue-600' : ''}`} />
+              </button>
+
+              <AnimatePresence>
+                {isDatePickerOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 overflow-hidden flex flex-col md:flex-row w-[560px]"
+                  >
+                    {/* Presets List */}
+                    <div className="w-[180px] bg-bg-surface-secondary/70 py-4 flex flex-col shrink-0 border-r border-border-default">
+                      <div className="px-4 pb-2 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                        Presets
+                      </div>
+                      {['Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'All Time'].map(preset => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => handleSelectPreset(preset)}
+                          className="px-4 py-2.5 text-left text-[12.5px] font-medium text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Calendar Widget */}
+                    <div className="p-4 flex flex-col bg-white flex-1" onClick={(e) => e.stopPropagation()}>
+                      <h4 className="text-[13.5px] font-bold text-text-primary mb-1">Custom range</h4>
+                      <p className="text-[11px] text-text-tertiary mb-3">Select start and end dates</p>
+                      
+                      <div className="flex justify-center border border-border-default/50 rounded-xl p-2 bg-bg-surface-secondary/30">
+                        <DayPicker
+                          mode="range"
+                          selected={range}
+                          onSelect={setRange}
+                          className="text-[12px]"
+                          components={{
+                            Chevron: (props) => {
+                              const Icon = props.orientation === 'left' 
+                                ? ChevronLeft 
+                                : props.orientation === 'right' 
+                                  ? ChevronRight 
+                                  : ChevronDown;
+                              return <Icon className={props.className} />;
+                            }
+                          }}
+                        />
+                      </div>
+
+                      <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-border-default shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => { setRange(undefined); setDateFilterLabel('All Time'); setIsDatePickerOpen(false); }}
+                          className="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleApplyCustomRange}
+                          disabled={!range?.from}
+                          className="bg-primary hover:bg-primary-dark disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-4 py-1.5 rounded-lg text-[12px] font-bold transition-all shadow-sm cursor-pointer"
+                        >
+                          Apply
+                        </button>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* ─── Main Content Workspace ───────────────────────────────────────────── */}
-      <div className="flex-1 overflow-hidden p-8 flex flex-col gap-6 min-h-0 select-none">
+      <div className="flex-1 overflow-hidden px-8 pb-8 pt-4 flex flex-col gap-6 min-h-0 select-none">
         
         {/* Search Bar Row */}
         <div className="flex items-center gap-3 shrink-0">
@@ -820,10 +711,11 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
           {/* Reset Filters Quick Button */}
           {hasAnyFilters && (
             <button
+              type="button"
               onClick={clearAllFilters}
-              className="h-11 px-4 text-[12.5px] font-semibold text-primary bg-primary-container/40 hover:bg-primary-container/70 rounded-xl transition-colors cursor-pointer"
+              className="h-11 px-4 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
             >
-              Clear Filters
+              Clear All Filters
             </button>
           )}
         </div>

@@ -31,6 +31,7 @@ import {
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { format } from 'date-fns';
+import { SocionixSingleFilter } from './SocionixFilterDropdown';
 
 export interface ReportRow {
   sNo: number;
@@ -659,9 +660,6 @@ export function ReportsView() {
     platform: 'All',
   });
 
-  // Open dropdown tracker
-  const [openDropdown, setOpenDropdown] = useState<'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform' | null>(null);
-
   // Search state
   const [searchName, setSearchName] = useState<string>('');
 
@@ -1081,7 +1079,7 @@ export function ReportsView() {
     });
   }, [datePreset, range, filteredData, formatPlatformTab, appliedFilters.zone, appliedFilters.region, appliedFilters.dealer, searchName]);
 
-  // Dropdown render helper matching Image 1
+  // Canonical Socionix dropdown helper
   const renderFilterDropdown = (
     label: string, 
     value: string, 
@@ -1089,63 +1087,23 @@ export function ReportsView() {
     type: 'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform',
     setValue: (val: string) => void
   ) => {
-    const isOpen = openDropdown === type;
-    const isSelected = value !== 'All';
-    const widthClass = 
-      type === 'vertical' ? 'min-w-[145px] flex-1 max-w-[185px]' :
-      type === 'platform' ? 'min-w-[115px] flex-1 max-w-[150px]' :
-      type === 'zone' ? 'min-w-[105px] flex-1 max-w-[140px]' :
-      type === 'region' ? 'min-w-[115px] flex-1 max-w-[150px]' :
-      type === 'dealerGroup' ? 'min-w-[130px] flex-1 max-w-[170px]' :
-      'min-w-[115px] flex-1 max-w-[160px]';
+    const formattedOptions = options.map((option) => ({
+      value: option,
+      label: option === 'All' ? (label === 'Platform' ? 'All Platforms' : `All ${label}`) : option,
+      dotColor: option === 'Facebook' ? '#1877F2' : option === 'Instagram' ? '#E4405F' : undefined
+    }));
+    const widthClass = type === 'vertical' ? 'flex-[1.25] min-w-[155px]' : 'flex-1 min-w-[115px]';
+    const align = type === 'dealerGroup' || type === 'dealer' ? 'right' : 'left';
 
     return (
-      <div className={`relative ${widthClass}`}>
-        <button
-          type="button"
-          onClick={() => setOpenDropdown(isOpen ? null : type)}
-          className={`flex items-center justify-between w-full h-[38px] px-3.5 rounded-lg border bg-white text-[13px] font-medium transition-all cursor-pointer select-none ${
-            isOpen 
-              ? 'border-[#3B82F6] ring-2 ring-[#3B82F6]/10 text-slate-900 shadow-xs' 
-              : isSelected 
-                ? 'border-[#3B82F6] text-[#2563EB] font-semibold bg-blue-50/20 shadow-2xs' 
-                : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50/50'
-          }`}
-        >
-          <span className="truncate">{isSelected ? value : label}</span>
-          <ChevronDown size={14} className={`text-slate-400 transition-transform duration-200 shrink-0 ml-1.5 ${isOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
-        </button>
-
-        {isOpen && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-            <div className="absolute top-full left-0 mt-1.5 min-w-[170px] w-full bg-white border border-[#E2E8F0] shadow-xl rounded-xl max-h-[240px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
-              {options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    setValue(option);
-                    setOpenDropdown(null);
-                  }}
-                  className={`flex items-center justify-between w-full px-3.5 py-2 text-left text-[12.5px] font-semibold transition-all cursor-pointer ${
-                    option === value 
-                      ? 'bg-blue-50 text-[#1867FF]' 
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                  }`}
-                >
-                  <span className="truncate flex items-center gap-2">
-                    {option === 'Facebook' && <span className="w-2 h-2 rounded-full bg-[#1877F2]" />}
-                    {option === 'Instagram' && <span className="w-2 h-2 rounded-full bg-[#E4405F]" />}
-                    {option === 'All' ? (label === 'Platform' ? 'All Platforms' : `All ${label}`) : option}
-                  </span>
-                  {option === value && <Check size={13} className="text-[#1867FF] shrink-0" />}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+      <SocionixSingleFilter
+        label={label}
+        value={value}
+        options={formattedOptions}
+        onChange={setValue}
+        className={widthClass}
+        align={align}
+      />
     );
   };
 
@@ -1456,11 +1414,11 @@ export function ReportsView() {
       {/* Main Body */}
       <div className="flex-1 overflow-y-auto p-8 flex flex-col gap-6 custom-scrollbar">
         
-        {/* ─── SECTION 1: SEARCH & FILTER BAR (Search Above Filters) ─────────────────────── */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs relative z-40 flex flex-col gap-3.5">
+        {/* ─── SECTION 1: SEARCH & FILTER BAR (Canonical Socionix Design) ─────────────── */}
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs relative z-40 flex flex-col gap-3">
           
-          {/* Top Row: Search (Above Filters) + Date Range + Platform */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+          {/* Top Row: Search (Above Filters) + Date Range */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             
             {/* Search Dealer Name or Code */}
             <div className="relative flex-1 min-w-[240px] max-w-[440px]">
@@ -1470,10 +1428,10 @@ export function ReportsView() {
                 placeholder="Search dealer name or code..."
                 value={searchName}
                 onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
-                className={`w-full pl-10 pr-8 py-2 text-[13px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
+                className={`w-full h-[40px] pl-10 pr-8 text-[12.5px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
                   searchName
-                    ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/30 ring-2 ring-[#3B82F6]/10'
-                    : 'border-[#D0D5DD] text-slate-800 bg-white hover:border-slate-400 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/10'
+                    ? 'border-blue-300 text-blue-700 bg-blue-50/40 ring-2 ring-blue-500/10'
+                    : 'border-slate-200/80 text-slate-800 bg-white hover:border-slate-300 focus:border-[#1867FF] focus:ring-2 focus:ring-blue-500/10'
                 }`}
               />
               {searchName && (
@@ -1495,14 +1453,14 @@ export function ReportsView() {
                 <button
                   type="button"
                   onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                  className={`flex items-center gap-2.5 h-[38px] px-3.5 text-[13px] font-semibold rounded-xl border transition-all cursor-pointer bg-white ${
+                  className={`flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none whitespace-nowrap ${
                     range?.from || datePreset !== 'Select Period'
-                      ? 'border-[#3B82F6] text-[#2563EB] bg-blue-50/40 shadow-xs ring-2 ring-[#3B82F6]/10'
-                      : 'border-[#D0D5DD] text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
+                      : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
                   }`}
                 >
-                  <Calendar className="w-4 h-4 text-[#3B82F6] shrink-0" />
-                  <span>
+                  <Calendar className="w-4 h-4 text-primary shrink-0" />
+                  <span className="font-bold socionix-filter-font">
                     {range?.from ? (
                       range.to ? (
                         `${format(range.from, 'dd MMM yyyy')} - ${format(range.to, 'dd MMM yyyy')}`
@@ -1513,7 +1471,7 @@ export function ReportsView() {
                       datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
                     )}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${isCalendarOpen ? 'rotate-180 text-[#3B82F6]' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${isCalendarOpen ? 'rotate-180 text-blue-600' : ''}`} />
                 </button>
 
                 {/* Calendar Dropdown Popover */}
@@ -1601,7 +1559,7 @@ export function ReportsView() {
           </div>
 
           {/* Bottom Row: Filter Sequence (Platform -> Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
             
             {/* 1. Platform (First) */}
             {renderFilterDropdown('Platform', stagedPlatform, platformOptions, 'platform', setStagedPlatform)}
@@ -1621,19 +1579,19 @@ export function ReportsView() {
             {/* 6. Dealer */}
             {renderFilterDropdown('Dealer', stagedDealer, dealerOptions, 'dealer', setStagedDealer)}
 
-            {/* Action Buttons: Apply & Clear (Blue buttons matching Image 1) */}
+            {/* Action Buttons: Apply & Clear */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleApplyFilters}
-                className="h-[38px] px-5 bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.98] text-white text-[13px] font-bold rounded-lg shadow-sm transition-all cursor-pointer"
+                className="h-[40px] px-4 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
               >
                 Apply
               </button>
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="h-[38px] px-5 bg-[#3B82F6] hover:bg-[#2563EB] active:scale-[0.98] text-white text-[13px] font-bold rounded-lg shadow-sm transition-all cursor-pointer"
+                className="h-[40px] px-4 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
               >
                 Clear
               </button>

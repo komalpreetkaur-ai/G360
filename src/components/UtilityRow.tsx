@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { format } from 'date-fns';
+import { SocionixMultiFilter } from './SocionixFilterDropdown';
 
 export function DateFilter({ selected, onChange, align = 'right' }: { selected: string, onChange: (selected: string) => void, align?: 'left' | 'right' }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -148,11 +149,11 @@ export function DateFilter({ selected, onChange, align = 'right' }: { selected: 
     <div className={`relative ${isOpen ? 'z-50' : 'z-20'}`} ref={ref}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2.5 text-[12px] font-semibold text-text-secondary cursor-pointer hover:text-primary transition-colors bg-white border border-border-default rounded-full px-4.5 py-2 hover:border-primary shadow-sm hover:shadow focus:outline-none"
+        className="flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
       >
-        <Calendar className="w-4 h-4 text-primary" />
-        <span>{labelText}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <Calendar className="w-4 h-4 text-primary shrink-0" />
+        <span className="font-bold socionix-filter-font">{labelText}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -390,104 +391,6 @@ export function DateFilter({ selected, onChange, align = 'right' }: { selected: 
   );
 }
 
-function QuickFilter({ label, options, selected = [], onChange = () => {} }: { label: string, options: string[], selected?: string[], onChange?: (selected: string[]) => void }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const toggleOption = (option: string) => {
-    const next = selected.includes(option) ? selected.filter(o => o !== option) : [...selected, option];
-    onChange(next);
-  };
-
-  return (
-    <div className={`relative ${isOpen ? 'z-50' : 'z-20'}`} ref={ref}>
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium transition-all cursor-pointer select-none ${
-          selected.length > 0 
-            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
-        }`}
-      >
-        <span>{label}</span>
-        {selected.length > 0 && (
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold">
-            {selected.length}
-          </span>
-        )}
-        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50"
-          >
-            {/* Dropdown Header */}
-            <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-              <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
-                {label}
-              </span>
-              {selected.length > 0 && (
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                  className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Options List */}
-            <div className="p-3 flex flex-col gap-0.5">
-              {options.map(option => {
-                const isChecked = selected.includes(option);
-                return (
-                  <label 
-                    key={option} 
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <span className="text-[14px] font-medium text-slate-800">{option}</span>
-                    <input
-                      type="checkbox"
-                      className="sr-only"
-                      checked={isChecked}
-                      onChange={() => toggleOption(option)}
-                    />
-                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
-                      isChecked 
-                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                        : 'border-slate-300 bg-white hover:border-slate-400'
-                    }`}>
-                      {isChecked && <Check size={13} strokeWidth={3} />}
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
 export interface Filters {
   postedBy: string[];
   platform: string[];
@@ -527,45 +430,47 @@ export function UtilityRow({
   };
 
   return (
-    <div className="flex items-center justify-between bg-white px-8 py-3 border-b border-border-default shrink-0 relative z-30">
-      <div className="flex items-center gap-3">
-        <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mr-2 select-none">
-          Filters
-        </span>
-        <QuickFilter 
-          label="Posted By" 
-          options={['AGL', 'Brands', 'Dealer']} 
-          selected={currentFilters.postedBy}
-          onChange={(val) => handleChange('postedBy', val)}
-        />
-        <QuickFilter 
-          label="Platform" 
-          options={['Facebook', 'Instagram']} 
-          selected={currentFilters.platform}
-          onChange={(val) => handleChange('platform', val)}
-        />
-        <QuickFilter 
-          label="Post Type" 
-          options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']} 
-          selected={currentFilters.postType}
-          onChange={(val) => handleChange('postType', val)}
-        />
-        {hasActiveFilters && (
-          <button 
-            type="button" 
-            onClick={handleClearFilters}
-            className="text-[12px] font-bold text-primary hover:text-primary-dark transition-colors cursor-pointer ml-3 focus:outline-none"
-          >
-            Clear Filters
-          </button>
-        )}
-      </div>
+    <div className="bg-white px-8 py-3 border-b border-border-default shrink-0 relative z-30">
+      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+          <SocionixMultiFilter
+            label="Posted By"
+            options={['AGL', 'Brands', 'Dealer']}
+            selected={currentFilters.postedBy}
+            onChange={(val) => handleChange('postedBy', val)}
+            className="min-w-[140px] flex-1 max-w-[200px]"
+          />
+          <SocionixMultiFilter
+            label="Platform"
+            options={['Facebook', 'Instagram']}
+            selected={currentFilters.platform}
+            onChange={(val) => handleChange('platform', val)}
+            className="min-w-[140px] flex-1 max-w-[200px]"
+          />
+          <SocionixMultiFilter
+            label="Post Type"
+            options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
+            selected={currentFilters.postType}
+            onChange={(val) => handleChange('postType', val)}
+            className="min-w-[140px] flex-1 max-w-[200px]"
+          />
+          {hasActiveFilters && (
+            <button 
+              type="button" 
+              onClick={handleClearFilters}
+              className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer focus:outline-none shrink-0"
+            >
+              Clear Filters
+            </button>
+          )}
+        </div>
 
-      <div className="flex items-center gap-6">
-        <DateFilter 
-          selected={currentFilters.dateRange} 
-          onChange={(val) => handleChange('dateRange', val)} 
-        />
+        <div className="flex items-center gap-3 shrink-0">
+          <DateFilter 
+            selected={currentFilters.dateRange} 
+            onChange={(val) => handleChange('dateRange', val)} 
+          />
+        </div>
       </div>
     </div>
   );

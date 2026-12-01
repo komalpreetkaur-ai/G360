@@ -1136,27 +1136,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 </div>
               )}
 
-              {/* Action Checklist */}
-              {activeLesson.actionChecklist && activeLesson.actionChecklist.length > 0 && (
-                <div className="space-y-3">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Execution Checklist</h4>
-                  <div className="space-y-2">
-                    {activeLesson.actionChecklist.map((item, idx) => (
-                      <label
-                        key={idx}
-                        className="flex items-start gap-3 p-3 rounded-xl border border-[#E2E8F0] hover:bg-[#F8FAFC] cursor-pointer transition-colors"
-                      >
-                        <input
-                          type="checkbox"
-                          className="mt-0.5 h-4 w-4 rounded-md border-gray-300 text-[#1867FF] focus:ring-[#1867FF]"
-                        />
-                        <span className="text-xs md:text-sm text-[#334155] leading-snug">{item}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {/* Pro Tip Callout */}
               {activeLesson.proTip && (
                 <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
@@ -1170,33 +1149,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
 
             {/* Reader Footer Actions */}
-            <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => handleLikeLesson(activeLesson.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                    (activeLesson as any)._userLiked
-                      ? 'bg-red-50 border-red-200 text-red-600'
-                      : 'border-[#E2E8F0] text-[#64748B] hover:text-red-600'
-                  }`}
-                >
-                  <Heart className={`w-4 h-4 ${(activeLesson as any)._userLiked ? 'fill-current' : ''}`} />
-                  <span>{activeLesson.likes} Likes</span>
-                </button>
-
-                <button
-                  onClick={() => handleBookmark(activeLesson.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
-                    activeLesson.isBookmarked
-                      ? 'bg-blue-50 border-blue-200 text-[#1867FF]'
-                      : 'border-[#E2E8F0] text-[#64748B] hover:text-[#1867FF]'
-                  }`}
-                >
-                  <Bookmark className={`w-4 h-4 ${activeLesson.isBookmarked ? 'fill-current' : ''}`} />
-                  <span>{activeLesson.isBookmarked ? 'Saved' : 'Bookmark'}</span>
-                </button>
-              </div>
-
+            <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-end">
               <button
                 onClick={() => {
                   if (setToast) {

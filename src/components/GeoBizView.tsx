@@ -4511,69 +4511,44 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </thead>
                       <tbody className="divide-y divide-slate-100 text-[12px]">
                         {tableAuditStores.length > 0 ? (
-                          tableAuditStores.map((store, idx) => {
-                            const isSelectedRow = `${store.name} - ${store.code}` === auditStoreSelect;
-                            const renderBadge = (val: string, ok: boolean) => (
-                              <span className={`inline-flex items-center justify-center min-w-[42px] px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white ${
-                                ok ? 'bg-[#4CAF50]' : 'bg-[#FF3B30]'
-                              }`}>
-                                {val}
-                              </span>
-                            );
-                            return (
-                              <tr
-                                key={store.code}
-                                onClick={() => setAuditStoreSelect(`${store.name} - ${store.code}`)}
-                                className={`cursor-pointer transition-colors ${
-                                  isSelectedRow ? 'bg-blue-50/50 hover:bg-blue-50/70' : 'bg-white hover:bg-slate-50/80'
-                                }`}
-                              >
-                                <td className={`py-3 px-3 text-center font-mono font-bold text-slate-500 sticky left-0 z-10 ${
-                                  isSelectedRow ? 'bg-[#EFF6FF]' : 'bg-white'
-                                }`}>
-                                  {idx + 1}
-                                </td>
-                                <td className={`py-3 px-4 sticky left-12 z-10 border-r border-slate-100 ${
-                                  isSelectedRow ? 'bg-[#EFF6FF]' : 'bg-white'
-                                }`}>
-                                  <div className="flex flex-col">
-                                    <span className="font-bold text-slate-900 text-[12.5px] leading-snug">{store.name}</span>
-                                    <span className="text-[11px] text-slate-400 font-medium">
-                                      Code: <span className="font-mono text-slate-600">{store.code}</span> • {store.city}
-                                    </span>
-                                  </div>
-                                </td>
-                                <td className="py-3 px-3 text-center whitespace-nowrap">
-                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                                    store.grade === 'Grade A'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : store.grade === 'Grade B'
-                                        ? 'bg-blue-50 text-[#1867FF] border border-blue-200'
-                                        : 'bg-amber-50 text-amber-700 border border-amber-200'
-                                  }`}>
-                                    {store.grade} ({store.percent}%)
+                          tableAuditStores.map((store, idx) => (
+                            <tr
+                              key={store.code}
+                              className="bg-white hover:bg-slate-50/80 transition-colors"
+                            >
+                              <td className="py-3 px-3 text-center font-mono font-semibold text-slate-500 sticky left-0 z-10 bg-white">
+                                {idx + 1}
+                              </td>
+                              <td className="py-3 px-4 sticky left-12 z-10 border-r border-slate-100 bg-white">
+                                <div className="flex flex-col">
+                                  <span className="font-bold text-slate-900 text-[12.5px] leading-snug">{store.name}</span>
+                                  <span className="text-[11px] text-slate-400 font-medium">
+                                    Code: <span className="font-mono text-slate-600">{store.code}</span> • {store.city}
                                   </span>
-                                </td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.verified, store.verified === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.logo, store.logo === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.cover, store.cover === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.customerImages, store.customerImages === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.nameCheck, store.nameCheck === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.categoryCheck, store.categoryCheck === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.addressCheck, store.addressCheck === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.hours, store.hours === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.website, store.website === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.phone, store.phone === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.description, store.description === 'Yes')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.rating, Number(store.rating) >= 4.0)}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.resp, store.resp !== '0.00%')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.rev7, store.rev7 !== '0')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.rev15, store.rev15 !== '0')}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.rev30, Number(store.rev30) > 0)}</td>
-                                <td className="py-3 px-3 text-center">{renderBadge(store.post, store.post === 'Yes')}</td>
-                              </tr>
-                            );
-                          })
+                                </div>
+                              </td>
+                              <td className="py-3 px-3 text-center whitespace-nowrap font-semibold text-slate-800">
+                                {store.grade} ({store.percent}%)
+                              </td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.verified}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.logo}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.cover}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.customerImages}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.nameCheck}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.categoryCheck}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.addressCheck}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.hours}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.website}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.phone}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.description}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rating}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.resp}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev7}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev15}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev30}</td>
+                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.post}</td>
+                            </tr>
+                          ))
                         ) : (
                           <tr>
                             <td colSpan={20} className="py-10 text-center text-slate-400 text-[13px] font-semibold">

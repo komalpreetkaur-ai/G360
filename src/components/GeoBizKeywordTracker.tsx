@@ -2926,7 +2926,7 @@ export function GeoBizKeywordTracker() {
           <button
             type="button"
             onClick={() => setShowAllKeywords(!showAllKeywords)}
-            className="text-[12px] font-bold text-[#10b981] hover:text-[#059669] flex items-center gap-1 cursor-pointer"
+            className="text-[12px] font-bold text-[#1867FF] hover:text-blue-700 flex items-center gap-1 cursor-pointer"
           >
             <span>{showAllKeywords ? 'See Less' : `See All (${currentPincodeObj.keywords.length})`}</span>
             {showAllKeywords ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -2947,7 +2947,7 @@ export function GeoBizKeywordTracker() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-[12px] transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#10b981] text-white font-bold border border-[#10b981] shadow-sm ring-2 ring-[#10b981]/20'
+                    ? 'bg-[#1867FF] text-white font-bold border border-[#1867FF] shadow-sm ring-2 ring-[#1867FF]/20'
                     : 'bg-slate-50 text-slate-600 font-medium border border-slate-200 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
@@ -2966,7 +2966,7 @@ export function GeoBizKeywordTracker() {
           <div>
             <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
             <p className="text-[12px] text-text-secondary mt-0.5">
-              Showing <strong className="text-slate-900 font-bold">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">"{selectedKeyword}"</span>
+              Showing <strong className="text-slate-900 font-bold">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-bold text-[#1867FF]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-[#1867FF] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">"{selectedKeyword}"</span>
             </p>
           </div>
 
@@ -3007,7 +3007,7 @@ export function GeoBizKeywordTracker() {
                   }}
                   className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                     topSort === tier 
-                      ? 'bg-[#10b981] text-white font-bold border border-[#10b981] shadow-2xs' 
+                      ? 'bg-[#1867FF] text-white font-bold border border-[#1867FF] shadow-2xs' 
                       : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                   }`}
                 >

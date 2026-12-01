@@ -2766,9 +2766,6 @@ export function GeoBizKeywordTracker() {
             <div className="flex items-center gap-2 text-[11.5px] text-slate-500 font-medium">
               <span>Base Pincode:</span>
               <span className="font-bold text-slate-800 font-mono">{activeListing.pincode}</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-amber-600 font-bold">★ {activeListing.rating}</span>
-              <span className="text-slate-400">({activeListing.reviews} reviews)</span>
             </div>
           </div>
 
@@ -2910,14 +2907,6 @@ export function GeoBizKeywordTracker() {
               <strong className="text-amber-600">★ {activeListing.rating}</strong>
               <span className="text-slate-400">({activeListing.reviews} reviews)</span>
             </div>
-          </div>
-
-          {/* Active Selection Summary */}
-          <div className="text-[11.5px] text-slate-500 flex items-center gap-1.5">
-            <span>Filtering data for:</span>
-            <span className="font-bold text-slate-900">{activeListing.outletName}</span>
-            <span className="text-slate-300">/</span>
-            <span className="font-bold text-[#6366f1]">{currentPincodeObj.pincode}</span>
           </div>
         </div>
       </div>

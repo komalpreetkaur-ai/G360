@@ -1315,10 +1315,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     }
   }, [filteredAuditStores, auditStoreSelect]);
 
-  // Selected audit store record
-  const selectedAuditStoreObj = useMemo(() => {
-    return auditStoresList.find(s => `${s.name} - ${s.code}` === auditStoreSelect) || auditStoresList[0];
-  }, [auditStoreSelect]);
   const [scoresSearch, setScoresSearch] = useState<string>('');
   const [scoresGradeFilter, setScoresGradeFilter] = useState<string>('All');
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
@@ -4434,62 +4430,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 1. SCORES SUB-TAB VIEW (TABLE FORMAT WITH DOWNLOAD OPTION) */}
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-4 animate-fade-in">
-                
-                {/* Hero Header Card */}
-                <div className="bg-white border border-slate-200/90 rounded-xl p-6 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
-                  
-                  <div className="flex flex-col md:flex-row items-center gap-8">
-                    {/* Glocal Logo & Store Image */}
-                    <div className="flex flex-col gap-3 items-start shrink-0">
-                      <div className="text-[24px] font-black tracking-tight text-slate-900 font-sans">
-                        G<span className="text-slate-900">local</span>
-                      </div>
-                      <div className="w-44 h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center relative">
-                        <img 
-                          src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" 
-                          alt="Triumph Imphal Store" 
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Store Title & Address */}
-                    <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                      <h2 className="text-[17px] font-black text-slate-900 tracking-tight mb-1">
-                        {selectedAuditStoreObj.name}
-                      </h2>
-                      <p className="text-[12px] font-semibold text-slate-600 max-w-sm leading-relaxed">
-                        {selectedAuditStoreObj.address}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Circular Donut Grade Ring */}
-                  <div className="relative w-36 h-36 flex items-center justify-center shrink-0">
-                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                      <path
-                        className="text-slate-200"
-                        strokeWidth="3.5"
-                        stroke="currentColor"
-                        fill="none"
-                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      />
-                      <path
-                        className="text-[#0066FF]"
-                        strokeDasharray={`${selectedAuditStoreObj.percent}, 100`}
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                        stroke="currentColor"
-                        fill="none"
-                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-[13px] font-black text-slate-900">{selectedAuditStoreObj.grade}</span>
-                    </div>
-                  </div>
-
-                </div>
 
                 {/* Scores Table Toolbar (Search, Grade Filter & Download Table Button) */}
                 <div className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">

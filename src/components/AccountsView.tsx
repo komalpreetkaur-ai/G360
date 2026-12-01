@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Store, 
   Instagram, 
+  Facebook,
   Link, 
   Activity,
   FileCheck,
@@ -47,41 +48,38 @@ const baseAccounts: Account[] = [
   { sNo: 11, outletName: 'North Automotive Ballantyne', outletCode: 'J12162', zone: 'SOUTH', region: 'NORTH CAROLINA', franchiseName: 'North Automotive', instagramId: '17841480328102057', facebookId: '', status: 'Active' }
 ];
 
-// Dynamically generate a larger dataset of 50 outlets to demonstrate paginated scrolling
+// Dynamically generate a dataset of 50 outlets divided equally across Facebook, Instagram, and Inactive (17 + 17 + 16 = 50)
 const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
   const base = baseAccounts[idx % baseAccounts.length];
   const sNo = idx + 1;
-  const status = sNo % 10 === 0 ? 'Inactive' : 'Active';
-  
-  if (idx < baseAccounts.length) {
-    return {
-      ...base,
-      status
-    };
-  }
 
-  // Create variations in names and codes
-  const suffix = ` ${Math.floor(idx / baseAccounts.length) + 1}`;
+  // Partition 50 outlets evenly: 17 Facebook (idx % 3 === 0), 17 Instagram (idx % 3 === 1), 16 Inactive (idx % 3 === 2)
+  const bucket = idx % 3;
+  const status: 'Active' | 'Inactive' = bucket === 2 ? 'Inactive' : 'Active';
+
   let outletName = base.outletName;
-  // Modify names to sound like real outlet branches
-  if (base.outletName.includes('Westwood')) outletName = base.outletName.replace('Westwood', `Westwood ${suffix}`);
-  else if (base.outletName.includes('Carytown')) outletName = base.outletName.replace('Carytown', `Carytown ${suffix}`);
-  else if (base.outletName.includes('Midtown')) outletName = base.outletName.replace('Midtown', `Midtown ${suffix}`);
-  else if (base.outletName.includes('Wynwood')) outletName = base.outletName.replace('Wynwood', `Wynwood ${suffix}`);
-  else if (base.outletName.includes('Allentown')) outletName = base.outletName.replace('Allentown', `Allentown ${suffix}`);
-  else if (base.outletName.includes('Lincoln Park')) outletName = base.outletName.replace('Lincoln Park', `Lincoln Park ${suffix}`);
-  else if (base.outletName.includes('Buckhead')) outletName = base.outletName.replace('Buckhead', `Buckhead ${suffix}`);
-  else if (base.outletName.includes('Fishtown')) outletName = base.outletName.replace('Fishtown', `Fishtown ${suffix}`);
-  else if (base.outletName.includes('Tremont')) outletName = base.outletName.replace('Tremont', `Tremont ${suffix}`);
-  else if (base.outletName.includes('Mesa')) outletName = base.outletName.replace('Mesa', `Mesa ${suffix}`);
-  else if (base.outletName.includes('Ballantyne')) outletName = base.outletName.replace('Ballantyne', `Ballantyne ${suffix}`);
-  else outletName = `${base.outletName} ${suffix}`;
-
-  const outletCode = `${base.outletCode.charAt(0) || 'K'}${10000 + sNo * 17}`;
-  let instagramId = base.instagramId;
-  if (instagramId) {
-    instagramId = String(Number(base.instagramId) + sNo);
+  if (idx >= baseAccounts.length) {
+    const suffix = ` ${Math.floor(idx / baseAccounts.length) + 1}`;
+    if (base.outletName.includes('Westwood')) outletName = base.outletName.replace('Westwood', `Westwood ${suffix}`);
+    else if (base.outletName.includes('Carytown')) outletName = base.outletName.replace('Carytown', `Carytown ${suffix}`);
+    else if (base.outletName.includes('Midtown')) outletName = base.outletName.replace('Midtown', `Midtown ${suffix}`);
+    else if (base.outletName.includes('Wynwood')) outletName = base.outletName.replace('Wynwood', `Wynwood ${suffix}`);
+    else if (base.outletName.includes('Allentown')) outletName = base.outletName.replace('Allentown', `Allentown ${suffix}`);
+    else if (base.outletName.includes('Lincoln Park')) outletName = base.outletName.replace('Lincoln Park', `Lincoln Park ${suffix}`);
+    else if (base.outletName.includes('Buckhead')) outletName = base.outletName.replace('Buckhead', `Buckhead ${suffix}`);
+    else if (base.outletName.includes('Fishtown')) outletName = base.outletName.replace('Fishtown', `Fishtown ${suffix}`);
+    else if (base.outletName.includes('Tremont')) outletName = base.outletName.replace('Tremont', `Tremont ${suffix}`);
+    else if (base.outletName.includes('Mesa')) outletName = base.outletName.replace('Mesa', `Mesa ${suffix}`);
+    else if (base.outletName.includes('Ballantyne')) outletName = base.outletName.replace('Ballantyne', `Ballantyne ${suffix}`);
+    else outletName = `${base.outletName} ${suffix}`;
   }
+
+  const outletCode = idx < baseAccounts.length
+    ? base.outletCode
+    : `${base.outletCode.charAt(0) || 'K'}${10000 + sNo * 17}`;
+
+  const facebookId = bucket === 0 ? String(1092837465000 + sNo * 13) : '';
+  const instagramId = bucket === 1 ? String(17841480238549700 + sNo * 7) : '';
 
   return {
     sNo,
@@ -91,7 +89,7 @@ const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
     region: base.region,
     franchiseName: base.franchiseName,
     instagramId,
-    facebookId: base.facebookId,
+    facebookId,
     status
   };
 });
@@ -418,10 +416,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   // Dynamic summary stats (from full generated list)
   const stats = useMemo(() => {
     const totalOutlets = mockAccounts.length;
-    const connectedInsta = mockAccounts.filter(a => a.instagramId.trim() !== '').length;
-    const activeOutlets = mockAccounts.filter(a => a.status === 'Active').length;
-    const inactiveOutlets = mockAccounts.filter(a => a.status === 'Inactive').length;
-    return { totalOutlets, connectedInsta, activeOutlets, inactiveOutlets };
+    const facebookConnections = mockAccounts.filter(a => a.status === 'Active' && a.facebookId.trim() !== '').length;
+    const instagramConnections = mockAccounts.filter(a => a.status === 'Active' && a.instagramId.trim() !== '').length;
+    const inactiveConnections = mockAccounts.filter(a => a.status === 'Inactive').length;
+    return { totalOutlets, facebookConnections, instagramConnections, inactiveConnections };
   }, []);
 
   const renderSortIcon = (key: SortKey) => {
@@ -537,47 +535,47 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       <div className="bg-white px-8 py-4 shrink-0 border-b border-border-default/50 select-none">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           
-          {/* Total Outlets */}
+          {/* 1st Tile: Total Outlet */}
           <div className="flex items-center gap-4 rounded-[20px] bg-primary-container p-5 border border-transparent">
             <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-primary shrink-0 shadow-sm">
               <Store className="w-5 h-5" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Total Outlets</span>
+            <div className="flex flex-col min-w-0">
+              <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Total Outlet</span>
               <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.totalOutlets}</span>
             </div>
           </div>
 
-          {/* Connected Instagram IDs */}
+          {/* 2nd Tile: Facebook Connection */}
+          <div className="flex items-center gap-4 rounded-[20px] bg-[#EEF4FF] p-5 border border-transparent">
+            <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#1877F2] shrink-0 shadow-sm">
+              <Facebook className="w-5 h-5" />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Facebook Connection</span>
+              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.facebookConnections} <span className="text-xs font-semibold text-text-tertiary">/ {stats.totalOutlets}</span></span>
+            </div>
+          </div>
+
+          {/* 3rd Tile: Instagram Connection */}
           <div className="flex items-center gap-4 rounded-[20px] bg-[#FFF0F6] p-5 border border-transparent">
             <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#D0176F] shrink-0 shadow-sm">
               <Instagram className="w-5 h-5" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Connected Instagram</span>
-              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.connectedInsta} <span className="text-xs font-semibold text-text-tertiary">/ {stats.totalOutlets}</span></span>
+            <div className="flex flex-col min-w-0">
+              <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Instagram Connection</span>
+              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.instagramConnections} <span className="text-xs font-semibold text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
 
-          {/* Active status */}
-          <div className="flex items-center gap-4 rounded-[20px] bg-success-container/70 p-5 border border-transparent">
-            <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-success-dark shrink-0 shadow-sm">
-              <Activity className="w-5 h-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Active Connections</span>
-              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.activeOutlets}</span>
-            </div>
-          </div>
-
-          {/* Inactive status */}
+          {/* 4th Tile: Inactive Connection */}
           <div className="flex items-center gap-4 rounded-[20px] bg-bg-surface-secondary p-5 border border-border-default/50">
             <div className="flex items-center justify-center w-11 h-11 rounded-full bg-white text-text-tertiary shrink-0 shadow-sm">
               <Activity className="w-5 h-5" />
             </div>
-            <div className="flex flex-col">
-              <span className="text-[11.5px] font-bold text-text-secondary uppercase tracking-wider leading-none">Inactive Connections</span>
-              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.inactiveOutlets}</span>
+            <div className="flex flex-col min-w-0">
+              <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Inactive Connection</span>
+              <span className="text-[26px] font-black text-text-primary mt-1.5 leading-none">{stats.inactiveConnections} <span className="text-xs font-semibold text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
 

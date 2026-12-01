@@ -2944,7 +2944,7 @@ export function GeoBizKeywordTracker() {
           </button>
         </div>
 
-        {/* Array of Green Rounded Pill Buttons with Checkmark */}
+        {/* Keyword Tag Pills (Clear Active vs Inactive Distinction, No Tick Icons) */}
         <div className="flex flex-wrap gap-2 items-center">
           {displayedKeywords.map((kw, idx) => {
             const isSelected = selectedKeyword.toLowerCase() === kw.toLowerCase();
@@ -2956,13 +2956,12 @@ export function GeoBizKeywordTracker() {
                   setSelectedKeyword(kw);
                   triggerToast(`Filtered outlets using keyword: "${kw}"`);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-[12px] transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981] shadow-2xs scale-102 ring-2 ring-[#10b981]/20'
-                    : 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0] hover:bg-[#d1fae5]'
+                    ? 'bg-[#10b981] text-white font-bold border border-[#10b981] shadow-sm ring-2 ring-[#10b981]/20'
+                    : 'bg-slate-50 text-slate-600 font-medium border border-slate-200 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
-                <Check className={`w-3.5 h-3.5 ${isSelected ? 'text-[#059669] stroke-[3]' : 'text-[#10b981]'}`} />
                 <span>{kw}</span>
               </button>
             );
@@ -3019,11 +3018,11 @@ export function GeoBizKeywordTracker() {
                   }}
                   className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
                     topSort === tier 
-                      ? 'bg-[#d1fae5] text-[#065f46] font-bold border border-[#10b981]' 
+                      ? 'bg-[#10b981] text-white font-bold border border-[#10b981] shadow-2xs' 
                       : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
                   }`}
                 >
-                  {topSort === tier ? `✓ ${tier}` : tier}
+                  {tier}
                 </button>
               ))}
             </div>

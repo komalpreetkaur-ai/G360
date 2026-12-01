@@ -865,53 +865,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               </button>
             </div>
           </div>
-
-          {/* Quick Metrics Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#F1F5F9]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center font-bold">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#64748B]">Total Lessons</p>
-                <p className="text-lg font-bold text-[#0F172A]">{lessons.length}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-pink-50 text-[#E1306C] flex items-center justify-center font-bold">
-                <Smartphone className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#64748B]">Instagram Guides</p>
-                <p className="text-lg font-bold text-[#0F172A]">
-                  {lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1877F2] flex items-center justify-center font-bold">
-                <Share2 className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#64748B]">Facebook Guides</p>
-                <p className="text-lg font-bold text-[#0F172A]">
-                  {lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-[#64748B]">Avg Read Time</p>
-                <p className="text-lg font-bold text-[#0F172A]">4.5 mins</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Filter Controls Bar */}

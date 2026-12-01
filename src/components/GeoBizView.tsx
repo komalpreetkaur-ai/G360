@@ -798,25 +798,25 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     showToast(`Successfully generated "${reportFormName}" (${exportFormat}) for ${selectedGmbIds.length} GMBs!`);
   };
 
-  // Filter option definitions matching your shared panel
+  // Filter option definitions matching your shared panel (Outlet first)
   const filterOptions = {
+    outlet: ['Wakdewadi Main Outlet', 'Tilak Nagar Branch', 'Indiranagar Experience Center', 'CP Flagship Outlet', 'Imphal Dealer Outlet', 'Bangaon Service Hub', 'Sector 14 Outlet', 'Suyog Colony Branch', 'Bangaon Main Branch', 'Nagaon Dealer Outlet', 'Devanahalli Flagship', 'Deep Nagar Outlet', 'Indiranagar Hub'],
     channel: ['All', 'Google Search', 'Google Maps', 'Direct Web', 'Social GMB'],
     zone: ['NORTH', 'SOUTH', 'EAST', 'WEST', 'CENTRAL'],
     region: ['DELHI NCR', 'MAHARASHTRA', 'KARNATAKA', 'MANIPUR', 'WEST BENGAL', 'ASSAM', 'FLORIDA', 'CALIFORNIA'],
     city: ['GURUGRAM', 'DELHI', 'PUNE', 'BANGALORE', 'SANGAMNER', 'SATANA', 'IMPHAL', 'BANGAON', 'MIAMI'],
     parentDealer: ['JSB Bajaj', 'Malpani Bajaj', 'Sai Service', 'Siddhi Bajaj', 'Kin Automotive', 'Highway Motors', 'Triumph India'],
-    serviceType: ['Sales & Showroom', 'Service & Spares', 'EV Charging Hub', 'Experience Center', 'Body Shop'],
-    outlet: ['Wakdewadi Main Outlet', 'Tilak Nagar Branch', 'Indiranagar Experience Center', 'CP Flagship Outlet', 'Imphal Dealer Outlet', 'Bangaon Service Hub']
+    serviceType: ['Sales & Showroom', 'Service & Spares', 'EV Charging Hub', 'Experience Center', 'Body Shop']
   };
 
   const filterLabels: Record<string, string> = {
+    outlet: 'Outlet',
     channel: 'Channel',
     zone: 'Zone',
     region: 'Region',
     city: 'City',
     parentDealer: 'Parent Dealer',
-    serviceType: 'Service Type',
-    outlet: 'Outlet'
+    serviceType: 'Service Type'
   };
 
   const activeFilterCount = useMemo(() => {

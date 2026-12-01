@@ -168,16 +168,6 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
           </div>
         )}
 
-        {/* REACH & ER METRICS PILL - Matches reference styling from user */}
-        {displayReach && displayER && (
-          <div className="absolute bottom-2.5 left-2.5 z-20 flex items-center px-2.5 py-1 rounded-[8px] bg-[#191b1f]/95 backdrop-blur-md border border-[#2e3337] text-white shadow-md select-none pointer-events-none transition-transform duration-200 group-hover:translate-y-[-1px]">
-            <span className="font-bold text-[#eceef0] text-[12px] leading-tight tracking-tight">{displayReach}</span>
-            <span className="text-[#a3a9b0] text-[11px] font-normal leading-tight ml-1 mr-3">reach</span>
-            <span className="font-bold text-[#eceef0] text-[12px] leading-tight tracking-tight">{displayER}</span>
-            <span className="text-[#a3a9b0] text-[11px] font-normal leading-tight ml-1">ER</span>
-          </div>
-        )}
-
         {(post.type === 'REEL' || post.type === 'STORY' || post.type === 'COVER_IMAGE') && (
           <div className="absolute inset-x-0 bottom-0 top-auto h-16 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none z-10">
             <div className="absolute bottom-2.5 right-2.5 text-white flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-semibold tracking-wide drop-shadow-md select-none">

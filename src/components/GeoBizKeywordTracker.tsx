@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   ExternalLink,
   Store,
-  Building2
+  Building2,
+  Plus
 } from 'lucide-react';
 
 // ============================================================================
@@ -2210,6 +2211,10 @@ export function GeoBizKeywordTracker() {
   // Outlet dropdown search query inside Step 1
   const [outletSearchQuery, setOutletSearchQuery] = useState<string>('');
 
+  // Inline Add Pincode state for active outlet
+  const [isAddingPincode, setIsAddingPincode] = useState<boolean>(false);
+  const [customPincodeInput, setCustomPincodeInput] = useState<string>('');
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -2565,9 +2570,16 @@ export function GeoBizKeywordTracker() {
               onChange={(e) => {
                 setGlobalSearchQuery(e.target.value);
                 setIsGlobalSearchOpen(true);
+                setIsListingDropdownOpen(false);
               }}
-              onFocus={() => setIsGlobalSearchOpen(true)}
-              onClick={() => setIsGlobalSearchOpen(true)}
+              onFocus={() => {
+                setIsGlobalSearchOpen(true);
+                setIsListingDropdownOpen(false);
+              }}
+              onClick={() => {
+                setIsGlobalSearchOpen(true);
+                setIsListingDropdownOpen(false);
+              }}
               placeholder="Global Search: Search dealership outlet, brand, area, city or pincode..."
               className="w-full text-[13.5px] text-slate-900 bg-transparent outline-none placeholder:text-slate-400 font-semibold"
             />
@@ -2592,7 +2604,7 @@ export function GeoBizKeywordTracker() {
 
           {/* GLOBAL SEARCH RESULTS POPOVER */}
           {isGlobalSearchOpen && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-3 max-h-96 overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95">
+            <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-[60] p-3 max-h-96 overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95">
               {/* Matching Outlets Section */}
               {globalSearchResults.matchingOutlets.length > 0 && (
                 <div className="mb-3">
@@ -2740,297 +2752,287 @@ export function GeoBizKeywordTracker() {
           )}
         </div>
 
-        {/* Structured Two-Column Control Center */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          
-          {/* CONTROL CARD 1: SELECT DEALERSHIP OUTLET */}
-          <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between gap-3 relative" ref={listingDropdownRef}>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+        {/* ==================================================================== */}
+        {/* TIER 2: DEALERSHIP OUTLET SECTION (FULL WIDTH)                       */}
+        {/* ==================================================================== */}
+        <div className="bg-slate-50/75 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 relative" ref={listingDropdownRef}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
                 <Store className="w-3.5 h-3.5 text-[#6366f1]" />
-                <span>Step 1 · Dealership Outlet</span>
+                <span>Dealership Outlet</span>
               </span>
-              <span className="text-[11px] font-medium text-slate-400">
+              <span className="text-[10.5px] font-bold bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full">
                 {Object.keys(LISTING_PROFILES).length} Outlets Available
               </span>
             </div>
 
-            {/* Outlet Selector Button */}
-            <button
-              type="button"
-              onClick={() => {
-                setIsListingDropdownOpen(!isListingDropdownOpen);
-                setIsPincodeDropdownOpen(false);
-              }}
-              className="w-full bg-white border border-slate-200 hover:border-[#6366f1] focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/20 rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between transition-all shadow-2xs group cursor-pointer"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-[14px] shrink-0 text-[#1a73e8] shadow-2xs group-hover:scale-105 transition-transform">
-                  G
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <span className="text-[14px] font-black text-slate-900 group-hover:text-[#6366f1] transition-colors truncate">
-                    {activeListing.displayName} <span className="text-slate-400 font-medium text-[12px]">({activeListing.brand})</span>
-                  </span>
-                  <span className="text-[11.5px] text-slate-500 truncate">
-                    {activeListing.outletName} • {activeListing.city}
-                  </span>
-                </div>
-              </div>
-              <ChevronDown className={`w-4 h-4 text-slate-400 group-hover:text-[#6366f1] transition-transform shrink-0 ml-2 ${isListingDropdownOpen ? 'rotate-180 text-[#6366f1]' : ''}`} />
-            </button>
-
-            {/* Outlet Dropdown Popover */}
-            {isListingDropdownOpen && (
-              <div className="absolute left-4 right-4 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-2.5 animate-in fade-in zoom-in-95">
-                <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1.5">
-                  <span>Choose Dealership</span>
-                  <span>{filteredStep1Outlets.length} Locations</span>
-                </div>
-
-                {/* Search filter input inside Step 1 dropdown */}
-                <div className="px-1 pb-2">
-                  <div className="flex items-center bg-slate-50 border border-slate-200 focus-within:border-[#6366f1] rounded-xl px-2.5 py-1.5">
-                    <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
-                    <input
-                      type="text"
-                      value={outletSearchQuery}
-                      onChange={(e) => setOutletSearchQuery(e.target.value)}
-                      placeholder="Filter dealership outlets..."
-                      className="w-full text-[12px] bg-transparent outline-none placeholder:text-slate-400 font-medium"
-                      onClick={(e) => e.stopPropagation()}
-                    />
-                    {outletSearchQuery && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setOutletSearchQuery('');
-                        }}
-                        className="text-slate-400 hover:text-slate-600 p-0.5"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1 max-h-72 overflow-y-auto custom-scrollbar">
-                  {filteredStep1Outlets.map((brandKey) => {
-                    const prof = LISTING_PROFILES[brandKey];
-                    const isSelected = selectedListing === brandKey;
-                    return (
-                      <button
-                        key={brandKey}
-                        type="button"
-                        onClick={() => handleSelectListing(brandKey)}
-                        className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] flex items-center justify-between transition-all cursor-pointer ${
-                          isSelected 
-                            ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
-                            : 'text-slate-700 hover:bg-slate-50 border border-transparent'
-                        }`}
-                      >
-                        <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                            <span>{prof.displayName}</span>
-                            <span className="text-[11px] text-slate-400 font-normal">({prof.brand})</span>
-                          </span>
-                          <span className="text-[11px] text-slate-500">{prof.area} • Base {prof.pincode}</span>
-                          <span className="text-[10.5px] text-indigo-600 font-semibold mt-0.5">
-                            {prof.assignedPincodes.length} Associated Pincodes
-                          </span>
-                        </div>
-                        {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
-                      </button>
-                    );
-                  })}
-                  {filteredStep1Outlets.length === 0 && (
-                    <div className="py-4 text-center text-slate-400 text-[12px]">
-                      No outlets match "{outletSearchQuery}"
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Mini info footer for outlet */}
-            <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-              <span className="text-slate-400">Base Pincode:</span>
-              <span className="font-bold text-slate-800">{activeListing.pincode}</span>
-              <span>•</span>
+            <div className="flex items-center gap-2 text-[11.5px] text-slate-500 font-medium">
+              <span>Base Pincode:</span>
+              <span className="font-bold text-slate-800 font-mono">{activeListing.pincode}</span>
+              <span className="text-slate-300">•</span>
               <span className="text-amber-600 font-bold">★ {activeListing.rating}</span>
               <span className="text-slate-400">({activeListing.reviews} reviews)</span>
             </div>
           </div>
 
-          {/* CONTROL CARD 2: SEARCH & SELECT PINCODE (ASSIGNED TO OUTLET) */}
-          <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between gap-3 relative" ref={pincodeDropdownRef}>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
-                <span>Step 2 · Assigned Pincodes ({assignedPincodesList.length})</span>
-              </span>
-              <span className="text-[11px] font-bold text-[#6366f1] bg-[#6366f1]/10 px-2 py-0.5 rounded-md border border-[#6366f1]/20">
-                Active: {currentPincodeObj.pincode}
-              </span>
-            </div>
-
-            {/* Outlet Associated Pincode Indicator Banner */}
-            <div className="text-[11px] text-indigo-700 bg-indigo-50/80 border border-indigo-200/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-              <span className="truncate">
-                Showing <strong>{assignedPincodesList.length} pincodes</strong> mapped to <strong>{activeListing.displayName}</strong>
-              </span>
-              <span className="text-[9.5px] font-bold bg-[#6366f1] text-white px-2 py-0.5 rounded-md shrink-0 ml-1 shadow-2xs">
-                Outlet Filtered
-              </span>
-            </div>
-
-            {/* Prominent Search Input Box */}
+          {/* Active Outlet Selector Card & Quick Switcher */}
+          <div className="flex flex-col gap-3">
             <div className="relative">
-              <div className="flex items-center bg-white border border-slate-200 hover:border-[#6366f1] focus-within:border-[#6366f1] focus-within:ring-2 focus-within:ring-[#6366f1]/20 rounded-xl px-3 py-2 shadow-2xs transition-all">
-                <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
-                <input
-                  type="text"
-                  value={pincodeSearchQuery}
-                  onChange={(e) => {
-                    setPincodeSearchQuery(e.target.value);
-                    setIsPincodeDropdownOpen(true);
-                  }}
-                  onFocus={() => setIsPincodeDropdownOpen(true)}
-                  placeholder={`Search ${assignedPincodesList.length} assigned pincodes for ${activeListing.displayName}...`}
-                  className="w-full text-[13px] text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
-                />
-                {pincodeSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPincodeSearchQuery('');
-                      setIsPincodeDropdownOpen(false);
-                    }}
-                    className="text-slate-400 hover:text-slate-600 p-1 rounded-full hover:bg-slate-100 transition-colors mr-1 cursor-pointer"
-                    title="Clear search"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setIsPincodeDropdownOpen(!isPincodeDropdownOpen)}
-                  className="text-slate-400 hover:text-[#6366f1] p-1 transition-colors cursor-pointer"
-                  title="Toggle pincodes list"
-                >
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isPincodeDropdownOpen ? 'rotate-180 text-[#6366f1]' : ''}`} />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsListingDropdownOpen(!isListingDropdownOpen);
+                  setIsGlobalSearchOpen(false);
+                }}
+                className="w-full bg-white border border-slate-200 hover:border-[#6366f1] focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/20 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-all shadow-2xs group cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center font-black text-[15px] shrink-0 text-[#6366f1] shadow-2xs group-hover:scale-105 transition-transform">
+                    G
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-[15px] font-black text-slate-900 group-hover:text-[#6366f1] transition-colors truncate">
+                        {activeListing.displayName}
+                      </span>
+                      <span className="text-[11.5px] text-slate-500 font-semibold">
+                        ({activeListing.brand})
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Selected Outlet
+                      </span>
+                    </div>
+                    <span className="text-[12px] text-slate-500 truncate mt-0.5">
+                      {activeListing.outletName} • {activeListing.area}, {activeListing.city}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0 ml-2">
+                  <span className="hidden sm:inline text-[11px] font-semibold text-slate-400 group-hover:text-[#6366f1] transition-colors">
+                    Switch Outlet
+                  </span>
+                  <ChevronDown className={`w-4 h-4 text-slate-400 group-hover:text-[#6366f1] transition-transform ${isListingDropdownOpen ? 'rotate-180 text-[#6366f1]' : ''}`} />
+                </div>
+              </button>
 
-              {/* Pincode Search Results Popover */}
-              {isPincodeDropdownOpen && (
+              {/* Outlet Dropdown Popover */}
+              {isListingDropdownOpen && (
                 <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-2.5 animate-in fade-in zoom-in-95">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
-                    <span>{pincodeSearchQuery ? 'Matching Assigned Pincodes' : `Assigned to ${activeListing.displayName}`}</span>
-                    <span>{filteredPincodes.length} Pincodes</span>
+                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1.5">
+                    <span>Choose Dealership Outlet</span>
+                    <span>{filteredStep1Outlets.length} Locations</span>
                   </div>
 
-                  <div className="flex flex-col gap-1 max-h-60 overflow-y-auto custom-scrollbar">
-                    {filteredPincodes.length > 0 ? (
-                      filteredPincodes.map((p) => {
-                        const isSelected = selectedPincode === p.pincode;
-                        const isOutletLocation = p.pincode === activeListing.pincode;
-                        return (
-                          <button
-                            key={p.pincode}
-                            type="button"
-                            onClick={() => handleSelectPincode(p.pincode)}
-                            className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[12.5px] flex items-center justify-between transition-all cursor-pointer ${
-                              isSelected 
-                                ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
-                                : 'text-slate-700 hover:bg-slate-50 border border-transparent'
-                            }`}
-                          >
-                            <div>
-                              <div className="font-bold flex items-center gap-1.5">
-                                <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#6366f1]' : 'text-slate-400'}`} />
-                                <span className="text-[13px]">{p.pincode}</span>
-                                <span className="text-slate-500 font-normal">({p.area})</span>
-                                {isOutletLocation ? (
-                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                    Base Outlet
-                                  </span>
-                                ) : (
-                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
-                                    Assigned
-                                  </span>
-                                )}
-                              </div>
-                              <div className="text-[10.5px] text-slate-500 ml-5 mt-0.5">
-                                {p.city}, {p.state} • <span className="font-semibold text-slate-700">{p.totalTracked} keywords tracked</span>
-                              </div>
-                            </div>
-                            {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
-                          </button>
-                        );
-                      })
-                    ) : (
-                      <div className="py-3 px-3 text-center text-[12px] text-slate-400">
-                        No assigned pincode matches "{pincodeSearchQuery}" for this outlet
-                      </div>
-                    )}
+                  {/* Filter input inside outlet dropdown */}
+                  <div className="px-1 pb-2">
+                    <div className="flex items-center bg-slate-50 border border-slate-200 focus-within:border-[#6366f1] rounded-xl px-2.5 py-1.5">
+                      <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                      <input
+                        type="text"
+                        value={outletSearchQuery}
+                        onChange={(e) => setOutletSearchQuery(e.target.value)}
+                        placeholder="Filter dealership outlets..."
+                        className="w-full text-[12px] bg-transparent outline-none placeholder:text-slate-400 font-medium"
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                      {outletSearchQuery && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOutletSearchQuery('');
+                          }}
+                          className="text-slate-400 hover:text-slate-600 p-0.5"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
 
-                    {/* If custom query entered, allow assigning to this outlet */}
-                    {pincodeSearchQuery.trim().length >= 3 && (
-                      <button
-                        type="button"
-                        onClick={() => handleSelectCustomPincode(pincodeSearchQuery.trim())}
-                        className="w-full text-left px-3.5 py-2 rounded-xl text-[12px] bg-[#6366f1]/5 hover:bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/20 flex items-center justify-between transition-all mt-1 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2">
-                          <Sparkles className="w-3.5 h-3.5 text-[#6366f1]" />
-                          <span>Assign & track pincode/area <strong>"{pincodeSearchQuery.trim()}"</strong></span>
-                        </div>
-                        <span className="text-[10.5px] bg-white px-2 py-0.5 rounded border border-[#6366f1]/30">
-                          + Assign to {activeListing.displayName}
-                        </span>
-                      </button>
+                  <div className="flex flex-col gap-1 max-h-72 overflow-y-auto custom-scrollbar">
+                    {filteredStep1Outlets.map((brandKey) => {
+                      const prof = LISTING_PROFILES[brandKey];
+                      const isSelected = selectedListing === brandKey;
+                      return (
+                        <button
+                          key={brandKey}
+                          type="button"
+                          onClick={() => handleSelectListing(brandKey)}
+                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] flex items-center justify-between transition-all cursor-pointer ${
+                            isSelected 
+                              ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
+                              : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                          }`}
+                        >
+                          <div className="flex flex-col">
+                            <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                              <span>{prof.displayName}</span>
+                              <span className="text-[11px] text-slate-400 font-normal">({prof.brand})</span>
+                            </span>
+                            <span className="text-[11px] text-slate-500">{prof.area}, {prof.city} • Base {prof.pincode}</span>
+                            <span className="text-[10.5px] text-indigo-600 font-semibold mt-0.5">
+                              {prof.assignedPincodes.length} Associated Pincodes
+                            </span>
+                          </div>
+                          {isSelected && <Check className="w-4 h-4 text-[#6366f1] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                    {filteredStep1Outlets.length === 0 && (
+                      <div className="py-4 text-center text-slate-400 text-[12px]">
+                        No outlets match "{outletSearchQuery}"
+                      </div>
                     )}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Quick Pincode Pills for 1-click switching (Only assigned pincodes for this outlet) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">
-                Assigned:
+            {/* Quick Outlet Switcher Pills */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">
+                Outlets:
               </span>
-              {assignedPincodesList.map((p) => {
-                const isSelected = selectedPincode === p.pincode;
-                const isBase = p.pincode === activeListing.pincode;
+              {Object.keys(LISTING_PROFILES).map((brandKey) => {
+                const prof = LISTING_PROFILES[brandKey];
+                const isSelected = selectedListing === brandKey;
                 return (
                   <button
-                    key={p.pincode}
+                    key={brandKey}
                     type="button"
-                    onClick={() => handleSelectPincode(p.pincode)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                    onClick={() => handleSelectListing(brandKey)}
+                    className={`px-3 py-1.5 rounded-xl text-[12px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
                       isSelected
-                        ? 'bg-[#6366f1] text-white shadow-2xs font-bold'
-                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-[#6366f1] text-white border-[#6366f1] shadow-xs font-bold'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#6366f1]/50 hover:text-[#6366f1] hover:bg-indigo-50/40'
                     }`}
                   >
-                    <span>{p.pincode}</span>
-                    {isBase && (
-                      <span className={`text-[8.5px] px-1 py-0.2 rounded font-bold uppercase ${isSelected ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'}`}>
-                        Base
-                      </span>
-                    )}
-                    <span className={`text-[10px] ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
-                      ({p.area.split('/')[0].trim().slice(0, 10)})
+                    <span>{prof.displayName}</span>
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                    }`}>
+                      {prof.assignedPincodes.length}
                     </span>
                   </button>
                 );
               })}
             </div>
           </div>
+        </div>
 
+        {/* ==================================================================== */}
+        {/* TIER 3: PINCODES SECTION (DYNAMICALLY BASED ON SELECTED OUTLET)      */}
+        {/* ==================================================================== */}
+        <div className="bg-indigo-50/40 border border-indigo-200/70 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
+                <span>Pincodes Assigned to {activeListing.displayName}</span>
+              </span>
+              <span className="text-[10.5px] font-bold bg-[#6366f1] text-white px-2.5 py-0.5 rounded-full shadow-2xs">
+                {assignedPincodesList.length} Pincodes
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-[#6366f1] bg-white px-2.5 py-1 rounded-lg border border-indigo-200 shadow-2xs">
+                Active Pincode: <span className="font-mono">{currentPincodeObj.pincode}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAddingPincode(!isAddingPincode);
+                  setCustomPincodeInput('');
+                }}
+                className="text-[11px] font-bold text-slate-700 hover:text-[#6366f1] bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Pincode</span>
+              </button>
+            </div>
+          </div>
+
+          {isAddingPincode && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (customPincodeInput.trim().length >= 3) {
+                  handleSelectCustomPincode(customPincodeInput);
+                  setCustomPincodeInput('');
+                  setIsAddingPincode(false);
+                }
+              }}
+              className="flex items-center gap-2 bg-white border border-indigo-200 rounded-xl p-2 shadow-xs"
+            >
+              <MapPin className="w-4 h-4 text-[#6366f1] ml-1.5 shrink-0" />
+              <input
+                type="text"
+                value={customPincodeInput}
+                onChange={(e) => setCustomPincodeInput(e.target.value)}
+                placeholder={`Enter pincode or area to assign to ${activeListing.displayName}...`}
+                className="w-full text-[12.5px] text-slate-800 bg-transparent outline-none placeholder:text-slate-400 font-medium"
+                autoFocus
+              />
+              <button
+                type="submit"
+                disabled={customPincodeInput.trim().length < 3}
+                className="px-3 py-1.5 rounded-lg bg-[#6366f1] disabled:bg-slate-300 text-white text-[11.5px] font-bold transition-colors shrink-0 cursor-pointer"
+              >
+                Assign & Track
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsAddingPincode(false)}
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          )}
+
+          {/* Responsive Grid of Assigned Pincodes for Selected Outlet */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5">
+            {assignedPincodesList.map((p) => {
+              const isSelected = selectedPincode === p.pincode;
+              const isBase = p.pincode === activeListing.pincode;
+              return (
+                <button
+                  key={p.pincode}
+                  type="button"
+                  onClick={() => handleSelectPincode(p.pincode)}
+                  className={`text-left p-3 rounded-xl transition-all cursor-pointer border flex flex-col justify-between gap-1.5 ${
+                    isSelected
+                      ? 'bg-[#6366f1] text-white border-[#6366f1] shadow-md ring-2 ring-[#6366f1]/25'
+                      : 'bg-white border-slate-200/90 text-slate-700 hover:border-[#6366f1]/60 hover:bg-white hover:shadow-xs'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1 w-full">
+                    <span className={`font-mono font-black text-[14px] tracking-tight ${isSelected ? 'text-white' : 'text-slate-900'}`}>
+                      {p.pincode}
+                    </span>
+                    {isBase && (
+                      <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wide ${
+                        isSelected ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}>
+                        Base
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className={`text-[11.5px] font-semibold truncate ${isSelected ? 'text-indigo-50' : 'text-slate-600'}`}>
+                      {p.area}
+                    </span>
+                    <span className={`text-[10px] truncate ${isSelected ? 'text-indigo-200' : 'text-slate-400'}`}>
+                      {p.totalTracked} keywords
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Structured Metadata & Context Strip (Bottom) - WITHOUT Subscription Status */}

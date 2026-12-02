@@ -4503,40 +4503,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 {/* Content Dashboard Summary (Product-Matched Insights Card Grid) */}
                 <div className="flex flex-col gap-3.5 select-none">
-                  {/* Section Header matching GeoBiz Insights */}
+                  {/* Section Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Content Dashboard</h2>
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200/80">
                         {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'Listing' : 'Listings'}
                       </span>
-                      {activeAuditMetric ? (
+                      {activeAuditMetric && (
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[#1867FF] border border-blue-200/80">
                           Filtering: {activeAuditMetric.filterLabel}
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                          Showing All Data
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <span className="text-[12px] font-semibold text-text-tertiary hidden sm:inline">
-                        {activeAuditMetric
-                          ? `Showing outlets matching ${activeAuditMetric.filterLabel.toLowerCase()}.`
-                          : 'Click any card to filter missing outlets below.'}
-                      </span>
-                      {activeAuditMetric && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedAuditMetric(null)}
-                          className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
-                        >
-                          Clear Filter (Show All)
-                        </button>
-                      )}
-                    </div>
+                    {activeAuditMetric && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedAuditMetric(null)}
+                        className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
+                      >
+                        Clear Filter (Show All)
+                      </button>
+                    )}
                   </div>
 
                   {/* Unified 5-Col Parallel Metric Card Grid matching GeoBiz Insights */}

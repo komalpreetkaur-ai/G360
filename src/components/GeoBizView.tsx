@@ -10,6 +10,8 @@ import {
   BarChart2, 
   FileText, 
   FileCheck,
+  ShieldCheck,
+  Image as ImageIcon,
   Store, 
   Calendar as CalendarIcon, 
   ChevronDown, 
@@ -1327,14 +1329,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     key: string;
     label: string;
     filterLabel: string;
-    singleIssueText: string;
-    issueText: string;
-    okText: string;
+    issueBadge: string;
+    okBadge: string;
     avgLabel?: string;
+    icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+    iconColor: string;
     isMissing: (store: AuditStoreRow) => boolean;
   }
 
-  const auditDashboardGroups = useMemo(() => {
+  const auditDashboardCards = useMemo<AuditMetricCardDef[]>(() => {
     const count = filteredAuditStores.length;
     const avgResp = count > 0
       ? Math.round(filteredAuditStores.reduce((sum, s) => sum + (parseFloat(s.resp) || 0), 0) / count)
@@ -1346,34 +1349,28 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       ? (filteredAuditStores.reduce((sum, s) => sum + (Number(s.rev15) || 0), 0) / count).toFixed(1)
       : '0';
 
-    const profileAndMedia: AuditMetricCardDef[] = [
-      { key: 'verified', label: 'Verified', filterLabel: 'Unverified', singleIssueText: 'Listing Unverified', issueText: 'Listings Unverified', okText: 'All Verified', isMissing: s => s.verified === 'No' },
-      { key: 'nameCheck', label: 'Name', filterLabel: 'Name Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.nameCheck === 'No' },
-      { key: 'categoryCheck', label: 'Category', filterLabel: 'Category Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.categoryCheck === 'No' },
-      { key: 'addressCheck', label: 'Address', filterLabel: 'Address Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.addressCheck === 'No' },
-      { key: 'hours', label: 'Hours', filterLabel: 'Hours Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.hours === 'No' },
-      { key: 'phone', label: 'Phone', filterLabel: 'Phone Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.phone === 'No' },
-      { key: 'website', label: 'Website', filterLabel: 'Website Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.website === 'No' },
-      { key: 'logo', label: 'Logo', filterLabel: 'Logo Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.logo === 'No' },
-      { key: 'cover', label: 'Cover Photo', filterLabel: 'Cover Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.cover === 'No' },
-      { key: 'customerImages', label: 'Cust. Images', filterLabel: 'Cust. Images Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.customerImages === 'No' }
+    return [
+      { key: 'verified', label: 'Verified', filterLabel: 'Unverified', issueBadge: 'Unverified', okBadge: 'All Clear', icon: ShieldCheck, iconColor: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80', isMissing: s => s.verified === 'No' },
+      { key: 'nameCheck', label: 'Name', filterLabel: 'Name Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Store, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.nameCheck === 'No' },
+      { key: 'categoryCheck', label: 'Category', filterLabel: 'Category Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Tag, iconColor: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80', isMissing: s => s.categoryCheck === 'No' },
+      { key: 'addressCheck', label: 'Address', filterLabel: 'Address Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: MapPin, iconColor: 'text-sky-600 bg-sky-50/90 border-sky-200/80', isMissing: s => s.addressCheck === 'No' },
+      { key: 'hours', label: 'Hours', filterLabel: 'Hours Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Clock, iconColor: 'text-amber-600 bg-amber-50/90 border-amber-200/80', isMissing: s => s.hours === 'No' },
+      { key: 'phone', label: 'Phone', filterLabel: 'Phone Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Phone, iconColor: 'text-cyan-600 bg-cyan-50/90 border-cyan-200/80', isMissing: s => s.phone === 'No' },
+      { key: 'website', label: 'Website', filterLabel: 'Website Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Globe, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.website === 'No' },
+      { key: 'logo', label: 'Logo', filterLabel: 'Logo Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: ImageIcon, iconColor: 'text-violet-600 bg-violet-50/90 border-violet-200/80', isMissing: s => s.logo === 'No' },
+      { key: 'cover', label: 'Cover Photo', filterLabel: 'Cover Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Layers, iconColor: 'text-rose-600 bg-rose-50/90 border-rose-200/80', isMissing: s => s.cover === 'No' },
+      { key: 'customerImages', label: 'Cust. Images', filterLabel: 'Cust. Images Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Camera, iconColor: 'text-pink-600 bg-pink-50/90 border-pink-200/80', isMissing: s => s.customerImages === 'No' },
+      { key: 'description', label: 'Description', filterLabel: 'Description Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: FileText, iconColor: 'text-slate-600 bg-slate-100/90 border-slate-200/80', isMissing: s => s.description === 'No' },
+      { key: 'post', label: 'Post', filterLabel: 'Post Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Send, iconColor: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80', isMissing: s => s.post === 'No' },
+      { key: 'resp', label: 'Resp. %', filterLabel: '0% Review Response', avgLabel: `${avgResp}% Avg.`, issueBadge: 'At 0%', okBadge: 'All Clear', icon: MessageSquare, iconColor: 'text-amber-600 bg-amber-50/90 border-amber-200/80', isMissing: s => s.resp === '0.00%' },
+      { key: 'rev7', label: 'Rev 7d', filterLabel: 'No Reviews (7d)', avgLabel: `${avgRev7} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: Star, iconColor: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80', isMissing: s => s.rev7 === '0' },
+      { key: 'rev15', label: 'Rev 15d', filterLabel: 'No Reviews (15d)', avgLabel: `${avgRev15} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: BarChart2, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.rev15 === '0' }
     ];
-
-    const contentAndEngagement: AuditMetricCardDef[] = [
-      { key: 'description', label: 'Description', filterLabel: 'Description Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.description === 'No' },
-      { key: 'post', label: 'Post', filterLabel: 'Post Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.post === 'No' },
-      { key: 'resp', label: 'Resp. %', filterLabel: '0% Review Response', avgLabel: `${avgResp}% Avg.`, singleIssueText: 'Listing at 0%', issueText: 'Listings at 0%', okText: 'All Responding', isMissing: s => s.resp === '0.00%' },
-      { key: 'rev7', label: 'Rev 7d', filterLabel: 'No Reviews (7d)', avgLabel: `${avgRev7} Avg.`, singleIssueText: 'Listing No Rev', issueText: 'Listings No Rev', okText: 'All Active (7d)', isMissing: s => s.rev7 === '0' },
-      { key: 'rev15', label: 'Rev 15d', filterLabel: 'No Reviews (15d)', avgLabel: `${avgRev15} Avg.`, singleIssueText: 'Listing No Rev', issueText: 'Listings No Rev', okText: 'All Active (15d)', isMissing: s => s.rev15 === '0' }
-    ];
-
-    return { profileAndMedia, contentAndEngagement };
   }, [filteredAuditStores]);
 
   const activeAuditMetric = useMemo(() => {
-    const all = [...auditDashboardGroups.profileAndMedia, ...auditDashboardGroups.contentAndEngagement];
-    return all.find(m => m.key === selectedAuditMetric) || null;
-  }, [auditDashboardGroups, selectedAuditMetric]);
+    return auditDashboardCards.find(m => m.key === selectedAuditMetric) || null;
+  }, [auditDashboardCards, selectedAuditMetric]);
 
   const tableAuditStores = useMemo(() => {
     const base = filteredAuditStores.length > 0 ? filteredAuditStores : [];
@@ -4498,84 +4495,108 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-5 animate-fade-in">
 
-                {/* Content Dashboard Summary (Synced dynamically with table below) */}
-                <div className="flex flex-col gap-4 select-none">
-                  {/* Header */}
+                {/* Content Dashboard Summary (Product-Matched Insights Card Grid) */}
+                <div className="flex flex-col gap-3.5 select-none">
+                  {/* Section Header matching GeoBiz Insights */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-baseline gap-2">
-                      <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Content Dashboard</h2>
-                      <span className="text-[14px] font-bold text-slate-500">
-                        for {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'listing' : 'listings'}
+                    <div className="flex items-center gap-2.5">
+                      <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Content Dashboard</h2>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200/80">
+                        {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'Listing' : 'Listings'}
                       </span>
+                      {activeAuditMetric ? (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[#1867FF] border border-blue-200/80">
+                          Filtering: {activeAuditMetric.filterLabel}
+                        </span>
+                      ) : (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                          Showing All Data
+                        </span>
+                      )}
                     </div>
 
-                    {activeAuditMetric && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedAuditMetric(null)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1867FF] text-[11.5px] font-bold hover:bg-blue-100/80 transition-colors cursor-pointer"
-                      >
-                        <span>Filter: {activeAuditMetric.filterLabel}</span>
-                        <X size={12} />
-                      </button>
-                    )}
+                    <div className="flex items-center gap-3">
+                      <span className="text-[12px] font-semibold text-text-tertiary hidden sm:inline">
+                        {activeAuditMetric
+                          ? `Showing outlets matching ${activeAuditMetric.filterLabel.toLowerCase()}.`
+                          : 'Click any card to filter missing outlets below.'}
+                      </span>
+                      {activeAuditMetric && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedAuditMetric(null)}
+                          className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
+                        >
+                          Clear Filter (Show All)
+                        </button>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Audit Metric Card Groups */}
-                  {[
-                    { key: 'profile', cards: auditDashboardGroups.profileAndMedia, panelClass: 'bg-[#F3F7FC] border-[#E2EBF5]' },
-                    { key: 'content', cards: auditDashboardGroups.contentAndEngagement, panelClass: 'bg-[#F0FAF4] border-[#D6F2DE]' }
-                  ].map(group => (
-                    <div key={group.key} className={`border rounded-[26px] p-5 shadow-2xs ${group.panelClass}`}>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
-                        {group.cards.map(card => {
-                          const missingCount = filteredAuditStores.filter(card.isMissing).length;
-                          const isSelected = selectedAuditMetric === card.key;
-                          return (
-                            <button
-                              key={card.key}
-                              type="button"
-                              onClick={() => setSelectedAuditMetric(prev => (prev === card.key ? null : card.key))}
-                              aria-pressed={isSelected}
-                              className={`text-left bg-white rounded-[20px] p-4 flex flex-col justify-between transition-all cursor-pointer border ${
-                                isSelected
-                                  ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md bg-blue-50/30'
-                                  : 'border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-md'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-1 w-full">
-                                <span className="text-[13px] font-bold text-slate-900">{card.label}</span>
-                                {card.avgLabel && (
-                                  <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">
-                                    {card.avgLabel}
-                                  </span>
-                                )}
-                              </div>
-                              {missingCount > 0 ? (
-                                <>
-                                  <span className="text-[32px] font-black text-slate-900 leading-none my-2 tabular-nums">
-                                    {missingCount}
-                                  </span>
-                                  <span className="text-[11.5px] font-extrabold text-[#E55353]">
-                                    {missingCount === 1 ? card.singleIssueText : card.issueText}
-                                  </span>
-                                </>
-                              ) : (
-                                <>
-                                  <div className="my-2.5">
-                                    <div className="w-7 h-7 rounded-full bg-[#2EBD6B] text-white flex items-center justify-center shadow-xs">
-                                      <Check size={16} strokeWidth={3.5} />
-                                    </div>
-                                  </div>
-                                  <span className="text-[11.5px] font-extrabold text-[#2EBD6B]">{card.okText}</span>
-                                </>
+                  {/* Unified 5-Col Metric Card Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+                    {auditDashboardCards.map(card => {
+                      const missingCount = filteredAuditStores.filter(card.isMissing).length;
+                      const isSelected = selectedAuditMetric === card.key;
+                      const IconComp = card.icon;
+                      return (
+                        <button
+                          key={card.key}
+                          type="button"
+                          onClick={() => setSelectedAuditMetric(prev => (prev === card.key ? null : card.key))}
+                          aria-pressed={isSelected}
+                          className={`group text-left bg-white rounded-[20px] p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 ${
+                            isSelected
+                              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md -translate-y-0.5 bg-blue-50/20'
+                              : 'border-slate-200/90 shadow-2xs hover:border-slate-300 hover:shadow-xs'
+                          }`}
+                        >
+                          {/* Top Row: Icon Badge + Avg/Selection Indicator */}
+                          <div className="flex items-center justify-between gap-2 w-full">
+                            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}>
+                              <IconComp size={16} strokeWidth={2.4} />
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              {card.avgLabel && (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200/70">
+                                  {card.avgLabel}
+                                </span>
                               )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ))}
+                              {isSelected ? (
+                                <span className="w-5 h-5 rounded-full bg-[#1867FF] text-white flex items-center justify-center shadow-xs shrink-0">
+                                  <Check size={11} strokeWidth={3} />
+                                </span>
+                              ) : (
+                                <span className="w-5 h-5 rounded-full border-2 border-slate-200 group-hover:border-slate-300 transition-colors shrink-0" />
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Label & Value Row */}
+                          <div>
+                            <span className="block text-[10.5px] font-black text-slate-400 uppercase tracking-widest leading-tight">
+                              {card.label}
+                            </span>
+                            <div className="flex items-baseline justify-between gap-2 mt-1.5">
+                              <span className={`text-[22px] font-black tracking-tight tabular-nums leading-none ${
+                                missingCount > 0 ? 'text-slate-800' : 'text-emerald-600'
+                              }`}>
+                                {missingCount}
+                              </span>
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold border shrink-0 ${
+                                missingCount > 0
+                                  ? 'bg-rose-50 text-rose-600 border-rose-200/70'
+                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
+                              }`}>
+                                {missingCount === 0 && <Check size={10} strokeWidth={3} />}
+                                {missingCount > 0 ? card.issueBadge : card.okBadge}
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Unified Scores Table Card */}

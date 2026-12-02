@@ -272,8 +272,9 @@ const CATEGORIES = [
 
 export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [lessons, setLessons] = useState<Lesson[]>(INITIAL_LESSONS);
-  const [selectedPlatform, setSelectedPlatform] = useState<'All' | 'Instagram' | 'Facebook'>('All');
+  const [selectedPlatform, setSelectedPlatform] = useState<'All' | 'Instagram' | 'Facebook' | 'Both'>('All');
   const [selectedCategory, setSelectedCategory] = useState<string>('All Categories');
+  const [selectedLevel, setSelectedLevel] = useState<'All' | 'Beginner' | 'Intermediate' | 'Advanced'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [showCompletionScreen, setShowCompletionScreen] = useState(false);
@@ -296,6 +297,20 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const availableCategories = useMemo(() => {
+    const extra = lessons
+      .map(l => l.category)
+      .filter(cat => !CATEGORIES.includes(cat));
+    return [...CATEGORIES, ...Array.from(new Set(extra))];
+  }, [lessons]);
+
+  const handleResetFilters = () => {
+    setSelectedPlatform('All');
+    setSelectedCategory('All Categories');
+    setSelectedLevel('All');
+    setSearchQuery('');
+  };
+
   // Filter lessons
   const filteredLessons = useMemo(() => {
     return lessons.filter(lesson => {
@@ -306,9 +321,17 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       if (selectedPlatform === 'Facebook' && lesson.platform !== 'Facebook' && lesson.platform !== 'Both') {
         return false;
       }
+      if (selectedPlatform === 'Both' && lesson.platform !== 'Both') {
+        return false;
+      }
 
       // Category filter
       if (selectedCategory !== 'All Categories' && lesson.category !== selectedCategory) {
+        return false;
+      }
+
+      // Level filter
+      if (selectedLevel !== 'All' && lesson.level !== selectedLevel) {
         return false;
       }
 
@@ -319,14 +342,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
         const matchesDesc = lesson.description.toLowerCase().includes(query);
         const matchesCat = lesson.category.toLowerCase().includes(query);
         const matchesPlatform = lesson.platform.toLowerCase().includes(query);
-        if (!matchesTitle && !matchesDesc && !matchesCat && !matchesPlatform) {
+        const matchesLevel = lesson.level.toLowerCase().includes(query);
+        if (!matchesTitle && !matchesDesc && !matchesCat && !matchesPlatform && !matchesLevel) {
           return false;
         }
       }
 
       return true;
     });
-  }, [lessons, selectedPlatform, selectedCategory, searchQuery]);
+  }, [lessons, selectedPlatform, selectedCategory, selectedLevel, searchQuery]);
 
   // Handle Like
   const handleLikeLesson = (id: string, e?: React.MouseEvent) => {
@@ -927,9 +951,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
-                <GraduationCap className="w-3.5 h-3.5" />
-                <span>Socionix Academy</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>Socionix Academy</span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 text-xs font-bold">
+                  <BookOpen className="w-3.5 h-3.5 text-slate-500" />
+                  <span>{lessons.length} {lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>
+                </span>
               </div>
               <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
                 Instagram & Facebook Learning Hub
@@ -978,13 +1008,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               label="Platform"
               value={selectedPlatform}
               defaultValue="All"
-              onChange={(val) => setSelectedPlatform(val as 'All' | 'Instagram' | 'Facebook')}
+              onChange={(val) => setSelectedPlatform(val as 'All' | 'Instagram' | 'Facebook' | 'Both')}
               options={[
                 { value: 'All', label: `All Platforms (${lessons.length})` },
                 { value: 'Instagram', label: `Instagram (${lessons.filter(l => l.platform === 'Instagram' || l.platform === 'Both').length})`, dotColor: '#E1306C' },
-                { value: 'Facebook', label: `Facebook (${lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length})`, dotColor: '#1877F2' }
+                { value: 'Facebook', label: `Facebook (${lessons.filter(l => l.platform === 'Facebook' || l.platform === 'Both').length})`, dotColor: '#1877F2' },
+                { value: 'Both', label: `IG & FB (${lessons.filter(l => l.platform === 'Both').length})`, dotColor: '#F59E0B' }
               ]}
-              className="flex-1 min-w-[160px] lg:max-w-[220px]"
+              className="flex-1 min-w-[155px] lg:max-w-[190px]"
             />
 
             <SocionixSingleFilter
@@ -992,7 +1023,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               value={selectedCategory}
               defaultValue="All Categories"
               onChange={(val) => setSelectedCategory(val)}
-              options={CATEGORIES.map((cat) => {
+              options={availableCategories.map((cat) => {
                 const count = cat === 'All Categories'
                   ? lessons.length
                   : lessons.filter(l => l.category === cat).length;
@@ -1001,15 +1032,29 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   label: `${cat} (${count})`
                 };
               })}
-              className="flex-1 min-w-[180px] lg:max-w-[260px]"
+              className="flex-1 min-w-[170px] lg:max-w-[230px]"
+            />
+
+            <SocionixSingleFilter
+              label="Level"
+              value={selectedLevel}
+              defaultValue="All"
+              onChange={(val) => setSelectedLevel(val as 'All' | 'Beginner' | 'Intermediate' | 'Advanced')}
+              options={[
+                { value: 'All', label: `All Levels (${lessons.length})` },
+                { value: 'Beginner', label: `Beginner (${lessons.filter(l => l.level === 'Beginner').length})`, dotColor: '#10B981' },
+                { value: 'Intermediate', label: `Intermediate (${lessons.filter(l => l.level === 'Intermediate').length})`, dotColor: '#F59E0B' },
+                { value: 'Advanced', label: `Advanced (${lessons.filter(l => l.level === 'Advanced').length})`, dotColor: '#6366F1' }
+              ]}
+              className="flex-1 min-w-[150px] lg:max-w-[190px]"
             />
 
             {/* Search Input */}
-            <div className="relative flex-1 min-w-[240px]">
+            <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search strategies, reels, captions..."
+                placeholder="Search strategies, reels, levels..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
@@ -1025,14 +1070,16 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               )}
             </div>
 
-            {(selectedPlatform !== 'All' || selectedCategory !== 'All Categories' || searchQuery !== '') && (
+            <span className="hidden xl:inline-flex items-center px-3 h-[40px] rounded-xl bg-slate-50 border border-slate-200/80 text-[12px] font-bold text-slate-600 whitespace-nowrap shrink-0">
+              {filteredLessons.length === lessons.length
+                ? `${lessons.length} Lessons`
+                : `${filteredLessons.length} of ${lessons.length} Lessons`}
+            </span>
+
+            {(selectedPlatform !== 'All' || selectedCategory !== 'All Categories' || selectedLevel !== 'All' || searchQuery !== '') && (
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedPlatform('All');
-                  setSelectedCategory('All Categories');
-                  setSearchQuery('');
-                }}
+                onClick={handleResetFilters}
                 className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
               >
                 Clear Filters
@@ -1055,11 +1102,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
             <div className="pt-2">
               <button
-                onClick={() => {
-                  setSelectedPlatform('All');
-                  setSelectedCategory('All Categories');
-                  setSearchQuery('');
-                }}
+                onClick={handleResetFilters}
                 className="px-4 py-2 text-xs font-bold text-[#1867FF] bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer mr-3"
               >
                 Reset Filters

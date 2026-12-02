@@ -1082,34 +1082,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   </div>
 
                   {/* Footer Meta */}
-                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={(e) => handleLikeLesson(lesson.id, e)}
-                        className={`flex items-center gap-1 text-xs font-semibold transition-colors cursor-pointer ${
-                          (lesson as any)._userLiked ? 'text-red-500' : 'text-[#64748B] hover:text-red-500'
-                        }`}
-                        title="Like this lesson"
-                      >
-                        <Heart className={`w-3.5 h-3.5 ${(lesson as any)._userLiked ? 'fill-current' : ''}`} />
-                        <span>{lesson.likes}</span>
-                      </button>
-
-                      <button
-                        onClick={(e) => handleBookmark(lesson.id, e)}
-                        className={`text-xs transition-colors cursor-pointer ${
-                          lesson.isBookmarked ? 'text-[#1867FF]' : 'text-[#64748B] hover:text-[#1867FF]'
-                        }`}
-                        title="Bookmark"
-                      >
-                        <Bookmark className={`w-3.5 h-3.5 ${lesson.isBookmarked ? 'fill-current' : ''}`} />
-                      </button>
-
-                      <span className="text-[11px] text-[#94A3B8] font-medium">
-                        {lesson.level}
-                      </span>
-                    </div>
-
+                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-end">
                     <div className="inline-flex items-center gap-1 text-xs font-bold text-[#1867FF] group-hover:translate-x-0.5 transition-transform">
                       <span>Read</span>
                       <ArrowRight className="w-3.5 h-3.5" />

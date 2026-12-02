@@ -288,6 +288,7 @@ export function Sidebar({
     if (name.toLowerCase() !== 'socionix' && activeId === 'learning') {
       setActiveId('recent');
     }
+    setIsProfileMenuOpen(false);
     setIsDropdownOpen(false);
   };
 
@@ -836,115 +837,107 @@ export function Sidebar({
           </div>
         )}
       </div>
-      {/* 4. Premium Profile Footer */}
-      <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
-        <div className="h-[1px] bg-bg-surface-secondary mx-2 my-1" />
+      {/* 4. Premium Profile Footer (Socionix only) */}
+      {selectedWorkspace.toLowerCase() === 'socionix' && (
+        <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
+          <div className="h-[1px] bg-bg-surface-secondary mx-2 my-1" />
 
-        <button 
-          type="button"
-          onClick={() => {
-            if (selectedWorkspace.toLowerCase() !== 'bam') {
-              setIsProfileMenuOpen(!isProfileMenuOpen);
-            }
-          }}
-          className={`flex items-center text-left shrink-0 ${
-            isCollapsed 
-              ? `justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 ${
-                  selectedWorkspace.toLowerCase() === 'bam' ? 'cursor-default' : 'hover:bg-bg-surface-secondary cursor-pointer'
-                } transition-all` 
-              : `w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 ${
-                  selectedWorkspace.toLowerCase() === 'bam' ? 'cursor-default' : 'hover:bg-bg-surface-secondary/60 cursor-pointer'
-                } transition-colors`
-          } outline-none mt-1`}
-        >
-          <div className="relative shrink-0">
-            <div className={`flex items-center justify-center w-9.5 h-9.5 rounded-full bg-gradient-to-tr ${profileDetails[userProfile].avatarColor} text-white font-extrabold text-[14px] shadow-sm select-none`}>
-              {profileDetails[userProfile].initials}
-            </div>
-            <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
-          </div>
-
-          {!isCollapsed && (
-            <>
-              <div className="flex flex-col items-start overflow-hidden whitespace-nowrap">
-                <span className="text-[12.5px] font-bold text-text-primary leading-tight">
-                  {profileDetails[userProfile].name}
-                </span>
-                <span className="text-[9px] font-bold text-text-secondary bg-white border border-border-default px-1.5 py-0.5 rounded mt-0.5 uppercase tracking-wider">
-                  {profileDetails[userProfile].role}
-                </span>
+          <button 
+            type="button"
+            onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+            className={`flex items-center text-left shrink-0 ${
+              isCollapsed 
+                ? 'justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary cursor-pointer transition-all' 
+                : 'w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary/60 cursor-pointer transition-colors'
+            } outline-none mt-1`}
+          >
+            <div className="relative shrink-0">
+              <div className={`flex items-center justify-center w-9.5 h-9.5 rounded-full bg-gradient-to-tr ${profileDetails[userProfile].avatarColor} text-white font-extrabold text-[14px] shadow-sm select-none`}>
+                {profileDetails[userProfile].initials}
               </div>
-              {selectedWorkspace.toLowerCase() !== 'bam' && (
+              <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+            </div>
+
+            {!isCollapsed && (
+              <>
+                <div className="flex flex-col items-start overflow-hidden whitespace-nowrap">
+                  <span className="text-[12.5px] font-bold text-text-primary leading-tight">
+                    {profileDetails[userProfile].name}
+                  </span>
+                  <span className="text-[9px] font-bold text-text-secondary bg-white border border-border-default px-1.5 py-0.5 rounded mt-0.5 uppercase tracking-wider">
+                    {profileDetails[userProfile].role}
+                  </span>
+                </div>
                 <div className="text-text-tertiary ml-auto hover:text-text-secondary transition-colors">
                   <ChevronDown size={14} className={`transition-transform duration-200 ${isProfileMenuOpen ? 'rotate-180 text-primary' : ''}`} />
                 </div>
-              )}
-            </>
-          )}
-        </button>
+              </>
+            )}
+          </button>
 
-        <AnimatePresence>
-          {isProfileMenuOpen && selectedWorkspace.toLowerCase() !== 'bam' && (
-            <motion.div 
-              initial={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-              exit={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
-              transition={{ duration: 0.15, ease: "easeOut" }}
-              className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans ${
-                isCollapsed 
-                  ? 'left-full bottom-2 ml-3.5 w-56' 
-                  : 'bottom-full left-3 right-3 mb-2 w-[calc(100%-24px)]'
-              }`}
-            >
-              {/* Header */}
-              <div className="px-4 pb-2 pt-0.5 border-b border-border-default mb-1.5">
-                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
-                  Switch Profile
-                </span>
-              </div>
+          <AnimatePresence>
+            {isProfileMenuOpen && (
+              <motion.div 
+                initial={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+                exit={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans ${
+                  isCollapsed 
+                    ? 'left-full bottom-2 ml-3.5 w-56' 
+                    : 'bottom-full left-3 right-3 mb-2 w-[calc(100%-24px)]'
+                }`}
+              >
+                {/* Header */}
+                <div className="px-4 pb-2 pt-0.5 border-b border-border-default mb-1.5">
+                  <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
+                    Switch Profile
+                  </span>
+                </div>
 
-              {/* Roles List */}
-              <div className="flex flex-col gap-0.5">
-                {(Object.keys(profileDetails) as Array<keyof typeof profileDetails>).map(roleKey => {
-                  const details = profileDetails[roleKey];
-                  const isSelected = userProfile === roleKey;
-                  return (
-                    <button
-                      key={roleKey}
-                      type="button"
-                      onClick={() => {
-                        setUserProfile(roleKey);
-                        setIsProfileMenuOpen(false);
-                      }}
-                      className={`flex items-center gap-3 px-4 py-2.5 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
-                        isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
-                      }`}
-                    >
-                      {/* Avatar initials */}
-                      <div className={`flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[12px] shrink-0`}>
-                        {details.initials}
-                      </div>
+                {/* Roles List */}
+                <div className="flex flex-col gap-0.5">
+                  {(Object.keys(profileDetails) as Array<keyof typeof profileDetails>).map(roleKey => {
+                    const details = profileDetails[roleKey];
+                    const isSelected = userProfile === roleKey;
+                    return (
+                      <button
+                        key={roleKey}
+                        type="button"
+                        onClick={() => {
+                          setUserProfile(roleKey);
+                          setIsProfileMenuOpen(false);
+                        }}
+                        className={`flex items-center gap-3 px-4 py-2.5 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
+                          isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
+                        }`}
+                      >
+                        {/* Avatar initials */}
+                        <div className={`flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[12px] shrink-0`}>
+                          {details.initials}
+                        </div>
 
-                      <div className="flex flex-col flex-1 min-w-0">
-                        <span className={`text-[12.5px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
-                          {details.role}
-                        </span>
-                        <span className="text-[10.5px] text-text-tertiary truncate leading-normal">
-                          {details.email}
-                        </span>
-                      </div>
+                        <div className="flex flex-col flex-1 min-w-0">
+                          <span className={`text-[12.5px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
+                            {details.role}
+                          </span>
+                          <span className="text-[10.5px] text-text-tertiary truncate leading-normal">
+                            {details.email}
+                          </span>
+                        </div>
 
-                      {isSelected && (
-                        <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+                        {isSelected && (
+                          <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
     </motion.div>
   );
 }

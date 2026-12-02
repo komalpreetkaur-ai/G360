@@ -838,7 +838,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       serviceType: [],
       outlet: []
     });
-    setSelectedAuditMetric(null);
+    setSelectedAuditMetrics([]);
     showToast('Reset all quick filters.');
   };
 
@@ -1322,7 +1322,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   }, [filteredAuditStores, auditStoreSelect]);
 
   const [scoresSearch, setScoresSearch] = useState<string>('');
-  const [selectedAuditMetric, setSelectedAuditMetric] = useState<string | null>(null);
+  const [selectedAuditMetrics, setSelectedAuditMetrics] = useState<string[]>([]);
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
   const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
 
@@ -1370,14 +1370,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     ];
   }, [filteredAuditStores]);
 
-  const activeAuditMetric = useMemo(() => {
-    return auditDashboardCards.find(m => m.key === selectedAuditMetric) || null;
-  }, [auditDashboardCards, selectedAuditMetric]);
+  const activeAuditMetrics = useMemo(() => {
+    return auditDashboardCards.filter(m => selectedAuditMetrics.includes(m.key));
+  }, [auditDashboardCards, selectedAuditMetrics]);
+
+  const toggleAuditMetric = (key: string) => {
+    setSelectedAuditMetrics(prev => (prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]));
+  };
 
   const tableAuditStores = useMemo(() => {
     const base = filteredAuditStores.length > 0 ? filteredAuditStores : [];
     return base.filter(store => {
-      if (activeAuditMetric && !activeAuditMetric.isMissing(store)) return false;
+      if (activeAuditMetrics.length > 0 && !activeAuditMetrics.some(m => m.isMissing(store))) return false;
       if (scoresSearch.trim() !== '') {
         const q = scoresSearch.toLowerCase();
         return (
@@ -1391,7 +1395,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [filteredAuditStores, activeAuditMetric, scoresSearch]);
+  }, [filteredAuditStores, activeAuditMetrics, scoresSearch]);
 
   const handleDownloadScoresCSV = () => {
     const headers = [
@@ -4501,7 +4505,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-5 animate-fade-in">
 
-                {/* Content Dashboard Summary (Product-Matched Insights Card Grid) */}
+                {/* Content Dashboard Summary (Product-Matched Multi-Select Insights Grid) */}
                 <div className="flex flex-col gap-3.5 select-none">
                   {/* Section Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -4510,17 +4514,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200/80">
                         {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'Listing' : 'Listings'}
                       </span>
-                      {activeAuditMetric && (
+                      {activeAuditMetrics.length > 0 && (
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[#1867FF] border border-blue-200/80">
-                          Filtering: {activeAuditMetric.filterLabel}
+                          {activeAuditMetrics.length} Selected
                         </span>
                       )}
                     </div>
 
-                    {activeAuditMetric && (
+                    {activeAuditMetrics.length > 0 && (
                       <button
                         type="button"
-                        onClick={() => setSelectedAuditMetric(null)}
+                        onClick={() => setSelectedAuditMetrics([])}
                         className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
                       >
                         Clear Filter (Show All)
@@ -4532,13 +4536,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
                     {auditDashboardCards.map(card => {
                       const missingCount = filteredAuditStores.filter(card.isMissing).length;
-                      const isSelected = selectedAuditMetric === card.key;
+                      const isSelected = selectedAuditMetrics.includes(card.key);
                       const IconComp = card.icon;
                       return (
                         <button
                           key={card.key}
                           type="button"
-                          onClick={() => setSelectedAuditMetric(prev => (prev === card.key ? null : card.key))}
+                          onClick={() => toggleAuditMetric(card.key)}
                           aria-pressed={isSelected}
                           className={`group relative text-left bg-white rounded-[20px] p-3.5 px-4 border transition-all duration-200 cursor-pointer flex items-center gap-3 ${
                             isSelected
@@ -4618,20 +4622,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       )}
                     </div>
 
-                    <div className="hidden sm:flex items-center gap-2 text-[11.5px] font-semibold text-slate-500">
+                    <div className="hidden sm:flex flex-wrap items-center gap-2 text-[11.5px] font-semibold text-slate-500">
                       <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700 font-bold">
                         {tableAuditStores.length} {tableAuditStores.length === 1 ? 'Outlet' : 'Outlets'}
                       </span>
-                      {activeAuditMetric && (
+                      {activeAuditMetrics.map(m => (
                         <button
+                          key={m.key}
                           type="button"
-                          onClick={() => setSelectedAuditMetric(null)}
+                          onClick={() => toggleAuditMetric(m.key)}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1867FF] font-bold hover:bg-blue-100/80 transition-colors cursor-pointer"
                         >
-                          <span>{activeAuditMetric.filterLabel}</span>
+                          <span>{m.filterLabel}</span>
                           <X size={12} />
                         </button>
-                      )}
+                      ))}
                     </div>
                   </div>
 

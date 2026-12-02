@@ -925,8 +925,8 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-linear-to-br from-blue-50 to-indigo-50/50 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-linear-to-tr from-pink-50/40 to-blue-50/30 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>Socionix Academy</span>
@@ -940,17 +940,17 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
 
             {/* Quick Actions & Academy Progress */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
               {completedCount > 0 && (
-                <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <div className="h-[46px] flex items-center gap-3 px-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 whitespace-nowrap shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
-                  <div className="flex flex-col min-w-[110px]">
+                  <div className="flex flex-col min-w-[105px]">
                     <span className="text-[11px] font-extrabold text-emerald-900 leading-tight">
                       {completedCount} of {lessons.length} Finished
                     </span>
-                    <div className="w-full h-1.5 bg-emerald-200/80 rounded-full overflow-hidden mt-1.5">
+                    <div className="w-full h-1.5 bg-emerald-200/80 rounded-full overflow-hidden mt-1">
                       <div
                         className="h-full bg-emerald-600 rounded-full transition-all duration-300"
                         style={{ width: `${progressPercent}%` }}
@@ -962,7 +962,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
               <button
                 onClick={() => setCurrentScreen('create-lesson')}
-                className="inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
+                className="h-[46px] inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Add Lesson</span>

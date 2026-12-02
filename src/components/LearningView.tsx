@@ -276,6 +276,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All Categories');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
+  const [showCompletionScreen, setShowCompletionScreen] = useState(false);
   const [currentScreen, setCurrentScreen] = useState<'hub' | 'create-lesson'>('hub');
 
   // New Lesson Form State
@@ -370,6 +371,44 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
     if (activeLesson && activeLesson.id === id) {
       setActiveLesson(prev => prev ? { ...prev, isBookmarked: !prev.isBookmarked } : null);
+    }
+  };
+
+  // Completion progress & next-lesson helpers
+  const completedCount = useMemo(() => lessons.filter(l => l.isCompleted).length, [lessons]);
+  const progressPercent = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+
+  const nextRecommendedLesson = useMemo(() => {
+    if (!activeLesson) return null;
+    const incomplete = lessons.filter(l => !l.isCompleted && l.id !== activeLesson.id);
+    if (incomplete.length === 0) return null;
+    return incomplete.find(l => l.platform === activeLesson.platform) || incomplete[0];
+  }, [lessons, activeLesson]);
+
+  const handleCompleteLesson = (id: string) => {
+    setLessons(prev => prev.map(l => (l.id === id ? { ...l, isCompleted: true } : l)));
+    setActiveLesson(prev => (prev && prev.id === id ? { ...prev, isCompleted: true } : prev));
+    setShowCompletionScreen(true);
+    if (setToast) {
+      setToast({
+        message: 'Great job! You have completed this lesson.',
+        type: 'success'
+      });
+    }
+  };
+
+  const handleToggleCompleted = (id: string) => {
+    let nextCompleted = false;
+    setLessons(prev => prev.map(l => {
+      if (l.id === id) {
+        nextCompleted = !l.isCompleted;
+        return { ...l, isCompleted: nextCompleted };
+      }
+      return l;
+    }));
+    setActiveLesson(prev => (prev && prev.id === id ? { ...prev, isCompleted: nextCompleted } : prev));
+    if (!nextCompleted) {
+      setShowCompletionScreen(false);
     }
   };
 
@@ -900,8 +939,27 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               </p>
             </div>
 
-            {/* Quick Actions */}
-            <div className="flex items-center gap-3">
+            {/* Quick Actions & Academy Progress */}
+            <div className="flex flex-wrap items-center gap-3">
+              {completedCount > 0 && (
+                <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
+                  <div className="flex flex-col min-w-[110px]">
+                    <span className="text-[11px] font-extrabold text-emerald-900 leading-tight">
+                      {completedCount} of {lessons.length} Finished
+                    </span>
+                    <div className="w-full h-1.5 bg-emerald-200/80 rounded-full overflow-hidden mt-1.5">
+                      <div
+                        className="h-full bg-emerald-600 rounded-full transition-all duration-300"
+                        style={{ width: `${progressPercent}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <button
                 onClick={() => setCurrentScreen('create-lesson')}
                 className="inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
@@ -1019,8 +1077,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             {filteredLessons.map((lesson) => (
               <div
                 key={lesson.id}
-                onClick={() => setActiveLesson(lesson)}
-                className="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-[22px] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group cursor-pointer"
+                onClick={() => {
+                  setActiveLesson(lesson);
+                  setShowCompletionScreen(false);
+                }}
+                className={`bg-white border rounded-[22px] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group cursor-pointer ${
+                  lesson.isCompleted
+                    ? 'border-emerald-200/90 hover:border-emerald-300'
+                    : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+                }`}
               >
                 {/* Lesson Thumbnail */}
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
@@ -1082,9 +1147,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   </div>
 
                   {/* Footer Meta */}
-                  <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-end">
+                  <div className={`pt-3 border-t border-[#F1F5F9] flex items-center ${lesson.isCompleted ? 'justify-between' : 'justify-end'}`}>
+                    {lesson.isCompleted && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Finished
+                      </span>
+                    )}
                     <div className="inline-flex items-center gap-1 text-xs font-bold text-[#1867FF] group-hover:translate-x-0.5 transition-transform">
-                      <span>Read</span>
+                      <span>{lesson.isCompleted ? 'Review' : 'Read'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -1101,115 +1172,289 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       {activeLesson && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-white rounded-[24px] max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E2E8F0] p-6 md:p-8 space-y-6">
-            {/* Header / Nav */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1867FF] border border-blue-200">
-                  {activeLesson.category}
-                </span>
-                <span className="text-xs text-[#94A3B8] font-medium">•</span>
-                <span className="text-xs text-[#64748B] font-semibold">{activeLesson.readTime}</span>
-                <span className="text-xs text-[#94A3B8] font-medium">•</span>
-                <span className="text-xs text-[#64748B] font-semibold">{activeLesson.level}</span>
-              </div>
-              <button
-                onClick={() => setActiveLesson(null)}
-                className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Cover Image */}
-            <div className="relative h-64 md:h-72 w-full rounded-2xl overflow-hidden bg-slate-100">
-              <img
-                src={activeLesson.image}
-                alt={activeLesson.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <div className="flex items-center gap-2 mb-2">
-                  {activeLesson.platform === 'Instagram' && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1306C] text-white">
-                      Instagram Focused
-                    </span>
-                  )}
-                  {activeLesson.platform === 'Facebook' && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1877F2] text-white">
-                      Facebook Focused
-                    </span>
-                  )}
-                  {activeLesson.platform === 'Both' && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">
-                      Meta Cross-Platform
-                    </span>
-                  )}
+            {showCompletionScreen ? (
+              /* ---------- POST-COMPLETION FLOW SCREEN ---------- */
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
+                        Lesson Finished
+                      </span>
+                      <h3 className="text-lg md:text-xl font-black text-[#0F172A] tracking-tight mt-1">
+                        {activeLesson.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCompletionScreen(false);
+                      setActiveLesson(null);
+                    }}
+                    className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
-                <h2 className="text-xl md:text-2xl font-black text-white tracking-tight leading-tight">
-                  {activeLesson.title}
-                </h2>
-              </div>
-            </div>
 
-            {/* Content Body */}
-            <div className="space-y-6 text-[#0F172A]">
-              {/* Detailed Description */}
-              <div className="space-y-3">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Strategy Breakdown</h4>
-                <p className="text-sm md:text-[15px] leading-relaxed text-[#334155] font-normal whitespace-pre-line">
-                  {activeLesson.description}
-                </p>
-              </div>
-
-              {/* Key Takeaways */}
-              {activeLesson.takeaways && activeLesson.takeaways.length > 0 && (
-                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#1867FF] flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-amber-500" />
-                    Key Takeaways & Formulas
-                  </h4>
-                  <ul className="space-y-2">
-                    {activeLesson.takeaways.map((takeaway, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-[#334155]">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
-                        <span>{takeaway}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Pro Tip Callout */}
-              {activeLesson.proTip && (
-                <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
-                    <p className="text-xs font-bold text-amber-900 uppercase tracking-wider">Expert Pro Tip</p>
-                    <p className="text-xs md:text-[13px] text-amber-800 leading-relaxed">{activeLesson.proTip}</p>
+                {/* Academy Progress Card */}
+                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-[#0F172A] uppercase tracking-wider">Your Learning Progress</span>
+                    <span className="text-emerald-700">
+                      {completedCount} / {lessons.length} Lessons Completed ({progressPercent}%)
+                    </span>
+                  </div>
+                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-linear-to-r from-[#1867FF] to-emerald-500 rounded-full transition-all duration-500"
+                      style={{ width: `${progressPercent}%` }}
+                    />
                   </div>
                 </div>
-              )}
-            </div>
 
-            {/* Reader Footer Actions */}
-            <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-end">
-              <button
-                onClick={() => {
-                  if (setToast) {
-                    setToast({
-                      message: 'Great job! You have completed this lesson.',
-                      type: 'success'
-                    });
-                  }
-                  setActiveLesson(null);
-                }}
-                className="px-5 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Mark as Finished</span>
-              </button>
-            </div>
+                {/* Up Next Recommendation OR Track Completed */}
+                {nextRecommendedLesson ? (
+                  <div className="border border-slate-200/90 rounded-2xl p-4 md:p-5 bg-white shadow-2xs space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1867FF]">
+                        Recommended Next Lesson
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#64748B]">
+                        {nextRecommendedLesson.readTime}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                      <img
+                        src={nextRecommendedLesson.image}
+                        alt={nextRecommendedLesson.title}
+                        className="w-full sm:w-28 h-24 sm:h-20 rounded-xl object-cover bg-slate-100 shrink-0"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = PRESET_IMAGES[0].url;
+                        }}
+                      />
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-100 text-slate-700">
+                          {nextRecommendedLesson.category}
+                        </span>
+                        <h4 className="text-sm md:text-[15px] font-bold text-[#0F172A] leading-snug line-clamp-1">
+                          {nextRecommendedLesson.title}
+                        </h4>
+                        <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">
+                          {nextRecommendedLesson.description}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveLesson(nextRecommendedLesson);
+                          setShowCompletionScreen(false);
+                        }}
+                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0"
+                      >
+                        <span>Start Next</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                      <Award className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-black text-emerald-950">All Academy Lessons Completed!</h4>
+                      <p className="text-xs text-emerald-800 mt-0.5">
+                        You have completed every lesson in the Socionix Learning Hub. Great work!
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Completion Flow Footer */}
+                <div className="pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowCompletionScreen(false)}
+                    className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Review Lesson</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCompletionScreen(false);
+                      setActiveLesson(null);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                  >
+                    Back to Learning Hub
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* ---------- LESSON ARTICLE VIEW ---------- */
+              <>
+                {/* Header / Nav */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1867FF] border border-blue-200">
+                      {activeLesson.category}
+                    </span>
+                    <span className="text-xs text-[#94A3B8] font-medium">•</span>
+                    <span className="text-xs text-[#64748B] font-semibold">{activeLesson.readTime}</span>
+                    {activeLesson.isCompleted && (
+                      <>
+                        <span className="text-xs text-[#94A3B8] font-medium">•</span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Finished
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCompletionScreen(false);
+                      setActiveLesson(null);
+                    }}
+                    className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Cover Image */}
+                <div className="relative h-64 md:h-72 w-full rounded-2xl overflow-hidden bg-slate-100">
+                  <img
+                    src={activeLesson.image}
+                    alt={activeLesson.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <div className="flex items-center gap-2 mb-2">
+                      {activeLesson.platform === 'Instagram' && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1306C] text-white">
+                          Instagram Focused
+                        </span>
+                      )}
+                      {activeLesson.platform === 'Facebook' && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1877F2] text-white">
+                          Facebook Focused
+                        </span>
+                      )}
+                      {activeLesson.platform === 'Both' && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">
+                          Meta Cross-Platform
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="text-xl md:text-2xl font-black text-white tracking-tight leading-tight">
+                      {activeLesson.title}
+                    </h2>
+                  </div>
+                </div>
+
+                {/* Content Body */}
+                <div className="space-y-6 text-[#0F172A]">
+                  {/* Detailed Description */}
+                  <div className="space-y-3">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Strategy Breakdown</h4>
+                    <p className="text-sm md:text-[15px] leading-relaxed text-[#334155] font-normal whitespace-pre-line">
+                      {activeLesson.description}
+                    </p>
+                  </div>
+
+                  {/* Key Takeaways */}
+                  {activeLesson.takeaways && activeLesson.takeaways.length > 0 && (
+                    <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#1867FF] flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-amber-500" />
+                        Key Takeaways & Formulas
+                      </h4>
+                      <ul className="space-y-2">
+                        {activeLesson.takeaways.map((takeaway, i) => (
+                          <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-[#334155]">
+                            <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                            <span>{takeaway}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Pro Tip Callout */}
+                  {activeLesson.proTip && (
+                    <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
+                      <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="space-y-0.5">
+                        <p className="text-xs font-bold text-amber-900 uppercase tracking-wider">Expert Pro Tip</p>
+                        <p className="text-xs md:text-[13px] text-amber-800 leading-relaxed">{activeLesson.proTip}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Reader Footer Actions */}
+                <div className="pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
+                  {activeLesson.isCompleted ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleCompleted(activeLesson.id)}
+                        className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        Mark as Unfinished
+                      </button>
+                      <div className="flex items-center gap-2.5 ml-auto">
+                        {nextRecommendedLesson && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveLesson(nextRecommendedLesson);
+                              setShowCompletionScreen(false);
+                            }}
+                            className="px-4 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+                          >
+                            <span>Next Lesson</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowCompletionScreen(false);
+                            setActiveLesson(null);
+                          }}
+                          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>Completed</span>
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleCompleteLesson(activeLesson.id)}
+                      className="ml-auto px-5 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Mark as Finished</span>
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

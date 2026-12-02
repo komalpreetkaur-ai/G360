@@ -1096,12 +1096,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
             <div className="pt-2">
               <button
-                onClick={handleResetFilters}
-                className="px-4 py-2 text-xs font-bold text-[#1867FF] bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer mr-3"
-              >
-                Reset Filters
-              </button>
-              <button
                 onClick={() => setCurrentScreen('create-lesson')}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#1867FF] hover:bg-[#0E57E8] rounded-lg transition-colors cursor-pointer"
               >

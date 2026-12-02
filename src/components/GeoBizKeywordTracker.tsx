@@ -2786,9 +2786,6 @@ export function GeoBizKeywordTracker() {
                       <span className="text-[11.5px] text-slate-500 font-semibold">
                         ({activeListing.brand})
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Selected Outlet
-                      </span>
                     </div>
                     <span className="text-[12px] text-slate-500 truncate mt-0.5">
                       {activeListing.outletName} • {activeListing.area}, {activeListing.city}

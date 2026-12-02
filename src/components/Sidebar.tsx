@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type ComponentType } from 'react';
 import { 
   Clock, 
   CalendarCheck, 
@@ -32,35 +32,35 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 
 // Custom icons matching the platform logos in the user's shared image
-const GlocalHomeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0 text-text-primary">
+const GlocalHomeIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className={`${className} text-text-primary`}>
     <circle cx="12" cy="10" r="5" stroke="currentColor" />
     <path d="M6 14c0 3 2.7 5 6 5s6-2 6-5" stroke="#FF5A1F" strokeLinecap="round" />
   </svg>
 );
 
-const BamIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0 text-text-primary">
+const BamIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={`${className} text-text-primary`}>
     <path d="M6 3h6.5c2.2 0 3.8 1.2 3.8 3.2 0 1.5-.8 2.5-2 2.8 1.4.3 2.2 1.3 2.2 3 0 2.2-1.6 3.5-4 3.5H6V3zm3.5 3v3.5h2.5c.8 0 1.2-.4 1.2-1.8 0-1.2-.4-1.7-1.2-1.7H9.5zm0 6.5v3.5h3c.8 0 1.2-.4 1.2-1.8 0-1.2-.4-1.7-1.2-1.7h-3z" />
   </svg>
 );
 
-const Mint360Icon = () => (
-  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+const Mint360Icon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className={className}>
     <path d="M12 3L5 10l7 7 7-7-7-7z" stroke="#F59E0B" />
     <path d="M12 7l4 4-4 4-4-4 4-4z" fill="#F59E0B" />
   </svg>
 );
 
-const ContentXIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" className="w-5 h-5 shrink-0 text-text-primary">
+const ContentXIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" className={`${className} text-text-primary`}>
     <rect x="7" y="7" width="12" height="12" rx="2" stroke="currentColor" />
     <path d="M3 14l3.5-3.5L10 14" stroke="#FF5A1F" strokeWidth="2.5" strokeLinecap="round" />
   </svg>
 );
 
-const SocionixIcon = () => (
-  <svg viewBox="0 0 100 100" fill="#FF5A1F" className="w-5 h-5 shrink-0">
+const SocionixIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 100 100" fill="#FF5A1F" className={className}>
     <circle cx="50" cy="15" r="7"/>
     <circle cx="75" cy="25" r="6"/>
     <circle cx="85" cy="50" r="7"/>
@@ -79,22 +79,22 @@ const SocionixIcon = () => (
   </svg>
 );
 
-const GeoBizIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+const GeoBizIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className={className}>
     <circle cx="12" cy="9" r="4" stroke="#FF5A1F" />
     <path d="M12 13c-3.3 0-6 2.7-6 6h12c0-3.3-2.7-6-6-6z" stroke="currentColor" />
   </svg>
 );
 
-const TrendVizorIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="w-5 h-5 shrink-0 text-text-primary">
+const TrendVizorIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className={`${className} text-text-primary`}>
     <path d="M6 18V8h6" stroke="currentColor" strokeLinecap="round" />
     <path d="M11 13l6-6m0 0h-4m4 0v4" stroke="#FF5A1F" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const CampnexIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5" className="w-5 h-5 shrink-0">
+const CampnexIcon = ({ className = 'w-5 h-5 shrink-0' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5" className={className}>
     <path d="M5 5l14 14 M19 5L5 19 M12 5v14 M5 12h14" strokeLinecap="round" />
   </svg>
 );
@@ -172,6 +172,41 @@ const Mint360Logo = ({ collapsed }: { collapsed?: boolean }) => (
     </div>
   </div>
 );
+
+const platformWordmarks: Record<string, { first: string; accent: string; spaced?: boolean; Icon: ComponentType<{ className?: string }> }> = {
+  'glocal home': { first: 'GLOCAL', accent: 'HOME', spaced: true, Icon: GlocalHomeIcon },
+  'contentx': { first: 'CONTENT', accent: 'X', Icon: ContentXIcon },
+  'geobiz': { first: 'GEO', accent: 'BIZ', Icon: GeoBizIcon },
+  'trendvizor': { first: 'TREND', accent: 'VIZOR', Icon: TrendVizorIcon },
+  'campnex': { first: 'CAMP', accent: 'NEX', Icon: CampnexIcon }
+};
+
+const PlatformBrandLogo = ({ workspace, collapsed }: { workspace: string; collapsed?: boolean }) => {
+  const key = workspace.toLowerCase();
+  if (key === 'bam') return <BamLogo collapsed={collapsed} />;
+  if (key === 'mint360' || key === 'mint-360') return <Mint360Logo collapsed={collapsed} />;
+  if (key === 'socionix') return <SocionixLogo collapsed={collapsed} scale={1.05} />;
+
+  const entry = platformWordmarks[key];
+  if (!entry) return <SocionixLogo collapsed={collapsed} scale={1.05} />;
+
+  const { first, accent, spaced, Icon } = entry;
+  return (
+    <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
+      <div className="flex items-center gap-2 select-none">
+        <div className="flex items-center justify-center w-8 h-8 shrink-0">
+          <Icon className="w-7 h-7 shrink-0" />
+        </div>
+        {!collapsed && (
+          <span className="text-[20px] font-black tracking-tight leading-none">
+            <span className="text-slate-900">{first}</span>
+            <span className={`text-[#FF5A1F] ${spaced ? 'ml-1.5' : 'ml-0.5'}`}>{accent}</span>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const bamMenuItems = [
   { id: 'repository', label: 'Repository', icon: Database },
@@ -308,15 +343,9 @@ export function Sidebar({
         {isCollapsed ? <ChevronRight size={14} strokeWidth={2.5} /> : <ChevronLeft size={14} strokeWidth={2.5} />}
       </button>
 
-      {/* 1. Static Logo Header */}
+      {/* 1. Dynamic Platform Logo Header */}
       <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
-        {selectedWorkspace.toLowerCase() === 'bam' ? (
-          <BamLogo collapsed={isCollapsed} />
-        ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
-          <Mint360Logo collapsed={isCollapsed} />
-        ) : (
-          <SocionixLogo collapsed={isCollapsed} scale={1.05} />
-        )}
+        <PlatformBrandLogo workspace={selectedWorkspace} collapsed={isCollapsed} />
       </div>
 
       {/* 2. Switch platform dropdown */}

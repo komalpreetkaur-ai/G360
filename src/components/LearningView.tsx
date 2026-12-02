@@ -1004,6 +1004,27 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
         {/* Filter Controls Bar (Canonical Socionix Design) */}
         <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+            {/* Search Input (First) */}
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search strategies, reels, levels..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
             <SocionixSingleFilter
               label="Platform"
               value={selectedPlatform}
@@ -1048,27 +1069,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               ]}
               className="flex-1 min-w-[150px] lg:max-w-[190px]"
             />
-
-            {/* Search Input */}
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search strategies, reels, levels..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
 
             <span className="hidden xl:inline-flex items-center px-3 h-[40px] rounded-xl bg-slate-50 border border-slate-200/80 text-[12px] font-bold text-slate-600 whitespace-nowrap shrink-0">
               {filteredLessons.length === lessons.length

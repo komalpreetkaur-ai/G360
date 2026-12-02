@@ -834,6 +834,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       serviceType: [],
       outlet: []
     });
+    setSelectedAuditMetric(null);
     showToast('Reset all quick filters.');
   };
 
@@ -1317,12 +1318,67 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   }, [filteredAuditStores, auditStoreSelect]);
 
   const [scoresSearch, setScoresSearch] = useState<string>('');
+  const [selectedAuditMetric, setSelectedAuditMetric] = useState<string | null>(null);
   const [crawlerSearch, setCrawlerSearch] = useState<string>('');
   const [hideMatchedRecords, setHideMatchedRecords] = useState<boolean>(false);
+
+  type AuditStoreRow = (typeof auditStoresList)[number];
+  interface AuditMetricCardDef {
+    key: string;
+    label: string;
+    filterLabel: string;
+    singleIssueText: string;
+    issueText: string;
+    okText: string;
+    avgLabel?: string;
+    isMissing: (store: AuditStoreRow) => boolean;
+  }
+
+  const auditDashboardGroups = useMemo(() => {
+    const count = filteredAuditStores.length;
+    const avgResp = count > 0
+      ? Math.round(filteredAuditStores.reduce((sum, s) => sum + (parseFloat(s.resp) || 0), 0) / count)
+      : 0;
+    const avgRev7 = count > 0
+      ? (filteredAuditStores.reduce((sum, s) => sum + (Number(s.rev7) || 0), 0) / count).toFixed(1)
+      : '0';
+    const avgRev15 = count > 0
+      ? (filteredAuditStores.reduce((sum, s) => sum + (Number(s.rev15) || 0), 0) / count).toFixed(1)
+      : '0';
+
+    const profileAndMedia: AuditMetricCardDef[] = [
+      { key: 'verified', label: 'Verified', filterLabel: 'Unverified', singleIssueText: 'Listing Unverified', issueText: 'Listings Unverified', okText: 'All Verified', isMissing: s => s.verified === 'No' },
+      { key: 'nameCheck', label: 'Name', filterLabel: 'Name Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.nameCheck === 'No' },
+      { key: 'categoryCheck', label: 'Category', filterLabel: 'Category Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.categoryCheck === 'No' },
+      { key: 'addressCheck', label: 'Address', filterLabel: 'Address Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.addressCheck === 'No' },
+      { key: 'hours', label: 'Hours', filterLabel: 'Hours Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.hours === 'No' },
+      { key: 'phone', label: 'Phone', filterLabel: 'Phone Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.phone === 'No' },
+      { key: 'website', label: 'Website', filterLabel: 'Website Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.website === 'No' },
+      { key: 'logo', label: 'Logo', filterLabel: 'Logo Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.logo === 'No' },
+      { key: 'cover', label: 'Cover Photo', filterLabel: 'Cover Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.cover === 'No' },
+      { key: 'customerImages', label: 'Cust. Images', filterLabel: 'Cust. Images Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.customerImages === 'No' }
+    ];
+
+    const contentAndEngagement: AuditMetricCardDef[] = [
+      { key: 'description', label: 'Description', filterLabel: 'Description Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.description === 'No' },
+      { key: 'post', label: 'Post', filterLabel: 'Post Missing', singleIssueText: 'Listing Missing', issueText: 'Listings Missing', okText: 'No Listing Missing', isMissing: s => s.post === 'No' },
+      { key: 'resp', label: 'Resp. %', filterLabel: '0% Review Response', avgLabel: `${avgResp}% Avg.`, singleIssueText: 'Listing at 0%', issueText: 'Listings at 0%', okText: 'All Responding', isMissing: s => s.resp === '0.00%' },
+      { key: 'rev7', label: 'Rev 7d', filterLabel: 'No Reviews (7d)', avgLabel: `${avgRev7} Avg.`, singleIssueText: 'Listing No Rev', issueText: 'Listings No Rev', okText: 'All Active (7d)', isMissing: s => s.rev7 === '0' },
+      { key: 'rev15', label: 'Rev 15d', filterLabel: 'No Reviews (15d)', avgLabel: `${avgRev15} Avg.`, singleIssueText: 'Listing No Rev', issueText: 'Listings No Rev', okText: 'All Active (15d)', isMissing: s => s.rev15 === '0' }
+    ];
+
+    return { profileAndMedia, contentAndEngagement };
+  }, [filteredAuditStores]);
+
+  const activeAuditMetric = useMemo(() => {
+    const all = [...auditDashboardGroups.profileAndMedia, ...auditDashboardGroups.contentAndEngagement];
+    return all.find(m => m.key === selectedAuditMetric) || null;
+  }, [auditDashboardGroups, selectedAuditMetric]);
 
   const tableAuditStores = useMemo(() => {
     const base = filteredAuditStores.length > 0 ? filteredAuditStores : [];
     return base.filter(store => {
+      if (activeAuditMetric && !activeAuditMetric.isMissing(store)) return false;
       if (scoresSearch.trim() !== '') {
         const q = scoresSearch.toLowerCase();
         return (
@@ -1336,7 +1392,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [filteredAuditStores, scoresSearch]);
+  }, [filteredAuditStores, activeAuditMetric, scoresSearch]);
 
   const handleDownloadScoresCSV = () => {
     const headers = [
@@ -4442,190 +4498,84 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {auditSubTab === 'SCORES' && (
               <div className="flex flex-col gap-5 animate-fade-in">
 
-                {/* Content Dashboard Summary */}
-                <div className="flex flex-col gap-5 select-none">
+                {/* Content Dashboard Summary (Synced dynamically with table below) */}
+                <div className="flex flex-col gap-4 select-none">
                   {/* Header */}
-                  <div className="flex items-baseline gap-2">
-                    <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Content Dashboard</h2>
-                    <span className="text-[14px] font-bold text-slate-500">for 95 listings</span>
-                  </div>
-
-                  {/* Group 1: General Info & Media (Light Blue Tint Panel) */}
-                  <div className="bg-[#F3F7FC] border border-[#E2EBF5] rounded-[26px] p-5 shadow-2xs flex flex-col gap-4">
-                    {/* Row 1 Grid: 6 Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                      {/* Phone Number */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Phone Number</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">33</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Add. Categories */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Add. Categories</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">75</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Website Link */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Website Link</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">32</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Appointment Link */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Appointment Link</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">69</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Attributes */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Attributes</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">64</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Opening Date */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Opening Date</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-2">
+                      <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Content Dashboard</h2>
+                      <span className="text-[14px] font-bold text-slate-500">
+                        for {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'listing' : 'listings'}
+                      </span>
                     </div>
 
-                    {/* Row 2 Grid: 6 Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                      {/* Opening Hours */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Opening Hours</span>
-                        <div className="my-2.5">
-                          <div className="w-7 h-7 rounded-full bg-[#2EBD6B] text-white flex items-center justify-center shadow-xs">
-                            <Check size={16} strokeWidth={3.5} />
-                          </div>
-                        </div>
-                        <span className="text-[11.5px] font-extrabold text-[#2EBD6B]">No Listing Missing</span>
-                      </div>
-
-                      {/* Photos */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Photos</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">102 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">2</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Cover Photo */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Cover Photo</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">2</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Videos */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Videos</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">3 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">52</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Business Logo */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Business Logo</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">46</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Social Links */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Social Links</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">50</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-                    </div>
+                    {activeAuditMetric && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedAuditMetric(null)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1867FF] text-[11.5px] font-bold hover:bg-blue-100/80 transition-colors cursor-pointer"
+                      >
+                        <span>Filter: {activeAuditMetric.filterLabel}</span>
+                        <X size={12} />
+                      </button>
+                    )}
                   </div>
 
-                  {/* Group 2: Services, Products, Posts & Q&A (Light Mint Green Tint Panel) */}
-                  <div className="bg-[#F0FAF4] border border-[#D6F2DE] rounded-[26px] p-5 shadow-2xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                      {/* Services */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Services</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">2 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">81</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Products */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Products</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">85</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Description */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Description</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">29 Avg. Words</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">32</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Q&A */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Q&A</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">0 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">94</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Posts */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[13px] font-bold text-slate-900">Posts</span>
-                          <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">9 Avg.</span>
-                        </div>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">54</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Group 3: Protection & Auto-Reply Cards (Light Blue Tint Panel matching Group 1) */}
-                  <div className="bg-[#F3F7FC] border border-[#E2EBF5] rounded-[26px] p-5 shadow-2xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                      {/* Auto Reply */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Auto Reply</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
-                      </div>
-
-                      {/* Profile Protection */}
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-4 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
-                        <span className="text-[13px] font-bold text-slate-900">Profile Protection</span>
-                        <span className="text-[32px] font-black text-slate-900 leading-none my-2">95</span>
-                        <span className="text-[11.5px] font-extrabold text-[#E55353]">Listings Missing</span>
+                  {/* Audit Metric Card Groups */}
+                  {[
+                    { key: 'profile', cards: auditDashboardGroups.profileAndMedia, panelClass: 'bg-[#F3F7FC] border-[#E2EBF5]' },
+                    { key: 'content', cards: auditDashboardGroups.contentAndEngagement, panelClass: 'bg-[#F0FAF4] border-[#D6F2DE]' }
+                  ].map(group => (
+                    <div key={group.key} className={`border rounded-[26px] p-5 shadow-2xs ${group.panelClass}`}>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+                        {group.cards.map(card => {
+                          const missingCount = filteredAuditStores.filter(card.isMissing).length;
+                          const isSelected = selectedAuditMetric === card.key;
+                          return (
+                            <button
+                              key={card.key}
+                              type="button"
+                              onClick={() => setSelectedAuditMetric(prev => (prev === card.key ? null : card.key))}
+                              aria-pressed={isSelected}
+                              className={`text-left bg-white rounded-[20px] p-4 flex flex-col justify-between transition-all cursor-pointer border ${
+                                isSelected
+                                  ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md bg-blue-50/30'
+                                  : 'border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-md'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-1 w-full">
+                                <span className="text-[13px] font-bold text-slate-900">{card.label}</span>
+                                {card.avgLabel && (
+                                  <span className="bg-[#EAF0F6] text-[#64748B] text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                                    {card.avgLabel}
+                                  </span>
+                                )}
+                              </div>
+                              {missingCount > 0 ? (
+                                <>
+                                  <span className="text-[32px] font-black text-slate-900 leading-none my-2 tabular-nums">
+                                    {missingCount}
+                                  </span>
+                                  <span className="text-[11.5px] font-extrabold text-[#E55353]">
+                                    {missingCount === 1 ? card.singleIssueText : card.issueText}
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="my-2.5">
+                                    <div className="w-7 h-7 rounded-full bg-[#2EBD6B] text-white flex items-center justify-center shadow-xs">
+                                      <Check size={16} strokeWidth={3.5} />
+                                    </div>
+                                  </div>
+                                  <span className="text-[11.5px] font-extrabold text-[#2EBD6B]">{card.okText}</span>
+                                </>
+                              )}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
 
                 {/* Unified Scores Table Card */}
@@ -4657,6 +4607,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700 font-bold">
                         {tableAuditStores.length} {tableAuditStores.length === 1 ? 'Outlet' : 'Outlets'}
                       </span>
+                      {activeAuditMetric && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedAuditMetric(null)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1867FF] font-bold hover:bg-blue-100/80 transition-colors cursor-pointer"
+                        >
+                          <span>{activeAuditMetric.filterLabel}</span>
+                          <X size={12} />
+                        </button>
+                      )}
                     </div>
                   </div>
 

@@ -591,10 +591,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           {/* Screen Title Banner */}
           <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
             <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
-                <GraduationCap className="w-3.5 h-3.5" />
-                <span>Create Education Content</span>
-              </div>
               <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
                 Add New Learning Lesson
               </h1>

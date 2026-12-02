@@ -83,6 +83,7 @@ interface StoreRecord {
   id: string;
   business: string;
   storeCode: string;
+  phoneNumber: string;
   verified: boolean;
   search: number;
   websiteClicks: number;
@@ -147,16 +148,16 @@ const initialFolders: FolderCategory[] = [
 ];
 
 const mockStores: StoreRecord[] = [
-  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, directions: 61, brand: 'triumph', zone: 'EAST', region: 'MANIPUR', city: 'IMPHAL' },
-  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, directions: 150, brand: 'ktm', zone: 'NORTH', region: 'WEST BENGAL', city: 'BANGAON' },
-  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, directions: 23, brand: 'triumph', zone: 'EAST', region: 'ASSAM', city: 'NAGAON' },
-  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, directions: 1069, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'GURUGRAM' },
-  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, directions: 336, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SANGAMNER' },
-  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, directions: 82, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'PUNE' },
-  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, directions: 48, brand: 'triumph', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
-  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, directions: 149, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SATANA' },
-  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, directions: 1239, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'DELHI' },
-  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, directions: 1070, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
+  { id: 'st-1', business: 'Triumph Imphal', storeCode: '14390', phoneNumber: '092333 93927', verified: true, search: 348, websiteClicks: 0, reviews: 12, ratings: 5.0, call: 16, directions: 61, brand: 'triumph', zone: 'EAST', region: 'MANIPUR', city: 'IMPHAL' },
+  { id: 'st-2', business: 'KTM BANGAON', storeCode: 'A12406', phoneNumber: '090642 18120', verified: true, search: 1856, websiteClicks: 0, reviews: 11, ratings: 5.0, call: 102, directions: 150, brand: 'ktm', zone: 'NORTH', region: 'WEST BENGAL', city: 'BANGAON' },
+  { id: 'st-3', business: 'Triumph Nagaon', storeCode: '14248', phoneNumber: '070025 22815', verified: true, search: 66, websiteClicks: 0, reviews: 0, ratings: 0.0, call: 6, directions: 23, brand: 'triumph', zone: 'EAST', region: 'ASSAM', city: 'NAGAON' },
+  { id: 'st-4', business: 'JSB Bajaj, Sector 14, Gurugram', storeCode: '13565', phoneNumber: '091671 60828', verified: true, search: 20401, websiteClicks: 22, reviews: 491, ratings: 4.7, call: 969, directions: 1069, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'GURUGRAM' },
+  { id: 'st-5', business: 'Malpani Bajaj, Suyog Colony, Sangamner', storeCode: '13334', phoneNumber: '091670 99387', verified: true, search: 2970, websiteClicks: 30, reviews: 466, ratings: 4.1, call: 572, directions: 336, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SANGAMNER' },
+  { id: 'st-6', business: 'Sai Service Bajaj, Wakdewadi, Pune', storeCode: 'A10347', phoneNumber: '098220 12345', verified: true, search: 137, websiteClicks: 0, reviews: 1, ratings: 1.0, call: 4, directions: 82, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'PUNE' },
+  { id: 'st-7', business: 'Triumph Devanahalli', storeCode: 'S14192', phoneNumber: '080412 39876', verified: true, search: 47, websiteClicks: 1, reviews: 0, ratings: 0.0, call: 3, directions: 48, brand: 'triumph', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
+  { id: 'st-8', business: 'Siddhi Bajaj, Deep Nagar, Satana', storeCode: '13056', phoneNumber: '094222 56789', verified: true, search: 2225, websiteClicks: 5, reviews: 86, ratings: 3.7, call: 365, directions: 149, brand: 'bajaj mc', zone: 'WEST', region: 'MAHARASHTRA', city: 'SATANA' },
+  { id: 'st-9', business: 'JSB Bajaj, Tilak Nagar, Delhi', storeCode: 'B13586', phoneNumber: '098112 45670', verified: true, search: 13179, websiteClicks: 59, reviews: 211, ratings: 4.7, call: 395, directions: 1239, brand: 'bajaj mc', zone: 'NORTH', region: 'DELHI NCR', city: 'DELHI' },
+  { id: 'st-10', business: 'Chetak Experience Center, Indiranagar', storeCode: 'CH8801', phoneNumber: '080252 11223', verified: true, search: 18450, websiteClicks: 112, reviews: 340, ratings: 4.8, call: 412, directions: 1070, brand: 'chetak', zone: 'SOUTH', region: 'KARNATAKA', city: 'BANGALORE' },
 ];
 
 const mockStatusRecords: StatusRecord[] = [
@@ -649,6 +650,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     ratings: false,
     business: true,
     storeCode: true,
+    phoneNumber: true,
     verificationStatus: true
   });
   const [tempVisibleColumns, setTempVisibleColumns] = useState(visibleColumns);
@@ -1657,7 +1659,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       
       if (tableSearch.trim() !== '') {
         const q = tableSearch.toLowerCase();
-        return store.business.toLowerCase().includes(q) || store.storeCode.toLowerCase().includes(q);
+        return (
+          store.business.toLowerCase().includes(q) ||
+          store.storeCode.toLowerCase().includes(q) ||
+          store.phoneNumber.toLowerCase().includes(q)
+        );
       }
       return true;
     });
@@ -5264,6 +5270,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <span className="flex items-center gap-1">Store code <ArrowUpDown size={12} /></span>
                         </th>
                       )}
+                      {visibleColumns.phoneNumber && (
+                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors whitespace-nowrap" onClick={() => handleSort('phoneNumber')}>
+                          <span className="flex items-center gap-1">Phone Number <ArrowUpDown size={12} /></span>
+                        </th>
+                      )}
                       {visibleColumns.verificationStatus && (
                         <th className="py-3 px-4">Verification Status</th>
                       )}
@@ -5317,6 +5328,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           )}
                           {visibleColumns.storeCode && (
                             <td className="py-3.5 px-4 font-bold text-text-secondary">{store.storeCode}</td>
+                          )}
+                          {visibleColumns.phoneNumber && (
+                            <td className="py-3.5 px-4 font-semibold text-text-secondary whitespace-nowrap tabular-nums">{store.phoneNumber}</td>
                           )}
                           {visibleColumns.verificationStatus && (
                             <td className="py-3.5 px-4">
@@ -5687,6 +5701,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       ratings: 'Ratings',
                       business: 'Business Name',
                       storeCode: 'Store code',
+                      phoneNumber: 'Phone Number',
                       verificationStatus: 'Verification Status'
                     };
 
@@ -5735,6 +5750,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       ratings: 'Ratings',
                       business: 'Business Name',
                       storeCode: 'Store code',
+                      phoneNumber: 'Phone Number',
                       verificationStatus: 'Verification Status'
                     };
 

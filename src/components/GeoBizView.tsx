@@ -4533,8 +4533,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </div>
                   </div>
 
-                  {/* Unified 5-Col Metric Card Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+                  {/* Unified 5-Col Parallel Metric Card Grid matching GeoBiz Insights */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
                     {auditDashboardCards.map(card => {
                       const missingCount = filteredAuditStores.filter(card.isMissing).length;
                       const isSelected = selectedAuditMetric === card.key;
@@ -4545,52 +4545,51 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           type="button"
                           onClick={() => setSelectedAuditMetric(prev => (prev === card.key ? null : card.key))}
                           aria-pressed={isSelected}
-                          className={`group text-left bg-white rounded-[20px] p-4 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 ${
+                          className={`group relative text-left bg-white rounded-[20px] p-3.5 px-4 border transition-all duration-200 cursor-pointer flex items-center gap-3 ${
                             isSelected
                               ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md -translate-y-0.5 bg-blue-50/20'
                               : 'border-slate-200/90 shadow-2xs hover:border-slate-300 hover:shadow-xs'
                           }`}
                         >
-                          {/* Top Row: Icon Badge + Avg/Selection Indicator */}
-                          <div className="flex items-center justify-between gap-2 w-full">
-                            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}>
-                              <IconComp size={16} strokeWidth={2.4} />
-                            </div>
-                            <div className="flex items-center gap-1.5">
-                              {card.avgLabel && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200/70">
-                                  {card.avgLabel}
-                                </span>
-                              )}
-                              {isSelected ? (
-                                <span className="w-5 h-5 rounded-full bg-[#1867FF] text-white flex items-center justify-center shadow-xs shrink-0">
-                                  <Check size={11} strokeWidth={3} />
-                                </span>
-                              ) : (
-                                <span className="w-5 h-5 rounded-full border-2 border-slate-200 group-hover:border-slate-300 transition-colors shrink-0" />
-                              )}
-                            </div>
+                          {/* Icon Badge */}
+                          <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}>
+                            <IconComp size={17} strokeWidth={2.4} />
                           </div>
 
-                          {/* Label & Value Row */}
-                          <div>
-                            <span className="block text-[10.5px] font-black text-slate-400 uppercase tracking-widest leading-tight">
-                              {card.label}
-                            </span>
-                            <div className="flex items-baseline justify-between gap-2 mt-1.5">
-                              <span className={`text-[22px] font-black tracking-tight tabular-nums leading-none ${
+                          {/* Parallel Label + Value Stack */}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider leading-tight whitespace-nowrap">
+                                {card.label}
+                              </span>
+                              {isSelected ? (
+                                <span className="w-4 h-4 rounded-full bg-[#1867FF] text-white flex items-center justify-center shadow-xs shrink-0">
+                                  <Check size={9.5} strokeWidth={3} />
+                                </span>
+                              ) : (
+                                <span className="w-4 h-4 rounded-full border-2 border-slate-200 group-hover:border-slate-300 transition-colors shrink-0" />
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                              <span className={`text-[20px] font-black tracking-tight tabular-nums leading-none ${
                                 missingCount > 0 ? 'text-slate-800' : 'text-emerald-600'
                               }`}>
                                 {missingCount}
                               </span>
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold border shrink-0 ${
+                              <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-bold border leading-none whitespace-nowrap ${
                                 missingCount > 0
                                   ? 'bg-rose-50 text-rose-600 border-rose-200/70'
                                   : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
                               }`}>
-                                {missingCount === 0 && <Check size={10} strokeWidth={3} />}
+                                {missingCount === 0 && <Check size={9} strokeWidth={3} />}
                                 {missingCount > 0 ? card.issueBadge : card.okBadge}
                               </span>
+                              {card.avgLabel && (
+                                <span className="text-[10px] font-semibold text-slate-400 whitespace-nowrap">
+                                  {card.avgLabel.replace('.', '.').toLowerCase()}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </button>

@@ -1070,12 +1070,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               className="flex-1 min-w-[150px] lg:max-w-[190px]"
             />
 
-            <span className="hidden xl:inline-flex items-center px-3 h-[40px] rounded-xl bg-slate-50 border border-slate-200/80 text-[12px] font-bold text-slate-600 whitespace-nowrap shrink-0">
-              {filteredLessons.length === lessons.length
-                ? `${lessons.length} Lessons`
-                : `${filteredLessons.length} of ${lessons.length} Lessons`}
-            </span>
-
             {(selectedPlatform !== 'All' || selectedCategory !== 'All Categories' || selectedLevel !== 'All' || searchQuery !== '') && (
               <button
                 type="button"

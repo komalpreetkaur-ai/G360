@@ -907,10 +907,10 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <th className="px-2.5 py-2.5">Zone</th>
                           <th className="px-2.5 py-2.5">Region</th>
                           <th className="px-2.5 py-2.5">City</th>
-                          <th className="px-2.5 py-2.5">Status</th>
-                          <th className="px-2.5 py-2.5 text-right">Platform</th>
-                          <th className="px-2.5 py-2.5">Reach</th>
                           <th className="px-2.5 py-2.5">ER</th>
+                          <th className="px-2.5 py-2.5">Reach</th>
+                          <th className="px-2.5 py-2.5 text-center">Platform</th>
+                          <th className="px-2.5 py-2.5">Status</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white">
@@ -947,14 +947,14 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.zone}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.region}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary font-medium">{outlet.city}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.engagementRate}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.reach}</td>
+                              <td className="px-2.5 py-2.5 text-center">
+                                <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
+                              </td>
                               <td className="px-2.5 py-2.5">
                                 {getStatusBadge(outlet.status)}
                               </td>
-                              <td className="px-2.5 py-2.5 text-right">
-                                <div className="inline-block align-middle">{getPlatformIcon(outlet.platform)}</div>
-                              </td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.reach}</td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-medium">{metrics.engagementRate}</td>
                             </tr>
                           );
                         })}

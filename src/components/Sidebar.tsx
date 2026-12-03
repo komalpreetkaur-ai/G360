@@ -26,7 +26,8 @@ import {
   FolderOpen,
   ChevronUp,
   Search,
-  GraduationCap
+  GraduationCap,
+  BarChart2
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -235,8 +236,8 @@ export function Sidebar({
   userProfile,
   setUserProfile
 }: { 
-  activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs' | 'learning'; 
-  setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'approvals' | 'activity-logs' | 'learning') => void; 
+  activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning'; 
+  setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning') => void; 
   selectedWorkspace: string;
   setSelectedWorkspace: (workspace: string) => void;
   activeBamTab: 'repository' | 'creative-approval' | 'translation' | 'image-editor';
@@ -282,6 +283,7 @@ export function Sidebar({
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'accounts', label: 'Accounts', icon: UserCog },
     { id: 'reports', label: 'Reports', icon: FileText },
+    { id: 'competitors', label: 'Competitors', icon: BarChart2 },
     { id: 'approvals', label: 'Approvals', icon: CalendarCheck },
     { id: 'activity-logs', label: 'Activity Logs', icon: List }
   ] as const;
@@ -291,7 +293,7 @@ export function Sidebar({
   const menuByRole: Record<'publisher' | 'editor' | 'superadmin', readonly MenuTabId[]> = {
     publisher: ['recent', 'approvals'],
     editor: ['recent', 'approvals'],
-    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'approvals', 'activity-logs']
+    superadmin: ['recent', 'calendar', 'accounts', 'reports', 'competitors', 'approvals', 'activity-logs']
   };
 
   const platforms = [
@@ -320,7 +322,7 @@ export function Sidebar({
 
   const handleSelectWorkspace = (name: string) => {
     setSelectedWorkspace(name);
-    if (name.toLowerCase() !== 'socionix' && activeId === 'learning') {
+    if (name.toLowerCase() !== 'socionix' && (activeId === 'learning' || activeId === 'competitors')) {
       setActiveId('recent');
     }
     setIsProfileMenuOpen(false);
@@ -732,6 +734,7 @@ export function Sidebar({
               </div>
             )}
             {menuByRole[userProfile].map((tabId) => {
+              if (tabId === 'competitors' && selectedWorkspace.toLowerCase() !== 'socionix') return null;
               const item = allMenuItems.find(i => i.id === tabId);
               if (!item) return null;
               const IconComponent = item.icon;

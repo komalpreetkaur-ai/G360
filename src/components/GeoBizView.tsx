@@ -632,9 +632,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [sortField, setSortField] = useState<keyof StoreRecord>('search');
   const [sortAsc, setSortAsc] = useState(false);
 
-  // Selected table rows
-  const [selectedRows, setSelectedRows] = useState<string[]>([]);
-
   // Column customization modal
   const [showCustomizeModal, setShowCustomizeModal] = useState(false);
   const [visibleColumns, setVisibleColumns] = useState({
@@ -1770,20 +1767,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       setSortField(field);
       setSortAsc(false);
     }
-  };
-
-  // Select all table rows
-  const handleSelectAllRows = () => {
-    if (selectedRows.length === sortedStores.length) {
-      setSelectedRows([]);
-    } else {
-      setSelectedRows(sortedStores.map(s => s.id));
-    }
-  };
-
-  // Toggle single row selection
-  const handleToggleRow = (id: string) => {
-    setSelectedRows(prev => prev.includes(id) ? prev.filter(r => r !== id) : [...prev, id]);
   };
 
   // Chart dates label mock
@@ -5246,14 +5229,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="bg-slate-50/80 border-b border-border-default text-[11px] font-extrabold text-text-secondary uppercase tracking-wider">
-                      <th className="py-3 px-4 w-10">
-                        <input 
-                          type="checkbox" 
-                          checked={selectedRows.length === sortedStores.length && sortedStores.length > 0}
-                          onChange={handleSelectAllRows}
-                          className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
-                        />
-                      </th>
                       {visibleColumns.business && (
                         <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('business')}>
                           <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
@@ -5305,18 +5280,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
-                    {sortedStores.map((store) => {
-                      const isSelected = selectedRows.includes(store.id);
-                      return (
-                        <tr key={store.id} className={`hover:bg-slate-50/50 transition-colors ${isSelected ? 'bg-primary-container/20' : ''}`}>
-                          <td className="py-3.5 px-4">
-                            <input 
-                              type="checkbox"
-                              checked={isSelected}
-                              onChange={() => handleToggleRow(store.id)}
-                              className="rounded border-border-default text-primary focus:ring-primary/20 cursor-pointer"
-                            />
-                          </td>
+                    {sortedStores.map((store) => (
+                      <tr key={store.id} className="hover:bg-slate-50/50 transition-colors">
                           {visibleColumns.business && (
                             <td className="py-3.5 px-4 font-black text-text-primary text-[13px]">{store.business}</td>
                           )}
@@ -5352,9 +5317,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           {visibleColumns.directions && (
                             <td className="py-3.5 px-4 font-extrabold text-purple-600">{store.directions.toLocaleString()}</td>
                           )}
-                        </tr>
-                      );
-                    })}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>

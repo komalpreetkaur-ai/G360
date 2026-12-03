@@ -430,9 +430,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
   const summaryStats = useMemo(() => {
     const totalPosts = externalCompetitors.reduce((s, c) => s + c.periodPosts, 0);
-    const totalReels = externalCompetitors.reduce((s, c) => s + c.periodReels, 0);
-    const totalCarousels = externalCompetitors.reduce((s, c) => s + c.periodCarousels, 0);
-    const totalImages = externalCompetitors.reduce((s, c) => s + c.periodImages, 0);
     const totalReach = externalCompetitors.reduce((s, c) => s + c.periodReach, 0);
     const avgEr =
       externalCompetitors.length > 0
@@ -443,9 +440,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     return {
       count: externalCompetitors.length,
       totalPosts,
-      totalReels,
-      totalCarousels,
-      totalImages,
       totalReach,
       avgEr,
       avgReachPerPost
@@ -740,7 +734,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             {
               label: 'Total Competitor Posts',
               value: summaryStats.totalPosts.toLocaleString(),
-              subtext: `${summaryStats.totalReels} Reels • ${summaryStats.totalCarousels} Car. • ${summaryStats.totalImages} Static`,
               icon: FileText,
               iconClass: 'text-blue-600 bg-blue-50/90 border-blue-200/80'
             },
@@ -788,9 +781,11 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <div className="text-[22px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 tabular-nums">
                     {kpi.value}
                   </div>
-                  <span className="block text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">
-                    {kpi.subtext}
-                  </span>
+                  {kpi.subtext && (
+                    <span className="block text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">
+                      {kpi.subtext}
+                    </span>
+                  )}
                 </div>
               </div>
             );

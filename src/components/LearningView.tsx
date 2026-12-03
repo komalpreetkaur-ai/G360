@@ -948,10 +948,6 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-xs font-bold tracking-wide uppercase">
-                  <GraduationCap className="w-3.5 h-3.5" />
-                  <span>Socionix Academy</span>
-                </div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 text-xs font-bold">
                   <BookOpen className="w-3.5 h-3.5 text-slate-500" />
                   <span>{lessons.length} {lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>

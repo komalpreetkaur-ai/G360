@@ -799,9 +799,6 @@ export function Sidebar({
                       <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
                         Learning & Academy
                       </span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
-                        New
-                      </span>
                     </div>
                   )}
                 </div>
@@ -847,9 +844,6 @@ export function Sidebar({
                         >
                           Learning
                         </motion.span>
-                        <span className="text-[9.5px] font-bold text-primary bg-primary-container/90 border border-primary/20 px-2 py-0.5 rounded-md">
-                          Hub
-                        </span>
                       </div>
                     )}
                   </AnimatePresence>

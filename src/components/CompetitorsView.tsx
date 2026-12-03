@@ -430,6 +430,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
   const summaryStats = useMemo(() => {
     const totalPosts = externalCompetitors.reduce((s, c) => s + c.periodPosts, 0);
+    const avgPosts =
+      externalCompetitors.length > 0
+        ? (totalPosts / externalCompetitors.length).toFixed(1)
+        : '0.0';
     const totalReach = externalCompetitors.reduce((s, c) => s + c.periodReach, 0);
     const avgEr =
       externalCompetitors.length > 0
@@ -438,7 +442,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
     return {
       count: externalCompetitors.length,
-      totalPosts,
+      avgPosts,
       totalReach,
       avgEr
     };
@@ -730,8 +734,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              label: 'Total Competitor Posts',
-              value: summaryStats.totalPosts.toLocaleString(),
+              label: 'Avg. Competitor Posts',
+              value: summaryStats.avgPosts,
               icon: FileText,
               iconClass: 'text-blue-600 bg-blue-50/90 border-blue-200/80'
             },

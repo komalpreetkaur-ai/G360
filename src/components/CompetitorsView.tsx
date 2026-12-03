@@ -435,14 +435,12 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       externalCompetitors.length > 0
         ? (externalCompetitors.reduce((s, c) => s + c.engagementRate, 0) / externalCompetitors.length).toFixed(2)
         : '0.00';
-    const avgReachPerPost = totalPosts > 0 ? Math.round(totalReach / totalPosts) : 0;
 
     return {
       count: externalCompetitors.length,
       totalPosts,
       totalReach,
-      avgEr,
-      avgReachPerPost
+      avgEr
     };
   }, [externalCompetitors]);
 
@@ -740,16 +738,12 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             {
               label: 'Combined Competitor Reach',
               value: formatCompact(summaryStats.totalReach),
-              subtext: `${formatCompact(summaryStats.avgReachPerPost)} avg reach per post`,
               icon: Eye,
               iconClass: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80'
             },
             {
               label: 'Avg. Competitor ER',
               value: `${summaryStats.avgEr}%`,
-              subtext: ownBrandRow
-                ? `vs Your Brand: ${ownBrandRow.engagementRate.toFixed(2)}% ER`
-                : 'Weighted engagement rate',
               icon: TrendingUp,
               iconClass: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80'
             },
@@ -758,9 +752,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               value: ownBrandRow
                 ? `${Math.round((ownBrandRow.periodReach / Math.max(1, summaryStats.totalReach + ownBrandRow.periodReach)) * 100)}%`
                 : '0%',
-              subtext: ownBrandRow
-                ? `${formatCompact(ownBrandRow.periodReach)} across ${ownBrandRow.periodPosts} posts`
-                : 'Your brand benchmark',
               icon: Users,
               iconClass: 'text-amber-600 bg-amber-50/90 border-amber-200/80'
             }
@@ -781,11 +772,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <div className="text-[22px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 tabular-nums">
                     {kpi.value}
                   </div>
-                  {kpi.subtext && (
-                    <span className="block text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">
-                      {kpi.subtext}
-                    </span>
-                  )}
                 </div>
               </div>
             );

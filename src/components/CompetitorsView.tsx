@@ -435,6 +435,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         ? (totalPosts / externalCompetitors.length).toFixed(1)
         : '0.0';
     const totalReach = externalCompetitors.reduce((s, c) => s + c.periodReach, 0);
+    const avgReach =
+      externalCompetitors.length > 0
+        ? Math.round(totalReach / externalCompetitors.length)
+        : 0;
     const avgEr =
       externalCompetitors.length > 0
         ? (externalCompetitors.reduce((s, c) => s + c.engagementRate, 0) / externalCompetitors.length).toFixed(2)
@@ -444,6 +448,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       count: externalCompetitors.length,
       avgPosts,
       totalReach,
+      avgReach,
       avgEr
     };
   }, [externalCompetitors]);
@@ -740,8 +745,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               iconClass: 'text-blue-600 bg-blue-50/90 border-blue-200/80'
             },
             {
-              label: 'Combined Competitor Reach',
-              value: formatCompact(summaryStats.totalReach),
+              label: 'Avg. Competitor Reach',
+              value: formatCompact(summaryStats.avgReach),
               icon: Eye,
               iconClass: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80'
             },

@@ -11,7 +11,7 @@ export function StatsStrip({ posts }: StatsStripProps) {
   const scheduled = posts.filter(p => p.status === 'Pending' && p.postedBy !== 'Editor').length;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-white px-8 py-5 shrink-0 border-b border-border-default/50 select-none">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 bg-white px-4 sm:px-6 lg:px-8 py-4 sm:py-5 shrink-0 border-b border-border-default/50 select-none">
       
       {/* Total Posts */}
       <div className="relative flex flex-col gap-2 rounded-[20px] bg-white p-5 border border-border-default hover:border-primary-light/50 transition-colors shadow-sm">

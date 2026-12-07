@@ -433,10 +433,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
-      <header className="h-[72px] px-8 flex items-center justify-between bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[20px] font-medium tracking-tight">Accounts</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight">Accounts</h1>
         
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={handleDownloadCSV}
@@ -460,9 +460,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
         </div>
       </header>
 
+      <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* ─── Horizontal 5-Filter Card Bar (ABOVE CARDS) ───────────────────────── */}
-      <div className="bg-white px-8 pt-6 pb-2 shrink-0 select-none">
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none">
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             <QuickFilter
               label="Categories"
@@ -532,8 +533,8 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       </div>
 
       {/* ─── Stats Strip banner ───────────────────────────────────────────────── */}
-      <div className="bg-white px-8 py-4 shrink-0 border-b border-border-default/50 select-none">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 py-4 shrink-0 border-b border-border-default/50 select-none">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           
           {/* 1st Tile: Total Outlet */}
           <div className="flex items-center gap-4 rounded-[20px] bg-primary-container p-5 border border-transparent">
@@ -583,10 +584,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       </div>
 
       {/* ─── Main Content Workspace ───────────────────────────────────────────── */}
-      <div className="flex-1 overflow-hidden p-8 flex flex-col gap-6 min-h-0">
+      <div className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-6 min-h-[420px]">
         
         {/* Search Bar Input */}
-        <div className="flex items-center justify-between gap-4 shrink-0 select-none">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 shrink-0 select-none">
           <div className="relative flex-1">
             <input
               type="text"
@@ -621,7 +622,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
           <div className="fixed inset-0 z-50 overflow-hidden font-sans">
             <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-xs transition-opacity" onClick={() => setIsFilterDrawerOpen(false)} />
             
-            <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
               <div className="w-screen max-w-[420px] bg-white shadow-2xl flex flex-col justify-between">
                 
                 {/* Drawer Header matching screenshot */}
@@ -724,7 +725,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
         <div className="flex-1 min-h-[350px] bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
           
           {/* Scroll container */}
-          <div className="flex-1 overflow-auto">
+          <div className="flex-1 overflow-auto" tabIndex={0} role="region" aria-label="Accounts directory table">
             <table className="w-full border-collapse text-left min-w-[1000px]">
               
               {/* Table Header: Solid grey background matching the publisher approvals table */}
@@ -852,7 +853,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
           </div>
           
           {/* Table Footer: Interactive Pagination bar matching Approvals table */}
-          <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
+          <div className="min-h-16 px-4 sm:px-6 py-3 border-t border-border-default flex flex-wrap items-center justify-between gap-3 select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
             
             {/* Left side: Item counter */}
             <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
@@ -927,6 +928,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
 
         </div>
 
+      </div>
       </div>
 
     </div>

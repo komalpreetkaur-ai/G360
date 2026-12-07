@@ -552,8 +552,8 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
-      <header className="h-[72px] px-8 flex items-center justify-between bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[20px] font-medium tracking-tight text-text-primary">Activity log</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">Activity log</h1>
         
         {/* Right side controls: Download CSV */}
         <div className="flex items-center gap-3">
@@ -569,9 +569,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
         </div>
       </header>
 
+      <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* ─── Horizontal Filter Card Bar (Canonical Socionix Design) ─────────────── */}
-      <div className="bg-white px-8 pt-6 pb-2 shrink-0 select-none relative z-30">
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none relative z-30">
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             <SocionixMultiFilter
               label="Platform"
@@ -623,10 +624,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.97 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 overflow-hidden flex flex-col md:flex-row w-[560px]"
+                    className="absolute top-full left-0 md:left-auto md:right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 overflow-hidden flex flex-col md:flex-row w-[min(340px,calc(100vw-2rem))] md:w-[560px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
                   >
                     {/* Presets List */}
-                    <div className="w-[180px] bg-bg-surface-secondary/70 py-4 flex flex-col shrink-0 border-r border-border-default">
+                    <div className="w-full md:w-[180px] bg-bg-surface-secondary/70 py-4 flex flex-col shrink-0 border-b md:border-b-0 md:border-r border-border-default">
                       <div className="px-4 pb-2 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
                         Presets
                       </div>
@@ -693,10 +694,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
       </div>
 
       {/* ─── Main Content Workspace ───────────────────────────────────────────── */}
-      <div className="flex-1 overflow-hidden px-8 pb-8 pt-4 flex flex-col gap-6 min-h-0 select-none">
+      <div className="flex-1 px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 pt-4 flex flex-col gap-4 sm:gap-6 min-h-[420px] select-none">
         
         {/* Search Bar Row */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <div className="relative flex-1">
             <input
               type="text"
@@ -724,7 +725,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
         <div className="flex-1 min-h-[350px] bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
           
           {/* Scroll container */}
-          <div className="flex-1 overflow-auto">
+          <div className="flex-1 overflow-auto" tabIndex={0} role="region" aria-label="Activity log table">
             <table className="w-full border-collapse text-left min-w-[1000px]">
               
               {/* Table Header */}
@@ -1024,6 +1025,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
           </>
         )}
       </AnimatePresence>
+      </div>
 
     </div>
   );

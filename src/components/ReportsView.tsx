@@ -1392,16 +1392,16 @@ export function ReportsView() {
       `}} />
 
       {/* Top Header */}
-      <header className="h-[72px] px-8 flex items-center bg-white justify-between shrink-0 border-b border-[#E2E8F0] z-20 relative">
-        <div className="flex items-center gap-3">
-          <h1 className="text-[20px] font-bold tracking-tight text-[#0F172A]">Reports</h1>
-          <span className="text-[11.5px] font-bold px-3 py-1 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-white justify-between gap-3 shrink-0 border-b border-[#E2E8F0] z-20 relative">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <h1 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-[#0F172A]">Reports</h1>
+          <span className="text-[11px] sm:text-[11.5px] font-bold px-2.5 sm:px-3 py-1 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
             Performance Overview
           </span>
         </div>
         <button 
           onClick={handleDownloadCSV}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-semibold rounded-xl active:scale-[0.98] transition-all shadow-md shadow-[#1867FF]/20 cursor-pointer shrink-0"
+          className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] sm:text-[13px] font-semibold rounded-xl active:scale-[0.98] transition-all shadow-md shadow-[#1867FF]/20 cursor-pointer shrink-0"
           title="Download complete CSV report"
         >
           <Download className="w-4 h-4" />
@@ -1410,16 +1410,16 @@ export function ReportsView() {
       </header>
 
       {/* Main Body */}
-      <div className="flex-1 overflow-y-auto p-8 flex flex-col gap-6 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-5 sm:gap-6 custom-scrollbar">
         
         {/* ─── SECTION 1: SEARCH & FILTER BAR (Canonical Socionix Design) ─────────────── */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs relative z-40 flex flex-col gap-3">
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs relative z-40 flex flex-col gap-3">
           
           {/* Top Row: Search (Above Filters) + Date Range */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             
             {/* Search Dealer Name or Code */}
-            <div className="relative flex-1 min-w-[240px] max-w-[440px]">
+            <div className="relative flex-1 min-w-[200px] sm:min-w-[240px] max-w-[440px]">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
@@ -1474,7 +1474,7 @@ export function ReportsView() {
 
                 {/* Calendar Dropdown Popover */}
                 {isCalendarOpen && (
-                  <div className="absolute top-full right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col min-w-[340px]">
+                  <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col w-[min(340px,calc(100vw-2rem))] sm:min-w-[340px]">
                     <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
                       <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
                       <button 

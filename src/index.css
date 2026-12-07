@@ -68,6 +68,62 @@ body {
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+img, video {
+  max-inline-size: 100%;
+}
+
+/* Native top-layer Navigation Drawer for mobile/tablet */
+.nav-drawer-dialog {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.nav-drawer-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.2s ease-out;
+}
+
+@starting-style {
+  .nav-drawer-dialog[open]::backdrop {
+    opacity: 0;
+  }
+  .nav-drawer-dialog[open] .nav-drawer-sheet {
+    transform: translateX(-100%);
+  }
+}
+
+.nav-drawer-sheet {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer-dialog::backdrop,
+  .nav-drawer-sheet {
+    transition: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Scrollbar tweaks */

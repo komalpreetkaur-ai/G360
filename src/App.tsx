@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sidebar } from './components/Sidebar';
+import { Sidebar, PlatformBrandLogo } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { UtilityRow } from './components/UtilityRow';
 import { StatsStrip } from './components/StatsStrip';
@@ -22,7 +22,7 @@ import { Toast } from './components/Toast';
 import { mockPosts } from './data';
 import { Post } from './types';
 import { motion, AnimatePresence } from 'motion/react';
-import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon } from 'lucide-react';
+import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon, Menu } from 'lucide-react';
 import BamRepositoryView from './components/BamRepositoryView';
 import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
@@ -63,6 +63,7 @@ export default function App() {
   const [postToDuplicate, setPostToDuplicate] = useState<Post | null>(null);
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Rejection Modal States
   const [postForRejection, setPostForRejection] = useState<Post | null>(null);
@@ -321,7 +322,7 @@ export default function App() {
   const mainScale = selectedPost ? 0.98 : 1;
 
   return (
-    <div className="flex h-screen bg-bg-page text-text-primary overflow-hidden">
+    <div className="flex flex-col lg:flex-row h-dvh bg-bg-page text-text-primary overflow-hidden">
       {currentView !== 'create-image-post' && (
         <Sidebar 
           activeId={activeTab} 
@@ -337,11 +338,34 @@ export default function App() {
           setActiveMint360Tab={setActiveMint360Tab}
           userProfile={userProfile}
           setUserProfile={setUserProfile}
+          mobileOpen={isMobileMenuOpen}
+          onCloseMobile={() => setIsMobileMenuOpen(false)}
         />
+      )}
+
+      {currentView !== 'create-image-post' && (
+        <div className="lg:hidden h-14 px-4 bg-white border-b border-border-default flex items-center justify-between shrink-0 z-30">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="app-nav-drawer"
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="w-11 h-11 -ml-2 flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              <Menu size={22} />
+            </button>
+            <PlatformBrandLogo workspace={selectedWorkspace} />
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 uppercase tracking-wider shrink-0">
+            {selectedWorkspace.toLowerCase() === 'socionix' ? userProfile : selectedWorkspace}
+          </span>
+        </div>
       )}
       
       <motion.main 
-        className="relative flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-bg-page origin-right transition-transform"
+        className="relative flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden bg-bg-page origin-right transition-transform"
         animate={{ scale: mainScale }}
         transition={{ type: 'tween', ease: [0.34, 1.56, 0.64, 1], duration: 0.3 }}
       >
@@ -420,7 +444,7 @@ export default function App() {
               <UtilityRow filters={filters} onFilterChange={setFilters} />
               <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} pendingCount={pendingCount} />
               
-              <div className="p-8 relative z-10">
+              <div className="p-4 sm:p-6 lg:p-8 relative z-10">
                 {isLoading ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 items-start">
                     {Array.from({ length: 4 }).map((_, i) => (

@@ -680,7 +680,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             {/* Search First */}
-            <div className="relative flex-1 min-w-[200px]">
+            <div className="relative basis-full sm:basis-auto sm:flex-1 min-w-0 sm:min-w-[200px]">
               <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"

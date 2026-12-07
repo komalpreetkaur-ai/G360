@@ -163,7 +163,7 @@ export function DateFilter({ selected, onChange, align = 'right' }: { selected: 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`absolute top-full ${align === 'left' ? 'left-0' : 'right-0'} mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px] ${align === 'left' ? 'origin-top-left' : 'origin-top-right'}`}
+            className={`absolute top-full ${align === 'left' ? 'left-0' : 'left-0 sm:left-auto sm:right-0'} mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible ${align === 'left' ? 'origin-top-left' : 'origin-top-left sm:origin-top-right'}`}
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -430,29 +430,29 @@ export function UtilityRow({
   };
 
   return (
-    <div className="bg-white px-8 py-3 border-b border-border-default shrink-0 relative z-30">
-      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+    <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 border-b border-border-default shrink-0 relative z-30">
+      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
           <SocionixMultiFilter
             label="Posted By"
             options={['AGL', 'Brands', 'Dealer']}
             selected={currentFilters.postedBy}
             onChange={(val) => handleChange('postedBy', val)}
-            className="min-w-[140px] flex-1 max-w-[200px]"
+            className="min-w-[130px] flex-1 sm:max-w-[200px]"
           />
           <SocionixMultiFilter
             label="Platform"
             options={['Facebook', 'Instagram']}
             selected={currentFilters.platform}
             onChange={(val) => handleChange('platform', val)}
-            className="min-w-[140px] flex-1 max-w-[200px]"
+            className="min-w-[130px] flex-1 sm:max-w-[200px]"
           />
           <SocionixMultiFilter
             label="Post Type"
             options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
             selected={currentFilters.postType}
             onChange={(val) => handleChange('postType', val)}
-            className="min-w-[140px] flex-1 max-w-[200px]"
+            className="min-w-[130px] flex-1 sm:max-w-[200px]"
           />
           {hasActiveFilters && (
             <button 

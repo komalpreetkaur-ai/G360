@@ -1013,10 +1013,10 @@ export default function BamRepositoryView() {
     >
       
       {/* 1. Header Toolbar */}
-      <div className="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between shadow-sm shrink-0">
+      <div className="bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm shrink-0">
         
         {/* Search and sync action */}
-        <div className="flex items-center gap-3 flex-1 max-w-xl">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 min-w-[220px] max-w-xl">
           <form 
             onSubmit={(e) => {
               e.preventDefault();
@@ -1057,7 +1057,7 @@ export default function BamRepositoryView() {
         </div>
 
         {/* Right tools: Actions, notification, profile */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 w-full sm:w-auto justify-end">
           <button className="relative w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center hover:bg-gray-50 text-gray-500 hover:text-gray-755 transition-all cursor-pointer">
             <Bell size={18} />
             <span className="absolute top-2.5 right-2.5 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white" />
@@ -1239,7 +1239,7 @@ export default function BamRepositoryView() {
           )}
         </AnimatePresence>
 
-        <div className="flex-1 flex flex-col overflow-y-auto px-8 py-6 custom-scrollbar">
+        <div className="flex-1 flex flex-col overflow-y-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 custom-scrollbar">
 
           {/* 3. New UX: Overview Stats Panel */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

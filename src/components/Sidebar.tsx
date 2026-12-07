@@ -27,7 +27,8 @@ import {
   ChevronUp,
   Search,
   GraduationCap,
-  BarChart2
+  BarChart2,
+  X
 } from 'lucide-react';
 
 import { motion, AnimatePresence } from 'motion/react';
@@ -182,7 +183,7 @@ const platformWordmarks: Record<string, { first: string; accent: string; spaced?
   'campnex': { first: 'CAMP', accent: 'NEX', Icon: CampnexIcon }
 };
 
-const PlatformBrandLogo = ({ workspace, collapsed }: { workspace: string; collapsed?: boolean }) => {
+export const PlatformBrandLogo = ({ workspace, collapsed }: { workspace: string; collapsed?: boolean }) => {
   const key = workspace.toLowerCase();
   if (key === 'bam') return <BamLogo collapsed={collapsed} />;
   if (key === 'mint360' || key === 'mint-360') return <Mint360Logo collapsed={collapsed} />;
@@ -234,7 +235,9 @@ export function Sidebar({
   activeMint360Tab = 'dashboard',
   setActiveMint360Tab,
   userProfile,
-  setUserProfile
+  setUserProfile,
+  mobileOpen = false,
+  onCloseMobile
 }: { 
   activeId: 'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning'; 
   setActiveId: (id: 'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning') => void; 
@@ -246,13 +249,47 @@ export function Sidebar({
   setActiveMint360Tab?: (tab: 'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads') => void;
   userProfile: 'publisher' | 'editor' | 'superadmin';
   setUserProfile: (profile: 'publisher' | 'editor' | 'superadmin') => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }) {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isMint360SettingsOpen, setIsMint360SettingsOpen] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsDesktop(e.matches);
+      if (e.matches && onCloseMobile) onCloseMobile();
+    };
+    setIsDesktop(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [onCloseMobile]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || isDesktop) {
+      if (dialog?.open) dialog.close();
+      return;
+    }
+    if (mobileOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!mobileOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [mobileOpen, isDesktop]);
+
+  const effectiveCollapsed = isDesktop && isCollapsed;
 
   const profileDetails = {
     publisher: {
@@ -327,27 +364,45 @@ export function Sidebar({
     }
     setIsProfileMenuOpen(false);
     setIsDropdownOpen(false);
+    onCloseMobile?.();
+  };
+
+  const handleSelectNav = (tabId: Parameters<typeof setActiveId>[0]) => {
+    setActiveId(tabId);
+    onCloseMobile?.();
   };
 
   const SelectedIcon = platforms.find(p => p.name === selectedWorkspace)?.icon || SocionixIcon;
+  const collapsed = effectiveCollapsed;
 
-  return (
-    <motion.div 
-      initial={false}
-      animate={{ width: isCollapsed ? 80 : 270 }}
-      className="z-40 flex flex-col border-r border-border-default/80 bg-white py-5 shrink-0 h-screen relative shadow-[4px_0_20px_rgba(0,0,0,0.03)] text-text-secondary font-sans"
-    >
-      {/* Collapse Button */}
-      <button 
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-border-default bg-white text-text-tertiary hover:text-text-secondary shadow-md hover:bg-bg-surface-secondary z-10 transition-all hover:scale-110 cursor-pointer"
-      >
-        {isCollapsed ? <ChevronRight size={14} strokeWidth={2.5} /> : <ChevronLeft size={14} strokeWidth={2.5} />}
-      </button>
+  const sidebarContent = (
+    <>
+      {/* Collapse Button (Desktop) */}
+      {isDesktop && (
+        <button 
+          type="button"
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-border-default bg-white text-text-tertiary hover:text-text-secondary shadow-md hover:bg-bg-surface-secondary z-10 transition-all hover:scale-110 cursor-pointer"
+        >
+          {isCollapsed ? <ChevronRight size={14} strokeWidth={2.5} /> : <ChevronLeft size={14} strokeWidth={2.5} />}
+        </button>
+      )}
 
       {/* 1. Dynamic Platform Logo Header */}
-      <div className={`px-4.5 mb-5 shrink-0 ${isCollapsed ? 'flex justify-center' : 'flex justify-start'}`}>
-        <PlatformBrandLogo workspace={selectedWorkspace} collapsed={isCollapsed} />
+      <div className={`px-4.5 mb-5 shrink-0 flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
+        <PlatformBrandLogo workspace={selectedWorkspace} collapsed={collapsed} />
+        {!isDesktop && (
+          <button
+            type="button"
+            autoFocus
+            aria-label="Close navigation menu"
+            onClick={() => onCloseMobile?.()}
+            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+          >
+            <X size={20} />
+          </button>
+        )}
       </div>
 
       {/* 2. Switch platform dropdown */}
@@ -435,7 +490,10 @@ export function Sidebar({
               <button
                 key={tabId}
                 type="button"
-                onClick={() => setActiveBamTab(tabId)}
+                onClick={() => {
+                  setActiveBamTab(tabId);
+                  onCloseMobile?.();
+                }}
                 className={`relative flex items-center group ${
                   isCollapsed 
                     ? 'justify-center w-12 h-12 mx-auto rounded-full' 
@@ -493,7 +551,10 @@ export function Sidebar({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveId(item.id as any)}
+                onClick={() => {
+                  setActiveId(item.id as any);
+                  onCloseMobile?.();
+                }}
                 className={`relative flex items-center group ${
                   isCollapsed 
                     ? 'justify-center w-12 h-12 mx-auto rounded-full' 
@@ -556,7 +617,10 @@ export function Sidebar({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveId(item.id as any)}
+                onClick={() => {
+                  setActiveId(item.id as any);
+                  onCloseMobile?.();
+                }}
                 className={`relative flex items-center group ${
                   isCollapsed 
                     ? 'justify-center w-12 h-12 mx-auto rounded-full' 
@@ -657,7 +721,10 @@ export function Sidebar({
                     <div className="my-0.5 pl-6 pr-1 flex flex-col gap-1">
                       <button
                         type="button"
-                        onClick={() => setActiveMint360Tab && setActiveMint360Tab('lead-listing')}
+                        onClick={() => {
+                          setActiveMint360Tab && setActiveMint360Tab('lead-listing');
+                          onCloseMobile?.();
+                        }}
                         className={`w-full py-2.5 px-4 rounded-[12px] text-[13px] transition-all cursor-pointer text-left flex items-center justify-between ${
                           activeMint360Tab === 'lead-listing'
                             ? 'bg-primary-container/60 text-primary font-bold border border-primary/20 shadow-2xs'
@@ -677,7 +744,10 @@ export function Sidebar({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveMint360Tab && setActiveMint360Tab(item.id as any)}
+                onClick={() => {
+                  setActiveMint360Tab && setActiveMint360Tab(item.id as any);
+                  onCloseMobile?.();
+                }}
                 className={`relative flex items-center group ${
                   isCollapsed 
                     ? 'justify-center w-12 h-12 mx-auto rounded-full' 
@@ -744,7 +814,7 @@ export function Sidebar({
                 <button
                   key={tabId}
                   type="button"
-                  onClick={() => setActiveId(tabId)}
+                  onClick={() => handleSelectNav(tabId)}
                   className={`relative flex items-center group ${
                     isCollapsed 
                       ? 'justify-center w-12 h-12 mx-auto rounded-full' 
@@ -810,7 +880,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => {
                     setSelectedWorkspace('Socionix');
-                    setActiveId('learning');
+                    handleSelectNav('learning');
                   }}
                   className={`relative flex items-center group ${
                     isCollapsed 
@@ -933,6 +1003,7 @@ export function Sidebar({
                         onClick={() => {
                           setUserProfile(roleKey);
                           setIsProfileMenuOpen(false);
+                          onCloseMobile?.();
                         }}
                         className={`flex items-center gap-3 px-4 py-2.5 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
                           isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
@@ -964,6 +1035,55 @@ export function Sidebar({
           </AnimatePresence>
         </div>
       )}
-    </motion.div>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <motion.aside
+        initial={false}
+        animate={{ width: isCollapsed ? 80 : 270 }}
+        aria-label="Primary navigation"
+        className="z-40 flex flex-col border-r border-border-default/80 bg-white py-5 shrink-0 h-dvh relative shadow-[4px_0_20px_rgba(0,0,0,0.03)] text-text-secondary font-sans"
+      >
+        {sidebarContent}
+      </motion.aside>
+    );
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      id="app-nav-drawer"
+      aria-label="Navigation menu"
+      className="nav-drawer-dialog"
+      onCancel={(e) => {
+        e.preventDefault();
+        onCloseMobile?.();
+      }}
+      onClick={(e) => {
+        if (!sheetRef.current?.contains(e.target as Node)) {
+          onCloseMobile?.();
+        }
+      }}
+    >
+      <div
+        ref={sheetRef}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+          if (touchStartX.current - endX > 60) {
+            onCloseMobile?.();
+          }
+          touchStartX.current = null;
+        }}
+        className="nav-drawer-sheet flex flex-col w-[min(290px,84dvw)] h-dvh bg-white py-5 border-r border-border-default/80 shadow-2xl text-text-secondary font-sans relative"
+      >
+        {sidebarContent}
+      </div>
+    </dialog>
   );
 }

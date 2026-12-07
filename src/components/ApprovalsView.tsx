@@ -564,7 +564,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[580px]"
+            className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
@@ -918,7 +918,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
           
           {/* Outlet info row */}
           <div className="flex items-start justify-between px-6 py-4 gap-4 shrink-0">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               {/* Avatar */}
               <div className="w-10 h-10 rounded-full bg-primary-container border-2 border-primary/10 flex items-center justify-center shrink-0">
                 <Store size={18} className="text-primary" />
@@ -1405,18 +1405,19 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden text-text-primary">
       {/* Title Header - matching Topbar styling */}
-      <header className="h-[72px] px-8 flex items-center justify-between bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[20px] font-medium tracking-tight">Approvals</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight">Approvals</h1>
         <button 
-          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-5 text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md"
+          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0"
           onClick={() => onCreatePost && onCreatePost('create-image-post')}
         >
           <span>+ New Post</span>
         </button>
       </header>
 
+      <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* Horizontal 5-Filter Card Bar (Categories, Zone, Regions, Dealers, Outlets) — TOP POSITION */}
-      <div className="bg-white px-8 pt-6 pb-2 shrink-0 select-none">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none">
         <SocionixFilterBar 
           filters={activeAppliedFilters}
           setFilters={setActiveAppliedFilters}
@@ -1424,8 +1425,8 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       </div>
 
       {/* Metrics Row Container - white background matching StatsStrip style */}
-      <div className="bg-white px-8 py-4 shrink-0 border-b border-border-default/50">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 py-4 shrink-0 border-b border-border-default/50">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 select-none">
           {/* Approved & Published */}
           <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
@@ -1493,18 +1494,18 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       </div>
 
       {/* Utilities/Filters bar - moved out, bg-white, full-width, styled like dashboard */}
-      <div className="bg-white px-8 py-3 shrink-0 border-b border-border-default/50 select-none z-30 relative">
-        <div className="flex items-center justify-between gap-3">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 shrink-0 border-b border-border-default/50 select-none z-30 relative">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Left Side: Search + Quick Filters */}
-          <div className="flex items-center gap-3">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full xl:w-auto">
+            <div className="relative w-full sm:w-auto min-w-0">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
               <input
                 type="text"
                 placeholder="Search approvals..."
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                className="w-[200px] sm:w-[240px] md:w-[280px] h-[38px] pl-10 pr-4 rounded-xl border border-border-default bg-white text-[13px] text-text-secondary placeholder-slate-400 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all shadow-sm"
+                className="w-full sm:w-[240px] md:w-[280px] h-[38px] pl-10 pr-4 rounded-xl border border-border-default bg-white text-[13px] text-text-secondary placeholder-slate-400 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all shadow-sm"
               />
             </div>
             
@@ -1528,7 +1529,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {/* View Switcher */}
             <div className="flex items-center bg-bg-surface-secondary border border-border-default rounded-xl p-1">
               <button
@@ -1568,7 +1569,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto p-8 relative z-10">
+      <div className="flex-1 p-4 sm:p-6 lg:p-8 relative z-10">
 
         {/* ══ CARD VIEW ══ */}
         {viewMode === 'card' && (
@@ -1657,7 +1658,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
               {/* Card View Pagination Footer (wrapped inside white rounded card for styling consistency) */}
               <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col mt-4">
-                <div className="h-16 px-6 flex items-center justify-between select-none bg-white text-[13px] font-medium text-text-secondary">
+                <div className="min-h-16 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 select-none bg-white text-[13px] font-medium text-text-secondary">
                   {/* Left side: counter */}
                   <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
                     Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
@@ -1744,7 +1745,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
         {/* ══ TABLE VIEW ══ */}
         {viewMode === 'table' && (
           <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
-            <div className="overflow-x-auto" ref={tableContainerRef}>
+            <div className="overflow-x-auto" ref={tableContainerRef} tabIndex={0} role="region" aria-label="Approvals table">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
                   <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
@@ -2007,6 +2008,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
           </>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }

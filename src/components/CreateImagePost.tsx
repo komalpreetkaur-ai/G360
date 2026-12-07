@@ -1129,33 +1129,33 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
       className="flex-1 overflow-hidden bg-bg-page flex flex-col h-full"
     >
       {/* Sticky Header with Frosted Glass Effect */}
-      <header className="sticky top-0 z-30 flex h-[76px] shrink-0 items-center justify-between px-8 bg-white/80 backdrop-blur-md border-b border-border-default">
-        <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-30 flex flex-wrap min-h-[64px] lg:h-[76px] shrink-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 lg:py-0 bg-white/80 backdrop-blur-md border-b border-border-default">
+        <div className="flex items-center gap-3 sm:gap-4">
           <button 
             onClick={onBack}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-border-default shadow-sm transition-all hover:scale-105 hover:shadow-md hover:border-border-emphasis active:scale-95 text-text-secondary cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-border-default shadow-sm transition-all hover:scale-105 hover:shadow-md hover:border-border-emphasis active:scale-95 text-text-secondary cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[20px] font-semibold tracking-tight text-text-primary leading-none">
+            <h1 className="text-[18px] sm:text-[20px] font-semibold tracking-tight text-text-primary leading-none">
               {postToEdit ? 'Edit Content' : 'Create Content'}
             </h1>
             <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>
           </div>
         </div>
         
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button 
             onClick={onBack}
-            className="px-5 py-2.5 rounded-full text-[14px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
           >
             Cancel
           </button>
           {/* Save as Draft */}
           <button
             onClick={handleSaveDraft}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-[14px] font-medium border border-border-emphasis bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-medium border border-border-emphasis bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-all cursor-pointer shadow-sm"
           >
             <FileEdit className="w-4 h-4" />
             Save Draft
@@ -2461,7 +2461,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
         </div>
 
         {/* Right Side - Interactive Smartphone Mockup */}
-        <div className="hidden md:flex w-[460px] shrink-0 border-l border-border-default bg-[#F8F9FA] flex-col items-center justify-center relative p-6">
+        <div className="hidden lg:flex w-[420px] xl:w-[460px] shrink-0 border-l border-border-default bg-[#F8F9FA] flex-col items-center justify-center relative p-6">
           
           {/* Creative Grid Background */}
           <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />

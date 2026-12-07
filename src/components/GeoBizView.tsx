@@ -492,7 +492,7 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
 
           {/* Date Picker Card matching user screenshot */}
-          <div className="absolute right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[320px] sm:w-[350px] md:w-[610px] animate-scale-in">
+          <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[610px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible animate-scale-in">
             
             {/* Left Side: PRESET PERIODS */}
             <div className="w-full md:w-[210px] bg-slate-50/70 py-4.5 px-3 flex flex-col shrink-0">
@@ -5195,8 +5195,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="relative w-64 group">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+                  <div className="relative flex-1 sm:flex-initial w-full sm:w-64 min-w-[160px] group">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"

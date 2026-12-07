@@ -17,13 +17,13 @@ export function TabBar({ activeTab, onTabChange, draftsCount = 0, pendingCount =
   ];
 
   return (
-    <div className="flex border-b border-border-default bg-white px-8 shrink-0">
+    <div className="flex border-b border-border-default bg-white px-4 sm:px-6 lg:px-8 shrink-0 overflow-x-auto no-scrollbar">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           type="button"
           onClick={() => onTabChange(tab.id)}
-          className={`relative cursor-pointer py-3 px-1 mr-5 text-[14px] font-medium focus:outline-none transition-colors ${
+          className={`relative cursor-pointer py-3 px-1 mr-5 text-[13.5px] sm:text-[14px] font-medium whitespace-nowrap shrink-0 focus:outline-none transition-colors ${
             activeTab === tab.id ? 'text-primary' : 'text-text-secondary hover:text-primary'
           }`}
         >

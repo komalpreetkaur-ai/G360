@@ -99,7 +99,7 @@ export function SocionixMultiFilter({
         <div
           className={`absolute top-full mt-2 ${
             align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto'
-          } min-w-[260px] max-w-[340px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
+          } min-w-[210px] sm:min-w-[260px] max-w-[min(340px,calc(100vw-2rem))] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
         >
           <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
             <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
@@ -262,7 +262,7 @@ export function SocionixSingleFilter({
         <div
           className={`absolute top-full mt-2 ${
             align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto'
-          } min-w-[240px] max-w-[320px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
+          } min-w-[200px] sm:min-w-[240px] max-w-[min(320px,calc(100vw-2rem))] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
         >
           <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
             <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">

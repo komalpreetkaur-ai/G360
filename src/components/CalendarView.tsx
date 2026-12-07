@@ -410,12 +410,12 @@ export function CalendarView({
   return (
     <div className="flex-grow flex flex-col bg-[#F5F5F5] overflow-hidden select-none font-sans h-full relative">
       
-      {/* ─── 1. TOPBAR (72px h) ────────────────────────────────────────────────── */}
-      <header className="h-[72px] px-8 flex items-center justify-between bg-white border-b border-border-default shrink-0 z-20 relative select-none">
+      {/* ─── 1. TOPBAR ────────────────────────────────────────────────── */}
+      <header className="min-h-[64px] lg:min-h-[72px] px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 bg-white border-b border-border-default shrink-0 z-20 relative select-none">
         {/* Left: Date Navigation + Quick Jump Date Picker */}
-        <div className="flex flex-row items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-[20px] font-bold text-[#1D1D1D] tracking-tight">{monthYearLabel}</span>
+            <span className="text-[18px] sm:text-[20px] font-bold text-[#1D1D1D] tracking-tight">{monthYearLabel}</span>
             
             {/* Quick Date Picker Selector */}
             <div className="relative">
@@ -469,13 +469,13 @@ export function CalendarView({
         </div>
 
         {/* Right: View Switcher, Platform Filter, + New Post */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full xl:w-auto justify-between sm:justify-start">
           {/* View Mode Toggle Switcher */}
           <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-white text-primary shadow-xs font-bold'
                   : 'text-slate-600 hover:text-slate-900'
@@ -487,7 +487,7 @@ export function CalendarView({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-white text-primary shadow-xs font-bold'
                   : 'text-slate-600 hover:text-slate-900'
@@ -499,7 +499,7 @@ export function CalendarView({
           </div>
 
           {/* Platform filter toggle buttons */}
-          <div className="flex items-center gap-1 border border-border-default rounded-full p-0.5 bg-white select-none">
+          <div className="flex items-center gap-1 border border-border-default rounded-full p-0.5 bg-white select-none overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => setSelectedPlatforms([])}
@@ -545,9 +545,10 @@ export function CalendarView({
         </div>
       </header>
 
+      <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* ─── METRICS STRIP (Stats Cards) ───────────────────────────────────────── */}
-      <div className="bg-white px-8 py-5 shrink-0 border-b border-border-default/50">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 select-none">
+      <div className="bg-white px-4 sm:px-6 lg:px-8 py-4 sm:py-5 shrink-0 border-b border-border-default/50">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 select-none">
           {/* Total Posts */}
           <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
@@ -590,10 +591,10 @@ export function CalendarView({
       </div>
 
       {/* ─── Calendar Outer Card Container ───────────────────────────────────── */}
-      <div className="flex-grow flex flex-col m-8 bg-white border border-border-default rounded-[20px] overflow-hidden shadow-sm min-h-0">
+      <div className="flex-grow flex flex-col m-3 sm:m-6 lg:m-8 bg-white border border-border-default rounded-[20px] overflow-hidden shadow-sm min-h-[480px]">
         
         {/* ─── QUICK FILTERS & DATE FILTER BAR ────────────────────────────────────── */}
-        <div className="px-6 py-3 border-b border-border-default flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 select-none">
+        <div className="px-4 sm:px-6 py-3 border-b border-border-default flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 select-none">
           <div className="flex flex-wrap items-center gap-3">
             {/* Product Standard Date Filter Component */}
             <DateFilter 
@@ -643,16 +644,16 @@ export function CalendarView({
           </div>
           
           {/* Right Side: Search Box + Clear Filters */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Instant Search Bar */}
-            <div className="relative">
+            <div className="relative flex-1 sm:flex-initial min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input 
                 type="text" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search posts or captions..."
-                className="h-[40px] pl-10 pr-8 bg-slate-50 border border-slate-200/80 rounded-xl text-[12px] font-medium text-slate-800 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all w-56"
+                className="h-[40px] pl-10 pr-8 bg-slate-50 border border-slate-200/80 rounded-xl text-[12px] font-medium text-slate-800 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all w-full sm:w-56"
               />
               {searchQuery && (
                 <button 
@@ -678,7 +679,8 @@ export function CalendarView({
 
         {/* ─── VIEW MODE 1: GRID CALENDAR VIEW ───────────────────────────────── */}
         {viewMode === 'grid' ? (
-          <>
+          <div className="flex-1 overflow-x-auto flex flex-col min-h-0" tabIndex={0} role="region" aria-label="Weekly schedule grid">
+            <div className="min-w-[680px] flex-1 flex flex-col min-h-0">
             {/* DAY HEADER STRIP */}
             <div className="grid grid-cols-[52px_repeat(7,1fr)] border-b border-border-default h-[64px] bg-white items-center select-none shrink-0 z-10 relative">
               <div className="w-[52px] h-full" />
@@ -923,7 +925,8 @@ export function CalendarView({
                 })}
               </div>
             </div>
-          </>
+            </div>
+          </div>
         ) : (
           /* ─── VIEW MODE 2: DATE-WISE LIST / TIMELINE VIEW ──────────────────── */
           <div className="flex-1 overflow-y-auto p-6 pb-24 bg-slate-50/50">
@@ -1113,10 +1116,10 @@ export function CalendarView({
           </div>
         )}
 
-        {/* ─── 4. FOOTER SUMMARY BAR (44px h) ────────────────────────────────────── */}
-        <footer className="h-[44px] px-8 flex items-center justify-between bg-[#F0F0F0] border-t border-border-default shrink-0 select-none text-[11px] font-bold text-[#4A4A4A] z-10 relative">
+        {/* ─── 4. FOOTER SUMMARY BAR ────────────────────────────────────── */}
+        <footer className="min-h-[44px] px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 bg-[#F0F0F0] border-t border-border-default shrink-0 select-none text-[11px] font-bold text-[#4A4A4A] z-10 relative">
           {/* Left: Color Legend */}
-          <div className="flex items-center gap-4.5">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4.5">
             <div className="flex items-center gap-1.5">
               <span className="w-[6px] h-[6px] rounded-full bg-[#97C459]" />
               <span>Published</span>
@@ -1136,7 +1139,7 @@ export function CalendarView({
           </div>
 
           {/* Right: Live Summary Pills */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF3DE] border border-[#97C459] text-[#2d4216] leading-none">
               {stats.published} published
             </span>
@@ -1149,6 +1152,7 @@ export function CalendarView({
           </div>
         </footer>
 
+      </div>
       </div>
 
     </div>

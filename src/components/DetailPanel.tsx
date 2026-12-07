@@ -564,11 +564,11 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
             aria-modal="true"
           >
             {/* Header */}
-            <div className="h-[64px] px-6 flex items-center justify-between border-b border-border-default shrink-0 bg-white select-none">
+            <div className="h-[64px] px-4 sm:px-6 flex items-center justify-between border-b border-border-default shrink-0 bg-white select-none">
               <h2 className="text-[15px] font-semibold text-text-primary">Post Details</h2>
               <button 
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-all focus:outline-none cursor-pointer text-text-secondary"
+                className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-all focus:outline-none cursor-pointer text-text-secondary"
                 aria-label="Close panel"
               >
                 <X className="w-5 h-5" />
@@ -576,7 +576,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
             </div>
 
             {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto w-full px-6 py-6 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto w-full px-4 sm:px-6 py-5 sm:py-6 custom-scrollbar">
               {/* Caption Section */}
               <div className="mb-6 space-y-3">
                 <div className="text-[12.5px] leading-relaxed text-text-secondary">
@@ -886,7 +886,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
                 {/* Outlet Horizontal Scrolling Table */}
                 <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Post outlets table">
                     <table className="w-full text-left text-[11.5px] border-collapse select-none whitespace-nowrap">
                       <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>

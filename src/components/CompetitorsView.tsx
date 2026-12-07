@@ -1,7 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
+  BadgeCheck,
   BarChart2,
+  Check,
+  Clock,
   Download,
   Eye,
   FileText,
@@ -52,6 +55,7 @@ export interface CompetitorProfile {
   avgLikes: number;
   avgComments: number;
   avgShares: number;
+  verified?: boolean;
   topPosts: CompetitorPostSample[];
 }
 
@@ -338,6 +342,213 @@ const INITIAL_COMPETITORS: CompetitorProfile[] = [
   }
 ];
 
+const META_SEARCH_DIRECTORY: CompetitorProfile[] = [
+  {
+    id: 'meta-bajaj',
+    name: 'Bajaj ProBiking Studio',
+    handle: '@bajajprobiking.official',
+    platform: 'Instagram',
+    segment: 'Superbike Studio',
+    zone: 'West',
+    city: 'Pune',
+    followers: 168500,
+    followerGrowthPct: 6.4,
+    postsLast30d: 38,
+    reelsCount: 22,
+    carouselCount: 9,
+    imageCount: 7,
+    reachLast30d: 442000,
+    engagementRate: 4.35,
+    avgLikes: 510,
+    avgComments: 54,
+    avgShares: 89,
+    verified: true,
+    topPosts: [
+      {
+        id: 'mb-1',
+        format: 'Reel',
+        caption: 'Track-spec suspension tuning walkaround on flagship Pulsar & Dominar lineup.',
+        date: '12/03/2026',
+        reach: 64200,
+        er: 5.12,
+        likes: 2890,
+        comments: 215,
+        shares: 390
+      }
+    ]
+  },
+  {
+    id: 'meta-ather',
+    name: 'Ather Space Mobility',
+    handle: '@atherspace.india',
+    platform: 'Instagram',
+    segment: 'EV Showroom',
+    zone: 'South',
+    city: 'Bengaluru',
+    followers: 142000,
+    followerGrowthPct: 8.1,
+    postsLast30d: 35,
+    reelsCount: 20,
+    carouselCount: 10,
+    imageCount: 5,
+    reachLast30d: 398000,
+    engagementRate: 4.62,
+    avgLikes: 480,
+    avgComments: 63,
+    avgShares: 112,
+    verified: true,
+    topPosts: [
+      {
+        id: 'ma-1',
+        format: 'Reel',
+        caption: 'Fast-charge grid expansion map and 5-year battery warranty breakdown.',
+        date: '12/02/2026',
+        reach: 58400,
+        er: 5.25,
+        likes: 2410,
+        comments: 198,
+        shares: 455
+      }
+    ]
+  },
+  {
+    id: 'meta-tvs',
+    name: 'TVS Racing Collective',
+    handle: '@tvsracing.official',
+    platform: 'Facebook',
+    segment: 'Superbike Studio',
+    zone: 'South',
+    city: 'Chennai',
+    followers: 189200,
+    followerGrowthPct: 5.2,
+    postsLast30d: 33,
+    reelsCount: 16,
+    carouselCount: 10,
+    imageCount: 7,
+    reachLast30d: 374000,
+    engagementRate: 3.88,
+    avgLikes: 420,
+    avgComments: 44,
+    avgShares: 76,
+    verified: true,
+    topPosts: [
+      {
+        id: 'mt-1',
+        format: 'Reel',
+        caption: 'Weekend apex lap highlights & track-day rider clinic registrations.',
+        date: '11/30/2026',
+        reach: 51200,
+        er: 4.4,
+        likes: 1890,
+        comments: 142,
+        shares: 280
+      }
+    ]
+  },
+  {
+    id: 'meta-yamaha',
+    name: 'Yamaha Blue Square Hub',
+    handle: '@yamahabluesquare.in',
+    platform: 'Instagram',
+    segment: 'Two Wheeler Dealer',
+    zone: 'North',
+    city: 'Delhi NCR',
+    followers: 124800,
+    followerGrowthPct: 4.9,
+    postsLast30d: 30,
+    reelsCount: 15,
+    carouselCount: 9,
+    imageCount: 6,
+    reachLast30d: 318000,
+    engagementRate: 3.94,
+    avgLikes: 375,
+    avgComments: 38,
+    avgShares: 64,
+    verified: true,
+    topPosts: [
+      {
+        id: 'my-1',
+        format: 'Carousel',
+        caption: 'Year-end zero-down EMI & exchange bonus across R15 and MT-15.',
+        date: '11/28/2026',
+        reach: 38900,
+        er: 4.18,
+        likes: 1320,
+        comments: 109,
+        shares: 210
+      }
+    ]
+  },
+  {
+    id: 'meta-ola',
+    name: 'Ola Electric Experience',
+    handle: '@olaelectric.hub',
+    platform: 'Facebook',
+    segment: 'EV Showroom',
+    zone: 'West',
+    city: 'Mumbai',
+    followers: 210400,
+    followerGrowthPct: 6.9,
+    postsLast30d: 40,
+    reelsCount: 21,
+    carouselCount: 11,
+    imageCount: 8,
+    reachLast30d: 465000,
+    engagementRate: 3.76,
+    avgLikes: 560,
+    avgComments: 72,
+    avgShares: 94,
+    verified: true,
+    topPosts: [
+      {
+        id: 'mo-1',
+        format: 'Reel',
+        caption: 'City range challenge: 160km single-charge commuter run across Mumbai.',
+        date: '12/01/2026',
+        reach: 68100,
+        er: 4.5,
+        likes: 2540,
+        comments: 290,
+        shares: 340
+      }
+    ]
+  },
+  {
+    id: 'meta-triumph',
+    name: 'Triumph Moto Arena',
+    handle: '@triumphmotoarena',
+    platform: 'Facebook',
+    segment: 'Superbike Studio',
+    zone: 'South',
+    city: 'Hyderabad',
+    followers: 118600,
+    followerGrowthPct: 4.4,
+    postsLast30d: 25,
+    reelsCount: 11,
+    carouselCount: 8,
+    imageCount: 6,
+    reachLast30d: 264000,
+    engagementRate: 3.65,
+    avgLikes: 340,
+    avgComments: 29,
+    avgShares: 52,
+    verified: true,
+    topPosts: [
+      {
+        id: 'tr-1',
+        format: 'Carousel',
+        caption: 'Modern Classics accessories showcase & festive delivery spotlight.',
+        date: '11/27/2026',
+        reach: 31400,
+        er: 3.9,
+        likes: 1020,
+        comments: 84,
+        shares: 130
+      }
+    ]
+  }
+];
+
 function formatCompact(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
@@ -364,6 +575,27 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [formatChartMode, setFormatChartMode] = useState<'volume' | 'share'>('volume');
   const [hoveredFormatCompId, setHoveredFormatCompId] = useState<string | null>(null);
   const [selectedCompetitor, setSelectedCompetitor] = useState<CompetitorProfile | null>(null);
+
+  // Meta-style Search Autocomplete state
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activeSearchIdx, setActiveSearchIdx] = useState(-1);
+  const [recentSearches, setRecentSearches] = useState<string[]>([
+    'Apex Riders',
+    'EV Showroom',
+    'Mumbai'
+  ]);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setIsSearchOpen(false);
+        setActiveSearchIdx(-1);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   // Add Competitor Modal state
   const [showAddModal, setShowAddModal] = useState(false);
@@ -409,7 +641,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           c.name.toLowerCase().includes(q) ||
           c.handle.toLowerCase().includes(q) ||
           c.city.toLowerCase().includes(q) ||
-          c.segment.toLowerCase().includes(q);
+          c.segment.toLowerCase().includes(q) ||
+          c.topPosts.some(p => p.caption.toLowerCase().includes(q));
         if (!matches) return false;
       }
       return true;
@@ -458,6 +691,85 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       avgEr
     };
   }, [externalCompetitors]);
+
+  const metaSearchSuggestions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const trackedHandles = new Set(competitors.map(c => c.handle.toLowerCase()));
+
+    const trackedMatches = competitors.filter(c => {
+      if (!q) return !c.isOwnBrand;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.handle.toLowerCase().includes(q) ||
+        c.city.toLowerCase().includes(q) ||
+        c.segment.toLowerCase().includes(q)
+      );
+    }).slice(0, 4);
+
+    const discoverMatches = META_SEARCH_DIRECTORY.filter(page => {
+      if (trackedHandles.has(page.handle.toLowerCase())) return false;
+      if (!q) return true;
+      return (
+        page.name.toLowerCase().includes(q) ||
+        page.handle.toLowerCase().includes(q) ||
+        page.city.toLowerCase().includes(q) ||
+        page.segment.toLowerCase().includes(q) ||
+        page.platform.toLowerCase().includes(q) ||
+        page.topPosts.some(p => p.caption.toLowerCase().includes(q))
+      );
+    }).slice(0, 4);
+
+    const captionMatchCount = q
+      ? competitors.reduce(
+          (acc, c) => acc + c.topPosts.filter(p => p.caption.toLowerCase().includes(q)).length,
+          0
+        )
+      : 0;
+
+    return { trackedMatches, discoverMatches, captionMatchCount };
+  }, [searchQuery, competitors]);
+
+  const flatSearchActions = useMemo(() => {
+    const items: Array<
+      | { kind: 'tracked'; comp: CompetitorProfile }
+      | { kind: 'discover'; comp: CompetitorProfile }
+      | { kind: 'keyword'; query: string }
+    > = [];
+    metaSearchSuggestions.trackedMatches.forEach(comp => items.push({ kind: 'tracked', comp }));
+    metaSearchSuggestions.discoverMatches.forEach(comp => items.push({ kind: 'discover', comp }));
+    if (searchQuery.trim() !== '') {
+      items.push({ kind: 'keyword', query: searchQuery.trim() });
+    }
+    return items;
+  }, [metaSearchSuggestions, searchQuery]);
+
+  const recordRecentSearch = (term: string) => {
+    const trimmed = term.trim();
+    if (!trimmed) return;
+    setRecentSearches(prev => [trimmed, ...prev.filter(item => item.toLowerCase() !== trimmed.toLowerCase())].slice(0, 5));
+  };
+
+  const handleSelectTrackedSuggestion = (comp: CompetitorProfile) => {
+    setSearchQuery(comp.name);
+    recordRecentSearch(comp.name);
+    setIsSearchOpen(false);
+    setActiveSearchIdx(-1);
+  };
+
+  const handleTrackFromSearch = (profile: CompetitorProfile) => {
+    setCompetitors(prev => {
+      if (prev.some(c => c.handle.toLowerCase() === profile.handle.toLowerCase())) return prev;
+      return [
+        { ...profile, id: `comp-${Date.now()}-${profile.id}` },
+        ...prev
+      ];
+    });
+    recordRecentSearch(profile.name);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+    setActiveSearchIdx(-1);
+    setToast?.({ message: `Now tracking ${profile.name} (${profile.handle})`, type: 'success' });
+  };
 
   const getBenchmarkValue = (comp: (typeof filteredCompetitors)[number]) => {
     if (benchmarkMetric === 'posts') return comp.periodPosts;
@@ -681,24 +993,305 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         {/* 2. FILTER BAR */}
         <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
-            {/* Search First */}
-            <div className="relative basis-full sm:basis-auto sm:flex-1 min-w-0 sm:min-w-[200px]">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search competitor, handle, city..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
+            {/* Meta-Style Autocomplete Search */}
+            <div
+              ref={searchBoxRef}
+              className={`relative basis-full sm:basis-auto sm:flex-1 min-w-0 sm:min-w-[220px] ${
+                isSearchOpen ? 'z-50' : 'z-20'
+              }`}
+            >
+              <search>
+                <label htmlFor="competitor-meta-search" className="sr-only">
+                  Search competitor, handle, city, or Meta pages
+                </label>
+                <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="competitor-meta-search"
+                  type="search"
+                  role="combobox"
+                  aria-expanded={isSearchOpen}
+                  aria-controls="competitor-meta-search-listbox"
+                  aria-autocomplete="list"
+                  aria-activedescendant={
+                    isSearchOpen && activeSearchIdx >= 0 ? `meta-search-opt-${activeSearchIdx}` : undefined
+                  }
+                  placeholder="Search Meta pages, @handle, keyword, or city..."
+                  value={searchQuery}
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="search"
+                  onFocus={() => setIsSearchOpen(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setIsSearchOpen(true);
+                    setActiveSearchIdx(-1);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing) return;
+                    if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setIsSearchOpen(true);
+                      if (flatSearchActions.length > 0) {
+                        setActiveSearchIdx(prev => (prev + 1) % flatSearchActions.length);
+                      }
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      if (flatSearchActions.length > 0) {
+                        setActiveSearchIdx(prev => (prev <= 0 ? flatSearchActions.length - 1 : prev - 1));
+                      }
+                    } else if (e.key === 'Enter') {
+                      if (isSearchOpen && activeSearchIdx >= 0 && flatSearchActions[activeSearchIdx]) {
+                        e.preventDefault();
+                        const chosen = flatSearchActions[activeSearchIdx];
+                        if (chosen.kind === 'tracked') handleSelectTrackedSuggestion(chosen.comp);
+                        else if (chosen.kind === 'discover') handleTrackFromSearch(chosen.comp);
+                        else {
+                          recordRecentSearch(chosen.query);
+                          setIsSearchOpen(false);
+                        }
+                      } else if (searchQuery.trim()) {
+                        recordRecentSearch(searchQuery.trim());
+                        setIsSearchOpen(false);
+                      }
+                    } else if (e.key === 'Escape') {
+                      setIsSearchOpen(false);
+                      setActiveSearchIdx(-1);
+                    }
+                  }}
+                  className={`w-full h-[40px] bg-white border text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8] [&::-webkit-search-cancel-button]:hidden ${
+                    isSearchOpen
+                      ? 'border-[#1867FF] ring-2 ring-[#1867FF]/12'
+                      : 'border-slate-200/80 hover:border-slate-300'
+                  }`}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setActiveSearchIdx(-1);
+                    }}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#94A3B8] hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </search>
+
+              {/* Meta-Style Autocomplete Dropdown */}
+              {isSearchOpen && (
+                <div
+                  id="competitor-meta-search-listbox"
+                  role="listbox"
+                  aria-label="Competitor and Meta page suggestions"
+                  className="absolute left-0 top-full mt-2 w-full sm:w-[min(490px,calc(100vw-2rem))] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-2xl overflow-hidden z-50 max-h-[min(460px,70dvh)] overflow-y-auto custom-scrollbar"
                 >
-                  <X className="w-3.5 h-3.5" />
-                </button>
+                  {/* Recent Searches (when query is empty) */}
+                  {searchQuery.trim() === '' && recentSearches.length > 0 && (
+                    <div className="px-3.5 py-2.5 border-b border-slate-100 bg-slate-50/55">
+                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">
+                        Recent Searches
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {recentSearches.map(term => (
+                          <span
+                            key={term}
+                            className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-200/90 pl-2.5 pr-1.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-blue-300 transition-colors"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSearchQuery(term);
+                                setActiveSearchIdx(-1);
+                              }}
+                              className="inline-flex items-center gap-1 cursor-pointer hover:text-[#1867FF]"
+                            >
+                              <Clock size={11} className="text-slate-400" />
+                              <span>{term}</span>
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${term} from recent searches`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setRecentSearches(prev => prev.filter(r => r !== term));
+                              }}
+                              className="w-4 h-4 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                            >
+                              <X size={10} />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Tracked Competitor Matches */}
+                  {metaSearchSuggestions.trackedMatches.length > 0 && (
+                    <div className="p-2 border-b border-slate-100">
+                      <div className="px-2.5 py-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                        Tracked Accounts
+                      </div>
+                      {metaSearchSuggestions.trackedMatches.map((comp, idx) => {
+                        const isActive = activeSearchIdx === idx;
+                        return (
+                          <div
+                            key={comp.id}
+                            id={`meta-search-opt-${idx}`}
+                            role="option"
+                            aria-selected={isActive}
+                            onMouseEnter={() => setActiveSearchIdx(idx)}
+                            onClick={() => handleSelectTrackedSuggestion(comp)}
+                            className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl cursor-pointer transition-colors ${
+                              isActive ? 'bg-blue-50/85' : 'hover:bg-slate-50'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 font-black text-[12px] flex items-center justify-center shrink-0">
+                                {comp.name.charAt(0)}
+                              </div>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1 min-w-0">
+                                  <span className="text-[12.5px] font-bold text-slate-900 truncate">
+                                    {comp.name}
+                                  </span>
+                                  <BadgeCheck size={13} className="text-[#1867FF] shrink-0" />
+                                </div>
+                                <div className="text-[11px] text-slate-500 font-medium truncate">
+                                  {comp.handle} • {comp.platform} • {formatCompact(comp.followers)} followers
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
+                                <Check size={10} /> Tracked
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedCompetitor(comp);
+                                  setIsSearchOpen(false);
+                                }}
+                                className="px-2 py-1 rounded-lg text-[10.5px] font-bold text-[#1867FF] hover:bg-blue-50 cursor-pointer"
+                              >
+                                View
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Discover Meta Pages & IG Accounts */}
+                  {metaSearchSuggestions.discoverMatches.length > 0 && (
+                    <div className="p-2 border-b border-slate-100 last:border-b-0">
+                      <div className="px-2.5 py-1 flex items-center justify-between">
+                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                          Meta Pages &amp; IG Accounts
+                        </span>
+                        <span className="text-[10px] font-semibold text-slate-400">
+                          Click + Track to add
+                        </span>
+                      </div>
+                      {metaSearchSuggestions.discoverMatches.map((profile, dIdx) => {
+                        const flatIdx = metaSearchSuggestions.trackedMatches.length + dIdx;
+                        const isActive = activeSearchIdx === flatIdx;
+                        return (
+                          <div
+                            key={profile.id}
+                            id={`meta-search-opt-${flatIdx}`}
+                            role="option"
+                            aria-selected={isActive}
+                            onMouseEnter={() => setActiveSearchIdx(flatIdx)}
+                            onClick={() => handleTrackFromSearch(profile)}
+                            className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl cursor-pointer transition-colors ${
+                              isActive ? 'bg-blue-50/85' : 'hover:bg-slate-50'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <div className="relative w-8 h-8 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] font-black text-[12px] flex items-center justify-center shrink-0">
+                                {profile.name.charAt(0)}
+                                <span
+                                  className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white ${
+                                    profile.platform === 'Instagram' ? 'bg-pink-500' : 'bg-blue-600'
+                                  }`}
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1 min-w-0">
+                                  <span className="text-[12.5px] font-bold text-slate-900 truncate">
+                                    {profile.name}
+                                  </span>
+                                  {profile.verified && (
+                                    <BadgeCheck size={13} className="text-[#1867FF] shrink-0" />
+                                  )}
+                                </div>
+                                <div className="text-[11px] text-slate-500 font-medium truncate">
+                                  {profile.handle} • {profile.segment} • {formatCompact(profile.followers)} followers
+                                </div>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleTrackFromSearch(profile);
+                              }}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[11px] font-bold shadow-2xs transition-colors shrink-0 cursor-pointer"
+                            >
+                              <Plus size={12} strokeWidth={2.5} />
+                              <span>Track</span>
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Keyword / Caption Search Footer (Meta Ad Library style) */}
+                  {searchQuery.trim() !== '' && (
+                    <button
+                      type="button"
+                      id={`meta-search-opt-${flatSearchActions.length - 1}`}
+                      role="option"
+                      aria-selected={activeSearchIdx === flatSearchActions.length - 1}
+                      onMouseEnter={() => setActiveSearchIdx(flatSearchActions.length - 1)}
+                      onClick={() => {
+                        recordRecentSearch(searchQuery.trim());
+                        setIsSearchOpen(false);
+                      }}
+                      className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-[12px] transition-colors cursor-pointer ${
+                        activeSearchIdx === flatSearchActions.length - 1
+                          ? 'bg-blue-50/85 text-[#1867FF]'
+                          : 'bg-slate-50/60 hover:bg-slate-100/80 text-slate-700'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2 min-w-0 truncate">
+                        <Search size={13} className="text-[#1867FF] shrink-0" />
+                        <span className="truncate">
+                          Search competitor posts for <strong className="text-slate-900">"{searchQuery.trim()}"</strong>
+                        </span>
+                      </span>
+                      <span className="text-[10.5px] font-bold text-slate-400 shrink-0">
+                        {metaSearchSuggestions.captionMatchCount > 0
+                          ? `${metaSearchSuggestions.captionMatchCount} post match${metaSearchSuggestions.captionMatchCount > 1 ? 'es' : ''}`
+                          : 'Filter all'}
+                      </span>
+                    </button>
+                  )}
+
+                  {searchQuery.trim() !== '' &&
+                    metaSearchSuggestions.trackedMatches.length === 0 &&
+                    metaSearchSuggestions.discoverMatches.length === 0 && (
+                      <div className="px-4 py-3 text-[11.5px] text-slate-500 font-medium">
+                        No matching Meta pages found for "{searchQuery.trim()}". Use <strong>+ Track Competitor</strong> to add custom handles.
+                      </div>
+                    )}
+                </div>
               )}
             </div>
 

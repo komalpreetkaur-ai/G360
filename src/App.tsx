@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sidebar, PlatformBrandLogo } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
-import { UtilityRow } from './components/UtilityRow';
+import { UtilityRow, Filters, getPostBusinessVertical, getDealerGroupName } from './components/UtilityRow';
 import { StatsStrip } from './components/StatsStrip';
 import { TabBar } from './components/TabBar';
 import { PostCard } from './components/PostCard';
@@ -52,8 +52,16 @@ export default function App() {
   const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
   const [userProfile, setUserProfile] = useState<'publisher' | 'editor' | 'superadmin'>('superadmin');
-  const [filters, setFilters] = useState<{ postedBy: string[], platform: string[], postType: string[], dateRange: string }>({
-    postedBy: [], platform: [], postType: [], dateRange: 'Last 30 Days'
+  const [filters, setFilters] = useState<Filters>({
+    postedBy: [],
+    platform: [],
+    postType: [],
+    dateRange: 'Last 30 Days',
+    businessVertical: 'All',
+    zone: 'All',
+    region: 'All',
+    dealerGroup: 'All',
+    dealer: 'All'
   });
 
   // Modal & Toast States
@@ -107,6 +115,38 @@ export default function App() {
       const postedByMap: Record<string, string> = { 'admin': 'AGL', 'user': 'Brands', 'sarah': 'Dealer' };
       const mappedRole = postedByMap[post.postedBy] || post.postedBy;
       if (!filters.postedBy.includes(mappedRole)) {
+        match = false;
+      }
+    }
+
+    if (filters.businessVertical !== 'All' && getPostBusinessVertical(post) !== filters.businessVertical) {
+      match = false;
+    }
+
+    if (filters.zone !== 'All') {
+      const targetZone = filters.zone.toLowerCase();
+      if (!post.outlets.some(o => o.zone.toLowerCase() === targetZone)) {
+        match = false;
+      }
+    }
+
+    if (filters.region !== 'All') {
+      const targetRegion = filters.region.toLowerCase();
+      if (!post.outlets.some(o => o.region.toLowerCase() === targetRegion)) {
+        match = false;
+      }
+    }
+
+    if (filters.dealerGroup !== 'All') {
+      const targetGroup = filters.dealerGroup.toLowerCase();
+      if (!post.outlets.some(o => getDealerGroupName(o.name).toLowerCase() === targetGroup)) {
+        match = false;
+      }
+    }
+
+    if (filters.dealer !== 'All') {
+      const targetDealer = filters.dealer.toLowerCase();
+      if (!post.outlets.some(o => o.name.toLowerCase() === targetDealer)) {
         match = false;
       }
     }
@@ -441,7 +481,7 @@ export default function App() {
             <Topbar onCreatePost={setCurrentView} />
             <div className="flex-1 overflow-y-auto">
               <StatsStrip posts={posts} />
-              <UtilityRow filters={filters} onFilterChange={setFilters} />
+              <UtilityRow filters={filters} onFilterChange={setFilters} posts={posts} />
               <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} pendingCount={pendingCount} />
               
               <div className="p-4 sm:p-6 lg:p-8 relative z-10">

@@ -1,10 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Calendar, ChevronDown, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { format } from 'date-fns';
-import { SocionixMultiFilter } from './SocionixFilterDropdown';
+import { SocionixMultiFilter, SocionixSingleFilter } from './SocionixFilterDropdown';
+import { Post } from '../types';
 
 export function DateFilter({ selected, onChange, align = 'right' }: { selected: string, onChange: (selected: string) => void, align?: 'left' | 'right' }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -396,16 +397,117 @@ export interface Filters {
   platform: string[];
   postType: string[];
   dateRange: string;
+  businessVertical: string;
+  zone: string;
+  region: string;
+  dealerGroup: string;
+  dealer: string;
+}
+
+export function getPostBusinessVertical(post: Post): 'Two Wheelers' | 'Four Wheelers' | 'Premium Motorcycles' {
+  const haystack = `${post.accountName} ${post.caption} ${post.hashtags.join(' ')}`.toLowerCase();
+  if (
+    haystack.includes('adv 390') ||
+    haystack.includes('enduro') ||
+    haystack.includes('fmsci') ||
+    haystack.includes('ktmadventure')
+  ) {
+    return 'Premium Motorcycles';
+  }
+  if (
+    haystack.includes('drive in style') ||
+    haystack.includes('socionix motors') ||
+    haystack.includes('test track') ||
+    haystack.includes('new dealership')
+  ) {
+    return 'Four Wheelers';
+  }
+  return 'Two Wheelers';
+}
+
+export function getDealerGroupName(outletName: string): string {
+  const lower = outletName.toLowerCase();
+  if (lower.startsWith('kin automotive')) return 'Kin Automotive';
+  if (lower.startsWith('highway motor')) return 'Highway Motors';
+  if (lower.startsWith('north automotive')) return 'North Automotive';
+  if (lower.startsWith('vegas motor')) return 'Vegas Motor';
+  if (lower.startsWith('metro auto')) return 'Metro Auto Center';
+  if (lower.startsWith('bay area')) return 'Bay Area Automotive';
+  if (lower.startsWith('dallas wheels')) return 'Dallas Wheels';
+  if (lower.startsWith('pacific coast')) return 'Pacific Coast Motors';
+  return outletName.split(' ').slice(0, 2).join(' ');
+}
+
+function toTitleCase(value: string): string {
+  return value
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
 }
 
 export function UtilityRow({ 
   filters, 
-  onFilterChange 
+  onFilterChange,
+  posts = []
 }: { 
   filters?: Filters, 
-  onFilterChange?: (filters: Filters) => void 
+  onFilterChange?: (filters: Filters) => void,
+  posts?: Post[]
 }) {
-  const currentFilters = filters || { postedBy: [], platform: [], postType: [], dateRange: 'Last 30 Days' };
+  const currentFilters: Filters = filters || {
+    postedBy: [],
+    platform: [],
+    postType: [],
+    dateRange: 'Last 30 Days',
+    businessVertical: 'All',
+    zone: 'All',
+    region: 'All',
+    dealerGroup: 'All',
+    dealer: 'All'
+  };
+
+  const [stagedPlatform, setStagedPlatform] = useState<string>(
+    currentFilters.platform.length === 1 ? currentFilters.platform[0] : 'All'
+  );
+  const [stagedVertical, setStagedVertical] = useState<string>(currentFilters.businessVertical || 'All');
+  const [stagedZone, setStagedZone] = useState<string>(currentFilters.zone || 'All');
+  const [stagedRegion, setStagedRegion] = useState<string>(currentFilters.region || 'All');
+  const [stagedDealerGroup, setStagedDealerGroup] = useState<string>(currentFilters.dealerGroup || 'All');
+  const [stagedDealer, setStagedDealer] = useState<string>(currentFilters.dealer || 'All');
+
+  useEffect(() => {
+    setStagedPlatform(currentFilters.platform.length === 1 ? currentFilters.platform[0] : 'All');
+    setStagedVertical(currentFilters.businessVertical || 'All');
+    setStagedZone(currentFilters.zone || 'All');
+    setStagedRegion(currentFilters.region || 'All');
+    setStagedDealerGroup(currentFilters.dealerGroup || 'All');
+    setStagedDealer(currentFilters.dealer || 'All');
+  }, [
+    currentFilters.platform,
+    currentFilters.businessVertical,
+    currentFilters.zone,
+    currentFilters.region,
+    currentFilters.dealerGroup,
+    currentFilters.dealer
+  ]);
+
+  const regionOptions = useMemo(() => {
+    const raw = Array.from(new Set(posts.flatMap(p => p.outlets.map(o => o.region).filter(Boolean))));
+    const formatted = raw.length > 0 ? raw.map(toTitleCase).sort() : ['Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
+    return ['All', ...formatted];
+  }, [posts]);
+
+  const dealerGroupOptions = useMemo(() => {
+    const raw = Array.from(new Set(posts.flatMap(p => p.outlets.map(o => getDealerGroupName(o.name)).filter(Boolean)))).sort();
+    return ['All', ...raw];
+  }, [posts]);
+
+  const dealerOptions = useMemo(() => {
+    const raw = Array.from(new Set(posts.flatMap(p => p.outlets.map(o => o.name).filter(Boolean)))).sort();
+    return ['All', ...raw];
+  }, [posts]);
 
   const handleChange = (key: keyof Filters, value: any) => {
     if (onFilterChange) {
@@ -413,63 +515,161 @@ export function UtilityRow({
     }
   };
 
-  const hasActiveFilters = 
-    currentFilters.postedBy.length > 0 || 
-    currentFilters.platform.length > 0 || 
-    currentFilters.postType.length > 0;
+  const handleApplyFilters = () => {
+    if (onFilterChange) {
+      onFilterChange({
+        ...currentFilters,
+        platform: stagedPlatform === 'All' ? [] : [stagedPlatform],
+        businessVertical: stagedVertical,
+        zone: stagedZone,
+        region: stagedRegion,
+        dealerGroup: stagedDealerGroup,
+        dealer: stagedDealer
+      });
+    }
+  };
 
   const handleClearFilters = () => {
+    setStagedPlatform('All');
+    setStagedVertical('All');
+    setStagedZone('All');
+    setStagedRegion('All');
+    setStagedDealerGroup('All');
+    setStagedDealer('All');
     if (onFilterChange) {
       onFilterChange({
         postedBy: [],
         platform: [],
         postType: [],
-        dateRange: currentFilters.dateRange
+        dateRange: currentFilters.dateRange,
+        businessVertical: 'All',
+        zone: 'All',
+        region: 'All',
+        dealerGroup: 'All',
+        dealer: 'All'
       });
     }
   };
 
   return (
     <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 border-b border-border-default shrink-0 relative z-30">
-      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
-          <SocionixMultiFilter
-            label="Posted By"
-            options={['AGL', 'Brands', 'Dealer']}
-            selected={currentFilters.postedBy}
-            onChange={(val) => handleChange('postedBy', val)}
-            className="min-w-[130px] flex-1 sm:max-w-[200px]"
-          />
-          <SocionixMultiFilter
-            label="Platform"
-            options={['Facebook', 'Instagram']}
-            selected={currentFilters.platform}
-            onChange={(val) => handleChange('platform', val)}
-            className="min-w-[130px] flex-1 sm:max-w-[200px]"
-          />
-          <SocionixMultiFilter
-            label="Post Type"
-            options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
-            selected={currentFilters.postType}
-            onChange={(val) => handleChange('postType', val)}
-            className="min-w-[130px] flex-1 sm:max-w-[200px]"
-          />
-          {hasActiveFilters && (
-            <button 
-              type="button" 
-              onClick={handleClearFilters}
-              className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer focus:outline-none shrink-0"
-            >
-              Clear Filters
-            </button>
-          )}
+      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs flex flex-col gap-3">
+        {/* Top Row: Posted By, Post Type & Date Range */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 border-b border-slate-100">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+            <SocionixMultiFilter
+              label="Posted By"
+              options={['AGL', 'Brands', 'Dealer']}
+              selected={currentFilters.postedBy}
+              onChange={(val) => handleChange('postedBy', val)}
+              className="min-w-[130px] flex-1 sm:max-w-[200px]"
+            />
+            <SocionixMultiFilter
+              label="Post Type"
+              options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
+              selected={currentFilters.postType}
+              onChange={(val) => handleChange('postType', val)}
+              className="min-w-[130px] flex-1 sm:max-w-[200px]"
+            />
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <DateFilter 
+              selected={currentFilters.dateRange} 
+              onChange={(val) => handleChange('dateRange', val)} 
+            />
+          </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <DateFilter 
-            selected={currentFilters.dateRange} 
-            onChange={(val) => handleChange('dateRange', val)} 
+        {/* Bottom Row: Platform -> Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear */}
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
+          <SocionixSingleFilter
+            label="Platform"
+            value={stagedPlatform}
+            defaultValue="All"
+            onChange={setStagedPlatform}
+            options={[
+              { value: 'All', label: 'All Platforms' },
+              { value: 'Facebook', label: 'Facebook', dotColor: '#1877F2' },
+              { value: 'Instagram', label: 'Instagram', dotColor: '#E1306C' }
+            ]}
+            className="flex-1 min-w-[110px]"
           />
+
+          <SocionixSingleFilter
+            label="Business Vertical"
+            value={stagedVertical}
+            defaultValue="All"
+            onChange={setStagedVertical}
+            options={[
+              { value: 'All', label: 'All Verticals' },
+              { value: 'Two Wheelers', label: 'Two Wheelers' },
+              { value: 'Four Wheelers', label: 'Four Wheelers' },
+              { value: 'Premium Motorcycles', label: 'Premium Motorcycles' }
+            ]}
+            className="flex-[1.4] min-w-[155px]"
+          />
+
+          <SocionixSingleFilter
+            label="Zones"
+            value={stagedZone}
+            defaultValue="All"
+            onChange={setStagedZone}
+            options={[
+              { value: 'All', label: 'All Zones' },
+              { value: 'North', label: 'North' },
+              { value: 'South', label: 'South' },
+              { value: 'East', label: 'East' },
+              { value: 'West', label: 'West' }
+            ]}
+            className="flex-[0.85] min-w-[96px]"
+          />
+
+          <SocionixSingleFilter
+            label="Regions"
+            value={stagedRegion}
+            defaultValue="All"
+            onChange={setStagedRegion}
+            options={regionOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Regions' : opt }))}
+            className="flex-[0.95] min-w-[105px]"
+          />
+
+          <SocionixSingleFilter
+            label="Dealer Group"
+            value={stagedDealerGroup}
+            defaultValue="All"
+            onChange={setStagedDealerGroup}
+            options={dealerGroupOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Groups' : opt }))}
+            className="flex-[1.15] min-w-[130px]"
+            align="right"
+          />
+
+          <SocionixSingleFilter
+            label="Dealer"
+            value={stagedDealer}
+            defaultValue="All"
+            onChange={setStagedDealer}
+            options={dealerOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Dealers' : opt }))}
+            className="flex-[0.95] min-w-[105px]"
+            align="right"
+          />
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleApplyFilters}
+              className="h-[40px] px-4 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
+            >
+              Apply
+            </button>
+            <button
+              type="button"
+              onClick={handleClearFilters}
+              className="h-[40px] px-4 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
         </div>
       </div>
     </div>

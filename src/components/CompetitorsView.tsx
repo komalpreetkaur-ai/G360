@@ -1646,7 +1646,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1100px]">
+            <table className="w-full text-left border-collapse min-w-[980px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3.5 px-4 text-center w-14">Rank</th>
@@ -1672,7 +1672,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       Static
                     </span>
                   </th>
-                  <th className="py-3.5 px-3 text-left">Format Mix</th>
                   <th className="py-3.5 px-3 text-right">Total Reach</th>
                   <th className="py-3.5 px-3 text-right">Avg Reach / Post</th>
                   <th className="py-3.5 pl-3 pr-4 text-right">Avg. ER</th>
@@ -1752,22 +1751,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         <div className="font-bold text-slate-700">{comp.periodImages}</div>
                         <div className="text-[10.5px] text-slate-400 font-medium">{imgPct}%</div>
                       </td>
-                      <td className="py-3.5 px-3 whitespace-nowrap">
-                        <div
-                          className="w-28 h-2 rounded-full bg-slate-100 overflow-hidden flex gap-[1px]"
-                          title={`${comp.periodReels} Reels (${reelPct}%) · ${comp.periodCarousels} Carousel (${carPct}%) · ${comp.periodImages} Static (${imgPct}%)`}
-                        >
-                          {reelPct > 0 && (
-                            <div className="h-full bg-[#1867FF]" style={{ width: `${reelPct}%` }} />
-                          )}
-                          {carPct > 0 && (
-                            <div className="h-full bg-amber-400" style={{ width: `${carPct}%` }} />
-                          )}
-                          {imgPct > 0 && (
-                            <div className="h-full bg-slate-300" style={{ width: `${imgPct}%` }} />
-                          )}
-                        </div>
-                      </td>
                       <td className="py-3.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
                         {formatCompact(comp.periodReach)}
                       </td>
@@ -1782,7 +1765,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   })
                 ) : (
                   <tr>
-                    <td colSpan={12} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                    <td colSpan={11} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
                       No competitors match your active filters or search query.
                     </td>
                   </tr>

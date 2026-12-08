@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 
 export function PostCardSkeleton() {
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-[16px] border border-border-default bg-white shadow-sm h-[435px]">
+    <div className="group relative flex flex-col overflow-hidden rounded-[16px] border border-border-default bg-white shadow-sm h-full">
       {/* Shimmer overlay */}
       <motion.div
         className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-white/50 to-transparent -skew-x-12"
@@ -29,7 +29,7 @@ export function PostCardSkeleton() {
       </div>
 
       {/* IMAGE ZONE */}
-      <div className="w-full h-[172px] bg-bg-page shrink-0 relative z-0" />
+      <div className="w-full aspect-square bg-bg-page shrink-0 relative z-0" />
 
       {/* BODY ZONE */}
       <div className="flex flex-col gap-3 p-3 relative z-0 mt-2">

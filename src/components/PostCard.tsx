@@ -96,7 +96,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
   return (
     <div 
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-[435px] ${cardBorderClass}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-full ${cardBorderClass}`}
       onClick={onClick}
       tabIndex={0}
       role="button"
@@ -119,7 +119,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
       </div>
 
       {/* IMAGE ZONE */}
-      <div className={`relative w-full overflow-hidden bg-bg-surface-secondary shrink-0 h-[172px]`}>
+      <div className="relative w-full aspect-square overflow-hidden bg-bg-surface-secondary shrink-0">
         <div className="absolute top-2 left-2 z-10 flex gap-1.5 select-none">
           {post.isClone ? (
             <div className="px-2 py-0.5 rounded-[6px] bg-[#E0F2FE]/95 backdrop-blur-sm text-[#0369A1] border border-[#BAE6FD] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center select-none">

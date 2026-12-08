@@ -25,7 +25,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   const [imageError, setImageError] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [previewPlatform, setPreviewPlatform] = useState<'instagram' | 'facebook'>('instagram');
-  const [previewMode, setPreviewMode] = useState<'ad' | 'organic'>('ad');
   const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light');
   const [isLiked, setIsLiked] = useState(false);
   const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
@@ -293,8 +292,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
   const renderPostPreview = () => {
     const isDark = previewTheme === 'dark';
-    const isAd = previewMode === 'ad';
-    const primaryLocation = post.outlets?.[0]?.city ? `${post.outlets[0].city}, India` : 'Bengaluru, India';
     const handleSlug = post.accountName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'brand_official';
     const captionText = post.caption?.trim() || '';
     const shouldTruncate = captionText.length > 95 && !isCaptionExpanded;
@@ -395,28 +392,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
               </button>
             </div>
 
-            {/* Ad vs Organic State Switcher */}
-            <div className="flex items-center bg-white border border-slate-200/90 p-0.5 rounded-xl shadow-2xs">
-              <button
-                type="button"
-                onClick={() => setPreviewMode('ad')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                  isAd ? 'bg-[#1867FF] text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Ad View
-              </button>
-              <button
-                type="button"
-                onClick={() => setPreviewMode('organic')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                  !isAd ? 'bg-slate-800 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Organic
-              </button>
-            </div>
-
             {/* Light / Dark Mode Switch */}
             <div className="flex items-center bg-white border border-slate-200/90 p-0.5 rounded-xl shadow-2xs">
               <button
@@ -510,7 +485,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                             <BadgeCheck className="w-3 h-3 text-[#3897F0] shrink-0" />
                           </div>
                           <span className="text-[9px] text-white/80 block leading-none">
-                            {isAd ? 'Sponsored' : post.type === 'STORY' ? '2h ago' : 'Reels'}
+                            Sponsored
                           </span>
                         </div>
                       </div>
@@ -554,12 +529,10 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                       </div>
                     </div>
 
-                    {isAd && (
-                      <div className="w-full h-8 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white px-3 flex items-center justify-between text-[11px] font-bold shadow-sm">
-                        <span>Learn More</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </div>
-                    )}
+                    <div className="w-full h-8 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white px-3 flex items-center justify-between text-[11px] font-bold shadow-sm">
+                      <span>Learn More</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </div>
                   </div>
                 </div>
               ) : previewPlatform === 'facebook' ? (
@@ -577,7 +550,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <BadgeCheck className="w-3.5 h-3.5 text-[#1877F2] shrink-0" />
                         </div>
                         <div className={`flex items-center gap-1 text-[10px] mt-0.5 ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-                          <span>{isAd ? 'Sponsored' : 'Just now'}</span>
+                          <span>Sponsored</span>
                           <span>•</span>
                           <Globe className="w-2.5 h-2.5" />
                         </div>
@@ -609,21 +582,19 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                   {renderMediaContent(post.type === 'VIDEO' || post.type === 'COVER_IMAGE' ? 'aspect-video' : 'aspect-[4/3]')}
 
                   {/* FB Ad Headline & CTA Strip */}
-                  {isAd && (
-                    <div className={`px-3.5 py-2.5 flex items-center justify-between gap-2 border-b ${isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-slate-50 border-slate-200/80'}`}>
-                      <div className="min-w-0">
-                        <div className={`text-[9px] font-bold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-                          {handleSlug}.socionix.in
-                        </div>
-                        <div className="text-[11.5px] font-extrabold truncate">
-                          {post.accountName} • {post.category}
-                        </div>
+                  <div className={`px-3.5 py-2.5 flex items-center justify-between gap-2 border-b ${isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-slate-50 border-slate-200/80'}`}>
+                    <div className="min-w-0">
+                      <div className={`text-[9px] font-bold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                        {handleSlug}.socionix.in
                       </div>
-                      <span className={`px-3 py-1.5 rounded-md text-[11px] font-bold shrink-0 ${isDark ? 'bg-neutral-800 text-white' : 'bg-slate-200/85 text-slate-900'}`}>
-                        Learn More
-                      </span>
+                      <div className="text-[11.5px] font-extrabold truncate">
+                        {post.accountName} • {post.category}
+                      </div>
                     </div>
-                  )}
+                    <span className={`px-3 py-1.5 rounded-md text-[11px] font-bold shrink-0 ${isDark ? 'bg-neutral-800 text-white' : 'bg-slate-200/85 text-slate-900'}`}>
+                      Learn More
+                    </span>
+                  </div>
 
                   {/* FB Reactions & Actions */}
                   <div className={`px-3.5 py-2 flex items-center justify-between text-[10.5px] border-b ${isDark ? 'border-neutral-800 text-neutral-400' : 'border-slate-100 text-slate-500'}`}>
@@ -674,7 +645,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                           <BadgeCheck className="w-3.5 h-3.5 text-[#0095F6] shrink-0" />
                         </div>
                         <span className={`text-[9.5px] block leading-none mt-0.5 truncate ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-                          {isAd ? 'Sponsored' : primaryLocation}
+                          Sponsored
                         </span>
                       </div>
                     </div>
@@ -685,12 +656,10 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                   {renderMediaContent(post.type === 'VIDEO' || post.type === 'COVER_IMAGE' ? 'aspect-video' : 'aspect-square')}
 
                   {/* IG Sponsored CTA Banner */}
-                  {isAd && (
-                    <div className={`px-3.5 py-2 flex items-center justify-between text-[11px] font-bold border-b ${isDark ? 'bg-[#12253E] text-sky-300 border-neutral-800' : 'bg-[#EFF6FF] text-[#1867FF] border-blue-100'}`}>
-                      <span>Learn More</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  )}
+                  <div className={`px-3.5 py-2 flex items-center justify-between text-[11px] font-bold border-b ${isDark ? 'bg-[#12253E] text-sky-300 border-neutral-800' : 'bg-[#EFF6FF] text-[#1867FF] border-blue-100'}`}>
+                    <span>Learn More</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </div>
 
                   {/* IG Action Icons */}
                   <div className="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between">

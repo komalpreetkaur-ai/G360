@@ -26,7 +26,10 @@ import {
   TrendingDown,
   Check,
   Layers,
-  Sparkles
+  Sparkles,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -667,6 +670,21 @@ export function ReportsView() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 9;
 
+  // Sorting state
+  type ReportSortKey = keyof ReportRow;
+  const [sortKey, setSortKey] = useState<ReportSortKey>('sNo');
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+
+  const handleSort = (key: ReportSortKey) => {
+    if (sortKey === key) {
+      setSortDirection(prev => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+    setCurrentPage(1);
+  };
+
   // Active platform tab inside the ER by format section (Instagram vs Facebook only)
   const [formatPlatformTab, setFormatPlatformTab] = useState<'Instagram' | 'Facebook'>('Instagram');
 
@@ -1152,18 +1170,83 @@ export function ReportsView() {
     return `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%`;
   };
 
+  // Sorting Logic
+  const sortedData = useMemo(() => {
+    const copy = [...filteredData];
+    copy.sort((a, b) => {
+      const aVal = a[sortKey];
+      const bVal = b[sortKey];
+      if (aVal === bVal) return a.sNo - b.sNo;
+      if (aVal === undefined || aVal === null || aVal === '-') return 1;
+      if (bVal === undefined || bVal === null || bVal === '-') return -1;
+
+      let cmp = 0;
+      if (typeof aVal === 'number' && typeof bVal === 'number') {
+        cmp = aVal - bVal;
+      } else {
+        cmp = String(aVal).localeCompare(String(bVal), undefined, { numeric: true, sensitivity: 'base' });
+      }
+      if (cmp === 0) return a.sNo - b.sNo;
+      return sortDirection === 'asc' ? cmp : -cmp;
+    });
+    return copy;
+  }, [filteredData, sortKey, sortDirection]);
+
   // Pagination Logic
-  const totalPages = Math.ceil(filteredData.length / itemsPerPage) || 1;
+  const totalPages = Math.ceil(sortedData.length / itemsPerPage) || 1;
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
-    return filteredData.slice(start, start + itemsPerPage);
-  }, [filteredData, currentPage]);
+    return sortedData.slice(start, start + itemsPerPage);
+  }, [sortedData, currentPage]);
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
     }
   };
+
+  // Reports table column metadata (single source of truth for sortable headers)
+  const reportColumns: Array<{
+    key: ReportSortKey;
+    label: string;
+    thClassName: string;
+    align?: 'center' | 'left';
+  }> = [
+    { key: 'sNo', label: 'S.No', thClassName: 'sticky left-0 bg-[#F8FAFC] px-2.5 py-4 font-bold text-slate-600 w-[60px] min-w-[60px] max-w-[60px] text-center border-r border-[#E2E8F0] z-30', align: 'center' },
+    { key: 'dealerOutlet', label: 'Dealer Outlet', thClassName: 'sticky left-[60px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-700 w-[260px] min-w-[260px] max-w-[260px] border-r border-[#E2E8F0] z-30' },
+    { key: 'dealerCode', label: 'Dealer Code', thClassName: 'sticky left-[320px] bg-[#F8FAFC] px-2.5 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r border-[#E2E8F0] z-30' },
+    { key: 'zone', label: 'Zone', thClassName: 'sticky left-[430px] bg-[#F8FAFC] px-5 py-4 font-bold text-slate-600 w-[100px] min-w-[100px] max-w-[100px] border-r border-[#E2E8F0] z-30' },
+    { key: 'region', label: 'Region', thClassName: 'sticky left-[530px] bg-[#F8FAFC] px-5 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r-2 border-slate-300 z-30 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)]' },
+    { key: 'state', label: 'State', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[140px] border-r border-[#E2E8F0]' },
+    { key: 'platform', label: 'Platform', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0]' },
+    { key: 'pageId', label: 'Page Id', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0]' },
+    { key: 'status', label: 'Status', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]' },
+    { key: 'period', label: 'Period', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]' },
+    { key: 'publishedPost', label: 'Published Post', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[155px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'publishedStaticPost', label: 'Static Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'publishedVideoPost', label: 'Video Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'publishedStoryPost', label: 'Story Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'dealerPublishedPosts', label: 'Dealer Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'adminPublishedPosts', label: 'Admin Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'sentForApproval', label: 'Sent For Approval', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'rejectedPost', label: 'Rejected Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[145px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'approvedPost', label: 'Approved Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'awaitingApproval', label: 'Awaiting Approval', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'totalPagePost', label: 'Total Page Post', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'totalFailedPost', label: 'Total Failed Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[165px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'totalFollowers', label: 'Total Followers', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'netFollowers', label: 'Net Followers', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'reach', label: 'Post Reach', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[145px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'engagements', label: 'Total Engagements', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[180px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'likes', label: 'Likes & Reactions', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'comments', label: 'Comments', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[135px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'shares', label: 'Shares', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[130px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'prevMonthPosts', label: 'Prev. Month Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'newFollowersPaid', label: 'New Followers Paid', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[180px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'newFollowersOrganic', label: 'New Followers Organic', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[200px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'reachPaid', label: 'Reach Paid', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[135px] border-r border-[#E2E8F0] text-center', align: 'center' },
+    { key: 'reachOrganic', label: 'Reach Organic', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[145px] text-center', align: 'center' }
+  ];
 
   // CSV Export
   const handleDownloadCSV = () => {
@@ -1177,7 +1260,7 @@ export function ReportsView() {
       'New Followers Paid', 'New Followers Organic', 'Reach Paid', 'Reach Organic'
     ];
 
-    const rows = filteredData.map(row => [
+    const rows = sortedData.map(row => [
       row.sNo,
       `"${row.dealerOutlet}"`,
       `"${row.dealerName}"`,
@@ -1248,6 +1331,9 @@ export function ReportsView() {
         .reports-table th.sticky {
           z-index: 30 !important;
           background-color: #F8FAFC !important;
+        }
+        .reports-table th.sticky:hover {
+          background-color: #F1F5F9 !important;
         }
         .reports-table td.sticky {
           z-index: 10 !important;
@@ -1395,9 +1481,6 @@ export function ReportsView() {
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-white justify-between gap-3 shrink-0 border-b border-[#E2E8F0] z-20 relative">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <h1 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-[#0F172A]">Reports</h1>
-          <span className="text-[11px] sm:text-[11.5px] font-bold px-2.5 sm:px-3 py-1 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200">
-            Performance Overview
-          </span>
         </div>
         <button 
           onClick={handleDownloadCSV}
@@ -1899,58 +1982,34 @@ export function ReportsView() {
           <div className="w-full overflow-x-auto relative flex-1 min-h-[500px] table-scroll-container">
             <table className="w-full reports-table text-left text-[13px] min-w-max">
               
-              {/* Table Header with Roomy Columns & No Truncation */}
+              {/* Table Header with Roomy Sortable Columns & No Truncation */}
               <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-0 z-20">
                 <tr>
-                  {/* Sticky columns in header: S.No (0px), Dealer Outlet (60px), Dealer Code (320px), Zone (430px), Region (530px) */}
-                  <th className="sticky left-0 bg-[#F8FAFC] px-4 py-4 font-bold text-slate-600 w-[60px] min-w-[60px] max-w-[60px] text-center border-r border-[#E2E8F0] z-30">
-                    S.No
-                  </th>
-                  <th className="sticky left-[60px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-700 w-[260px] min-w-[260px] max-w-[260px] border-r border-[#E2E8F0] z-30">
-                    Dealer Outlet
-                  </th>
-                  <th className="sticky left-[320px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r border-[#E2E8F0] z-30">
-                    Dealer Code
-                  </th>
-                  <th className="sticky left-[430px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-600 w-[100px] min-w-[100px] max-w-[100px] border-r border-[#E2E8F0] z-30">
-                    Zone
-                  </th>
-                  <th className="sticky left-[530px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r-2 border-slate-300 z-30 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)]">
-                    Region
-                  </th>
-                  
-                  {/* Expanded Horizontally Scrolling Columns */}
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[140px] border-r border-[#E2E8F0]">State</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0]">Platform</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0]">Page Id</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]">Status</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]">Period</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[140px] border-r border-[#E2E8F0] text-center">Published Post</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center">Static Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center">Video Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center">Story Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center">Dealer Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center">Admin Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center">Sent For Approval</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0] text-center">Rejected Post</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[140px] border-r border-[#E2E8F0] text-center">Approved Post</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center">Awaiting Approval</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[140px] border-r border-[#E2E8F0] text-center">Total Page Post</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[140px] border-r border-[#E2E8F0] text-center">Total Failed Post</th>
-                  
-                  {/* Expanded Engagement & KPI Specific Columns */}
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[150px] border-r border-[#E2E8F0] text-center">Total Followers</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0] text-center">Net Followers</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[140px] border-r border-[#E2E8F0] text-center">Post Reach</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[160px] border-r border-[#E2E8F0] text-center">Total Engagements</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[140px] border-r border-[#E2E8F0] text-center">Likes & Reactions</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[130px] border-r border-[#E2E8F0] text-center">Comments</th>
-                  <th className="px-6 py-4 font-bold text-slate-700 min-w-[130px] border-r border-[#E2E8F0] text-center">Shares</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center">Prev. Month Posts</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center">New Followers Paid</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[180px] border-r border-[#E2E8F0] text-center">New Followers Organic</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0] text-center">Reach Paid</th>
-                  <th className="px-6 py-4 font-bold text-slate-600 min-w-[130px] text-center">Reach Organic</th>
+                  {reportColumns.map((col) => {
+                    const isActive = sortKey === col.key;
+                    return (
+                      <th
+                        key={col.key}
+                        onClick={() => handleSort(col.key)}
+                        aria-sort={isActive ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                        title={`Sort by ${col.label}`}
+                        className={`${col.thClassName} cursor-pointer select-none hover:bg-slate-100/90 transition-colors group/th`}
+                      >
+                        <div className={`inline-flex items-center gap-1 whitespace-nowrap ${col.align === 'center' ? 'justify-center' : ''}`}>
+                          <span className={isActive ? 'text-[#1867FF]' : ''}>{col.label}</span>
+                          {isActive ? (
+                            sortDirection === 'asc' ? (
+                              <ArrowUp className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                            ) : (
+                              <ArrowDown className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                            )
+                          ) : (
+                            <ArrowUpDown className="w-3 h-3 text-slate-400/80 group-hover/th:text-slate-600 shrink-0 transition-colors" />
+                          )}
+                        </div>
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               

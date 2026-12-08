@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, ChevronLeft, ChevronRight, Star, Settings2, Share, 
   User, Image as ImageIcon, Trash2, PlayCircle, Play, 
-  ListFilter, ChevronDown, Facebook, Instagram, Check
+  ListFilter, ChevronDown, Facebook, Instagram, Check,
+  BadgeCheck, Bookmark, Globe, Heart, MessageCircle, Moon, Send, Sun, ThumbsUp
 } from 'lucide-react';
 import { Post } from '../types';
 
@@ -23,6 +24,11 @@ interface DetailPanelProps {
 export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDelete, onApprove, onReject, onUpdatePost, currentUserRole }: DetailPanelProps) {
   const [imageError, setImageError] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [previewPlatform, setPreviewPlatform] = useState<'instagram' | 'facebook'>('instagram');
+  const [previewMode, setPreviewMode] = useState<'ad' | 'organic'>('ad');
+  const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light');
+  const [isLiked, setIsLiked] = useState(false);
+  const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
 
   // Filters State
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
@@ -89,6 +95,9 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   useEffect(() => {
     setImageError(false);
     setCurrentImageIndex(0);
+    setPreviewPlatform(post?.platform === 'facebook' ? 'facebook' : 'instagram');
+    setIsLiked(false);
+    setIsCaptionExpanded(false);
     // Reset filters when a new post is selected
     setFilterOutletName('');
     setFilterZone('');
@@ -283,252 +292,465 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
   };
 
   const renderPostPreview = () => {
-    if (post.type === 'REEL') {
-      return (
-        <div className="flex justify-center w-full my-4 mb-8">
-          <div className="relative w-[260px] aspect-[9/16] rounded-2xl bg-black shadow-xl overflow-hidden shrink-0 flex flex-col justify-between select-none">
-            {/* Header info */}
-            <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/50 to-transparent z-10 p-3 flex justify-between items-center text-white">
-              <span className="text-[11px] font-bold tracking-wide uppercase">Reels</span>
-              <svg className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+    const isDark = previewTheme === 'dark';
+    const isAd = previewMode === 'ad';
+    const primaryLocation = post.outlets?.[0]?.city ? `${post.outlets[0].city}, India` : 'Bengaluru, India';
+    const handleSlug = post.accountName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'brand_official';
+    const captionText = post.caption?.trim() || '';
+    const shouldTruncate = captionText.length > 95 && !isCaptionExpanded;
+    const displayCaption = shouldTruncate ? `${captionText.slice(0, 95)}...` : captionText;
+    const formattedHashtags = postHashtags.filter(tag => !captionText.toLowerCase().includes(tag.toLowerCase()));
+    const mediaSrc = imagesList[currentImageIndex];
+
+    const renderMediaContent = (aspectClass: string, isVerticalOverlay = false) => (
+      <div className={`relative w-full ${aspectClass} ${isDark ? 'bg-neutral-950' : 'bg-slate-100'} flex items-center justify-center overflow-hidden`}>
+        {imageError ? (
+          <div className={`w-full h-full flex flex-col items-center justify-center gap-1.5 select-none ${isDark ? 'bg-neutral-900 text-neutral-500' : 'bg-slate-100 text-slate-400'}`}>
+            <ImageIcon className="w-8 h-8 opacity-60" strokeWidth={1.5} />
+            <span className="text-[10px] font-bold uppercase tracking-wider">Preview not available</span>
+          </div>
+        ) : (
+          <img
+            src={mediaSrc}
+            alt={`${post.accountName} ${previewPlatform} preview`}
+            className="w-full h-full object-cover"
+            onError={() => setImageError(true)}
+          />
+        )}
+
+        {(post.type === 'VIDEO' || post.type === 'REEL') && !isVerticalOverlay && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/15">
+            <PlayCircle className="w-11 h-11 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]" strokeWidth={1.5} />
+          </div>
+        )}
+
+        {hasCarousel && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={prevImage}
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 transition-colors backdrop-blur-xs z-20 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={nextImage}
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full bg-black/55 text-white hover:bg-black/75 transition-colors backdrop-blur-xs z-20 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/60 text-white text-[9.5px] font-bold tabular-nums backdrop-blur-xs z-20">
+              {currentImageIndex + 1}/{imagesList.length}
+            </span>
+          </>
+        )}
+      </div>
+    );
+
+    return (
+      <div className="mb-7 rounded-[22px] border border-slate-200/90 bg-slate-50/70 p-3.5 sm:p-5 relative overflow-hidden">
+        {/* Subtle studio dot grid */}
+        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:14px_14px] opacity-40 pointer-events-none" />
+
+        {/* Preview Stage Toolbar */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 mb-4">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              Live Platform Preview
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-white border border-slate-200/80 text-[10px] font-bold text-slate-600 uppercase">
+              {post.type.replace('_', ' ')}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Platform Switcher */}
+            <div className="flex items-center bg-white border border-slate-200/90 p-0.5 rounded-xl shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setPreviewPlatform('instagram')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  previewPlatform === 'instagram'
+                    ? 'bg-pink-50 text-[#D0176F] shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                <span>Instagram</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewPlatform('facebook')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  previewPlatform === 'facebook'
+                    ? 'bg-blue-50 text-[#1867FF] shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Facebook className="w-3.5 h-3.5" />
+                <span>Facebook</span>
+              </button>
             </div>
 
-            {/* Media Image */}
-            {imageError ? (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-black/60 text-white/50 gap-1.5 z-0">
-                <ImageIcon className="w-6 h-6" />
-                <span className="text-[9px]">Preview not available</span>
-              </div>
-            ) : (
-              <img 
-                src={imagesList[currentImageIndex]} 
-                alt="Reel preview" 
-                className="absolute inset-0 w-full h-full object-cover"
-                onError={() => setImageError(true)}
-              />
-            )}
-
-            {/* Play overlay in center */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/5 z-0">
-              <Play className="w-10 h-10 text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]" fill="currentColor" />
+            {/* Ad vs Organic State Switcher */}
+            <div className="flex items-center bg-white border border-slate-200/90 p-0.5 rounded-xl shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setPreviewMode('ad')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  isAd ? 'bg-[#1867FF] text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                Ad View
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode('organic')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                  !isAd ? 'bg-slate-800 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                Organic
+              </button>
             </div>
 
-            {/* Bottom Overlay & Right-side action bar */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 pt-12 text-white z-10 flex items-end justify-between gap-3">
-              {/* Account + Caption */}
-              <div className="flex-1 flex flex-col gap-1.5 min-w-0">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-primary text-white border border-white/50 shrink-0 overflow-hidden flex items-center justify-center text-[10px] font-bold">
-                    {post.accountName.slice(0, 2).toUpperCase()}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold leading-tight truncate">{post.accountName}</div>
-                    <div className="text-[8px] opacity-80 leading-none">Sponsored</div>
-                  </div>
-                </div>
-                <p className="text-[10px] leading-relaxed line-clamp-3 opacity-95">
-                  {post.caption}
-                </p>
-                <div className="flex items-center gap-1.5 mt-0.5 text-[9px] bg-white/10 backdrop-blur-md rounded-full px-2.5 py-0.5 w-fit border border-white/10 max-w-full">
-                  <svg className="w-2.5 h-2.5 shrink-0 animate-spin" style={{ animationDuration: '6s' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-                  <span className="truncate">Original Audio • {post.accountName}</span>
-                </div>
-              </div>
-
-              {/* Action column */}
-              <div className="flex flex-col items-center gap-3.5 shrink-0">
-                <div className="flex flex-col items-center gap-1 cursor-pointer group/icon">
-                  <svg className="w-5 h-5 text-white/90 group-hover/icon:scale-110 transition-transform drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span className="text-[8.5px] font-medium drop-shadow-md">1.2k</span>
-                </div>
-                <div className="flex flex-col items-center gap-1 cursor-pointer group/icon">
-                  <svg className="w-5 h-5 text-white/90 group-hover/icon:scale-110 transition-transform drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                  <span className="text-[8.5px] font-medium drop-shadow-md">45</span>
-                </div>
-                <div className="flex flex-col items-center gap-1 cursor-pointer group/icon">
-                  <svg className="w-5 h-5 text-white/90 group-hover/icon:scale-110 transition-transform drop-shadow-md -rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                  <span className="text-[8.5px] font-medium drop-shadow-md">120</span>
-                </div>
-                <div className="w-5.5 h-5.5 rounded bg-white/20 border border-white/40 flex items-center justify-center overflow-hidden cursor-pointer">
-                  <div className="w-3.5 h-3.5 rounded-full bg-primary flex items-center justify-center text-[5px] font-bold text-white uppercase">{post.accountName.slice(0, 1)}</div>
-                </div>
-              </div>
+            {/* Light / Dark Mode Switch */}
+            <div className="flex items-center bg-white border border-slate-200/90 p-0.5 rounded-xl shadow-2xs">
+              <button
+                type="button"
+                aria-label="Light preview theme"
+                onClick={() => setPreviewTheme('light')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  !isDark ? 'bg-amber-50 text-amber-500' : 'text-slate-400 hover:text-slate-700'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Dark preview theme"
+                onClick={() => setPreviewTheme('dark')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  isDark ? 'bg-slate-900 text-indigo-300' : 'text-slate-400 hover:text-slate-700'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         </div>
-      );
-    }
 
-    if (post.type === 'STORY') {
-      return (
-        <div className="flex justify-center w-full my-4 mb-8">
-          <div className="relative w-[260px] aspect-[9/16] rounded-2xl bg-black shadow-xl overflow-hidden shrink-0 flex flex-col justify-between select-none">
-            {/* Story Progress Bars at top */}
-            <div className="absolute top-2.5 inset-x-2.5 z-20 flex gap-1 px-1">
-              <div className="h-0.5 flex-1 bg-white/40 rounded-full overflow-hidden">
-                <div className="h-full w-2/3 bg-white" /> {/* Mock active bar */}
-              </div>
+        {/* Device Frame Preview Canvas */}
+        <div className="relative z-10 flex justify-center">
+          <div className="relative w-full max-w-[336px] rounded-[34px] border-[8px] border-[#181A1F] bg-[#181A1F] shadow-2xl overflow-hidden">
+            {/* Dynamic Island */}
+            <div className="absolute left-1/2 top-2 z-30 h-[20px] w-[78px] -translate-x-1/2 rounded-full bg-[#181A1F] flex items-center justify-between px-2 pointer-events-none">
+              <div className="w-2 h-2 rounded-full bg-slate-800" />
+              <div className="w-1.5 h-1.5 rounded-full bg-indigo-950" />
             </div>
 
-            {/* Header: user info and controls */}
-            <div className="absolute top-4.5 inset-x-0 h-12 bg-gradient-to-b from-black/50 to-transparent z-10 px-3 flex justify-between items-center text-white">
-              <div className="flex items-center gap-2">
-                <div className="w-6.5 h-6.5 rounded-full bg-primary text-white border border-white/50 shrink-0 overflow-hidden flex items-center justify-center text-[9px] font-bold">
-                  {post.accountName.slice(0, 2).toUpperCase()}
-                </div>
-                <div>
-                  <div className="text-[10px] font-bold leading-tight flex items-center gap-1">
-                     <span>{post.accountName}</span>
-                     <span className="text-[8px] opacity-70 font-normal">2h</span>
+            <div className={`flex flex-col overflow-hidden select-none ${isDark ? 'bg-[#0B0B0D] text-white' : 'bg-white text-slate-900'}`}>
+              {/* Status Bar */}
+              <div className="h-9 pt-4 px-5 flex justify-between items-center text-[10px] font-bold shrink-0">
+                <span>9:41</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-extrabold">5G</span>
+                  <div className={`w-4 h-2 border rounded-[3px] p-[1px] flex items-center ${isDark ? 'border-white/70' : 'border-slate-900/70'}`}>
+                    <div className={`h-full w-full rounded-[1px] ${isDark ? 'bg-white' : 'bg-slate-900'}`} />
                   </div>
-                  <div className="text-[7.5px] opacity-80 leading-none">Sponsored</div>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-3.5 h-3.5 cursor-pointer opacity-90 hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
-                <X className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100" onClick={(e) => { e.stopPropagation(); onClose(); }} />
-              </div>
-            </div>
 
-            {/* Media Image */}
-            {imageError ? (
-              <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-black/60 text-white/50 gap-1.5 z-0">
-                <ImageIcon className="w-6 h-6" />
-                <span className="text-[9px]">Preview not available</span>
-              </div>
-            ) : (
-              <img 
-                src={imagesList[currentImageIndex]} 
-                alt="Story preview" 
-                className="absolute inset-0 w-full h-full object-cover"
-                onError={() => setImageError(true)}
-              />
-            )}
+              {/* ── CASE 1: REEL / STORY VERTICAL AD & POST PREVIEW ── */}
+              {(post.type === 'REEL' || post.type === 'STORY') ? (
+                <div className="relative w-full aspect-[9/15] bg-black overflow-hidden flex flex-col justify-between text-white">
+                  {imageError ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-white/50 gap-1.5">
+                      <ImageIcon className="w-7 h-7" />
+                      <span className="text-[10px]">Preview not available</span>
+                    </div>
+                  ) : (
+                    <img
+                      src={mediaSrc}
+                      alt={`${post.type} preview`}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={() => setImageError(true)}
+                    />
+                  )}
 
-            {/* Bottom text overlay */}
-            {post.caption && (
-              <div className="absolute inset-x-3 bottom-16 bg-black/45 backdrop-blur-md border border-white/10 rounded-xl p-2.5 text-white z-10 text-[9.5px] leading-relaxed max-h-[80px] overflow-hidden text-center">
-                {post.caption}
-              </div>
-            )}
+                  {post.type === 'REEL' && (
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/10">
+                      <Play className="w-11 h-11 text-white/90 drop-shadow-md" fill="currentColor" />
+                    </div>
+                  )}
 
-            {/* Story Reply bar at the very bottom */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-6 text-white z-10 flex items-center justify-between gap-3">
-              <div className="flex-1 h-8.5 rounded-full border border-white/40 bg-black/20 backdrop-blur-md px-3.5 flex items-center text-white/60 text-[10px]">
-                Send message...
-              </div>
-              <div className="flex items-center gap-3 text-white">
-                <svg className="w-5 h-5 cursor-pointer hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                <svg className="w-5 h-5 -rotate-12 cursor-pointer hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    }
+                  {/* Top Chrome */}
+                  <div className="relative z-10 bg-gradient-to-b from-black/70 via-black/25 to-transparent p-3 pt-2.5">
+                    {post.type === 'STORY' && (
+                      <div className="flex gap-1 mb-2">
+                        <div className="h-0.5 flex-1 bg-white/35 rounded-full overflow-hidden">
+                          <div className="h-full w-2/3 bg-white" />
+                        </div>
+                        <div className="h-0.5 flex-1 bg-white/35 rounded-full" />
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className={`w-7 h-7 rounded-full p-[1.5px] shrink-0 ${previewPlatform === 'instagram' ? 'bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600' : 'bg-[#1877F2]'}`}>
+                          <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-[9px] font-bold">
+                            {post.accountName.slice(0, 2).toUpperCase()}
+                          </div>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1">
+                            <span className="text-[11px] font-bold truncate">{previewPlatform === 'instagram' ? handleSlug : post.accountName}</span>
+                            <BadgeCheck className="w-3 h-3 text-[#3897F0] shrink-0" />
+                          </div>
+                          <span className="text-[9px] text-white/80 block leading-none">
+                            {isAd ? 'Sponsored' : post.type === 'STORY' ? '2h ago' : 'Reels'}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white/15 border border-white/25 backdrop-blur-xs">
+                        {previewPlatform === 'instagram' ? 'Instagram' : 'Facebook'}
+                      </span>
+                    </div>
+                  </div>
 
-    if (post.type === 'VIDEO' || post.type === 'COVER_IMAGE') {
-      // 16:9 Landscape Desktop Browser Mockup
-      return (
-        <div className="flex justify-center w-full my-4 mb-8">
-          <div className="w-full border border-border-default rounded-xl bg-white shadow-sm overflow-hidden flex flex-col shrink-0">
-            {/* Browser Header Bar */}
-            <div className="h-6.5 bg-bg-surface-secondary border-b border-border-default flex items-center px-3 gap-1.5 shrink-0 select-none">
-              <div className="w-2 h-2 rounded-full bg-red-400" />
-              <div className="w-2 h-2 rounded-full bg-yellow-400" />
-              <div className="w-2 h-2 rounded-full bg-green-400" />
-              <div className="h-3.5 bg-white/80 rounded px-2 flex items-center text-[7.5px] text-text-tertiary font-medium flex-1 max-w-[160px] mx-auto truncate">
-                glocal-preview.com/{post.accountName.toLowerCase().replace(' ', '-')}
-              </div>
-            </div>
+                  {/* Bottom Overlay + Sponsored CTA */}
+                  <div className="relative z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 pt-10 flex flex-col gap-2.5">
+                    <div className="flex items-end justify-between gap-2">
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <p className="text-[10.5px] leading-snug text-white/95 line-clamp-3">
+                          {captionText}{' '}
+                          {formattedHashtags.length > 0 && (
+                            <span className="text-sky-300 font-semibold">{formattedHashtags.join(' ')}</span>
+                          )}
+                        </p>
+                        <div className="text-[9px] text-white/75 truncate">
+                          ♫ Original Audio • {post.accountName}
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-center gap-2.5 shrink-0 text-[9px] font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setIsLiked(v => !v)}
+                          className="flex flex-col items-center gap-0.5 cursor-pointer"
+                        >
+                          <Heart className={`w-4.5 h-4.5 ${isLiked ? 'fill-rose-500 text-rose-500' : 'text-white'}`} />
+                          <span>{isLiked ? '1.3K' : '1.2K'}</span>
+                        </button>
+                        <div className="flex flex-col items-center gap-0.5">
+                          <MessageCircle className="w-4.5 h-4.5" />
+                          <span>45</span>
+                        </div>
+                        <div className="flex flex-col items-center gap-0.5">
+                          <Send className="w-4 h-4 -rotate-12" />
+                          <span>120</span>
+                        </div>
+                      </div>
+                    </div>
 
-            {/* Browser Content */}
-            <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
-              {imageError ? (
-                <div className="w-full h-full flex flex-col items-center justify-center bg-black text-text-tertiary gap-1.5">
-                  <ImageIcon className="w-8 h-8 opacity-45" />
-                  <span className="text-[10px]">Preview not available</span>
+                    {isAd && (
+                      <div className="w-full h-8 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white px-3 flex items-center justify-between text-[11px] font-bold shadow-sm">
+                        <span>Learn More</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : previewPlatform === 'facebook' ? (
+                /* ── CASE 2: FACEBOOK FEED / AD PREVIEW ── */
+                <div className="flex flex-col">
+                  {/* FB Page Header */}
+                  <div className="px-3.5 py-2.5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8.5 h-8.5 rounded-full bg-[#1877F2] text-white flex items-center justify-center text-[11px] font-extrabold shrink-0 shadow-2xs">
+                        {post.accountName.slice(0, 2).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1">
+                          <span className="text-[12.5px] font-bold leading-tight truncate">{post.accountName}</span>
+                          <BadgeCheck className="w-3.5 h-3.5 text-[#1877F2] shrink-0" />
+                        </div>
+                        <div className={`flex items-center gap-1 text-[10px] mt-0.5 ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                          <span>{isAd ? 'Sponsored' : 'Just now'}</span>
+                          <span>•</span>
+                          <Globe className="w-2.5 h-2.5" />
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`text-[15px] font-bold px-1 ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>⋯</span>
+                  </div>
+
+                  {/* FB Primary Text + Hashtags ABOVE Media */}
+                  <div className="px-3.5 pb-2.5">
+                    <p className={`text-[11.5px] leading-relaxed ${isDark ? 'text-neutral-200' : 'text-slate-800'}`}>
+                      {displayCaption}
+                      {shouldTruncate && (
+                        <button
+                          type="button"
+                          onClick={() => setIsCaptionExpanded(true)}
+                          className="ml-1 font-semibold text-slate-400 hover:underline cursor-pointer"
+                        >
+                          See more
+                        </button>
+                      )}
+                      {formattedHashtags.length > 0 && (
+                        <span className="text-[#1877F2] font-semibold"> {formattedHashtags.join(' ')}</span>
+                      )}
+                    </p>
+                  </div>
+
+                  {/* FB Media */}
+                  {renderMediaContent(post.type === 'VIDEO' || post.type === 'COVER_IMAGE' ? 'aspect-video' : 'aspect-[4/3]')}
+
+                  {/* FB Ad Headline & CTA Strip */}
+                  {isAd && (
+                    <div className={`px-3.5 py-2.5 flex items-center justify-between gap-2 border-b ${isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-slate-50 border-slate-200/80'}`}>
+                      <div className="min-w-0">
+                        <div className={`text-[9px] font-bold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                          {handleSlug}.socionix.in
+                        </div>
+                        <div className="text-[11.5px] font-extrabold truncate">
+                          {post.accountName} • {post.category}
+                        </div>
+                      </div>
+                      <span className={`px-3 py-1.5 rounded-md text-[11px] font-bold shrink-0 ${isDark ? 'bg-neutral-800 text-white' : 'bg-slate-200/85 text-slate-900'}`}>
+                        Learn More
+                      </span>
+                    </div>
+                  )}
+
+                  {/* FB Reactions & Actions */}
+                  <div className={`px-3.5 py-2 flex items-center justify-between text-[10.5px] border-b ${isDark ? 'border-neutral-800 text-neutral-400' : 'border-slate-100 text-slate-500'}`}>
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#1877F2] text-white">
+                        <ThumbsUp className="w-2.5 h-2.5 fill-white" />
+                      </span>
+                      <span>{isLiked ? '483' : '482'}</span>
+                    </div>
+                    <span>36 comments • 54 shares</span>
+                  </div>
+
+                  <div className={`px-2 py-1 flex items-center justify-between text-[11px] font-semibold ${isDark ? 'text-neutral-300' : 'text-slate-600'}`}>
+                    <button
+                      type="button"
+                      onClick={() => setIsLiked(v => !v)}
+                      className={`flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                        isLiked ? 'text-[#1877F2]' : isDark ? 'hover:bg-neutral-800' : 'hover:bg-slate-100'
+                      }`}
+                    >
+                      <ThumbsUp className={`w-3.5 h-3.5 ${isLiked ? 'fill-[#1877F2]' : ''}`} />
+                      <span>Like</span>
+                    </button>
+                    <div className="flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5">
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Comment</span>
+                    </div>
+                    <div className="flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5">
+                      <Share className="w-3.5 h-3.5" />
+                      <span>Share</span>
+                    </div>
+                  </div>
                 </div>
               ) : (
-                <img 
-                  src={imagesList[currentImageIndex]} 
-                  alt="Landscape preview" 
-                  className="w-full h-full object-cover"
-                  onError={() => setImageError(true)}
-                />
-              )}
-              {post.type === 'VIDEO' && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/15">
-                  <PlayCircle className="w-10 h-10 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]" strokeWidth={1.5} />
+                /* ── CASE 3: INSTAGRAM FEED / AD PREVIEW ── */
+                <div className="flex flex-col">
+                  {/* IG Header */}
+                  <div className={`px-3.5 py-2.5 flex items-center justify-between border-b ${isDark ? 'border-neutral-800' : 'border-slate-100'}`}>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[1.5px] shrink-0">
+                        <div className={`w-full h-full rounded-full flex items-center justify-center text-[10px] font-extrabold border ${isDark ? 'bg-neutral-900 border-black text-white' : 'bg-white border-white text-slate-900'}`}>
+                          {post.accountName.slice(0, 2).toUpperCase()}
+                        </div>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1">
+                          <span className="text-[12px] font-bold leading-tight truncate">{handleSlug}</span>
+                          <BadgeCheck className="w-3.5 h-3.5 text-[#0095F6] shrink-0" />
+                        </div>
+                        <span className={`text-[9.5px] block leading-none mt-0.5 truncate ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                          {isAd ? 'Sponsored' : primaryLocation}
+                        </span>
+                      </div>
+                    </div>
+                    <span className={`text-[15px] font-bold px-1 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>⋮</span>
+                  </div>
+
+                  {/* IG Media */}
+                  {renderMediaContent(post.type === 'VIDEO' || post.type === 'COVER_IMAGE' ? 'aspect-video' : 'aspect-square')}
+
+                  {/* IG Sponsored CTA Banner */}
+                  {isAd && (
+                    <div className={`px-3.5 py-2 flex items-center justify-between text-[11px] font-bold border-b ${isDark ? 'bg-[#12253E] text-sky-300 border-neutral-800' : 'bg-[#EFF6FF] text-[#1867FF] border-blue-100'}`}>
+                      <span>Learn More</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </div>
+                  )}
+
+                  {/* IG Action Icons */}
+                  <div className="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between">
+                    <div className="flex items-center gap-3.5">
+                      <button
+                        type="button"
+                        aria-label={isLiked ? 'Unlike preview' : 'Like preview'}
+                        onClick={() => setIsLiked(v => !v)}
+                        className="cursor-pointer hover:scale-110 active:scale-95 transition-transform"
+                      >
+                        <Heart className={`w-5 h-5 ${isLiked ? 'fill-rose-500 text-rose-500' : ''}`} />
+                      </button>
+                      <MessageCircle className="w-5 h-5" />
+                      <Send className="w-5 h-5 -rotate-12" />
+                    </div>
+                    {hasCarousel && (
+                      <div className="flex items-center gap-1">
+                        {imagesList.map((_, idx) => (
+                          <span
+                            key={idx}
+                            className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                              idx === currentImageIndex
+                                ? 'bg-[#0095F6]'
+                                : isDark ? 'bg-neutral-700' : 'bg-slate-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    <Bookmark className="w-5 h-5" />
+                  </div>
+
+                  {/* IG Likes + Caption + Inline Hashtags */}
+                  <div className="px-3.5 pb-3.5 space-y-1">
+                    <div className="text-[11.5px] font-bold tabular-nums">
+                      {isLiked ? '1,249 likes' : '1,248 likes'}
+                    </div>
+                    <p className={`text-[11.5px] leading-snug ${isDark ? 'text-neutral-200' : 'text-slate-800'}`}>
+                      <span className="font-bold mr-1.5">{handleSlug}</span>
+                      {displayCaption}
+                      {shouldTruncate && (
+                        <button
+                          type="button"
+                          onClick={() => setIsCaptionExpanded(true)}
+                          className="ml-1 font-semibold text-slate-400 hover:underline cursor-pointer"
+                        >
+                          more
+                        </button>
+                      )}
+                      {formattedHashtags.length > 0 && (
+                        <span className="text-[#0095F6] font-semibold"> {formattedHashtags.join(' ')}</span>
+                      )}
+                    </p>
+                    <div className={`text-[9.5px] uppercase tracking-wide pt-0.5 ${isDark ? 'text-neutral-500' : 'text-slate-400'}`}>
+                      {post.outletsCount > 0 ? `${post.outletsCount} outlets • ` : ''}{post.date}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
-          </div>
-        </div>
-      );
-    }
-
-    // Default: 1:1 Instagram Post Feed Mockup
-    return (
-      <div className="flex justify-center w-full my-4 mb-8">
-        <div className="w-full border border-border-default rounded-xl bg-white shadow-sm overflow-hidden flex flex-col shrink-0">
-          {/* Post Header */}
-          <div className="flex items-center gap-2 p-3 border-b border-slate-50">
-            <div className="w-6.5 h-6.5 rounded-full bg-primary text-white flex items-center justify-center text-[9px] font-bold">
-              {post.accountName.slice(0, 2).toUpperCase()}
-            </div>
-            <span className="text-[11px] font-semibold text-text-primary">{post.accountName}</span>
-          </div>
-
-          {/* Square Media with Carousel Controls */}
-          <div className="relative aspect-square bg-bg-surface-secondary flex items-center justify-center overflow-hidden">
-            {imageError ? (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-bg-surface-secondary text-text-tertiary gap-1.5 select-none">
-                <ImageIcon className="w-8 h-8 text-slate-300" strokeWidth={1.5} />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary">Image not available</span>
-              </div>
-            ) : (
-              <img 
-                src={imagesList[currentImageIndex]} 
-                alt="Square post preview" 
-                className="w-full h-full object-cover"
-                onError={() => setImageError(true)}
-              />
-            )}
-
-            {hasCarousel && (
-              <>
-                <button 
-                  type="button"
-                  onClick={prevImage}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-6.5 h-6.5 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors backdrop-blur-sm z-30"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button 
-                  type="button"
-                  onClick={nextImage}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-6.5 h-6.5 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors backdrop-blur-sm z-30"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-30 bg-black/20 px-2 py-0.5 rounded-full backdrop-blur-sm">
-                  {imagesList.map((_, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`w-1 h-1 rounded-full transition-all duration-300 ${idx === currentImageIndex ? 'bg-white scale-110' : 'bg-white/50'}`} 
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Social Icons Strip */}
-          <div className="flex items-center gap-3.5 px-3.5 py-2.5 border-t border-slate-50 text-text-secondary select-none">
-            <svg className="w-4 h-4 cursor-pointer hover:text-red-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            <svg className="w-4 h-4 cursor-pointer hover:text-primary-light transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            <svg className="w-4 h-4 cursor-pointer hover:text-primary-light transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </div>
         </div>
       </div>
@@ -577,21 +799,6 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
             {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto w-full px-4 sm:px-6 py-5 sm:py-6 custom-scrollbar">
-              {/* Caption Section */}
-              <div className="mb-6 space-y-3">
-                <div className="text-[12.5px] leading-relaxed text-text-secondary">
-                  {post.caption}
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[11.5px] font-bold text-primary shadow-xs">
-                    <span>{postHashtags.length} hashtags:</span>
-                    <span className="font-semibold text-[#1867FF]">
-                      {postHashtags.length > 0 ? postHashtags.join(' ') : 'None'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
               {post.status === 'Rejected' && post.rejectionReason && (
                 <div className="bg-red-50 border border-red-200/80 rounded-2xl p-4 mb-6 shadow-xs select-none">
                   <span className="text-[11.5px] font-extrabold text-red-700 block mb-1 uppercase tracking-wider">Rejection Reason from Publisher</span>
@@ -601,6 +808,24 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
               {/* Dynamic Post Preview mockup */}
               {renderPostPreview()}
+
+              {/* Caption & Hashtags Summary */}
+              <div className="mb-6 space-y-2.5 bg-slate-50/70 border border-slate-200/75 rounded-2xl p-4">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary block">
+                  Post Copy &amp; Tags
+                </span>
+                <div className="text-[12.5px] leading-relaxed text-text-secondary">
+                  {post.caption}
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-[11.5px] font-bold text-primary shadow-xs">
+                    <span>{postHashtags.length} hashtags:</span>
+                    <span className="font-semibold text-[#1867FF]">
+                      {postHashtags.length > 0 ? postHashtags.join(' ') : 'None'}
+                    </span>
+                  </div>
+                </div>
+              </div>
 
               {/* Details Grid */}
               <div className="mb-8 grid grid-cols-2 gap-y-5 select-none">

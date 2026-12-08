@@ -348,7 +348,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
     );
 
     return (
-      <div className="mb-7 rounded-[22px] border border-slate-200/90 bg-slate-50/70 p-3.5 sm:p-5 relative overflow-hidden">
+      <div className="mb-7 rounded-[22px] border border-slate-200/90 bg-slate-50/70 p-2.5 sm:p-5 relative overflow-hidden">
         {/* Subtle studio dot grid */}
         <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:14px_14px] opacity-40 pointer-events-none" />
 
@@ -420,16 +420,16 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
 
         {/* Device Frame Preview Canvas */}
         <div className="relative z-10 flex justify-center">
-          <div className="relative w-full max-w-[336px] rounded-[34px] border-[8px] border-[#181A1F] bg-[#181A1F] shadow-2xl overflow-hidden">
+          <div className="relative mx-auto flex w-[332px] max-w-full h-[660px] shrink-0 flex-col overflow-hidden rounded-[42px] border-[11px] border-[#181A1F] bg-[#181A1F] shadow-2xl">
             {/* Dynamic Island */}
-            <div className="absolute left-1/2 top-2 z-30 h-[20px] w-[78px] -translate-x-1/2 rounded-full bg-[#181A1F] flex items-center justify-between px-2 pointer-events-none">
+            <div className="absolute left-1/2 top-2 z-40 h-[24px] w-[86px] -translate-x-1/2 rounded-full bg-[#181A1F] flex items-center justify-between px-2.5 pointer-events-none">
               <div className="w-2 h-2 rounded-full bg-slate-800" />
               <div className="w-1.5 h-1.5 rounded-full bg-indigo-950" />
             </div>
 
-            <div className={`flex flex-col overflow-hidden select-none ${isDark ? 'bg-[#0B0B0D] text-white' : 'bg-white text-slate-900'}`}>
+            <div className={`flex-1 min-h-0 flex flex-col overflow-hidden relative select-none ${isDark ? 'bg-[#0B0B0D] text-white' : 'bg-white text-slate-900'}`}>
               {/* Status Bar */}
-              <div className="h-9 pt-4 px-5 flex justify-between items-center text-[10px] font-bold shrink-0">
+              <div className="h-10 pt-4 px-5 flex justify-between items-center text-[10px] font-bold shrink-0 z-20">
                 <span>9:41</span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[9px] font-extrabold">5G</span>
@@ -439,9 +439,11 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 </div>
               </div>
 
+              {/* Scrollable Phone Viewport */}
+              <div className="flex-1 min-h-0 flex flex-col overflow-y-auto custom-scrollbar relative">
               {/* ── CASE 1: REEL / STORY VERTICAL AD & POST PREVIEW ── */}
               {(post.type === 'REEL' || post.type === 'STORY') ? (
-                <div className="relative w-full aspect-[9/15] bg-black overflow-hidden flex flex-col justify-between text-white">
+                <div className="relative w-full flex-1 min-h-0 bg-black overflow-hidden flex flex-col justify-between text-white">
                   {imageError ? (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-white/50 gap-1.5">
                       <ImageIcon className="w-7 h-7" />
@@ -537,7 +539,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 </div>
               ) : previewPlatform === 'facebook' ? (
                 /* ── CASE 2: FACEBOOK FEED / AD PREVIEW ── */
-                <div className="flex flex-col">
+                <div className="flex flex-col flex-1">
                   {/* FB Page Header */}
                   <div className="px-3.5 py-2.5 flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -607,7 +609,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <span>36 comments • 54 shares</span>
                   </div>
 
-                  <div className={`px-2 py-1 flex items-center justify-between text-[11px] font-semibold ${isDark ? 'text-neutral-300' : 'text-slate-600'}`}>
+                  <div className={`px-2 py-1 border-b flex items-center justify-between text-[11px] font-semibold ${isDark ? 'border-neutral-800 text-neutral-300' : 'border-slate-100 text-slate-600'}`}>
                     <button
                       type="button"
                       onClick={() => setIsLiked(v => !v)}
@@ -630,7 +632,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 </div>
               ) : (
                 /* ── CASE 3: INSTAGRAM FEED / AD PREVIEW ── */
-                <div className="flex flex-col">
+                <div className="flex flex-col flex-1">
                   {/* IG Header */}
                   <div className={`px-3.5 py-2.5 flex items-center justify-between border-b ${isDark ? 'border-neutral-800' : 'border-slate-100'}`}>
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -717,8 +719,20 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                       {post.outletsCount > 0 ? `${post.outletsCount} outlets • ` : ''}{post.date}
                     </div>
                   </div>
+
+                  {/* Fake Comment Bar to anchor feed height */}
+                  <div className={`mt-auto border-t px-3.5 py-2.5 flex items-center justify-between text-[11px] ${isDark ? 'border-neutral-800 text-neutral-500' : 'border-slate-100 text-slate-400'}`}>
+                    <span>Add a comment...</span>
+                    <span>❤️ 👏 🙌</span>
+                  </div>
                 </div>
               )}
+              </div>
+
+              {/* iPhone Home Indicator */}
+              <div className="h-5 flex items-center justify-center shrink-0 z-20 pb-1">
+                <div className={`w-[110px] h-[4px] rounded-full ${isDark ? 'bg-white/45' : 'bg-black/35'}`} />
+              </div>
             </div>
           </div>
         </div>

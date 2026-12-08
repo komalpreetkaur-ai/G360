@@ -412,23 +412,18 @@ export function Sidebar({
           className={`flex items-center ${
             isCollapsed 
               ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-              : 'justify-between w-full h-[60px] px-4 rounded-[18px]'
+              : 'justify-between w-full h-[52px] px-4 rounded-[16px]'
           } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
         >
           {isCollapsed ? (
             <SelectedIcon />
           ) : (
             <>
-              <div className="flex flex-col items-start justify-center">
-                <span className="text-[8.5px] font-bold text-text-tertiary uppercase tracking-widest mb-[2px]">
-                  Workspace
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="scale-95 inline-block shrink-0"><SelectedIcon /></span>
+                <span className="text-[13.5px] font-extrabold text-text-primary leading-tight truncate">
+                  {selectedWorkspace}
                 </span>
-                <div className="flex items-center gap-2">
-                  <span className="scale-90 inline-block -ml-0.5"><SelectedIcon /></span>
-                  <span className="text-[13.5px] font-extrabold text-text-primary leading-tight">
-                    {selectedWorkspace}
-                  </span>
-                </div>
               </div>
               <ChevronDown size={16} className={`text-text-tertiary group-hover:text-text-secondary transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </>

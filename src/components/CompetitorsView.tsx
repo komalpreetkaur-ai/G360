@@ -18,8 +18,7 @@ import {
   Share2,
   TrendingUp,
   Users,
-  X,
-  ArrowUpRight
+  X
 } from 'lucide-react';
 import { SocionixSingleFilter } from './SocionixFilterDropdown';
 
@@ -1647,7 +1646,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1260px]">
+            <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3.5 px-4 text-center w-14">Rank</th>
@@ -1676,9 +1675,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <th className="py-3.5 px-3 text-left">Format Mix</th>
                   <th className="py-3.5 px-3 text-right">Total Reach</th>
                   <th className="py-3.5 px-3 text-right">Avg Reach / Post</th>
-                  <th className="py-3.5 px-3 text-right">Avg. ER</th>
-                  <th className="py-3.5 px-3 text-right">Cadence</th>
-                  <th className="py-3.5 px-4 text-right">Details</th>
+                  <th className="py-3.5 pl-3 pr-4 text-right">Avg. ER</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-[12.5px]">
@@ -1777,31 +1774,15 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       <td className="py-3.5 px-3 text-right font-semibold text-slate-700 whitespace-nowrap tabular-nums">
                         {formatCompact(comp.avgReachPerPost)}
                       </td>
-                      <td className="py-3.5 px-3 text-right font-bold text-slate-800 whitespace-nowrap tabular-nums">
+                      <td className="py-3.5 pl-3 pr-4 text-right font-bold text-slate-800 whitespace-nowrap tabular-nums">
                         {comp.engagementRate.toFixed(2)}%
-                      </td>
-                      <td className="py-3.5 px-3 text-right font-medium text-slate-600 whitespace-nowrap tabular-nums">
-                        {comp.postsPerWeek}/wk
-                      </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedCompetitor(comp);
-                          }}
-                          className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#1867FF] hover:underline cursor-pointer"
-                        >
-                          <span>View Posts</span>
-                          <ArrowUpRight size={13} />
-                        </button>
                       </td>
                     </tr>
                     );
                   })
                 ) : (
                   <tr>
-                    <td colSpan={14} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                    <td colSpan={12} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
                       No competitors match your active filters or search query.
                     </td>
                   </tr>

@@ -572,8 +572,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [zoneFilter, setZoneFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'reach' | 'posts' | 'er' | 'followers' | 'avgReach'>('reach');
   const [benchmarkMetric, setBenchmarkMetric] = useState<BenchmarkMetricKey>('reach');
-  const [formatChartMode, setFormatChartMode] = useState<'volume' | 'share'>('volume');
-  const [hoveredFormatCompId, setHoveredFormatCompId] = useState<string | null>(null);
   const [selectedCompetitor, setSelectedCompetitor] = useState<CompetitorProfile | null>(null);
 
   // Meta-style Search Autocomplete state
@@ -1416,10 +1414,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           })}
         </div>
 
-        {/* 4. VISUAL ANALYTICS: BENCHMARK BARS & CONTENT MIX */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* Left: Brand vs Competitors Benchmark Chart */}
-          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
+        {/* 4. VISUAL ANALYTICS: BRAND VS COMPETITORS BENCHMARK */}
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -1605,306 +1601,79 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 <span>Click row to view top posts</span>
               </div>
             )}
-          </div>
-
-          {/* Right: Content Format Mix Graph */}
-          <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-2.5">
-                <div>
-                  <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
-                    Content Format Mix
-                  </h2>
-                  <p className="text-[11.5px] text-slate-500 font-medium mt-0.5">
-                    Stacked format graph by competitor ({formatMixOverview.avgCadence}/wk avg).
-                  </p>
-                </div>
-                <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl shrink-0">
-                  {([
-                    { key: 'volume', label: 'Posts' },
-                    { key: 'share', label: 'Share %' }
-                  ] as const).map(mode => (
-                    <button
-                      key={mode.key}
-                      type="button"
-                      onClick={() => setFormatChartMode(mode.key)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                        formatChartMode === mode.key
-                          ? 'bg-white text-[#1867FF] shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800'
-                      }`}
-                    >
-                      {mode.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {filteredCompetitors.length === 0 ? (
-                <div className="py-12 text-center text-slate-400 text-[13px] font-semibold">
-                  No format data available.
-                </div>
-              ) : (
-                (() => {
-                  const maxTotalPosts = Math.max(...benchmarkRows.map(c => c.periodPosts), 1);
-                  const step = maxTotalPosts <= 12 ? 3 : maxTotalPosts <= 28 ? 5 : maxTotalPosts <= 60 ? 10 : 20;
-                  const yMax = formatChartMode === 'share' ? 100 : Math.ceil(maxTotalPosts / step) * step;
-                  const yTicks = [yMax, Math.round((yMax * 2) / 3), Math.round(yMax / 3), 0];
-                  const activeComp =
-                    benchmarkRows.find(c => c.id === hoveredFormatCompId) ||
-                    benchmarkRows.find(c => c.isOwnBrand) ||
-                    benchmarkRows[0];
-
-                  return (
-                    <div className="space-y-3.5">
-                      {/* Overall Format Share Legend Chips */}
-                      <div className="grid grid-cols-3 gap-2">
-                        {[
-                          {
-                            label: 'Reels',
-                            pct: formatMixOverview.reelPct,
-                            count: formatMixOverview.reels,
-                            icon: Film,
-                            dotClass: 'bg-[#1867FF]'
-                          },
-                          {
-                            label: 'Carousel',
-                            pct: formatMixOverview.carPct,
-                            count: formatMixOverview.carousels,
-                            icon: Layers,
-                            dotClass: 'bg-amber-400'
-                          },
-                          {
-                            label: 'Static',
-                            pct: formatMixOverview.imgPct,
-                            count: formatMixOverview.images,
-                            icon: ImageIcon,
-                            dotClass: 'bg-slate-400'
-                          }
-                        ].map(fmt => {
-                          const FmtIcon = fmt.icon;
-                          return (
-                            <div
-                              key={fmt.label}
-                              className="rounded-xl border border-slate-200/80 bg-slate-50/75 px-2.5 py-2 flex items-center justify-between gap-1.5"
-                            >
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-1.5">
-                                  <span className={`w-2 h-2 rounded-full shrink-0 ${fmt.dotClass}`} />
-                                  <span className="text-[10.5px] font-bold text-slate-600 truncate">{fmt.label}</span>
-                                </div>
-                                <div className="text-[13.5px] font-black text-slate-900 mt-0.5 leading-none tabular-nums">
-                                  {fmt.pct}% <span className="text-[10px] font-semibold text-slate-400">({fmt.count})</span>
-                                </div>
-                              </div>
-                              <FmtIcon size={13} className="text-slate-400 shrink-0 hidden sm:block" />
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Vertical Stacked Column Graph */}
-                      <div
-                        className="bg-slate-50/65 border border-slate-200/75 rounded-2xl p-3.5 pt-4 pb-3 overflow-x-auto"
-                        tabIndex={0}
-                        role="region"
-                        aria-label="Content format mix column graph"
-                      >
-                        <div className="min-w-[380px]">
-                          <div className="flex gap-2.5 items-start">
-                            {/* Y-Axis Ticks aligned directly to 196px plot area */}
-                            <div className="h-[196px] flex flex-col justify-between items-end pr-1 text-[10px] font-bold text-slate-400 tabular-nums select-none shrink-0">
-                              {yTicks.map((tick, i) => (
-                                <span key={i} className="leading-none -translate-y-1">
-                                  {formatChartMode === 'share' ? `${tick}%` : tick}
-                                </span>
-                              ))}
-                            </div>
-
-                            {/* Plot Grid (196px) + X-Axis Labels (24px) = 220px */}
-                            <div className="flex-1 relative h-[220px]">
-                              {/* Horizontal Gridlines inside top 196px */}
-                              <div className="h-[196px] relative flex flex-col justify-between pointer-events-none">
-                                {yTicks.map((_, i) => (
-                                  <div
-                                    key={i}
-                                    className={`w-full border-t ${
-                                      i === yTicks.length - 1 ? 'border-slate-300' : 'border-dashed border-slate-200/90'
-                                    }`}
-                                  />
-                                ))}
-                              </div>
-
-                              {/* Interactive Vertical Stacked Columns spanning full 220px height */}
-                              <div
-                                className="absolute inset-0 grid items-end gap-1.5 px-1"
-                                style={{
-                                  gridTemplateColumns: `repeat(${benchmarkRows.length}, minmax(0, 1fr))`
-                                }}
-                              >
-                                {benchmarkRows.map(comp => {
-                                  const total = Math.max(1, comp.periodPosts);
-                                  const denom = formatChartMode === 'share' ? total : yMax;
-                                  const reelH = Math.max(0, (comp.periodReels / denom) * 100);
-                                  const carH = Math.max(0, (comp.periodCarousels / denom) * 100);
-                                  const imgH = Math.max(0, (comp.periodImages / denom) * 100);
-                                  const shortName = comp.isOwnBrand
-                                    ? 'You'
-                                    : comp.name.split(' ')[0];
-                                  const isHighlighted = activeComp?.id === comp.id;
-
-                                  return (
-                                    <button
-                                      key={comp.id}
-                                      type="button"
-                                      onMouseEnter={() => setHoveredFormatCompId(comp.id)}
-                                      onMouseLeave={() => setHoveredFormatCompId(null)}
-                                      onFocus={() => setHoveredFormatCompId(comp.id)}
-                                      onBlur={() => setHoveredFormatCompId(null)}
-                                      onClick={() => setSelectedCompetitor(comp)}
-                                      aria-label={`${comp.name}: ${comp.periodReels} Reels, ${comp.periodCarousels} Carousel, ${comp.periodImages} Static (${comp.postsPerWeek} posts per week)`}
-                                      className="h-full flex flex-col justify-start items-center group cursor-pointer focus:outline-none relative"
-                                    >
-                                      {/* Plot Box (196px tall ending cleanly on the baseline gridline) */}
-                                      <div className="w-full h-[196px] flex flex-col justify-end items-center relative">
-                                        {/* Top value readout */}
-                                        <span
-                                          className={`text-[9.5px] font-extrabold tabular-nums mb-1 leading-none transition-colors ${
-                                            comp.isOwnBrand
-                                              ? 'text-[#1867FF]'
-                                              : isHighlighted
-                                                ? 'text-slate-900'
-                                                : 'text-slate-500'
-                                          }`}
-                                        >
-                                          {formatChartMode === 'share' ? `${Math.round((comp.periodReels / total) * 100)}%` : comp.periodPosts}
-                                        </span>
-
-                                        {/* Stacked Bar */}
-                                        <div
-                                          className={`w-full max-w-[28px] rounded-t-lg overflow-hidden flex flex-col-reverse gap-[1.5px] transition-all duration-300 ${
-                                            comp.isOwnBrand
-                                              ? 'ring-2 ring-[#1867FF]/35 ring-offset-1 ring-offset-slate-50 shadow-sm'
-                                              : isHighlighted
-                                                ? 'ring-2 ring-slate-300 ring-offset-1 ring-offset-slate-50'
-                                                : 'opacity-95 group-hover:opacity-100'
-                                          }`}
-                                          style={{
-                                            height: `${Math.min(92, Math.max(8, reelH + carH + imgH))}%`
-                                          }}
-                                        >
-                                          {comp.periodReels > 0 && (
-                                            <div
-                                              className="w-full bg-[#1867FF] transition-all duration-300"
-                                              style={{
-                                                height: `${(comp.periodReels / total) * 100}%`
-                                              }}
-                                            />
-                                          )}
-                                          {comp.periodCarousels > 0 && (
-                                            <div
-                                              className="w-full bg-amber-400 transition-all duration-300"
-                                              style={{
-                                                height: `${(comp.periodCarousels / total) * 100}%`
-                                              }}
-                                            />
-                                          )}
-                                          {comp.periodImages > 0 && (
-                                            <div
-                                              className="w-full bg-slate-300 transition-all duration-300"
-                                              style={{
-                                                height: `${(comp.periodImages / total) * 100}%`
-                                              }}
-                                            />
-                                          )}
-                                        </div>
-                                      </div>
-
-                                      {/* X-Axis Label cleanly below the baseline */}
-                                      <div className="h-[24px] w-full flex items-center justify-center pt-1.5">
-                                        <span
-                                          className={`text-[10px] font-bold truncate max-w-full leading-none ${
-                                            comp.isOwnBrand
-                                              ? 'px-1.5 py-0.5 rounded bg-blue-100/80 text-[#1867FF]'
-                                              : isHighlighted
-                                                ? 'text-slate-900'
-                                                : 'text-slate-500'
-                                          }`}
-                                        >
-                                          {shortName}
-                                        </span>
-                                      </div>
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Active / Hovered Account Graph Detail Strip */}
-                      {activeComp && (
-                        <div
-                          className={`rounded-xl border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] transition-colors ${
-                            activeComp.isOwnBrand
-                              ? 'bg-blue-50/70 border-blue-200/80 text-slate-800'
-                              : 'bg-slate-50 border-slate-200/80 text-slate-700'
-                          }`}
-                        >
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <span className={`font-extrabold truncate ${activeComp.isOwnBrand ? 'text-[#1867FF]' : 'text-slate-900'}`}>
-                              {activeComp.name}
-                            </span>
-                            {activeComp.isOwnBrand && (
-                              <span className="px-1.5 py-0.5 rounded bg-white text-[#1867FF] border border-blue-200 text-[9px] font-black uppercase shrink-0">
-                                You
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2 font-bold tabular-nums shrink-0 text-[10.5px]">
-                            <span className="text-[#1867FF]">{activeComp.periodReels} Reels</span>
-                            <span className="text-amber-600">{activeComp.periodCarousels} Car.</span>
-                            <span className="text-slate-500">{activeComp.periodImages} Static</span>
-                            <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200/80 text-slate-700">
-                              {activeComp.postsPerWeek}/wk
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()
-              )}
-            </div>
-          </div>
         </div>
 
         {/* 5. COMPETITOR PERFORMANCE TABLE */}
         <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
           <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
                 Competitor Leaderboard
               </h2>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
                 {filteredCompetitors.length} {filteredCompetitors.length === 1 ? 'Account' : 'Accounts'}
               </span>
+              <span className="text-[11.5px] font-semibold text-slate-400">
+                Showing metrics for {periodCfg.label}
+              </span>
             </div>
-            <span className="text-[11.5px] font-semibold text-slate-400">
-              Showing metrics for {periodCfg.label}
-            </span>
+
+            {filteredCompetitors.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { label: 'Reels', pct: formatMixOverview.reelPct, count: formatMixOverview.reels, icon: Film, dotClass: 'bg-[#1867FF]' },
+                  { label: 'Carousel', pct: formatMixOverview.carPct, count: formatMixOverview.carousels, icon: Layers, dotClass: 'bg-amber-400' },
+                  { label: 'Static', pct: formatMixOverview.imgPct, count: formatMixOverview.images, icon: ImageIcon, dotClass: 'bg-slate-400' }
+                ].map(fmt => {
+                  const FmtIcon = fmt.icon;
+                  return (
+                    <span
+                      key={fmt.label}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-[11px] font-bold text-slate-700 tabular-nums"
+                    >
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${fmt.dotClass}`} />
+                      <FmtIcon size={12} className="text-slate-400 shrink-0" />
+                      <span className="text-slate-600">{fmt.label}</span>
+                      <span className="text-slate-900 font-extrabold">{fmt.pct}%</span>
+                      <span className="text-slate-400 font-semibold">({fmt.count})</span>
+                    </span>
+                  );
+                })}
+                <span className="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-200/70 text-[11px] font-bold text-[#1867FF] tabular-nums">
+                  {formatMixOverview.avgCadence}/wk avg
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[1050px]">
+            <table className="w-full text-left border-collapse min-w-[1260px]">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
                   <th className="py-3.5 px-4 text-center w-14">Rank</th>
-                  <th className="py-3.5 px-4">Competitor & Handle</th>
+                  <th className="py-3.5 px-4 min-w-[235px]">Competitor & Handle</th>
                   <th className="py-3.5 px-3">Platform</th>
                   <th className="py-3.5 px-3 text-right">Followers</th>
                   <th className="py-3.5 px-3 text-right">Total Posts</th>
+                  <th className="py-3.5 px-3 text-right">
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#1867FF]" />
+                      Reels
+                    </span>
+                  </th>
+                  <th className="py-3.5 px-3 text-right">
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      Carousel
+                    </span>
+                  </th>
+                  <th className="py-3.5 px-3 text-right">
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-slate-400" />
+                      Static
+                    </span>
+                  </th>
+                  <th className="py-3.5 px-3 text-left">Format Mix</th>
                   <th className="py-3.5 px-3 text-right">Total Reach</th>
                   <th className="py-3.5 px-3 text-right">Avg Reach / Post</th>
                   <th className="py-3.5 px-3 text-right">Avg. ER</th>
@@ -1914,7 +1683,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               </thead>
               <tbody className="divide-y divide-slate-100 text-[12.5px]">
                 {filteredCompetitors.length > 0 ? (
-                  filteredCompetitors.map((comp, idx) => (
+                  filteredCompetitors.map((comp, idx) => {
+                    const total = Math.max(1, comp.periodPosts);
+                    const reelPct = Math.round((comp.periodReels / total) * 100);
+                    const carPct = Math.round((comp.periodCarousels / total) * 100);
+                    const imgPct = Math.max(0, 100 - reelPct - carPct);
+
+                    return (
                     <tr
                       key={comp.id}
                       onClick={() => setSelectedCompetitor(comp)}
@@ -1965,10 +1740,35 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         <div className="font-bold text-slate-800">{formatCompact(comp.followers)}</div>
                         <div className="text-[10.5px] font-semibold text-emerald-600">+{comp.followerGrowthPct}%</div>
                       </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">
+                        {comp.periodPosts}
+                      </td>
                       <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
-                        <div className="font-bold text-slate-900">{comp.periodPosts}</div>
-                        <div className="text-[10.5px] text-slate-400 font-medium">
-                          {comp.periodReels}R · {comp.periodCarousels}C · {comp.periodImages}I
+                        <div className="font-bold text-[#1867FF]">{comp.periodReels}</div>
+                        <div className="text-[10.5px] text-slate-400 font-medium">{reelPct}%</div>
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                        <div className="font-bold text-amber-600">{comp.periodCarousels}</div>
+                        <div className="text-[10.5px] text-slate-400 font-medium">{carPct}%</div>
+                      </td>
+                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                        <div className="font-bold text-slate-700">{comp.periodImages}</div>
+                        <div className="text-[10.5px] text-slate-400 font-medium">{imgPct}%</div>
+                      </td>
+                      <td className="py-3.5 px-3 whitespace-nowrap">
+                        <div
+                          className="w-28 h-2 rounded-full bg-slate-100 overflow-hidden flex gap-[1px]"
+                          title={`${comp.periodReels} Reels (${reelPct}%) · ${comp.periodCarousels} Carousel (${carPct}%) · ${comp.periodImages} Static (${imgPct}%)`}
+                        >
+                          {reelPct > 0 && (
+                            <div className="h-full bg-[#1867FF]" style={{ width: `${reelPct}%` }} />
+                          )}
+                          {carPct > 0 && (
+                            <div className="h-full bg-amber-400" style={{ width: `${carPct}%` }} />
+                          )}
+                          {imgPct > 0 && (
+                            <div className="h-full bg-slate-300" style={{ width: `${imgPct}%` }} />
+                          )}
                         </div>
                       </td>
                       <td className="py-3.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
@@ -1997,10 +1797,11 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         </button>
                       </td>
                     </tr>
-                  ))
+                    );
+                  })
                 ) : (
                   <tr>
-                    <td colSpan={10} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                    <td colSpan={14} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
                       No competitors match your active filters or search query.
                     </td>
                   </tr>

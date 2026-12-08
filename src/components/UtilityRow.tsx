@@ -7,7 +7,7 @@ import { format } from 'date-fns';
 import { SocionixMultiFilter, SocionixSingleFilter } from './SocionixFilterDropdown';
 import { Post } from '../types';
 
-export function DateFilter({ selected, onChange, align = 'right' }: { selected: string, onChange: (selected: string) => void, align?: 'left' | 'right' }) {
+export function DateFilter({ selected, onChange, align = 'right', className = '' }: { selected: string, onChange: (selected: string) => void, align?: 'left' | 'right', className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const options = ['All Time', 'Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'Custom Date'];
@@ -147,13 +147,17 @@ export function DateFilter({ selected, onChange, align = 'right' }: { selected: 
   );
 
   return (
-    <div className={`relative ${isOpen ? 'z-50' : 'z-20'}`} ref={ref}>
+    <div className={`relative ${isOpen ? 'z-50' : 'z-20'} ${className}`} ref={ref}>
       <button 
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
+        title={labelText}
+        className="flex w-full h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
       >
-        <Calendar className="w-4 h-4 text-primary shrink-0" />
-        <span className="font-bold socionix-filter-font">{labelText}</span>
+        <div className="flex items-center gap-2 min-w-0">
+          <Calendar className="w-4 h-4 text-primary shrink-0" />
+          <span className="font-bold socionix-filter-font truncate">{labelText}</span>
+        </div>
         <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
       </button>
 
@@ -553,36 +557,23 @@ export function UtilityRow({
 
   return (
     <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 border-b border-border-default shrink-0 relative z-30">
-      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs flex flex-col gap-3">
-        {/* Top Row: Posted By, Post Type & Date Range */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 border-b border-slate-100">
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
-            <SocionixMultiFilter
-              label="Posted By"
-              options={['AGL', 'Brands', 'Dealer']}
-              selected={currentFilters.postedBy}
-              onChange={(val) => handleChange('postedBy', val)}
-              className="min-w-[130px] flex-1 sm:max-w-[200px]"
-            />
-            <SocionixMultiFilter
-              label="Post Type"
-              options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
-              selected={currentFilters.postType}
-              onChange={(val) => handleChange('postType', val)}
-              className="min-w-[130px] flex-1 sm:max-w-[200px]"
-            />
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <DateFilter 
-              selected={currentFilters.dateRange} 
-              onChange={(val) => handleChange('dateRange', val)} 
-            />
-          </div>
-        </div>
-
-        {/* Bottom Row: Platform -> Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear */}
-        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
+      <div className="bg-white border border-slate-200/90 rounded-[22px] p-3.5 sm:p-4 shadow-2xs flex flex-col gap-3">
+        {/* Top Row: Content & Channel Filters + Date Range */}
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_192px] gap-2.5 pb-3 border-b border-slate-100 items-center">
+          <SocionixMultiFilter
+            label="Posted By"
+            options={['AGL', 'Brands', 'Dealer']}
+            selected={currentFilters.postedBy}
+            onChange={(val) => handleChange('postedBy', val)}
+            className="w-full"
+          />
+          <SocionixMultiFilter
+            label="Post Type"
+            options={['Image', 'Video', 'Carousel', 'Reel', 'Story', 'Cover Image']}
+            selected={currentFilters.postType}
+            onChange={(val) => handleChange('postType', val)}
+            className="w-full"
+          />
           <SocionixSingleFilter
             label="Platform"
             value={stagedPlatform}
@@ -593,9 +584,8 @@ export function UtilityRow({
               { value: 'Facebook', label: 'Facebook', dotColor: '#1877F2' },
               { value: 'Instagram', label: 'Instagram', dotColor: '#E1306C' }
             ]}
-            className="flex-1 min-w-[110px]"
+            className="w-full"
           />
-
           <SocionixSingleFilter
             label="Business Vertical"
             value={stagedVertical}
@@ -607,9 +597,20 @@ export function UtilityRow({
               { value: 'Four Wheelers', label: 'Four Wheelers' },
               { value: 'Premium Motorcycles', label: 'Premium Motorcycles' }
             ]}
-            className="flex-[1.4] min-w-[155px]"
+            className="w-full"
+            align="right"
           />
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <DateFilter 
+              selected={currentFilters.dateRange} 
+              onChange={(val) => handleChange('dateRange', val)} 
+              className="w-full"
+            />
+          </div>
+        </div>
 
+        {/* Bottom Row: Hierarchy Filters + Apply & Clear */}
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[repeat(4,minmax(0,1fr))_192px] gap-2.5 items-center">
           <SocionixSingleFilter
             label="Zones"
             value={stagedZone}
@@ -622,7 +623,7 @@ export function UtilityRow({
               { value: 'East', label: 'East' },
               { value: 'West', label: 'West' }
             ]}
-            className="flex-[0.85] min-w-[96px]"
+            className="w-full"
           />
 
           <SocionixSingleFilter
@@ -631,7 +632,7 @@ export function UtilityRow({
             defaultValue="All"
             onChange={setStagedRegion}
             options={regionOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Regions' : opt }))}
-            className="flex-[0.95] min-w-[105px]"
+            className="w-full"
           />
 
           <SocionixSingleFilter
@@ -640,7 +641,7 @@ export function UtilityRow({
             defaultValue="All"
             onChange={setStagedDealerGroup}
             options={dealerGroupOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Groups' : opt }))}
-            className="flex-[1.15] min-w-[130px]"
+            className="w-full"
             align="right"
           />
 
@@ -650,22 +651,22 @@ export function UtilityRow({
             defaultValue="All"
             onChange={setStagedDealer}
             options={dealerOptions.map(opt => ({ value: opt, label: opt === 'All' ? 'All Dealers' : opt }))}
-            className="flex-[0.95] min-w-[105px]"
+            className="w-full"
             align="right"
           />
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1 grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleApplyFilters}
-              className="h-[40px] px-4 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
+              className="h-[40px] w-full px-3 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
             >
               Apply
             </button>
             <button
               type="button"
               onClick={handleClearFilters}
-              className="h-[40px] px-4 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
+              className="h-[40px] w-full px-3 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
             >
               Clear
             </button>

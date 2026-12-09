@@ -820,6 +820,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const PLACEHOLDERS = [
     { label: 'TRADE_NAME', value: '{{TRADE_NAME}}' },
     { label: 'WEBSITE_URL', value: '{{WEBSITE_URL}}' },
+    { label: 'VIRTUAL_NUMBER', value: '{{VIRTUAL_NUMBER}}' },
   ];
 
   const insertPlaceholder = (placeholder: string) => {
@@ -2214,7 +2215,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
                                     exit={{ opacity: 0, y: 4, scale: 0.97 }}
                                     transition={{ duration: 0.14, ease: 'easeOut' }}
-                                    className="absolute right-0 top-full mt-1.5 w-52 bg-white border border-border-default shadow-xl shadow-slate-900/8 rounded-xl py-1.5 z-50 overflow-hidden"
+                                    className="absolute right-0 top-full mt-1.5 min-w-[264px] w-max bg-white border border-border-default shadow-xl shadow-slate-900/8 rounded-xl py-1.5 z-50 overflow-hidden"
                                   >
                                     <div className="px-3 pb-1.5 pt-0.5">
                                       <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Insert placeholder</span>
@@ -2224,7 +2225,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                         key={ph.value}
                                         type="button"
                                         onClick={() => insertPlaceholder(ph.value)}
-                                        className="w-full text-left flex items-center justify-between px-3 py-2 hover:bg-bg-surface-secondary transition-colors cursor-pointer group"
+                                        className="w-full text-left flex items-center justify-between gap-3 px-3 py-2 hover:bg-bg-surface-secondary transition-colors cursor-pointer group whitespace-nowrap"
                                       >
                                         <span className="text-[12.5px] font-medium text-text-secondary group-hover:text-text-primary">{ph.label}</span>
                                         <span className="text-[10.5px] font-mono text-text-tertiary bg-slate-100 px-1.5 py-0.5 rounded">{ph.value}</span>

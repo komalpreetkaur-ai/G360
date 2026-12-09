@@ -3610,6 +3610,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
         imageSrc={cropQueue[currentCropQueueIndex]?.src || ''}
         isVideo={cropQueue[currentCropQueueIndex]?.type === 'video'}
         aspectRatio={selectedRatio}
+        onAspectRatioChange={setSelectedRatio}
         title={
           isEditingCropIndex !== null 
             ? cropQueue[currentCropQueueIndex]?.type === 'video' ? 'Adjust Video Crop' : 'Adjust Image Crop' 
@@ -3645,6 +3646,7 @@ interface ImageCropperModalProps {
   imageSrc: string;
   isVideo: boolean;
   aspectRatio: string;
+  onAspectRatioChange?: (ratio: string) => void;
   title: string;
   onCancel: () => void;
   onSave: (croppedSrc: string, cropParams?: { zoom: number; pctX: number; pctY: number }) => void;
@@ -3655,10 +3657,16 @@ export function ImageCropperModal({
   imageSrc,
   isVideo,
   aspectRatio,
+  onAspectRatioChange,
   title,
   onCancel,
   onSave,
 }: ImageCropperModalProps) {
+  const [localRatio, setLocalRatio] = useState(aspectRatio);
+  useEffect(() => {
+    setLocalRatio(aspectRatio);
+  }, [aspectRatio]);
+  const activeRatioStr = onAspectRatioChange ? aspectRatio : localRatio;
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [imageSize, setImageSize] = useState({ w: 0, h: 0 });
@@ -3671,8 +3679,8 @@ export function ImageCropperModal({
 
   // Parse aspect ratio float
   const ratio = (() => {
-    if (aspectRatio === '1.91:1') return 1.91;
-    const parts = aspectRatio.split(':');
+    if (activeRatioStr === '1.91:1') return 1.91;
+    const parts = activeRatioStr.split(':');
     if (parts.length === 2) {
       const num = parseFloat(parts[0]);
       const den = parseFloat(parts[1]);
@@ -3706,12 +3714,12 @@ export function ImageCropperModal({
     };
   };
 
-  // Adjust offsets when zoom changes
+  // Adjust offsets when zoom or aspect ratio changes
   useEffect(() => {
     if (imageSize.w > 0) {
       setOffset(prev => getConstrainedOffset(prev.x, prev.y, zoom));
     }
-  }, [zoom, imageSize]);
+  }, [zoom, imageSize, activeRatioStr]);
 
   // Reset states when image source changes
   useEffect(() => {
@@ -3935,9 +3943,44 @@ export function ImageCropperModal({
             </div>
           </div>
 
+          {/* Ratio Selector Bar */}
+          <div className="w-full flex items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-xl px-3 py-2">
+            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider shrink-0">
+              Ratio
+            </span>
+            <div className="flex items-center gap-1.5">
+              {[
+                { value: '1:1', label: '1:1 Square', boxClass: 'w-3 h-3' },
+                { value: '9:16', label: '9:16 Vertical', boxClass: 'w-2 h-3.5' }
+              ].map(opt => {
+                const isActive = activeRatioStr === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setLocalRatio(opt.value);
+                      onAspectRatioChange?.(opt.value);
+                      setOffset({ x: 0, y: 0 });
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold border transition-all cursor-pointer ${
+                      isActive
+                        ? 'border-primary bg-primary/10 text-primary shadow-2xs'
+                        : 'border-slate-200 bg-slate-50 text-text-secondary hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className={`${opt.boxClass} rounded-[2px] border-2 border-current inline-block shrink-0`} />
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Zoom controls */}
           <div className="w-full flex items-center gap-3 px-1">
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Zoom</span>
+            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider shrink-0">Zoom</span>
             <input 
               type="range"
               min={1}
@@ -3947,7 +3990,7 @@ export function ImageCropperModal({
               onChange={(e) => setZoom(parseFloat(e.target.value))}
               className="flex-1 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
             />
-            <span className="text-xs font-semibold text-text-secondary w-8 text-right">{Math.round(zoom * 100)}%</span>
+            <span className="text-xs font-semibold text-text-secondary w-11 text-right shrink-0 whitespace-nowrap tabular-nums">{Math.round(zoom * 100)}%</span>
           </div>
         </div>
 

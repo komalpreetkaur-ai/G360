@@ -4,7 +4,7 @@ import {
   Share2, ChevronDown, Check, Image as ImageIcon, HelpCircle, 
   Bookmark, Sparkles, Clock, Calendar, ChevronRight, Trash2, 
   UploadCloud, CheckCircle2, Sun, Moon, Info, Play, Plus, ChevronLeft, X,
-  Search, FileEdit, Crop, FolderOpen
+  Search, FileEdit, Crop, FolderOpen, RotateCcw
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker } from 'react-day-picker';
@@ -689,6 +689,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [bamFolderFilter, setBamFolderFilter] = useState<string>('all');
   const [bamTypeFilter, setBamTypeFilter] = useState<'all' | 'image' | 'video'>('all');
   const [bamSelectedIds, setBamSelectedIds] = useState<string[]>([]);
+  const [selectedBamAssets, setSelectedBamAssets] = useState<BamCreative[]>([]);
 
   const openBamModal = () => {
     setBamSearch('');
@@ -728,13 +729,16 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
       setUploadedVideo(first.imageUrl);
       setUploadedImages([]);
       setVideoCrop(null);
+      setSelectedBamAssets([first]);
     } else if (postType === 'Carousel') {
       const urls = picked.filter(c => c.category === 'image').map(c => c.imageUrl);
       setUploadedImages(prev => [...prev, ...urls].slice(0, 10));
       setUploadedVideo(null);
+      setSelectedBamAssets(prev => [...prev, ...picked].slice(0, 10));
     } else {
       setUploadedImages([first.imageUrl]);
       setUploadedVideo(null);
+      setSelectedBamAssets([first]);
     }
 
     setFormErrors(prev => {
@@ -752,6 +756,173 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   // Post Details (Step 3 new fields)
   const [isPlaceholderOpen, setIsPlaceholderOpen] = useState(false);
   const captionRef = useRef<HTMLTextAreaElement>(null);
+
+  // AI Hashtag Suggestions (derived from Step 1 & Step 2 selections + Step 3 title)
+  const [showAiHashtags, setShowAiHashtags] = useState(false);
+  const [aiHashtagSeed, setAiHashtagSeed] = useState(0);
+  const [isGeneratingHashtags, setIsGeneratingHashtags] = useState(false);
+
+  const toPascalHashtag = (raw: string) => {
+    const cleaned = raw
+      .replace(/[^a-zA-Z0-9\s]/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join('');
+    return cleaned ? `#${cleaned}` : '';
+  };
+
+  const aiContextSummary = [
+    selectedPlatforms.map(p => (p === 'instagram' ? 'Instagram' : 'Facebook')).join(' & ') || 'Social',
+    postType,
+    selectedRatio,
+    category || null,
+    selectedOutletNames.length > 0 ? `${selectedOutletNames.length} outlet${selectedOutletNames.length > 1 ? 's' : ''}` : null,
+    selectedBamAssets.length > 0 ? 'BAM Creative' : null
+  ]
+    .filter(Boolean)
+    .join(' • ');
+
+  const aiSuggestedHashtags = (() => {
+    const pool: string[] = [];
+    const addTag = (tag: string) => {
+      if (!tag || !/^#[a-zA-Z0-9_]+$/.test(tag)) return;
+      if (!pool.some(existing => existing.toLowerCase() === tag.toLowerCase())) {
+        pool.push(tag);
+      }
+    };
+
+    // 1. BAM creative tags
+    selectedBamAssets.forEach(asset => {
+      asset.tags.slice(0, 4).forEach(t => addTag(toPascalHashtag(t)));
+    });
+
+    // 2. Selected Outlets -> city, brand, segment
+    const matchedOutlets = OUTLETS_LIST.filter(o => selectedOutletNames.includes(o.name));
+    let hasBikeZone = false;
+    let hasPremium = false;
+    matchedOutlets.forEach(outlet => {
+      addTag(toPascalHashtag(outlet.city));
+      addTag(toPascalHashtag(outlet.region));
+      const brandPart = outlet.name.split('-')[0].replace(new RegExp(outlet.city, 'i'), '').trim();
+      if (brandPart) addTag(toPascalHashtag(brandPart));
+      if (outlet.category === 'Bike Zone') hasBikeZone = true;
+      if (outlet.category === 'Premium') hasPremium = true;
+    });
+    if (hasBikeZone) {
+      ['#BikeZone', '#TwoWheelers', '#RideReady', '#MotorcycleLife'].forEach(addTag);
+    }
+    if (hasPremium) {
+      ['#PremiumMotors', '#LuxuryDrive', '#ShowroomEdition'].forEach(addTag);
+    }
+
+    // 3. Content Category (AGL / Brands / Dealer)
+    if (category === 'Brands') {
+      ['#BrandSpotlight', '#OfficialLaunch', '#DriveWithConfidence', '#AuthorizedBrand'].forEach(addTag);
+    } else if (category === 'Dealer') {
+      ['#DealershipLife', '#LocalDealer', '#BookATestDrive', '#ShowroomVisit'].forEach(addTag);
+    } else if (category === 'AGL') {
+      ['#Socionix', '#AutomotiveNetwork', '#ConnectedMobility', '#SmartDealerships'].forEach(addTag);
+    }
+
+    // 4. Post Type & Aspect Ratio
+    if (postType === 'Reel' || selectedRatio === '9:16') {
+      ['#ReelsAuto', '#InMotion', '#ShortFormAuto', '#VerticalShowcase'].forEach(addTag);
+    }
+    if (postType === 'Video') {
+      ['#AutoVideo', '#Walkaround', '#EngineInAction'].forEach(addTag);
+    } else if (postType === 'Carousel') {
+      ['#SwipeLeft', '#CloserLook', '#DetailShot', '#AutoGallery'].forEach(addTag);
+    } else if (postType === 'Story') {
+      ['#DailyStory', '#BehindTheWheel', '#ShowroomToday'].forEach(addTag);
+    } else if (postType === 'Image' || postType === 'Cover Image') {
+      ['#FeaturedRide', '#AutoShowcase', '#NewArrival'].forEach(addTag);
+    }
+
+    // 5. Platforms
+    if (selectedPlatforms.includes('instagram')) {
+      addTag(hasBikeZone ? '#BikersOfInstagram' : '#CarsOfInstagram');
+      addTag('#InstaAuto');
+    }
+    if (selectedPlatforms.includes('facebook')) {
+      addTag('#AutoCommunity');
+      addTag('#LocalAutomotive');
+    }
+
+    // 6. Title & Caption keywords
+    const textHint = `${title} ${caption}`.toLowerCase();
+    if (textHint.includes('launch') || textHint.includes('new')) addTag('#NewLaunch');
+    if (textHint.includes('offer') || textHint.includes('discount') || textHint.includes('sale')) {
+      ['#LimitedTimeOffer', '#SpecialDeal'].forEach(addTag);
+    }
+    if (textHint.includes('ev') || textHint.includes('electric')) {
+      ['#ElectricMobility', '#GoElectric'].forEach(addTag);
+    }
+    if (textHint.includes('adv') || textHint.includes('ktm')) {
+      ['#KTMAdventure', '#ReadyToRace'].forEach(addTag);
+    }
+
+    // Default automotive fallbacks if pool is sparse
+    ['#Automotive', '#DriveYourWay', '#MobilityMatters', '#AutoUpdates', '#ShowroomSpotlight', '#TestDriveToday'].forEach(addTag);
+
+    // Rotate suggestions cleanly on Regenerate while preserving most specific matches first
+    if (pool.length <= 8) return pool;
+    const pinned = pool.slice(0, 3);
+    const rotatable = pool.slice(3);
+    const shift = (aiHashtagSeed * 3) % rotatable.length;
+    const rotated = [...rotatable.slice(shift), ...rotatable.slice(0, shift)];
+    return [...pinned, ...rotated].slice(0, 10);
+  })();
+
+  const handleGenerateAiHashtags = (isRegenerate = false) => {
+    setIsGeneratingHashtags(true);
+    setShowAiHashtags(true);
+    if (isRegenerate) {
+      setAiHashtagSeed(prev => prev + 1);
+    }
+    setTimeout(() => {
+      setIsGeneratingHashtags(false);
+    }, 320);
+  };
+
+  const existingCaptionHashtags = (caption.match(/(?:^|\s)(#[a-zA-Z0-9_]+)/g) || []).map(h => h.trim().toLowerCase());
+
+  const appendSingleHashtag = (tag: string) => {
+    if (existingCaptionHashtags.includes(tag.toLowerCase())) return;
+    const trimmedRight = caption.replace(/\s+$/, '');
+    const separator = trimmedRight.length === 0 ? '' : trimmedRight.endsWith('\n') ? '' : ' ';
+    const nextCaption = `${trimmedRight}${separator}${tag}`;
+    setCaption(nextCaption);
+    setFormErrors(prev => {
+      const copy = { ...prev };
+      delete copy.caption;
+      return copy;
+    });
+  };
+
+  const appendAllAiHashtags = () => {
+    const missing = aiSuggestedHashtags.filter(tag => !existingCaptionHashtags.includes(tag.toLowerCase()));
+    if (missing.length === 0) {
+      setToast({ message: 'All suggested hashtags are already in your caption.', type: 'info' });
+      return;
+    }
+    const availableSlots = Math.max(0, MAX_HASHTAGS - currentHashtags);
+    const toInsert = missing.slice(0, availableSlots);
+    if (toInsert.length === 0) {
+      setToast({ message: `Maximum ${MAX_HASHTAGS} hashtags reached.`, type: 'error' });
+      return;
+    }
+    const trimmedRight = caption.replace(/\s+$/, '');
+    const separator = trimmedRight.length === 0 ? '' : trimmedRight.endsWith('\n') ? '' : ' ';
+    setCaption(`${trimmedRight}${separator}${toInsert.join(' ')}`);
+    setFormErrors(prev => {
+      const copy = { ...prev };
+      delete copy.caption;
+      return copy;
+    });
+    setToast({ message: `Added ${toInsert.length} AI hashtags to caption`, type: 'success' });
+  };
 
   // Image/Video cropping states
   const [cropQueue, setCropQueue] = useState<{ src: string; file: File; type: 'image' | 'video' }[]>([]);
@@ -2028,6 +2199,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                         onClick={() => {
                                           setUploadedImages([]);
                                           setUploadedVideo(null);
+                                          setSelectedBamAssets([]);
                                           setFormErrors(prev => {
                                             const copy = { ...prev };
                                             delete copy.media;
@@ -2193,12 +2365,23 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
 
                         {/* Caption & Hashtags with Placeholder dropdown — matches existing field style */}
                         <div className="flex flex-col gap-1.5 relative">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <label className="text-[13px] font-semibold text-text-secondary">
                               Caption &amp; Hashtags{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
                             </label>
-                            {/* Placeholder dropdown button */}
-                            <div className="relative">
+                            <div className="flex items-center gap-2">
+                              {/* AI Hashtags button */}
+                              <button
+                                type="button"
+                                onClick={() => handleGenerateAiHashtags(showAiHashtags)}
+                                className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-blue-200 bg-gradient-to-r from-violet-50 to-blue-50 text-[11px] font-bold text-[#1867FF] hover:from-violet-100/80 hover:to-blue-100/80 transition-colors cursor-pointer shadow-xs"
+                              >
+                                <Sparkles className={`w-3.5 h-3.5 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
+                                {isGeneratingHashtags ? 'Generating...' : 'AI Hashtags'}
+                              </button>
+
+                              {/* Placeholder dropdown button */}
+                              <div className="relative">
                               <button
                                 type="button"
                                 onClick={() => setIsPlaceholderOpen(p => !p)}
@@ -2234,6 +2417,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   </motion.div>
                                 )}
                               </AnimatePresence>
+                              </div>
                             </div>
                           </div>
                           <textarea
@@ -2296,6 +2480,81 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                               <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Over Instagram character limit</span>
                             )}
                           </div>
+
+                          {/* AI Hashtag Suggestions Panel */}
+                          {showAiHashtags && (
+                            <div className="mt-2 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-violet-50/40 p-3.5 shadow-2xs space-y-2.5">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="w-6 h-6 rounded-lg bg-blue-100/80 text-[#1867FF] flex items-center justify-center shrink-0">
+                                    <Sparkles className="w-3.5 h-3.5" />
+                                  </span>
+                                  <div className="min-w-0">
+                                    <div className="text-[12px] font-bold text-slate-800 leading-tight">
+                                      AI Suggested Hashtags
+                                    </div>
+                                    <div className="text-[10.5px] text-slate-500 truncate">
+                                      Based on: {aiContextSummary}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleGenerateAiHashtags(true)}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 cursor-pointer"
+                                    title="Generate different hashtag mix"
+                                  >
+                                    <RotateCcw className="w-3 h-3" />
+                                    Regenerate
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={appendAllAiHashtags}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shadow-2xs"
+                                  >
+                                    <Plus className="w-3 h-3" />
+                                    Insert All
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowAiHashtags(false)}
+                                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                                    aria-label="Close AI hashtag suggestions"
+                                  >
+                                    <X className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap gap-1.5">
+                                {aiSuggestedHashtags.map(tag => {
+                                  const isAdded = existingCaptionHashtags.includes(tag.toLowerCase());
+                                  return (
+                                    <button
+                                      key={tag}
+                                      type="button"
+                                      onClick={() => appendSingleHashtag(tag)}
+                                      disabled={isAdded}
+                                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-all ${
+                                        isAdded
+                                          ? 'bg-blue-50 border-blue-200 text-[#1867FF] cursor-default'
+                                          : 'bg-white border-slate-200/90 text-slate-700 hover:border-[#1867FF] hover:text-[#1867FF] hover:bg-blue-50/40 cursor-pointer'
+                                      }`}
+                                    >
+                                      <span>{tag}</span>
+                                      {isAdded ? (
+                                        <Check className="w-3 h-3" strokeWidth={3} />
+                                      ) : (
+                                        <Plus className="w-3 h-3 text-slate-400" />
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
 
                           {formErrors.caption && (
                             <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.caption}</span>

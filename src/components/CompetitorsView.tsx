@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Award,
   BadgeCheck,
   BarChart2,
   Check,
@@ -561,8 +560,6 @@ const PERIOD_MULTIPLIER: Record<'7d' | '30d' | '90d', { factor: number; weeks: n
   '90d': { factor: 2.85, weeks: 12.8, label: 'Last 90 Days' }
 };
 
-type BenchmarkMetricKey = 'reach' | 'posts' | 'engagementRate' | 'followers';
-
 export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) => {
   const [competitors, setCompetitors] = useState<CompetitorProfile[]>(INITIAL_COMPETITORS);
   const [period, setPeriod] = useState<'7d' | '30d' | '90d'>('30d');
@@ -571,7 +568,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [segmentFilter, setSegmentFilter] = useState<string>('All');
   const [zoneFilter, setZoneFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'reach' | 'posts' | 'er' | 'followers' | 'avgReach'>('reach');
-  const [benchmarkMetric, setBenchmarkMetric] = useState<BenchmarkMetricKey>('reach');
   const [selectedCompetitor, setSelectedCompetitor] = useState<CompetitorProfile | null>(null);
 
   // Meta-style Search Autocomplete state
@@ -768,30 +764,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     setActiveSearchIdx(-1);
     setToast?.({ message: `Now tracking ${profile.name} (${profile.handle})`, type: 'success' });
   };
-
-  const getBenchmarkValue = (comp: (typeof filteredCompetitors)[number]) => {
-    if (benchmarkMetric === 'posts') return comp.periodPosts;
-    if (benchmarkMetric === 'engagementRate') return comp.engagementRate;
-    if (benchmarkMetric === 'followers') return comp.followers;
-    return comp.periodReach;
-  };
-
-  const benchmarkRows = useMemo(
-    () => [...filteredCompetitors].sort((a, b) => getBenchmarkValue(b) - getBenchmarkValue(a)),
-    [filteredCompetitors, benchmarkMetric]
-  );
-
-  const benchmarkMax = useMemo(() => {
-    if (benchmarkRows.length === 0) return 1;
-    return Math.max(getBenchmarkValue(benchmarkRows[0]), 1);
-  }, [benchmarkRows, benchmarkMetric]);
-
-  const benchmarkAvg = useMemo(() => {
-    const source = externalCompetitors.length > 0 ? externalCompetitors : filteredCompetitors;
-    if (source.length === 0) return 0;
-    const sum = source.reduce((acc, c) => acc + getBenchmarkValue(c), 0);
-    return sum / source.length;
-  }, [externalCompetitors, filteredCompetitors, benchmarkMetric]);
 
   const formatMixOverview = useMemo(() => {
     const source = externalCompetitors.length > 0 ? externalCompetitors : filteredCompetitors;
@@ -1475,198 +1447,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           })}
         </div>
 
-        {/* 4. VISUAL ANALYTICS: BRAND VS COMPETITORS BENCHMARK & PUBLISHED PERCENTILE */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
-                      Competitor Benchmark ({periodCfg.label})
-                    </h2>
-                    {benchmarkAvg > 0 && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 tabular-nums">
-                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-                        Avg:{' '}
-                        {benchmarkMetric === 'posts'
-                          ? `${benchmarkAvg.toFixed(1)}`
-                          : benchmarkMetric === 'engagementRate'
-                            ? `${benchmarkAvg.toFixed(2)}%`
-                            : formatCompact(Math.round(benchmarkAvg))}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11.5px] text-slate-500 font-medium mt-0.5">
-                    Ranked side-by-side comparison against competitor average. Click any account to inspect posts.
-                  </p>
-                </div>
-                <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl">
-                  {([
-                    { key: 'reach', label: 'Reach' },
-                    { key: 'posts', label: 'Posts' },
-                    { key: 'engagementRate', label: 'ER %' },
-                    { key: 'followers', label: 'Followers' }
-                  ] as const).map(tab => (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setBenchmarkMetric(tab.key)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-                        benchmarkMetric === tab.key
-                          ? 'bg-white text-[#1867FF] shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {benchmarkRows.length === 0 ? (
-                <div className="py-12 text-center text-slate-400 text-[13px] font-semibold">
-                  No competitors match the current filter selection.
-                </div>
-              ) : (
-                <div className="space-y-2.5">
-                  {benchmarkRows.map((comp, idx) => {
-                    const val = getBenchmarkValue(comp);
-                    const pct = Math.max(6, Math.round((val / benchmarkMax) * 100));
-                    const avgPct = Math.min(96, Math.max(4, Math.round((benchmarkAvg / benchmarkMax) * 100)));
-                    const deltaVsAvg = benchmarkAvg > 0 ? Math.round(((val - benchmarkAvg) / benchmarkAvg) * 100) : 0;
-                    const formattedVal =
-                      benchmarkMetric === 'posts'
-                        ? `${comp.periodPosts}`
-                        : benchmarkMetric === 'engagementRate'
-                          ? `${comp.engagementRate.toFixed(2)}%`
-                          : formatCompact(val);
-                    const rank = idx + 1;
-
-                    return (
-                      <button
-                        key={comp.id}
-                        type="button"
-                        onClick={() => setSelectedCompetitor(comp)}
-                        className={`w-full text-left rounded-2xl p-2.5 px-3 border transition-all cursor-pointer group ${
-                          comp.isOwnBrand
-                            ? 'bg-blue-50/55 border-blue-200/85 hover:bg-blue-50/90'
-                            : 'bg-slate-50/45 border-transparent hover:bg-slate-50 hover:border-slate-200/80'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className={`w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center shrink-0 tabular-nums ${
-                                comp.isOwnBrand
-                                  ? 'bg-[#1867FF] text-white'
-                                  : rank === 1
-                                    ? 'bg-amber-100 text-amber-700 border border-amber-200/80'
-                                    : 'bg-slate-200/70 text-slate-600'
-                              }`}
-                            >
-                              {rank === 1 && !comp.isOwnBrand ? <Award size={11} /> : rank}
-                            </span>
-
-                            <div className="flex items-center gap-1.5 min-w-0">
-                              <span
-                                className={`w-2 h-2 rounded-full shrink-0 ${
-                                  comp.platform === 'Instagram'
-                                    ? 'bg-pink-500'
-                                    : comp.platform === 'Facebook'
-                                      ? 'bg-blue-600'
-                                      : 'bg-red-500'
-                                }`}
-                              />
-                              <span
-                                className={`text-[12.5px] font-bold truncate ${
-                                  comp.isOwnBrand ? 'text-[#1867FF]' : 'text-slate-800 group-hover:text-slate-950'
-                                }`}
-                              >
-                                {comp.name}
-                              </span>
-                              {comp.isOwnBrand && (
-                                <span className="px-1.5 py-0.5 rounded bg-white text-[#1867FF] border border-blue-200 text-[9px] font-black uppercase shrink-0">
-                                  You
-                                </span>
-                              )}
-                              <span className="text-[11px] text-slate-400 font-medium hidden md:inline truncate">
-                                {comp.handle}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2 shrink-0">
-                            {benchmarkAvg > 0 && (
-                              <span
-                                className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold tabular-nums hidden sm:inline-flex ${
-                                  deltaVsAvg >= 0
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                                    : 'bg-slate-100 text-slate-500 border border-slate-200/70'
-                                }`}
-                              >
-                                {deltaVsAvg >= 0 ? `+${deltaVsAvg}%` : `${deltaVsAvg}%`} avg
-                              </span>
-                            )}
-                            <span
-                              className={`text-[13px] font-black tabular-nums min-w-[48px] text-right ${
-                                comp.isOwnBrand ? 'text-[#1867FF]' : 'text-slate-900'
-                              }`}
-                            >
-                              {formattedVal}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="relative w-full h-2.5 bg-slate-200/60 rounded-full overflow-visible">
-                          <div
-                            className={`h-full rounded-full transition-all duration-500 ${
-                              comp.isOwnBrand
-                                ? 'bg-gradient-to-r from-[#1867FF] to-[#3B82F6] shadow-[0_1px_6px_rgba(24,103,255,0.28)]'
-                                : rank === 1
-                                  ? 'bg-gradient-to-r from-indigo-600 to-blue-500'
-                                  : 'bg-gradient-to-r from-slate-400 to-slate-500/90'
-                            }`}
-                            style={{ width: `${pct}%` }}
-                          />
-                          {benchmarkAvg > 0 && (
-                            <div
-                              title={`Competitor Average (${avgPct}%)`}
-                              className="absolute -top-0.5 -bottom-0.5 w-0.5 bg-slate-700/45 rounded-full pointer-events-none"
-                              style={{ left: `${avgPct}%` }}
-                            />
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {benchmarkRows.length > 0 && (
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
-                <div className="flex items-center gap-3.5">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2.5 h-2 rounded-full bg-gradient-to-r from-[#1867FF] to-[#3B82F6]" />
-                    Your Brand
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2.5 h-2 rounded-full bg-gradient-to-r from-indigo-600 to-blue-500" />
-                    Category Leader
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-0.5 h-2.5 bg-slate-600/60 rounded-full" />
-                    Competitor Avg Line
-                  </span>
-                </div>
-                <span>Click row to view top posts</span>
-              </div>
-            )}
-          </div>
-
-          {/* Right: Published Content Percentile Card */}
-          <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
+        {/* 4. VISUAL ANALYTICS: PUBLISHED CONTENT PERCENTILE */}
+        <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -1757,7 +1539,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                                 {bar.value}
                               </span>
                               <div
-                                className={`w-full max-w-[44px] rounded-t-lg transition-all duration-500 ${
+                                className={`w-full max-w-[64px] rounded-t-lg transition-all duration-500 ${
                                   bar.isOwn
                                     ? 'bg-gradient-to-t from-[#1867FF] to-[#3B82F6] shadow-[0_2px_10px_rgba(24,103,255,0.28)] ring-2 ring-[#1867FF]/25 ring-offset-1 ring-offset-slate-50'
                                     : 'bg-sky-300/85 hover:bg-sky-400/90'
@@ -1799,7 +1581,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               </div>
               <span className="tabular-nums">Median: {publishedPercentileStats.p50} posts</span>
             </div>
-          </div>
         </div>
 
         {/* 5. COMPETITOR PERFORMANCE TABLE */}

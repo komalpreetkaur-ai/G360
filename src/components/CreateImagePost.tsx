@@ -757,8 +757,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [isPlaceholderOpen, setIsPlaceholderOpen] = useState(false);
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
-  // AI Hashtag Suggestions (derived from Step 1 & Step 2 selections + Step 3 title)
-  const [showAiHashtags, setShowAiHashtags] = useState(false);
+  // AI Hashtag Suggestions (auto-shown from Step 1 & Step 2 selections + Step 3 title)
   const [aiHashtagSeed, setAiHashtagSeed] = useState(0);
   const [isGeneratingHashtags, setIsGeneratingHashtags] = useState(false);
 
@@ -875,12 +874,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
     return [...pinned, ...rotated].slice(0, 10);
   })();
 
-  const handleGenerateAiHashtags = (isRegenerate = false) => {
+  const handleRegenerateAiHashtags = () => {
     setIsGeneratingHashtags(true);
-    setShowAiHashtags(true);
-    if (isRegenerate) {
-      setAiHashtagSeed(prev => prev + 1);
-    }
+    setAiHashtagSeed(prev => prev + 1);
     setTimeout(() => {
       setIsGeneratingHashtags(false);
     }, 320);
@@ -2369,19 +2365,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                             <label className="text-[13px] font-semibold text-text-secondary">
                               Caption &amp; Hashtags{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
                             </label>
-                            <div className="flex items-center gap-2">
-                              {/* AI Hashtags button */}
-                              <button
-                                type="button"
-                                onClick={() => handleGenerateAiHashtags(showAiHashtags)}
-                                className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-blue-200 bg-gradient-to-r from-violet-50 to-blue-50 text-[11px] font-bold text-[#1867FF] hover:from-violet-100/80 hover:to-blue-100/80 transition-colors cursor-pointer shadow-xs"
-                              >
-                                <Sparkles className={`w-3.5 h-3.5 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
-                                {isGeneratingHashtags ? 'Generating...' : 'AI Hashtags'}
-                              </button>
-
-                              {/* Placeholder dropdown button */}
-                              <div className="relative">
+                            {/* Placeholder dropdown button */}
+                            <div className="relative">
                               <button
                                 type="button"
                                 onClick={() => setIsPlaceholderOpen(p => !p)}
@@ -2417,7 +2402,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                   </motion.div>
                                 )}
                               </AnimatePresence>
-                              </div>
                             </div>
                           </div>
                           <textarea
@@ -2481,80 +2465,70 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                             )}
                           </div>
 
-                          {/* AI Hashtag Suggestions Panel */}
-                          {showAiHashtags && (
-                            <div className="mt-2 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-violet-50/40 p-3.5 shadow-2xs space-y-2.5">
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span className="w-6 h-6 rounded-lg bg-blue-100/80 text-[#1867FF] flex items-center justify-center shrink-0">
-                                    <Sparkles className="w-3.5 h-3.5" />
-                                  </span>
-                                  <div className="min-w-0">
-                                    <div className="text-[12px] font-bold text-slate-800 leading-tight">
-                                      AI Suggested Hashtags
-                                    </div>
-                                    <div className="text-[10.5px] text-slate-500 truncate">
-                                      Based on: {aiContextSummary}
-                                    </div>
+                          {/* AI Hashtag Suggestions Panel (Always Visible) */}
+                          <div className="mt-2 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-violet-50/40 p-3.5 shadow-2xs space-y-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="w-6 h-6 rounded-lg bg-blue-100/80 text-[#1867FF] flex items-center justify-center shrink-0">
+                                  <Sparkles className={`w-3.5 h-3.5 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="text-[12px] font-bold text-slate-800 leading-tight">
+                                    AI Suggested Hashtags
+                                  </div>
+                                  <div className="text-[10.5px] text-slate-500 truncate">
+                                    Based on: {aiContextSummary}
                                   </div>
                                 </div>
-
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  <button
-                                    type="button"
-                                    onClick={() => handleGenerateAiHashtags(true)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 cursor-pointer"
-                                    title="Generate different hashtag mix"
-                                  >
-                                    <RotateCcw className="w-3 h-3" />
-                                    Regenerate
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={appendAllAiHashtags}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shadow-2xs"
-                                  >
-                                    <Plus className="w-3 h-3" />
-                                    Insert All
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setShowAiHashtags(false)}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
-                                    aria-label="Close AI hashtag suggestions"
-                                  >
-                                    <X className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
                               </div>
 
-                              <div className="flex flex-wrap gap-1.5">
-                                {aiSuggestedHashtags.map(tag => {
-                                  const isAdded = existingCaptionHashtags.includes(tag.toLowerCase());
-                                  return (
-                                    <button
-                                      key={tag}
-                                      type="button"
-                                      onClick={() => appendSingleHashtag(tag)}
-                                      disabled={isAdded}
-                                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-all ${
-                                        isAdded
-                                          ? 'bg-blue-50 border-blue-200 text-[#1867FF] cursor-default'
-                                          : 'bg-white border-slate-200/90 text-slate-700 hover:border-[#1867FF] hover:text-[#1867FF] hover:bg-blue-50/40 cursor-pointer'
-                                      }`}
-                                    >
-                                      <span>{tag}</span>
-                                      {isAdded ? (
-                                        <Check className="w-3 h-3" strokeWidth={3} />
-                                      ) : (
-                                        <Plus className="w-3 h-3 text-slate-400" />
-                                      )}
-                                    </button>
-                                  );
-                                })}
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={handleRegenerateAiHashtags}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 cursor-pointer"
+                                  title="Generate different hashtag mix"
+                                >
+                                  <RotateCcw className={`w-3 h-3 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
+                                  Regenerate
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={appendAllAiHashtags}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shadow-2xs"
+                                >
+                                  <Plus className="w-3 h-3" />
+                                  Insert All
+                                </button>
                               </div>
                             </div>
-                          )}
+
+                            <div className="flex flex-wrap gap-1.5">
+                              {aiSuggestedHashtags.map(tag => {
+                                const isAdded = existingCaptionHashtags.includes(tag.toLowerCase());
+                                return (
+                                  <button
+                                    key={tag}
+                                    type="button"
+                                    onClick={() => appendSingleHashtag(tag)}
+                                    disabled={isAdded}
+                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-all ${
+                                      isAdded
+                                        ? 'bg-blue-50 border-blue-200 text-[#1867FF] cursor-default'
+                                        : 'bg-white border-slate-200/90 text-slate-700 hover:border-[#1867FF] hover:text-[#1867FF] hover:bg-blue-50/40 cursor-pointer'
+                                    }`}
+                                  >
+                                    <span>{tag}</span>
+                                    {isAdded ? (
+                                      <Check className="w-3 h-3" strokeWidth={3} />
+                                    ) : (
+                                      <Plus className="w-3 h-3 text-slate-400" />
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
 
                           {formErrors.caption && (
                             <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.caption}</span>

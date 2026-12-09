@@ -11,6 +11,7 @@ import {
   Film,
   Heart,
   Image as ImageIcon,
+  Info,
   Layers,
   MessageCircle,
   Plus,
@@ -809,6 +810,67 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     return { reels, carousels, images, total: reels + carousels + images, reelPct, carPct, imgPct, avgCadence };
   }, [externalCompetitors, filteredCompetitors]);
 
+  const publishedPercentileStats = useMemo(() => {
+    const peerSource =
+      externalCompetitors.length > 0
+        ? externalCompetitors
+        : scaledCompetitors.filter(c => !c.isOwnBrand);
+    const sortedCounts = peerSource.map(c => c.periodPosts).sort((a, b) => a - b);
+
+    const calcQuantile = (arr: number[], q: number) => {
+      if (arr.length === 0) return 0;
+      const pos = (arr.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      if (arr[base + 1] !== undefined) {
+        return Math.round(arr[base] + rest * (arr[base + 1] - arr[base]));
+      }
+      return Math.round(arr[base]);
+    };
+
+    const p25 = calcQuantile(sortedCounts, 0.25);
+    const p50 = calcQuantile(sortedCounts, 0.5);
+    const p75 = calcQuantile(sortedCounts, 0.75);
+    const yourPosts = ownBrandRow?.periodPosts ?? 0;
+
+    let standingLabel = 'Similar to others';
+    let standingClass = 'bg-slate-100 text-slate-700 border-slate-200/80';
+    if (yourPosts >= p75 && p75 > 0) {
+      standingLabel = 'Top quartile';
+      standingClass = 'bg-emerald-50 text-emerald-700 border-emerald-200/80';
+    } else if (yourPosts < p25) {
+      standingLabel = 'Below peers';
+      standingClass = 'bg-amber-50 text-amber-700 border-amber-200/80';
+    }
+
+    const bars = [
+      { key: 'p25', label: '25th percentile', value: p25, isOwn: false },
+      { key: 'p50', label: '50th percentile', value: p50, isOwn: false },
+      { key: 'p75', label: '75th percentile', value: p75, isOwn: false },
+      { key: 'you', label: 'Your business', value: yourPosts, isOwn: true }
+    ].sort((a, b) => a.value - b.value || (a.isOwn ? 1 : -1));
+
+    const maxVal = Math.max(...bars.map(b => b.value), 5);
+    const step = maxVal <= 15 ? 5 : maxVal <= 50 ? 10 : maxVal <= 120 ? 20 : 30;
+    const yMax = Math.ceil(maxVal / step) * step;
+    const tickCount = Math.min(5, Math.max(3, Math.round(yMax / step)));
+    const yTicks = Array.from({ length: tickCount + 1 }, (_, idx) =>
+      Math.round((yMax * (tickCount - idx)) / tickCount)
+    );
+
+    return {
+      yourPosts,
+      p25,
+      p50,
+      p75,
+      standingLabel,
+      standingClass,
+      bars,
+      yMax,
+      yTicks
+    };
+  }, [externalCompetitors, scaledCompetitors, ownBrandRow]);
+
   const hasActiveFilters =
     platformFilter !== 'All' || segmentFilter !== 'All' || zoneFilter !== 'All' || searchQuery.trim() !== '';
 
@@ -1413,8 +1475,9 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           })}
         </div>
 
-        {/* 4. VISUAL ANALYTICS: BRAND VS COMPETITORS BENCHMARK */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
+        {/* 4. VISUAL ANALYTICS: BRAND VS COMPETITORS BENCHMARK & PUBLISHED PERCENTILE */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -1600,6 +1663,143 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 <span>Click row to view top posts</span>
               </div>
             )}
+          </div>
+
+          {/* Right: Published Content Percentile Card */}
+          <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
+                      Published content
+                    </h2>
+                    <div className="group relative inline-flex items-center">
+                      <Info className="w-3.5 h-3.5 text-slate-400 cursor-help" />
+                      <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-60 rounded-xl bg-slate-900 text-white text-[10.5px] font-medium p-2.5 shadow-xl z-30 leading-snug">
+                        Compares your total published posts ({publishedPercentileStats.yourPosts}) in {periodCfg.label} against the 25th, 50th, and 75th percentiles of tracked competitors.
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 shrink-0">
+                    {periodCfg.label}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
+                  <span className="text-[30px] font-black text-slate-900 tracking-tight leading-none tabular-nums">
+                    {publishedPercentileStats.yourPosts}
+                  </span>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${publishedPercentileStats.standingClass}`}
+                  >
+                    {publishedPercentileStats.standingLabel}
+                  </span>
+                </div>
+
+                <p className="text-[11.5px] text-slate-500 font-medium mt-1.5">
+                  How often your business published versus others in this category
+                </p>
+              </div>
+
+              {/* Percentile Column Chart */}
+              <div className="bg-slate-50/65 border border-slate-200/75 rounded-2xl p-3.5 pt-4 pb-3">
+                <div className="flex gap-2.5 items-start">
+                  {/* Y-Axis Ticks */}
+                  <div className="h-[186px] flex flex-col justify-between items-end pr-1 text-[10.5px] font-bold text-slate-400 tabular-nums select-none shrink-0">
+                    {publishedPercentileStats.yTicks.map((tick, i) => (
+                      <span
+                        key={i}
+                        className={`leading-none ${
+                          i === publishedPercentileStats.yTicks.length - 1 ? 'translate-y-1' : '-translate-y-1'
+                        }`}
+                      >
+                        {tick}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Plot Area + Baseline Labels */}
+                  <div className="flex-1 relative h-[218px]">
+                    {/* Horizontal Gridlines */}
+                    <div className="h-[186px] relative flex flex-col justify-between pointer-events-none">
+                      {publishedPercentileStats.yTicks.map((_, i) => (
+                        <div
+                          key={i}
+                          className={`w-full border-t ${
+                            i === publishedPercentileStats.yTicks.length - 1
+                              ? 'border-slate-300'
+                              : 'border-dashed border-slate-200/90'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Bars Grid */}
+                    <div className="absolute inset-0 grid grid-cols-4 items-end gap-2 sm:gap-3 px-1 sm:px-2">
+                      {publishedPercentileStats.bars.map(bar => {
+                        const heightPct =
+                          publishedPercentileStats.yMax > 0
+                            ? Math.max(bar.value > 0 ? 6 : 0, (bar.value / publishedPercentileStats.yMax) * 100)
+                            : 0;
+                        return (
+                          <div
+                            key={bar.key}
+                            className="h-full flex flex-col justify-start items-center"
+                            title={`${bar.label}: ${bar.value} posts`}
+                          >
+                            <div className="w-full h-[186px] flex flex-col justify-end items-center">
+                              <span
+                                className={`text-[10.5px] font-extrabold tabular-nums mb-1 leading-none ${
+                                  bar.isOwn ? 'text-[#1867FF]' : 'text-slate-500'
+                                }`}
+                              >
+                                {bar.value}
+                              </span>
+                              <div
+                                className={`w-full max-w-[44px] rounded-t-lg transition-all duration-500 ${
+                                  bar.isOwn
+                                    ? 'bg-gradient-to-t from-[#1867FF] to-[#3B82F6] shadow-[0_2px_10px_rgba(24,103,255,0.28)] ring-2 ring-[#1867FF]/25 ring-offset-1 ring-offset-slate-50'
+                                    : 'bg-sky-300/85 hover:bg-sky-400/90'
+                                }`}
+                                style={{ height: `${Math.min(92, heightPct)}%` }}
+                              />
+                            </div>
+
+                            <div className="h-[32px] w-full flex items-center justify-center pt-1.5 text-center">
+                              <span
+                                className={`text-[10px] leading-[1.15] font-bold ${
+                                  bar.isOwn
+                                    ? 'px-1.5 py-0.5 rounded bg-blue-50 text-[#1867FF] border border-blue-200/70'
+                                    : 'text-slate-600'
+                                }`}
+                              >
+                                {bar.label}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
+              <div className="flex items-center gap-3.5">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2 rounded-full bg-gradient-to-r from-[#1867FF] to-[#3B82F6]" />
+                  Your Business
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2 rounded-full bg-sky-300" />
+                  Category Percentiles
+                </span>
+              </div>
+              <span className="tabular-nums">Median: {publishedPercentileStats.p50} posts</span>
+            </div>
+          </div>
         </div>
 
         {/* 5. COMPETITOR PERFORMANCE TABLE */}

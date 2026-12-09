@@ -135,7 +135,7 @@ export function SocionixMultiFilter({
             </div>
           )}
 
-          <div className="p-2.5 max-h-[240px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
+          <div className="p-2.5 max-h-[290px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
             {filteredOptions.length > 0 ? (
               filteredOptions.map((opt) => {
                 const isChecked = selected.includes(opt.value);
@@ -299,7 +299,7 @@ export function SocionixSingleFilter({
             </div>
           )}
 
-          <div className="p-2.5 max-h-[240px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
+          <div className="p-2.5 max-h-[290px] overflow-y-auto flex flex-col gap-1 custom-scrollbar">
             {filteredOptions.length > 0 ? (
               filteredOptions.map((opt) => {
                 const active = opt.value === value;

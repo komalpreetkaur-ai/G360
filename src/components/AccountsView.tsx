@@ -17,6 +17,14 @@ import {
   Check,
   X
 } from 'lucide-react';
+import { SocionixSingleFilter } from './SocionixFilterDropdown';
+
+export type InstagramStatus =
+  | 'Blank'
+  | 'ID not mapped'
+  | 'Correct ID Mapped'
+  | 'Incorrect ID Mapped'
+  | 'Instagram Disconnected';
 
 interface Account {
   sNo: number;
@@ -26,6 +34,7 @@ interface Account {
   region: string;
   franchiseName: string;
   instagramId: string;
+  instagramStatus: InstagramStatus;
   facebookId: string;
   status: 'Active' | 'Inactive';
 }
@@ -34,7 +43,7 @@ interface AccountsViewProps {
   setToast: (toast: { message: string; type: 'success' | 'info' | 'error' } | null) => void;
 }
 
-const baseAccounts: Account[] = [
+const baseAccounts: Omit<Account, 'instagramStatus'>[] = [
   { sNo: 1, outletName: 'North Automotive Carytown', outletCode: 'T12162', zone: 'SOUTH', region: 'VIRGINIA', franchiseName: 'North Automotive', instagramId: '', facebookId: '', status: 'Active' },
   { sNo: 2, outletName: 'North Automotive Westwood', outletCode: '12162', zone: 'WEST', region: 'CALIFORNIA', franchiseName: 'North Automotive', instagramId: '17841480238549715', facebookId: '', status: 'Active' },
   { sNo: 3, outletName: 'Vegas Motor Midtown', outletCode: 'C12746', zone: 'SOUTH', region: 'TEXAS', franchiseName: 'Vegas Motor', instagramId: '17841479923956374', facebookId: '', status: 'Active' },
@@ -80,6 +89,16 @@ const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
 
   const facebookId = bucket === 0 ? String(1092837465000 + sNo * 13) : '';
   const instagramId = bucket === 1 ? String(17841480238549700 + sNo * 7) : '';
+  const instagramStatus: InstagramStatus =
+    bucket === 2
+      ? 'Instagram Disconnected'
+      : bucket === 1
+      ? idx % 9 === 4
+        ? 'Incorrect ID Mapped'
+        : 'Correct ID Mapped'
+      : idx % 6 === 0
+      ? 'Blank'
+      : 'ID not mapped';
 
   return {
     sNo,
@@ -89,6 +108,7 @@ const mockAccounts: Account[] = Array.from({ length: 50 }, (_, idx) => {
     region: base.region,
     franchiseName: base.franchiseName,
     instagramId,
+    instagramStatus,
     facebookId,
     status
   };
@@ -248,6 +268,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   const [regionFilter, setRegionFilter] = useState<string[]>([]);
   const [dealerFilter, setDealerFilter] = useState<string[]>([]);
   const [outletFilter, setOutletFilter] = useState<string[]>([]);
+  const [instagramStatusFilter, setInstagramStatusFilter] = useState<string>('All');
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   
   // Pagination state: Default page size is 25 as requested
@@ -274,7 +295,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   // Reset current page when query or filter or sort configuration updates
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, sortKey, sortDirection]);
+  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, instagramStatusFilter, sortKey, sortDirection]);
 
   // Sync dealer simulation handler
   const handleSyncDealer = () => {
@@ -301,7 +322,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
   // CSV download handler (downloads all matching records)
   const handleDownloadCSV = () => {
     try {
-      const headers = ['S.No', 'Outlet Name', 'Outlet Code', 'Zone', 'Region', 'Franchise name', 'Instagram ID', 'Facebook ID', 'Status'];
+      const headers = ['S.No', 'Outlet Name', 'Outlet Code', 'Zone', 'Region', 'Franchise name', 'Instagram ID', 'Instagram Status', 'Facebook ID', 'Status'];
       const rows = processedAccounts.map(a => [
         a.sNo,
         `"${a.outletName}"`,
@@ -310,6 +331,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
         `"${a.region}"`,
         `"${a.franchiseName}"`,
         `"${a.instagramId}"`,
+        `"${a.instagramStatus}"`,
         `"${a.facebookId}"`,
         `"${a.status}"`
       ]);
@@ -379,6 +401,11 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       );
     }
 
+    // Instagram Status filter
+    if (instagramStatusFilter !== 'All') {
+      result = result.filter(item => item.instagramStatus === instagramStatusFilter);
+    }
+
     // Sorting logic
     result.sort((a, b) => {
       let valA = a[sortKey];
@@ -400,7 +427,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
     });
 
     return result;
-  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, sortKey, sortDirection]);
+  }, [searchQuery, categoryFilter, zoneFilter, regionFilter, dealerFilter, outletFilter, instagramStatusFilter, sortKey, sortDirection]);
 
   // Paginated/Sliced subset currently displayed in the list
   const visibleAccounts = useMemo(() => {
@@ -461,30 +488,30 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       </header>
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
-      {/* ─── Horizontal 5-Filter Card Bar (ABOVE CARDS) ───────────────────────── */}
+      {/* ─── Horizontal 6-Filter Card Bar (ABOVE CARDS) ───────────────────────── */}
       <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none">
         <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs">
-          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 w-full">
             <QuickFilter
               label="Categories"
               options={['Dealer', 'AGL', 'Brands', 'Corporate']}
               selected={categoryFilter}
               onChange={setCategoryFilter}
-              className="flex-1 min-w-[130px]"
+              className="w-full"
             />
             <QuickFilter
               label="Zone"
               options={['SOUTH', 'WEST', 'EAST', 'NORTH']}
               selected={zoneFilter}
               onChange={setZoneFilter}
-              className="flex-1 min-w-[130px]"
+              className="w-full"
             />
             <QuickFilter
               label="Regions"
               options={['ARIZONA', 'CALIFORNIA', 'FLORIDA', 'GEORGIA', 'ILLINOIS', 'NEW YORK', 'NORTH CAROLINA', 'OHIO', 'PENNSYLVANIA', 'TEXAS', 'VIRGINIA']}
               selected={regionFilter}
               onChange={setRegionFilter}
-              className="flex-1 min-w-[130px]"
+              className="w-full"
             />
             <QuickFilter
               label="Dealers"
@@ -504,7 +531,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               ]}
               selected={dealerFilter}
               onChange={setDealerFilter}
-              className="flex-1 min-w-[130px]"
+              className="w-full"
               alignRight
             />
             <QuickFilter
@@ -525,8 +552,25 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               ]}
               selected={outletFilter}
               onChange={setOutletFilter}
-              className="flex-1 min-w-[130px]"
+              className="w-full"
               alignRight
+            />
+            <SocionixSingleFilter
+              label="Instagram Status"
+              value={instagramStatusFilter}
+              defaultValue="All"
+              onChange={setInstagramStatusFilter}
+              options={[
+                'All',
+                'Blank',
+                'ID not mapped',
+                'Correct ID Mapped',
+                'Incorrect ID Mapped',
+                'Instagram Disconnected'
+              ]}
+              searchable={false}
+              className="w-full"
+              align="right"
             />
           </div>
         </div>
@@ -599,7 +643,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             <Search className="w-4 h-4 text-text-tertiary absolute left-4 top-1/2 -translate-y-1/2" />
           </div>
 
-          {(categoryFilter.length > 0 || zoneFilter.length > 0 || regionFilter.length > 0 || dealerFilter.length > 0 || outletFilter.length > 0 || searchQuery.trim() !== '') && (
+          {(categoryFilter.length > 0 || zoneFilter.length > 0 || regionFilter.length > 0 || dealerFilter.length > 0 || outletFilter.length > 0 || instagramStatusFilter !== 'All' || searchQuery.trim() !== '') && (
             <button 
               type="button"
               onClick={() => {
@@ -608,6 +652,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                 setRegionFilter([]);
                 setDealerFilter([]);
                 setOutletFilter([]);
+                setInstagramStatusFilter('All');
                 setSearchQuery('');
               }}
               className="px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-[12.5px] font-semibold text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
@@ -797,12 +842,21 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                       {/* Instagram ID */}
                       <td className="px-4 py-3 text-[12.5px] font-mono text-text-secondary align-middle">
                         {account.instagramId ? (
-                          <span className="flex items-center gap-1.5 text-primary font-bold">
-                            <Instagram className="w-3.5 h-3.5 text-[#D0176F]" />
-                            <span>{account.instagramId}</span>
-                          </span>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="flex items-center gap-1.5 text-primary font-bold">
+                              <Instagram className="w-3.5 h-3.5 text-[#D0176F]" />
+                              <span>{account.instagramId}</span>
+                            </span>
+                            {account.instagramStatus === 'Incorrect ID Mapped' && (
+                              <span className="inline-flex w-fit px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-700 font-sans text-[10px] font-bold">
+                                Incorrect ID Mapped
+                              </span>
+                            )}
+                          </div>
                         ) : (
-                          <span className="text-text-tertiary italic text-[11px] select-none">Not Linked</span>
+                          <span className="text-text-tertiary italic text-[11px] font-sans select-none">
+                            {account.instagramStatus === 'Blank' ? 'Not Linked' : account.instagramStatus}
+                          </span>
                         )}
                       </td>
 

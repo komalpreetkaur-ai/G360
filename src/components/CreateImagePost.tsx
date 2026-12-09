@@ -4,7 +4,7 @@ import {
   Share2, ChevronDown, Check, Image as ImageIcon, HelpCircle, 
   Bookmark, Sparkles, Clock, Calendar, ChevronRight, Trash2, 
   UploadCloud, CheckCircle2, Sun, Moon, Info, Play, Plus, ChevronLeft, X,
-  Search, FileEdit, Crop
+  Search, FileEdit, Crop, FolderOpen
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker } from 'react-day-picker';
@@ -12,6 +12,7 @@ import 'react-day-picker/style.css';
 import { format } from 'date-fns';
 import { Toast } from './Toast';
 import { Post } from '../types';
+import { BAM_INITIAL_FOLDERS, BAM_INITIAL_CREATIVES, BamCreative } from '../data/bamAssets';
 
 // Asynchronous Client-side Media Validator
 const validateMediaFile = (file: File, type: string, platforms: string[]): Promise<string | null> => {
@@ -653,7 +654,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [postType, setPostType] = useState<string>('Image');
   const [title, setTitle] = useState('');
   const [caption, setCaption] = useState('');
-  const [selectedRatio, setSelectedRatio] = useState<string>('4:5');
+  const [selectedRatio, setSelectedRatio] = useState<string>('1:1');
   const [publishType, setPublishType] = useState<'publish-now' | 'schedule'>('publish-now');
   const [scheduleTime, setScheduleTime] = useState('2026-06-10T19:00');
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date('2026-06-10'));
@@ -681,6 +682,72 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [uploadedVideo, setUploadedVideo] = useState<string | null>(null);
   const [activeCarouselIndex, setActiveCarouselIndex] = useState<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // BAM Module Asset Picker States
+  const [isBamModalOpen, setIsBamModalOpen] = useState(false);
+  const [bamSearch, setBamSearch] = useState('');
+  const [bamFolderFilter, setBamFolderFilter] = useState<string>('all');
+  const [bamTypeFilter, setBamTypeFilter] = useState<'all' | 'image' | 'video'>('all');
+  const [bamSelectedIds, setBamSelectedIds] = useState<string[]>([]);
+
+  const openBamModal = () => {
+    setBamSearch('');
+    setBamFolderFilter('all');
+    setBamTypeFilter(
+      postType === 'Video' || postType === 'Reel'
+        ? 'video'
+        : postType === 'Story'
+          ? 'all'
+          : 'image'
+    );
+    setBamSelectedIds([]);
+    setIsBamModalOpen(true);
+  };
+
+  const toggleBamAsset = (asset: BamCreative) => {
+    if (postType === 'Carousel') {
+      setBamSelectedIds(prev => {
+        if (prev.includes(asset.id)) return prev.filter(id => id !== asset.id);
+        if (uploadedImages.length + prev.length >= 10) {
+          setToast({ message: 'Carousel limit reached (Max 10 images).', type: 'error' });
+          return prev;
+        }
+        return [...prev, asset.id];
+      });
+    } else {
+      setBamSelectedIds(prev => (prev.includes(asset.id) ? [] : [asset.id]));
+    }
+  };
+
+  const handleConfirmBamSelection = () => {
+    const picked = BAM_INITIAL_CREATIVES.filter(c => bamSelectedIds.includes(c.id));
+    if (picked.length === 0) return;
+
+    const first = picked[0];
+    if (first.category === 'video') {
+      setUploadedVideo(first.imageUrl);
+      setUploadedImages([]);
+      setVideoCrop(null);
+    } else if (postType === 'Carousel') {
+      const urls = picked.filter(c => c.category === 'image').map(c => c.imageUrl);
+      setUploadedImages(prev => [...prev, ...urls].slice(0, 10));
+      setUploadedVideo(null);
+    } else {
+      setUploadedImages([first.imageUrl]);
+      setUploadedVideo(null);
+    }
+
+    setFormErrors(prev => {
+      const copy = { ...prev };
+      delete copy.media;
+      return copy;
+    });
+    setIsBamModalOpen(false);
+    setToast({
+      message: `Selected ${picked.length} ${picked.length === 1 ? 'creative' : 'creatives'} from BAM module`,
+      type: 'success'
+    });
+  };
 
   // Post Details (Step 3 new fields)
   const [isPlaceholderOpen, setIsPlaceholderOpen] = useState(false);
@@ -880,19 +947,26 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
 
 
   const getFormatSpecs = () => {
+    const ratioDimText =
+      selectedRatio === '9:16'
+        ? '1080 × 1920 px (9:16 Vertical)'
+        : selectedRatio === '1:1'
+          ? '1080 × 1080 px (1:1 Square)'
+          : '1080 × 1350 px';
+
     switch (postType) {
       case 'Image':
         return {
           formats: 'JPG, JPEG, PNG, WEBP, BMP',
           size: 'Max 10 MB',
-          dimensions: 'Recommended: 1080 × 1350 px (or 1080 × 1080 px)',
+          dimensions: `Selected: ${ratioDimText}`,
           extra: 'Max 1 Image'
         };
       case 'Carousel':
         return {
           formats: 'JPG, JPEG, PNG',
           size: 'Max 8 MB per image',
-          dimensions: 'Recommended: 1080 × 1350 px (Aspect ratio: 0.8 to 1.91)',
+          dimensions: `Selected: ${ratioDimText}`,
           extra: 'Max 10 Images'
         };
       case 'Video':
@@ -1391,7 +1465,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                               if (val === 'Story' || val === 'Reel') {
                                 setSelectedRatio('9:16');
                               } else if (val === 'Carousel' || val === 'Image') {
-                                setSelectedRatio('4:5');
+                                setSelectedRatio('1:1');
                               } else if (val === 'Cover Image') {
                                 setSelectedRatio('1.91:1');
                               } else if (val === 'Video') {
@@ -1681,19 +1755,96 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="border-t border-border-default overflow-visible"
                     >
-                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                      <div className="p-6 flex flex-col gap-5 bg-[#FCFDFE]">
+
+                        {/* Image Size / Aspect Ratio Selector (1:1 & 9:16) */}
+                        <div>
+                          <label className="text-[13px] font-semibold text-text-secondary block mb-2.5">
+                            Image Size / Aspect Ratio
+                          </label>
+                          <div className="grid grid-cols-2 gap-2.5">
+                            {[
+                              {
+                                value: '1:1',
+                                title: '1:1 Square',
+                                dims: '1080 × 1080 px • Feed & Carousel',
+                                boxClass: 'w-5 h-5'
+                              },
+                              {
+                                value: '9:16',
+                                title: '9:16 Vertical',
+                                dims: '1080 × 1920 px • Story & Reels',
+                                boxClass: 'w-3.5 h-5'
+                              }
+                            ].map((opt) => {
+                              const isActive = selectedRatio === opt.value;
+                              return (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() => setSelectedRatio(opt.value)}
+                                  aria-pressed={isActive}
+                                  className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                                    isActive
+                                      ? 'border-primary bg-primary/5 shadow-2xs'
+                                      : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <div
+                                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
+                                        isActive
+                                          ? 'bg-primary/10 border-primary/30 text-primary'
+                                          : 'bg-slate-100 border-slate-200/80 text-slate-500'
+                                      }`}
+                                    >
+                                      <span className={`${opt.boxClass} rounded-[3px] border-2 border-current block`} />
+                                    </div>
+                                    <div className="min-w-0">
+                                      <div className="text-[13px] font-semibold text-text-primary leading-tight">
+                                        {opt.title}
+                                      </div>
+                                      <div className="text-[10.5px] text-text-tertiary truncate mt-0.5">
+                                        {opt.dims}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <span
+                                    className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
+                                      isActive
+                                        ? 'bg-primary border-primary text-white'
+                                        : 'border-slate-300 bg-white'
+                                    }`}
+                                  >
+                                    {isActive && <Check className="w-2.5 h-2.5" strokeWidth={3} />}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
                         
-                        {/* Interactive Drag & Drop Upload Zone (Curated Unsplash Visual Asset Library removed) */}
+                        {/* Interactive Upload Zone & BAM Library Picker */}
                         <div className="w-full">
                           
                           <div className="flex flex-col gap-1.5 mb-3">
-                            <label className="text-[13px] font-semibold text-text-secondary">
-                              {postType === 'Video' || postType === 'Reel' 
-                                ? 'Upload Video File' 
-                                : postType === 'Carousel' 
-                                  ? 'Upload Multiple Images (Gallery)' 
-                                  : 'Upload Single Image'} <span className="text-red-500">*</span>
-                            </label>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <label className="text-[13px] font-semibold text-text-secondary">
+                                {postType === 'Video' || postType === 'Reel' 
+                                  ? 'Upload Video File' 
+                                  : postType === 'Carousel' 
+                                    ? 'Upload Multiple Images (Gallery)' 
+                                    : 'Upload Single Image'} <span className="text-red-500">*</span>
+                              </label>
+                              <button
+                                type="button"
+                                onClick={openBamModal}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50/80 hover:bg-blue-100/80 text-[#1867FF] text-[12px] font-semibold transition-all cursor-pointer"
+                              >
+                                <FolderOpen className="w-3.5 h-3.5" />
+                                <span>Select from BAM</span>
+                              </button>
+                            </div>
                             {getFormatSpecs() && (
                               <div className="bg-slate-50 border border-slate-200/60 rounded-xl p-3 flex flex-col gap-1 text-[11px] text-text-secondary">
                                 <div className="flex items-center justify-between">
@@ -1777,14 +1928,24 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                 
                                 {/* Add Card */}
                                 <button
+                                  type="button"
                                   onClick={() => fileInputRef.current?.click()}
                                   className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-emphasis bg-white transition-all hover:border-primary hover:bg-primary/5 text-text-secondary hover:text-primary shadow-sm"
                                 >
                                   <Plus className="w-6 h-6" />
                                   <span className="text-[11px] font-bold">Add Image</span>
                                 </button>
+                                {/* Add from BAM Card */}
+                                <button
+                                  type="button"
+                                  onClick={openBamModal}
+                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/40 transition-all hover:border-primary hover:bg-blue-50 text-[#1867FF] shadow-sm"
+                                >
+                                  <FolderOpen className="w-5 h-5" />
+                                  <span className="text-[11px] font-bold">From BAM</span>
+                                </button>
                               </div>
-                              <span className="text-[11px] text-text-tertiary">Uploaded {uploadedImages.length} images. Click 'Add Image' to add more.</span>
+                              <span className="text-[11px] text-text-tertiary">Uploaded {uploadedImages.length} images. Click 'Add Image' or 'From BAM' to add more.</span>
                             </div>
                           ) : (
                             /* Single Image / Video drag-and-drop or active card preview */
@@ -1792,7 +1953,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                               {(uploadedImages.length > 0 || uploadedVideo) ? (
                                 /* Active Loaded preview state */
                                 <div className="relative rounded-2xl border border-border-default overflow-hidden bg-slate-50 p-4 flex flex-col md:flex-row items-center gap-5 shadow-sm">
-                                  <div className="w-full md:w-[260px] h-[160px] rounded-xl overflow-hidden border border-border-emphasis bg-black flex items-center justify-center shrink-0 relative">
+                                  <div className="w-full md:w-[200px] h-[156px] rounded-xl overflow-hidden border border-border-emphasis bg-black flex items-center justify-center shrink-0 relative">
                                     {uploadedVideo ? (
                                       <div className="w-full h-full overflow-hidden relative flex items-center justify-center">
                                         <video 
@@ -1816,7 +1977,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                     <p className="text-[11px] text-text-tertiary">
                                       File ready. You can change this asset or delete it to upload a different file.
                                     </p>
-                                    <div className="flex gap-2 mt-2">
+                                    <div className="flex flex-wrap gap-2 mt-2">
                                       {uploadedVideo ? (
                                         <button 
                                           type="button"
@@ -1826,9 +1987,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                             setIsEditingCropIndex(0);
                                             setCropModalOpen(true);
                                           }}
-                                          className="px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                                         >
-                                          <Crop className="w-3.5 h-3.5" />
+                                          <Crop className="w-3.5 h-3.5 shrink-0" />
                                           Crop Video
                                         </button>
                                       ) : uploadedImages.length > 0 ? (
@@ -1840,20 +2001,29 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                             setIsEditingCropIndex(0);
                                             setCropModalOpen(true);
                                           }}
-                                          className="px-4 py-2 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                                         >
-                                          <Crop className="w-3.5 h-3.5" />
+                                          <Crop className="w-3.5 h-3.5 shrink-0" />
                                           Crop Image
                                         </button>
                                       ) : null}
                                       <button 
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="px-4 py-2 bg-white border border-border-default rounded-xl text-xs font-semibold text-text-secondary hover:border-border-emphasis hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
+                                        className="px-3 py-1.5 bg-white border border-border-default rounded-xl text-xs font-semibold text-text-secondary hover:border-border-emphasis hover:bg-slate-50 transition-all cursor-pointer shadow-xs whitespace-nowrap"
                                       >
                                         Replace File
                                       </button>
                                       <button 
+                                        type="button"
+                                        onClick={openBamModal}
+                                        className="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-xl text-xs font-semibold text-[#1867FF] hover:bg-blue-100 transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
+                                      >
+                                        <FolderOpen className="w-3.5 h-3.5 shrink-0" />
+                                        From BAM
+                                      </button>
+                                      <button 
+                                        type="button"
                                         onClick={() => {
                                           setUploadedImages([]);
                                           setUploadedVideo(null);
@@ -1863,9 +2033,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                             return copy;
                                           });
                                         }}
-                                        className="px-4 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-semibold hover:bg-red-100 transition-all cursor-pointer flex items-center gap-1.5"
+                                        className="px-3 py-1.5 bg-red-50 text-red-600 rounded-xl text-xs font-semibold hover:bg-red-100 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                                       >
-                                        <Trash2 className="w-3.5 h-3.5" />
+                                        <Trash2 className="w-3.5 h-3.5 shrink-0" />
                                         Delete
                                       </button>
                                     </div>
@@ -1881,15 +2051,28 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                                     formErrors.media ? 'border-red-500 bg-red-50/20' : 'border-border-emphasis'
                                   }`}
                                 >
-                                  <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary mb-2 transition-transform group-hover:scale-110">
+                                  <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary mb-1 transition-transform group-hover:scale-110">
                                     <UploadCloud className="w-6 h-6" />
                                   </div>
                                   <span className="font-semibold text-text-primary text-[14px]">
                                     {postType === 'Video' || postType === 'Reel' ? 'Drag & Drop Video Here' : 'Drag & Drop Image Here'}
                                   </span>
-                                  <span className="text-[11px] text-text-tertiary mt-1">
-                                    {postType === 'Video' || postType === 'Reel' ? 'Or click to browse video files' : 'Or click to browse from files'}
-                                  </span>
+                                  <div className="flex flex-wrap items-center justify-center gap-2 z-20 mt-0.5">
+                                    <span className="text-[11px] text-text-tertiary">
+                                      {postType === 'Video' || postType === 'Reel' ? 'Click to browse files or' : 'Browse from files or'}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        openBamModal();
+                                      }}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1867FF] text-[11.5px] font-semibold transition-colors cursor-pointer"
+                                    >
+                                      <FolderOpen className="w-3.5 h-3.5" />
+                                      Select from BAM
+                                    </button>
+                                  </div>
 
                                   {/* Story/Reel overlay guidelines */}
                                   {selectedRatio === '9:16' && (
@@ -3213,6 +3396,215 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
         </div>
       )}
 
+      {/* BAM Asset Picker Modal */}
+      {isBamModalOpen && (
+        <div
+          className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[998] flex items-center justify-center p-4"
+          onClick={() => setIsBamModalOpen(false)}
+        >
+          <div
+            className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Select Creative from BAM"
+          >
+            {/* Header */}
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between gap-3 bg-white shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1867FF] shrink-0">
+                  <FolderOpen className="w-4.5 h-4.5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-[15px] font-bold text-text-primary leading-tight">
+                    Select Creative from BAM
+                  </h3>
+                  <p className="text-[11.5px] text-text-tertiary mt-0.5 truncate">
+                    {postType === 'Carousel'
+                      ? 'Choose one or more images from Brand Asset Management'
+                      : 'Choose an approved asset from Brand Asset Management'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsBamModalOpen(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
+                aria-label="Close BAM picker"
+              >
+                <X className="w-4.5 h-4.5" />
+              </button>
+            </div>
+
+            {/* Search & Filters Bar */}
+            <div className="px-6 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+              <div className="relative flex-1 min-w-[200px]">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={bamSearch}
+                  onChange={(e) => setBamSearch(e.target.value)}
+                  placeholder="Search BAM assets by name or tag..."
+                  className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-medium text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <select
+                  value={bamFolderFilter}
+                  onChange={(e) => setBamFolderFilter(e.target.value)}
+                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                >
+                  <option value="all">All Folders</option>
+                  <option value="root">Root Library</option>
+                  {BAM_INITIAL_FOLDERS.filter(f => BAM_INITIAL_CREATIVES.some(c => c.folderId === f.id)).map(f => (
+                    <option key={f.id} value={f.id}>{f.name}</option>
+                  ))}
+                </select>
+
+                <div className="flex items-center bg-white border border-slate-200 rounded-xl p-0.5">
+                  {([
+                    { key: 'all', label: 'All' },
+                    { key: 'image', label: 'Images' },
+                    { key: 'video', label: 'Videos' }
+                  ] as const).map(tab => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setBamTypeFilter(tab.key)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                        bamTypeFilter === tab.key
+                          ? 'bg-primary text-white'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Assets Grid */}
+            <div className="p-5 overflow-y-auto custom-scrollbar flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+              {(() => {
+                const filteredBam = BAM_INITIAL_CREATIVES.filter(asset => {
+                  if (bamTypeFilter !== 'all' && asset.category !== bamTypeFilter) return false;
+                  if (bamFolderFilter === 'root' && asset.folderId !== null) return false;
+                  if (bamFolderFilter !== 'all' && bamFolderFilter !== 'root' && asset.folderId !== bamFolderFilter) return false;
+                  if (bamSearch.trim()) {
+                    const q = bamSearch.toLowerCase();
+                    const hit =
+                      asset.name.toLowerCase().includes(q) ||
+                      asset.description.toLowerCase().includes(q) ||
+                      asset.tags.some(t => t.toLowerCase().includes(q));
+                    if (!hit) return false;
+                  }
+                  return true;
+                });
+
+                if (filteredBam.length === 0) {
+                  return (
+                    <div className="col-span-full py-12 text-center text-text-tertiary text-[13px] font-medium">
+                      No matching assets found in BAM.
+                    </div>
+                  );
+                }
+
+                return filteredBam.map(asset => {
+                  const isPicked = bamSelectedIds.includes(asset.id);
+                  const folderName = asset.folderId
+                    ? BAM_INITIAL_FOLDERS.find(f => f.id === asset.folderId)?.name || 'Library'
+                    : 'Root Library';
+                  return (
+                    <button
+                      key={asset.id}
+                      type="button"
+                      onClick={() => toggleBamAsset(asset)}
+                      className={`group text-left rounded-2xl border overflow-hidden transition-all flex flex-col cursor-pointer bg-white ${
+                        isPicked
+                          ? 'border-primary ring-2 ring-primary/20 shadow-sm'
+                          : 'border-slate-200/90 hover:border-slate-300 hover:shadow-xs'
+                      }`}
+                    >
+                      <div className="relative w-full aspect-square bg-slate-100 overflow-hidden">
+                        {asset.category === 'video' ? (
+                          <div className="w-full h-full bg-slate-900 relative flex items-center justify-center">
+                            <video
+                              src={asset.imageUrl}
+                              muted
+                              playsInline
+                              className="w-full h-full object-cover opacity-85"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <div className="w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-xs">
+                                <Play className="w-4 h-4 ml-0.5" fill="currentColor" />
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <img
+                            src={asset.imageUrl}
+                            alt={asset.name}
+                            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                          />
+                        )}
+
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[10px] font-bold uppercase backdrop-blur-xs">
+                          {asset.fileExtension.replace('.', '')}
+                        </span>
+
+                        <span
+                          className={`absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center border transition-colors ${
+                            isPicked
+                              ? 'bg-primary border-primary text-white shadow-xs'
+                              : 'bg-white/90 border-slate-300 text-transparent'
+                          }`}
+                        >
+                          <Check className="w-3 h-3" strokeWidth={3} />
+                        </span>
+                      </div>
+
+                      <div className="p-3 flex flex-col gap-1 flex-1">
+                        <div className="text-[12.5px] font-bold text-text-primary truncate">{asset.name}</div>
+                        <div className="flex items-center justify-between text-[10.5px] text-text-tertiary">
+                          <span className="truncate">{folderName}</span>
+                          <span className="shrink-0 font-mono">{asset.dimension}</span>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                });
+              })()}
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 py-4 border-t border-border-default bg-slate-50/60 flex items-center justify-between gap-3 shrink-0">
+              <span className="text-[12px] font-semibold text-text-secondary">
+                {bamSelectedIds.length > 0 ? `${bamSelectedIds.length} asset selected` : 'Select an asset to continue'}
+              </span>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsBamModalOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-semibold text-text-secondary cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmBamSelection}
+                  disabled={bamSelectedIds.length === 0}
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark disabled:opacity-45 disabled:cursor-not-allowed text-white text-[12.5px] font-semibold shadow-xs transition-all cursor-pointer"
+                >
+                  Use Selected
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ImageCropperModal
         isOpen={cropModalOpen}
         imageSrc={cropQueue[currentCropQueueIndex]?.src || ''}
@@ -3435,9 +3827,13 @@ export function ImageCropperModal({
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
-        
-        const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-        onSave(croppedDataUrl);
+
+        try {
+          const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+          onSave(croppedDataUrl);
+        } catch {
+          onSave(imageSrc);
+        }
       }
     }
   };
@@ -3506,6 +3902,7 @@ export function ImageCropperModal({
                 <img 
                   ref={imgRef}
                   src={imageSrc} 
+                  crossOrigin="anonymous"
                   alt="Image to crop" 
                   onLoad={(e) => {
                     const target = e.currentTarget;

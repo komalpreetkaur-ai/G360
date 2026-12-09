@@ -7,12 +7,9 @@ import {
   Download,
   Eye,
   FileText,
-  Heart,
   Info,
-  MessageCircle,
   Plus,
   Search,
-  Share2,
   TrendingUp,
   Users,
   X
@@ -566,7 +563,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [zoneFilter, setZoneFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'reach' | 'posts' | 'er' | 'followers' | 'avgReach'>('reach');
   const [publishedPostTypeFilter, setPublishedPostTypeFilter] = useState<'all' | 'reels' | 'carousels' | 'images'>('all');
-  const [selectedCompetitor, setSelectedCompetitor] = useState<CompetitorProfile | null>(null);
 
   // Meta-style Search Autocomplete state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -1214,17 +1210,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
                                 <Check size={10} /> Tracked
                               </span>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedCompetitor(comp);
-                                  setIsSearchOpen(false);
-                                }}
-                                className="px-2 py-1 rounded-lg text-[10.5px] font-bold text-[#1867FF] hover:bg-blue-50 cursor-pointer"
-                              >
-                                View
-                              </button>
                             </div>
                           </div>
                         );
@@ -1700,8 +1685,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                     return (
                     <tr
                       key={comp.id}
-                      onClick={() => setSelectedCompetitor(comp)}
-                      className={`cursor-pointer transition-colors ${
+                      className={`transition-colors ${
                         comp.isOwnBrand
                           ? 'bg-blue-50/35 hover:bg-blue-50/60'
                           : 'bg-white hover:bg-slate-50/80'
@@ -1787,120 +1771,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
         </div>
       </div>
-
-      {/* COMPETITOR DETAIL DRAWER / MODAL */}
-      {selectedCompetitor && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-in fade-in duration-150"
-          onClick={() => setSelectedCompetitor(null)}
-        >
-          <div
-            className="bg-white w-full max-w-xl h-full overflow-y-auto shadow-2xl border-l border-slate-200 p-6 md:p-7 space-y-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className={`w-11 h-11 rounded-2xl flex items-center justify-center text-[16px] font-black shrink-0 ${
-                  selectedCompetitor.isOwnBrand
-                    ? 'bg-[#1867FF] text-white'
-                    : 'bg-slate-100 text-slate-800 border border-slate-200'
-                }`}>
-                  {selectedCompetitor.name.charAt(0)}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-[17px] font-black text-slate-900 leading-tight">
-                      {selectedCompetitor.name}
-                    </h3>
-                    {selectedCompetitor.isOwnBrand && (
-                      <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#1867FF] border border-blue-200 text-[10px] font-black uppercase">
-                        Your Brand
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[12px] text-slate-500 font-medium mt-0.5">
-                    {selectedCompetitor.handle} • {selectedCompetitor.platform} • {selectedCompetitor.city}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCompetitor(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            {/* Snapshot Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { label: 'Followers', val: formatCompact(selectedCompetitor.followers) },
-                { label: `Posts (${period})`, val: String(Math.max(1, Math.round(selectedCompetitor.postsLast30d * periodCfg.factor))) },
-                { label: `Reach (${period})`, val: formatCompact(Math.round(selectedCompetitor.reachLast30d * periodCfg.factor)) },
-                { label: 'Avg. ER', val: `${selectedCompetitor.engagementRate.toFixed(2)}%` }
-              ].map((stat, i) => (
-                <div key={i} className="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                  <span className="block text-[10px] font-black uppercase tracking-wider text-slate-400">
-                    {stat.label}
-                  </span>
-                  <span className="block text-[18px] font-black text-slate-900 mt-0.5 tabular-nums">
-                    {stat.val}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Engagement Breakdown */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-2.5">
-              <h4 className="text-[12px] font-black uppercase tracking-wider text-slate-500">
-                Average Engagement Per Post
-              </h4>
-              <div className="grid grid-cols-3 gap-3">
-                <div className="flex items-center gap-2 text-[12.5px] font-bold text-slate-700">
-                  <Heart size={15} className="text-rose-500" />
-                  <span>{selectedCompetitor.avgLikes} Likes</span>
-                </div>
-                <div className="flex items-center gap-2 text-[12.5px] font-bold text-slate-700">
-                  <MessageCircle size={15} className="text-blue-500" />
-                  <span>{selectedCompetitor.avgComments} Comments</span>
-                </div>
-                <div className="flex items-center gap-2 text-[12.5px] font-bold text-slate-700">
-                  <Share2 size={15} className="text-emerald-600" />
-                  <span>{selectedCompetitor.avgShares} Shares</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Top Performing Posts */}
-            <div className="space-y-3">
-              <h4 className="text-[13px] font-black text-slate-900 tracking-tight">
-                Recent Top Performing Posts
-              </h4>
-              {selectedCompetitor.topPosts.map(post => (
-                <div key={post.id} className="border border-slate-200/90 rounded-2xl p-4 space-y-2.5 bg-white">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold uppercase tracking-wide">
-                      {post.format}
-                    </span>
-                    <span className="text-slate-400 font-semibold">{post.date}</span>
-                  </div>
-                  <p className="text-[13px] font-medium text-slate-700 leading-relaxed">
-                    {post.caption}
-                  </p>
-                  <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-bold">
-                    <span className="text-slate-900">Reach: {formatCompact(post.reach)}</span>
-                    <span className="text-emerald-600">ER: {post.er.toFixed(2)}%</span>
-                    <span className="text-slate-500 font-semibold">
-                      {post.likes} Likes · {post.comments} Comments · {post.shares} Shares
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* TRACK NEW COMPETITOR MODAL */}
       {showAddModal && (

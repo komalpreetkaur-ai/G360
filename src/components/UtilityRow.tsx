@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { Calendar, ChevronDown, Check, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { Calendar, ChevronDown, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DayPicker, DateRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -555,64 +555,11 @@ export function UtilityRow({
     }
   };
 
-  const activeFilterCount =
-    (currentFilters.postedBy.length > 0 ? 1 : 0) +
-    (currentFilters.postType.length > 0 ? 1 : 0) +
-    (currentFilters.platform.length > 0 ? 1 : 0) +
-    (currentFilters.businessVertical !== 'All' ? 1 : 0) +
-    (currentFilters.zone !== 'All' ? 1 : 0) +
-    (currentFilters.region !== 'All' ? 1 : 0) +
-    (currentFilters.dealerGroup !== 'All' ? 1 : 0) +
-    (currentFilters.dealer !== 'All' ? 1 : 0);
-
   return (
     <div className="bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 relative z-30">
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs flex flex-col gap-3">
-        {/* Structured Header Bar: Label + Active Count + Date Range + Actions */}
-        <div className="pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1867FF] shrink-0">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-            </div>
-            <span className="text-[13px] font-bold text-[#0F172A] tracking-tight whitespace-nowrap">
-              Filter Posts
-            </span>
-            {activeFilterCount > 0 ? (
-              <span className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[10.5px] font-bold tabular-nums whitespace-nowrap">
-                {activeFilterCount} active
-              </span>
-            ) : (
-              <span className="hidden md:inline-block text-[11.5px] font-medium text-slate-400 truncate">
-                Narrow down by channel, format &amp; dealer network
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-            <DateFilter 
-              selected={currentFilters.dateRange} 
-              onChange={(val) => handleChange('dateRange', val)} 
-              className="flex-1 sm:flex-initial min-w-[160px]"
-            />
-            <button
-              type="button"
-              onClick={handleApplyFilters}
-              className="h-[40px] px-4 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer shrink-0"
-            >
-              Apply
-            </button>
-            <button
-              type="button"
-              onClick={handleClearFilters}
-              className="h-[40px] px-3.5 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer shrink-0"
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-
-        {/* 4x2 Symmetrical Filter Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-center">
+        {/* Top Row: Content & Channel Filters + Date Period */}
+        <div className="pb-3 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
           <SocionixMultiFilter
             label="Posted By"
             options={['AGL', 'Brands', 'Dealer']}
@@ -653,7 +600,15 @@ export function UtilityRow({
             className="w-full"
             align="right"
           />
+          <DateFilter 
+            selected={currentFilters.dateRange} 
+            onChange={(val) => handleChange('dateRange', val)} 
+            className="w-full sm:col-span-2 lg:col-span-1"
+          />
+        </div>
 
+        {/* Bottom Row: Dealer Network Filters + Apply / Clear */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
           <SocionixSingleFilter
             label="Zones"
             value={stagedZone}
@@ -697,6 +652,23 @@ export function UtilityRow({
             className="w-full"
             align="right"
           />
+
+          <div className="flex items-center gap-2 w-full sm:col-span-2 lg:col-span-1">
+            <button
+              type="button"
+              onClick={handleApplyFilters}
+              className="h-[40px] flex-1 px-3 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
+            >
+              Apply
+            </button>
+            <button
+              type="button"
+              onClick={handleClearFilters}
+              className="h-[40px] flex-1 px-3 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
         </div>
       </div>
     </div>

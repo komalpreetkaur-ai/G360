@@ -316,7 +316,7 @@ export function Sidebar({
   };
 
   const allMenuItems = [
-    { id: 'recent', label: 'Recent Posts', icon: Clock },
+    { id: 'recent', label: 'Dashboard', icon: Clock },
     { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'accounts', label: 'Accounts', icon: UserCog },
     { id: 'reports', label: 'Reports', icon: FileText },

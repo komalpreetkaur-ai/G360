@@ -191,6 +191,9 @@ export default function App() {
     if (dashboardTab === 'drafts' && post.status !== 'Draft') {
       match = false;
     }
+    if (dashboardTab === 'meta-post' && !post.isMetaPost) {
+      match = false;
+    }
     // In "All Posts" (recent) tab, hide drafts from the main feed
     if (dashboardTab === 'recent' && post.status === 'Draft') {
       match = false;

@@ -14,6 +14,7 @@ export function TabBar({ activeTab, onTabChange, draftsCount = 0, pendingCount =
     { id: 'scheduled', label: 'Scheduled' },
     { id: 'pending', label: 'Pending Approval', count: pendingCount },
     { id: 'drafts', label: 'Drafts', count: draftsCount },
+    { id: 'meta-post', label: 'Meta Post' },
   ];
 
   return (

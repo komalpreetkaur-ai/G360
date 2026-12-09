@@ -41,5 +41,6 @@ export interface Post {
   reach?: string | number;
   er?: string | number;
   isClone?: boolean; // Flag to indicate if this is an unedited duplicate
+  isMetaPost?: boolean; // Flag to indicate native/synced Meta posts
   rejectionReason?: string; // Reason why the post was rejected
 }

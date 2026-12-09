@@ -1635,35 +1635,35 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse min-w-[980px]">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-                  <th className="py-3.5 px-4 text-center w-14">Rank</th>
-                  <th className="py-3.5 px-4 min-w-[235px]">Competitor & Handle</th>
-                  <th className="py-3.5 px-3">Platform</th>
-                  <th className="py-3.5 px-3 text-right">Followers</th>
-                  <th className="py-3.5 px-3 text-right">Total Posts</th>
-                  <th className="py-3.5 px-3 text-right">
-                    <span className="inline-flex items-center justify-end gap-1.5">
+                <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold text-slate-500 uppercase tracking-wide whitespace-nowrap">
+                  <th className="py-3 pl-3.5 pr-1.5 text-center w-10">Rank</th>
+                  <th className="py-3 pl-1.5 pr-2">Competitor & Handle</th>
+                  <th className="py-3 px-1.5">Platform</th>
+                  <th className="py-3 px-1.5 text-right">Followers</th>
+                  <th className="py-3 px-1.5 text-right">Total Posts</th>
+                  <th className="py-3 px-1.5 text-right">
+                    <span className="inline-flex items-center justify-end gap-1">
                       <span className="w-2 h-2 rounded-full bg-[#1867FF]" />
                       Reels
                     </span>
                   </th>
-                  <th className="py-3.5 px-3 text-right">
-                    <span className="inline-flex items-center justify-end gap-1.5">
+                  <th className="py-3 px-1.5 text-right">
+                    <span className="inline-flex items-center justify-end gap-1">
                       <span className="w-2 h-2 rounded-full bg-amber-400" />
                       Carousel
                     </span>
                   </th>
-                  <th className="py-3.5 px-3 text-right">
-                    <span className="inline-flex items-center justify-end gap-1.5">
+                  <th className="py-3 px-1.5 text-right">
+                    <span className="inline-flex items-center justify-end gap-1">
                       <span className="w-2 h-2 rounded-full bg-slate-400" />
                       Static
                     </span>
                   </th>
-                  <th className="py-3.5 px-3 text-right">Total Reach</th>
-                  <th className="py-3.5 px-3 text-right">Avg Reach / Post</th>
-                  <th className="py-3.5 pl-3 pr-4 text-right">Avg. ER</th>
+                  <th className="py-3 px-1.5 text-right">Total Reach</th>
+                  <th className="py-3 px-1.5 text-right">Avg Reach / Post</th>
+                  <th className="py-3 pl-1.5 pr-3.5 text-right">Avg. ER</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-[12.5px]">
@@ -1683,34 +1683,34 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           : 'bg-white hover:bg-slate-50/80'
                       }`}
                     >
-                      <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-500">
+                      <td className="py-3 pl-3.5 pr-1.5 text-center font-mono font-bold text-slate-500 whitespace-nowrap">
                         #{idx + 1}
                       </td>
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2.5">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-[12px] font-black shrink-0 ${
+                      <td className="py-3 pl-1.5 pr-2">
+                        <div className="flex items-center gap-2">
+                          <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-[11.5px] font-black shrink-0 ${
                             comp.isOwnBrand
                               ? 'bg-[#1867FF] text-white'
                               : 'bg-slate-100 text-slate-700 border border-slate-200/80'
                           }`}>
                             {comp.name.charAt(0)}
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-slate-900">{comp.name}</span>
+                              <span className="font-bold text-slate-900 leading-snug whitespace-nowrap">{comp.name}</span>
                               {comp.isOwnBrand && (
-                                <span className="px-1.5 py-0.2 rounded bg-blue-100 text-[#1867FF] text-[9.5px] font-black uppercase">
+                                <span className="px-1.5 py-0.5 rounded bg-blue-100 text-[#1867FF] text-[9px] font-black uppercase leading-none shrink-0">
                                   You
                                 </span>
                               )}
                             </div>
-                            <span className="text-[11px] text-slate-400 font-medium">
+                            <span className="block text-[11px] text-slate-400 font-medium truncate max-w-[225px]">
                               {comp.handle} • {comp.city} ({comp.segment})
                             </span>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3.5 px-3 font-semibold text-slate-700 whitespace-nowrap">
+                      <td className="py-3 px-1.5 font-semibold text-slate-700 whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5">
                           <span
                             className={`w-2 h-2 rounded-full ${
@@ -1720,32 +1720,32 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           {comp.platform}
                         </span>
                       </td>
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
                         <div className="font-bold text-slate-800">{formatCompact(comp.followers)}</div>
                         <div className="text-[10.5px] font-semibold text-emerald-600">+{comp.followerGrowthPct}%</div>
                       </td>
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">
                         {comp.periodPosts}
                       </td>
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
                         <div className="font-bold text-[#1867FF]">{comp.periodReels}</div>
                         <div className="text-[10.5px] text-slate-400 font-medium">{reelPct}%</div>
                       </td>
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
                         <div className="font-bold text-amber-600">{comp.periodCarousels}</div>
                         <div className="text-[10.5px] text-slate-400 font-medium">{carPct}%</div>
                       </td>
-                      <td className="py-3.5 px-3 text-right whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
                         <div className="font-bold text-slate-700">{comp.periodImages}</div>
                         <div className="text-[10.5px] text-slate-400 font-medium">{imgPct}%</div>
                       </td>
-                      <td className="py-3.5 px-3 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
                         {formatCompact(comp.periodReach)}
                       </td>
-                      <td className="py-3.5 px-3 text-right font-semibold text-slate-700 whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right font-semibold text-slate-700 whitespace-nowrap tabular-nums">
                         {formatCompact(comp.avgReachPerPost)}
                       </td>
-                      <td className="py-3.5 pl-3 pr-4 text-right font-bold text-slate-800 whitespace-nowrap tabular-nums">
+                      <td className="py-3 pl-1.5 pr-3.5 text-right font-bold text-slate-800 whitespace-nowrap tabular-nums">
                         {comp.engagementRate.toFixed(2)}%
                       </td>
                     </tr>

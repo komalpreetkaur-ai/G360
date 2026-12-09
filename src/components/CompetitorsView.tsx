@@ -1635,12 +1635,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
                 Competitor Leaderboard
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200/80">
-                {filteredCompetitors.length} {filteredCompetitors.length === 1 ? 'Account' : 'Accounts'}
-              </span>
-              <span className="text-[11.5px] font-semibold text-slate-400">
-                Showing metrics for {periodCfg.label}
-              </span>
             </div>
 
             {filteredCompetitors.length > 0 && (

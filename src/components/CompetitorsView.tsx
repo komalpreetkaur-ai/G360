@@ -568,6 +568,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [segmentFilter, setSegmentFilter] = useState<string>('All');
   const [zoneFilter, setZoneFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'reach' | 'posts' | 'er' | 'followers' | 'avgReach'>('reach');
+  const [publishedPostTypeFilter, setPublishedPostTypeFilter] = useState<'all' | 'reels' | 'carousels' | 'images'>('all');
   const [selectedCompetitor, setSelectedCompetitor] = useState<CompetitorProfile | null>(null);
 
   // Meta-style Search Autocomplete state
@@ -783,11 +784,18 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   }, [externalCompetitors, filteredCompetitors]);
 
   const publishedPercentileStats = useMemo(() => {
+    const getPostCount = (c: CompetitorProfile & { periodPosts: number; periodReels: number; periodCarousels: number; periodImages: number }) => {
+      if (publishedPostTypeFilter === 'reels') return c.periodReels;
+      if (publishedPostTypeFilter === 'carousels') return c.periodCarousels;
+      if (publishedPostTypeFilter === 'images') return c.periodImages;
+      return c.periodPosts;
+    };
+
     const peerSource =
       externalCompetitors.length > 0
         ? externalCompetitors
         : scaledCompetitors.filter(c => !c.isOwnBrand);
-    const sortedCounts = peerSource.map(c => c.periodPosts).sort((a, b) => a - b);
+    const sortedCounts = peerSource.map(getPostCount).sort((a, b) => a - b);
 
     const calcQuantile = (arr: number[], q: number) => {
       if (arr.length === 0) return 0;
@@ -803,7 +811,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     const p25 = calcQuantile(sortedCounts, 0.25);
     const p50 = calcQuantile(sortedCounts, 0.5);
     const p75 = calcQuantile(sortedCounts, 0.75);
-    const yourPosts = ownBrandRow?.periodPosts ?? 0;
+    const yourPosts = ownBrandRow ? getPostCount(ownBrandRow) : 0;
 
     let standingLabel = 'Similar to others';
     let standingClass = 'bg-slate-100 text-slate-700 border-slate-200/80';
@@ -819,16 +827,25 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       { key: 'p25', label: '25th percentile', value: p25, isOwn: false },
       { key: 'p50', label: '50th percentile', value: p50, isOwn: false },
       { key: 'p75', label: '75th percentile', value: p75, isOwn: false },
-      { key: 'you', label: 'Your business', value: yourPosts, isOwn: true }
+      { key: 'you', label: 'Your posts', value: yourPosts, isOwn: true }
     ].sort((a, b) => a.value - b.value || (a.isOwn ? 1 : -1));
 
     const maxVal = Math.max(...bars.map(b => b.value), 5);
-    const step = maxVal <= 15 ? 5 : maxVal <= 50 ? 10 : maxVal <= 120 ? 20 : 30;
+    const step = maxVal <= 10 ? 2 : maxVal <= 25 ? 5 : maxVal <= 60 ? 10 : maxVal <= 120 ? 20 : 30;
     const yMax = Math.ceil(maxVal / step) * step;
-    const tickCount = Math.min(5, Math.max(3, Math.round(yMax / step)));
+    const tickCount = Math.max(2, Math.round(yMax / step));
     const yTicks = Array.from({ length: tickCount + 1 }, (_, idx) =>
       Math.round((yMax * (tickCount - idx)) / tickCount)
     );
+
+    const typeLabel =
+      publishedPostTypeFilter === 'reels'
+        ? 'Reels'
+        : publishedPostTypeFilter === 'carousels'
+          ? 'Carousel posts'
+          : publishedPostTypeFilter === 'images'
+            ? 'Static posts'
+            : 'posts';
 
     return {
       yourPosts,
@@ -839,9 +856,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       standingClass,
       bars,
       yMax,
-      yTicks
+      yTicks,
+      typeLabel
     };
-  }, [externalCompetitors, scaledCompetitors, ownBrandRow]);
+  }, [externalCompetitors, scaledCompetitors, ownBrandRow, publishedPostTypeFilter]);
 
   const hasActiveFilters =
     platformFilter !== 'All' || segmentFilter !== 'All' || zoneFilter !== 'All' || searchQuery.trim() !== '';
@@ -1451,50 +1469,76 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
-                      Published content
-                    </h2>
-                    <div className="group relative inline-flex items-center">
-                      <Info className="w-3.5 h-3.5 text-slate-400 cursor-help" />
-                      <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-60 rounded-xl bg-slate-900 text-white text-[10.5px] font-medium p-2.5 shadow-xl z-30 leading-snug">
-                        Compares your total published posts ({publishedPercentileStats.yourPosts}) in {periodCfg.label} against the 25th, 50th, and 75th percentiles of tracked competitors.
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
+                        Published content
+                      </h2>
+                      <div className="group relative inline-flex items-center">
+                        <Info className="w-3.5 h-3.5 text-slate-400 cursor-help" />
+                        <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-60 rounded-xl bg-slate-900 text-white text-[10.5px] font-medium p-2.5 shadow-xl z-30 leading-snug">
+                          Compares your published {publishedPercentileStats.typeLabel} ({publishedPercentileStats.yourPosts}) in {periodCfg.label} against the 25th, 50th, and 75th post percentiles of tracked competitors.
+                        </div>
                       </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 shrink-0 ml-1">
+                        {periodCfg.label}
+                      </span>
                     </div>
+
+                    <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
+                      <span className="text-[30px] font-black text-slate-900 tracking-tight leading-none tabular-nums">
+                        {publishedPercentileStats.yourPosts}
+                      </span>
+                      <span className="text-[13px] font-bold text-slate-500">
+                        {publishedPercentileStats.typeLabel}
+                      </span>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${publishedPercentileStats.standingClass}`}
+                      >
+                        {publishedPercentileStats.standingLabel}
+                      </span>
+                    </div>
+
+                    <p className="text-[11.5px] text-slate-500 font-medium mt-1.5">
+                      How your published {publishedPercentileStats.typeLabel} volume compares across competitor posts in this category
+                    </p>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 shrink-0">
-                    {periodCfg.label}
-                  </span>
-                </div>
 
-                <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
-                  <span className="text-[30px] font-black text-slate-900 tracking-tight leading-none tabular-nums">
-                    {publishedPercentileStats.yourPosts}
-                  </span>
-                  <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${publishedPercentileStats.standingClass}`}
-                  >
-                    {publishedPercentileStats.standingLabel}
-                  </span>
+                  {/* Post Format Switcher */}
+                  <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl shrink-0">
+                    {([
+                      { key: 'all', label: 'All Posts' },
+                      { key: 'reels', label: 'Reels' },
+                      { key: 'carousels', label: 'Carousel' },
+                      { key: 'images', label: 'Static' }
+                    ] as const).map(tab => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setPublishedPostTypeFilter(tab.key)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                          publishedPostTypeFilter === tab.key
+                            ? 'bg-white text-[#1867FF] shadow-2xs'
+                            : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-
-                <p className="text-[11.5px] text-slate-500 font-medium mt-1.5">
-                  How often your business published versus others in this category
-                </p>
               </div>
 
               {/* Percentile Column Chart */}
-              <div className="bg-slate-50/65 border border-slate-200/75 rounded-2xl p-3.5 pt-4 pb-3">
+              <div className="bg-slate-50/65 border border-slate-200/75 rounded-2xl p-3.5 pt-6 pb-3">
                 <div className="flex gap-2.5 items-start">
                   {/* Y-Axis Ticks */}
                   <div className="h-[186px] flex flex-col justify-between items-end pr-1 text-[10.5px] font-bold text-slate-400 tabular-nums select-none shrink-0">
                     {publishedPercentileStats.yTicks.map((tick, i) => (
                       <span
                         key={i}
-                        className={`leading-none ${
-                          i === publishedPercentileStats.yTicks.length - 1 ? 'translate-y-1' : '-translate-y-1'
-                        }`}
+                        className="leading-none -translate-y-1/2"
                       >
                         {tick}
                       </span>
@@ -1522,29 +1566,30 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       {publishedPercentileStats.bars.map(bar => {
                         const heightPct =
                           publishedPercentileStats.yMax > 0
-                            ? Math.max(bar.value > 0 ? 6 : 0, (bar.value / publishedPercentileStats.yMax) * 100)
+                            ? Math.min(100, Math.max(bar.value > 0 ? 4 : 0, (bar.value / publishedPercentileStats.yMax) * 100))
                             : 0;
                         return (
                           <div
                             key={bar.key}
                             className="h-full flex flex-col justify-start items-center"
-                            title={`${bar.label}: ${bar.value} posts`}
+                            title={`${bar.label}: ${bar.value} ${publishedPercentileStats.typeLabel}`}
                           >
-                            <div className="w-full h-[186px] flex flex-col justify-end items-center">
+                            <div className="w-full h-[186px] relative flex justify-center">
                               <span
-                                className={`text-[10.5px] font-extrabold tabular-nums mb-1 leading-none ${
+                                className={`absolute text-[10.5px] font-extrabold tabular-nums leading-none transition-all duration-500 ${
                                   bar.isOwn ? 'text-[#1867FF]' : 'text-slate-500'
                                 }`}
+                                style={{ bottom: `calc(${heightPct}% + 5px)` }}
                               >
                                 {bar.value}
                               </span>
                               <div
-                                className={`w-full max-w-[64px] rounded-t-lg transition-all duration-500 ${
+                                className={`absolute bottom-0 w-full max-w-[64px] rounded-t-lg transition-all duration-500 ${
                                   bar.isOwn
                                     ? 'bg-gradient-to-t from-[#1867FF] to-[#3B82F6] shadow-[0_2px_10px_rgba(24,103,255,0.28)] ring-2 ring-[#1867FF]/25 ring-offset-1 ring-offset-slate-50'
                                     : 'bg-sky-300/85 hover:bg-sky-400/90'
                                 }`}
-                                style={{ height: `${Math.min(92, heightPct)}%` }}
+                                style={{ height: `${heightPct}%` }}
                               />
                             </div>
 
@@ -1572,14 +1617,14 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               <div className="flex items-center gap-3.5">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2 rounded-full bg-gradient-to-r from-[#1867FF] to-[#3B82F6]" />
-                  Your Business
+                  Your Posts
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2 rounded-full bg-sky-300" />
-                  Category Percentiles
+                  Peer Post Percentiles
                 </span>
               </div>
-              <span className="tabular-nums">Median: {publishedPercentileStats.p50} posts</span>
+              <span className="tabular-nums">Median: {publishedPercentileStats.p50} {publishedPercentileStats.typeLabel}</span>
             </div>
         </div>
 

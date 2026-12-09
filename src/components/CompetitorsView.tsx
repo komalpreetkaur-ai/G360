@@ -978,14 +978,9 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               <BarChart2 size={21} />
             </div>
             <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-[22px] font-black text-[#0F172A] tracking-tight leading-tight">
-                  Competitor Analysis
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200/80">
-                  {summaryStats.count} Competitors Tracked
-                </span>
-              </div>
+              <h1 className="text-[22px] font-black text-[#0F172A] tracking-tight leading-tight">
+                Competitor Analysis
+              </h1>
               <p className="text-[12.5px] text-[#64748B] font-medium mt-0.5">
                 Compare competitor post volume, reach, engagement rate, and format mix against your brand benchmark.
               </p>
@@ -1635,9 +1630,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       <span className="text-slate-400 font-semibold">({fmt.count})</span>
                     </span>
                   ))}
-                <span className="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-200/70 text-[11px] font-bold text-[#1867FF] tabular-nums">
-                  {formatMixOverview.avgCadence}/wk avg
-                </span>
               </div>
             )}
           </div>

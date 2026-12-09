@@ -1309,57 +1309,66 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                         
                         {/* Platform Selectors */}
                         <div>
-                          <label className="text-[13px] font-semibold text-text-secondary block mb-3">Platform Selection <span className="text-red-500">*</span></label>
-                          <div className={`flex gap-4 p-1.5 rounded-2xl transition-all ${formErrors.platform ? 'border-2 border-red-500 bg-red-50/20' : ''}`}>
-                            {/* Facebook toggle card */}
-                            <button
-                              onClick={() => togglePlatform('facebook')}
-                              className={`relative flex-1 flex flex-col items-start p-4 rounded-2xl border-2 transition-all text-left group cursor-pointer ${
-                                selectedPlatforms.includes('facebook') 
-                                ? 'border-[#1877F2] bg-[#1877F2]/5 shadow-sm' 
-                                : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between w-full mb-3">
-                                <div className={`p-2.5 rounded-xl transition-colors ${
-                                  selectedPlatforms.includes('facebook') ? 'bg-[#1877F2] text-white' : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
-                                }`}>
-                                  <Facebook className="w-5 h-5" />
-                                </div>
-                                {selectedPlatforms.includes('facebook') && (
-                                  <div className="h-5 w-5 bg-[#1877F2] text-white rounded-full flex items-center justify-center border-2 border-white shadow-sm">
-                                    <Check className="h-3 w-3" strokeWidth={3} />
+                          <label className="text-[13px] font-semibold text-text-secondary block mb-2.5">Platform Selection <span className="text-red-500">*</span></label>
+                          <div className={`flex flex-wrap gap-2.5 rounded-xl transition-all ${formErrors.platform ? 'p-1.5 border-2 border-red-500 bg-red-50/20' : ''}`}>
+                            {[
+                              {
+                                id: 'facebook',
+                                label: 'Facebook',
+                                icon: Facebook,
+                                activeCardClass: 'border-[#1877F2] bg-[#1877F2]/5 shadow-2xs',
+                                activeIconClass: 'bg-[#1877F2] text-white',
+                                activeCheckClass: 'bg-[#1877F2] border-[#1877F2]'
+                              },
+                              {
+                                id: 'instagram',
+                                label: 'Instagram',
+                                icon: Instagram,
+                                activeCardClass: 'border-[#E1306C] bg-[#E1306C]/5 shadow-2xs',
+                                activeIconClass: 'bg-gradient-to-tr from-[#F56040] to-[#E1306C] text-white',
+                                activeCheckClass: 'bg-[#E1306C] border-[#E1306C]'
+                              }
+                            ].map((plat) => {
+                              const isSelected = selectedPlatforms.includes(plat.id);
+                              const PlatIcon = plat.icon;
+                              return (
+                                <button
+                                  key={plat.id}
+                                  type="button"
+                                  onClick={() => togglePlatform(plat.id)}
+                                  aria-pressed={isSelected}
+                                  className={`inline-flex items-center justify-between gap-3 min-w-[152px] px-3 py-2 rounded-xl border transition-all text-left group cursor-pointer ${
+                                    isSelected
+                                      ? plat.activeCardClass
+                                      : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2.5">
+                                    <div
+                                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                                        isSelected
+                                          ? plat.activeIconClass
+                                          : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
+                                      }`}
+                                    >
+                                      <PlatIcon className="w-3.5 h-3.5" />
+                                    </div>
+                                    <span className="font-semibold text-text-primary text-[13px] whitespace-nowrap">
+                                      {plat.label}
+                                    </span>
                                   </div>
-                                )}
-                              </div>
-                              <span className="font-semibold text-text-primary text-[14px]">Facebook</span>
-                              <span className="text-[11px] text-text-tertiary mt-0.5">Publish to company pages & groups</span>
-                            </button>
-
-                            {/* Instagram toggle card */}
-                            <button
-                              onClick={() => togglePlatform('instagram')}
-                              className={`relative flex-1 flex flex-col items-start p-4 rounded-2xl border-2 transition-all text-left group cursor-pointer ${
-                                selectedPlatforms.includes('instagram') 
-                                ? 'border-[#E1306C] bg-[#E1306C]/5 shadow-sm' 
-                                : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between w-full mb-3">
-                                <div className={`p-2.5 rounded-xl transition-colors ${
-                                  selectedPlatforms.includes('instagram') ? 'bg-gradient-to-tr from-[#F56040] to-[#E1306C] text-white' : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
-                                }`}>
-                                  <Instagram className="w-5 h-5" />
-                                </div>
-                                {selectedPlatforms.includes('instagram') && (
-                                  <div className="h-5 w-5 bg-[#E1306C] text-white rounded-full flex items-center justify-center border-2 border-white shadow-sm">
-                                    <Check className="h-3 w-3" strokeWidth={3} />
-                                  </div>
-                                )}
-                              </div>
-                              <span className="font-semibold text-text-primary text-[14px]">Instagram</span>
-                              <span className="text-[11px] text-text-tertiary mt-0.5">Publish to professional & creator feeds</span>
-                            </button>
+                                  <span
+                                    className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
+                                      isSelected
+                                        ? `${plat.activeCheckClass} text-white`
+                                        : 'border-slate-300 bg-white group-hover:border-slate-400'
+                                    }`}
+                                  >
+                                    {isSelected && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
                           {formErrors.platform && (
                             <span className="text-[12px] text-red-500 font-semibold mt-1.5 block">{formErrors.platform}</span>

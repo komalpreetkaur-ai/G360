@@ -11,47 +11,47 @@ export function StatsStrip({ posts }: StatsStripProps) {
   const scheduled = posts.filter(p => p.status === 'Pending' && p.postedBy !== 'Editor').length;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 bg-white px-4 sm:px-6 lg:px-8 py-4 sm:py-5 shrink-0 border-b border-border-default/50 select-none">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 pt-2 pb-5 shrink-0 select-none">
       
       {/* Total Posts */}
-      <div className="relative flex flex-col gap-2 rounded-[20px] bg-white p-5 border border-border-default hover:border-primary-light/50 transition-colors shadow-sm">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[13px] font-semibold text-text-secondary tracking-wide uppercase">Total Posts</span>
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-primary shrink-0 border border-primary/5">
-            <BarChart3 size={15} strokeWidth={2.5} />
+      <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">Total Posts</span>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 shrink-0 group-hover:scale-105 transition-transform">
+            <BarChart3 size={17} strokeWidth={2.2} />
           </div>
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="text-[32px] font-bold text-text-primary leading-none tracking-tight">{total}</span>
-          <span className="text-[12px] font-medium text-primary bg-primary-container px-2 py-0.5 rounded-full select-none">All posts</span>
+        <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+          <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">{total}</span>
+          <span className="text-[11px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">All posts</span>
         </div>
       </div>
       
       {/* Published */}
-      <div className="relative flex flex-col gap-2 rounded-[20px] bg-white p-5 border border-border-default hover:border-emerald-200/60 transition-colors shadow-sm">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[13px] font-semibold text-emerald-700 tracking-wide uppercase">Published</span>
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#E8F5E9] text-emerald-700 shrink-0 border border-emerald-100/50">
-            <CheckCircle2 size={15} strokeWidth={2.5} />
+      <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between group">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">Published</span>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0 group-hover:scale-105 transition-transform">
+            <CheckCircle2 size={17} strokeWidth={2.2} />
           </div>
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="text-[32px] font-bold text-emerald-700 leading-none tracking-tight">{published}</span>
-          <span className="text-[12px] font-medium text-emerald-750 bg-[#E8F5E9] px-2 py-0.5 rounded-full select-none">All clear</span>
+        <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+          <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">{published}</span>
+          <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">All clear</span>
         </div>
       </div>
       
       {/* Scheduled */}
-      <div className="relative flex flex-col gap-2 rounded-[20px] bg-white p-5 border border-border-default hover:border-amber-200/60 transition-colors shadow-sm">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[13px] font-semibold text-on-warning-container tracking-wide uppercase">Scheduled</span>
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-warning-container text-on-warning-container shrink-0 border border-warning/15">
-            <Clock size={15} strokeWidth={2.5} />
+      <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">Scheduled</span>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 shrink-0 group-hover:scale-105 transition-transform">
+            <Clock size={17} strokeWidth={2.2} />
           </div>
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="text-[32px] font-bold text-on-warning-container leading-none tracking-tight">{scheduled}</span>
-          <span className="text-[12px] font-medium text-on-warning-container bg-warning-container/40 px-2 py-0.5 rounded-full select-none">In queue</span>
+        <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+          <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">{scheduled}</span>
+          <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">In queue</span>
         </div>
       </div>
 

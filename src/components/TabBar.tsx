@@ -17,7 +17,7 @@ export function TabBar({ activeTab, onTabChange, draftsCount = 0, pendingCount =
   ];
 
   return (
-    <div className="flex border-b border-border-default bg-white px-4 sm:px-6 lg:px-8 shrink-0 overflow-x-auto no-scrollbar">
+    <div className="flex border-t border-b border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 shrink-0 overflow-x-auto no-scrollbar">
       {tabs.map((tab) => (
         <button
           key={tab.id}

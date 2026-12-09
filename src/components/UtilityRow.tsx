@@ -566,15 +566,15 @@ export function UtilityRow({
     (currentFilters.dealer !== 'All' ? 1 : 0);
 
   return (
-    <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 border-b border-border-default shrink-0 relative z-30">
-      <div className="bg-white border border-slate-200/90 rounded-[20px] shadow-2xs flex flex-col">
+    <div className="bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 relative z-30">
+      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs flex flex-col gap-3">
         {/* Structured Header Bar: Label + Active Count + Date Range + Actions */}
-        <div className="bg-slate-50/75 rounded-t-[20px] px-3.5 sm:px-4 py-2.5 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1867FF] shrink-0">
+            <div className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1867FF] shrink-0">
               <SlidersHorizontal className="w-3.5 h-3.5" />
             </div>
-            <span className="text-[12.5px] font-bold text-slate-800 tracking-tight whitespace-nowrap">
+            <span className="text-[13px] font-bold text-[#0F172A] tracking-tight whitespace-nowrap">
               Filter Posts
             </span>
             {activeFilterCount > 0 ? (
@@ -582,7 +582,7 @@ export function UtilityRow({
                 {activeFilterCount} active
               </span>
             ) : (
-              <span className="hidden md:inline-block text-[11px] font-medium text-slate-400 truncate">
+              <span className="hidden md:inline-block text-[11.5px] font-medium text-slate-400 truncate">
                 Narrow down by channel, format &amp; dealer network
               </span>
             )}
@@ -612,7 +612,7 @@ export function UtilityRow({
         </div>
 
         {/* 4x2 Symmetrical Filter Grid */}
-        <div className="p-3.5 sm:p-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-center">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-center">
           <SocionixMultiFilter
             label="Posted By"
             options={['AGL', 'Brands', 'Dealer']}

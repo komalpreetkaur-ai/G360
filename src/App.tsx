@@ -479,9 +479,9 @@ export default function App() {
         ) : (
           <>
             <Topbar onCreatePost={setCurrentView} />
-            <div className="flex-1 overflow-y-auto">
-              <StatsStrip posts={posts} />
+            <div className="flex-1 overflow-y-auto bg-[#F8FAFC]">
               <UtilityRow filters={filters} onFilterChange={setFilters} posts={posts} />
+              <StatsStrip posts={posts} />
               <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} pendingCount={pendingCount} />
               
               <div className="p-4 sm:p-6 lg:p-8 relative z-10">

@@ -7,11 +7,8 @@ import {
   Download,
   Eye,
   FileText,
-  Film,
   Heart,
-  Image as ImageIcon,
   Info,
-  Layers,
   MessageCircle,
   Plus,
   Search,
@@ -1640,24 +1637,19 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             {filteredCompetitors.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { label: 'Reels', pct: formatMixOverview.reelPct, count: formatMixOverview.reels, icon: Film, dotClass: 'bg-[#1867FF]' },
-                  { label: 'Carousel', pct: formatMixOverview.carPct, count: formatMixOverview.carousels, icon: Layers, dotClass: 'bg-amber-400' },
-                  { label: 'Static', pct: formatMixOverview.imgPct, count: formatMixOverview.images, icon: ImageIcon, dotClass: 'bg-slate-400' }
-                ].map(fmt => {
-                  const FmtIcon = fmt.icon;
-                  return (
+                  { label: 'Reels', pct: formatMixOverview.reelPct, count: formatMixOverview.reels },
+                  { label: 'Carousel', pct: formatMixOverview.carPct, count: formatMixOverview.carousels },
+                  { label: 'Static', pct: formatMixOverview.imgPct, count: formatMixOverview.images }
+                ].map(fmt => (
                     <span
                       key={fmt.label}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-[11px] font-bold text-slate-700 tabular-nums"
                     >
-                      <span className={`w-2 h-2 rounded-full shrink-0 ${fmt.dotClass}`} />
-                      <FmtIcon size={12} className="text-slate-400 shrink-0" />
                       <span className="text-slate-600">{fmt.label}</span>
                       <span className="text-slate-900 font-extrabold">{fmt.pct}%</span>
                       <span className="text-slate-400 font-semibold">({fmt.count})</span>
                     </span>
-                  );
-                })}
+                  ))}
                 <span className="px-2.5 py-1 rounded-lg bg-blue-50/70 border border-blue-200/70 text-[11px] font-bold text-[#1867FF] tabular-nums">
                   {formatMixOverview.avgCadence}/wk avg
                 </span>

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
-  BarChart2,
   Check,
   Clock,
   Download,
@@ -969,66 +968,60 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   };
 
   return (
-    <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
-      <div className="max-w-7xl mx-auto space-y-6 pb-20">
-        {/* 1. HEADER BAR */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#1867FF] to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/15 shrink-0">
-              <BarChart2 size={21} />
-            </div>
-            <div>
-              <h1 className="text-[22px] font-black text-[#0F172A] tracking-tight leading-tight">
-                Competitor Analysis
-              </h1>
-              <p className="text-[12.5px] text-[#64748B] font-medium mt-0.5">
-                Compare competitor post volume, reach, engagement rate, and format mix against your brand benchmark.
-              </p>
-            </div>
+    <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC] overflow-hidden font-sans">
+      {/* ─── HEADER (Canonical Socionix Topbar) ──────────────────────────── */}
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">
+          Competitors
+        </h1>
+
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+          {/* Period Switcher */}
+          <div className="flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200 text-[12px] font-semibold">
+            {(['7d', '30d', '90d'] as const).map(key => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setPeriod(key)}
+                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  period === key
+                    ? 'bg-white text-[#1867FF] shadow-2xs font-bold'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {key.toUpperCase()}
+              </button>
+            ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {/* Period Switcher */}
-            <div className="flex items-center bg-white border border-slate-200/90 p-1 rounded-xl shadow-2xs">
-              {(['7d', '30d', '90d'] as const).map(key => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setPeriod(key)}
-                  className={`px-3 py-1.5 rounded-lg text-[11.5px] font-extrabold transition-all cursor-pointer ${
-                    period === key
-                      ? 'bg-[#1867FF] text-white shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  {key.toUpperCase()}
-                </button>
-              ))}
-            </div>
+          <button
+            type="button"
+            onClick={handleExportCSV}
+            className="flex h-10 items-center gap-2 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-all active:scale-[0.98]"
+            title="Export Competitor Data (CSV)"
+            aria-label="Export Competitor Data"
+          >
+            <Download size={14} className="text-text-tertiary" />
+            <span>Download</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={handleExportCSV}
-              className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer shrink-0 shadow-2xs"
-              title="Export Competitor Data (CSV)"
-              aria-label="Export Competitor Data"
-            >
-              <Download size={16} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowAddModal(true)}
-              className="h-[38px] inline-flex items-center gap-1.5 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-4 rounded-xl text-[12px] font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer shrink-0"
-            >
-              <Plus size={15} strokeWidth={2.5} />
-              <span>Track Competitor</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowAddModal(true)}
+            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
+          >
+            <Plus size={15} strokeWidth={2.5} />
+            <span>Track Competitor</span>
+          </button>
         </div>
+      </header>
+
+      {/* Main Scrollable Body */}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
+        <div className="space-y-5 sm:space-y-6 pb-8">
 
         {/* 2. FILTER BAR */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs relative z-30">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             {/* Meta-Style Autocomplete Search */}
             <div
@@ -1390,52 +1383,65 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
         </div>
 
-        {/* 3. KPI STRIP (MATCHING SOCIONIX / GEOBIZ CARDS) */}
+        {/* 3. KPI STRIP (Canonical Socionix Cards) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
               label: 'Avg. Competitor Posts',
               value: summaryStats.avgPosts,
+              pill: periodCfg.label,
+              pillClass: 'text-[#1867FF] bg-blue-50 border border-blue-100',
               icon: FileText,
-              iconClass: 'text-blue-600 bg-blue-50/90 border-blue-200/80'
+              iconClass: 'text-[#1867FF] bg-blue-50 border-blue-100'
             },
             {
               label: 'Avg. Competitor Reach',
               value: formatCompact(summaryStats.avgReach),
+              pill: 'Per competitor',
+              pillClass: 'text-indigo-700 bg-indigo-50 border border-indigo-100',
               icon: Eye,
-              iconClass: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80'
+              iconClass: 'text-indigo-600 bg-indigo-50 border-indigo-100'
             },
             {
               label: 'Avg. Competitor ER',
               value: `${summaryStats.avgEr}%`,
+              pill: 'Engagement rate',
+              pillClass: 'text-emerald-700 bg-emerald-50 border border-emerald-100',
               icon: TrendingUp,
-              iconClass: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80'
+              iconClass: 'text-emerald-600 bg-emerald-50 border-emerald-100'
             },
             {
               label: 'Your Share of Reach',
               value: ownBrandRow
                 ? `${Math.round((ownBrandRow.periodReach / Math.max(1, summaryStats.totalReach + ownBrandRow.periodReach)) * 100)}%`
                 : '0%',
+              pill: 'Share of voice',
+              pillClass: 'text-amber-700 bg-amber-50 border border-amber-100',
               icon: Users,
-              iconClass: 'text-amber-600 bg-amber-50/90 border-amber-200/80'
+              iconClass: 'text-amber-600 bg-amber-50 border-amber-100'
             }
           ].map((kpi, idx) => {
             const IconComp = kpi.icon;
             return (
               <div
                 key={idx}
-                className="bg-white border border-slate-200/90 rounded-[20px] p-4 px-5 shadow-2xs flex items-center gap-3.5"
+                className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group"
               >
-                <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ${kpi.iconClass}`}>
-                  <IconComp size={19} strokeWidth={2.3} />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[10.5px] font-black text-slate-400 uppercase tracking-wider leading-tight">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
                     {kpi.label}
                   </span>
-                  <div className="text-[22px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 tabular-nums">
-                    {kpi.value}
+                  <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${kpi.iconClass}`}>
+                    <IconComp size={17} strokeWidth={2.2} />
                   </div>
+                </div>
+                <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+                  <span className="text-[28px] font-bold text-[#0F172A] tracking-tight leading-none tabular-nums">
+                    {kpi.value}
+                  </span>
+                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${kpi.pillClass}`}>
+                    {kpi.pill}
+                  </span>
                 </div>
               </div>
             );
@@ -1443,13 +1449,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         </div>
 
         {/* 4. VISUAL ANALYTICS: PUBLISHED CONTENT PERCENTILE */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 md:p-6 shadow-2xs flex flex-col justify-between gap-4">
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-1.5">
-                      <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] tracking-tight">
                         Published content
                       </h2>
                       <div className="group relative inline-flex items-center">
@@ -1458,32 +1464,32 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           Compares your published {publishedPercentileStats.typeLabel} ({publishedPercentileStats.yourPosts}) in {periodCfg.label} against the 25th, 50th, and 75th post percentiles of tracked competitors.
                         </div>
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 shrink-0 ml-1">
+                      <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200 shrink-0">
                         {periodCfg.label}
                       </span>
                     </div>
 
                     <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
-                      <span className="text-[30px] font-black text-slate-900 tracking-tight leading-none tabular-nums">
+                      <span className="text-[28px] sm:text-[30px] font-bold text-[#0F172A] tracking-tight leading-none tabular-nums">
                         {publishedPercentileStats.yourPosts}
                       </span>
-                      <span className="text-[13px] font-bold text-slate-500">
+                      <span className="text-[13px] font-semibold text-slate-500">
                         {publishedPercentileStats.typeLabel}
                       </span>
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${publishedPercentileStats.standingClass}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${publishedPercentileStats.standingClass}`}
                       >
                         {publishedPercentileStats.standingLabel}
                       </span>
                     </div>
 
-                    <p className="text-[11.5px] text-slate-500 font-medium mt-1.5">
+                    <p className="text-[12px] text-slate-500 font-medium mt-1.5">
                       How your published {publishedPercentileStats.typeLabel} volume compares across competitor posts in this category
                     </p>
                   </div>
 
                   {/* Post Format Switcher */}
-                  <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl shrink-0">
+                  <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold shrink-0">
                     {([
                       { key: 'all', label: 'All Posts' },
                       { key: 'reels', label: 'Reels' },
@@ -1494,9 +1500,9 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         key={tab.key}
                         type="button"
                         onClick={() => setPublishedPostTypeFilter(tab.key)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
                           publishedPostTypeFilter === tab.key
-                            ? 'bg-white text-[#1867FF] shadow-2xs'
+                            ? 'bg-white text-[#1867FF] shadow-2xs font-bold'
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
@@ -1606,10 +1612,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         </div>
 
         {/* 5. COMPETITOR PERFORMANCE TABLE */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
-          <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border border-[#E2E8F0] rounded-[22px] overflow-hidden shadow-xs">
+          <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-[15px] font-black text-slate-900 tracking-tight">
+              <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] tracking-tight">
                 Competitor Leaderboard
               </h2>
             </div>
@@ -1637,7 +1643,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold text-slate-500 uppercase tracking-wide whitespace-nowrap">
+                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10px] font-bold text-slate-500 uppercase tracking-wide whitespace-nowrap">
                   <th className="py-3 pl-3.5 pr-1.5 text-center w-10">Rank</th>
                   <th className="py-3 pl-1.5 pr-2">Competitor & Handle</th>
                   <th className="py-3 px-1.5">Platform</th>
@@ -1761,6 +1767,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               </tbody>
             </table>
           </div>
+        </div>
         </div>
       </div>
 

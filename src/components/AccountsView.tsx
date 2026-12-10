@@ -482,10 +482,10 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             type="button"
             onClick={handleSyncDealer}
             disabled={isSyncing}
-            className="flex h-10 items-center gap-2 bg-primary hover:bg-primary-dark text-white px-4 rounded-xl text-[12.5px] font-semibold shadow-sm cursor-pointer transition-all disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.98]"
+            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap disabled:opacity-75 disabled:cursor-not-allowed"
             title="Synchronize databases"
           >
-            <RefreshCw size={14} className={`text-white/80 ${isSyncing ? 'animate-spin' : ''}`} />
+            <RefreshCw size={14} className={`text-white/90 ${isSyncing ? 'animate-spin' : ''}`} />
             <span>{isSyncing ? 'Syncing...' : 'Sync Dealer'}</span>
           </button>
         </div>

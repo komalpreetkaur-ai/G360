@@ -1484,7 +1484,7 @@ export function ReportsView() {
         </div>
         <button 
           onClick={handleDownloadCSV}
-          className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] sm:text-[13px] font-semibold rounded-xl active:scale-[0.98] transition-all shadow-md shadow-[#1867FF]/20 cursor-pointer shrink-0"
+          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
           title="Download complete CSV report"
         >
           <Download className="w-4 h-4" />

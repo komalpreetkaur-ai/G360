@@ -2,7 +2,6 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
   ChevronLeft, 
   ChevronRight,
-  Plus,
   BarChart3,
   ListFilter,
   ChevronDown,
@@ -536,11 +535,10 @@ export function CalendarView({
           </div>
 
           <button 
-            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-5 text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md"
+            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
             onClick={() => onCreatePost && onCreatePost('create-image-post')}
           >
-            <Plus size={16} strokeWidth={2.5} />
-            <span>New Post</span>
+            <span>+ New Post</span>
           </button>
         </div>
       </header>

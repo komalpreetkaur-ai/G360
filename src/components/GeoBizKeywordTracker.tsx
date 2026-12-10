@@ -2540,7 +2540,7 @@ export function GeoBizKeywordTracker() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h1 className="text-[21px] font-black text-slate-900 tracking-tight">
-              HyperLocal Search Performance
+              Keyword Tracker &amp; Local Rankings
             </h1>
             <p className="text-[12.5px] text-slate-500 font-medium">
               Select your dealership outlet and target pincode to analyze local Google 3-pack visibility and competitor rankings.

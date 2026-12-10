@@ -4908,22 +4908,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 3. INSIGHTS 8-METRIC CARDS GRID (MULTI-SELECT) */}
             <div className="mb-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
                 <div className="flex items-center gap-3">
-                  <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
-                  <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                    selectedMetrics.length > 0 
-                      ? 'bg-primary/10 text-primary border-primary/20' 
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                  }`}>
-                    {selectedMetrics.length === 0 ? 'Showing All Data (0 Selected)' : `${selectedMetrics.length} Selected`}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-[12px] font-semibold text-text-tertiary hidden sm:inline">
-                    {selectedMetrics.length === 0 
-                      ? 'All metric data is currently shown below. Select specific cards to filter.' 
-                      : 'Filtering Graphical Analysis for selected cards.'}
-                  </span>
                   {selectedMetrics.length > 0 ? (
                     <button
                       type="button"

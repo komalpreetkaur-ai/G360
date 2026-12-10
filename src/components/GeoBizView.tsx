@@ -624,6 +624,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // Time granularity for line chart
   const [chartGranularity, setChartGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
+  const [hoveredDeviceSegment, setHoveredDeviceSegment] = useState<string | null>(null);
 
   // Table search query
   const [tableSearch, setTableSearch] = useState('');
@@ -4995,58 +4996,167 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 4. MIDDLE SECTION: BREAKDOWN DONUT + GRAPHICAL ANALYSIS LINE CHART */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
               
-              {/* Platform and Device Breakdown Donut Card */}
-              <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-                <div>
-                  <h3 className="text-[16px] font-black text-text-primary tracking-tight">Platform and device breakdown</h3>
-                  <p className="text-[12px] text-text-tertiary font-semibold mt-1">Platform and devices that people used to find your profile</p>
-                </div>
+              {/* Platform and Device Breakdown Horizontal Bar Chart Card */}
+              {(() => {
+                const breakdownItems = [
+                  {
+                    id: 'search-mobile',
+                    label: 'Google Search',
+                    device: 'Mobile',
+                    views: '2,080,429',
+                    pct: 49,
+                    barGradient: 'from-rose-500 to-red-500',
+                    iconBg: 'bg-rose-50 text-rose-600 border-rose-100',
+                    pillClass: 'bg-rose-50 text-rose-700 border-rose-200/80',
+                    channelIcon: Search
+                  },
+                  {
+                    id: 'maps-mobile',
+                    label: 'Google Maps',
+                    device: 'Mobile',
+                    views: '1,927,513',
+                    pct: 45,
+                    barGradient: 'from-blue-500 to-indigo-600',
+                    iconBg: 'bg-blue-50 text-blue-600 border-blue-100',
+                    pillClass: 'bg-blue-50 text-blue-700 border-blue-200/80',
+                    channelIcon: MapPin
+                  },
+                  {
+                    id: 'search-desktop',
+                    label: 'Google Search',
+                    device: 'Desktop',
+                    views: '169,301',
+                    pct: 4,
+                    barGradient: 'from-amber-400 to-orange-500',
+                    iconBg: 'bg-amber-50 text-amber-600 border-amber-100',
+                    pillClass: 'bg-amber-50 text-amber-700 border-amber-200/80',
+                    channelIcon: Search
+                  },
+                  {
+                    id: 'maps-desktop',
+                    label: 'Google Maps',
+                    device: 'Desktop',
+                    views: '64,636',
+                    pct: 2,
+                    barGradient: 'from-emerald-400 to-teal-500',
+                    iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+                    pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+                    channelIcon: MapPin
+                  }
+                ];
 
-                <div className="flex items-center justify-center my-6 relative">
-                  <svg width="180" height="180" viewBox="0 0 180 180" className="transform -rotate-90">
-                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#EF4444" strokeWidth="20" strokeDasharray="215 225" strokeDashoffset="0" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#3B82F6" strokeWidth="20" strokeDasharray="197 243" strokeDashoffset="-215" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#F59E0B" strokeWidth="20" strokeDasharray="17 423" strokeDashoffset="-412" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                    <circle cx="90" cy="90" r="70" fill="transparent" stroke="#10B981" strokeWidth="20" strokeDasharray="9 431" strokeDashoffset="-429" className="transition-all hover:stroke-width-[24] cursor-pointer" />
-                  </svg>
+                return (
+                  <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
+                    {/* Card Header + Total Views Hero Stat */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                          Platform and device breakdown
+                        </h3>
+                        <p className="text-[12px] text-text-tertiary font-semibold mt-1">
+                          Platform and devices that people used to find your profile
+                        </p>
+                      </div>
+                      <div className="shrink-0 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 py-2 text-right">
+                        <span className="block text-[20px] font-black text-text-primary leading-none tracking-tight tabular-nums">
+                          4.24M
+                        </span>
+                        <span className="block text-[9.5px] font-extrabold text-text-tertiary uppercase tracking-wider mt-1">
+                          Total Views
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[22px] font-black text-text-primary tracking-tight">4.24M</span>
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Total Views</span>
-                  </div>
-                </div>
+                    {/* Stacked Proportional Overview Bar + Mobile vs Desktop Split */}
+                    <div className="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1.5 text-slate-700">
+                          <Smartphone className="w-3.5 h-3.5 text-blue-600" />
+                          Mobile Share <strong className="text-slate-900 font-black tabular-nums">94%</strong>
+                          <span className="text-slate-400 font-semibold">(4.01M)</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-slate-700">
+                          <Laptop className="w-3.5 h-3.5 text-amber-600" />
+                          Desktop <strong className="text-slate-900 font-black tabular-nums">6%</strong>
+                          <span className="text-slate-400 font-semibold">(234K)</span>
+                        </span>
+                      </div>
 
-                <div className="flex flex-col gap-2.5 border-t border-border-default/60 pt-4 text-[12.5px] font-bold">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
-                      <span className="text-text-secondary">Google Search-Mobile</span>
+                      <div className="flex h-3.5 w-full rounded-full overflow-hidden gap-1 bg-white p-0.5 border border-slate-200/80">
+                        {breakdownItems.map(item => {
+                          const isDimmed = hoveredDeviceSegment !== null && hoveredDeviceSegment !== item.id;
+                          return (
+                            <div
+                              key={item.id}
+                              onMouseEnter={() => setHoveredDeviceSegment(item.id)}
+                              onMouseLeave={() => setHoveredDeviceSegment(null)}
+                              style={{ width: `${item.pct}%` }}
+                              title={`${item.label} (${item.device}): ${item.views} (${item.pct}%)`}
+                              className={`h-full rounded-full bg-gradient-to-r ${item.barGradient} transition-all duration-200 cursor-pointer ${
+                                isDimmed ? 'opacity-30' : 'opacity-100 hover:brightness-110'
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
                     </div>
-                    <span className="text-text-primary font-black">2,080,429 - 49%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#3B82F6]" />
-                      <span className="text-text-secondary">Google Maps-Mobile</span>
+
+                    {/* Horizontal Ranked Bar Chart Rows */}
+                    <div className="flex flex-col gap-2.5">
+                      {breakdownItems.map(item => {
+                        const ChannelIcon = item.channelIcon;
+                        const isHovered = hoveredDeviceSegment === item.id;
+                        const isDimmed = hoveredDeviceSegment !== null && !isHovered;
+
+                        return (
+                          <div
+                            key={item.id}
+                            onMouseEnter={() => setHoveredDeviceSegment(item.id)}
+                            onMouseLeave={() => setHoveredDeviceSegment(null)}
+                            className={`rounded-2xl border p-3 transition-all duration-200 cursor-pointer ${
+                              isHovered
+                                ? 'bg-slate-50/95 border-slate-300 shadow-xs -translate-y-0.5'
+                                : 'bg-white border-slate-100 hover:border-slate-200'
+                            } ${isDimmed ? 'opacity-55' : 'opacity-100'}`}
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <div className={`w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 ${item.iconBg}`}>
+                                  <ChannelIcon size={14} strokeWidth={2.3} />
+                                </div>
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  <span className="text-[12.5px] font-bold text-slate-800 truncate">
+                                    {item.label}
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold shrink-0">
+                                    {item.device}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="text-[12.5px] font-black text-slate-900 tabular-nums">
+                                  {item.views}
+                                </span>
+                                <span className={`px-2 py-0.5 rounded-full border text-[10.5px] font-extrabold tabular-nums ${item.pillClass}`}>
+                                  {item.pct}%
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                              <div
+                                style={{ width: `${item.pct}%` }}
+                                className={`h-full min-w-[10px] rounded-full bg-gradient-to-r ${item.barGradient} transition-all duration-500`}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
-                    <span className="text-text-primary font-black">1,927,513 - 45%</span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
-                      <span className="text-text-secondary">Google Search-Desktop</span>
-                    </div>
-                    <span className="text-text-primary font-black">169,301 - 4%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#10B981]" />
-                      <span className="text-text-secondary">Google Maps-Desktop</span>
-                    </div>
-                    <span className="text-text-primary font-black">64,636 - 2%</span>
-                  </div>
-                </div>
-              </div>
+                );
+              })()}
 
               {/* Graphical Analysis Line Chart Card */}
               <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">

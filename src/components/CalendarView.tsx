@@ -1,7 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { 
-  ChevronLeft, 
-  ChevronRight,
   BarChart3,
   ListFilter,
   ChevronDown,
@@ -163,7 +161,7 @@ export function CalendarView({
     return hasJune ? new Date(2026, 5, 11) : new Date();
   }, [posts]);
 
-  const [currentDate, setCurrentDate] = useState<Date>(defaultRefDate);
+  const [currentDate] = useState<Date>(defaultRefDate);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   
   // Filter States
@@ -198,11 +196,6 @@ export function CalendarView({
     }
     return days;
   }, [startOfWeek]);
-
-  // Month + Year label (e.g. "June 2026")
-  const monthYearLabel = useMemo(() => {
-    return currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  }, [currentDate]);
 
   // Check if active week contains reference Today
   const isCurrentWeek = useMemo(() => {
@@ -366,24 +359,6 @@ export function CalendarView({
     return { total, staticPosts, videoPosts, published, scheduled, failed };
   }, [filteredPosts]);
 
-  // Navigation handlers
-  const handlePrevWeek = () => {
-    const next = new Date(currentDate);
-    next.setDate(currentDate.getDate() - 7);
-    setCurrentDate(next);
-  };
-
-  const handleNextWeek = () => {
-    const next = new Date(currentDate);
-    next.setDate(currentDate.getDate() + 7);
-    setCurrentDate(next);
-  };
-
-  const handleGoToToday = () => {
-    setCurrentDate(defaultRefDate);
-    setDateRangeFilter('all');
-  };
-
   const handleCellClick = (day: Date, hour: number) => {
     if (onCreatePost) {
       onCreatePost('create-image-post');
@@ -398,74 +373,12 @@ export function CalendarView({
     setSearchQuery('');
   };
 
-  // Convert Date object to YYYY-MM-DD input string
-  const toYYYYMMDD = (d: Date) => {
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  };
-
   return (
     <div className="flex-grow flex flex-col bg-[#F5F5F5] overflow-hidden select-none font-sans h-full relative">
       
       {/* ─── 1. TOPBAR ────────────────────────────────────────────────── */}
-      <header className="min-h-[64px] lg:min-h-[72px] px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 bg-white border-b border-border-default shrink-0 z-20 relative select-none">
-        {/* Left: Date Navigation + Quick Jump Date Picker */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-[18px] sm:text-[20px] font-bold text-[#1D1D1D] tracking-tight">{monthYearLabel}</span>
-            
-            {/* Quick Date Picker Selector */}
-            <div className="relative">
-              <input 
-                type="date" 
-                value={toYYYYMMDD(currentDate)}
-                onChange={(e) => {
-                  if (e.target.value) {
-                    const parts = e.target.value.split('-').map(Number);
-                    setCurrentDate(new Date(parts[0], parts[1] - 1, parts[2]));
-                  }
-                }}
-                className="opacity-0 absolute inset-0 w-full h-full cursor-pointer z-10"
-                title="Jump to date"
-              />
-              <button 
-                type="button" 
-                className="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors"
-                title="Pick specific date"
-              >
-                <CalendarIcon size={14} />
-              </button>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-1.5 ml-3">
-            <button 
-              type="button" 
-              onClick={handlePrevWeek} 
-              className="w-[28px] h-[28px] rounded-[8px] border border-border-default text-[#4A4A4A] hover:bg-[#F0F0F0]/50 transition-all active:scale-95 cursor-pointer flex items-center justify-center"
-              title="Previous Week"
-            >
-              <ChevronLeft size={15} />
-            </button>
-            <button 
-              type="button" 
-              onClick={handleNextWeek} 
-              className="w-[28px] h-[28px] rounded-[8px] border border-border-default text-[#4A4A4A] hover:bg-[#F0F0F0]/50 transition-all active:scale-95 cursor-pointer flex items-center justify-center"
-              title="Next Week"
-            >
-              <ChevronRight size={15} />
-            </button>
-            <button 
-              type="button" 
-              onClick={handleGoToToday} 
-              className="px-3.5 py-1 border border-border-default rounded-full text-[13px] font-medium text-[#4A4A4A] hover:bg-[#F0F0F0]/50 transition-all active:scale-95 cursor-pointer leading-none"
-            >
-              Today
-            </button>
-          </div>
-        </div>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white border-b border-border-default shrink-0 z-20 relative select-none">
+        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">Calendar</h1>
 
         {/* Right: View Switcher, Platform Filter, + New Post */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full xl:w-auto justify-between sm:justify-start">

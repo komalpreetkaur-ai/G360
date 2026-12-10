@@ -2539,10 +2539,6 @@ export function GeoBizKeywordTracker() {
         {/* Top Row: Title, Eyebrow & Status Badge */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <div className="text-[11.5px] font-bold text-primary uppercase tracking-widest flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span>Keyword Tracker & Local Rankings</span>
-            </div>
             <h1 className="text-[21px] font-black text-slate-900 tracking-tight">
               HyperLocal Search Performance
             </h1>

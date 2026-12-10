@@ -2066,10 +2066,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* Header Title */}
             <div className="flex items-center justify-between">
               <h1 className="text-[18px] font-black text-slate-800 tracking-tight">Status</h1>
-              <div className="flex items-center gap-2 text-[12px] font-bold text-text-tertiary">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>GMB API Connected</span>
-              </div>
             </div>
 
             {/* ⚡ QUICK FILTERS BAR MATCHING SHARED DESIGN */}

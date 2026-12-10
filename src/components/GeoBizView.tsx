@@ -3441,7 +3441,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 {/* Left Column: Form Controls */}
-                <div className="lg:col-span-8 flex flex-col gap-5">
+                <div className="lg:col-span-5 flex flex-col gap-5">
                   
                   {/* Post to * Field with Inline Filters and Applied Tags */}
                   <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
@@ -3665,35 +3665,35 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Google Business Profile Preview */}
-                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
-                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
                   
                   {/* Google Business Post Mock Preview Card */}
                   <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-black text-[15px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                        <span className="text-[13.5px] font-black text-slate-800 truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400">Google Business Post &middot; Just now</span>
+                        <span className="text-[11px] font-bold text-slate-400">Google Business Post &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-48 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
                         <img src={postImage} alt="Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-44 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
                         No Image Selected
                       </div>
                     )}
 
-                    <div className="p-4 flex flex-col gap-3">
-                      <p className="text-[12.5px] font-medium text-slate-700 leading-relaxed whitespace-pre-wrap">
+                    <div className="p-5 flex flex-col gap-3">
+                      <p className="text-[13px] font-medium text-slate-700 leading-relaxed whitespace-pre-wrap">
                         {postCaption || 'Your post caption preview will appear here...'}
                       </p>
 
@@ -3717,7 +3717,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
                 
                 {/* Left Column: Offer Form Controls */}
-                <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
+                <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
                   <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Offer</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
@@ -3995,29 +3995,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Offer Preview Panel */}
-                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
-                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
                   
                   {/* Google Business Offer Preview Card */}
                   <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-[15px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                        <span className="text-[13.5px] font-black text-slate-800 truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400">Google Business Offer &middot; Just now</span>
+                        <span className="text-[11px] font-bold text-slate-400">Google Business Offer &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-44 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
                         <img src={postImage} alt="Offer Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-40 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
                         No Offer Media Selected
                       </div>
                     )}
@@ -4065,7 +4065,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
                 
                 {/* Left Column: Event Form Controls */}
-                <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
+                <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
                   <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Event</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
@@ -4346,29 +4346,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Event Preview Panel */}
-                <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-[24px] p-5 shadow-xs flex flex-col gap-4 min-h-[500px]">
-                  <h3 className="text-[14px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
                   
                   {/* Google Business Event Preview Card */}
                   <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-3.5 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-[14px] shrink-0">
+                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
+                      <div className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-[15px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[12.5px] font-black text-slate-800 truncate">
+                        <span className="text-[13.5px] font-black text-slate-800 truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400">Google Business Event &middot; Just now</span>
+                        <span className="text-[11px] font-bold text-slate-400">Google Business Event &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-44 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
                         <img src={postImage} alt="Event Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-40 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[12px]">
+                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
                         No Event Media Selected
                       </div>
                     )}

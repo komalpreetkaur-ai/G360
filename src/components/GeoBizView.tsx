@@ -3116,10 +3116,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             Recent Reviews Feed
                           </button>
                         </div>
-                        
-                        <span className="text-[11.5px] font-extrabold text-slate-400">
-                          {collaborativeTab === 'cards' ? 'Network Directory & Insights' : 'Showing recent reviews across all GMB locations'}
-                        </span>
                       </div>
 
                       {collaborativeTab === 'cards' ? (

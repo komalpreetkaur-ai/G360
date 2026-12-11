@@ -1,15 +1,19 @@
 import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
+  Building2,
   Check,
+  CheckCircle2,
   ChevronDown,
-  ChevronUp,
-  Inbox,
+  Clock,
   MapPin,
   Minus,
   Plus,
+  RotateCcw,
   Search,
   Trash2,
+  Upload,
   X,
 } from 'lucide-react';
 
@@ -294,7 +298,52 @@ export function CreateBusinessProfileForm({
       !serviceAreas.includes(a)
   );
 
-  const renderStepHeader = (stepNum: number, label: string) => {
+  const getStepSummary = (stepNum: number): string => {
+    switch (stepNum) {
+      case 1:
+        return businessName.trim()
+          ? `${storeCode.trim() || 'No Code'} • ${businessName.trim()}${categories[0] ? ` • ${categories[0]}` : ''}`
+          : 'Store code, business name & primary categories';
+      case 2:
+        return visitLocation === 'yes'
+          ? 'Yes — customers can visit this physical location'
+          : 'No — service-area business without storefront';
+      case 3:
+        return city.trim()
+          ? [streetAddress.trim(), city.trim(), pincode.trim()].filter(Boolean).join(', ')
+          : 'Country, street address, landmark, city & pincode';
+      case 4:
+        return `Pinned at ${mapPin.lat}° N, ${mapPin.lng}° E (Zoom ${mapZoom}x)`;
+      case 5:
+        return providesDelivery === 'yes'
+          ? 'Yes — provides deliveries or home/office visits'
+          : 'No deliveries or off-site visits';
+      case 6:
+        return serviceAreas.length > 0
+          ? `${serviceAreas.length} service area${serviceAreas.length > 1 ? 's' : ''} selected`
+          : 'Optional service coverage areas';
+      case 7:
+        return phone.trim() || website.trim()
+          ? [phone.trim(), website.trim()].filter(Boolean).join(' • ')
+          : 'Customer-facing phone number & website';
+      case 8: {
+        const openDays = DAYS_OF_WEEK.filter((d) => businessHours[d].enabled).length;
+        return `${openDays} day${openDays === 1 ? '' : 's'} configured as open`;
+      }
+      case 9:
+        return description.trim()
+          ? `${description.length}/750 characters entered`
+          : 'Short overview displayed on Google Search & Maps';
+      case 10:
+        return photos.length > 0
+          ? `${photos.length} photo${photos.length > 1 ? 's' : ''} uploaded`
+          : 'Storefront, interior, and product photos';
+      default:
+        return '';
+    }
+  };
+
+  const renderStepCardHeader = (stepNum: number, title: string) => {
     const isActive = activeStep === stepNum;
     const isDone = completedSteps.includes(stepNum) && !isActive;
 
@@ -302,180 +351,247 @@ export function CreateBusinessProfileForm({
       <button
         type="button"
         onClick={() => setActiveStep(isActive ? 0 : stepNum)}
-        className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50/60 transition-colors"
+        className={`w-full px-6 py-4.5 flex items-center justify-between gap-4 bg-white hover:bg-slate-50/70 transition-colors text-left cursor-pointer ${
+          isActive ? 'rounded-t-3xl' : 'rounded-3xl'
+        }`}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3.5 min-w-0">
           <span
-            className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 transition-colors ${
-              isActive || isDone
-                ? 'bg-[#0B74FF] text-white'
-                : 'bg-[#8C939D] text-white'
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${
+              isDone
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                : isActive
+                  ? 'bg-blue-50 text-[#1867FF] border border-blue-200/80'
+                  : 'bg-slate-100 text-slate-500 border border-slate-200/80'
             }`}
           >
-            {isDone ? <Check size={12} strokeWidth={3} /> : stepNum}
+            {isDone && <Check size={11} strokeWidth={3} />}
+            Step {stepNum}
           </span>
-          <span className="text-[14px] font-semibold text-[#262B36] truncate">
-            {label}
-          </span>
+          <div className="min-w-0">
+            <h3 className="text-[15px] font-bold text-slate-900 truncate">{title}</h3>
+            <p className="text-[12px] font-medium text-slate-500 mt-0.5 truncate">
+              {getStepSummary(stepNum)}
+            </p>
+          </div>
         </div>
-        {isActive ? (
-          <ChevronUp size={15} className="text-slate-500 shrink-0" />
-        ) : (
-          <ChevronDown size={15} className="text-slate-500 shrink-0" />
-        )}
+        <span
+          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+            isActive ? 'bg-blue-50 text-[#1867FF]' : 'bg-slate-50 text-slate-400'
+          }`}
+        >
+          <ChevronDown
+            size={17}
+            className={`transition-transform duration-300 ${isActive ? 'rotate-180' : ''}`}
+          />
+        </span>
       </button>
     );
   };
 
   const inputClass =
-    'w-full h-[38px] px-3 rounded-[4px] border border-slate-300 bg-white text-[13px] font-normal text-slate-800 outline-none focus:border-[#0B74FF] focus:ring-2 focus:ring-[#0B74FF]/15 transition-all placeholder:text-slate-400';
+    'w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13.5px] font-medium text-slate-900 shadow-2xs outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all placeholder:text-slate-400';
 
   const selectClass =
-    'w-full h-[38px] px-3 rounded-[4px] border border-slate-300 bg-white text-[13px] font-normal text-slate-700 outline-none focus:border-[#0B74FF] focus:ring-2 focus:ring-[#0B74FF]/15 transition-all cursor-pointer';
+    'w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13.5px] font-medium text-slate-800 shadow-2xs outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer';
 
   const nextBtnClass = (enabled: boolean) =>
-    `px-4 py-1.5 rounded-[3px] text-[11.5px] font-bold uppercase tracking-wide transition-colors ${
+    `px-5 py-2 rounded-xl text-[12px] font-extrabold uppercase tracking-wide transition-all ${
       enabled
-        ? 'bg-[#0B74FF] text-white hover:bg-[#085FD4] cursor-pointer shadow-xs'
-        : 'bg-[#E5E7EB] text-[#9CA3AF] cursor-not-allowed'
+        ? 'bg-[#1867FF] text-white hover:bg-[#0E57E8] active:scale-95 cursor-pointer shadow-xs'
+        : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
     }`;
 
   const prevBtnClass =
-    'px-4 py-1.5 rounded-[3px] border border-slate-300 bg-white text-[11.5px] font-bold uppercase tracking-wide text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
+    'px-4 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-extrabold uppercase tracking-wide text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer';
+
+  const cardShellClass = (stepNum: number) =>
+    `bg-white rounded-3xl border transition-all duration-200 overflow-visible ${
+      activeStep === stepNum
+        ? 'border-blue-300/90 shadow-md ring-2 ring-blue-500/10 relative z-20'
+        : 'border-slate-200/80 shadow-xs hover:border-slate-300 relative z-10'
+    }`;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#F4F6FA] flex flex-col overflow-hidden animate-fade-in">
-      {/* Top Header Bar */}
-      <div className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
+    <div className="fixed inset-0 z-50 bg-[#F8FAFC] flex flex-col overflow-hidden font-sans animate-fade-in">
+      {/* Product Header matching CreateImagePost */}
+      <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+        <div className="flex items-center gap-3.5 min-w-0">
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-slate-100/80 hover:bg-slate-200/70 flex items-center justify-center text-slate-600 transition-colors cursor-pointer shrink-0"
             title="Back to GeoBiz Status"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={17} />
           </button>
-          <h1 className="text-[16px] font-bold text-[#1E232E] tracking-tight">
-            Create Business Profile
-          </h1>
+          <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center shrink-0">
+            <Building2 size={18} />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[17px] font-black text-slate-900 tracking-tight truncate">
+              Create Business Profile
+            </h1>
+            <p className="text-[12px] font-medium text-slate-500 truncate">
+              Add and configure a new location for Google Search &amp; Maps
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors cursor-pointer"
-          title="Close"
-        >
-          <X size={18} />
-        </button>
-      </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 bg-white text-[12.5px] font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            <RotateCcw size={14} />
+            Reset
+          </button>
+          <button
+            type="button"
+            disabled={!canSubmit}
+            onClick={handleSubmit}
+            className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-[13px] font-bold transition-all ${
+              canSubmit
+                ? 'bg-[#1867FF] text-white shadow-sm shadow-blue-500/20 hover:bg-[#0E57E8] active:scale-95 cursor-pointer'
+                : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+            }`}
+          >
+            <CheckCircle2 size={15} />
+            Submit Profile
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors cursor-pointer"
+            title="Close"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </header>
 
       {/* Main Scrollable Area */}
       <div className="flex-1 overflow-y-auto custom-scrollbar">
-        <div className="max-w-[1040px] mx-auto px-6 py-5 flex flex-col gap-4">
-          {/* Top Stepper + Accordion Form */}
-          <div className="w-full flex flex-col gap-4">
-            {/* Horizontal 10-Step Progress Strip */}
-            <div className="bg-white rounded-lg border border-slate-200/80 px-4 py-3.5 shadow-2xs overflow-x-auto custom-scrollbar">
-              <div className="flex items-center min-w-[820px] justify-between gap-1">
-                {STEP_DEFINITIONS.map((step, idx) => {
-                  const isCurrent = activeStep === step.num;
-                  const isDone = completedSteps.includes(step.num) && !isCurrent;
-                  return (
-                    <React.Fragment key={step.num}>
-                      <button
-                        type="button"
-                        onClick={() => setActiveStep(step.num)}
-                        className="flex flex-col items-center gap-1.5 group cursor-pointer shrink-0 px-1"
+        <div className="max-w-[1080px] mx-auto px-6 py-6 flex flex-col gap-5">
+          {/* Horizontal 10-Step Pill Bar */}
+          <div className="bg-white rounded-2xl border border-slate-200/80 px-5 py-4 shadow-xs overflow-x-auto custom-scrollbar">
+            <div className="flex items-center min-w-[840px] justify-between gap-1">
+              {STEP_DEFINITIONS.map((step, idx) => {
+                const isCurrent = activeStep === step.num;
+                const isDone = completedSteps.includes(step.num) && !isCurrent;
+                return (
+                  <React.Fragment key={step.num}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(step.num)}
+                      className="flex flex-col items-center gap-1.5 group cursor-pointer shrink-0 px-1"
+                    >
+                      <span
+                        className={`w-7 h-7 rounded-full text-[11.5px] font-extrabold flex items-center justify-center transition-all ${
+                          isDone
+                            ? 'bg-emerald-500 text-white shadow-xs'
+                            : isCurrent
+                              ? 'bg-[#1867FF] text-white shadow-sm ring-4 ring-blue-100'
+                              : 'bg-slate-100 text-slate-500 border border-slate-200 group-hover:border-[#1867FF] group-hover:text-[#1867FF]'
+                        }`}
                       >
-                        <span
-                          className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center transition-all ${
-                            isCurrent || isDone
-                              ? 'bg-[#0B74FF] text-white shadow-xs'
-                              : 'bg-[#8C939D] text-white group-hover:bg-slate-600'
-                          }`}
-                        >
-                          {isDone ? <Check size={11} strokeWidth={3} /> : step.num}
-                        </span>
-                        <span
-                          className={`text-[12px] whitespace-nowrap transition-colors ${
-                            isCurrent
-                              ? 'font-bold text-[#1E232E]'
-                              : 'font-medium text-slate-500 group-hover:text-slate-800'
-                          }`}
-                        >
-                          {step.shortLabel}
-                        </span>
-                      </button>
-                      {idx < STEP_DEFINITIONS.length - 1 && (
-                        <div className="flex-1 h-[1px] bg-slate-200 min-w-[16px] -mt-5" />
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </div>
+                        {isDone ? <Check size={13} strokeWidth={3} /> : step.num}
+                      </span>
+                      <span
+                        className={`text-[11.5px] whitespace-nowrap transition-colors ${
+                          isCurrent
+                            ? 'font-extrabold text-[#1867FF]'
+                            : isDone
+                              ? 'font-bold text-slate-700'
+                              : 'font-semibold text-slate-500 group-hover:text-slate-800'
+                        }`}
+                      >
+                        {step.shortLabel}
+                      </span>
+                    </button>
+                    {idx < STEP_DEFINITIONS.length - 1 && (
+                      <div
+                        className={`flex-1 h-[2px] min-w-[14px] -mt-5 rounded-full transition-colors ${
+                          isDone ? 'bg-emerald-400' : 'bg-slate-200'
+                        }`}
+                      />
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
+          </div>
 
-            {/* Vertical Accordion Steps */}
-            <div className="flex flex-col gap-0 relative">
-              {/* STEP 1 */}
-              <div className="bg-white rounded-t-lg border border-slate-200/80 shadow-2xs">
-                {renderStepHeader(1, 'Start building your Business Profile')}
+          {/* Stepper Accordion Cards */}
+          <div className="flex flex-col gap-3.5">
+            {/* STEP 1 */}
+            <div className={cardShellClass(1)}>
+              {renderStepCardHeader(1, 'Start building your Business Profile')}
+              <AnimatePresence initial={false}>
                 {activeStep === 1 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-4">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-visible"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         This will help you get discovered by customers on Google Search and Maps
                       </p>
 
-                      <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
-                          Store Code <span className="text-rose-500">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={storeCode}
-                          onChange={(e) => setStoreCode(e.target.value)}
-                          placeholder="Type  store code ABC-123"
-                          className={inputClass}
-                        />
-                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
+                            Store Code <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={storeCode}
+                            onChange={(e) => setStoreCode(e.target.value)}
+                            placeholder="Type  store code ABC-123"
+                            className={inputClass}
+                          />
+                        </div>
 
-                      <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
-                          Business Name <span className="text-rose-500">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={businessName}
-                          onChange={(e) => setBusinessName(e.target.value)}
-                          placeholder="Title"
-                          className={inputClass}
-                        />
+                        <div>
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
+                            Business Name <span className="text-rose-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={businessName}
+                            onChange={(e) => setBusinessName(e.target.value)}
+                            placeholder="Title"
+                            className={inputClass}
+                          />
+                        </div>
                       </div>
 
                       <div className="relative">
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                        <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                           Business Category <span className="text-rose-500">*</span>
                         </label>
                         <button
                           type="button"
                           onClick={() => setShowCategoryDropdown((v) => !v)}
-                          className="w-full min-h-[38px] px-3 py-1.5 rounded-[4px] border border-slate-300 bg-white text-left text-[13px] flex items-center justify-between gap-2 cursor-pointer focus:border-[#0B74FF]"
+                          className="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-white text-left text-[13.5px] flex items-center justify-between gap-2 shadow-2xs cursor-pointer focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
                         >
                           {categories.length === 0 ? (
-                            <span className="text-slate-400">Select Your categories</span>
+                            <span className="text-slate-400 font-medium">Select Your categories</span>
                           ) : (
                             <div className="flex flex-wrap gap-1.5">
                               {categories.map((cat) => (
                                 <span
                                   key={cat}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-[#0B74FF] text-[11.5px] font-semibold border border-blue-200"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1867FF] text-[11.5px] font-bold border border-blue-200/80"
                                 >
                                   {cat}
                                   <X
-                                    size={11}
-                                    className="cursor-pointer hover:text-blue-800"
+                                    size={12}
+                                    className="cursor-pointer hover:text-blue-900"
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       handleToggleCategory(cat);
@@ -485,7 +601,12 @@ export function CreateBusinessProfileForm({
                               ))}
                             </div>
                           )}
-                          <ChevronDown size={14} className="text-slate-400 shrink-0" />
+                          <ChevronDown
+                            size={16}
+                            className={`text-slate-400 shrink-0 transition-transform ${
+                              showCategoryDropdown ? 'rotate-180 text-[#1867FF]' : ''
+                            }`}
+                          />
                         </button>
 
                         {showCategoryDropdown && (
@@ -494,7 +615,7 @@ export function CreateBusinessProfileForm({
                               className="fixed inset-0 z-10"
                               onClick={() => setShowCategoryDropdown(false)}
                             />
-                            <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg z-20 max-h-48 overflow-y-auto py-1">
+                            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-20 max-h-52 overflow-y-auto p-1.5">
                               {BUSINESS_CATEGORIES.map((cat) => {
                                 const selected = categories.includes(cat);
                                 return (
@@ -502,12 +623,14 @@ export function CreateBusinessProfileForm({
                                     key={cat}
                                     type="button"
                                     onClick={() => handleToggleCategory(cat)}
-                                    className={`w-full px-3 py-2 text-left text-[12.5px] flex items-center justify-between hover:bg-slate-50 cursor-pointer ${
-                                      selected ? 'font-bold text-[#0B74FF] bg-blue-50/40' : 'text-slate-700'
+                                    className={`w-full px-3.5 py-2.5 rounded-xl text-left text-[13px] flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
+                                      selected
+                                        ? 'font-bold text-[#1867FF] bg-blue-50/60'
+                                        : 'font-medium text-slate-700'
                                     }`}
                                   >
                                     <span>{cat}</span>
-                                    {selected && <Check size={14} className="text-[#0B74FF]" />}
+                                    {selected && <Check size={15} className="text-[#1867FF]" />}
                                   </button>
                                 );
                               })}
@@ -516,26 +639,28 @@ export function CreateBusinessProfileForm({
                         )}
                       </div>
 
-                      <p className="text-[12.5px] font-medium text-slate-700">
-                        By requesting access, you are agreeing to the{' '}
-                        <button
-                          type="button"
-                          onClick={() => onShowToast?.('Google Business Profile Terms of Services opened.')}
-                          className="text-[#0B74FF] hover:underline cursor-pointer font-medium"
-                        >
-                          Terms of services
-                        </button>{' '}
-                        and{' '}
-                        <button
-                          type="button"
-                          onClick={() => onShowToast?.('Google Privacy Policy opened.')}
-                          className="text-[#0B74FF] hover:underline cursor-pointer font-medium"
-                        >
-                          Privacy policy.
-                        </button>
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                        <p className="text-[12px] font-medium text-slate-500">
+                          By requesting access, you are agreeing to the{' '}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onShowToast?.('Google Business Profile Terms of Services opened.')
+                            }
+                            className="text-[#1867FF] hover:underline cursor-pointer font-bold"
+                          >
+                            Terms of services
+                          </button>{' '}
+                          and{' '}
+                          <button
+                            type="button"
+                            onClick={() => onShowToast?.('Google Privacy Policy opened.')}
+                            className="text-[#1867FF] hover:underline cursor-pointer font-bold"
+                          >
+                            Privacy policy.
+                          </button>
+                        </p>
 
-                      <div className="flex justify-end pt-1">
                         <button
                           type="button"
                           disabled={!isStep1Valid}
@@ -546,47 +671,75 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 2 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(
-                  2,
-                  'Do you want to add a location customers can visit, like a store or office?'
-                )}
+            {/* STEP 2 */}
+            <div className={cardShellClass(2)}>
+              {renderStepCardHeader(
+                2,
+                'Do you want to add a location customers can visit, like a store or office?'
+              )}
+              <AnimatePresence initial={false}>
                 {activeStep === 2 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-3">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         This location will show up on Google Maps and Search when customers are looking for your business
                       </p>
-                      <div className="flex flex-col gap-2.5 pt-1">
-                        <label className="inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-700 cursor-pointer w-fit">
-                          <input
-                            type="radio"
-                            name="visitLocation"
-                            checked={visitLocation === 'yes'}
-                            onChange={() => setVisitLocation('yes')}
-                            className="w-3.5 h-3.5 accent-[#0B74FF] cursor-pointer"
-                          />
-                          <span>Yes</span>
-                        </label>
-                        <label className="inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-700 cursor-pointer w-fit">
-                          <input
-                            type="radio"
-                            name="visitLocation"
-                            checked={visitLocation === 'no'}
-                            onChange={() => setVisitLocation('no')}
-                            className="w-3.5 h-3.5 accent-[#0B74FF] cursor-pointer"
-                          />
-                          <span>No</span>
-                        </label>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {[
+                          {
+                            value: 'yes' as const,
+                            label: 'Yes',
+                            desc: 'Show physical showroom or office on Google Maps',
+                          },
+                          {
+                            value: 'no' as const,
+                            label: 'No',
+                            desc: 'Service-area business only without walk-in storefront',
+                          },
+                        ].map((opt) => {
+                          const selected = visitLocation === opt.value;
+                          return (
+                            <label
+                              key={opt.value}
+                              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
+                                selected
+                                  ? 'border-[#1867FF] bg-blue-50/40 ring-2 ring-blue-500/10'
+                                  : 'border-slate-200 bg-white hover:border-slate-300'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="visitLocation"
+                                checked={selected}
+                                onChange={() => setVisitLocation(opt.value)}
+                                className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
+                              />
+                              <div>
+                                <div className="text-[13.5px] font-bold text-slate-900">
+                                  {opt.label}
+                                </div>
+                                <div className="text-[11.5px] font-medium text-slate-500 mt-0.5">
+                                  {opt.desc}
+                                </div>
+                              </div>
+                            </label>
+                          );
+                        })}
                       </div>
-                      <div className="flex justify-end gap-2.5 pt-2">
+
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(1)}
@@ -605,25 +758,31 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 3 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(3, 'Enter your business address')}
+            {/* STEP 3 */}
+            <div className={cardShellClass(3)}>
+              {renderStepCardHeader(3, 'Enter your business address')}
+              <AnimatePresence initial={false}>
                 {activeStep === 3 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-4">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Add a location where customers can visit your business in person
                       </p>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             Country/Region <span className="text-rose-500">*</span>
                           </label>
                           <select
@@ -641,7 +800,7 @@ export function CreateBusinessProfileForm({
                         </div>
 
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             Street Address <span className="text-rose-500">*</span>
                           </label>
                           <input
@@ -654,7 +813,7 @@ export function CreateBusinessProfileForm({
                         </div>
 
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             Landmark Position
                           </label>
                           <select
@@ -672,7 +831,7 @@ export function CreateBusinessProfileForm({
                         </div>
 
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             Landmark
                           </label>
                           <input
@@ -685,7 +844,7 @@ export function CreateBusinessProfileForm({
                         </div>
 
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             City <span className="text-rose-500">*</span>
                           </label>
                           <input
@@ -698,7 +857,7 @@ export function CreateBusinessProfileForm({
                         </div>
 
                         <div>
-                          <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                             Pincode <span className="text-rose-500">*</span>
                           </label>
                           <input
@@ -712,7 +871,7 @@ export function CreateBusinessProfileForm({
                       </div>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                        <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                           State
                         </label>
                         <input
@@ -724,7 +883,7 @@ export function CreateBusinessProfileForm({
                         />
                       </div>
 
-                      <div className="flex justify-end gap-2.5 pt-1">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(2)}
@@ -742,105 +901,107 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 4 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(4, 'Where are you located?')}
+            {/* STEP 4 */}
+            <div className={cardShellClass(4)}>
+              {renderStepCardHeader(4, 'Where are you located?')}
+              <AnimatePresence initial={false}>
                 {activeStep === 4 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-3">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Drag and zoom the map and position the marker on the exact spot where your business is located.
                       </p>
 
-                      {/* Interactive Map Canvas */}
                       <div
                         ref={mapRef}
                         onClick={handleMapClick}
-                        className="relative w-full h-[320px] rounded-md border border-slate-200 bg-[#EEF2F6] overflow-hidden cursor-crosshair select-none"
+                        className="relative w-full h-[320px] rounded-2xl border border-slate-200 bg-[#EEF2F6] overflow-hidden cursor-crosshair select-none shadow-inner"
                       >
-                        {/* Subtle SVG street & park grid */}
                         <svg
                           className="absolute inset-0 w-full h-full pointer-events-none"
                           xmlns="http://www.w3.org/2000/svg"
                         >
                           <rect width="100%" height="100%" fill="#EFECE6" />
                           <path
-                            d="M-20 70 L900 130 M-20 190 L900 165 M-20 280 L900 260"
+                            d="M-20 70 L1100 130 M-20 190 L1100 165 M-20 280 L1100 260"
                             stroke="#FFFFFF"
                             strokeWidth="12"
                             fill="none"
                           />
                           <path
-                            d="M140 -10 L185 360 M420 -10 L390 360 M680 -10 L710 360"
+                            d="M140 -10 L185 360 M420 -10 L390 360 M720 -10 L750 360"
                             stroke="#FFFFFF"
                             strokeWidth="10"
                             fill="none"
                           />
                           <path
-                            d="M0 130 Q 250 110 480 180 T 900 200"
+                            d="M0 130 Q 280 110 540 180 T 1100 200"
                             stroke="#FDE68A"
                             strokeWidth="6"
                             fill="none"
                           />
-                          <rect x="210" y="30" width="140" height="75" rx="8" fill="#D5ECCD" />
-                          <rect x="460" y="195" width="170" height="80" rx="8" fill="#D5ECCD" />
-                          <text x="235" y="72" fill="#4B7A47" fontSize="11" fontWeight="600">
+                          <rect x="210" y="30" width="160" height="75" rx="10" fill="#D5ECCD" />
+                          <rect x="520" y="195" width="190" height="80" rx="10" fill="#D5ECCD" />
+                          <text x="235" y="72" fill="#4B7A47" fontSize="11.5" fontWeight="700">
                             {city || 'City Center Park'}
                           </text>
                         </svg>
 
-                        {/* Pin Coordinate HUD */}
-                        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-md px-3 py-1.5 shadow-xs text-[11.5px] font-semibold text-slate-700 flex items-center gap-2">
-                          <MapPin size={13} className="text-[#0B74FF]" />
+                        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3.5 py-2 shadow-xs text-[12px] font-bold text-slate-700 flex items-center gap-2">
+                          <MapPin size={14} className="text-[#1867FF]" />
                           <span>
-                            {businessName || 'Business Location'} ({mapPin.lat}, {mapPin.lng}) • Zoom {mapZoom}x
+                            {businessName || 'Business Location'} ({mapPin.lat}, {mapPin.lng}) • Zoom{' '}
+                            {mapZoom}x
                           </span>
                         </div>
 
-                        {/* Interactive Map Marker */}
                         <div
                           style={{ left: `${mapPin.xPct}%`, top: `${mapPin.yPct}%` }}
                           className="absolute -translate-x-1/2 -translate-y-full pointer-events-none flex flex-col items-center transition-all duration-150"
                         >
-                          <div className="w-8 h-8 rounded-full bg-rose-600 text-white shadow-md border-2 border-white flex items-center justify-center">
-                            <MapPin size={16} />
+                          <div className="w-9 h-9 rounded-full bg-rose-600 text-white shadow-lg border-2 border-white flex items-center justify-center">
+                            <MapPin size={17} />
                           </div>
-                          <span className="mt-0.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-semibold whitespace-nowrap">
+                          <span className="mt-1 px-2.5 py-0.5 rounded-full bg-slate-900/85 text-white text-[10px] font-bold whitespace-nowrap shadow-xs">
                             Click map to move pin
                           </span>
                         </div>
 
-                        {/* Zoom Controls */}
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute bottom-3 right-3 flex flex-col bg-white border border-slate-200 rounded-md shadow-xs overflow-hidden"
+                          className="absolute bottom-3 right-3 flex flex-col bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden"
                         >
                           <button
                             type="button"
                             onClick={() => setMapZoom((z) => Math.min(20, z + 1))}
-                            className="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-50 border-b border-slate-200 cursor-pointer"
+                            className="w-9 h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 border-b border-slate-200 cursor-pointer"
                             title="Zoom In"
                           >
-                            <Plus size={14} />
+                            <Plus size={15} />
                           </button>
                           <button
                             type="button"
                             onClick={() => setMapZoom((z) => Math.max(8, z - 1))}
-                            className="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-50 cursor-pointer"
+                            className="w-9 h-9 flex items-center justify-center text-slate-700 hover:bg-slate-50 cursor-pointer"
                             title="Zoom Out"
                           >
-                            <Minus size={14} />
+                            <Minus size={15} />
                           </button>
                         </div>
                       </div>
 
-                      <div className="flex justify-end gap-2.5 pt-2">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(3)}
@@ -857,44 +1018,72 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 5 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(5, 'Do you provide deliveries or home and office visits?')}
+            {/* STEP 5 */}
+            <div className={cardShellClass(5)}>
+              {renderStepCardHeader(5, 'Do you provide deliveries or home and office visits?')}
+              <AnimatePresence initial={false}>
                 {activeStep === 5 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-3">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         For example, if you visit or deliver to your customers, you can let them know where you are willing to go
                       </p>
-                      <div className="flex flex-col gap-2.5 pt-1">
-                        <label className="inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-700 cursor-pointer w-fit">
-                          <input
-                            type="radio"
-                            name="providesDelivery"
-                            checked={providesDelivery === 'yes'}
-                            onChange={() => setProvidesDelivery('yes')}
-                            className="w-3.5 h-3.5 accent-[#0B74FF] cursor-pointer"
-                          />
-                          <span>Yes</span>
-                        </label>
-                        <label className="inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-700 cursor-pointer w-fit">
-                          <input
-                            type="radio"
-                            name="providesDelivery"
-                            checked={providesDelivery === 'no'}
-                            onChange={() => setProvidesDelivery('no')}
-                            className="w-3.5 h-3.5 accent-[#0B74FF] cursor-pointer"
-                          />
-                          <span>No</span>
-                        </label>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {[
+                          {
+                            value: 'yes' as const,
+                            label: 'Yes',
+                            desc: 'Specify delivery zones or home/office visit areas next',
+                          },
+                          {
+                            value: 'no' as const,
+                            label: 'No',
+                            desc: 'Customers visit our store location directly',
+                          },
+                        ].map((opt) => {
+                          const selected = providesDelivery === opt.value;
+                          return (
+                            <label
+                              key={opt.value}
+                              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
+                                selected
+                                  ? 'border-[#1867FF] bg-blue-50/40 ring-2 ring-blue-500/10'
+                                  : 'border-slate-200 bg-white hover:border-slate-300'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="providesDelivery"
+                                checked={selected}
+                                onChange={() => setProvidesDelivery(opt.value)}
+                                className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
+                              />
+                              <div>
+                                <div className="text-[13.5px] font-bold text-slate-900">
+                                  {opt.label}
+                                </div>
+                                <div className="text-[11.5px] font-medium text-slate-500 mt-0.5">
+                                  {opt.desc}
+                                </div>
+                              </div>
+                            </label>
+                          );
+                        })}
                       </div>
-                      <div className="flex justify-end gap-2.5 pt-2">
+
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(visitLocation === 'yes' ? 4 : 2)}
@@ -911,31 +1100,37 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 6 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(6, 'Add the areas you serve (optional)')}
+            {/* STEP 6 */}
+            <div className={cardShellClass(6)}>
+              {renderStepCardHeader(6, 'Add the areas you serve (optional)')}
+              <AnimatePresence initial={false}>
                 {activeStep === 6 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-3">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-visible"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Add areas where your business provides deliveries or home and office visits. This will appear on your Business Profile.
                       </p>
 
                       <div className="relative">
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
+                        <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
                           Areas
                         </label>
-                        <div className="w-full min-h-[38px] px-3 py-1.5 rounded-[4px] border border-slate-300 bg-white flex flex-wrap items-center gap-1.5 focus-within:border-[#0B74FF]">
+                        <div className="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center gap-1.5 shadow-2xs focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15">
                           {serviceAreas.map((area) => (
                             <span
                               key={area}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-[12px] font-medium border border-slate-200"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1867FF] text-[12px] font-bold border border-blue-200/80"
                             >
                               {area}
                               <button
@@ -943,9 +1138,9 @@ export function CreateBusinessProfileForm({
                                 onClick={() =>
                                   setServiceAreas((prev) => prev.filter((a) => a !== area))
                                 }
-                                className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                                className="text-blue-400 hover:text-blue-800 cursor-pointer"
                               >
-                                <X size={11} />
+                                <X size={12} />
                               </button>
                             </span>
                           ))}
@@ -964,9 +1159,9 @@ export function CreateBusinessProfileForm({
                               }
                             }}
                             placeholder="Search and select areas"
-                            className="flex-1 min-w-[160px] text-[13px] text-slate-800 outline-none placeholder:text-slate-400 bg-transparent"
+                            className="flex-1 min-w-[180px] text-[13.5px] font-medium text-slate-800 outline-none placeholder:text-slate-400 bg-transparent"
                           />
-                          <Search size={14} className="text-slate-400 shrink-0" />
+                          <Search size={15} className="text-slate-400 shrink-0" />
                         </div>
 
                         {showAreaDropdown && filteredAreas.length > 0 && (
@@ -975,13 +1170,13 @@ export function CreateBusinessProfileForm({
                               className="fixed inset-0 z-10"
                               onClick={() => setShowAreaDropdown(false)}
                             />
-                            <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg z-20 max-h-44 overflow-y-auto py-1">
+                            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-20 max-h-48 overflow-y-auto p-1.5">
                               {filteredAreas.map((area) => (
                                 <button
                                   key={area}
                                   type="button"
                                   onClick={() => handleAddArea(area)}
-                                  className="w-full px-3 py-2 text-left text-[12.5px] text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                  className="w-full px-3.5 py-2.5 rounded-xl text-left text-[13px] font-medium text-slate-700 hover:bg-slate-50 hover:text-[#1867FF] cursor-pointer transition-colors"
                                 >
                                   {area}
                                 </button>
@@ -991,70 +1186,79 @@ export function CreateBusinessProfileForm({
                         )}
                       </div>
 
-                      <p className="text-[12.5px] font-semibold text-slate-700">
-                        You can change and add more later.
-                      </p>
-
-                      <div className="flex justify-end gap-2.5 pt-2">
-                        <button
-                          type="button"
-                          onClick={() => setActiveStep(5)}
-                          className={prevBtnClass}
-                        >
-                          PREVIOUS
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => markCompletedAndAdvance(6, 7)}
-                          className={nextBtnClass(true)}
-                        >
-                          NEXT
-                        </button>
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
+                        <p className="text-[12px] font-medium text-slate-500">
+                          You can change and add more later.
+                        </p>
+                        <div className="flex gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveStep(5)}
+                            className={prevBtnClass}
+                          >
+                            PREVIOUS
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => markCompletedAndAdvance(6, 7)}
+                            className={nextBtnClass(true)}
+                          >
+                            NEXT
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 7 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(7, 'What contact details do you want to show to customers?')}
+            {/* STEP 7 */}
+            <div className={cardShellClass(7)}>
+              {renderStepCardHeader(7, 'What contact details do you want to show to customers?')}
+              <AnimatePresence initial={false}>
                 {activeStep === 7 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-4">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Help customers get in touch by including this info on your listing
                       </p>
 
-                      <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
-                          Phone Number
-                        </label>
-                        <input
-                          type="text"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="Phone Number"
-                          className={inputClass}
-                        />
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
+                            Phone Number
+                          </label>
+                          <input
+                            type="text"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="Phone Number"
+                            className={inputClass}
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[12.5px] font-bold text-slate-700 mb-1.5">
+                            Website
+                          </label>
+                          <input
+                            type="text"
+                            value={website}
+                            onChange={(e) => setWebsite(e.target.value)}
+                            placeholder="Website (optional)"
+                            className={inputClass}
+                          />
+                        </div>
                       </div>
 
-                      <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
-                          Website
-                        </label>
-                        <input
-                          type="text"
-                          value={website}
-                          onChange={(e) => setWebsite(e.target.value)}
-                          placeholder="Website (optional)"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div className="flex justify-end gap-2.5 pt-2">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(6)}
@@ -1078,119 +1282,143 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 8 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(8, 'Add business hours')}
+            {/* STEP 8 */}
+            <div className={cardShellClass(8)}>
+              {renderStepCardHeader(8, 'Add business hours')}
+              <AnimatePresence initial={false}>
                 {activeStep === 8 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-4">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Let customers know when you are open for business{' '}
                         <button
                           type="button"
-                          onClick={() => onShowToast?.('Business Hours help customers plan visits accurately.')}
-                          className="text-[#0B74FF] hover:underline font-semibold cursor-pointer"
+                          onClick={() =>
+                            onShowToast?.('Business Hours help customers plan visits accurately.')
+                          }
+                          className="text-[#1867FF] hover:underline font-bold cursor-pointer"
                         >
                           Learn more
                         </button>
                       </p>
 
-                      <div className="flex flex-col gap-3.5 max-w-[740px]">
+                      <div className="flex flex-col gap-2.5">
                         {DAYS_OF_WEEK.map((day) => {
                           const row = businessHours[day];
                           return (
                             <div
                               key={day}
-                              className="grid grid-cols-1 sm:grid-cols-[120px_70px_1fr_1fr] items-center gap-3"
+                              className={`grid grid-cols-1 sm:grid-cols-[140px_90px_1fr_1fr] items-center gap-3 px-4 py-3 rounded-2xl border transition-colors ${
+                                row.enabled
+                                  ? 'bg-white border-blue-200/80 shadow-2xs'
+                                  : 'bg-slate-50/70 border-slate-200/70'
+                              }`}
                             >
-                              <span className="text-[13px] font-medium text-slate-700">
-                                {day}
-                              </span>
+                              <span className="text-[13.5px] font-bold text-slate-800">{day}</span>
 
-                              {/* Toggle switch */}
-                              <button
-                                type="button"
-                                role="switch"
-                                aria-checked={row.enabled}
-                                aria-label={`Toggle ${day}`}
-                                onClick={() =>
-                                  setBusinessHours((prev) => ({
-                                    ...prev,
-                                    [day]: {
-                                      enabled: !prev[day].enabled,
-                                      openTime: !prev[day].enabled ? prev[day].openTime || '09:00' : '',
-                                      closeTime: !prev[day].enabled ? prev[day].closeTime || '17:00' : '',
-                                    },
-                                  }))
-                                }
-                                className={`w-9 h-5 rounded-full transition-colors p-0.5 cursor-pointer flex items-center ${
-                                  row.enabled ? 'bg-[#0B74FF]' : 'bg-slate-300'
-                                }`}
-                              >
-                                <span
-                                  className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
-                                    row.enabled ? 'translate-x-4' : 'translate-x-0'
-                                  }`}
-                                />
-                              </button>
-
-                              {/* Open Time */}
-                              <div className="relative pt-1">
-                                <span className="absolute left-2.5 -top-0.5 px-1 bg-white text-[10.5px] text-slate-500 z-10">
-                                  Open Time
-                                </span>
-                                <input
-                                  type="time"
-                                  disabled={!row.enabled}
-                                  value={row.openTime}
-                                  onChange={(e) =>
+                              <div className="flex items-center gap-2.5">
+                                <button
+                                  type="button"
+                                  role="switch"
+                                  aria-checked={row.enabled}
+                                  aria-label={`Toggle ${day}`}
+                                  onClick={() =>
                                     setBusinessHours((prev) => ({
                                       ...prev,
-                                      [day]: { ...prev[day], openTime: e.target.value },
+                                      [day]: {
+                                        enabled: !prev[day].enabled,
+                                        openTime: !prev[day].enabled
+                                          ? prev[day].openTime || '09:00'
+                                          : '',
+                                        closeTime: !prev[day].enabled
+                                          ? prev[day].closeTime || '17:00'
+                                          : '',
+                                      },
                                     }))
                                   }
-                                  className={`w-full h-[38px] px-3 rounded-[4px] border text-[13px] outline-none transition-all ${
-                                    row.enabled
-                                      ? 'border-slate-400 text-slate-800 bg-white focus:border-[#0B74FF]'
-                                      : 'border-slate-200 text-slate-300 bg-white cursor-not-allowed'
+                                  className={`w-10 h-5 rounded-full p-0.5 transition-colors flex items-center cursor-pointer ${
+                                    row.enabled ? 'bg-[#1867FF]' : 'bg-slate-300'
                                   }`}
-                                />
+                                >
+                                  <span
+                                    className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+                                      row.enabled ? 'translate-x-5' : 'translate-x-0'
+                                    }`}
+                                  />
+                                </button>
+                                <span
+                                  className={`text-[11px] font-extrabold uppercase tracking-wide ${
+                                    row.enabled ? 'text-emerald-600' : 'text-slate-400'
+                                  }`}
+                                >
+                                  {row.enabled ? 'Open' : 'Closed'}
+                                </span>
                               </div>
 
-                              {/* Close Time */}
-                              <div className="relative pt-1">
-                                <span className="absolute left-2.5 -top-0.5 px-1 bg-white text-[10.5px] text-slate-500 z-10">
+                              <div className="relative">
+                                <label className="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                  Open Time
+                                </label>
+                                <div className="relative">
+                                  <input
+                                    type="time"
+                                    disabled={!row.enabled}
+                                    value={row.openTime}
+                                    onChange={(e) =>
+                                      setBusinessHours((prev) => ({
+                                        ...prev,
+                                        [day]: { ...prev[day], openTime: e.target.value },
+                                      }))
+                                    }
+                                    className={`w-full h-[38px] px-3 rounded-xl border text-[13px] font-semibold outline-none transition-all ${
+                                      row.enabled
+                                        ? 'border-slate-200 text-slate-800 bg-white focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15'
+                                        : 'border-slate-200/70 text-slate-300 bg-slate-100/60 cursor-not-allowed'
+                                    }`}
+                                  />
+                                </div>
+                              </div>
+
+                              <div className="relative">
+                                <label className="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                                   Close Time
-                                </span>
-                                <input
-                                  type="time"
-                                  disabled={!row.enabled}
-                                  value={row.closeTime}
-                                  onChange={(e) =>
-                                    setBusinessHours((prev) => ({
-                                      ...prev,
-                                      [day]: { ...prev[day], closeTime: e.target.value },
-                                    }))
-                                  }
-                                  className={`w-full h-[38px] px-3 rounded-[4px] border text-[13px] outline-none transition-all ${
-                                    row.enabled
-                                      ? 'border-slate-400 text-slate-800 bg-white focus:border-[#0B74FF]'
-                                      : 'border-slate-200 text-slate-300 bg-white cursor-not-allowed'
-                                  }`}
-                                />
+                                </label>
+                                <div className="relative">
+                                  <input
+                                    type="time"
+                                    disabled={!row.enabled}
+                                    value={row.closeTime}
+                                    onChange={(e) =>
+                                      setBusinessHours((prev) => ({
+                                        ...prev,
+                                        [day]: { ...prev[day], closeTime: e.target.value },
+                                      }))
+                                    }
+                                    className={`w-full h-[38px] px-3 rounded-xl border text-[13px] font-semibold outline-none transition-all ${
+                                      row.enabled
+                                        ? 'border-slate-200 text-slate-800 bg-white focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15'
+                                        : 'border-slate-200/70 text-slate-300 bg-slate-100/60 cursor-not-allowed'
+                                    }`}
+                                  />
+                                </div>
                               </div>
                             </div>
                           );
                         })}
                       </div>
 
-                      <div className="flex justify-end gap-2.5 pt-2">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(7)}
@@ -1214,47 +1442,57 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 9 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(9, 'Add business description')}
+            {/* STEP 9 */}
+            <div className={cardShellClass(9)}>
+              {renderStepCardHeader(9, 'Add business description')}
+              <AnimatePresence initial={false}>
                 {activeStep === 9 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-3">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Let customers learn more about your business by adding a description to your Business Profile on Search, Maps, and other Google services.{' '}
                         <button
                           type="button"
-                          onClick={() => onShowToast?.('Google Business Profile description guidelines.')}
-                          className="text-[#0B74FF] hover:underline font-semibold cursor-pointer"
+                          onClick={() =>
+                            onShowToast?.('Google Business Profile description guidelines.')
+                          }
+                          className="text-[#1867FF] hover:underline font-bold cursor-pointer"
                         >
                           Learn more
                         </button>
                       </p>
 
                       <div>
-                        <label className="block text-[12.5px] font-semibold text-slate-700 mb-1.5">
-                          Description
-                        </label>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <label className="text-[12.5px] font-bold text-slate-700">
+                            Description
+                          </label>
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">
+                            {description.length}/750
+                          </span>
+                        </div>
                         <textarea
-                          rows={2}
+                          rows={4}
                           maxLength={750}
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder="Enter Description"
-                          className="w-full px-3 py-2.5 rounded-[4px] border border-slate-300 bg-white text-[13px] text-slate-800 outline-none focus:border-[#0B74FF] focus:ring-2 focus:ring-[#0B74FF]/15 placeholder:text-slate-400 resize-y"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-[13.5px] font-medium text-slate-800 shadow-2xs outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 placeholder:text-slate-400 resize-y"
                         />
-                        <div className="text-right text-[12px] text-slate-600 mt-1 font-medium">
-                          {description.length}/750
-                        </div>
                       </div>
 
-                      <div className="flex justify-end gap-2.5 pt-1">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(8)}
@@ -1271,24 +1509,32 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
 
-              <div className="ml-[34px] h-4 border-l border-slate-300" />
-
-              {/* STEP 10 */}
-              <div className="bg-white border border-slate-200/80 shadow-2xs rounded-md">
-                {renderStepHeader(10, 'Add photos of your business')}
+            {/* STEP 10 */}
+            <div className={cardShellClass(10)}>
+              {renderStepCardHeader(10, 'Add photos of your business')}
+              <AnimatePresence initial={false}>
                 {activeStep === 10 && (
-                  <div className="px-6 pb-6 pt-1">
-                    <div className="pl-4 ml-2.5 border-l border-slate-200 flex flex-col gap-4">
-                      <p className="text-[13px] font-bold text-[#262B36]">
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="border-t border-slate-100 overflow-hidden"
+                  >
+                    <div className="p-6 bg-[#FCFDFE] flex flex-col gap-4 rounded-b-3xl">
+                      <p className="text-[13px] font-semibold text-slate-600">
                         Show off your products or services and let customers peek inside your business.{' '}
                         <button
                           type="button"
-                          onClick={() => onShowToast?.('Add storefront, interior, and product photos.')}
-                          className="text-[#0B74FF] hover:underline font-semibold cursor-pointer"
+                          onClick={() =>
+                            onShowToast?.('Add storefront, interior, and product photos.')
+                          }
+                          className="text-[#1867FF] hover:underline font-bold cursor-pointer"
                         >
                           Learn more
                         </button>
@@ -1310,13 +1556,15 @@ export function CreateBusinessProfileForm({
                           e.preventDefault();
                           handleFilesSelected(e.dataTransfer.files);
                         }}
-                        className="border border-slate-300 hover:border-[#0B74FF] bg-[#FAFAFA] hover:bg-blue-50/30 rounded-[4px] py-8 px-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
+                        className="border-2 border-dashed border-blue-200 hover:border-[#1867FF] bg-blue-50/35 hover:bg-blue-50/70 rounded-2xl py-9 px-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all group"
                       >
-                        <Inbox size={32} className="text-[#0B74FF] mb-2" strokeWidth={1.6} />
-                        <p className="text-[13px] font-bold text-slate-800">
+                        <div className="w-12 h-12 rounded-2xl bg-white text-[#1867FF] shadow-sm border border-blue-100 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                          <Upload size={22} />
+                        </div>
+                        <p className="text-[13.5px] font-extrabold text-slate-900">
                           Click or drag file to this area to upload
                         </p>
-                        <p className="text-[12.5px] font-medium text-slate-600 mt-0.5">
+                        <p className="text-[12px] font-semibold text-slate-500 mt-1">
                           Support for a single or bulk upload
                         </p>
                       </div>
@@ -1326,7 +1574,7 @@ export function CreateBusinessProfileForm({
                           {photos.map((photo) => (
                             <div
                               key={photo.id}
-                              className="relative group rounded-md overflow-hidden border border-slate-200 aspect-square bg-slate-100"
+                              className="relative group rounded-2xl overflow-hidden border border-slate-200 aspect-square bg-slate-100 shadow-xs"
                             >
                               <img
                                 src={photo.url}
@@ -1338,17 +1586,17 @@ export function CreateBusinessProfileForm({
                                 onClick={() =>
                                   setPhotos((prev) => prev.filter((p) => p.id !== photo.id))
                                 }
-                                className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                                className="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                                 title="Remove"
                               >
-                                <Trash2 size={12} />
+                                <Trash2 size={13} />
                               </button>
                             </div>
                           ))}
                         </div>
                       )}
 
-                      <div className="flex justify-end gap-2.5 pt-2">
+                      <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
                         <button
                           type="button"
                           onClick={() => setActiveStep(9)}
@@ -1372,37 +1620,56 @@ export function CreateBusinessProfileForm({
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+            </div>
+          </div>
 
-              {/* Bottom Footer: All steps completed - you're finished + SUBMIT / RESET */}
-              <div className="bg-white border-x border-b border-slate-200/80 rounded-b-lg px-6 py-5 shadow-2xs mt-0">
-                <p className="text-[13px] font-bold text-[#262B36] mb-3.5">
+          {/* Bottom Completion & Submit Card */}
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                  canSubmit
+                    ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
+                    : 'bg-slate-100 text-slate-400 border-slate-200'
+                }`}
+              >
+                <Clock size={17} />
+              </div>
+              <div>
+                <p className="text-[14px] font-bold text-slate-900">
                   All steps completed - you&apos;re finished
                 </p>
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    disabled={!canSubmit}
-                    onClick={handleSubmit}
-                    className={`px-5 py-1.5 rounded-[3px] text-[12px] font-bold uppercase tracking-wide transition-colors ${
-                      canSubmit
-                        ? 'bg-[#0B74FF] text-white hover:bg-[#085FD4] cursor-pointer shadow-xs'
-                        : 'bg-[#E5E7EB] text-[#9CA3AF] cursor-not-allowed'
-                    }`}
-                  >
-                    SUBMIT
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="px-5 py-1.5 rounded-[3px] border border-slate-300 bg-white text-[12px] font-bold uppercase tracking-wide text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
-                  >
-                    RESET
-                  </button>
-                </div>
+                <p className="text-[12px] font-medium text-slate-500">
+                  {canSubmit
+                    ? 'Ready to create this business profile and add it to GeoBiz Status.'
+                    : 'Fill in Store Code, Business Name, and Category in Step 1 to enable submission.'}
+                </p>
               </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleReset}
+                className="px-5 py-2 rounded-xl border border-slate-200 bg-white text-[12.5px] font-extrabold uppercase tracking-wide text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                RESET
+              </button>
+              <button
+                type="button"
+                disabled={!canSubmit}
+                onClick={handleSubmit}
+                className={`px-6 py-2 rounded-xl text-[12.5px] font-extrabold uppercase tracking-wide transition-all ${
+                  canSubmit
+                    ? 'bg-[#1867FF] text-white hover:bg-[#0E57E8] active:scale-95 cursor-pointer shadow-sm'
+                    : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                }`}
+              >
+                SUBMIT
+              </button>
             </div>
           </div>
         </div>

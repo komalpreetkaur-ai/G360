@@ -2898,103 +2898,85 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {reviewsSubTab === 'DASHBOARD_REVIEW' && (
               <div className="flex flex-col gap-6 animate-fade-in">
                 
-                {/* 1. Review & Rating Dashboard Card */}
-                <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center">
-                        <BarChart2 size={16} />
+                {/* 1. Review & Rating KPI Cards Strip (matching Socionix StatsStrip design) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
+                  {/* Average Rating */}
+                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                        Average Rating
+                      </span>
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-amber-500 border border-amber-100 shrink-0 group-hover:scale-105 transition-transform">
+                        <Star size={17} strokeWidth={2.2} />
                       </div>
-                      <div>
-                        <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">
-                          Review &amp; Rating Dashboard
-                        </h2>
-                        <p className="text-[11.5px] font-medium text-slate-500">
-                          Rating score and response performance across {reviewsDateRange}
-                        </p>
-                      </div>
+                    </div>
+                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                        4.5
+                      </span>
+                      <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                        Out of 5 Star
+                      </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* Average Rating */}
-                    <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11.5px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
-                          Average Rating
-                        </span>
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-amber-500 border border-amber-100 shrink-0 group-hover:scale-105 transition-transform">
-                          <Star size={17} strokeWidth={2.2} />
-                        </div>
-                      </div>
-                      <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                        <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
-                          4.5
-                        </span>
-                        <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                          Out of 5 Star
-                        </span>
+                  {/* Total Reviews */}
+                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                        Total Reviews
+                      </span>
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 shrink-0 group-hover:scale-105 transition-transform">
+                        <MessageSquare size={17} strokeWidth={2.2} />
                       </div>
                     </div>
+                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                        9,067
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                        All reviews
+                      </span>
+                    </div>
+                  </div>
 
-                    {/* Total Reviews */}
-                    <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11.5px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
-                          Total Reviews
-                        </span>
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 shrink-0 group-hover:scale-105 transition-transform">
-                          <MessageSquare size={17} strokeWidth={2.2} />
-                        </div>
-                      </div>
-                      <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                        <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
-                          9,067
-                        </span>
-                        <span className="text-[11px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                          All reviews
-                        </span>
+                  {/* Responded */}
+                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between group">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                        Responded
+                      </span>
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0 group-hover:scale-105 transition-transform">
+                        <CheckCircle2 size={17} strokeWidth={2.2} />
                       </div>
                     </div>
+                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                        2,425
+                      </span>
+                      <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                        26.7% replied
+                      </span>
+                    </div>
+                  </div>
 
-                    {/* Responded */}
-                    <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between group">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11.5px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
-                          Responded
-                        </span>
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0 group-hover:scale-105 transition-transform">
-                          <CheckCircle2 size={17} strokeWidth={2.2} />
-                        </div>
-                      </div>
-                      <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                        <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
-                          2,425
-                        </span>
-                        <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                          26.7% replied
-                        </span>
+                  {/* Unresponded */}
+                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between group">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                        Unresponded
+                      </span>
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-rose-50 text-rose-500 border border-rose-100 shrink-0 group-hover:scale-105 transition-transform">
+                        <Clock size={17} strokeWidth={2.2} />
                       </div>
                     </div>
-
-                    {/* Unresponded */}
-                    <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between group">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11.5px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
-                          Unresponded
-                        </span>
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-rose-50 text-rose-500 border border-rose-100 shrink-0 group-hover:scale-105 transition-transform">
-                          <Clock size={17} strokeWidth={2.2} />
-                        </div>
-                      </div>
-                      <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                        <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
-                          6,642
-                        </span>
-                        <span className="text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-100 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                          Pending reply
-                        </span>
-                      </div>
+                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
+                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                        6,642
+                      </span>
+                      <span className="text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                        Pending reply
+                      </span>
                     </div>
                   </div>
                 </div>

@@ -1332,64 +1332,51 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           </div>
         </div>
 
-        {/* 3. KPI STRIP (Canonical Socionix Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* 3. KPI STRIP (Canonical Socionix Cards matching Calendar & Approvals) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 select-none">
           {[
             {
               label: 'Avg. Competitor Posts',
               value: summaryStats.avgPosts,
-              pill: periodCfg.label,
-              pillClass: 'text-[#1867FF] bg-blue-50 border border-blue-100',
               icon: FileText,
-              iconClass: 'text-[#1867FF] bg-blue-50 border-blue-100'
+              iconClass: 'bg-primary-container text-primary'
             },
             {
               label: 'Avg. Competitor Reach',
               value: formatCompact(summaryStats.avgReach),
-              pill: 'Per competitor',
-              pillClass: 'text-indigo-700 bg-indigo-50 border border-indigo-100',
               icon: Eye,
-              iconClass: 'text-indigo-600 bg-indigo-50 border-indigo-100'
+              iconClass: 'bg-blue-50 text-blue-600'
             },
             {
               label: 'Avg. Competitor ER',
               value: `${summaryStats.avgEr}%`,
-              pill: 'Engagement rate',
-              pillClass: 'text-emerald-700 bg-emerald-50 border border-emerald-100',
               icon: TrendingUp,
-              iconClass: 'text-emerald-600 bg-emerald-50 border-emerald-100'
+              iconClass: 'bg-emerald-50 text-emerald-600'
             },
             {
               label: 'Your Share of Reach',
               value: ownBrandRow
                 ? `${Math.round((ownBrandRow.periodReach / Math.max(1, summaryStats.totalReach + ownBrandRow.periodReach)) * 100)}%`
                 : '0%',
-              pill: 'Share of voice',
-              pillClass: 'text-amber-700 bg-amber-50 border border-amber-100',
               icon: Users,
-              iconClass: 'text-amber-600 bg-amber-50 border-amber-100'
+              iconClass: 'bg-purple-50 text-purple-600'
             }
           ].map((kpi, idx) => {
             const IconComp = kpi.icon;
             return (
               <div
                 key={idx}
-                className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group"
+                className="group relative flex items-center gap-3.5 rounded-[20px] bg-white border border-[#E2E8F0] p-4 sm:px-5 shadow-xs transition-all hover:shadow-md hover:border-primary/50 duration-200"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                <div className={`flex items-center justify-center w-10 h-10 rounded-full shrink-0 ${kpi.iconClass}`}>
+                  <IconComp size={17} strokeWidth={2.3} />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-[11px] font-semibold text-text-tertiary uppercase tracking-wide leading-tight whitespace-nowrap">
                     {kpi.label}
                   </span>
-                  <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${kpi.iconClass}`}>
-                    <IconComp size={17} strokeWidth={2.2} />
-                  </div>
-                </div>
-                <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                  <span className="text-[28px] font-bold text-[#0F172A] tracking-tight leading-none tabular-nums">
+                  <span className="text-[26px] font-bold text-text-primary mt-1 leading-none tracking-tight tabular-nums">
                     {kpi.value}
-                  </span>
-                  <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${kpi.pillClass}`}>
-                    {kpi.pill}
                   </span>
                 </div>
               </div>

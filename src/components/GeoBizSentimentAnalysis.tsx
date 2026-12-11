@@ -2,13 +2,11 @@ import React, { useState, useMemo } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Cloud,
   Frown,
   Meh,
-  MessageSquareQuote,
   Smile,
   Sparkles,
-  Star,
-  Tag,
   TrendingUp,
 } from 'lucide-react';
 
@@ -39,17 +37,15 @@ interface AspectMetric {
   positiveTrend: boolean;
 }
 
-interface SentimentMention {
+interface WordCloudToken {
   id: string;
-  author: string;
-  location: string;
-  stars: number;
-  sentiment: 'Positive' | 'Neutral' | 'Negative';
+  word: string;
+  count: number;
+  tone: 'Positive' | 'Neutral' | 'Negative';
   aspectId: string;
   aspectLabel: string;
-  date: string;
-  excerpt: string;
-  keywords: string[];
+  sizeClass: string;
+  rotate?: string;
 }
 
 const ASPECT_METRICS: AspectMetric[] = [
@@ -105,96 +101,26 @@ const ASPECT_METRICS: AspectMetric[] = [
   },
 ];
 
-const SENTIMENT_MENTIONS: SentimentMention[] = [
-  {
-    id: 'sm-1',
-    author: 'Joy Salam',
-    location: 'Triumph Imphal',
-    stars: 5,
-    sentiment: 'Positive',
-    aspectId: 'staff',
-    aspectLabel: 'Staff Behavior & Hospitality',
-    date: '01 Jul 2026',
-    excerpt:
-      'Well trained and friendly staffs. Every feature and service schedule was explained patiently before delivery.',
-    keywords: ['friendly staff', 'well trained'],
-  },
-  {
-    id: 'sm-2',
-    author: 'Raphael Heigrujam',
-    location: 'Triumph Imphal',
-    stars: 5,
-    sentiment: 'Positive',
-    aspectId: 'pricing',
-    aspectLabel: 'Finance & Billing Clarity',
-    date: '05 Jun 2026',
-    excerpt:
-      'Well maintained, clean showroom and transparent explanation of all finance options and on-road pricing.',
-    keywords: ['transparent pricing', 'clean showroom'],
-  },
-  {
-    id: 'sm-3',
-    author: 'Nanao Singh',
-    location: 'JSB Bajaj, Gurugram',
-    stars: 5,
-    sentiment: 'Positive',
-    aspectId: 'service',
-    aspectLabel: 'Service Quality & Workshop',
-    date: '04 Jun 2026',
-    excerpt:
-      'Amazing workshop service and great technical team. Routine inspection was completed ahead of schedule.',
-    keywords: ['great service', 'skilled mechanics'],
-  },
-  {
-    id: 'sm-4',
-    author: 'Ramesh Verma',
-    location: 'Malpani Bajaj, Sangamner',
-    stars: 3,
-    sentiment: 'Neutral',
-    aspectId: 'wait',
-    aspectLabel: 'Waiting Time & Turnaround',
-    date: '29 May 2026',
-    excerpt:
-      'Service quality is good overall, though weekend billing took around 35 minutes longer than promised.',
-    keywords: ['waiting time', 'weekend rush'],
-  },
-  {
-    id: 'sm-5',
-    author: 'Pooja Devi',
-    location: 'Sai Service Bajaj, Pune',
-    stars: 4,
-    sentiment: 'Positive',
-    aspectId: 'delivery',
-    aspectLabel: 'Vehicle Delivery & Handover',
-    date: '26 May 2026',
-    excerpt:
-      'Smooth documentation and hassle-free vehicle handover experience with zero last-minute surprises.',
-    keywords: ['smooth delivery', 'hassle-free'],
-  },
-  {
-    id: 'sm-6',
-    author: 'Arjun Kulkarni',
-    location: 'Siddhi Bajaj, Satana',
-    stars: 2,
-    sentiment: 'Negative',
-    aspectId: 'wait',
-    aspectLabel: 'Waiting Time & Turnaround',
-    date: '21 May 2026',
-    excerpt:
-      'Requested an update call on spare parts arrival twice and had to wait two days for confirmation.',
-    keywords: ['spare parts', 'callback delay'],
-  },
-];
-
-const KEYWORD_CLUSTERS = [
-  { label: 'Friendly Staff', count: 1482, tone: 'Positive' as const },
-  { label: 'Smooth Delivery', count: 1120, tone: 'Positive' as const },
-  { label: 'Clean Workshop', count: 945, tone: 'Positive' as const },
-  { label: 'Finance Support', count: 718, tone: 'Positive' as const },
-  { label: 'Weekend Rush', count: 412, tone: 'Neutral' as const },
-  { label: 'Documentation Time', count: 336, tone: 'Neutral' as const },
-  { label: 'Waiting Time', count: 298, tone: 'Negative' as const },
-  { label: 'Callback Delay', count: 184, tone: 'Negative' as const },
+const WORD_CLOUD_TOKENS: WordCloudToken[] = [
+  { id: 'wc-1', word: 'Friendly Staff', count: 1482, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[28px] font-black', rotate: '-rotate-1' },
+  { id: 'wc-2', word: 'Helpful Team', count: 980, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[19px] font-extrabold' },
+  { id: 'wc-3', word: 'Smooth Delivery', count: 1120, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[25px] font-black', rotate: 'rotate-1' },
+  { id: 'wc-4', word: 'Clean Workshop', count: 945, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[23px] font-black' },
+  { id: 'wc-5', word: 'Waiting Time', count: 598, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[21px] font-extrabold', rotate: '-rotate-1' },
+  { id: 'wc-6', word: 'Finance Support', count: 718, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[18px] font-extrabold' },
+  { id: 'wc-7', word: 'Fast Service', count: 860, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[22px] font-black', rotate: 'rotate-1' },
+  { id: 'wc-8', word: 'Weekend Rush', count: 412, tone: 'Neutral', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[16px] font-bold' },
+  { id: 'wc-9', word: 'Great Experience', count: 1240, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[26px] font-black' },
+  { id: 'wc-10', word: 'Transparent Pricing', count: 640, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[17px] font-bold', rotate: '-rotate-1' },
+  { id: 'wc-11', word: 'Callback Delay', count: 314, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[16px] font-extrabold' },
+  { id: 'wc-12', word: 'Test Ride', count: 525, tone: 'Neutral', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[17px] font-bold', rotate: 'rotate-1' },
+  { id: 'wc-13', word: 'Skilled Mechanics', count: 790, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[20px] font-extrabold' },
+  { id: 'wc-14', word: 'Documentation Time', count: 336, tone: 'Neutral', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14px] font-bold' },
+  { id: 'wc-15', word: 'On-Time Handover', count: 675, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[18px] font-bold' },
+  { id: 'wc-16', word: 'Spare Parts Delay', count: 245, tone: 'Negative', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[15px] font-bold', rotate: '-rotate-1' },
+  { id: 'wc-17', word: 'Polite Advisor', count: 540, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[16px] font-extrabold' },
+  { id: 'wc-18', word: 'Billing Queue', count: 290, tone: 'Neutral', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14px] font-semibold' },
+  { id: 'wc-19', word: 'Showroom Ambience', count: 615, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[17px] font-bold', rotate: 'rotate-1' },
 ];
 
 const TREND_POINTS = [
@@ -210,11 +136,11 @@ const TREND_POINTS = [
 
 export function GeoBizSentimentAnalysis({
   stores,
-  searchQuery = '',
 }: GeoBizSentimentAnalysisProps) {
   const [sentimentFilter, setSentimentFilter] = useState<'ALL' | 'Positive' | 'Neutral' | 'Negative'>('ALL');
   const [selectedAspect, setSelectedAspect] = useState<string>('ALL');
   const [hoveredTrendIdx, setHoveredTrendIdx] = useState<number>(TREND_POINTS.length - 1);
+  const [activeWordId, setActiveWordId] = useState<string>('wc-1');
 
   const summary = useMemo(() => {
     const storeFactor = Math.max(1, stores.length);
@@ -245,21 +171,16 @@ export function GeoBizSentimentAnalysis({
     };
   }, [stores]);
 
-  const filteredMentions = useMemo(() => {
-    return SENTIMENT_MENTIONS.filter((m) => {
-      if (sentimentFilter !== 'ALL' && m.sentiment !== sentimentFilter) return false;
-      if (selectedAspect !== 'ALL' && m.aspectId !== selectedAspect) return false;
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        return (
-          m.location.toLowerCase().includes(q) ||
-          m.excerpt.toLowerCase().includes(q) ||
-          m.aspectLabel.toLowerCase().includes(q)
-        );
-      }
+  const filteredWordCloud = useMemo(() => {
+    return WORD_CLOUD_TOKENS.filter((token) => {
+      if (sentimentFilter !== 'ALL' && token.tone !== sentimentFilter) return false;
+      if (selectedAspect !== 'ALL' && token.aspectId !== selectedAspect) return false;
       return true;
     });
-  }, [sentimentFilter, selectedAspect, searchQuery]);
+  }, [sentimentFilter, selectedAspect]);
+
+  const activeWord =
+    filteredWordCloud.find((w) => w.id === activeWordId) ?? filteredWordCloud[0] ?? null;
 
   const toPolylinePoints = (values: number[]) =>
     values
@@ -525,8 +446,8 @@ export function GeoBizSentimentAnalysis({
         </div>
       </div>
 
-      {/* 3. Aspect Breakdown + Keyword Highlights & Customer Quotes */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* 3. Aspect Breakdown + Word Cloud */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Aspect Sentiment Breakdown */}
         <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
           <div className="flex items-center justify-between">
@@ -535,7 +456,7 @@ export function GeoBizSentimentAnalysis({
                 Topic &amp; Aspect Sentiment Breakdown
               </h3>
               <p className="text-[11.5px] font-medium text-slate-500">
-                Click any category to filter matching customer review excerpts
+                Click any category to filter matching phrases in the word cloud
               </p>
             </div>
             {selectedAspect !== 'ALL' && (
@@ -617,146 +538,114 @@ export function GeoBizSentimentAnalysis({
           </div>
         </div>
 
-        {/* Right: Trending Keywords + Customer Voices */}
-        <div className="lg:col-span-6 flex flex-col gap-6">
-          {/* Trending Keywords Card */}
-          <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-3.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Tag size={15} className="text-[#1867FF]" />
-                <h3 className="text-[14px] font-black text-slate-800 tracking-tight">
-                  Trending Review Keywords
-                </h3>
+        {/* Right: Review Sentiment Word Cloud */}
+        <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center">
+                <Cloud size={16} />
               </div>
-              <span className="text-[11px] font-bold text-slate-400">Frequency</span>
+              <div>
+                <h3 className="text-[14px] font-black text-slate-800 tracking-tight">
+                  Review Word Cloud
+                </h3>
+                <p className="text-[11.5px] font-medium text-slate-500">
+                  Sized by frequency &amp; colored by review sentiment
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {KEYWORD_CLUSTERS.map((kw) => {
-                const badgeStyle =
-                  kw.tone === 'Positive'
-                    ? 'bg-emerald-50/80 border-emerald-200 text-emerald-700 hover:bg-emerald-100/70'
-                    : kw.tone === 'Neutral'
-                      ? 'bg-amber-50/80 border-amber-200 text-amber-700 hover:bg-amber-100/70'
-                      : 'bg-rose-50/80 border-rose-200 text-rose-700 hover:bg-rose-100/70';
-                return (
-                  <button
-                    key={kw.label}
-                    type="button"
-                    onClick={() => setSentimentFilter(kw.tone)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[12px] font-extrabold transition-colors cursor-pointer ${badgeStyle}`}
-                  >
-                    <span>{kw.label}</span>
-                    <span className="opacity-70 text-[11px] tabular-nums">({kw.count})</span>
-                  </button>
-                );
-              })}
+            <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl">
+              {(['ALL', 'Positive', 'Neutral', 'Negative'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setSentimentFilter(tab)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
+                    sentimentFilter === tab
+                      ? 'bg-white text-[#1867FF] shadow-2xs'
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {tab === 'ALL' ? 'All' : tab}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Filtered Review Excerpts */}
-          <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <MessageSquareQuote size={16} className="text-[#1867FF]" />
-                <h3 className="text-[14px] font-black text-slate-800 tracking-tight">
-                  Customer Review Highlights ({filteredMentions.length})
-                </h3>
-              </div>
+          {/* Interactive Word Cloud Canvas */}
+          <div className="flex-1 min-h-[330px] rounded-2xl border border-slate-200/75 bg-gradient-to-br from-slate-50/90 via-white to-blue-50/35 p-6 flex flex-wrap items-center justify-center content-center gap-x-5 gap-y-4 select-none">
+            {filteredWordCloud.length > 0 ? (
+              filteredWordCloud.map((item) => {
+                const isSelected = activeWord?.id === item.id;
+                const toneColor =
+                  item.tone === 'Positive'
+                    ? 'text-emerald-600 hover:text-emerald-700'
+                    : item.tone === 'Neutral'
+                      ? 'text-amber-500 hover:text-amber-600'
+                      : 'text-rose-500 hover:text-rose-600';
+                const activeBg =
+                  item.tone === 'Positive'
+                    ? 'bg-emerald-50 ring-2 ring-emerald-300/70'
+                    : item.tone === 'Neutral'
+                      ? 'bg-amber-50 ring-2 ring-amber-300/70'
+                      : 'bg-rose-50 ring-2 ring-rose-300/70';
 
-              <div className="flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl">
-                {(['ALL', 'Positive', 'Neutral', 'Negative'] as const).map((tab) => (
+                return (
                   <button
-                    key={tab}
+                    key={item.id}
                     type="button"
-                    onClick={() => setSentimentFilter(tab)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
-                      sentimentFilter === tab
-                        ? 'bg-white text-[#1867FF] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                    onMouseEnter={() => setActiveWordId(item.id)}
+                    onClick={() => setActiveWordId(item.id)}
+                    className={`px-2.5 py-1 rounded-xl transition-all duration-200 cursor-pointer leading-tight ${
+                      item.sizeClass
+                    } ${item.rotate ?? ''} ${toneColor} ${
+                      isSelected ? `${activeBg} scale-105 shadow-xs` : 'hover:scale-105'
                     }`}
+                    title={`${item.word}: ${item.count.toLocaleString()} mentions (${item.tone})`}
                   >
-                    {tab === 'ALL' ? 'All' : tab}
+                    {item.word}
                   </button>
-                ))}
-              </div>
-            </div>
+                );
+              })
+            ) : (
+              <span className="text-[12.5px] font-semibold text-slate-400">
+                No keywords match the active filters.
+              </span>
+            )}
+          </div>
 
-            {filteredMentions.length > 0 ? (
-              <div className="flex flex-col gap-3 max-h-[340px] overflow-y-auto custom-scrollbar pr-1">
-                {filteredMentions.map((item) => {
-                  const tonePill =
-                    item.sentiment === 'Positive'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : item.sentiment === 'Neutral'
-                        ? 'bg-amber-50 text-amber-700 border-amber-200'
-                        : 'bg-rose-50 text-rose-700 border-rose-200';
-                  return (
-                    <div
-                      key={item.id}
-                      className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex flex-col gap-2"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[13px] font-extrabold text-slate-900">
-                              {item.author}
-                            </span>
-                            <span className="text-[11px] font-bold text-slate-400">
-                              • {item.location}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1 mt-0.5">
-                            {[1, 2, 3, 4, 5].map((s) => (
-                              <Star
-                                key={s}
-                                size={11}
-                                className={
-                                  s <= item.stars
-                                    ? 'text-amber-400 fill-amber-400'
-                                    : 'text-slate-200 fill-slate-200'
-                                }
-                              />
-                            ))}
-                            <span className="text-[10.5px] font-semibold text-slate-400 ml-1.5">
-                              {item.date}
-                            </span>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full border text-[10.5px] font-black shrink-0 ${tonePill}`}
-                        >
-                          {item.sentiment}
-                        </span>
-                      </div>
-
-                      <p className="text-[12.5px] font-medium text-slate-700 leading-relaxed">
-                        &ldquo;{item.excerpt}&rdquo;
-                      </p>
-
-                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#1867FF] text-[10.5px] font-bold">
-                          {item.aspectLabel}
-                        </span>
-                        {item.keywords.map((kw) => (
-                          <span
-                            key={kw}
-                            className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-500 text-[10.5px] font-semibold"
-                          >
-                            #{kw.replace(/\s+/g, '')}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
+          {/* Bottom Active Phrase Readout + Legend */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 text-[11.5px]">
+            {activeWord ? (
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-extrabold text-slate-800">{activeWord.word}</span>
+                <span className="text-slate-400">•</span>
+                <span className="font-black text-[#1867FF] tabular-nums">
+                  {activeWord.count.toLocaleString()} mentions
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10.5px] font-bold">
+                  {activeWord.aspectLabel}
+                </span>
               </div>
             ) : (
-              <div className="py-8 text-center text-[12.5px] font-semibold text-slate-400">
-                No review highlights match the active filters.
-              </div>
+              <span className="text-slate-400 font-semibold">Hover any phrase for details</span>
             )}
+
+            <div className="flex items-center gap-3 text-[11px] font-extrabold text-slate-500">
+              <span className="flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                Positive
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                Neutral
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                Negative
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -122,56 +122,6 @@ const createInitialHours = (): Record<string, { enabled: boolean; openTime: stri
   Sunday: { enabled: false, openTime: '', closeTime: '' },
 });
 
-function BusinessProfilePhoneIllustration() {
-  return (
-    <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs px-5 py-8 flex flex-col items-center justify-center sticky top-4">
-      <div className="relative w-[196px] h-[356px] rounded-[28px] border-[5px] border-[#2C323F] bg-white shadow-sm flex flex-col items-center pt-4 pb-5 px-4">
-        {/* Top bar inside phone */}
-        <div className="w-full flex items-center justify-between mb-10">
-          <div className="flex flex-col gap-1">
-            <span className="w-3.5 h-[1.5px] bg-slate-500 rounded-full" />
-            <span className="w-3.5 h-[1.5px] bg-slate-500 rounded-full" />
-            <span className="w-3.5 h-[1.5px] bg-slate-500 rounded-full" />
-          </div>
-          <div className="w-10 h-4 rounded-full bg-[#0B74FF]" />
-        </div>
-
-        {/* Floating search card overlapping the phone sides */}
-        <div className="w-[244px] -mx-10 rounded-lg bg-[#E4EFFE] border border-[#D4E4FC] px-4 py-4 shadow-sm flex items-center gap-3.5 mb-8">
-          <div className="relative w-12 h-12 rounded-full bg-[#0B74FF] shrink-0 flex items-center justify-center shadow-xs">
-            <div className="w-5 h-5 rounded-full border-2 border-[#0B74FF]/20" />
-            <span className="absolute -bottom-1 right-0 w-3.5 h-[3px] bg-slate-900 rounded-full rotate-45 origin-left" />
-          </div>
-          <div className="flex-1 flex flex-col gap-2">
-            <div className="h-2.5 w-24 rounded-full bg-white" />
-            <div className="h-2.5 w-24 rounded-full bg-white" />
-            <div className="h-[1px] w-full bg-white/80 my-0.5" />
-            <div className="h-1.5 w-full rounded-full bg-white/90" />
-            <div className="h-1.5 w-full rounded-full bg-white/90" />
-          </div>
-        </div>
-
-        {/* Middle skeleton lines */}
-        <div className="w-24 h-4 rounded-full bg-[#BBD8FF] mb-6" />
-        <div className="w-32 h-1.5 rounded-full bg-[#D9E6FA] mb-2" />
-        <div className="w-32 h-1.5 rounded-full bg-[#D9E6FA] mb-2" />
-        <div className="w-16 h-1.5 rounded-full bg-[#D9E6FA]" />
-
-        {/* Carousel dots */}
-        <div className="mt-auto flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
-          <span className="w-1.5 h-1.5 rounded-full border border-slate-400 bg-white" />
-          <span className="w-1.5 h-1.5 rounded-full border border-slate-400 bg-white" />
-        </div>
-      </div>
-
-      <p className="mt-5 text-center text-[13.5px] font-bold text-[#262B36] leading-snug max-w-[200px]">
-        Start building your Business Profile
-      </p>
-    </div>
-  );
-}
-
 export function CreateBusinessProfileForm({
   onClose,
   onSubmitBusiness,
@@ -422,14 +372,9 @@ export function CreateBusinessProfileForm({
 
       {/* Main Scrollable Area */}
       <div className="flex-1 overflow-y-auto custom-scrollbar">
-        <div className="max-w-[1280px] mx-auto px-6 py-5 flex flex-col lg:flex-row gap-5 items-start">
-          {/* Left Phone Wireframe Panel */}
-          <div className="w-full lg:w-[310px] shrink-0">
-            <BusinessProfilePhoneIllustration />
-          </div>
-
-          {/* Right Top Stepper + Accordion Form */}
-          <div className="flex-1 min-w-0 w-full flex flex-col gap-4">
+        <div className="max-w-[1040px] mx-auto px-6 py-5 flex flex-col gap-4">
+          {/* Top Stepper + Accordion Form */}
+          <div className="w-full flex flex-col gap-4">
             {/* Horizontal 10-Step Progress Strip */}
             <div className="bg-white rounded-lg border border-slate-200/80 px-4 py-3.5 shadow-2xs overflow-x-auto custom-scrollbar">
               <div className="flex items-center min-w-[820px] justify-between gap-1">

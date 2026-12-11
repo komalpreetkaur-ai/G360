@@ -183,12 +183,22 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
   );
 }
 
-export default function BamRepositoryView() {
+interface BamRepositoryViewProps {
+  creatives?: BamCreative[];
+  setCreatives?: React.Dispatch<React.SetStateAction<BamCreative[]>>;
+}
+
+export default function BamRepositoryView({
+  creatives: propCreatives,
+  setCreatives: propSetCreatives
+}: BamRepositoryViewProps = {}) {
   // Folders state
   const [folders, setFolders] = useState<BamFolder[]>(BAM_INITIAL_FOLDERS);
 
   // Creatives state
-  const [creatives, setCreatives] = useState<BamCreative[]>(BAM_INITIAL_CREATIVES);
+  const [internalCreatives, setInternalCreatives] = useState<BamCreative[]>(BAM_INITIAL_CREATIVES);
+  const creatives = propCreatives ?? internalCreatives;
+  const setCreatives = propSetCreatives ?? setInternalCreatives;
 
   // UX Redesign States
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');

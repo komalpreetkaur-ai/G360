@@ -24,6 +24,7 @@ import { Post } from './types';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileHeart, Calendar as CalendarIcon, Users as UsersIcon, FileBarChart2 as ReportsIcon, ClipboardList as LogsIcon, Lightbulb, Languages, Image as ImageIcon, Menu } from 'lucide-react';
 import BamRepositoryView from './components/BamRepositoryView';
+import { BAM_INITIAL_CREATIVES, BamCreative } from './data/bamAssets';
 import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
 import { GeoBizView } from './components/GeoBizView';
@@ -44,6 +45,7 @@ const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, 
 export default function App() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [bamCreatives, setBamCreatives] = useState<BamCreative[]>(BAM_INITIAL_CREATIVES);
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning'>('recent');
@@ -412,7 +414,7 @@ export default function App() {
         )}
         {selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
-            <BamRepositoryView />
+            <BamRepositoryView creatives={bamCreatives} setCreatives={setBamCreatives} />
           ) : activeBamTab === 'creative-approval' ? (
             <CreativeApprovalView />
           ) : activeBamTab === 'translation' ? (
@@ -451,6 +453,10 @@ export default function App() {
               handlePublishPost(newPost);
               setPostToEdit(null);
             }}
+            onPublishToBam={(creative) => {
+              setBamCreatives(prev => [creative, ...prev]);
+            }}
+            bamCreatives={bamCreatives}
             userProfile={userProfile}
             postToEdit={postToEdit}
           />

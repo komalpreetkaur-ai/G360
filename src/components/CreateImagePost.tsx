@@ -468,11 +468,13 @@ interface CreateImagePostProps {
   onBack: () => void;
   onSaveDraft?: (draft: Post) => void;
   onPublish?: (post: Post) => void;
+  onPublishToBam?: (creative: BamCreative) => void;
+  bamCreatives?: BamCreative[];
   userProfile?: 'publisher' | 'editor' | 'superadmin';
   postToEdit?: Post | null;
 }
 
-export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 'publisher', postToEdit }: CreateImagePostProps) {
+export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam, bamCreatives, userProfile = 'publisher', postToEdit }: CreateImagePostProps) {
   // Accordion Stepper state — single-collapsible (expanding one collapses the others)
   const [expandedSteps, setExpandedSteps] = useState<number[]>([1]);
   const toggleStep = (n: number) => setExpandedSteps(prev => prev.includes(n) ? [] : [n]);
@@ -656,6 +658,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
   const [caption, setCaption] = useState('');
   const [selectedRatio, setSelectedRatio] = useState<string>('1:1');
   const [publishType, setPublishType] = useState<'publish-now' | 'schedule'>('publish-now');
+  const [postToBam, setPostToBam] = useState<boolean>(false);
   const [scheduleTime, setScheduleTime] = useState('2026-06-10T19:00');
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date('2026-06-10'));
   const [selectedTime, setSelectedTime] = useState<string>('19:00');
@@ -720,8 +723,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
     }
   };
 
+  const bamCatalog = bamCreatives ?? BAM_INITIAL_CREATIVES;
+
   const handleConfirmBamSelection = () => {
-    const picked = BAM_INITIAL_CREATIVES.filter(c => bamSelectedIds.includes(c.id));
+    const picked = bamCatalog.filter(c => bamSelectedIds.includes(c.id));
     if (picked.length === 0) return;
 
     const first = picked[0];
@@ -1442,11 +1447,41 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                 if (onPublish) {
                   onPublish(newPost);
                 }
-                const successMsg = postToEdit
+                if (postToBam && onPublishToBam) {
+                  const isVideoPost = postType === 'Video' || postType === 'Reel';
+                  const fallbackImg = 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&q=80&w=800';
+                  const parsedTags = (caption.match(/(?:^|\s)(#[a-zA-Z0-9_]+)/g) || [])
+                    .map(t => t.trim().replace(/^#/, ''))
+                    .filter(Boolean);
+                  onPublishToBam({
+                    id: `bam-post-${Date.now()}`,
+                    name: title.trim() || selectedAccount || `${postType} Post`,
+                    folderId: null,
+                    imageUrl: isVideoPost ? (uploadedVideo || fallbackImg) : (uploadedImages[0] || fallbackImg),
+                    tags: parsedTags.length > 0 ? parsedTags : [postType, category || 'Socionix'],
+                    description: caption.trim() || `${postType} post published from Socionix`,
+                    createdAt: format(new Date(), 'dd MMM yyyy'),
+                    fileSize: isVideoPost ? '2.4 MB' : '186 KB',
+                    category: isVideoPost ? 'video' : 'image',
+                    fileExtension: isVideoPost ? '.mp4' : '.jpg',
+                    fileFormat: isVideoPost ? 'video/mp4' : 'image/jpeg',
+                    dimension: selectedRatio === '9:16' ? '1080 × 1920' : '1080 × 1080',
+                    monthlyYearly: format(new Date(), 'MMMM/yyyy'),
+                    uploadedByEmail: userProfile === 'editor'
+                      ? 'editor@adglobal360.com'
+                      : userProfile === 'publisher'
+                      ? 'publisher@adglobal360.com'
+                      : 'superadmin@adglobal.com'
+                  });
+                }
+                const baseMsg = postToEdit
                   ? (userProfile === 'editor' ? 'Post updated and submitted for approval!' : 'Post updated successfully!')
                   : (userProfile === 'editor' 
                       ? 'Post submitted for publisher approval!'
                       : (publishType === 'schedule' ? 'Post scheduled successfully!' : 'Post published successfully!'));
+                const successMsg = postToBam
+                  ? `${baseMsg.replace(/!$/, '')} & added to BAM module!`
+                  : baseMsg;
                 setToast({ message: successMsg, type: 'success' });
                 setTimeout(() => {
                   onBack();
@@ -2865,6 +2900,54 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                           )}
                         </AnimatePresence>
 
+                        {/* Cross-post to BAM Module */}
+                        <label
+                          className={`flex items-center justify-between gap-4 p-4 rounded-xl border-2 transition-all cursor-pointer select-none ${
+                            postToBam
+                              ? 'border-primary bg-primary/5 shadow-sm'
+                              : 'border-border-default bg-white hover:border-border-emphasis'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <input
+                              type="checkbox"
+                              checked={postToBam}
+                              onChange={(e) => setPostToBam(e.target.checked)}
+                              className="sr-only"
+                            />
+                            <div
+                              className={`flex h-5 w-5 items-center justify-center rounded-[6px] border-2 transition-all shrink-0 ${
+                                postToBam
+                                  ? 'bg-primary border-primary text-white shadow-2xs'
+                                  : 'border-border-emphasis bg-white'
+                              }`}
+                            >
+                              {postToBam && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                            </div>
+                            <div className="min-w-0">
+                              <span
+                                className={`block text-[13.5px] font-semibold leading-tight ${
+                                  postToBam ? 'text-primary' : 'text-text-primary'
+                                }`}
+                              >
+                                Also post to BAM module
+                              </span>
+                              <span className="block text-[11.5px] text-text-tertiary mt-0.5">
+                                Save this same creative, caption, and hashtags into the BAM repository
+                              </span>
+                            </div>
+                          </div>
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider shrink-0 border ${
+                              postToBam
+                                ? 'bg-primary text-white border-primary'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
+                          >
+                            BAM
+                          </span>
+                        </label>
+
                         {/* Back Button */}
                         <div className="flex justify-start pt-2 border-t border-border-default">
                           <button 
@@ -3691,7 +3774,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
                 >
                   <option value="all">All Folders</option>
                   <option value="root">Root Library</option>
-                  {BAM_INITIAL_FOLDERS.filter(f => BAM_INITIAL_CREATIVES.some(c => c.folderId === f.id)).map(f => (
+                  {BAM_INITIAL_FOLDERS.filter(f => bamCatalog.some(c => c.folderId === f.id)).map(f => (
                     <option key={f.id} value={f.id}>{f.name}</option>
                   ))}
                 </select>
@@ -3722,7 +3805,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, userProfile = 
             {/* Assets Grid */}
             <div className="p-5 overflow-y-auto custom-scrollbar flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {(() => {
-                const filteredBam = BAM_INITIAL_CREATIVES.filter(asset => {
+                const filteredBam = bamCatalog.filter(asset => {
                   if (bamTypeFilter !== 'all' && asset.category !== bamTypeFilter) return false;
                   if (bamFolderFilter === 'root' && asset.folderId !== null) return false;
                   if (bamFolderFilter !== 'all' && bamFolderFilter !== 'root' && asset.folderId !== bamFolderFilter) return false;

@@ -707,6 +707,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [showAutoResponderDrawer, setShowAutoResponderDrawer] = useState(false);
   const [autoResponderTiers, setAutoResponderTiers] = useState<AutoResponderTier[]>(DEFAULT_AUTO_RESPONDER_TIERS);
   const [reviewsSortBy, setReviewsSortBy] = useState('Latest');
+  const [reviewsStarFilter, setReviewsStarFilter] = useState<'ALL' | '5' | '4' | '3' | '2' | '1'>('ALL');
   const [showQrModal, setShowQrModal] = useState(false);
   const [replyTarget, setReplyTarget] = useState<string | null>(null);
 
@@ -736,15 +737,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     { id: 'tr-2', author: 'Roshan Naoroi', date: 'Fri, Jun 05, 2026, 3:38 PM', stars: 5.0, comment: 'Wow Triumph', replies: [] as string[] },
     { id: 'tr-3', author: 'Ingudam Badal Singh', date: 'Fri, Jun 05, 2026, 3:37 PM', stars: 5.0, comment: 'Quality top-notch', replies: [] as string[] },
     { id: 'tr-4', author: 'Raphael HEIGRUJAM', date: 'Fri, Jun 05, 2026, 3:36 PM', stars: 5.0, comment: 'Well maintained, clean, and customer friendly. The staff are professional, helpful, and explain all the vehicle and finance options clearly.', replies: [] as string[] },
-    { id: 'tr-5', author: 'Nanao Singh', date: 'Thu, Jun 04, 2026, 12:45 PM', stars: 5.0, comment: 'Amazing service and great team.', replies: [] as string[] },
+    { id: 'tr-5', author: 'Nanao Singh', date: 'Thu, Jun 04, 2026, 12:45 PM', stars: 4.0, comment: 'Amazing service and great team.', replies: [] as string[] },
     { id: 'tr-6', author: 'Thoi Devi', date: 'Wed, Jun 03, 2026, 10:15 AM', stars: 5.0, comment: 'Very satisfied with the bike purchase.', replies: [] as string[] },
-    { id: 'tr-7', author: 'Biren Luwang', date: 'Mon, Jun 01, 2026, 2:30 PM', stars: 5.0, comment: 'Best Triumph dealer in the region.', replies: [] as string[] },
-    { id: 'tr-8', author: 'Sana Sharma', date: 'Fri, May 29, 2026, 4:20 PM', stars: 5.0, comment: 'Clean workshop and highly trained technicians.', replies: [] as string[] },
+    { id: 'tr-7', author: 'Biren Luwang', date: 'Mon, Jun 01, 2026, 2:30 PM', stars: 4.0, comment: 'Best Triumph dealer in the region.', replies: [] as string[] },
+    { id: 'tr-8', author: 'Sana Sharma', date: 'Fri, May 29, 2026, 4:20 PM', stars: 3.0, comment: 'Clean workshop and trained technicians, though weekend billing took a bit longer.', replies: [] as string[] },
     { id: 'tr-9', author: 'Ramesh Singh', date: 'Thu, May 28, 2026, 9:10 AM', stars: 5.0, comment: 'Awesome staff response and showroom environment.', replies: [] as string[] },
-    { id: 'tr-10', author: 'Pooja Devi', date: 'Tue, May 26, 2026, 1:15 PM', stars: 5.0, comment: 'Had a smooth finance processing experience.', replies: [] as string[] },
-    { id: 'tr-11', author: 'Sanjoy Meitei', date: 'Sun, May 24, 2026, 11:00 AM', stars: 5.0, comment: 'Highly cooperative and knowledgeable sales executives.', replies: [] as string[] },
-    { id: 'tr-12', author: 'Yaiphaba Luwang', date: 'Sat, May 23, 2026, 5:40 PM', stars: 5.0, comment: 'Great experience from test ride to delivery!', replies: [] as string[] }
+    { id: 'tr-10', author: 'Pooja Devi', date: 'Tue, May 26, 2026, 1:15 PM', stars: 4.0, comment: 'Had a smooth finance processing experience.', replies: [] as string[] },
+    { id: 'tr-11', author: 'Sanjoy Meitei', date: 'Sun, May 24, 2026, 11:00 AM', stars: 2.0, comment: 'Waiting time for parts callback could be faster.', replies: [] as string[] },
+    { id: 'tr-12', author: 'Yaiphaba Luwang', date: 'Sat, May 23, 2026, 5:40 PM', stars: 1.0, comment: 'Had to follow up multiple times for accessory delivery update.', replies: [] as string[] }
   ]);
+
+  const filteredSortedReviews = useMemo(() => {
+    const base = reviewsFeedList.filter((r) => {
+      if (reviewsStarFilter === 'ALL') return true;
+      return Math.round(r.stars) === Number(reviewsStarFilter);
+    });
+    if (reviewsSortBy === 'Highest') {
+      return [...base].sort((a, b) => b.stars - a.stars);
+    }
+    if (reviewsSortBy === 'Lowest') {
+      return [...base].sort((a, b) => a.stars - b.stars);
+    }
+    return base;
+  }, [reviewsFeedList, reviewsStarFilter, reviewsSortBy]);
 
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
@@ -2719,7 +2734,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </div>
 
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[44px] font-black text-slate-800 leading-none">5.0</span>
+                          <span className="text-[44px] font-black text-slate-800 leading-none">
+                            {(
+                              reviewsFeedList.reduce((sum, r) => sum + r.stars, 0) /
+                              Math.max(1, reviewsFeedList.length)
+                            ).toFixed(1)}
+                          </span>
                           <span className="text-[12px] font-extrabold text-slate-400">based on {reviewsFeedList.length} ratings</span>
                         </div>
 
@@ -2729,20 +2749,24 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                         <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-bold">
                           {[
-                            { label: 'Excellent', count: reviewsFeedList.length, pct: '100%' },
-                            { label: 'Very Good', count: 0, pct: '0%' },
-                            { label: 'Average', count: 0, pct: '0%' },
-                            { label: 'Poor', count: 0, pct: '0%' },
-                            { label: 'Terrible', count: 0, pct: '0%' }
-                          ].map((row) => (
-                            <div key={row.label} className="flex items-center justify-between gap-3">
-                              <span className="w-16 text-slate-400">{row.label}</span>
-                              <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
-                                <div className="h-full bg-primary rounded-full" style={{ width: row.pct }} />
+                            { label: 'Excellent', star: 5 },
+                            { label: 'Very Good', star: 4 },
+                            { label: 'Average', star: 3 },
+                            { label: 'Poor', star: 2 },
+                            { label: 'Terrible', star: 1 }
+                          ].map((tier) => {
+                            const count = reviewsFeedList.filter(r => Math.round(r.stars) === tier.star).length;
+                            const pct = `${Math.round((count / Math.max(1, reviewsFeedList.length)) * 100)}%`;
+                            return (
+                              <div key={tier.label} className="flex items-center justify-between gap-3">
+                                <span className="w-16 text-slate-400">{tier.label}</span>
+                                <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                  <div className="h-full bg-primary rounded-full" style={{ width: pct }} />
+                                </div>
+                                <span className="w-6 text-right text-slate-800 font-extrabold">{count}</span>
                               </div>
-                              <span className="w-6 text-right text-slate-800 font-extrabold">{row.count}</span>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
 
@@ -2752,12 +2776,28 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
                       
                       {/* Header bar within feed card */}
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">
-                          Reviews ({reviewsFeedList.length})
+                          Reviews ({filteredSortedReviews.length})
                         </h2>
                         
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[11.5px] font-extrabold text-slate-400">Star Rating</span>
+                            <select
+                              value={reviewsStarFilter}
+                              onChange={(e) => setReviewsStarFilter(e.target.value as any)}
+                              className="h-[32px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                            >
+                              <option value="ALL">All Stars</option>
+                              <option value="5">5 Star</option>
+                              <option value="4">4 Star</option>
+                              <option value="3">3 Star</option>
+                              <option value="2">2 Star</option>
+                              <option value="1">1 Star</option>
+                            </select>
+                          </div>
+
                           <div className="flex items-center gap-1.5">
                             <span className="text-[11.5px] font-extrabold text-slate-400">Sort By</span>
                             <select
@@ -2775,7 +2815,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                       {/* Feed elements */}
                       <div className="flex flex-col gap-4">
-                        {reviewsFeedList.map((rev) => {
+                        {filteredSortedReviews.map((rev) => {
                           const hasReplied = rev.replies.length > 0;
                           const isReplying = replyTarget === rev.id;
 

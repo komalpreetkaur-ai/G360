@@ -62,6 +62,7 @@ import {
   DEFAULT_AUTO_RESPONDER_TIERS,
 } from './AutoResponderDrawer';
 import { GeoBizSentimentAnalysis } from './GeoBizSentimentAnalysis';
+import { GeoBizReviewsCharts } from './GeoBizReviewsCharts';
 
 interface FolderItem {
   id: string;
@@ -2981,195 +2982,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
 
-                {/* 2. Graphical Analysis Bar */}
-                <div className="flex items-center justify-between -mb-2">
-                  <h2 className="text-[14px] font-black text-slate-800 tracking-tight">Graphical Analysis</h2>
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={reviewsGranularity}
-                      onChange={(e) => setReviewsGranularity(e.target.value as any)}
-                      className="h-[34px] px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-extrabold text-slate-700 cursor-pointer outline-none"
-                    >
-                      <option value="Daily">Daily</option>
-                      <option value="Weekly">Weekly</option>
-                      <option value="Monthly">Monthly</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* 3. Visual Grid: Donut + Line Graph */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  {/* Left Column: Response Status Distribution Donut Chart */}
-                  <div className="lg:col-span-4 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-                    <div className="text-[13.5px] font-black text-slate-800 tracking-tight">Response Status Distribution</div>
-                    
-                    <div className="flex flex-col items-center justify-center py-4 relative">
-                      {/* Premium Donut Chart */}
-                      <svg width="180" height="180" className="transform -rotate-90">
-                        {/* Red Ring: Total Reviews */}
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r="70"
-                          fill="transparent"
-                          stroke="#F43F5E"
-                          strokeWidth="20"
-                        />
-                        {/* Orange Ring: Unresponded */}
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r="70"
-                          fill="transparent"
-                          stroke="#F59E0B"
-                          strokeWidth="20"
-                          strokeDasharray="439.8"
-                          strokeDashoffset={110}
-                        />
-                        {/* Green Ring: Responded */}
-                        <circle
-                          cx="90"
-                          cy="90"
-                          r="70"
-                          fill="transparent"
-                          stroke="#16A34A"
-                          strokeWidth="20"
-                          strokeDasharray="439.8"
-                          strokeDashoffset={320}
-                        />
-                      </svg>
-                      {/* Center labels */}
-                      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-2">
-                        <span className="text-[20px] font-black text-slate-800">26.7%</span>
-                        <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Response Rate</span>
-                      </div>
-                    </div>
-
-                    {/* Donut breakdown legend */}
-                    <div className="flex flex-col gap-3 mt-2 border-t border-slate-100 pt-4">
-                      {/* Responded */}
-                      <div className="flex items-center justify-between text-[12px] font-bold">
-                        <div className="flex items-center gap-2">
-                          <span className="w-3 h-3 rounded-md bg-[#16A34A] shrink-0" />
-                          <span className="text-slate-500">Responded</span>
-                        </div>
-                        <span className="text-slate-800 font-black">2,425</span>
-                      </div>
-
-                      {/* UnResponded */}
-                      <div className="flex items-center justify-between text-[12px] font-bold">
-                        <div className="flex items-center gap-2">
-                          <span className="w-3 h-3 rounded-md bg-[#F59E0B] shrink-0" />
-                          <span className="text-slate-500">UnResponded</span>
-                        </div>
-                        <span className="text-slate-800 font-black">6,642</span>
-                      </div>
-
-                      {/* Total Reviews */}
-                      <div className="flex items-center justify-between text-[12px] font-bold border-t border-slate-50 pt-2.5">
-                        <div className="flex items-center gap-2">
-                          <span className="w-3 h-3 rounded-md bg-[#F43F5E] shrink-0" />
-                          <span className="text-slate-600">Total Reviews</span>
-                        </div>
-                        <span className="text-slate-800 font-black">9,067</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Column: Review Trends Line Graph */}
-                  <div className="lg:col-span-8 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-                    <div className="flex items-center justify-between">
-                      <div className="text-[13.5px] font-black text-slate-800 tracking-tight">Review Trends (Line Graph)</div>
-                      
-                      <div className="flex items-center gap-2.5">
-                        <select
-                          value={reviewsMetricType}
-                          onChange={(e) => setReviewsMetricType(e.target.value as any)}
-                          className="h-[30px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11px] font-extrabold text-slate-700 cursor-pointer outline-none"
-                        >
-                          <option value="Average Rating">Average Rating</option>
-                          <option value="Review Count">Review Count</option>
-                        </select>
-                        <button 
-                          type="button"
-                          onClick={() => showToast('Downloading review trend data...')}
-                          className="p-1.5 rounded-lg hover:bg-slate-50 text-slate-400 hover:text-slate-700 cursor-pointer transition-colors"
-                          title="Export Chart Data"
-                        >
-                          <Download size={14} />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* SVG Trend Line Chart */}
-                    <div className="w-full h-64 mt-2">
-                      <svg viewBox="0 0 600 220" className="w-full h-full overflow-visible">
-                        {/* Grid lines */}
-                        <line x1="40" y1="20" x2="580" y2="20" stroke="#f1f5f9" strokeDasharray="3,3" />
-                        <line x1="40" y1="60" x2="580" y2="60" stroke="#f1f5f9" strokeDasharray="3,3" />
-                        <line x1="40" y1="100" x2="580" y2="100" stroke="#f1f5f9" strokeDasharray="3,3" />
-                        <line x1="40" y1="140" x2="580" y2="140" stroke="#f1f5f9" strokeDasharray="3,3" />
-                        <line x1="40" y1="180" x2="580" y2="180" stroke="#cbd5e1" strokeWidth="1" />
-
-                        {/* Y-axis labels */}
-                        <text x="25" y="24" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">8</text>
-                        <text x="25" y="64" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">6</text>
-                        <text x="25" y="104" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">4</text>
-                        <text x="25" y="144" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">2</text>
-                        <text x="25" y="184" textAnchor="end" className="text-[10px] font-extrabold fill-slate-400">0</text>
-
-                        {/* X-axis labels */}
-                        <text x="50" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">May 24</text>
-                        <text x="120" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">May 30</text>
-                        <text x="190" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 4</text>
-                        <text x="260" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 8</text>
-                        <text x="330" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 13</text>
-                        <text x="400" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 18</text>
-                        <text x="470" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 23</text>
-                        <text x="540" y="200" textAnchor="middle" className="text-[10px] font-extrabold fill-slate-400">Jun 28</text>
-
-                        {/* Chart Line Path */}
-                        <path
-                          d="M 50,90 L 90,85 L 130,95 L 170,88 L 210,84 L 250,92 L 290,75 L 330,88 L 370,92 L 410,81 L 450,86 L 490,90 L 530,82 L 570,88"
-                          fill="none"
-                          stroke="#1867FF"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-
-                        {/* Chart dots */}
-                        {[
-                          { x: 50, y: 90 }, { x: 90, y: 85 }, { x: 130, y: 95 }, { x: 170, y: 88 },
-                          { x: 210, y: 84 }, { x: 250, y: 92 }, { x: 290, y: 75 }, { x: 330, y: 88 },
-                          { x: 370, y: 92 }, { x: 410, y: 81 }, { x: 450, y: 86 }, { x: 490, y: 90 },
-                          { x: 530, y: 82 }, { x: 570, y: 88 }
-                        ].map((pt, index) => (
-                          <circle
-                            key={index}
-                            cx={pt.x}
-                            cy={pt.y}
-                            r="3.5"
-                            fill="#white"
-                            stroke="#1867FF"
-                            strokeWidth="2"
-                            className="cursor-pointer hover:r-5 transition-all"
-                            onClick={() => showToast(`${reviewsMetricType}: ${reviewsMetricType === 'Average Rating' ? '4.5 Star' : '124 reviews'} on this date`)}
-                          />
-                        ))}
-                      </svg>
-                    </div>
-
-                    {/* Legend */}
-                    <div className="flex items-center justify-center gap-2 mt-1 text-[11px] font-extrabold text-slate-500">
-                      <span className="w-3 h-0.5 bg-[#1867FF] shrink-0 inline-block" />
-                      <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1867FF]" />
-                        <span>{reviewsMetricType}</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                {/* 2. Graphical Analysis & Trend Charts */}
+                <GeoBizReviewsCharts
+                  granularity={reviewsGranularity}
+                  onGranularityChange={setReviewsGranularity}
+                  metricType={reviewsMetricType}
+                  onMetricTypeChange={setReviewsMetricType}
+                  onExport={() => showToast('Downloading review trend data...')}
+                />
 
                 {/* REDESIGNED GMB LOCATIONS CARDS DIRECTORY IN DASHBOARD VIEW */}
                 <div className="flex flex-col gap-6 mt-4 border-t border-slate-100 pt-6">

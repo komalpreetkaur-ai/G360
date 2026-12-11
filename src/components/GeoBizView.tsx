@@ -56,6 +56,11 @@ import {
 } from 'lucide-react';
 import { GeoBizKeywordTracker } from './GeoBizKeywordTracker';
 import { CreateBusinessProfileForm, CreatedBusinessPayload } from './CreateBusinessProfileForm';
+import {
+  AutoResponderDrawer,
+  AutoResponderTier,
+  DEFAULT_AUTO_RESPONDER_TIERS,
+} from './AutoResponderDrawer';
 
 interface FolderItem {
   id: string;
@@ -696,7 +701,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [showReviewsDatePicker, setShowReviewsDatePicker] = useState(false);
   const [reviewsSearchInput, setReviewsSearchInput] = useState('');
   const [selectedStoreCard, setSelectedStoreCard] = useState<string | null>(null);
-  const [autoResponderActive, setAutoResponderActive] = useState(false);
+  const [autoResponderActive, setAutoResponderActive] = useState(true);
+  const [showAutoResponderDrawer, setShowAutoResponderDrawer] = useState(false);
+  const [autoResponderTiers, setAutoResponderTiers] = useState<AutoResponderTier[]>(DEFAULT_AUTO_RESPONDER_TIERS);
   const [reviewsSortBy, setReviewsSortBy] = useState('Latest');
   const [showQrModal, setShowQrModal] = useState(false);
   const [replyTarget, setReplyTarget] = useState<string | null>(null);
@@ -2462,10 +2469,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setAutoResponderActive(!autoResponderActive)}
+                    onClick={() => setShowAutoResponderDrawer(true)}
                     className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-black transition-all cursor-pointer ${
                       autoResponderActive
-                        ? 'bg-blue-50 border-blue-300 text-blue-700'
+                        ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100/70'
                         : 'bg-white border-slate-200 text-blue-600 hover:bg-slate-50'
                     }`}
                   >
@@ -5849,6 +5856,22 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
           </div>
         </div>
+      )}
+
+      {/* AUTO RESPONDER DRAWER (REVIEWS SECTION) */}
+      {showAutoResponderDrawer && (
+        <AutoResponderDrawer
+          storeCode={selectedStoreCard?.split(' - ').pop() || 'B12426'}
+          tiers={autoResponderTiers}
+          onClose={() => setShowAutoResponderDrawer(false)}
+          onSaveTiers={(updated, savedTitle) => {
+            setAutoResponderTiers(updated);
+            setAutoResponderActive(updated.some((t) => t.enabled));
+            if (savedTitle) {
+              showToast(`Saved ${savedTitle} response template.`);
+            }
+          }}
+        />
       )}
 
       {/* ADD SINGLE BUSINESS FULL CREATE BUSINESS PROFILE FORM */}

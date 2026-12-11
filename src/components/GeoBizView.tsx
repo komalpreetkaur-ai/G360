@@ -61,6 +61,7 @@ import {
   AutoResponderTier,
   DEFAULT_AUTO_RESPONDER_TIERS,
 } from './AutoResponderDrawer';
+import { GeoBizSentimentAnalysis } from './GeoBizSentimentAnalysis';
 
 interface FolderItem {
   id: string;
@@ -694,7 +695,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [showBulkImportModal, setShowBulkImportModal] = useState(false);
 
   // REVIEWS SUB-TABS STATE
-  const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW'>('DASHBOARD_REVIEW');
+  const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW' | 'SENTIMENT'>('DASHBOARD_REVIEW');
   const [reviewsGranularity, setReviewsGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
   const [reviewsMetricType, setReviewsMetricType] = useState<'Average Rating' | 'Review Count'>('Average Rating');
   const [reviewsDateRange, setReviewsDateRange] = useState('23 MAY - 22 JUL');
@@ -2446,6 +2447,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 >
                   Review Feed
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setReviewsSubTab('SENTIMENT')}
+                  className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
+                    reviewsSubTab === 'SENTIMENT'
+                      ? 'border-primary text-primary font-black'
+                      : 'border-transparent text-slate-400 hover:text-slate-800'
+                  }`}
+                >
+                  Sentiment Analysis
+                </button>
               </div>
 
               {/* Action buttons on the right side of the sub-tabs bar (Only shown when a specific business card is selected) */}
@@ -3395,6 +3407,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
                 </div>
               </div>
+            )}
+
+            {/* TAB CONTENT: SENTIMENT ANALYSIS */}
+            {reviewsSubTab === 'SENTIMENT' && (
+              <GeoBizSentimentAnalysis
+                stores={filteredStoresList}
+                searchQuery={reviewsSearchInput}
+              />
             )}
           </div>
         ) : activeTab === 'geobiz-updates' ? (

@@ -55,6 +55,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { GeoBizKeywordTracker } from './GeoBizKeywordTracker';
+import { CreateBusinessProfileForm, CreatedBusinessPayload } from './CreateBusinessProfileForm';
 
 interface FolderItem {
   id: string;
@@ -676,6 +677,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   // STATUS SCREEN STATE
+  const [statusRecords, setStatusRecords] = useState<StatusRecord[]>(mockStatusRecords);
   const [statusTab, setStatusTab] = useState<'VERIFIED' | 'UNVERIFIED' | 'IN VERIFICATION' | 'ACTION NEEDED' | 'UNKNOWN'>('VERIFIED');
   const [statusSearch, setStatusSearch] = useState('');
   const [selectedStatusRows, setSelectedStatusRows] = useState<string[]>([]);
@@ -685,13 +687,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [showMoreStatusDropdown, setShowMoreStatusDropdown] = useState(false);
   const [showSingleBusinessModal, setShowSingleBusinessModal] = useState(false);
   const [showBulkImportModal, setShowBulkImportModal] = useState(false);
-
-  // Single Business Form Inputs
-  const [singleBusinessName, setSingleBusinessName] = useState('');
-  const [singleStoreCode, setSingleStoreCode] = useState('');
-  const [singleCategory, setSingleCategory] = useState('Motorcycle Dealer');
-  const [singlePhone, setSinglePhone] = useState('');
-  const [singleAddress, setSingleAddress] = useState('');
 
   // REVIEWS SUB-TABS STATE
   const [reviewsSubTab, setReviewsSubTab] = useState<'REVIEW' | 'DASHBOARD_REVIEW'>('DASHBOARD_REVIEW');
@@ -1681,7 +1676,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       UNKNOWN: 0
     };
 
-    mockStatusRecords.forEach(row => {
+    statusRecords.forEach(row => {
       // Find matching store to apply quick filters
       const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
       if (matchingStore) {
@@ -1702,9 +1697,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
     // Fallback to initial standard counts if no active filters
     if (activeFilterCount === 0) {
+      const addedUnverified = statusRecords.filter(r => r.status === 'Unverified').length - mockStatusRecords.filter(r => r.status === 'Unverified').length;
       return {
         VERIFIED: 657,
-        UNVERIFIED: 20,
+        UNVERIFIED: 20 + Math.max(0, addedUnverified),
         'IN VERIFICATION': 0,
         'ACTION NEEDED': 4,
         UNKNOWN: 77
@@ -1712,11 +1708,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     }
 
     return counts;
-  }, [filters, activeFilterCount]);
+  }, [filters, activeFilterCount, statusRecords]);
 
   // Filtered status records for Status sub-view matching tab selection, search, and quick filters
   const filteredStatusRecords = useMemo(() => {
-    return mockStatusRecords.filter(row => {
+    return statusRecords.filter(row => {
       if (statusTab === 'VERIFIED' && row.status !== 'Verified') return false;
       if (statusTab === 'UNVERIFIED' && row.status !== 'Unverified') return false;
       if (statusTab === 'IN VERIFICATION' && row.status !== 'In Verification') return false;
@@ -3224,7 +3220,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 : 'border-transparent text-slate-400 hover:text-slate-700'
                             }`}
                           >
-                            GMB Locations Cards ({mockStatusRecords.length})
+                            GMB Locations Cards ({statusRecords.length})
                           </button>
                           <button
                             type="button"
@@ -3247,7 +3243,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       {collaborativeTab === 'cards' ? (
                         /* GMB LOCATIONS CARDS GRID */
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4.5 animate-fade-in">
-                          {mockStatusRecords.map((store) => {
+                          {statusRecords.map((store) => {
                             // Assign mock review insights based on store code/name
                             let rating = 4.5;
                             let count = 340;
@@ -5855,115 +5851,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         </div>
       )}
 
-      {/* ADD SINGLE BUSINESS MODAL */}
+      {/* ADD SINGLE BUSINESS FULL CREATE BUSINESS PROFILE FORM */}
       {showSingleBusinessModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
-                  <Building2 size={16} />
-                </div>
-                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Add a Single Business</h3>
-              </div>
-              <button 
-                onClick={() => setShowSingleBusinessModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <form 
-              onSubmit={(e) => {
-                e.preventDefault();
-                showToast(`Business "${singleBusinessName || 'New Location'}" created successfully.`);
-                setShowSingleBusinessModal(false);
-                setSingleBusinessName('');
-                setSingleStoreCode('');
-                setSingleAddress('');
-              }}
-              className="p-6 flex flex-col gap-4 overflow-y-auto custom-scrollbar text-[12.5px]"
-            >
-              <div>
-                <label className="block font-black text-slate-800 mb-1">Business Name <span className="text-rose-500">*</span></label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Triumph Whitefield Showroom"
-                  value={singleBusinessName}
-                  onChange={(e) => setSingleBusinessName(e.target.value)}
-                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-black text-slate-800 mb-1">Store Code <span className="text-rose-500">*</span></label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. 14399"
-                    value={singleStoreCode}
-                    onChange={(e) => setSingleStoreCode(e.target.value)}
-                    className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
-                  />
-                </div>
-                <div>
-                  <label className="block font-black text-slate-800 mb-1">Primary Category</label>
-                  <select
-                    value={singleCategory}
-                    onChange={(e) => setSingleCategory(e.target.value)}
-                    className="w-full h-[38px] px-3 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none cursor-pointer"
-                  >
-                    <option value="Motorcycle Dealer">Motorcycle Dealer</option>
-                    <option value="Auto Repair Shop">Auto Repair Shop</option>
-                    <option value="EV Charging Station">EV Charging Station</option>
-                    <option value="Experience Center">Experience Center</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-black text-slate-800 mb-1">Phone Number</label>
-                <input
-                  type="text"
-                  placeholder="+91 98765 43210"
-                  value={singlePhone}
-                  onChange={(e) => setSinglePhone(e.target.value)}
-                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
-                />
-              </div>
-
-              <div>
-                <label className="block font-black text-slate-800 mb-1">Store Address</label>
-                <textarea
-                  rows={2}
-                  placeholder="Enter full physical location address..."
-                  value={singleAddress}
-                  onChange={(e) => setSingleAddress(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400 custom-scrollbar"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 mt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowSingleBusinessModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] text-white font-extrabold hover:bg-[#0E57E8] transition-colors cursor-pointer shadow-sm"
-                >
-                  Save Business
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <CreateBusinessProfileForm
+          onClose={() => setShowSingleBusinessModal(false)}
+          onShowToast={showToast}
+          onSubmitBusiness={(payload: CreatedBusinessPayload) => {
+            const formattedAddress =
+              payload.visitLocation === 'yes'
+                ? [payload.streetAddress, payload.landmarkPosition && payload.landmark ? `${payload.landmarkPosition} ${payload.landmark}` : payload.landmark, payload.city, payload.stateName, payload.pincode, payload.country]
+                    .filter(Boolean)
+                    .join(', ')
+                : payload.serviceAreas.length > 0
+                  ? `Service Areas: ${payload.serviceAreas.join(', ')}`
+                  : 'Service Area Business';
+            const hasHours = Object.values(payload.businessHours).some((d) => d.enabled);
+            const newRecord: StatusRecord = {
+              id: `stat-${Date.now()}`,
+              businessName: payload.businessName,
+              storeCode: payload.storeCode,
+              address: formattedAddress || 'Address pending verification',
+              status: 'Unverified',
+              matchStatus: false,
+              category: payload.categories[0] || 'Two Wheeler Dealer',
+              phoneNumber: payload.phone || 'Not provided',
+              openingHours: hasHours ? 'Open Hours' : 'Hours not specified',
+              websiteUrl: payload.website || 'https://www.triumphmotorcycles.in/',
+            };
+            setStatusRecords((prev) => [newRecord, ...prev]);
+            setStatusTab('UNVERIFIED');
+            setShowSingleBusinessModal(false);
+            showToast(`Business "${payload.businessName}" created successfully.`);
+          }}
+        />
       )}
 
       {/* BULK IMPORT MODAL (MAX 50) */}

@@ -261,15 +261,10 @@ export function GeoBizSentimentAnalysis({
     });
   }, [sentimentFilter, selectedAspect, searchQuery]);
 
-  const circumference = 2 * Math.PI * 66;
-  const posLen = (summary.positivePct / 100) * circumference;
-  const neuLen = (summary.neutralPct / 100) * circumference;
-  const negLen = (summary.negativePct / 100) * circumference;
-
   const toPolylinePoints = (values: number[]) =>
     values
       .map((v, idx) => {
-        const x = 44 + idx * 74;
+        const x = 60 + idx * 116;
         const y = 178 - (v / 100) * 148;
         return `${x},${y}`;
       })
@@ -398,238 +393,135 @@ export function GeoBizSentimentAnalysis({
         </div>
       </div>
 
-      {/* 2. Sentiment Distribution Donut & Timeline Chart */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Sentiment Distribution */}
-        <div className="lg:col-span-4 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+      {/* 2. Sentiment Trend Over Time */}
+      <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
             <h3 className="text-[13.5px] font-black text-slate-800 tracking-tight">
-              Sentiment Distribution
+              Sentiment Trend Over Time
             </h3>
-            <span className="text-[11px] font-bold text-slate-400">Share of Voice</span>
+            <p className="text-[11.5px] font-medium text-slate-500">
+              Daily polarity share across customer reviews
+            </p>
           </div>
-
-          <div className="flex flex-col items-center justify-center py-3 relative">
-            <svg width="176" height="176" className="transform -rotate-90">
-              <circle
-                cx="88"
-                cy="88"
-                r="66"
-                fill="transparent"
-                stroke="#F1F5F9"
-                strokeWidth="20"
-              />
-              {/* Positive segment */}
-              <circle
-                cx="88"
-                cy="88"
-                r="66"
-                fill="transparent"
-                stroke="#10B981"
-                strokeWidth="20"
-                strokeDasharray={`${posLen} ${circumference}`}
-                strokeDashoffset={0}
-              />
-              {/* Neutral segment */}
-              <circle
-                cx="88"
-                cy="88"
-                r="66"
-                fill="transparent"
-                stroke="#F59E0B"
-                strokeWidth="20"
-                strokeDasharray={`${neuLen} ${circumference}`}
-                strokeDashoffset={-posLen}
-              />
-              {/* Negative segment */}
-              <circle
-                cx="88"
-                cy="88"
-                r="66"
-                fill="transparent"
-                stroke="#F43F5E"
-                strokeWidth="20"
-                strokeDasharray={`${negLen} ${circumference}`}
-                strokeDashoffset={-(posLen + neuLen)}
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[22px] font-black text-slate-900 tabular-nums">
-                {summary.positivePct}%
-              </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600">
-                Positive
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 text-[12px] font-bold">
-            {[
-              {
-                label: 'Positive (4–5★)',
-                count: summary.positiveCount,
-                pct: summary.positivePct,
-                color: 'bg-emerald-500',
-              },
-              {
-                label: 'Neutral (3★)',
-                count: summary.neutralCount,
-                pct: summary.neutralPct,
-                color: 'bg-amber-500',
-              },
-              {
-                label: 'Negative (1–2★)',
-                count: summary.negativeCount,
-                pct: summary.negativePct,
-                color: 'bg-rose-500',
-              },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className={`w-3 h-3 rounded-md ${item.color} shrink-0`} />
-                  <span className="text-slate-600">{item.label}</span>
-                </div>
-                <div className="flex items-center gap-2 tabular-nums">
-                  <span className="text-slate-800 font-black">
-                    {item.count.toLocaleString()}
-                  </span>
-                  <span className="text-slate-400 text-[11px]">({item.pct}%)</span>
-                </div>
-              </div>
-            ))}
+          <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11.5px] font-bold">
+            <span className="text-slate-500">{hoveredPoint.date}:</span>
+            <span className="text-emerald-600 font-extrabold">Pos {hoveredPoint.pos}%</span>
+            <span className="text-amber-600 font-extrabold">Neu {hoveredPoint.neu}%</span>
+            <span className="text-rose-500 font-extrabold">Neg {hoveredPoint.neg}%</span>
           </div>
         </div>
 
-        {/* Sentiment Trend Over Time */}
-        <div className="lg:col-span-8 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-[13.5px] font-black text-slate-800 tracking-tight">
-                Sentiment Trend Over Time
-              </h3>
-              <p className="text-[11.5px] font-medium text-slate-500">
-                Daily polarity share across customer reviews
-              </p>
-            </div>
-            <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11.5px] font-bold">
-              <span className="text-slate-500">{hoveredPoint.date}:</span>
-              <span className="text-emerald-600 font-extrabold">Pos {hoveredPoint.pos}%</span>
-              <span className="text-amber-600 font-extrabold">Neu {hoveredPoint.neu}%</span>
-              <span className="text-rose-500 font-extrabold">Neg {hoveredPoint.neg}%</span>
-            </div>
-          </div>
+        <div className="w-full h-60 mt-1">
+          <svg viewBox="0 0 920 210" className="w-full h-full overflow-visible">
+            {[25, 65, 105, 145].map((y) => (
+              <line
+                key={y}
+                x1="44"
+                y1={y}
+                x2="900"
+                y2={y}
+                stroke="#f1f5f9"
+                strokeDasharray="3,3"
+              />
+            ))}
+            <line x1="44" y1="180" x2="900" y2="180" stroke="#cbd5e1" strokeWidth="1" />
 
-          <div className="w-full h-60 mt-1">
-            <svg viewBox="0 0 600 210" className="w-full h-full overflow-visible">
-              {[25, 65, 105, 145].map((y) => (
-                <line
-                  key={y}
-                  x1="40"
-                  y1={y}
-                  x2="580"
-                  y2={y}
-                  stroke="#f1f5f9"
-                  strokeDasharray="3,3"
-                />
-              ))}
-              <line x1="40" y1="180" x2="580" y2="180" stroke="#cbd5e1" strokeWidth="1" />
+            {[
+              { label: '100%', y: 30 },
+              { label: '75%', y: 68 },
+              { label: '50%', y: 106 },
+              { label: '25%', y: 144 },
+              { label: '0%', y: 182 },
+            ].map((tick) => (
+              <text
+                key={tick.label}
+                x="36"
+                y={tick.y}
+                textAnchor="end"
+                className="text-[10px] font-extrabold fill-slate-400"
+              >
+                {tick.label}
+              </text>
+            ))}
 
-              {[
-                { label: '100%', y: 30 },
-                { label: '75%', y: 68 },
-                { label: '50%', y: 106 },
-                { label: '25%', y: 144 },
-                { label: '0%', y: 182 },
-              ].map((tick) => (
-                <text
-                  key={tick.label}
-                  x="32"
-                  y={tick.y}
-                  textAnchor="end"
-                  className="text-[10px] font-extrabold fill-slate-400"
+            <polyline
+              fill="none"
+              stroke="#10B981"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={toPolylinePoints(TREND_POINTS.map((p) => p.pos))}
+            />
+            <polyline
+              fill="none"
+              stroke="#F59E0B"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={toPolylinePoints(TREND_POINTS.map((p) => p.neu))}
+            />
+            <polyline
+              fill="none"
+              stroke="#F43F5E"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={toPolylinePoints(TREND_POINTS.map((p) => p.neg))}
+            />
+
+            {TREND_POINTS.map((pt, idx) => {
+              const x = 60 + idx * 116;
+              const yPos = 178 - (pt.pos / 100) * 148;
+              const yNeu = 178 - (pt.neu / 100) * 148;
+              const yNeg = 178 - (pt.neg / 100) * 148;
+              return (
+                <g
+                  key={pt.date}
+                  onMouseEnter={() => setHoveredTrendIdx(idx)}
+                  onClick={() => setHoveredTrendIdx(idx)}
+                  className="cursor-pointer"
                 >
-                  {tick.label}
-                </text>
-              ))}
-
-              <polyline
-                fill="none"
-                stroke="#10B981"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={toPolylinePoints(TREND_POINTS.map((p) => p.pos))}
-              />
-              <polyline
-                fill="none"
-                stroke="#F59E0B"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={toPolylinePoints(TREND_POINTS.map((p) => p.neu))}
-              />
-              <polyline
-                fill="none"
-                stroke="#F43F5E"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={toPolylinePoints(TREND_POINTS.map((p) => p.neg))}
-              />
-
-              {TREND_POINTS.map((pt, idx) => {
-                const x = 44 + idx * 74;
-                const yPos = 178 - (pt.pos / 100) * 148;
-                const yNeu = 178 - (pt.neu / 100) * 148;
-                const yNeg = 178 - (pt.neg / 100) * 148;
-                return (
-                  <g
-                    key={pt.date}
-                    onMouseEnter={() => setHoveredTrendIdx(idx)}
-                    onClick={() => setHoveredTrendIdx(idx)}
-                    className="cursor-pointer"
+                  <line
+                    x1={x}
+                    y1="25"
+                    x2={x}
+                    y2="180"
+                    stroke={hoveredTrendIdx === idx ? '#CBD5E1' : 'transparent'}
+                    strokeDasharray="3,3"
+                  />
+                  <circle cx={x} cy={yPos} r="4" fill="#fff" stroke="#10B981" strokeWidth="2.2" />
+                  <circle cx={x} cy={yNeu} r="3.5" fill="#fff" stroke="#F59E0B" strokeWidth="2" />
+                  <circle cx={x} cy={yNeg} r="3.5" fill="#fff" stroke="#F43F5E" strokeWidth="2" />
+                  <text
+                    x={x}
+                    y="200"
+                    textAnchor="middle"
+                    className={`text-[10px] font-extrabold ${
+                      hoveredTrendIdx === idx ? 'fill-[#1867FF]' : 'fill-slate-400'
+                    }`}
                   >
-                    <line
-                      x1={x}
-                      y1="25"
-                      x2={x}
-                      y2="180"
-                      stroke={hoveredTrendIdx === idx ? '#CBD5E1' : 'transparent'}
-                      strokeDasharray="3,3"
-                    />
-                    <circle cx={x} cy={yPos} r="4" fill="#fff" stroke="#10B981" strokeWidth="2.2" />
-                    <circle cx={x} cy={yNeu} r="3.5" fill="#fff" stroke="#F59E0B" strokeWidth="2" />
-                    <circle cx={x} cy={yNeg} r="3.5" fill="#fff" stroke="#F43F5E" strokeWidth="2" />
-                    <text
-                      x={x}
-                      y="200"
-                      textAnchor="middle"
-                      className={`text-[10px] font-extrabold ${
-                        hoveredTrendIdx === idx ? 'fill-[#1867FF]' : 'fill-slate-400'
-                      }`}
-                    >
-                      {pt.date}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+                    {pt.date}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-[11.5px] font-extrabold text-slate-600">
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              Positive
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-              Neutral
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-              Negative
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-6 text-[11.5px] font-extrabold text-slate-600">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            Positive
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            Neutral
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+            Negative
+          </span>
         </div>
       </div>
 

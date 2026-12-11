@@ -557,9 +557,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   const [competitors, setCompetitors] = useState<CompetitorProfile[]>(INITIAL_COMPETITORS);
   const [period, setPeriod] = useState<'7d' | '30d' | '90d'>('30d');
   const [searchQuery, setSearchQuery] = useState('');
-  const [platformFilter, setPlatformFilter] = useState<'All' | 'Instagram' | 'Facebook'>('All');
-  const [segmentFilter, setSegmentFilter] = useState<string>('All');
-  const [zoneFilter, setZoneFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'reach' | 'posts' | 'er' | 'followers' | 'avgReach'>('reach');
   const [publishedPostTypeFilter, setPublishedPostTypeFilter] = useState<'all' | 'reels' | 'carousels' | 'images'>('all');
 
@@ -619,9 +616,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
   const filteredCompetitors = useMemo(() => {
     const filtered = scaledCompetitors.filter(c => {
-      if (platformFilter !== 'All' && c.platform !== platformFilter) return false;
-      if (segmentFilter !== 'All' && c.segment !== segmentFilter) return false;
-      if (zoneFilter !== 'All' && c.zone !== zoneFilter) return false;
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase();
         const matches =
@@ -642,7 +636,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
       if (sortBy === 'avgReach') return b.avgReachPerPost - a.avgReachPerPost;
       return b.periodReach - a.periodReach;
     });
-  }, [scaledCompetitors, platformFilter, segmentFilter, zoneFilter, searchQuery, sortBy]);
+  }, [scaledCompetitors, searchQuery, sortBy]);
 
   const externalCompetitors = useMemo(
     () => filteredCompetitors.filter(c => !c.isOwnBrand),
@@ -853,13 +847,9 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     };
   }, [externalCompetitors, scaledCompetitors, ownBrandRow, publishedPostTypeFilter]);
 
-  const hasActiveFilters =
-    platformFilter !== 'All' || segmentFilter !== 'All' || zoneFilter !== 'All' || searchQuery.trim() !== '';
+  const hasActiveFilters = searchQuery.trim() !== '';
 
   const handleResetFilters = () => {
-    setPlatformFilter('All');
-    setSegmentFilter('All');
-    setZoneFilter('All');
     setSearchQuery('');
   };
 
@@ -1315,48 +1305,6 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             </div>
 
             <SocionixSingleFilter
-              label="Platform"
-              value={platformFilter}
-              defaultValue="All"
-              onChange={(val) => setPlatformFilter(val as 'All' | 'Instagram' | 'Facebook')}
-              options={[
-                { value: 'All', label: 'All Platforms' },
-                { value: 'Instagram', label: 'Instagram', dotColor: '#E1306C' },
-                { value: 'Facebook', label: 'Facebook', dotColor: '#1877F2' }
-              ]}
-              className="flex-1 min-w-[145px] lg:max-w-[175px]"
-            />
-
-            <SocionixSingleFilter
-              label="Segment"
-              value={segmentFilter}
-              defaultValue="All"
-              onChange={setSegmentFilter}
-              options={[
-                { value: 'All', label: 'All Segments' },
-                { value: 'Two Wheeler Dealer', label: 'Two Wheeler Dealer' },
-                { value: 'EV Showroom', label: 'EV Showroom' },
-                { value: 'Superbike Studio', label: 'Superbike Studio' }
-              ]}
-              className="flex-1 min-w-[165px] lg:max-w-[205px]"
-            />
-
-            <SocionixSingleFilter
-              label="Zone"
-              value={zoneFilter}
-              defaultValue="All"
-              onChange={setZoneFilter}
-              options={[
-                { value: 'All', label: 'All Zones' },
-                { value: 'North', label: 'North Zone' },
-                { value: 'South', label: 'South Zone' },
-                { value: 'West', label: 'West Zone' },
-                { value: 'East', label: 'East Zone' }
-              ]}
-              className="flex-1 min-w-[135px] lg:max-w-[160px]"
-            />
-
-            <SocionixSingleFilter
               label="Sort By"
               value={sortBy}
               defaultValue="reach"
@@ -1368,7 +1316,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 { value: 'avgReach', label: 'Avg Reach / Post' },
                 { value: 'followers', label: 'Followers' }
               ]}
-              className="flex-1 min-w-[155px] lg:max-w-[180px]"
+              align="right"
+              className="flex-1 min-w-[165px] lg:max-w-[200px]"
             />
 
             {hasActiveFilters && (

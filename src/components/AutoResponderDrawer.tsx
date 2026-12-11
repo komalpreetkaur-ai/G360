@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ChevronDown, ChevronUp, MessageSquareText, Star, X } from 'lucide-react';
 
 export interface AutoResponderTier {
   id: '1_2' | '3' | '4_5';
@@ -39,6 +40,27 @@ interface AutoResponderDrawerProps {
   onSaveTiers: (updated: AutoResponderTier[], savedTitle?: string) => void;
 }
 
+const TIER_META: Record<
+  AutoResponderTier['id'],
+  { badge: string; badgeClass: string; starColor: string }
+> = {
+  '1_2': {
+    badge: '1–2',
+    badgeClass: 'bg-rose-50 text-rose-600 border-rose-200/80',
+    starColor: 'text-rose-500 fill-rose-500',
+  },
+  '3': {
+    badge: '3',
+    badgeClass: 'bg-amber-50 text-amber-600 border-amber-200/80',
+    starColor: 'text-amber-500 fill-amber-500',
+  },
+  '4_5': {
+    badge: '4–5',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+    starColor: 'text-emerald-600 fill-emerald-600',
+  },
+};
+
 export function AutoResponderDrawer({
   storeCode,
   tiers,
@@ -51,6 +73,8 @@ export function AutoResponderDrawer({
   useEffect(() => {
     setDraftTiers(tiers);
   }, [tiers]);
+
+  const activeCount = draftTiers.filter((t) => t.enabled).length;
 
   const handleToggleTier = (id: '1_2' | '3' | '4_5', e: React.MouseEvent) => {
     e.stopPropagation();
@@ -81,114 +105,184 @@ export function AutoResponderDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/25 backdrop-blur-[1px] animate-fade-in">
-      <div className="fixed inset-0" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex justify-end">
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
+        onClick={onClose}
+      />
 
-      <aside className="relative z-10 w-full max-w-[430px] h-full bg-[#F8FAFC] shadow-2xl border-l border-slate-200 flex flex-col">
-        {/* Drawer Header */}
-        <div className="bg-white px-5 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
-          <h2 className="text-[15.5px] font-bold text-[#111827] tracking-tight">
-            Auto Responder - {storeCode}
-          </h2>
+      {/* Slide-over Panel */}
+      <motion.aside
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ type: 'tween', ease: [0.34, 1.2, 0.64, 1], duration: 0.28 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Auto Responder - ${storeCode}`}
+        className="relative z-10 w-full max-w-[490px] h-full bg-white shadow-2xl border-l border-border-default flex flex-col font-sans"
+      >
+        {/* Product Header */}
+        <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center shrink-0">
+              <MessageSquareText size={17} />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h2 className="text-[15.5px] font-black text-slate-900 tracking-tight truncate">
+                  Auto Responder
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-black shrink-0">
+                  {storeCode}
+                </span>
+              </div>
+              <p className="text-[11.5px] font-medium text-slate-500 mt-0.5 truncate">
+                Automated review replies grouped by star rating
+              </p>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-500 transition-colors cursor-pointer shrink-0"
             aria-label="Close Auto Responder"
           >
             <X size={17} />
           </button>
         </div>
 
-        {/* Accordion Content */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-0">
-          <div className="bg-white border-b border-slate-200 shadow-xs divide-y divide-slate-200">
-            {draftTiers.map((tier) => {
-              const isExpanded = expandedId === tier.id;
-              return (
-                <div key={tier.id} className="bg-white">
-                  {/* Accordion Header */}
-                  <div
-                    onClick={() => setExpandedId(isExpanded ? null : tier.id)}
-                    className="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition-colors select-none"
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      {/* Material-style Switch */}
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={tier.enabled}
-                        aria-label={`Toggle ${tier.title}`}
-                        onClick={(e) => handleToggleTier(tier.id, e)}
-                        className="relative w-9 h-5 flex items-center cursor-pointer shrink-0"
-                      >
-                        <span
-                          className={`w-8 h-3.5 rounded-full transition-colors ${
-                            tier.enabled ? 'bg-[#9BC2F7]' : 'bg-slate-300'
-                          }`}
-                        />
-                        <span
-                          className={`absolute w-5 h-5 rounded-full shadow-sm transition-transform ${
-                            tier.enabled
-                              ? 'translate-x-4 bg-[#1677FF]'
-                              : 'translate-x-0 bg-white border border-slate-300'
-                          }`}
-                        />
-                      </button>
+        {/* Scrollable Card Stack */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-5 flex flex-col gap-3.5">
+          {draftTiers.map((tier) => {
+            const isExpanded = expandedId === tier.id;
+            const meta = TIER_META[tier.id];
+            return (
+              <div
+                key={tier.id}
+                className={`rounded-2xl border bg-white transition-all overflow-hidden ${
+                  isExpanded
+                    ? 'border-blue-300 shadow-sm ring-2 ring-blue-500/10'
+                    : 'border-slate-200/90 shadow-2xs hover:border-slate-300'
+                }`}
+              >
+                {/* Accordion Card Header */}
+                <div
+                  onClick={() => setExpandedId(isExpanded ? null : tier.id)}
+                  className="px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer select-none"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    {/* Modern Toggle Switch */}
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={tier.enabled}
+                      aria-label={`Toggle ${tier.title}`}
+                      onClick={(e) => handleToggleTier(tier.id, e)}
+                      className={`w-10 h-5 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0 ${
+                        tier.enabled ? 'bg-[#1867FF]' : 'bg-slate-200'
+                      }`}
+                    >
+                      <span
+                        className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+                          tier.enabled ? 'translate-x-5' : 'translate-x-0'
+                        }`}
+                      />
+                    </button>
 
-                      <span className="text-[14px] font-medium text-[#111827] truncate">
-                        {tier.title}
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-black shrink-0 ${meta.badgeClass}`}
+                    >
+                      <Star size={10} className={meta.starColor} />
+                      {meta.badge}
+                    </span>
+
+                    <span className="text-[13px] font-extrabold text-slate-800 truncate">
+                      {tier.title}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                      isExpanded
+                        ? 'bg-blue-50 text-[#1867FF]'
+                        : 'bg-slate-50 text-slate-400'
+                    }`}
+                  >
+                    {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </span>
+                </div>
+
+                {/* Expanded Body */}
+                {isExpanded && (
+                  <div className="px-4 pb-4 pt-3 border-t border-slate-100 animate-fade-in">
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                        Auto Responder Content
+                      </label>
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">
+                        {tier.content.length}/500 Characters
                       </span>
                     </div>
 
-                    {isExpanded ? (
-                      <ChevronUp size={15} className="text-slate-600 shrink-0" />
-                    ) : (
-                      <ChevronDown size={15} className="text-slate-600 shrink-0" />
-                    )}
-                  </div>
+                    <textarea
+                      rows={5}
+                      maxLength={500}
+                      value={tier.content}
+                      onChange={(e) => handleContentChange(tier.id, e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-[12.5px] font-medium leading-relaxed text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
+                    />
 
-                  {/* Expanded Body */}
-                  {isExpanded && (
-                    <div className="px-5 pb-5 pt-1 animate-fade-in">
-                      <label className="block text-[13px] font-medium text-[#111827] mb-1.5">
-                        Auto Responder Content
-                      </label>
-                      <textarea
-                        rows={5}
-                        maxLength={500}
-                        value={tier.content}
-                        onChange={(e) => handleContentChange(tier.id, e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-[5px] border border-slate-300 bg-white text-[13.5px] leading-relaxed text-[#111827] outline-none focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/15 transition-all resize-y"
-                      />
-                      <div className="text-right text-[12.5px] font-medium text-[#111827] mt-1.5">
-                        {tier.content.length}/500 Characters
-                      </div>
-
-                      <div className="flex items-center justify-end gap-2.5 mt-4">
-                        <button
-                          type="button"
-                          onClick={() => handleCancelTier(tier.id)}
-                          className="px-4 py-1.5 rounded-[4px] border border-slate-300 bg-white text-[12px] font-bold uppercase tracking-wide text-[#111827] hover:bg-slate-50 transition-colors cursor-pointer"
-                        >
-                          CANCEL
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSaveTier(tier)}
-                          className="px-5 py-1.5 rounded-[4px] bg-[#0D6EFD] text-white text-[12px] font-bold uppercase tracking-wide hover:bg-[#0B5ED7] transition-colors cursor-pointer shadow-xs"
-                        >
-                          SAVE
-                        </button>
-                      </div>
+                    <div className="flex items-center justify-end gap-2.5 mt-3.5">
+                      <button
+                        type="button"
+                        onClick={() => handleCancelTier(tier.id)}
+                        className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSaveTier(tier)}
+                        className="px-5 py-2 rounded-xl bg-[#1867FF] text-white text-[12px] font-extrabold hover:bg-[#0E57E8] active:scale-95 transition-all cursor-pointer shadow-xs"
+                      >
+                        Save
+                      </button>
                     </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
-      </aside>
+
+        {/* Footer Status Strip */}
+        <div className="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                activeCount > 0 ? 'bg-emerald-500' : 'bg-slate-300'
+              }`}
+            />
+            <span className="text-[12px] font-bold text-slate-600">
+              {activeCount} of {draftTiers.length} responders active
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[12px] font-extrabold text-slate-700 transition-colors cursor-pointer"
+          >
+            Done
+          </button>
+        </div>
+      </motion.aside>
     </div>
   );
 }

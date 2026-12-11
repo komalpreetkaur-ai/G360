@@ -401,32 +401,10 @@ export interface Filters {
   platform: string[];
   postType: string[];
   dateRange: string;
-  businessVertical: string;
   zone: string;
   region: string;
   dealerGroup: string;
   dealer: string;
-}
-
-export function getPostBusinessVertical(post: Post): 'Two Wheelers' | 'Four Wheelers' | 'Premium Motorcycles' {
-  const haystack = `${post.accountName} ${post.caption} ${post.hashtags.join(' ')}`.toLowerCase();
-  if (
-    haystack.includes('adv 390') ||
-    haystack.includes('enduro') ||
-    haystack.includes('fmsci') ||
-    haystack.includes('ktmadventure')
-  ) {
-    return 'Premium Motorcycles';
-  }
-  if (
-    haystack.includes('drive in style') ||
-    haystack.includes('socionix motors') ||
-    haystack.includes('test track') ||
-    haystack.includes('new dealership')
-  ) {
-    return 'Four Wheelers';
-  }
-  return 'Two Wheelers';
 }
 
 export function getDealerGroupName(outletName: string): string {
@@ -465,7 +443,6 @@ export function UtilityRow({
     platform: [],
     postType: [],
     dateRange: 'Last 30 Days',
-    businessVertical: 'All',
     zone: 'All',
     region: 'All',
     dealerGroup: 'All',
@@ -475,7 +452,6 @@ export function UtilityRow({
   const [stagedPlatform, setStagedPlatform] = useState<string>(
     currentFilters.platform.length === 1 ? currentFilters.platform[0] : 'All'
   );
-  const [stagedVertical, setStagedVertical] = useState<string>(currentFilters.businessVertical || 'All');
   const [stagedZone, setStagedZone] = useState<string>(currentFilters.zone || 'All');
   const [stagedRegion, setStagedRegion] = useState<string>(currentFilters.region || 'All');
   const [stagedDealerGroup, setStagedDealerGroup] = useState<string>(currentFilters.dealerGroup || 'All');
@@ -483,14 +459,12 @@ export function UtilityRow({
 
   useEffect(() => {
     setStagedPlatform(currentFilters.platform.length === 1 ? currentFilters.platform[0] : 'All');
-    setStagedVertical(currentFilters.businessVertical || 'All');
     setStagedZone(currentFilters.zone || 'All');
     setStagedRegion(currentFilters.region || 'All');
     setStagedDealerGroup(currentFilters.dealerGroup || 'All');
     setStagedDealer(currentFilters.dealer || 'All');
   }, [
     currentFilters.platform,
-    currentFilters.businessVertical,
     currentFilters.zone,
     currentFilters.region,
     currentFilters.dealerGroup,
@@ -524,7 +498,6 @@ export function UtilityRow({
       onFilterChange({
         ...currentFilters,
         platform: stagedPlatform === 'All' ? [] : [stagedPlatform],
-        businessVertical: stagedVertical,
         zone: stagedZone,
         region: stagedRegion,
         dealerGroup: stagedDealerGroup,
@@ -535,7 +508,6 @@ export function UtilityRow({
 
   const handleClearFilters = () => {
     setStagedPlatform('All');
-    setStagedVertical('All');
     setStagedZone('All');
     setStagedRegion('All');
     setStagedDealerGroup('All');
@@ -546,7 +518,6 @@ export function UtilityRow({
         platform: [],
         postType: [],
         dateRange: currentFilters.dateRange,
-        businessVertical: 'All',
         zone: 'All',
         region: 'All',
         dealerGroup: 'All',
@@ -559,7 +530,7 @@ export function UtilityRow({
     <div className="bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 relative z-30">
       <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs flex flex-col gap-3">
         {/* Top Row: Content & Channel Filters + Date Period */}
-        <div className="pb-3 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
+        <div className="pb-3 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
           <SocionixMultiFilter
             label="Posted By"
             options={['AGL', 'Brands', 'Dealer']}
@@ -584,20 +555,7 @@ export function UtilityRow({
               { value: 'Facebook', label: 'Facebook', dotColor: '#1877F2' },
               { value: 'Instagram', label: 'Instagram', dotColor: '#E1306C' }
             ]}
-            className="w-full"
-          />
-          <SocionixSingleFilter
-            label="Business Vertical"
-            value={stagedVertical}
-            defaultValue="All"
-            onChange={setStagedVertical}
-            options={[
-              { value: 'All', label: 'All Verticals' },
-              { value: 'Two Wheelers', label: 'Two Wheelers' },
-              { value: 'Four Wheelers', label: 'Four Wheelers' },
-              { value: 'Premium Motorcycles', label: 'Premium Motorcycles' }
-            ]}
-            className="w-full"
+            className="w-full sm:col-span-2 lg:col-span-1"
             align="right"
           />
           <DateFilter 

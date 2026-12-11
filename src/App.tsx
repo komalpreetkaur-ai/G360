@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sidebar, PlatformBrandLogo } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
-import { UtilityRow, Filters, getPostBusinessVertical, getDealerGroupName } from './components/UtilityRow';
+import { UtilityRow, Filters, getDealerGroupName } from './components/UtilityRow';
 import { StatsStrip } from './components/StatsStrip';
 import { TabBar } from './components/TabBar';
 import { PostCard } from './components/PostCard';
@@ -57,7 +57,6 @@ export default function App() {
     platform: [],
     postType: [],
     dateRange: 'Last 30 Days',
-    businessVertical: 'All',
     zone: 'All',
     region: 'All',
     dealerGroup: 'All',
@@ -117,10 +116,6 @@ export default function App() {
       if (!filters.postedBy.includes(mappedRole)) {
         match = false;
       }
-    }
-
-    if (filters.businessVertical !== 'All' && getPostBusinessVertical(post) !== filters.businessVertical) {
-      match = false;
     }
 
     if (filters.zone !== 'All') {

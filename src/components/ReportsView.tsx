@@ -646,7 +646,6 @@ export function ReportsView() {
   const calendarRef = useRef<HTMLDivElement>(null);
 
   // Staged filter states (matching the dropdowns in filter sequence)
-  const [stagedVertical, setStagedVertical] = useState<string>('All');
   const [stagedZone, setStagedZone] = useState<string>('All');
   const [stagedRegion, setStagedRegion] = useState<string>('All');
   const [stagedDealerGroup, setStagedDealerGroup] = useState<string>('All');
@@ -655,7 +654,6 @@ export function ReportsView() {
 
   // Applied filter states (committed when user clicks "Apply")
   const [appliedFilters, setAppliedFilters] = useState({
-    vertical: 'All',
     zone: 'All',
     region: 'All',
     dealerGroup: 'All',
@@ -709,7 +707,6 @@ export function ReportsView() {
   }, []);
 
   // Filter Option Lists
-  const verticalOptions = ['All', 'Two Wheelers', 'Four Wheelers', 'Premium Motorcycles'];
   const zoneOptions = ['All', 'North', 'South', 'East', 'West'];
   const regionOptions = ['All', 'Delhi', 'Bangalore', 'Kolkata', 'Mumbai'];
   const dealerGroupOptions = useMemo(() => {
@@ -726,7 +723,6 @@ export function ReportsView() {
   const hasActiveFilters = Boolean(
     range?.from || 
     datePreset !== 'Select Period' ||
-    appliedFilters.vertical !== 'All' || 
     appliedFilters.zone !== 'All' || 
     appliedFilters.region !== 'All' || 
     appliedFilters.dealerGroup !== 'All' || 
@@ -738,7 +734,6 @@ export function ReportsView() {
   // Apply filters handler
   const handleApplyFilters = () => {
     setAppliedFilters({
-      vertical: stagedVertical,
       zone: stagedZone,
       region: stagedRegion,
       dealerGroup: stagedDealerGroup,
@@ -750,14 +745,12 @@ export function ReportsView() {
 
   // Clear all filters handler
   const handleClearFilters = () => {
-    setStagedVertical('All');
     setStagedZone('All');
     setStagedRegion('All');
     setStagedDealerGroup('All');
     setStagedDealer('All');
     setStagedPlatform('All');
     setAppliedFilters({
-      vertical: 'All',
       zone: 'All',
       region: 'All',
       dealerGroup: 'All',
@@ -825,11 +818,7 @@ export function ReportsView() {
 
     return mockReportData
       .filter(row => {
-        // 1. Business Vertical
-        if (appliedFilters.vertical !== 'All' && row.vertical !== appliedFilters.vertical) {
-          return false;
-        }
-        // 2. Zones
+        // 1. Zones
         if (appliedFilters.zone !== 'All' && row.zone !== appliedFilters.zone) {
           return false;
         }
@@ -1100,7 +1089,7 @@ export function ReportsView() {
     label: string, 
     value: string, 
     options: string[], 
-    type: 'vertical' | 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform',
+    type: 'zone' | 'region' | 'dealerGroup' | 'dealer' | 'platform',
     setValue: (val: string) => void
   ) => {
     const formattedOptions = options.map((option) => ({
@@ -1108,7 +1097,7 @@ export function ReportsView() {
       label: option === 'All' ? (label === 'Platform' ? 'All Platforms' : `All ${label}`) : option,
       dotColor: option === 'Facebook' ? '#1877F2' : option === 'Instagram' ? '#E4405F' : undefined
     }));
-    const widthClass = type === 'vertical' ? 'flex-[1.25] min-w-[155px]' : 'flex-1 min-w-[115px]';
+    const widthClass = 'flex-1 min-w-[115px]';
     const align = type === 'dealerGroup' || type === 'dealer' ? 'right' : 'left';
 
     return (
@@ -1639,16 +1628,13 @@ export function ReportsView() {
 
           </div>
 
-          {/* Bottom Row: Filter Sequence (Platform -> Business Vertical -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
+          {/* Bottom Row: Filter Sequence (Platform -> Zones -> Regions -> Dealer Group -> Dealer -> Apply -> Clear) */}
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 w-full">
             
             {/* 1. Platform (First) */}
             {renderFilterDropdown('Platform', stagedPlatform, platformOptions, 'platform', setStagedPlatform)}
-
-            {/* 2. Business Vertical */}
-            {renderFilterDropdown('Business Vertical', stagedVertical, verticalOptions, 'vertical', setStagedVertical)}
             
-            {/* 3. Zones */}
+            {/* 2. Zones */}
             {renderFilterDropdown('Zones', stagedZone, zoneOptions, 'zone', setStagedZone)}
             
             {/* 4. Regions */}

@@ -302,6 +302,12 @@ function GeoBizFilterBar({
   setOpenDropdown,
   onClearFilters
 }: GeoBizFilterBarProps) {
+  const [dropdownSearch, setDropdownSearch] = useState('');
+
+  useEffect(() => {
+    setDropdownSearch('');
+  }, [openDropdown]);
+
   const activeFilterCount = useMemo(() => {
     return Object.values(filters).filter(arr => Array.isArray(arr) && arr.length > 0).length;
   }, [filters]);
@@ -316,6 +322,11 @@ function GeoBizFilterBar({
           const selectedArr = filters[filterKey] || [];
           const selectedCount = selectedArr.length;
           const isDropdownOpen = openDropdown === filterKey;
+          const allOptions = filterOptions[filterKey].filter(opt => opt !== 'All' && opt !== 'ALL');
+          const visibleOptions = allOptions.filter(opt =>
+            opt.toLowerCase().includes(dropdownSearch.trim().toLowerCase())
+          );
+          const allSelected = allOptions.length > 0 && allOptions.every(opt => selectedArr.includes(opt));
 
           return (
             <div key={filterKey} className={`relative flex-1 min-w-[120px] ${isDropdownOpen ? 'z-50' : 'z-10'}`}>
@@ -335,7 +346,7 @@ function GeoBizFilterBar({
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
                     <span className="px-2 py-0.5 rounded-full text-[10.5px] font-black bg-blue-600 text-white">
-                      {selectedCount}
+                      {allSelected ? 'All' : selectedCount}
                     </span>
                   )}
                   <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
@@ -346,8 +357,11 @@ function GeoBizFilterBar({
               {isDropdownOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-                  <div className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2.5 z-50 w-64 max-h-64 overflow-y-auto custom-scrollbar animate-scale-in">
-                    <div className="px-2 py-1.5 border-b border-slate-100 mb-1 flex items-center justify-between">
+                  <div
+                    className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2.5 z-50 w-64 animate-scale-in"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="px-2 py-1.5 border-b border-slate-100 mb-2 flex items-center justify-between">
                       <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
                       {selectedCount > 0 && (
                         <button
@@ -360,34 +374,74 @@ function GeoBizFilterBar({
                       )}
                     </div>
 
-                    {filterOptions[filterKey].filter(opt => opt !== 'All').map(opt => {
-                      const isChecked = selectedArr.includes(opt);
-                      return (
+                    {/* Search Input */}
+                    <div className="mb-2 px-0.5">
+                      <input
+                        type="text"
+                        value={dropdownSearch}
+                        onChange={(e) => setDropdownSearch(e.target.value)}
+                        placeholder="Search"
+                        className="w-full h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50/60 focus:bg-white text-[12px] font-semibold text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                      />
+                    </div>
+
+                    <div className="max-h-52 overflow-y-auto custom-scrollbar">
+                      {/* ALL Checkbox Row */}
+                      {dropdownSearch.trim() === '' && allOptions.length > 0 && (
                         <label
-                          key={opt}
                           className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                            isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                            allSelected ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
                           }`}
-                          onClick={(e) => e.stopPropagation()}
                         >
-                          <span className="truncate pr-2">{opt}</span>
+                          <span className="truncate pr-2">ALL</span>
                           <input
                             type="checkbox"
-                            checked={isChecked}
+                            checked={allSelected}
                             onChange={() => {
-                              setFilters(prev => {
-                                const current = prev[filterKey] || [];
-                                const updated = current.includes(opt)
-                                  ? current.filter(item => item !== opt)
-                                  : [...current, opt];
-                                return { ...prev, [filterKey]: updated };
-                              });
+                              setFilters(prev => ({
+                                ...prev,
+                                [filterKey]: allSelected ? [] : [...allOptions],
+                              }));
                             }}
                             className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
                           />
                         </label>
-                      );
-                    })}
+                      )}
+
+                      {visibleOptions.length > 0 ? (
+                        visibleOptions.map(opt => {
+                          const isChecked = selectedArr.includes(opt);
+                          return (
+                            <label
+                              key={opt}
+                              className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                              }`}
+                            >
+                              <span className="truncate pr-2">{opt}</span>
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => {
+                                  setFilters(prev => {
+                                    const current = prev[filterKey] || [];
+                                    const updated = current.includes(opt)
+                                      ? current.filter(item => item !== opt)
+                                      : [...current, opt];
+                                    return { ...prev, [filterKey]: updated };
+                                  });
+                                }}
+                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                              />
+                            </label>
+                          );
+                        })
+                      ) : (
+                        <div className="px-3 py-3 text-[12px] text-slate-400 text-center">
+                          No options match
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </>
               )}
@@ -821,7 +875,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // Filter option definitions (Outlet at end)
   const filterOptions = {
-    channel: ['All', 'Google Search', 'Google Maps', 'Direct Web', 'Social GMB'],
+    channel: ['All', 'bajaj mc', 'chetak', 'ktm', 'triumph'],
     zone: ['NORTH', 'SOUTH', 'EAST', 'WEST', 'CENTRAL'],
     region: ['DELHI NCR', 'MAHARASHTRA', 'KARNATAKA', 'MANIPUR', 'WEST BENGAL', 'ASSAM', 'FLORIDA', 'CALIFORNIA'],
     city: ['GURUGRAM', 'DELHI', 'PUNE', 'BANGALORE', 'SANGAMNER', 'SATANA', 'IMPHAL', 'BANGAON', 'MIAMI'],
@@ -992,7 +1046,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '2',
       post: 'No',
       address: '1st Floor NH-2 Airport Road opposite Shivz Mahindra Showroom, Imphal, Manipur, 795001',
-      channel: 'Google Search'
+      channel: 'triumph'
     },
     {
       name: 'Sai Service Bajaj',
@@ -1023,7 +1077,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '32',
       post: 'Yes',
       address: 'Orange City Hospital Square, Kamala Chowk, Nagpur, Maharashtra 440025',
-      channel: 'Google Search'
+      channel: 'bajaj mc'
     },
     {
       name: 'JSB Bajaj',
@@ -1054,7 +1108,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '8',
       post: 'Yes',
       address: '392, 100 Feet Road, Gandhipuram, Coimbatore',
-      channel: 'Google Search'
+      channel: 'bajaj mc'
     },
     {
       name: 'KTM Central',
@@ -1085,7 +1139,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '5',
       post: 'No',
       address: 'Badnera Rd, behind Bhartiya College, Sharda Nagar, Amravati, Maharashtra 444605',
-      channel: 'Google Search'
+      channel: 'ktm'
     },
     {
       name: 'KTM BANGAON',
@@ -1116,7 +1170,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '11',
       post: 'Yes',
       address: 'Subhas Pally Rd, Bangaon, West Bengal 743235',
-      channel: 'Google Maps'
+      channel: 'ktm'
     },
     {
       name: 'Triumph Nagaon',
@@ -1147,7 +1201,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '1',
       post: 'No',
       address: 'AT Road Nagaon, Sensuwa, Assam, 782002',
-      channel: 'Google Search'
+      channel: 'triumph'
     },
     {
       name: 'JSB Bajaj Gurugram',
@@ -1178,7 +1232,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '29',
       post: 'Yes',
       address: 'Ground Floor, Surya Kiran Complex, Sector 14, Gurugram, Haryana, 122007',
-      channel: 'Google Search'
+      channel: 'bajaj mc'
     },
     {
       name: 'Malpani Bajaj Sangamner',
@@ -1209,7 +1263,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '16',
       post: 'Yes',
       address: 'Nashik - Pune Hwy, opposite Market Yard, Sangamner, Maharashtra, 422605',
-      channel: 'Google Maps'
+      channel: 'bajaj mc'
     },
     {
       name: 'Triumph Devanahalli',
@@ -1240,7 +1294,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '3',
       post: 'No',
       address: 'NH-44 Airport Approach Road, Devanahalli, Bengaluru, Karnataka, 562110',
-      channel: 'Google Search'
+      channel: 'triumph'
     },
     {
       name: 'Siddhi Bajaj Satana',
@@ -1271,7 +1325,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '4',
       post: 'No',
       address: 'Tahsil Road, Deep Nagar, Satana, Maharashtra 423301',
-      channel: 'Google Maps'
+      channel: 'bajaj mc'
     },
     {
       name: 'Chetak Experience Center',
@@ -1302,7 +1356,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       rev30: '38',
       post: 'Yes',
       address: '100 Feet Rd, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
-      channel: 'Google Search'
+      channel: 'chetak'
     }
   ];
 
@@ -1312,7 +1366,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Filter auditStoresList dynamically based on active filters
   const filteredAuditStores = useMemo(() => {
     return auditStoresList.filter(store => {
-      if (filters.channel && filters.channel.length > 0 && !filters.channel.includes(store.channel || 'Google Search')) return false;
+      if (filters.channel && filters.channel.length > 0 && !filters.channel.some(c => c.toLowerCase() === (store.channel || '').toLowerCase())) return false;
       if (filters.zone && filters.zone.length > 0 && !filters.zone.map(z => z.toUpperCase()).includes(store.zone.toUpperCase())) return false;
       if (filters.region && filters.region.length > 0 && !filters.region.map(r => r.toUpperCase()).includes(store.region.toUpperCase())) return false;
       if (filters.city && filters.city.length > 0 && !filters.city.map(c => c.toUpperCase()).includes(store.city.toUpperCase())) return false;
@@ -1670,6 +1724,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // Filtered stores table list
   const filteredStores = useMemo(() => {
     return mockStores.filter(store => {
+      if (filters.channel && filters.channel.length > 0 && !filters.channel.some(c => c.toLowerCase() === store.brand.toLowerCase())) return false;
       if (filters.zone && filters.zone.length > 0 && store.zone && !filters.zone.map(z => z.toUpperCase()).includes(store.zone.toUpperCase())) return false;
       if (filters.region && filters.region.length > 0 && store.region && !filters.region.map(r => r.toUpperCase()).includes(store.region.toUpperCase())) return false;
       if (filters.city && filters.city.length > 0 && store.city && !filters.city.map(c => c.toUpperCase()).includes(store.city.toUpperCase())) return false;
@@ -1701,6 +1756,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       // Find matching store to apply quick filters
       const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
       if (matchingStore) {
+        if (filters.channel && filters.channel.length > 0 && !filters.channel.some(c => c.toLowerCase() === matchingStore.brand.toLowerCase())) return;
         if (filters.zone && filters.zone.length > 0 && matchingStore.zone && !filters.zone.map(z => z.toUpperCase()).includes(matchingStore.zone.toUpperCase())) return;
         if (filters.region && filters.region.length > 0 && matchingStore.region && !filters.region.map(r => r.toUpperCase()).includes(matchingStore.region.toUpperCase())) return;
         if (filters.city && filters.city.length > 0 && matchingStore.city && !filters.city.map(c => c.toUpperCase()).includes(matchingStore.city.toUpperCase())) return;
@@ -1743,6 +1799,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       // Find matching store to apply quick filters
       const matchingStore = mockStores.find(s => s.storeCode === row.storeCode);
       if (matchingStore) {
+        if (filters.channel && filters.channel.length > 0 && !filters.channel.some(c => c.toLowerCase() === matchingStore.brand.toLowerCase())) return false;
         if (filters.zone && filters.zone.length > 0 && matchingStore.zone && !filters.zone.map(z => z.toUpperCase()).includes(matchingStore.zone.toUpperCase())) return false;
         if (filters.region && filters.region.length > 0 && matchingStore.region && !filters.region.map(r => r.toUpperCase()).includes(matchingStore.region.toUpperCase())) return false;
         if (filters.city && filters.city.length > 0 && matchingStore.city && !filters.city.map(c => c.toUpperCase()).includes(matchingStore.city.toUpperCase())) return false;

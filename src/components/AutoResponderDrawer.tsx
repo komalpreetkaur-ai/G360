@@ -312,13 +312,6 @@ export function AutoResponderDrawer({
     }
   };
 
-  const handleDraftManualWithAi = (tier: AutoResponderTier) => {
-    const nextVariant = aiVariantMap[tier.id] + 1;
-    setAiVariantMap((prev) => ({ ...prev, [tier.id]: nextVariant }));
-    const generated = generateAiReply(tier.id, tier.aiTone, nextVariant, tier.aiPrompt);
-    updateTierField(tier.id, 'content', generated);
-  };
-
   const handleCancelTier = (id: '1_2' | '3' | '4_5') => {
     const savedTier = tiers.find((t) => t.id === id);
     if (savedTier) {
@@ -716,31 +709,21 @@ export function AutoResponderDrawer({
                       </div>
                     ) : (
                       <div className="space-y-3">
-                        {/* Manual Content Header with "Write with AI" quick helper */}
+                        {/* Manual Content Header */}
                         <div className="flex items-center justify-between gap-2">
                           <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                             Auto Responder Content
                           </label>
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleDraftManualWithAi(tier)}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100/80 text-[11px] font-extrabold transition-colors cursor-pointer"
-                            >
-                              <Sparkles size={11} />
-                              Draft with AI
-                            </button>
-                            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">
-                              {tier.content.length}/500 Characters
-                            </span>
-                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">
+                            {tier.content.length}/500 Characters
+                          </span>
                         </div>
 
                         <textarea
                           ref={(el) => {
                             textareaRefs.current[`${tier.id}-content`] = el;
                           }}
-                          rows={4}
+                          rows={5}
                           maxLength={500}
                           value={tier.content}
                           onChange={(e) =>
@@ -749,20 +732,6 @@ export function AutoResponderDrawer({
                           placeholder="Write your reply template. Click a placeholder above to insert {{dealer_name}} or {{contact_number}}..."
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-[12.5px] font-medium leading-relaxed text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
                         />
-
-                        {/* Live Placeholder Preview in Manual Mode */}
-                        <div className="rounded-xl bg-slate-50/80 border border-slate-200/70 px-3 py-2.5">
-                          <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                            Rendered Preview ({meta.sampleAuthor.split(' ')[0]})
-                          </div>
-                          <div className="text-[12px] leading-relaxed text-slate-700">
-                            {renderHighlightedPreview(tier.content, {
-                              dealer_name: dealerPlaceholderVal,
-                              contact_number: contactPlaceholderVal,
-                              customer_name: meta.sampleAuthor.split(' ')[0],
-                            })}
-                          </div>
-                        </div>
                       </div>
                     )}
 

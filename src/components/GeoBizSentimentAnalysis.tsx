@@ -102,20 +102,21 @@ const ASPECT_METRICS: AspectMetric[] = [
 ];
 
 const WORD_CLOUD_TOKENS: WordCloudToken[] = [
-  { id: 'wc-1', word: 'Friendly Staff', count: 1482, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[22px] font-extrabold' },
-  { id: 'wc-2', word: 'Smooth Delivery', count: 1120, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[20px] font-extrabold' },
-  { id: 'wc-3', word: 'Great Experience', count: 1240, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[21px] font-extrabold' },
-  { id: 'wc-4', word: 'Clean Workshop', count: 945, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[18px] font-bold' },
-  { id: 'wc-5', word: 'Waiting Time', count: 598, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[17px] font-bold' },
-  { id: 'wc-6', word: 'Helpful Team', count: 980, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[18px] font-bold' },
-  { id: 'wc-7', word: 'Fast Service', count: 860, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[17px] font-bold' },
-  { id: 'wc-8', word: 'Weekend Rush', count: 412, tone: 'Neutral', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[14.5px] font-semibold' },
-  { id: 'wc-9', word: 'Finance Support', count: 718, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[16px] font-bold' },
-  { id: 'wc-10', word: 'Transparent Pricing', count: 640, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[15.5px] font-semibold' },
-  { id: 'wc-11', word: 'Callback Delay', count: 314, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[14.5px] font-semibold' },
-  { id: 'wc-12', word: 'Test Ride', count: 525, tone: 'Neutral', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[15px] font-semibold' },
-  { id: 'wc-13', word: 'On-Time Handover', count: 675, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[15.5px] font-semibold' },
-  { id: 'wc-14', word: 'Spare Parts Delay', count: 245, tone: 'Negative', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[13.5px] font-semibold' },
+  { id: 'wc-1', word: 'Friendly Staff', count: 1482, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[20px] font-extrabold' },
+  { id: 'wc-2', word: 'Smooth Delivery', count: 1120, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[18px] font-extrabold' },
+  { id: 'wc-3', word: 'Great Experience', count: 1240, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[19px] font-extrabold' },
+  { id: 'wc-4', word: 'Waiting Time', count: 598, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[18px] font-extrabold' },
+  { id: 'wc-5', word: 'Clean Workshop', count: 945, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[16px] font-bold' },
+  { id: 'wc-6', word: 'Test Ride', count: 525, tone: 'Neutral', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[18px] font-extrabold' },
+  { id: 'wc-7', word: 'Helpful Team', count: 980, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[16px] font-bold' },
+  { id: 'wc-8', word: 'Weekend Rush', count: 412, tone: 'Neutral', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[17px] font-bold' },
+  { id: 'wc-9', word: 'Fast Service', count: 860, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[15.5px] font-bold' },
+  { id: 'wc-10', word: 'Callback Delay', count: 314, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[16px] font-bold' },
+  { id: 'wc-11', word: 'Finance Support', count: 718, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14.5px] font-bold' },
+  { id: 'wc-12', word: 'Billing Queue', count: 290, tone: 'Neutral', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[15.5px] font-bold' },
+  { id: 'wc-13', word: 'Spare Parts Delay', count: 245, tone: 'Negative', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[15px] font-bold' },
+  { id: 'wc-14', word: 'Transparent Pricing', count: 640, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14px] font-semibold' },
+  { id: 'wc-15', word: 'Service Schedule', count: 365, tone: 'Neutral', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[13.5px] font-semibold' },
 ];
 
 const TREND_POINTS = [
@@ -557,10 +558,10 @@ export function GeoBizSentimentAnalysis({
         </div>
 
         {/* Right: Calm, Airy Review Word Cloud */}
-        <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
+          <div className="flex flex-col gap-3 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center shrink-0">
                 <Cloud size={16} />
               </div>
               <div>
@@ -573,16 +574,16 @@ export function GeoBizSentimentAnalysis({
               </div>
             </div>
 
-            <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl">
+            <div className="inline-flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl w-fit">
               {(['ALL', 'Positive', 'Neutral', 'Negative'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setSentimentFilter(tab)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer border ${
                     sentimentFilter === tab
-                      ? 'bg-white text-[#1867FF] shadow-2xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#1867FF] border-[#1867FF] shadow-2xs'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
                   }`}
                 >
                   {tab === 'ALL' ? 'All' : tab}
@@ -591,8 +592,8 @@ export function GeoBizSentimentAnalysis({
             </div>
           </div>
 
-          {/* Spacious Word Cloud Canvas */}
-          <div className="flex-1 min-h-[290px] rounded-2xl bg-[#F8FAFC] border border-slate-200/70 p-7 flex flex-wrap items-center justify-center content-center gap-x-6 gap-y-4 select-none">
+          {/* Fixed-size Word Cloud Canvas consistent across all tabs */}
+          <div className="h-[310px] overflow-y-auto custom-scrollbar rounded-2xl bg-[#F8FAFC] border border-slate-200/70 p-4 flex flex-wrap items-center justify-center content-center gap-x-3.5 gap-y-2 select-none">
             {filteredWordCloud.length > 0 ? (
               filteredWordCloud.map((item) => {
                 const isSelected = activeWord?.id === item.id;

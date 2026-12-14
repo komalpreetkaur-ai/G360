@@ -102,25 +102,20 @@ const ASPECT_METRICS: AspectMetric[] = [
 ];
 
 const WORD_CLOUD_TOKENS: WordCloudToken[] = [
-  { id: 'wc-1', word: 'Friendly Staff', count: 1482, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[28px] font-black', rotate: '-rotate-1' },
-  { id: 'wc-2', word: 'Helpful Team', count: 980, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[19px] font-extrabold' },
-  { id: 'wc-3', word: 'Smooth Delivery', count: 1120, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[25px] font-black', rotate: 'rotate-1' },
-  { id: 'wc-4', word: 'Clean Workshop', count: 945, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[23px] font-black' },
-  { id: 'wc-5', word: 'Waiting Time', count: 598, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[21px] font-extrabold', rotate: '-rotate-1' },
-  { id: 'wc-6', word: 'Finance Support', count: 718, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[18px] font-extrabold' },
-  { id: 'wc-7', word: 'Fast Service', count: 860, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[22px] font-black', rotate: 'rotate-1' },
-  { id: 'wc-8', word: 'Weekend Rush', count: 412, tone: 'Neutral', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[16px] font-bold' },
-  { id: 'wc-9', word: 'Great Experience', count: 1240, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[26px] font-black' },
-  { id: 'wc-10', word: 'Transparent Pricing', count: 640, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[17px] font-bold', rotate: '-rotate-1' },
-  { id: 'wc-11', word: 'Callback Delay', count: 314, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[16px] font-extrabold' },
-  { id: 'wc-12', word: 'Test Ride', count: 525, tone: 'Neutral', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[17px] font-bold', rotate: 'rotate-1' },
-  { id: 'wc-13', word: 'Skilled Mechanics', count: 790, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[20px] font-extrabold' },
-  { id: 'wc-14', word: 'Documentation Time', count: 336, tone: 'Neutral', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14px] font-bold' },
-  { id: 'wc-15', word: 'On-Time Handover', count: 675, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[18px] font-bold' },
-  { id: 'wc-16', word: 'Spare Parts Delay', count: 245, tone: 'Negative', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[15px] font-bold', rotate: '-rotate-1' },
-  { id: 'wc-17', word: 'Polite Advisor', count: 540, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[16px] font-extrabold' },
-  { id: 'wc-18', word: 'Billing Queue', count: 290, tone: 'Neutral', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[14px] font-semibold' },
-  { id: 'wc-19', word: 'Showroom Ambience', count: 615, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[17px] font-bold', rotate: 'rotate-1' },
+  { id: 'wc-1', word: 'Friendly Staff', count: 1482, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[22px] font-extrabold' },
+  { id: 'wc-2', word: 'Smooth Delivery', count: 1120, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[20px] font-extrabold' },
+  { id: 'wc-3', word: 'Great Experience', count: 1240, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[21px] font-extrabold' },
+  { id: 'wc-4', word: 'Clean Workshop', count: 945, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[18px] font-bold' },
+  { id: 'wc-5', word: 'Waiting Time', count: 598, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[17px] font-bold' },
+  { id: 'wc-6', word: 'Helpful Team', count: 980, tone: 'Positive', aspectId: 'staff', aspectLabel: 'Staff Behavior & Hospitality', sizeClass: 'text-[18px] font-bold' },
+  { id: 'wc-7', word: 'Fast Service', count: 860, tone: 'Positive', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[17px] font-bold' },
+  { id: 'wc-8', word: 'Weekend Rush', count: 412, tone: 'Neutral', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[14.5px] font-semibold' },
+  { id: 'wc-9', word: 'Finance Support', count: 718, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[16px] font-bold' },
+  { id: 'wc-10', word: 'Transparent Pricing', count: 640, tone: 'Positive', aspectId: 'pricing', aspectLabel: 'Finance & Billing Clarity', sizeClass: 'text-[15.5px] font-semibold' },
+  { id: 'wc-11', word: 'Callback Delay', count: 314, tone: 'Negative', aspectId: 'wait', aspectLabel: 'Waiting Time & Turnaround', sizeClass: 'text-[14.5px] font-semibold' },
+  { id: 'wc-12', word: 'Test Ride', count: 525, tone: 'Neutral', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[15px] font-semibold' },
+  { id: 'wc-13', word: 'On-Time Handover', count: 675, tone: 'Positive', aspectId: 'delivery', aspectLabel: 'Vehicle Delivery & Handover', sizeClass: 'text-[15.5px] font-semibold' },
+  { id: 'wc-14', word: 'Spare Parts Delay', count: 245, tone: 'Negative', aspectId: 'service', aspectLabel: 'Service Quality & Workshop', sizeClass: 'text-[13.5px] font-semibold' },
 ];
 
 const TREND_POINTS = [
@@ -449,28 +444,46 @@ export function GeoBizSentimentAnalysis({
       {/* 3. Aspect Breakdown + Word Cloud */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Aspect Sentiment Breakdown */}
-        <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
-              <h3 className="text-[14px] font-black text-slate-800 tracking-tight">
-                Topic &amp; Aspect Sentiment Breakdown
+              <h3 className="text-[14.5px] font-black text-slate-900 tracking-tight">
+                Topic Sentiment Breakdown
               </h3>
-              <p className="text-[11.5px] font-medium text-slate-500">
-                Click any category to filter matching phrases in the word cloud
+              <p className="text-[11.5px] font-medium text-slate-500 mt-0.5">
+                Select a topic to focus the word cloud
               </p>
             </div>
-            {selectedAspect !== 'ALL' && (
-              <button
-                type="button"
-                onClick={() => setSelectedAspect('ALL')}
-                className="text-[11px] font-extrabold text-[#1867FF] hover:underline cursor-pointer"
-              >
-                Show All Topics
-              </button>
-            )}
+
+            <div className="flex items-center gap-3">
+              {selectedAspect !== 'ALL' ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedAspect('ALL')}
+                  className="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1867FF] text-[11px] font-extrabold hover:bg-blue-100/70 transition-colors cursor-pointer"
+                >
+                  Clear filter
+                </button>
+              ) : (
+                <div className="flex items-center gap-2.5 text-[10.5px] font-bold text-slate-500">
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    Pos
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                    Neu
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-rose-500" />
+                    Neg
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col divide-y divide-slate-100 flex-1 justify-between">
             {ASPECT_METRICS.map((aspect) => {
               const isSelected = selectedAspect === aspect.id;
               return (
@@ -480,57 +493,62 @@ export function GeoBizSentimentAnalysis({
                   onClick={() =>
                     setSelectedAspect((prev) => (prev === aspect.id ? 'ALL' : aspect.id))
                   }
-                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                  className={`py-3.5 px-3 -mx-3 rounded-2xl text-left transition-all cursor-pointer group ${
                     isSelected
-                      ? 'border-blue-300 bg-blue-50/40 ring-2 ring-blue-500/10'
-                      : 'border-slate-200/80 bg-slate-50/40 hover:bg-slate-50'
+                      ? 'bg-blue-50/70 ring-1 ring-blue-200'
+                      : 'hover:bg-slate-50/80'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[13px] font-extrabold text-slate-800">
-                      {aspect.label}
-                    </span>
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`text-[13px] font-bold truncate ${
+                          isSelected ? 'text-[#1867FF]' : 'text-slate-800'
+                        }`}
+                      >
+                        {aspect.label}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-400 shrink-0 tabular-nums">
+                        ({aspect.mentions.toLocaleString()})
+                      </span>
+                    </div>
+
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[11px] font-bold text-slate-400">
-                        {aspect.mentions.toLocaleString()} mentions
+                      <span className="text-[12.5px] font-black text-slate-900 tabular-nums">
+                        {aspect.positivePct}% Pos
                       </span>
                       <span
-                        className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10.5px] font-black ${
-                          aspect.positiveTrend
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-rose-50 text-rose-600'
+                        className={`inline-flex items-center gap-0.5 text-[11px] font-extrabold tabular-nums ${
+                          aspect.positiveTrend ? 'text-emerald-600' : 'text-rose-500'
                         }`}
                       >
                         {aspect.positiveTrend ? (
-                          <ArrowUpRight size={11} />
+                          <ArrowUpRight size={12} />
                         ) : (
-                          <ArrowDownRight size={11} />
+                          <ArrowDownRight size={12} />
                         )}
                         {aspect.trend}
                       </span>
                     </div>
                   </div>
 
-                  {/* Stacked Sentiment Bar */}
-                  <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden flex">
+                  {/* Clean Slim Proportional Bar */}
+                  <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex gap-0.5">
                     <div
-                      className="h-full bg-emerald-500"
+                      className="h-full bg-emerald-500 rounded-l-full"
                       style={{ width: `${aspect.positivePct}%` }}
+                      title={`Positive: ${aspect.positivePct}%`}
                     />
                     <div
                       className="h-full bg-amber-400"
                       style={{ width: `${aspect.neutralPct}%` }}
+                      title={`Neutral: ${aspect.neutralPct}%`}
                     />
                     <div
-                      className="h-full bg-rose-500"
+                      className="h-full bg-rose-500 rounded-r-full"
                       style={{ width: `${aspect.negativePct}%` }}
+                      title={`Negative: ${aspect.negativePct}%`}
                     />
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] font-bold mt-2">
-                    <span className="text-emerald-600">{aspect.positivePct}% Positive</span>
-                    <span className="text-amber-600">{aspect.neutralPct}% Neutral</span>
-                    <span className="text-rose-500">{aspect.negativePct}% Negative</span>
                   </div>
                 </button>
               );
@@ -538,19 +556,19 @@ export function GeoBizSentimentAnalysis({
           </div>
         </div>
 
-        {/* Right: Review Sentiment Word Cloud */}
+        {/* Right: Calm, Airy Review Word Cloud */}
         <div className="lg:col-span-6 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-xs flex flex-col justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center">
                 <Cloud size={16} />
               </div>
               <div>
-                <h3 className="text-[14px] font-black text-slate-800 tracking-tight">
+                <h3 className="text-[14.5px] font-black text-slate-900 tracking-tight">
                   Review Word Cloud
                 </h3>
                 <p className="text-[11.5px] font-medium text-slate-500">
-                  Sized by frequency &amp; colored by review sentiment
+                  Top phrases sized by mention volume
                 </p>
               </div>
             </div>
@@ -573,23 +591,17 @@ export function GeoBizSentimentAnalysis({
             </div>
           </div>
 
-          {/* Interactive Word Cloud Canvas */}
-          <div className="flex-1 min-h-[330px] rounded-2xl border border-slate-200/75 bg-gradient-to-br from-slate-50/90 via-white to-blue-50/35 p-6 flex flex-wrap items-center justify-center content-center gap-x-5 gap-y-4 select-none">
+          {/* Spacious Word Cloud Canvas */}
+          <div className="flex-1 min-h-[290px] rounded-2xl bg-[#F8FAFC] border border-slate-200/70 p-7 flex flex-wrap items-center justify-center content-center gap-x-6 gap-y-4 select-none">
             {filteredWordCloud.length > 0 ? (
               filteredWordCloud.map((item) => {
                 const isSelected = activeWord?.id === item.id;
                 const toneColor =
                   item.tone === 'Positive'
-                    ? 'text-emerald-600 hover:text-emerald-700'
+                    ? 'text-emerald-600'
                     : item.tone === 'Neutral'
-                      ? 'text-amber-500 hover:text-amber-600'
-                      : 'text-rose-500 hover:text-rose-600';
-                const activeBg =
-                  item.tone === 'Positive'
-                    ? 'bg-emerald-50 ring-2 ring-emerald-300/70'
-                    : item.tone === 'Neutral'
-                      ? 'bg-amber-50 ring-2 ring-amber-300/70'
-                      : 'bg-rose-50 ring-2 ring-rose-300/70';
+                      ? 'text-amber-500'
+                      : 'text-rose-500';
 
                 return (
                   <button
@@ -597,12 +609,13 @@ export function GeoBizSentimentAnalysis({
                     type="button"
                     onMouseEnter={() => setActiveWordId(item.id)}
                     onClick={() => setActiveWordId(item.id)}
-                    className={`px-2.5 py-1 rounded-xl transition-all duration-200 cursor-pointer leading-tight ${
+                    className={`px-3 py-1 rounded-full transition-all duration-150 cursor-pointer leading-snug ${
                       item.sizeClass
-                    } ${item.rotate ?? ''} ${toneColor} ${
-                      isSelected ? `${activeBg} scale-105 shadow-xs` : 'hover:scale-105'
+                    } ${toneColor} ${
+                      isSelected
+                        ? 'bg-white shadow-sm border border-slate-200 scale-105'
+                        : 'hover:bg-white/80 hover:scale-105'
                     }`}
-                    title={`${item.word}: ${item.count.toLocaleString()} mentions (${item.tone})`}
                   >
                     {item.word}
                   </button>
@@ -615,37 +628,33 @@ export function GeoBizSentimentAnalysis({
             )}
           </div>
 
-          {/* Bottom Active Phrase Readout + Legend */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 text-[11.5px]">
+          {/* Clean Phrase Insight Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[12px]">
             {activeWord ? (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-extrabold text-slate-800">{activeWord.word}</span>
-                <span className="text-slate-400">•</span>
+              <>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      activeWord.tone === 'Positive'
+                        ? 'bg-emerald-500'
+                        : activeWord.tone === 'Neutral'
+                          ? 'bg-amber-400'
+                          : 'bg-rose-500'
+                    }`}
+                  />
+                  <span className="font-extrabold text-slate-800">{activeWord.word}</span>
+                  <span className="text-slate-400">•</span>
+                  <span className="font-bold text-slate-500">{activeWord.aspectLabel}</span>
+                </div>
                 <span className="font-black text-[#1867FF] tabular-nums">
                   {activeWord.count.toLocaleString()} mentions
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10.5px] font-bold">
-                  {activeWord.aspectLabel}
-                </span>
-              </div>
+              </>
             ) : (
-              <span className="text-slate-400 font-semibold">Hover any phrase for details</span>
+              <span className="text-slate-400 font-semibold">
+                Select a phrase above to view details
+              </span>
             )}
-
-            <div className="flex items-center gap-3 text-[11px] font-extrabold text-slate-500">
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                Positive
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                Neutral
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                Negative
-              </span>
-            </div>
           </div>
         </div>
       </div>

@@ -5500,20 +5500,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       )}
 
       {/* AUTO RESPONDER DRAWER (REVIEWS SECTION) */}
-      {showAutoResponderDrawer && (
-        <AutoResponderDrawer
-          storeCode={selectedStoreCard?.split(' - ').pop() || 'B12426'}
-          tiers={autoResponderTiers}
-          onClose={() => setShowAutoResponderDrawer(false)}
-          onSaveTiers={(updated, savedTitle) => {
-            setAutoResponderTiers(updated);
-            setAutoResponderActive(updated.some((t) => t.enabled));
-            if (savedTitle) {
-              showToast(`Saved ${savedTitle} response template.`);
-            }
-          }}
-        />
-      )}
+      {showAutoResponderDrawer && (() => {
+        const activeCode = selectedStoreCard?.split(' - ').pop() || '14390';
+        const activeStore = mockStores.find((s) => s.storeCode === activeCode);
+        return (
+          <AutoResponderDrawer
+            storeCode={activeCode}
+            dealerName={activeStore?.business || selectedStoreCard?.split(' - ')[0] || 'Triumph Imphal'}
+            contactNumber={activeStore?.phoneNumber || '092333 93927'}
+            tiers={autoResponderTiers}
+            onClose={() => setShowAutoResponderDrawer(false)}
+            onSaveTiers={(updated, savedTitle) => {
+              setAutoResponderTiers(updated);
+              setAutoResponderActive(updated.some((t) => t.enabled));
+              if (savedTitle) {
+                showToast(`Saved ${savedTitle} responder (${updated.find((t) => t.title === savedTitle)?.mode === 'ai' ? 'AI Auto-Reply' : 'Manual Template'}).`);
+              }
+            }}
+          />
+        );
+      })()}
 
       {/* ADD SINGLE BUSINESS FULL CREATE BUSINESS PROFILE FORM */}
       {showSingleBusinessModal && (

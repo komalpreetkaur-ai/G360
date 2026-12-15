@@ -310,7 +310,28 @@ export function AddNewUserModal({
   const [serviceType, setServiceType] = useState('');
   const [channel, setChannel] = useState('');
   const [businessUnit, setBusinessUnit] = useState('');
-  const [showManagerPresets, setShowManagerPresets] = useState(false);
+  const [showManagerFilters, setShowManagerFilters] = useState(false);
+  const [stagedManagerLevels, setStagedManagerLevels] = useState<string[]>([]);
+  const [appliedManagerLevels, setAppliedManagerLevels] = useState<string[]>([]);
+  const [showManagerSuggestions, setShowManagerSuggestions] = useState(false);
+
+  const REPORTING_MANAGER_LEVELS = [
+    'Head Office',
+    'Zonal',
+    'Regional',
+    'Franchise',
+    'Outlet',
+    'ASM',
+  ] as const;
+
+  const MANAGERS_DIRECTORY = [
+    { name: 'Giriraj Vyas', level: 'Head Office' },
+    { name: 'Rajesh Yadav', level: 'Zonal' },
+    { name: 'Puja Mishra', level: 'Regional' },
+    { name: 'Rohan Mehta', level: 'Franchise' },
+    { name: 'Ananya Sharma', level: 'Outlet' },
+    { name: 'Vikram Patel', level: 'ASM' },
+  ];
 
   // Applications toggle + role assignment
   const [appAccess, setAppAccess] = useState<Record<string, { enabled: boolean; role: string }>>(
@@ -494,10 +515,19 @@ export function AddNewUserModal({
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-[12.5px] font-bold text-slate-800">
                     Reporting Manager
+                    {appliedManagerLevels.length > 0 && (
+                      <span className="ml-2 text-[11px] font-bold text-[#1867FF]">
+                        ({appliedManagerLevels.join(', ')})
+                      </span>
+                    )}
                   </label>
                   <button
                     type="button"
-                    onClick={() => setShowManagerPresets((v) => !v)}
+                    onClick={() => {
+                      setStagedManagerLevels(appliedManagerLevels);
+                      setShowManagerFilters((v) => !v);
+                      setShowManagerSuggestions(false);
+                    }}
                     className="text-[12px] font-bold text-[#1867FF] underline hover:text-[#0E57E8] cursor-pointer"
                   >
                     Filters
@@ -506,26 +536,109 @@ export function AddNewUserModal({
                 <input
                   type="text"
                   value={reportingManager}
-                  onChange={(e) => setReportingManager(e.target.value)}
+                  onFocus={() => {
+                    if (!showManagerFilters) setShowManagerSuggestions(true);
+                  }}
+                  onChange={(e) => {
+                    setReportingManager(e.target.value);
+                    setShowManagerSuggestions(true);
+                  }}
                   placeholder="Enter Reporting Manager"
                   className={inputClass}
                 />
-                {showManagerPresets && (
-                  <div className="absolute right-0 top-full mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-20">
-                    {['Giriraj Vyas', 'Puja Mishra', 'Rajesh Yadav'].map((mgr) => (
-                      <button
-                        key={mgr}
-                        type="button"
-                        onClick={() => {
-                          setReportingManager(mgr);
-                          setShowManagerPresets(false);
-                        }}
-                        className="w-full px-3 py-1.5 rounded-lg text-left text-[12px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1867FF] cursor-pointer"
-                      >
-                        {mgr}
-                      </button>
-                    ))}
-                  </div>
+
+                {showManagerSuggestions && !showManagerFilters && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setShowManagerSuggestions(false)}
+                    />
+                    <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-20 max-h-48 overflow-y-auto custom-scrollbar">
+                      {MANAGERS_DIRECTORY.filter(
+                        (m) =>
+                          (appliedManagerLevels.length === 0 ||
+                            appliedManagerLevels.includes(m.level)) &&
+                          m.name.toLowerCase().includes(reportingManager.trim().toLowerCase())
+                      ).map((mgr) => (
+                        <button
+                          key={mgr.name}
+                          type="button"
+                          onClick={() => {
+                            setReportingManager(mgr.name);
+                            setShowManagerSuggestions(false);
+                          }}
+                          className="w-full px-3 py-2 rounded-lg text-left text-[12.5px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1867FF] flex items-center justify-between cursor-pointer"
+                        >
+                          <span>{mgr.name}</span>
+                          <span className="text-[11px] font-bold text-slate-400">{mgr.level}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {showManagerFilters && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-20"
+                      onClick={() => setShowManagerFilters(false)}
+                    />
+                    <div className="absolute right-0 top-full mt-1.5 w-80 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 overflow-hidden">
+                      {/* Header: Filters | Cancel | Apply */}
+                      <div className="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-3 bg-white">
+                        <span className="text-[14px] font-extrabold text-slate-900">Filters</span>
+                        <div className="flex items-center gap-3.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setStagedManagerLevels([]);
+                              setShowManagerFilters(false);
+                            }}
+                            className="text-[12.5px] font-bold text-slate-800 underline hover:text-slate-950 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAppliedManagerLevels(stagedManagerLevels);
+                              setShowManagerFilters(false);
+                            }}
+                            className="px-4 py-1.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Hierarchy Level Checkboxes */}
+                      <div className="divide-y divide-slate-100">
+                        {REPORTING_MANAGER_LEVELS.map((level) => {
+                          const checked = stagedManagerLevels.includes(level);
+                          return (
+                            <label
+                              key={level}
+                              className="px-4 py-3 flex items-center gap-3 hover:bg-slate-50 cursor-pointer transition-colors"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() =>
+                                  setStagedManagerLevels((prev) =>
+                                    prev.includes(level)
+                                      ? prev.filter((item) => item !== level)
+                                      : [...prev, level]
+                                  )
+                                }
+                                className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                              />
+                              <span className="text-[13px] font-medium text-slate-800">{level}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
               <div>

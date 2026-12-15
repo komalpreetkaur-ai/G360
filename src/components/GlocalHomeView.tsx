@@ -22,6 +22,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { AddNewAccountModal, NewAccountSubmitPayload } from './AddNewAccountModal';
 import { AccountDetailView, AccountRecord } from './AccountDetailView';
+import { AddAgencyUserModal } from './AccountUsersModals';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -132,16 +133,16 @@ interface AgencyUserRecord {
 }
 
 const INITIAL_AGENCY_USERS: AgencyUserRecord[] = [
-  { id: 'u-1', name: 'giriraj.vyas', email: 'giriraj.vyas@adglobal360.com', accounts: 'bajaj, fenesta, s7 cars india ...', lastActive: '18/11/2026, 12:09:50', status: 'Active' },
-  { id: 'u-2', name: 'puja.mishra@adglobal360.com', email: 'puja.mishra@adglobal360.com', accounts: 'fenesta, suzuki, bajaj, nada, ...', lastActive: '15/12/2026, 12:06:53', status: 'Active' },
-  { id: 'u-3', name: 'tausif.shahbaz@adglobal360.com', email: 'tausif.shahbaz@adglobal360.com', accounts: 'Suzuki, Bajaj', lastActive: '--', status: 'Active' },
-  { id: 'u-4', name: 'karan.narang', email: 'karan.narang@adglobal360.com', accounts: 'Bajaj, Suzuki, S7 Cars India P...', lastActive: '--', status: 'Active' },
-  { id: 'u-5', name: 'payal.1@adglobal360.com', email: 'payal.1@adglobal360.com', accounts: 'fenesta, suzuki, bajaj', lastActive: '11/12/2026, 16:15:10', status: 'Active' },
-  { id: 'u-6', name: 'mahendra.singh', email: 'mahendra.singh@adglobal360.com', accounts: 'bajaj', lastActive: '--', status: 'Inactive' },
-  { id: 'u-7', name: 'rajesh.yadav@adglobal360.com', email: 'rajesh.yadav@adglobal360.com', accounts: 'bajaj, nada', lastActive: '14/12/2026, 15:29:51', status: 'Active' },
-  { id: 'u-8', name: 'AccountManager', email: 'AccountManager@adglobal360.com', accounts: 'bajaj, Suzuki, nada', lastActive: '--', status: 'Active' },
-  { id: 'u-9', name: 'ravindar.chilwal', email: 'ravindar.chilwal@adglobal360.com', accounts: 'bajaj, nada', lastActive: '--', status: 'Active' },
-  { id: 'u-10', name: 'shakti.saini@adglobal360.com', email: 'shakti.saini@adglobal360.com', accounts: 'bajaj', lastActive: '01/12/2026, 13:07:35', status: 'Active' },
+  { id: 'u-1', name: 'ravindar.chilwal', email: 'ravindar.chilwal@adglobal360.c...', accounts: 'bajaj, nada', lastActive: '--', status: 'Active' },
+  { id: 'u-2', name: 'bhuwanesh.bhatt@adglobal360.co...', email: 'bhuwanesh.bhatt@adglobal360.co...', accounts: 'bajaj, fenesta, suzuki, chola ...', lastActive: '--', status: 'Active' },
+  { id: 'u-3', name: 'rajesh.yadav@adglobal360.com', email: 'rajesh.yadav@adglobal360.com', accounts: 'bajaj, nada', lastActive: '14/12/2026, 15:29:51', status: 'Active' },
+  { id: 'u-4', name: 'auyona.sarkar@adglobal360.com', email: 'auyona.sarkar@adglobal360.com', accounts: 'fenesta', lastActive: '--', status: 'Active' },
+  { id: 'u-5', name: 'shakti.saini@adglobal360.com', email: 'shakti.saini@adglobal360.com', accounts: 'bajaj', lastActive: '01/12/2026, 13:07:35', status: 'Active' },
+  { id: 'u-6', name: 'karan.narang', email: 'karan.narang@adglobal360.com', accounts: 'Bajaj, Suzuki, S7 Cars India P...', lastActive: '--', status: 'Active' },
+  { id: 'u-7', name: 'mahendra.singh', email: 'mahendra.singh@adglobal360.com', accounts: 'bajaj', lastActive: '--', status: 'Inactive' },
+  { id: 'u-8', name: 'giriraj.vyas', email: 'giriraj.vyas@adglobal360.com', accounts: 'bajaj, fenesta, s7 cars india ...', lastActive: '18/11/2026, 12:09:50', status: 'Active' },
+  { id: 'u-9', name: 'AccountManager', email: 'AccountManager@adglobal360.com', accounts: 'bajaj, Suzuki, nada', lastActive: '--', status: 'Active' },
+  { id: 'u-10', name: 'kumar.amit@adglobal360.com', email: 'kumar.amit@adglobal360.com', accounts: 'bajaj, fenesta, s7 cars india ...', lastActive: '10/12/2026, 12:31:43', status: 'Active' },
   { id: 'u-11', name: 'komalpreet.kaur', email: 'komalpreet.kaur@adglobal360.com', accounts: 'bajaj, suzuki, nada, triumph', lastActive: '15/12/2026, 11:45:00', status: 'Active' },
   { id: 'u-12', name: 'ananya.sharma', email: 'ananya.sharma@adglobal360.com', accounts: 'bajaj, chetak', lastActive: '14/12/2026, 18:22:10', status: 'Active' },
 ];
@@ -404,9 +405,6 @@ export function GlocalHomeView({
   const [userPageSize, setUserPageSize] = useState(10);
   const [openUserActionId, setOpenUserActionId] = useState<string | null>(null);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
-  const [newUserName, setNewUserName] = useState('');
-  const [newUserEmail, setNewUserEmail] = useState('');
-  const [newUserAccounts, setNewUserAccounts] = useState('bajaj, nada');
 
   const filteredAccounts = useMemo(() => {
     const q = accountSearch.trim().toLowerCase();
@@ -497,25 +495,6 @@ export function GlocalHomeView({
     setShowAddAccountModal(false);
     setAccountPage(1);
     onShowToast?.(`Added account "${next.name}" (${next.activeService} services enabled)`, 'success');
-  };
-
-  const handleAddUser = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newUserName.trim() || !newUserEmail.trim()) return;
-    const next: AgencyUserRecord = {
-      id: `u-${Date.now()}`,
-      name: newUserName.trim(),
-      email: newUserEmail.trim(),
-      accounts: newUserAccounts.trim() || 'bajaj',
-      lastActive: '--',
-      status: 'Active',
-    };
-    setAgencyUsers((prev) => [next, ...prev]);
-    setNewUserName('');
-    setNewUserEmail('');
-    setShowAddUserModal(false);
-    setUserPage(1);
-    onShowToast?.(`Added agency user "${next.name}"`, 'success');
   };
 
   const handleCardClick = (app: PlatformAppItem) => {
@@ -1013,21 +992,21 @@ export function GlocalHomeView({
                           className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
                         />
                       </th>
-                      <th className="px-4 py-3.5">Name</th>
-                      <th className="px-4 py-3.5">Email</th>
-                      <th className="px-4 py-3.5">Accounts</th>
-                      <th className="px-4 py-3.5">Last Active</th>
-                      <th className="px-4 py-3.5">Status</th>
-                      <th className="px-4 py-3.5 text-right pr-6">Action</th>
+                      <th className="px-3 py-3.5">Name</th>
+                      <th className="px-3 py-3.5">Email</th>
+                      <th className="px-3 py-3.5">Accounts</th>
+                      <th className="px-3 py-3.5">Last Active</th>
+                      <th className="px-3 py-3.5">Status</th>
+                      <th className="px-3 py-3.5 text-right pr-5">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                  <tbody className="divide-y divide-slate-100 text-[12.5px]">
                     {pagedUsers.length > 0 ? (
                       pagedUsers.map((u) => {
                         const checked = selectedUserIds.includes(u.id);
                         return (
                           <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
-                            <td className="pl-5 pr-2 py-3.5">
+                            <td className="pl-4 pr-2 py-3.5">
                               <input
                                 type="checkbox"
                                 checked={checked}
@@ -1041,25 +1020,25 @@ export function GlocalHomeView({
                                 className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
                               />
                             </td>
-                            <td className="px-4 py-3.5">
+                            <td className="px-3 py-3.5 max-w-[200px] truncate">
                               <button
                                 type="button"
                                 onClick={() => onShowToast?.(`Viewing profile for ${u.name}`, 'info')}
-                                className="font-bold text-[#1867FF] hover:underline text-left cursor-pointer"
+                                className="font-bold text-[#1867FF] hover:underline text-left cursor-pointer truncate max-w-full"
                               >
                                 {u.name}
                               </button>
                             </td>
-                            <td className="px-4 py-3.5 font-medium text-slate-700">{u.email}</td>
-                            <td className="px-4 py-3.5 text-slate-700 max-w-[230px] truncate" title={u.accounts}>
+                            <td className="px-3 py-3.5 font-medium text-slate-700 max-w-[215px] truncate">{u.email}</td>
+                            <td className="px-3 py-3.5 text-slate-700 max-w-[180px] truncate" title={u.accounts}>
                               {u.accounts}
                             </td>
-                            <td className="px-4 py-3.5 text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="px-3 py-3.5 text-slate-600 tabular-nums whitespace-nowrap">
                               {u.lastActive}
                             </td>
-                            <td className="px-4 py-3.5">
+                            <td className="px-3 py-3.5">
                               <span
-                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                                   u.status === 'Active'
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
                                     : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -1068,7 +1047,7 @@ export function GlocalHomeView({
                                 {u.status}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5 text-right pr-6 relative">
+                            <td className="px-3 py-3.5 text-right pr-5 relative">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1299,80 +1278,23 @@ export function GlocalHomeView({
 
       {/* Add Agency User Modal */}
       {showAddUserModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
-            onClick={() => setShowAddUserModal(false)}
-          />
-          <form
-            onSubmit={handleAddUser}
-            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-[16px] font-black text-slate-900">Add Agency User</h3>
-              <button
-                type="button"
-                onClick={() => setShowAddUserModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Username / Name
-              </label>
-              <input
-                type="text"
-                required
-                value={newUserName}
-                onChange={(e) => setNewUserName(e.target.value)}
-                placeholder="e.g. rohan.mehta"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={newUserEmail}
-                onChange={(e) => setNewUserEmail(e.target.value)}
-                placeholder="e.g. rohan.mehta@adglobal360.com"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Assigned Accounts
-              </label>
-              <input
-                type="text"
-                value={newUserAccounts}
-                onChange={(e) => setNewUserAccounts(e.target.value)}
-                placeholder="bajaj, suzuki, nada"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowAddUserModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
-              >
-                Add User
-              </button>
-            </div>
-          </form>
-        </div>
+        <AddAgencyUserModal
+          onClose={() => setShowAddUserModal(false)}
+          onSave={(payload) => {
+            const next: AgencyUserRecord = {
+              id: `u-${Date.now()}`,
+              name: payload.name,
+              email: payload.email,
+              accounts: payload.accounts,
+              lastActive: '--',
+              status: 'Active',
+            };
+            setAgencyUsers((prev) => [next, ...prev]);
+            setShowAddUserModal(false);
+            setUserPage(1);
+            onShowToast?.(`Added agency user "${next.name}"`, 'success');
+          }}
+        />
       )}
     </div>
   );

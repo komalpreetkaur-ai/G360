@@ -902,3 +902,305 @@ export function AddNewUserModal({
     </div>
   );
 }
+
+
+/* ─── ADD AGENCY USER MODAL (BASIC INFORMATION ONLY) ──────────────────────── */
+
+export interface NewAgencyUserPayload {
+  name: string;
+  email: string;
+  accounts: string;
+}
+
+export function AddAgencyUserModal({
+  onClose,
+  onSave,
+}: {
+  onClose: () => void;
+  onSave: (payload: NewAgencyUserPayload) => void;
+}) {
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [designation, setDesignation] = useState('');
+  const [employeeId, setEmployeeId] = useState('');
+  const [reportingManager, setReportingManager] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('Abc@1234');
+  const [country, setCountry] = useState('');
+  const [stateName, setStateName] = useState('');
+  const [city, setCity] = useState('');
+  const [contactNumber, setContactNumber] = useState('');
+  const [userRole, setUserRole] = useState('');
+  const [businessUnit, setBusinessUnit] = useState('');
+
+  const inputClass =
+    'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+  const selectClass = (val: string) =>
+    `w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer ${
+      val ? 'text-slate-800' : 'text-slate-400'
+    }`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSave({
+      name: username.trim() || fullName.trim() || 'new.agency.user',
+      email: email.trim() || 'user@adglobal360.com',
+      accounts: businessUnit ? `bajaj, ${businessUnit.toLowerCase()}` : 'bajaj, nada',
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans">
+      <div className="fixed inset-0 bg-black/35 backdrop-blur-[2px]" onClick={onClose} />
+      <form
+        onSubmit={handleSubmit}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Add New Agency User"
+        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+      >
+        {/* Header */}
+        <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <h3 className="text-[16px] font-extrabold text-slate-900">Add New User</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Add New User"
+            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Single Active Tab: Basic Information */}
+        <div className="px-6 pt-4 border-b border-slate-200 bg-white flex items-end shrink-0">
+          <span className="px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 bg-white text-[#1867FF] border-slate-200 -mb-px">
+            Basic Information
+          </span>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-white">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3.5">
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Enter Full Name"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter Email Address"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Designation
+              </label>
+              <input
+                type="text"
+                value={designation}
+                onChange={(e) => setDesignation(e.target.value)}
+                placeholder="Enter Designation"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Employee ID
+              </label>
+              <input
+                type="text"
+                value={employeeId}
+                onChange={(e) => setEmployeeId(e.target.value)}
+                placeholder="Employee ID"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Reporting Manager
+              </label>
+              <input
+                type="text"
+                value={reportingManager}
+                onChange={(e) => setReportingManager(e.target.value)}
+                placeholder="Enter Reporting Manager"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Username
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter Username"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Password
+              </label>
+              <input
+                type="text"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Abc@1234"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Country
+              </label>
+              <select
+                value={country}
+                onChange={(e) => {
+                  setCountry(e.target.value);
+                  setStateName('');
+                  setCity('');
+                }}
+                className={selectClass(country)}
+              >
+                <option value="">Select Country</option>
+                {['India', 'United States', 'United Arab Emirates', 'United Kingdom'].map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                State
+              </label>
+              <select
+                value={stateName}
+                onChange={(e) => {
+                  setStateName(e.target.value);
+                  setCity('');
+                }}
+                className={selectClass(stateName)}
+              >
+                <option value="">Select State</option>
+                {['Maharashtra', 'Delhi NCR', 'Karnataka', 'Haryana', 'West Bengal'].map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                City
+              </label>
+              <select
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className={selectClass(city)}
+              >
+                <option value="">Select City</option>
+                {['Gurugram', 'New Delhi', 'Pune', 'Mumbai', 'Bengaluru', 'Kolkata'].map((ct) => (
+                  <option key={ct} value={ct}>
+                    {ct}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Contact Number
+              </label>
+              <div className="flex h-10 rounded-xl border border-slate-200 overflow-hidden focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15 transition-all">
+                <span className="px-3.5 bg-slate-50 border-r border-slate-200 text-[13px] font-semibold text-slate-700 flex items-center shrink-0">
+                  +91
+                </span>
+                <input
+                  type="tel"
+                  value={contactNumber}
+                  onChange={(e) => setContactNumber(e.target.value)}
+                  placeholder="Enter Contact Number"
+                  className="flex-1 px-3.5 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                User Role
+              </label>
+              <select
+                value={userRole}
+                onChange={(e) => setUserRole(e.target.value)}
+                className={selectClass(userRole)}
+              >
+                <option value="">Select Role....</option>
+                {['Super Admin', 'Agency Admin', 'Account Manager', 'Operations Lead', 'Analyst'].map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                Business Unit
+              </label>
+              <select
+                value={businessUnit}
+                onChange={(e) => setBusinessUnit(e.target.value)}
+                className={selectClass(businessUnit)}
+              >
+                <option value="">Select Business Unit</option>
+                {['Domestic', 'Automotive', 'Enterprise', 'Digital', 'Bajaj'].map((bu) => (
+                  <option key={bu} value={bu}>
+                    {bu}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

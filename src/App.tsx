@@ -30,6 +30,9 @@ import { TrendVizorView } from './components/TrendVizorView';
 import { GeoBizView } from './components/GeoBizView';
 import { Mint360View } from './components/Mint360View';
 import { GlocalHomeView, GlocalNavTab } from './components/GlocalHomeView';
+import { WorkspaceAccountBar } from './components/WorkspaceAccountBar';
+
+const ACCOUNTS_LIST = ['NADA', 'Bajaj', 'Suzuki', 'Triumph India', 'Chetak EV'] as const;
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
     <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
@@ -51,6 +54,7 @@ export default function App() {
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning'>('recent');
   const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Glocal Home');
+  const [selectedAccount, setSelectedAccount] = useState<string>('NADA');
   const [activeGlocalTab, setActiveGlocalTab] = useState<GlocalNavTab>('my-applications');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
@@ -416,9 +420,33 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
+        {selectedWorkspace !== 'Glocal Home' && currentView !== 'create-image-post' && (
+          <WorkspaceAccountBar
+            selectedWorkspace={selectedWorkspace}
+            selectedAccount={selectedAccount}
+            accountsList={ACCOUNTS_LIST}
+            onSelectAccount={(acc) => {
+              setSelectedAccount(acc);
+              setToast({ message: `Active account switched to ${acc}`, type: 'success' });
+            }}
+            onGoMainDashboard={() => {
+              setSelectedWorkspace('Glocal Home');
+              setActiveGlocalTab('my-applications');
+              setCurrentView('dashboard');
+            }}
+            onSelectWorkspace={(ws) => {
+              setSelectedWorkspace(ws);
+              setActiveTab('recent');
+              setCurrentView('dashboard');
+            }}
+          />
+        )}
         {selectedWorkspace === 'Glocal Home' ? (
           <GlocalHomeView
             activeNav={activeGlocalTab}
+            selectedAccount={selectedAccount}
+            onSelectAccount={setSelectedAccount}
+            availableAccounts={ACCOUNTS_LIST}
             onSelectNav={setActiveGlocalTab}
             onSelectWorkspace={(ws) => {
               setSelectedWorkspace(ws);
@@ -429,7 +457,11 @@ export default function App() {
           />
         ) : selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
-            <BamRepositoryView creatives={bamCreatives} setCreatives={setBamCreatives} />
+            <BamRepositoryView
+              creatives={bamCreatives}
+              setCreatives={setBamCreatives}
+              selectedAccount={selectedAccount}
+            />
           ) : activeBamTab === 'creative-approval' ? (
             <CreativeApprovalView />
           ) : activeBamTab === 'translation' ? (

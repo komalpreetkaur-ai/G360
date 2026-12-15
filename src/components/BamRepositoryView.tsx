@@ -186,11 +186,13 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
 interface BamRepositoryViewProps {
   creatives?: BamCreative[];
   setCreatives?: React.Dispatch<React.SetStateAction<BamCreative[]>>;
+  selectedAccount?: string;
 }
 
 export default function BamRepositoryView({
   creatives: propCreatives,
-  setCreatives: propSetCreatives
+  setCreatives: propSetCreatives,
+  selectedAccount = 'NADA'
 }: BamRepositoryViewProps = {}) {
   // Folders state
   const [folders, setFolders] = useState<BamFolder[]>(BAM_INITIAL_FOLDERS);
@@ -595,7 +597,7 @@ export default function BamRepositoryView({
 
     const targetName = dragUploadMode === 'new' 
       ? dragUploadNewFolderName 
-      : (folders.find(f => f.id === targetFolderId)?.name || 'NADA (Root)');
+      : (folders.find(f => f.id === targetFolderId)?.name || `${selectedAccount} (Root)`);
     setSyncToast(`Successfully uploaded ${draggedFiles.length} file(s) to "${targetName}"!`);
     setTimeout(() => setSyncToast(null), 3000);
 
@@ -795,7 +797,7 @@ export default function BamRepositoryView({
 
   // Breadcrumbs calculation
   const getBreadcrumbs = () => {
-    const crumbs: { id: string | null; name: string }[] = [{ id: null, name: 'NADA' }];
+    const crumbs: { id: string | null; name: string }[] = [{ id: null, name: selectedAccount }];
     if (!currentFolderId) return crumbs;
 
     const path: { id: string; name: string }[] = [];
@@ -1078,7 +1080,7 @@ export default function BamRepositoryView({
                     }`}
                   >
                     <Folder size={14} fill="currentColor" fillOpacity={0.1} />
-                    <span>NADA (Root)</span>
+                    <span>{selectedAccount} (Root)</span>
                   </div>
                   
                   {/* Recursively Render Folders */}
@@ -1606,8 +1608,8 @@ export default function BamRepositoryView({
                               {/* Parent Folder */}
                               <div className="flex items-center gap-1.5 min-w-0">
                                 <Folder size={11} className="text-primary shrink-0" fill="currentColor" fillOpacity={0.1} />
-                                <span className="truncate flex-1" title={folders.find(f => f.id === creative.folderId)?.name || 'NADA (Root)'}>
-                                  {folders.find(f => f.id === creative.folderId)?.name || 'NADA (Root)'}
+                                <span className="truncate flex-1" title={folders.find(f => f.id === creative.folderId)?.name || `${selectedAccount} (Root)`}>
+                                  {folders.find(f => f.id === creative.folderId)?.name || `${selectedAccount} (Root)`}
                                 </span>
                               </div>
 
@@ -1887,7 +1889,7 @@ export default function BamRepositoryView({
                               <div className="flex flex-col text-left">
                                 <span className="truncate max-w-[200px] lg:max-w-xs">{creative.name}</span>
                                 <span className="text-[11px] text-gray-400 font-semibold mt-0.5">
-                                  in {folders.find(f => f.id === creative.folderId)?.name || 'NADA (Root)'}
+                                  in {folders.find(f => f.id === creative.folderId)?.name || `${selectedAccount} (Root)`}
                                 </span>
                               </div>
                             </div>
@@ -2651,7 +2653,7 @@ export default function BamRepositoryView({
                 >
                   <div className="flex items-center gap-2">
                     <Folder size={14} className={moveTargetSelectedId === null ? 'text-primary' : 'text-gray-400'} fill="currentColor" fillOpacity={0.1} />
-                    <span>NADA (Root)</span>
+                    <span>{selectedAccount} (Root)</span>
                   </div>
                   {moveTargetSelectedId === null && (
                     <CheckCircle2 size={15} className="text-primary" />
@@ -2846,7 +2848,7 @@ export default function BamRepositoryView({
                       value={dragUploadTargetFolderId || ''}
                       onChange={(val) => setDragUploadTargetFolderId(val || null)}
                       options={[
-                        { value: '', label: 'NADA (Root Directory)' },
+                        { value: '', label: `${selectedAccount} (Root Directory)` },
                         ...folders.map(f => ({
                           value: f.id,
                           label: getFolderPath(f.id)

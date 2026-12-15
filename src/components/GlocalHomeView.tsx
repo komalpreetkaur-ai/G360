@@ -11,6 +11,7 @@ import {
   FileText,
   Filter,
   Globe,
+  Home,
   Layers,
   MoreVertical,
   Plus,
@@ -41,6 +42,9 @@ export type GlocalNavTab =
 
 interface GlocalHomeViewProps {
   activeNav: GlocalNavTab;
+  selectedAccount?: string;
+  onSelectAccount?: (account: string) => void;
+  availableAccounts?: readonly string[];
   onSelectWorkspace: (workspace: string) => void;
   onSelectNav?: (tab: GlocalNavTab) => void;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
@@ -376,11 +380,19 @@ const ACTIVE_APPLICATIONS: PlatformAppItem[] = [
 
 export function GlocalHomeView({
   activeNav,
+  selectedAccount: propSelectedAccount,
+  onSelectAccount,
+  availableAccounts,
   onSelectWorkspace,
   onSelectNav,
   onShowToast,
 }: GlocalHomeViewProps) {
-  const [selectedAccount, setSelectedAccount] = useState<string>('NADA');
+  const [internalSelectedAccount, setInternalSelectedAccount] = useState<string>('NADA');
+  const selectedAccount = propSelectedAccount ?? internalSelectedAccount;
+  const setSelectedAccount = (acc: string) => {
+    setInternalSelectedAccount(acc);
+    onSelectAccount?.(acc);
+  };
   const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [previewApp, setPreviewApp] = useState<PlatformAppItem | null>(null);
@@ -532,8 +544,23 @@ export function GlocalHomeView({
     <div className="flex-1 flex flex-col min-h-0 bg-[#F8FAFC] font-sans overflow-hidden">
       {/* Top Bar matching reference & G360 polish */}
       <header className="h-[64px] px-5 sm:px-8 bg-white border-b border-slate-200/80 flex items-center justify-between gap-4 shrink-0 relative z-20">
-        {/* Account Selector Pill */}
-        <div className="relative">
+        {/* Account Selector Pill + Main Dashboard Button */}
+        <div className="flex items-center gap-2.5">
+          {(activeNav !== 'my-applications' || selectedDetailAccount) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedDetailAccountId(null);
+                onSelectNav?.('my-applications');
+              }}
+              className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50 hover:border-[#1867FF]/40 text-slate-700 hover:text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer shrink-0"
+            >
+              <Home size={14} />
+              <span className="hidden sm:inline">Main Dashboard</span>
+            </button>
+          )}
+
+          <div className="relative">
           <button
             type="button"
             onClick={() => {
@@ -547,7 +574,9 @@ export function GlocalHomeView({
               Account
             </span>
             <span className="h-3.5 w-px bg-slate-200" />
-            <span className="text-[13px] font-extrabold text-slate-900">{selectedAccount}</span>
+            <span className="text-[13px] font-extrabold text-slate-900">
+              {selectedDetailAccount ? selectedDetailAccount.name : selectedAccount}
+            </span>
             <ChevronDown
               size={14}
               className={`text-slate-400 ml-1 transition-transform duration-200 ${
@@ -562,18 +591,27 @@ export function GlocalHomeView({
                 className="fixed inset-0 z-30"
                 onClick={() => setIsAccountDropdownOpen(false)}
               />
-              <div className="absolute left-0 top-full mt-2 w-56 bg-white border border-slate-200 shadow-xl rounded-2xl p-1.5 z-40">
+              <div className="absolute left-0 top-full mt-2 w-60 bg-white border border-slate-200 shadow-xl rounded-2xl p-1.5 z-40 max-h-72 overflow-y-auto">
                 <div className="px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
                   Switch Account
                 </div>
-                {ACCOUNTS_LIST.map((acc) => {
-                  const active = selectedAccount === acc;
+                {(selectedDetailAccount
+                  ? accountsList.map((a) => a.name)
+                  : availableAccounts || ACCOUNTS_LIST
+                ).map((acc) => {
+                  const active = selectedDetailAccount
+                    ? selectedDetailAccount.name === acc
+                    : selectedAccount === acc;
                   return (
                     <button
                       key={acc}
                       type="button"
                       onClick={() => {
                         setSelectedAccount(acc);
+                        if (selectedDetailAccount) {
+                          const target = accountsList.find((a) => a.name === acc);
+                          if (target) setSelectedDetailAccountId(target.id);
+                        }
                         setIsAccountDropdownOpen(false);
                         onShowToast?.(`Active account switched to ${acc}`, 'success');
                       }}
@@ -583,14 +621,15 @@ export function GlocalHomeView({
                           : 'text-slate-700 hover:bg-slate-50'
                       }`}
                     >
-                      <span>{acc}</span>
-                      {active && <Check size={14} className="text-[#1867FF]" />}
+                      <span className="truncate">{acc}</span>
+                      {active && <Check size={14} className="text-[#1867FF] shrink-0" />}
                     </button>
                   );
                 })}
               </div>
             </>
           )}
+          </div>
         </div>
 
         {/* Right Controls: Notification Bell + User Profile */}

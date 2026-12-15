@@ -25,6 +25,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { AddNewAccountModal, NewAccountSubmitPayload } from './AddNewAccountModal';
 import { AccountDetailView, AccountRecord } from './AccountDetailView';
 import { AddAgencyUserModal } from './AccountUsersModals';
+import { DealerMasterView } from './DealerMasterView';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -1389,62 +1390,10 @@ export function GlocalHomeView({
         )}
 
         {activeNav === 'dealer-master' && (
-          <div className="max-w-[1320px] mx-auto space-y-5">
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
-              <span>Dashboard</span>
-              <span>&gt;</span>
-              <span>Master</span>
-              <span>&gt;</span>
-              <span className="font-bold text-slate-800">Dealer Master</span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Dealer Master</h2>
-              <button
-                type="button"
-                onClick={() => onShowToast?.('Exported Dealer Master CSV', 'success')}
-                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
-              >
-                <Download size={14} />
-                <span>Export Data</span>
-              </button>
-            </div>
-
-            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
-                      <th className="py-3.5 px-4">Dealer Code</th>
-                      <th className="py-3.5 px-4">Dealer Name</th>
-                      <th className="py-3.5 px-4">Account</th>
-                      <th className="py-3.5 px-4">City / State</th>
-                      <th className="py-3.5 px-4">Channel</th>
-                      <th className="py-3.5 px-4">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
-                    {[
-                      { code: 'BJ-DEL-101', name: 'Bajaj Auto Flagship - Connaught Place', account: 'Bajaj', location: 'New Delhi, Delhi', channel: 'bajaj mc', status: 'Active' },
-                      { code: 'BJ-GUR-204', name: 'Chetak Experience Centre - Gurugram', account: 'Chetak EV', location: 'Gurugram, Haryana', channel: 'chetak', status: 'Active' },
-                      { code: 'ND-VA-312', name: 'Tysons Premier Motors', account: 'NADA', location: 'Tysons, Virginia', channel: 'Automotive', status: 'Active' },
-                      { code: 'SZ-MUM-118', name: 'Suzuki Apex Mobility - Andheri', account: 'Suzuki', location: 'Mumbai, Maharashtra', channel: 'Two Wheeler', status: 'Active' },
-                      { code: 'TR-BLR-089', name: 'Keerthi Triumph Indiranagar', account: 'Triumph India', location: 'Bengaluru, Karnataka', channel: 'triumph', status: 'Active' },
-                    ].map((dealer) => (
-                      <tr key={dealer.code} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3.5 px-4 font-bold text-[#1867FF]">{dealer.code}</td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-800">{dealer.name}</td>
-                        <td className="py-3.5 px-4 text-slate-700">{dealer.account}</td>
-                        <td className="py-3.5 px-4 text-slate-600">{dealer.location}</td>
-                        <td className="py-3.5 px-4 text-slate-600">{dealer.channel}</td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-800">{dealer.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <DealerMasterView
+            selectedAccount={selectedAccount}
+            onShowToast={onShowToast}
+          />
         )}
 
         {activeNav === 'product-master' && (

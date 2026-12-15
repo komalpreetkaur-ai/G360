@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { AddNewAccountModal, NewAccountSubmitPayload } from './AddNewAccountModal';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -331,8 +332,6 @@ export function GlocalHomeView({
   const [requestLogs] = useState<RequestLogRecord[]>(INITIAL_REQUEST_LOGS);
   const [requestSearch, setRequestSearch] = useState('');
   const [showAddAccountModal, setShowAddAccountModal] = useState(false);
-  const [newAccountName, setNewAccountName] = useState('');
-  const [newAccountServices, setNewAccountServices] = useState('1');
 
   // Agency Users states
   const [agencyUsers, setAgencyUsers] = useState<AgencyUserRecord[]>(INITIAL_AGENCY_USERS);
@@ -407,22 +406,18 @@ export function GlocalHomeView({
     onShowToast?.(`Exported ${filteredUsers.length} agency users to CSV`, 'success');
   };
 
-  const handleAddAccount = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newAccountName.trim()) return;
+  const handleConfirmNewAccount = (payload: NewAccountSubmitPayload) => {
     const next: AccountRecord = {
       id: `acc-${Date.now()}`,
-      name: newAccountName.trim(),
-      activeService: Math.max(1, Number(newAccountServices) || 1),
-      usersCount: 0,
+      name: payload.name,
+      activeService: payload.activeService,
+      usersCount: payload.usersCount,
       status: 'Active',
     };
     setAccountsList((prev) => [next, ...prev]);
-    setNewAccountName('');
-    setNewAccountServices('1');
     setShowAddAccountModal(false);
     setAccountPage(1);
-    onShowToast?.(`Added account "${next.name}"`, 'success');
+    onShowToast?.(`Added account "${next.name}" (${next.activeService} services enabled)`, 'success');
   };
 
   const handleAddUser = (e: React.FormEvent) => {
@@ -1206,67 +1201,10 @@ export function GlocalHomeView({
       </AnimatePresence>
       {/* Add New Account Modal */}
       {showAddAccountModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
-            onClick={() => setShowAddAccountModal(false)}
-          />
-          <form
-            onSubmit={handleAddAccount}
-            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-[16px] font-black text-slate-900">Add New Account</h3>
-              <button
-                type="button"
-                onClick={() => setShowAddAccountModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Account Name
-              </label>
-              <input
-                type="text"
-                required
-                value={newAccountName}
-                onChange={(e) => setNewAccountName(e.target.value)}
-                placeholder="e.g. Hero MotoCorp"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Active Services
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={newAccountServices}
-                onChange={(e) => setNewAccountServices(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowAddAccountModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
-              >
-                Save Account
-              </button>
-            </div>
-          </form>
-        </div>
+        <AddNewAccountModal
+          onClose={() => setShowAddAccountModal(false)}
+          onConfirm={handleConfirmNewAccount}
+        />
       )}
 
       {/* Add Agency User Modal */}

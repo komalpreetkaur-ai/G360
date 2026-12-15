@@ -137,7 +137,7 @@ const createInitialCustomFields = (existing?: CustomFieldEntry[]): CustomFieldEn
 const inputBaseClass =
   'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
 
-function StatusToggle({
+export function StatusToggle({
   status,
   onToggle,
 }: {

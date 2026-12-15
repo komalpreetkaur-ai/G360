@@ -26,6 +26,7 @@ import { AddNewAccountModal, NewAccountSubmitPayload } from './AddNewAccountModa
 import { AccountDetailView, AccountRecord } from './AccountDetailView';
 import { AddAgencyUserModal } from './AccountUsersModals';
 import { DealerMasterView } from './DealerMasterView';
+import { ProductMasterView } from './ProductMasterView';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -1397,62 +1398,10 @@ export function GlocalHomeView({
         )}
 
         {activeNav === 'product-master' && (
-          <div className="max-w-[1320px] mx-auto space-y-5">
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
-              <span>Dashboard</span>
-              <span>&gt;</span>
-              <span>Master</span>
-              <span>&gt;</span>
-              <span className="font-bold text-slate-800">Product Master</span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Product Master</h2>
-              <button
-                type="button"
-                onClick={() => onShowToast?.('Exported Product Master CSV', 'success')}
-                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
-              >
-                <Download size={14} />
-                <span>Export Data</span>
-              </button>
-            </div>
-
-            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
-                      <th className="py-3.5 px-4">SKU Code</th>
-                      <th className="py-3.5 px-4">Product Name</th>
-                      <th className="py-3.5 px-4">Category</th>
-                      <th className="py-3.5 px-4">Sub Category</th>
-                      <th className="py-3.5 px-4">Account</th>
-                      <th className="py-3.5 px-4">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
-                    {[
-                      { sku: 'PRD-BJ-400', name: 'Pulsar NS400Z', category: 'Motorcycles', sub: 'Sports', account: 'Bajaj', status: 'Active' },
-                      { sku: 'PRD-CH-320', name: 'Chetak 3201 Special Edition', category: 'Electric Vehicles', sub: 'Scooter', account: 'Chetak EV', status: 'Active' },
-                      { sku: 'PRD-TR-400', name: 'Speed 400', category: 'Motorcycles', sub: 'Modern Classic', account: 'Triumph India', status: 'Active' },
-                      { sku: 'PRD-KTM-390', name: 'KTM 390 Duke', category: 'Motorcycles', sub: 'Naked Street', account: 'KTM Network', status: 'Active' },
-                      { sku: 'PRD-SZ-125', name: 'Access 125 Ride Connect', category: 'Scooters', sub: 'Commuter', account: 'Suzuki', status: 'Active' },
-                    ].map((prod) => (
-                      <tr key={prod.sku} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3.5 px-4 font-bold text-[#1867FF]">{prod.sku}</td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-800">{prod.name}</td>
-                        <td className="py-3.5 px-4 text-slate-700">{prod.category}</td>
-                        <td className="py-3.5 px-4 text-slate-600">{prod.sub}</td>
-                        <td className="py-3.5 px-4 text-slate-600">{prod.account}</td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-800">{prod.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <ProductMasterView
+            selectedAccount={selectedAccount}
+            onShowToast={onShowToast}
+          />
         )}
 
         {activeNav === 'activity-logs' && (

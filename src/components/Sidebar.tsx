@@ -291,6 +291,7 @@ export function Sidebar({
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
   );
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isMint360SettingsOpen, setIsMint360SettingsOpen] = useState(true);
   const [isGlocalMasterOpen, setIsGlocalMasterOpen] = useState(false);
@@ -305,6 +306,7 @@ export function Sidebar({
       setIsGlocalMasterOpen(true);
     }
   }, [isGlocalMasterActive]);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -394,6 +396,9 @@ export function Sidebar({
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
       if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
         setIsProfileMenuOpen(false);
       }
@@ -409,6 +414,7 @@ export function Sidebar({
       setActiveId('recent');
     }
     setIsProfileMenuOpen(false);
+    setIsDropdownOpen(false);
     onCloseMobile?.();
   };
 
@@ -417,6 +423,7 @@ export function Sidebar({
     onCloseMobile?.();
   };
 
+  const SelectedIcon = platforms.find(p => p.name.toLowerCase() === selectedWorkspace.toLowerCase())?.icon || SocionixIcon;
   const collapsed = effectiveCollapsed;
 
   const sidebarContent = (
@@ -454,6 +461,76 @@ export function Sidebar({
           </button>
         )}
       </div>
+
+      {/* 2. Top-of-SideNav Switch Platform Dropdown (in platform workspaces) */}
+      {selectedWorkspace !== 'Glocal Home' && (
+        <div className="px-3 mb-4 shrink-0 relative" ref={dropdownRef}>
+          <button
+            type="button"
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className={`flex items-center ${
+              isCollapsed
+                ? 'justify-center w-12 h-12 mx-auto rounded-full'
+                : 'justify-between w-full h-[50px] px-4 rounded-[16px]'
+            } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
+          >
+            {isCollapsed ? (
+              <SelectedIcon />
+            ) : (
+              <>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="scale-95 inline-block shrink-0"><SelectedIcon /></span>
+                  <span className="text-[13.5px] font-extrabold text-text-primary leading-tight truncate">
+                    {selectedWorkspace}
+                  </span>
+                </div>
+                <ChevronDown size={16} className={`text-text-tertiary group-hover:text-text-secondary transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+              </>
+            )}
+          </button>
+
+          <AnimatePresence>
+            {isDropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-1 z-50 overflow-hidden flex flex-col ${
+                  isCollapsed
+                    ? 'left-full top-0 ml-3.5 w-56'
+                    : 'top-full left-3 right-3 mt-1.5'
+                }`}
+              >
+                <div className="max-h-[320px] overflow-y-auto custom-scrollbar flex flex-col">
+                  {platforms.map(platform => {
+                    const Icon = platform.icon;
+                    const isSelected = selectedWorkspace.toLowerCase() === platform.name.toLowerCase();
+                    return (
+                      <div key={platform.id} className="flex flex-col w-full">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectWorkspace(platform.name)}
+                          className={`flex items-center gap-3 px-4 py-2.5 w-full text-[13px] font-bold transition-all text-left cursor-pointer ${
+                            isSelected
+                              ? 'bg-primary-container/60 text-primary'
+                              : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
+                          }`}
+                        >
+                          <Icon />
+                          <span className="flex-1 truncate">{platform.name}</span>
+                          {isSelected && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
+                        </button>
+                        <div className="border-b border-border-default/80 last:hidden" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
       {/* 2. Navigation Links */}
       <div className="flex flex-col gap-2 px-2.5 flex-1 overflow-y-auto custom-scrollbar">

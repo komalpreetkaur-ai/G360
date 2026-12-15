@@ -422,7 +422,6 @@ export default function App() {
         )}
         {selectedWorkspace !== 'Glocal Home' && currentView !== 'create-image-post' && (
           <WorkspaceAccountBar
-            selectedWorkspace={selectedWorkspace}
             selectedAccount={selectedAccount}
             accountsList={ACCOUNTS_LIST}
             onSelectAccount={(acc) => {
@@ -432,11 +431,6 @@ export default function App() {
             onGoMainDashboard={() => {
               setSelectedWorkspace('Glocal Home');
               setActiveGlocalTab('my-applications');
-              setCurrentView('dashboard');
-            }}
-            onSelectWorkspace={(ws) => {
-              setSelectedWorkspace(ws);
-              setActiveTab('recent');
               setCurrentView('dashboard');
             }}
           />

@@ -9,9 +9,11 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Filter,
   Globe,
   Layers,
   MoreVertical,
+  Plus,
   Search,
   Sparkles,
   User,
@@ -410,6 +412,18 @@ export function GlocalHomeView({
   const [userPageSize, setUserPageSize] = useState(10);
   const [openUserActionId, setOpenUserActionId] = useState<string | null>(null);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
+
+  // Masters states
+  const [mastersList, setMastersList] = useState<
+    Array<{ id: string; name: string; date: string; status: 'Active' | 'Inactive' }>
+  >([]);
+  const [masterSearch, setMasterSearch] = useState('');
+  const [masterStatusFilter, setMasterStatusFilter] = useState<'All' | 'Active' | 'Inactive'>('All');
+  const [isMasterFilterOpen, setIsMasterFilterOpen] = useState(false);
+  const [showMasterKeyModal, setShowMasterKeyModal] = useState(false);
+  const [masterKeyName, setMasterKeyName] = useState('');
+  const [editingMasterId, setEditingMasterId] = useState<string | null>(null);
+  const [openMasterActionId, setOpenMasterActionId] = useState<string | null>(null);
 
   const filteredAccounts = useMemo(() => {
     const q = accountSearch.trim().toLowerCase();
@@ -1158,57 +1172,218 @@ export function GlocalHomeView({
 
         {(activeNav === 'master' || activeNav === 'masters') && (
           <div className="max-w-[1320px] mx-auto space-y-5">
+            {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
               <span>Dashboard</span>
-              <span>&gt;</span>
-              <span>Master</span>
               <span>&gt;</span>
               <span className="font-bold text-slate-800">Masters</span>
             </div>
 
+            {/* Title + Search + Filter + Add New Master */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Masters</h2>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-3 relative">
+                <div className="relative">
+                  <Search
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    value={masterSearch}
+                    onChange={(e) => setMasterSearch(e.target.value)}
+                    placeholder="Search"
+                    className="h-9 w-64 pl-9 pr-3.5 rounded-lg border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#0D8BFF] focus:ring-2 focus:ring-[#0D8BFF]/15 transition-all"
+                  />
+                </div>
+
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setIsMasterFilterOpen((v) => !v)}
+                    className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border text-[13px] font-medium transition-colors cursor-pointer ${
+                      masterStatusFilter !== 'All'
+                        ? 'border-[#0D8BFF] bg-blue-50 text-[#0D8BFF]'
+                        : 'border-[#0D8BFF] bg-white hover:bg-blue-50 text-[#0D8BFF]'
+                    }`}
+                  >
+                    <Filter size={14} />
+                    <span>{masterStatusFilter === 'All' ? 'Filter' : `Filter: ${masterStatusFilter}`}</span>
+                  </button>
+
+                  {isMasterFilterOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-20"
+                        onClick={() => setIsMasterFilterOpen(false)}
+                      />
+                      <div className="absolute right-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30">
+                        <div className="px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                          Status
+                        </div>
+                        {(['All', 'Active', 'Inactive'] as const).map((statusOpt) => (
+                          <button
+                            key={statusOpt}
+                            type="button"
+                            onClick={() => {
+                              setMasterStatusFilter(statusOpt);
+                              setIsMasterFilterOpen(false);
+                            }}
+                            className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                              masterStatusFilter === statusOpt
+                                ? 'bg-blue-50 text-[#0D8BFF]'
+                                : 'text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            <span>{statusOpt}</span>
+                            {masterStatusFilter === statusOpt && (
+                              <Check size={13} className="text-[#0D8BFF]" />
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => onSelectNav?.('dealer-master')}
-                  className="h-9 px-3.5 rounded-lg border border-blue-200 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
+                  onClick={() => {
+                    setEditingMasterId(null);
+                    setMasterKeyName('');
+                    setShowMasterKeyModal(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#0D8BFF] hover:bg-[#0B7BE0] text-white text-[13px] font-semibold shadow-2xs active:scale-95 transition-all cursor-pointer"
                 >
-                  Open Dealer Master
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectNav?.('product-master')}
-                  className="h-9 px-3.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-bold transition-colors cursor-pointer"
-                >
-                  Open Product Master
+                  <Plus size={15} strokeWidth={2.4} />
+                  <span>Add New Master</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MASTER_RECORDS.map((rec) => (
-                <div
-                  key={rec.id}
-                  onClick={() => {
-                    if (rec.id === 'm-1') onSelectNav?.('dealer-master');
-                  }}
-                  className={`bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex items-start justify-between gap-3 ${
-                    rec.id === 'm-1' ? 'cursor-pointer hover:border-blue-300 transition-colors' : ''
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
-                      <Layers size={18} />
-                    </div>
-                    <div>
-                      <h3 className="text-[14px] font-extrabold text-slate-900">{rec.title}</h3>
-                      <p className="text-[12.5px] font-semibold text-slate-600 mt-0.5">{rec.count}</p>
-                      <span className="text-[11px] text-slate-400 mt-1 block">Updated {rec.updated}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
+            {/* Masters Table */}
+            <div className="bg-white border border-slate-200/85 rounded-xl shadow-2xs overflow-visible">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+                      <th className="py-3.5 px-4 w-24">S.No</th>
+                      <th className="py-3.5 px-4">Masters</th>
+                      <th className="py-3.5 px-4">Date</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-4 w-24 text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                    {(() => {
+                      const q = masterSearch.trim().toLowerCase();
+                      const filteredMasters = mastersList.filter((item) => {
+                        const matchesQuery = !q || item.name.toLowerCase().includes(q);
+                        const matchesStatus =
+                          masterStatusFilter === 'All' || item.status === masterStatusFilter;
+                        return matchesQuery && matchesStatus;
+                      });
+
+                      if (filteredMasters.length === 0) {
+                        return (
+                          <tr>
+                            <td colSpan={5} className="py-16 px-4 text-center">
+                              <span className="text-[14px] font-medium text-slate-800">
+                                {mastersList.length === 0
+                                  ? 'To add a New Master, click on + Add New Master button'
+                                  : 'No masters match the current search or filter.'}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      }
+
+                      return filteredMasters.map((item, idx) => (
+                        <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
+                          <td className="py-3.5 px-4 font-semibold text-slate-700">{idx + 1}</td>
+                          <td className="py-3.5 px-4 font-semibold text-[#1867FF]">{item.name}</td>
+                          <td className="py-3.5 px-4 text-slate-600">{item.date}</td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`text-[12.5px] font-semibold ${
+                                item.status === 'Active' ? 'text-slate-800' : 'text-slate-400'
+                              }`}
+                            >
+                              {item.status}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-center relative">
+                            <button
+                              type="button"
+                              aria-label={`Actions for ${item.name}`}
+                              onClick={() =>
+                                setOpenMasterActionId((prev) => (prev === item.id ? null : item.id))
+                              }
+                              className="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 inline-flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              <MoreVertical size={15} />
+                            </button>
+
+                            {openMasterActionId === item.id && (
+                              <>
+                                <div
+                                  className="fixed inset-0 z-20"
+                                  onClick={() => setOpenMasterActionId(null)}
+                                />
+                                <div className="absolute right-8 top-10 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30 text-left">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingMasterId(item.id);
+                                      setMasterKeyName(item.name);
+                                      setShowMasterKeyModal(true);
+                                      setOpenMasterActionId(null);
+                                    }}
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
+                                  >
+                                    Edit Name
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setMastersList((prev) =>
+                                        prev.map((m) =>
+                                          m.id === item.id
+                                            ? {
+                                                ...m,
+                                                status: m.status === 'Active' ? 'Inactive' : 'Active',
+                                              }
+                                            : m
+                                        )
+                                      );
+                                      setOpenMasterActionId(null);
+                                      onShowToast?.(`Updated status for "${item.name}"`, 'success');
+                                    }}
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
+                                  >
+                                    Toggle Status
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setMastersList((prev) => prev.filter((m) => m.id !== item.id));
+                                      setOpenMasterActionId(null);
+                                      onShowToast?.(`Deleted "${item.name}"`, 'info');
+                                    }}
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-red-600 hover:bg-red-50 cursor-pointer text-left"
+                                  >
+                                    Delete
+                                  </button>
+                                </div>
+                              </>
+                            )}
+                          </td>
+                        </tr>
+                      ));
+                    })()}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}
@@ -1453,6 +1628,116 @@ export function GlocalHomeView({
             onShowToast?.(`Added agency user "${next.name}"`, 'success');
           }}
         />
+      )}
+
+      {/* Master Key Modal */}
+      {showMasterKeyModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[1px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="master-key-modal-title"
+        >
+          <div className="w-full max-w-[600px] bg-white rounded-md shadow-2xl border border-slate-200 overflow-hidden">
+            {/* Modal Header */}
+            <div className="bg-[#EFEFEF] px-5 py-3.5 flex items-center justify-between border-b border-slate-200">
+              <h3
+                id="master-key-modal-title"
+                className="text-[15.5px] font-semibold text-slate-900"
+              >
+                Master Key
+              </h3>
+              <button
+                type="button"
+                aria-label="Close Master Key modal"
+                onClick={() => {
+                  setShowMasterKeyModal(false);
+                  setEditingMasterId(null);
+                  setMasterKeyName('');
+                }}
+                className="p-1 text-slate-900 hover:bg-black/5 rounded-md transition-colors cursor-pointer"
+              >
+                <X size={18} strokeWidth={2.4} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const trimmed = masterKeyName.trim();
+                if (!trimmed) {
+                  onShowToast?.('Please enter a Name for the Master Key.', 'error');
+                  return;
+                }
+                const now = new Date();
+                const formattedDate = `${String(now.getDate()).padStart(2, '0')}/${String(
+                  now.getMonth() + 1
+                ).padStart(2, '0')}/${now.getFullYear()}`;
+
+                if (editingMasterId) {
+                  setMastersList((prev) =>
+                    prev.map((m) => (m.id === editingMasterId ? { ...m, name: trimmed } : m))
+                  );
+                  onShowToast?.(`Updated Master "${trimmed}"`, 'success');
+                } else {
+                  setMastersList((prev) => [
+                    {
+                      id: `mst-${Date.now()}`,
+                      name: trimmed,
+                      date: formattedDate,
+                      status: 'Active',
+                    },
+                    ...prev,
+                  ]);
+                  onShowToast?.(`Added Master "${trimmed}"`, 'success');
+                }
+                setShowMasterKeyModal(false);
+                setEditingMasterId(null);
+                setMasterKeyName('');
+              }}
+              className="px-6 pt-5 pb-5 bg-white"
+            >
+              <div>
+                <label
+                  htmlFor="master-key-name-input"
+                  className="block text-[14px] font-medium text-slate-900 mb-2"
+                >
+                  Name
+                </label>
+                <input
+                  id="master-key-name-input"
+                  type="text"
+                  autoFocus
+                  value={masterKeyName}
+                  onChange={(e) => setMasterKeyName(e.target.value)}
+                  placeholder="Enter Name"
+                  className="w-full py-2 text-[14.5px] font-medium text-slate-900 placeholder:text-slate-400 bg-transparent border-b border-transparent focus:border-[#0D8BFF] outline-none transition-colors"
+                />
+              </div>
+
+              <div className="mt-6 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowMasterKeyModal(false);
+                    setEditingMasterId(null);
+                    setMasterKeyName('');
+                  }}
+                  className="h-9 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[13px] font-medium transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-9 px-4 rounded-lg bg-[#0D8BFF] hover:bg-[#0B7BE0] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Save
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

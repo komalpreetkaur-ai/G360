@@ -309,7 +309,7 @@ export function GlocalHomeView({
                 className="fixed inset-0 z-30"
                 onClick={() => setIsAccountDropdownOpen(false)}
               />
-              <div className="absolute left-0 top-full mt-2 w-56 bg-white border border-slate-200 shadow-xl rounded-2xl p-1.5 z-40">
+              <div className="absolute left-0 top-full mt-2 w-64 max-h-[440px] overflow-y-auto custom-scrollbar bg-white border border-slate-200 shadow-xl rounded-2xl p-1.5 z-40">
                 <div className="px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
                   Switch Account
                 </div>
@@ -335,6 +335,24 @@ export function GlocalHomeView({
                     </button>
                   );
                 })}
+
+                <div className="px-3 pt-2.5 pb-1.5 mt-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-t border-b border-slate-100 mb-1">
+                  Platforms
+                </div>
+                {ACTIVE_APPLICATIONS.map((app) => (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => {
+                      setIsAccountDropdownOpen(false);
+                      handleCardClick(app);
+                    }}
+                    className="w-full px-3 py-2 rounded-xl text-left text-[12.5px] font-bold text-slate-700 hover:bg-blue-50/70 hover:text-[#1867FF] flex items-center justify-between transition-colors cursor-pointer"
+                  >
+                    <span className="truncate">{app.name}</span>
+                    <ChevronRight size={13} className="text-slate-400 shrink-0" />
+                  </button>
+                ))}
               </div>
             </>
           )}

@@ -290,10 +290,8 @@ export function Sidebar({
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
   );
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isMint360SettingsOpen, setIsMint360SettingsOpen] = useState(true);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -368,21 +366,21 @@ export function Sidebar({
   };
 
   const platforms = [
-    { id: 'glocal-home', name: 'Glocal Home', icon: GlocalHomeIcon },
-    { id: 'bam', name: 'BAM', icon: BamIcon },
-    { id: 'mint-360', name: 'Mint360', icon: Mint360Icon },
-    { id: 'content-x', name: 'ContentX', icon: ContentXIcon },
-    { id: 'socionix', name: 'Socionix', icon: SocionixIcon },
-    { id: 'geo-biz', name: 'GeoBiz', icon: GeoBizIcon },
-    { id: 'trend-vizor', name: 'TrendVizor', icon: TrendVizorIcon },
-    { id: 'campnex', name: 'Campnex', icon: CampnexIcon },
+    { id: 'glocal-home', name: 'Glocal Home', icon: GlocalHomeIcon, launchable: true },
+    { id: 'bam', name: 'BAM', icon: BamIcon, launchable: true },
+    { id: 'trend-vizor', name: 'TrendVizor', icon: TrendVizorIcon, launchable: true },
+    { id: 'sales-connect', name: 'Sales CONNECT', icon: Box, launchable: false },
+    { id: 'socionix', name: 'Socionix', icon: SocionixIcon, launchable: true },
+    { id: 'content-x', name: 'contentX', icon: ContentXIcon, launchable: false },
+    { id: 'geo-biz', name: 'GeoBiz', icon: GeoBizIcon, launchable: true },
+    { id: 'vizorex', name: 'VIZOREX', icon: Image, launchable: false },
+    { id: 'campnex', name: 'campnex', icon: CampnexIcon, launchable: false },
+    { id: 'mint-360', name: 'Mint360', icon: Mint360Icon, launchable: true },
+    { id: 'web-scan', name: 'Web - Scan', icon: FileSearch, launchable: false },
   ];
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
-      }
       if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
         setIsProfileMenuOpen(false);
       }
@@ -392,12 +390,12 @@ export function Sidebar({
   }, []);
 
   const handleSelectWorkspace = (name: string) => {
-    setSelectedWorkspace(name);
+    const target = platforms.find(p => p.name === name);
+    setSelectedWorkspace(target && !target.launchable ? 'Glocal Home' : name);
     if (name.toLowerCase() !== 'socionix' && (activeId === 'learning' || activeId === 'competitors')) {
       setActiveId('recent');
     }
     setIsProfileMenuOpen(false);
-    setIsDropdownOpen(false);
     onCloseMobile?.();
   };
 
@@ -406,7 +404,6 @@ export function Sidebar({
     onCloseMobile?.();
   };
 
-  const SelectedIcon = platforms.find(p => p.name === selectedWorkspace)?.icon || SocionixIcon;
   const collapsed = effectiveCollapsed;
 
   const sidebarContent = (
@@ -425,7 +422,13 @@ export function Sidebar({
 
       {/* 1. Dynamic Platform Logo Header */}
       <div className={`px-4.5 mb-5 shrink-0 flex items-center ${collapsed ? 'justify-center' : 'justify-between'}`}>
-        <PlatformBrandLogo workspace={selectedWorkspace} collapsed={collapsed} />
+        <div
+          onClick={() => selectedWorkspace !== 'Glocal Home' && handleSelectWorkspace('Glocal Home')}
+          className={selectedWorkspace !== 'Glocal Home' ? 'cursor-pointer' : ''}
+          title={selectedWorkspace !== 'Glocal Home' ? 'Back to Glocal Home' : undefined}
+        >
+          <PlatformBrandLogo workspace={selectedWorkspace} collapsed={collapsed} />
+        </div>
         {!isDesktop && (
           <button
             type="button"
@@ -439,74 +442,7 @@ export function Sidebar({
         )}
       </div>
 
-      {/* 2. Switch platform dropdown */}
-      <div className="px-3 mb-5 shrink-0 relative" ref={dropdownRef}>
-        <button 
-          onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          className={`flex items-center ${
-            isCollapsed 
-              ? 'justify-center w-12 h-12 mx-auto rounded-full' 
-              : 'justify-between w-full h-[52px] px-4 rounded-[16px]'
-          } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
-        >
-          {isCollapsed ? (
-            <SelectedIcon />
-          ) : (
-            <>
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="scale-95 inline-block shrink-0"><SelectedIcon /></span>
-                <span className="text-[13.5px] font-extrabold text-text-primary leading-tight truncate">
-                  {selectedWorkspace}
-                </span>
-              </div>
-              <ChevronDown size={16} className={`text-text-tertiary group-hover:text-text-secondary transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-            </>
-          )}
-        </button>
-
-        <AnimatePresence>
-          {isDropdownOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: 8, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.96 }}
-              transition={{ duration: 0.15, ease: "easeOut" }}
-              className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-1 z-50 overflow-hidden flex flex-col ${
-                isCollapsed 
-                  ? 'left-full top-0 ml-3.5 w-52' 
-                  : 'top-full left-0 right-0 mt-1.5 w-full'
-              }`}
-            >
-              <div className="max-h-[320px] overflow-y-auto custom-scrollbar flex flex-col">
-                {platforms.map(platform => {
-                  const Icon = platform.icon;
-                  const isSelected = selectedWorkspace === platform.name;
-                  return (
-                    <div key={platform.id} className="flex flex-col w-full">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectWorkspace(platform.name)}
-                        className={`flex items-center gap-3 px-4.5 py-3 w-full text-[13.5px] font-bold transition-all text-left cursor-pointer ${
-                          isSelected 
-                            ? 'bg-primary-container/60 text-primary' 
-                            : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
-                        }`}
-                      >
-                        <Icon />
-                        <span className="flex-1 truncate">{platform.name}</span>
-                        {isSelected && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
-                      </button>
-                      <div className="border-b border-border-default/80 last:hidden" />
-                    </div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* 3. Navigation Links */}
+      {/* 2. Navigation Links */}
       <div className="flex flex-col gap-2 px-2.5 flex-1 overflow-y-auto custom-scrollbar">
         {selectedWorkspace === 'BAM' ? (
           bamMenuByRole[userProfile].map((tabId) => {
@@ -1033,8 +969,8 @@ export function Sidebar({
           </div>
         )}
       </div>
-      {/* 4. Premium Profile Footer (Socionix only) */}
-      {selectedWorkspace.toLowerCase() === 'socionix' && (
+      {/* 3. Account & Platform Switcher Footer (inside platform workspaces) */}
+      {selectedWorkspace !== 'Glocal Home' && (
         <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
           <div className="h-[1px] bg-bg-surface-secondary mx-2 my-1" />
 
@@ -1078,58 +1014,81 @@ export function Sidebar({
                 animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                 exit={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
-                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans ${
+                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans max-h-[420px] overflow-y-auto custom-scrollbar ${
                   isCollapsed 
-                    ? 'left-full bottom-2 ml-3.5 w-56' 
+                    ? 'left-full bottom-2 ml-3.5 w-60' 
                     : 'bottom-full left-3 right-3 mb-2 w-[calc(100%-24px)]'
                 }`}
               >
-                {/* Header */}
-                <div className="px-4 pb-2 pt-0.5 border-b border-border-default mb-1.5">
+                {/* Platforms Switcher Section */}
+                <div className="px-4 pb-1.5 pt-0.5 border-b border-border-default mb-1">
                   <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
-                    Switch Profile
+                    Platforms
                   </span>
                 </div>
-
-                {/* Roles List */}
-                <div className="flex flex-col gap-0.5">
-                  {(Object.keys(profileDetails) as Array<keyof typeof profileDetails>).map(roleKey => {
-                    const details = profileDetails[roleKey];
-                    const isSelected = userProfile === roleKey;
+                <div className="flex flex-col gap-0.5 mb-2">
+                  {platforms.map((platform) => {
+                    const Icon = platform.icon;
+                    const isCurrent = selectedWorkspace === platform.name;
                     return (
                       <button
-                        key={roleKey}
+                        key={platform.id}
                         type="button"
-                        onClick={() => {
-                          setUserProfile(roleKey);
-                          setIsProfileMenuOpen(false);
-                          onCloseMobile?.();
-                        }}
-                        className={`flex items-center gap-3 px-4 py-2.5 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
-                          isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
+                        onClick={() => handleSelectWorkspace(platform.name)}
+                        className={`flex items-center gap-2.5 px-4 py-2 w-full text-left text-[12.5px] transition-all hover:bg-bg-surface-secondary/80 cursor-pointer ${
+                          isCurrent ? 'bg-blue-50/80 text-primary font-bold' : 'text-text-secondary font-semibold hover:text-text-primary'
                         }`}
                       >
-                        {/* Avatar initials */}
-                        <div className={`flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[12px] shrink-0`}>
-                          {details.initials}
-                        </div>
-
-                        <div className="flex flex-col flex-1 min-w-0">
-                          <span className={`text-[12.5px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
-                            {details.role}
-                          </span>
-                          <span className="text-[10.5px] text-text-tertiary truncate leading-normal">
-                            {details.email}
-                          </span>
-                        </div>
-
-                        {isSelected && (
-                          <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />
-                        )}
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span className="flex-1 truncate">{platform.name}</span>
+                        {isCurrent && <Check className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={2.5} />}
                       </button>
                     );
                   })}
                 </div>
+
+                {/* Switch Profile Roles (Socionix) */}
+                {selectedWorkspace.toLowerCase() === 'socionix' && (
+                  <>
+                    <div className="px-4 pb-1.5 pt-1.5 border-t border-b border-border-default mb-1">
+                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
+                        Switch Profile
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      {(Object.keys(profileDetails) as Array<keyof typeof profileDetails>).map(roleKey => {
+                        const details = profileDetails[roleKey];
+                        const isSelected = userProfile === roleKey;
+                        return (
+                          <button
+                            key={roleKey}
+                            type="button"
+                            onClick={() => {
+                              setUserProfile(roleKey);
+                              setIsProfileMenuOpen(false);
+                              onCloseMobile?.();
+                            }}
+                            className={`flex items-center gap-3 px-4 py-2 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
+                              isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
+                            }`}
+                          >
+                            <div className={`flex items-center justify-center w-6.5 h-6.5 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[11px] shrink-0`}>
+                              {details.initials}
+                            </div>
+                            <div className="flex flex-col flex-1 min-w-0">
+                              <span className={`text-[12px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
+                                {details.role}
+                              </span>
+                            </div>
+                            {isSelected && (
+                              <Check className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={2.5} />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
               </motion.div>
             )}
           </AnimatePresence>

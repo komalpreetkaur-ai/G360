@@ -1182,7 +1182,7 @@ export function GlocalHomeView({
             {/* Title + Search + Filter + Add New Master */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Masters</h2>
-              <div className="flex flex-wrap items-center gap-3 relative">
+              <div className="flex flex-wrap items-center gap-2.5 relative">
                 <div className="relative">
                   <Search
                     size={15}
@@ -1193,7 +1193,7 @@ export function GlocalHomeView({
                     value={masterSearch}
                     onChange={(e) => setMasterSearch(e.target.value)}
                     placeholder="Search"
-                    className="h-9 w-64 pl-9 pr-3.5 rounded-lg border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#0D8BFF] focus:ring-2 focus:ring-[#0D8BFF]/15 transition-all"
+                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
                   />
                 </div>
 
@@ -1201,10 +1201,10 @@ export function GlocalHomeView({
                   <button
                     type="button"
                     onClick={() => setIsMasterFilterOpen((v) => !v)}
-                    className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border text-[13px] font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[12.5px] font-extrabold transition-colors cursor-pointer ${
                       masterStatusFilter !== 'All'
-                        ? 'border-[#0D8BFF] bg-blue-50 text-[#0D8BFF]'
-                        : 'border-[#0D8BFF] bg-white hover:bg-blue-50 text-[#0D8BFF]'
+                        ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
+                        : 'border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF]'
                     }`}
                   >
                     <Filter size={14} />
@@ -1231,13 +1231,13 @@ export function GlocalHomeView({
                             }}
                             className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
                               masterStatusFilter === statusOpt
-                                ? 'bg-blue-50 text-[#0D8BFF]'
+                                ? 'bg-blue-50 text-[#1867FF]'
                                 : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
                             <span>{statusOpt}</span>
                             {masterStatusFilter === statusOpt && (
-                              <Check size={13} className="text-[#0D8BFF]" />
+                              <Check size={13} className="text-[#1867FF]" />
                             )}
                           </button>
                         ))}
@@ -1253,7 +1253,7 @@ export function GlocalHomeView({
                     setMasterKeyName('');
                     setShowMasterKeyModal(true);
                   }}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#0D8BFF] hover:bg-[#0B7BE0] text-white text-[13px] font-semibold shadow-2xs active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
                 >
                   <Plus size={15} strokeWidth={2.4} />
                   <span>Add New Master</span>
@@ -1262,7 +1262,7 @@ export function GlocalHomeView({
             </div>
 
             {/* Masters Table */}
-            <div className="bg-white border border-slate-200/85 rounded-xl shadow-2xs overflow-visible">
+            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-visible">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -1633,19 +1633,28 @@ export function GlocalHomeView({
       {/* Master Key Modal */}
       {showMasterKeyModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans"
           role="dialog"
           aria-modal="true"
           aria-labelledby="master-key-modal-title"
         >
-          <div className="w-full max-w-[600px] bg-white rounded-md shadow-2xl border border-slate-200 overflow-hidden">
+          <div
+            className="fixed inset-0 bg-black/35 backdrop-blur-[2px]"
+            onClick={() => {
+              setShowMasterKeyModal(false);
+              setEditingMasterId(null);
+              setMasterKeyName('');
+            }}
+          />
+
+          <div className="relative z-10 w-full max-w-[540px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="bg-[#EFEFEF] px-5 py-3.5 flex items-center justify-between border-b border-slate-200">
+            <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
               <h3
                 id="master-key-modal-title"
-                className="text-[15.5px] font-semibold text-slate-900"
+                className="text-[16px] font-extrabold text-slate-900"
               >
-                Master Key
+                {editingMasterId ? 'Edit Master Key' : 'Master Key'}
               </h3>
               <button
                 type="button"
@@ -1655,13 +1664,13 @@ export function GlocalHomeView({
                   setEditingMasterId(null);
                   setMasterKeyName('');
                 }}
-                className="p-1 text-slate-900 hover:bg-black/5 rounded-md transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
               >
-                <X size={18} strokeWidth={2.4} />
+                <X size={18} />
               </button>
             </div>
 
-            {/* Modal Body */}
+            {/* Modal Body & Footer */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1696,12 +1705,12 @@ export function GlocalHomeView({
                 setEditingMasterId(null);
                 setMasterKeyName('');
               }}
-              className="px-6 pt-5 pb-5 bg-white"
+              className="flex flex-col"
             >
-              <div>
+              <div className="p-6 bg-white">
                 <label
                   htmlFor="master-key-name-input"
-                  className="block text-[14px] font-medium text-slate-900 mb-2"
+                  className="block text-[12.5px] font-bold text-slate-800 mb-1.5"
                 >
                   Name
                 </label>
@@ -1712,11 +1721,11 @@ export function GlocalHomeView({
                   value={masterKeyName}
                   onChange={(e) => setMasterKeyName(e.target.value)}
                   placeholder="Enter Name"
-                  className="w-full py-2 text-[14.5px] font-medium text-slate-900 placeholder:text-slate-400 bg-transparent border-b border-transparent focus:border-[#0D8BFF] outline-none transition-colors"
+                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
                 />
               </div>
 
-              <div className="mt-6 flex items-center justify-end gap-2.5">
+              <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -1724,13 +1733,13 @@ export function GlocalHomeView({
                     setEditingMasterId(null);
                     setMasterKeyName('');
                   }}
-                  className="h-9 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-[13px] font-medium transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="h-9 px-4 rounded-lg bg-[#0D8BFF] hover:bg-[#0B7BE0] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
                 >
                   Save
                 </button>

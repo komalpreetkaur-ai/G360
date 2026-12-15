@@ -84,7 +84,7 @@ const INDUSTRY_OPTIONS = [
 ];
 
 const LANGUAGE_OPTIONS = ['English', 'Hindi', 'Marathi', 'Bengali', 'Tamil', 'Spanish'];
-const USER_LIMIT_OPTIONS = ['5', '10', '25', '50', '100', '250', '500'];
+const USER_LIMIT_OPTIONS = ['10', '20', '50', '100', '200', '500', '1000', '1500', '2000', '3000'];
 const BILLING_OPTIONS = ['Monthly Retainer', 'Quarterly Billing', 'Annual Contract', 'Enterprise Custom'];
 
 export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalProps) {
@@ -590,14 +590,16 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                       onChange={(e) => handleChangeLimit(service, e.target.value)}
                       className={`h-9 w-44 px-3 rounded-xl border text-[12.5px] font-medium outline-none transition-all ${
                         cfg.enabled
-                          ? 'border-slate-300 bg-white text-slate-800 focus:border-[#1867FF] cursor-pointer'
+                          ? `border-slate-300 bg-white focus:border-[#1867FF] cursor-pointer ${
+                              cfg.userLimit ? 'text-slate-800' : 'text-slate-400'
+                            }`
                           : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
                       }`}
                     >
-                      <option value="">User Limit</option>
+                      <option value="">User Limit...</option>
                       {USER_LIMIT_OPTIONS.map((limit) => (
                         <option key={limit} value={limit}>
-                          {limit} Users
+                          {limit}
                         </option>
                       ))}
                     </select>

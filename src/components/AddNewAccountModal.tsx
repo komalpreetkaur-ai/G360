@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Info, X } from 'lucide-react';
+import type { AccountServiceSubscription } from './AccountDetailView';
 
 export interface NewAccountSubmitPayload {
   name: string;
   activeService: number;
   usersCount: number;
+  services: AccountServiceSubscription[];
   owner: string;
   email: string;
   companyAddress: string;
@@ -147,9 +149,13 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
   const handleConfirm = () => {
     const trimmedName = accountName.trim() || 'New Account';
-    const enabledEntries = (
-      Object.values(serviceConfigs) as Array<{ enabled: boolean; userLimit: string }>
-    ).filter((s) => s.enabled);
+    const enabledEntries = Object.entries(serviceConfigs)
+      .filter(([, cfg]) => (cfg as { enabled: boolean; userLimit: string }).enabled)
+      .map(([name, cfg]) => ({
+        name,
+        endDate: '31/12/2026',
+        userLimit: (cfg as { enabled: boolean; userLimit: string }).userLimit || '100',
+      }));
     const activeServiceCount = enabledEntries.length;
     const totalUserLimit = enabledEntries.reduce<number>(
       (sum, item) => sum + (Number(item.userLimit) || 0),
@@ -160,6 +166,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
       name: trimmedName,
       activeService: activeServiceCount,
       usersCount: totalUserLimit,
+      services: enabledEntries,
       owner: accountOwner,
       email,
       companyAddress,

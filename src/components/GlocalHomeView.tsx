@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Bell,
   Check,
@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AddNewAccountModal, NewAccountSubmitPayload } from './AddNewAccountModal';
+import { AccountDetailView, AccountRecord } from './AccountDetailView';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -47,28 +48,78 @@ interface PlatformAppItem {
 
 const ACCOUNTS_LIST = ['NADA', 'Bajaj', 'Suzuki', 'Triumph India', 'Chetak EV'] as const;
 
-interface AccountRecord {
-  id: string;
-  name: string;
-  activeService: number;
-  usersCount: number;
-  status: 'Active' | 'Inactive';
-}
-
 const INITIAL_ACCOUNT_RECORDS: AccountRecord[] = [
-  { id: 'acc-1', name: 'Bajaj', activeService: 5, usersCount: 1466, status: 'Active' },
-  { id: 'acc-2', name: 'Chola Insurance', activeService: 1, usersCount: 0, status: 'Active' },
-  { id: 'acc-3', name: 'Fenesta', activeService: 1, usersCount: 306, status: 'Active' },
-  { id: 'acc-4', name: 'Hindware', activeService: 1, usersCount: 0, status: 'Active' },
-  { id: 'acc-5', name: 'MSIL', activeService: 1, usersCount: 24, status: 'Active' },
-  { id: 'acc-6', name: 'NADA', activeService: 9, usersCount: 22, status: 'Active' },
-  { id: 'acc-7', name: 'PACCL', activeService: 2, usersCount: 0, status: 'Active' },
-  { id: 'acc-8', name: 'S7 Cars India Pvt. Ltd.', activeService: 1, usersCount: 1, status: 'Active' },
-  { id: 'acc-9', name: 'Shriram Bioseed Genetics', activeService: 1, usersCount: 2, status: 'Active' },
-  { id: 'acc-10', name: 'Suzuki', activeService: 3, usersCount: 742, status: 'Active' },
-  { id: 'acc-11', name: 'Triumph India', activeService: 4, usersCount: 118, status: 'Active' },
-  { id: 'acc-12', name: 'KTM Network', activeService: 3, usersCount: 84, status: 'Active' },
-  { id: 'acc-13', name: 'Chetak EV', activeService: 2, usersCount: 65, status: 'Active' },
+  {
+    id: 'acc-1',
+    name: 'Bajaj',
+    activeService: 5,
+    usersCount: 1466,
+    status: 'Active',
+    owner: 'Admin',
+    email: 'Ashrotriya@Bajajauto.Co.In',
+    companyAddress: 'Bajaj India',
+    country: 'India',
+    state: 'State1',
+    city: 'Gurugram',
+    zipCode: '122016',
+    industry: 'Automotive',
+    contactNumber: '+919130003811',
+    productMaster: 'NA',
+    clientType: 'Hyperlocal',
+    languages: ['English'],
+    domainAbbr: 'Bajaj',
+    billingType: 'NA',
+    services: [
+      { name: 'BAM', endDate: '18/03/2026', userLimit: '1000' },
+      { name: 'TrendVizor', endDate: '04/03/2026', userLimit: '2000' },
+      { name: 'Socionix', endDate: '02/09/2026', userLimit: '1000' },
+      { name: 'ContentX', endDate: '21/03/2026', userLimit: '1000' },
+      { name: 'GeoBiz', endDate: '18/03/2026', userLimit: '1000' },
+    ],
+    accountUsers: [],
+  },
+  { id: 'acc-2', name: 'Chola Insurance', activeService: 1, usersCount: 0, status: 'Active', services: [{ name: 'GeoBiz', endDate: '15/06/2026', userLimit: '100' }], accountUsers: [] },
+  { id: 'acc-3', name: 'Fenesta', activeService: 1, usersCount: 306, status: 'Active', services: [{ name: 'GeoBiz', endDate: '22/08/2026', userLimit: '500' }], accountUsers: [] },
+  { id: 'acc-4', name: 'Hindware', activeService: 1, usersCount: 0, status: 'Active', services: [{ name: 'Socionix', endDate: '10/09/2026', userLimit: '100' }], accountUsers: [] },
+  { id: 'acc-5', name: 'MSIL', activeService: 1, usersCount: 24, status: 'Active', services: [{ name: 'GeoBiz', endDate: '19/07/2026', userLimit: '50' }], accountUsers: [] },
+  {
+    id: 'acc-6',
+    name: 'NADA',
+    activeService: 9,
+    usersCount: 22,
+    status: 'Active',
+    owner: 'Giriraj Vyas',
+    email: 'nada-ops@adglobal360.com',
+    companyAddress: 'Tysons Corner, Virginia',
+    country: 'United States',
+    state: 'Virginia',
+    city: 'Tysons',
+    zipCode: '22102',
+    industry: 'Automotive',
+    contactNumber: '+17035550192',
+    clientType: 'Hyperlocal',
+    languages: ['English'],
+    domainAbbr: 'NADA',
+    services: [
+      { name: 'GeoBiz', endDate: '31/12/2026', userLimit: '500' },
+      { name: 'ContentX', endDate: '31/12/2026', userLimit: '200' },
+      { name: 'BAM', endDate: '31/12/2026', userLimit: '500' },
+      { name: 'Socionix', endDate: '31/12/2026', userLimit: '500' },
+      { name: 'Campnex', endDate: '31/12/2026', userLimit: '100' },
+      { name: 'TrendVizor', endDate: '31/12/2026', userLimit: '200' },
+      { name: 'Vizorex', endDate: '31/12/2026', userLimit: '100' },
+      { name: 'SalesConnect', endDate: '31/12/2026', userLimit: '200' },
+      { name: 'Mint360', endDate: '31/12/2026', userLimit: '200' },
+    ],
+    accountUsers: [],
+  },
+  { id: 'acc-7', name: 'PACCL', activeService: 2, usersCount: 0, status: 'Active', services: [{ name: 'GeoBiz', endDate: '12/11/2026', userLimit: '50' }, { name: 'BAM', endDate: '12/11/2026', userLimit: '50' }], accountUsers: [] },
+  { id: 'acc-8', name: 'S7 Cars India Pvt. Ltd.', activeService: 1, usersCount: 1, status: 'Active', services: [{ name: 'GeoBiz', endDate: '30/09/2026', userLimit: '20' }], accountUsers: [] },
+  { id: 'acc-9', name: 'Shriram Bioseed Genetics', activeService: 1, usersCount: 2, status: 'Active', services: [{ name: 'BAM', endDate: '14/10/2026', userLimit: '20' }], accountUsers: [] },
+  { id: 'acc-10', name: 'Suzuki', activeService: 3, usersCount: 742, status: 'Active', services: [{ name: 'GeoBiz', endDate: '25/12/2026', userLimit: '1000' }, { name: 'Socionix', endDate: '25/12/2026', userLimit: '1000' }, { name: 'BAM', endDate: '25/12/2026', userLimit: '500' }], accountUsers: [] },
+  { id: 'acc-11', name: 'Triumph India', activeService: 4, usersCount: 118, status: 'Active', services: [{ name: 'GeoBiz', endDate: '15/12/2026', userLimit: '200' }, { name: 'Socionix', endDate: '15/12/2026', userLimit: '200' }], accountUsers: [] },
+  { id: 'acc-12', name: 'KTM Network', activeService: 3, usersCount: 84, status: 'Active', services: [{ name: 'GeoBiz', endDate: '18/11/2026', userLimit: '200' }], accountUsers: [] },
+  { id: 'acc-13', name: 'Chetak EV', activeService: 2, usersCount: 65, status: 'Active', services: [{ name: 'GeoBiz', endDate: '01/12/2026', userLimit: '100' }, { name: 'Mint360', endDate: '01/12/2026', userLimit: '100' }], accountUsers: [] },
 ];
 
 interface AgencyUserRecord {
@@ -326,7 +377,19 @@ export function GlocalHomeView({
   // Accounts & Request Log states
   const [accountSubTab, setAccountSubTab] = useState<'account' | 'request-log'>('account');
   const [accountsList, setAccountsList] = useState<AccountRecord[]>(INITIAL_ACCOUNT_RECORDS);
+  const [selectedDetailAccountId, setSelectedDetailAccountId] = useState<string | null>(null);
   const [accountSearch, setAccountSearch] = useState('');
+
+  useEffect(() => {
+    if (activeNav !== 'account') {
+      setSelectedDetailAccountId(null);
+    }
+  }, [activeNav]);
+
+  const selectedDetailAccount = useMemo(
+    () => accountsList.find((a) => a.id === selectedDetailAccountId) || null,
+    [accountsList, selectedDetailAccountId]
+  );
   const [accountPage, setAccountPage] = useState(1);
   const [accountPageSize, setAccountPageSize] = useState(10);
   const [requestLogs] = useState<RequestLogRecord[]>(INITIAL_REQUEST_LOGS);
@@ -413,6 +476,22 @@ export function GlocalHomeView({
       activeService: payload.activeService,
       usersCount: payload.usersCount,
       status: 'Active',
+      owner: payload.owner || 'Admin',
+      email: payload.email || `${payload.name.toLowerCase().replace(/\s+/g, '')}@company.com`,
+      companyAddress: payload.companyAddress || `${payload.name} India`,
+      country: payload.country || 'India',
+      state: payload.state || 'Maharashtra',
+      city: payload.city || 'Pune',
+      zipCode: payload.zipCode || '411001',
+      industry: payload.industry || 'Automotive',
+      contactNumber: payload.contactNumber ? `+91${payload.contactNumber}` : '+919822000000',
+      productMaster: payload.productMaster,
+      languages: payload.languages,
+      clientType: payload.clientType,
+      domainAbbr: payload.domainAbbr || payload.name,
+      billingType: payload.billingType || 'NA',
+      services: payload.services,
+      accountUsers: [],
     };
     setAccountsList((prev) => [next, ...prev]);
     setShowAddAccountModal(false);
@@ -594,7 +673,18 @@ export function GlocalHomeView({
           </div>
         )}
 
-        {activeNav === 'account' && (
+        {activeNav === 'account' && selectedDetailAccount && (
+          <AccountDetailView
+            account={selectedDetailAccount}
+            onBack={() => setSelectedDetailAccountId(null)}
+            onUpdateAccount={(updated) =>
+              setAccountsList((prev) => prev.map((a) => (a.id === updated.id ? updated : a)))
+            }
+            onShowToast={onShowToast}
+          />
+        )}
+
+        {activeNav === 'account' && !selectedDetailAccount && (
           <div className="max-w-[1320px] mx-auto space-y-5">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
@@ -697,7 +787,7 @@ export function GlocalHomeView({
                                   type="button"
                                   onClick={() => {
                                     setSelectedAccount(acc.name);
-                                    onShowToast?.(`Selected account "${acc.name}"`, 'info');
+                                    setSelectedDetailAccountId(acc.id);
                                   }}
                                   className="font-bold text-[#1867FF] hover:underline cursor-pointer text-left"
                                 >

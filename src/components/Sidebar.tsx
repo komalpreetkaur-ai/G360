@@ -30,7 +30,8 @@ import {
   BarChart2,
   X,
   Users,
-  Building2
+  Building2,
+  FilePlus2
 } from 'lucide-react';
 import type { GlocalNavTab } from './GlocalHomeView';
 
@@ -292,6 +293,18 @@ export function Sidebar({
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isMint360SettingsOpen, setIsMint360SettingsOpen] = useState(true);
+  const [isGlocalMasterOpen, setIsGlocalMasterOpen] = useState(false);
+  const isGlocalMasterActive =
+    activeGlocalTab === 'master' ||
+    activeGlocalTab === 'masters' ||
+    activeGlocalTab === 'dealer-master' ||
+    activeGlocalTab === 'product-master';
+
+  useEffect(() => {
+    if (isGlocalMasterActive) {
+      setIsGlocalMasterOpen(true);
+    }
+  }, [isGlocalMasterActive]);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -764,11 +777,123 @@ export function Sidebar({
             { id: 'my-applications' as const, label: 'My Applications', icon: Home },
             { id: 'account' as const, label: 'Account', icon: Building2 },
             { id: 'agency-users' as const, label: 'Agency Users', icon: Users },
-            { id: 'master' as const, label: 'Master', icon: FileText, hasArrow: true },
+            { id: 'master' as const, label: 'Master', icon: FilePlus2, isExpandable: true },
             { id: 'activity-logs' as const, label: 'Activity Logs', icon: MessageSquare },
           ].map((item) => {
-            const isActive = activeGlocalTab === item.id;
             const IconComponent = item.icon;
+
+            if (item.isExpandable) {
+              const masterSubItems = [
+                { id: 'masters' as const, label: 'Masters' },
+                { id: 'dealer-master' as const, label: 'Dealer Master' },
+                { id: 'product-master' as const, label: 'Product Master' },
+              ];
+              const isParentHighlighted = isGlocalMasterActive || (!isCollapsed && isGlocalMasterOpen);
+
+              return (
+                <div key={item.id} className="flex flex-col gap-1 w-full">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isCollapsed) {
+                        setActiveGlocalTab?.('masters');
+                        onCloseMobile?.();
+                        return;
+                      }
+                      const nextOpen = !isGlocalMasterOpen;
+                      setIsGlocalMasterOpen(nextOpen);
+                      if (nextOpen && !isGlocalMasterActive) {
+                        setActiveGlocalTab?.('masters');
+                      }
+                    }}
+                    className={`relative flex items-center group ${
+                      isCollapsed
+                        ? 'justify-center w-12 h-12 mx-auto rounded-full'
+                        : 'w-full px-5 h-12 rounded-[14px] gap-3.5 justify-between'
+                    } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                      isParentHighlighted
+                        ? 'bg-[#E6F4FF] text-[#1885F2]'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <IconComponent
+                        size={20}
+                        strokeWidth={isParentHighlighted ? 2.2 : 2}
+                        className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                          isParentHighlighted ? 'text-slate-800' : 'text-text-tertiary group-hover:text-text-secondary'
+                        }`}
+                      />
+
+                      <AnimatePresence mode="wait">
+                        {!isCollapsed && (
+                          <motion.span
+                            initial={{ opacity: 0, width: 0 }}
+                            animate={{ opacity: 1, width: 'auto' }}
+                            exit={{ opacity: 0, width: 0 }}
+                            className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                              isParentHighlighted ? 'font-semibold text-[#1885F2]' : 'font-medium'
+                            }`}
+                          >
+                            {item.label}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {!isCollapsed && (
+                      <ChevronUp
+                        size={15}
+                        strokeWidth={2.2}
+                        className={`shrink-0 transition-transform duration-200 ${
+                          isGlocalMasterOpen ? 'text-slate-800 rotate-0' : 'text-text-tertiary rotate-180'
+                        }`}
+                      />
+                    )}
+
+                    {isCollapsed && (
+                      <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                        {item.label}
+                        <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                      </div>
+                    )}
+                  </button>
+
+                  {!isCollapsed && isGlocalMasterOpen && (
+                    <div className="flex flex-col gap-0.5 w-full">
+                      {masterSubItems.map((sub) => {
+                        const isSubActive =
+                          activeGlocalTab === sub.id ||
+                          (sub.id === 'masters' && activeGlocalTab === 'master');
+
+                        return (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveGlocalTab?.(sub.id);
+                              onCloseMobile?.();
+                            }}
+                            className={`relative w-full pl-[54px] pr-5 h-11 rounded-[12px] text-[13.5px] text-left transition-all duration-150 cursor-pointer flex items-center ${
+                              isSubActive
+                                ? 'bg-[#E6F4FF] text-[#1885F2] font-semibold'
+                                : 'text-slate-900 hover:bg-bg-surface-secondary font-medium'
+                            }`}
+                          >
+                            <span>{sub.label}</span>
+                            {isSubActive && (
+                              <span className="absolute right-0 top-0.5 bottom-0.5 w-[6px] bg-[#0D8BFF] rounded-full" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            const isActive = activeGlocalTab === item.id;
 
             return (
               <button
@@ -816,10 +941,6 @@ export function Sidebar({
                     )}
                   </AnimatePresence>
                 </div>
-
-                {!isCollapsed && item.hasArrow && (
-                  <ChevronDown size={14} className="text-text-tertiary shrink-0" />
-                )}
 
                 {isCollapsed && (
                   <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">

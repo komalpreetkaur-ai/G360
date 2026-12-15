@@ -419,6 +419,7 @@ export default function App() {
         {selectedWorkspace === 'Glocal Home' ? (
           <GlocalHomeView
             activeNav={activeGlocalTab}
+            onSelectNav={setActiveGlocalTab}
             onSelectWorkspace={(ws) => {
               setSelectedWorkspace(ws);
               setActiveTab('recent');

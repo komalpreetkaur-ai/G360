@@ -29,11 +29,15 @@ export type GlocalNavTab =
   | 'account'
   | 'agency-users'
   | 'master'
+  | 'masters'
+  | 'dealer-master'
+  | 'product-master'
   | 'activity-logs';
 
 interface GlocalHomeViewProps {
   activeNav: GlocalNavTab;
   onSelectWorkspace: (workspace: string) => void;
+  onSelectNav?: (tab: GlocalNavTab) => void;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
 }
 
@@ -368,6 +372,7 @@ const ACTIVE_APPLICATIONS: PlatformAppItem[] = [
 export function GlocalHomeView({
   activeNav,
   onSelectWorkspace,
+  onSelectNav,
   onShowToast,
 }: GlocalHomeViewProps) {
   const [selectedAccount, setSelectedAccount] = useState<string>('NADA');
@@ -1151,25 +1156,178 @@ export function GlocalHomeView({
           </div>
         )}
 
-        {activeNav === 'master' && (
-          <div className="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-            {MASTER_RECORDS.map((rec) => (
-              <div
-                key={rec.id}
-                className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex items-start justify-between gap-3"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
-                    <Layers size={18} />
-                  </div>
-                  <div>
-                    <h3 className="text-[14px] font-extrabold text-slate-900">{rec.title}</h3>
-                    <p className="text-[12.5px] font-semibold text-slate-600 mt-0.5">{rec.count}</p>
-                    <span className="text-[11px] text-slate-400 mt-1 block">Updated {rec.updated}</span>
+        {(activeNav === 'master' || activeNav === 'masters') && (
+          <div className="max-w-[1320px] mx-auto space-y-5">
+            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+              <span>Dashboard</span>
+              <span>&gt;</span>
+              <span>Master</span>
+              <span>&gt;</span>
+              <span className="font-bold text-slate-800">Masters</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Masters</h2>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onSelectNav?.('dealer-master')}
+                  className="h-9 px-3.5 rounded-lg border border-blue-200 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
+                >
+                  Open Dealer Master
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectNav?.('product-master')}
+                  className="h-9 px-3.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-bold transition-colors cursor-pointer"
+                >
+                  Open Product Master
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {MASTER_RECORDS.map((rec) => (
+                <div
+                  key={rec.id}
+                  onClick={() => {
+                    if (rec.id === 'm-1') onSelectNav?.('dealer-master');
+                  }}
+                  className={`bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex items-start justify-between gap-3 ${
+                    rec.id === 'm-1' ? 'cursor-pointer hover:border-blue-300 transition-colors' : ''
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
+                      <Layers size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-[14px] font-extrabold text-slate-900">{rec.title}</h3>
+                      <p className="text-[12.5px] font-semibold text-slate-600 mt-0.5">{rec.count}</p>
+                      <span className="text-[11px] text-slate-400 mt-1 block">Updated {rec.updated}</span>
+                    </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeNav === 'dealer-master' && (
+          <div className="max-w-[1320px] mx-auto space-y-5">
+            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+              <span>Dashboard</span>
+              <span>&gt;</span>
+              <span>Master</span>
+              <span>&gt;</span>
+              <span className="font-bold text-slate-800">Dealer Master</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Dealer Master</h2>
+              <button
+                type="button"
+                onClick={() => onShowToast?.('Exported Dealer Master CSV', 'success')}
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
+              >
+                <Download size={14} />
+                <span>Export Data</span>
+              </button>
+            </div>
+
+            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+                      <th className="py-3.5 px-4">Dealer Code</th>
+                      <th className="py-3.5 px-4">Dealer Name</th>
+                      <th className="py-3.5 px-4">Account</th>
+                      <th className="py-3.5 px-4">City / State</th>
+                      <th className="py-3.5 px-4">Channel</th>
+                      <th className="py-3.5 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                    {[
+                      { code: 'BJ-DEL-101', name: 'Bajaj Auto Flagship - Connaught Place', account: 'Bajaj', location: 'New Delhi, Delhi', channel: 'bajaj mc', status: 'Active' },
+                      { code: 'BJ-GUR-204', name: 'Chetak Experience Centre - Gurugram', account: 'Chetak EV', location: 'Gurugram, Haryana', channel: 'chetak', status: 'Active' },
+                      { code: 'ND-VA-312', name: 'Tysons Premier Motors', account: 'NADA', location: 'Tysons, Virginia', channel: 'Automotive', status: 'Active' },
+                      { code: 'SZ-MUM-118', name: 'Suzuki Apex Mobility - Andheri', account: 'Suzuki', location: 'Mumbai, Maharashtra', channel: 'Two Wheeler', status: 'Active' },
+                      { code: 'TR-BLR-089', name: 'Keerthi Triumph Indiranagar', account: 'Triumph India', location: 'Bengaluru, Karnataka', channel: 'triumph', status: 'Active' },
+                    ].map((dealer) => (
+                      <tr key={dealer.code} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3.5 px-4 font-bold text-[#1867FF]">{dealer.code}</td>
+                        <td className="py-3.5 px-4 font-semibold text-slate-800">{dealer.name}</td>
+                        <td className="py-3.5 px-4 text-slate-700">{dealer.account}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{dealer.location}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{dealer.channel}</td>
+                        <td className="py-3.5 px-4 font-semibold text-slate-800">{dealer.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            ))}
+            </div>
+          </div>
+        )}
+
+        {activeNav === 'product-master' && (
+          <div className="max-w-[1320px] mx-auto space-y-5">
+            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+              <span>Dashboard</span>
+              <span>&gt;</span>
+              <span>Master</span>
+              <span>&gt;</span>
+              <span className="font-bold text-slate-800">Product Master</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Product Master</h2>
+              <button
+                type="button"
+                onClick={() => onShowToast?.('Exported Product Master CSV', 'success')}
+                className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer"
+              >
+                <Download size={14} />
+                <span>Export Data</span>
+              </button>
+            </div>
+
+            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+                      <th className="py-3.5 px-4">SKU Code</th>
+                      <th className="py-3.5 px-4">Product Name</th>
+                      <th className="py-3.5 px-4">Category</th>
+                      <th className="py-3.5 px-4">Sub Category</th>
+                      <th className="py-3.5 px-4">Account</th>
+                      <th className="py-3.5 px-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                    {[
+                      { sku: 'PRD-BJ-400', name: 'Pulsar NS400Z', category: 'Motorcycles', sub: 'Sports', account: 'Bajaj', status: 'Active' },
+                      { sku: 'PRD-CH-320', name: 'Chetak 3201 Special Edition', category: 'Electric Vehicles', sub: 'Scooter', account: 'Chetak EV', status: 'Active' },
+                      { sku: 'PRD-TR-400', name: 'Speed 400', category: 'Motorcycles', sub: 'Modern Classic', account: 'Triumph India', status: 'Active' },
+                      { sku: 'PRD-KTM-390', name: 'KTM 390 Duke', category: 'Motorcycles', sub: 'Naked Street', account: 'KTM Network', status: 'Active' },
+                      { sku: 'PRD-SZ-125', name: 'Access 125 Ride Connect', category: 'Scooters', sub: 'Commuter', account: 'Suzuki', status: 'Active' },
+                    ].map((prod) => (
+                      <tr key={prod.sku} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3.5 px-4 font-bold text-[#1867FF]">{prod.sku}</td>
+                        <td className="py-3.5 px-4 font-semibold text-slate-800">{prod.name}</td>
+                        <td className="py-3.5 px-4 text-slate-700">{prod.category}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{prod.sub}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{prod.account}</td>
+                        <td className="py-3.5 px-4 font-semibold text-slate-800">{prod.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         )}
 

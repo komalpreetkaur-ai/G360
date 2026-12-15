@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import {
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   Eye,
@@ -11,8 +13,8 @@ import {
   Plus,
   Search,
   UserPlus,
-  X,
 } from 'lucide-react';
+import { AddNewUserModal, BulkUploadModal } from './AccountUsersModals';
 
 export interface AccountServiceSubscription {
   name: string;
@@ -116,13 +118,27 @@ export function AccountDetailView({
   // Users tab state
   const accountUsers: AccountDetailUser[] = account.accountUsers || [];
   const [userSearch, setUserSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'All' | 'Active' | 'Inactive'>('All');
   const [showFilterMenu, setShowFilterMenu] = useState(false);
+  const [filterSearch, setFilterSearch] = useState('');
+  const [stagedFilterApps, setStagedFilterApps] = useState<string[]>([]);
+  const [appliedFilterApps, setAppliedFilterApps] = useState<string[]>([]);
+  const [expandedFilterApp, setExpandedFilterApp] = useState<string | null>(null);
+  const [stagedFilterRoles, setStagedFilterRoles] = useState<Record<string, string[]>>({});
   const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
-  const [newUserName, setNewUserName] = useState('');
-  const [newUserEmail, setNewUserEmail] = useState('');
-  const [newUserApps, setNewUserApps] = useState('GeoBiz, Socionix');
+  const [showBulkUploadModal, setShowBulkUploadModal] = useState(false);
+
+  const FILTER_APPS_LIST = [
+    'ContentX',
+    'GeoBiz',
+    'TrendVizor',
+    'Mint360',
+    'SalesConnect',
+    'BAM',
+    'Socionix',
+    'Campnex',
+    'Vizorex',
+  ];
 
   const secretKeyValue =
     account.secretKey || `glc_live_${account.id}_${account.name.toLowerCase().replace(/[^a-z0-9]/g, '')}_98f4a21c`;
@@ -130,7 +146,12 @@ export function AccountDetailView({
   const filteredUsers = useMemo(() => {
     const q = userSearch.trim().toLowerCase();
     return accountUsers.filter((u) => {
-      if (statusFilter !== 'All' && u.status !== statusFilter) return false;
+      if (
+        appliedFilterApps.length > 0 &&
+        !appliedFilterApps.some((app) => u.applications.toLowerCase().includes(app.toLowerCase()))
+      ) {
+        return false;
+      }
       if (
         q &&
         !u.name.toLowerCase().includes(q) &&
@@ -141,7 +162,7 @@ export function AccountDetailView({
       }
       return true;
     });
-  }, [accountUsers, userSearch, statusFilter]);
+  }, [accountUsers, userSearch, appliedFilterApps]);
 
   const handleCopySecret = () => {
     navigator.clipboard?.writeText(secretKeyValue);
@@ -226,29 +247,6 @@ export function AccountDetailView({
       activeService: updatedServices.length,
     });
     onShowToast?.(`Subscribed ${account.name} to ${serviceName}`, 'success');
-  };
-
-  const handleAddAccountUser = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newUserName.trim() || !newUserEmail.trim()) return;
-    const nextUser: AccountDetailUser = {
-      id: `au-${Date.now()}`,
-      name: newUserName.trim(),
-      email: newUserEmail.trim(),
-      applications: newUserApps.trim() || 'GeoBiz',
-      lastActive: '--',
-      status: 'Active',
-    };
-    const nextUsers = [nextUser, ...accountUsers];
-    onUpdateAccount({
-      ...account,
-      accountUsers: nextUsers,
-      usersCount: account.usersCount + 1,
-    });
-    setNewUserName('');
-    setNewUserEmail('');
-    setShowAddUserModal(false);
-    onShowToast?.(`Added user "${nextUser.name}" to ${account.name}`, 'success');
   };
 
   const handleExportAccountUsers = () => {
@@ -634,10 +632,14 @@ export function AccountDetailView({
                 <button
                   type="button"
                   onClick={() => setShowFilterMenu((v) => !v)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF] text-[12.5px] font-extrabold cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-[12.5px] font-extrabold cursor-pointer transition-colors ${
+                    appliedFilterApps.length > 0
+                      ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
+                      : 'border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF]'
+                  }`}
                 >
                   <Filter size={13} />
-                  <span>Filter{statusFilter !== 'All' ? `: ${statusFilter}` : ''}</span>
+                  <span>Filter{appliedFilterApps.length > 0 ? ` (${appliedFilterApps.length})` : ''}</span>
                 </button>
                 {showFilterMenu && (
                   <>
@@ -645,24 +647,120 @@ export function AccountDetailView({
                       className="fixed inset-0 z-20"
                       onClick={() => setShowFilterMenu(false)}
                     />
-                    <div className="absolute right-0 top-full mt-1.5 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-30">
-                      {(['All', 'Active', 'Inactive'] as const).map((opt) => (
+                    <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-3 z-30">
+                      {/* Header: Clear filters | Apply */}
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
                         <button
-                          key={opt}
                           type="button"
                           onClick={() => {
-                            setStatusFilter(opt);
+                            setStagedFilterApps([]);
+                            setStagedFilterRoles({});
+                            setAppliedFilterApps([]);
+                            setFilterSearch('');
+                          }}
+                          className="text-[12.5px] font-bold text-[#1867FF] hover:underline cursor-pointer"
+                        >
+                          Clear filters
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAppliedFilterApps(stagedFilterApps);
                             setShowFilterMenu(false);
                           }}
-                          className={`w-full px-3 py-1.5 rounded-lg text-left text-[12px] font-bold cursor-pointer ${
-                            statusFilter === opt
-                              ? 'bg-blue-50 text-[#1867FF]'
-                              : 'text-slate-700 hover:bg-slate-50'
-                          }`}
+                          className="px-3.5 py-1.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
                         >
-                          {opt}
+                          Apply
                         </button>
-                      ))}
+                      </div>
+
+                      {/* Search Bar */}
+                      <div className="relative mb-2">
+                        <Search
+                          size={14}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                        />
+                        <input
+                          type="text"
+                          value={filterSearch}
+                          onChange={(e) => setFilterSearch(e.target.value)}
+                          placeholder="Search"
+                          className="w-full h-9 pl-8 pr-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                        />
+                      </div>
+
+                      {/* Apps Accordion Checkbox List */}
+                      <div className="max-h-64 overflow-y-auto custom-scrollbar divide-y divide-slate-100">
+                        {FILTER_APPS_LIST.filter((app) =>
+                          app.toLowerCase().includes(filterSearch.trim().toLowerCase())
+                        ).map((app) => {
+                          const isChecked = stagedFilterApps.includes(app);
+                          const isExpanded = expandedFilterApp === app;
+                          const selectedRoles = stagedFilterRoles[app] || [];
+                          return (
+                            <div key={app} className="py-1">
+                              <div className="flex items-center justify-between gap-2 px-1 py-1.5 hover:bg-slate-50 rounded-lg">
+                                <label className="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() =>
+                                      setStagedFilterApps((prev) =>
+                                        prev.includes(app)
+                                          ? prev.filter((item) => item !== app)
+                                          : [...prev, app]
+                                      )
+                                    }
+                                    className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                                  />
+                                  <span className="text-[13px] font-medium text-slate-800 truncate">
+                                    {app}
+                                  </span>
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedFilterApp((cur) => (cur === app ? null : app))
+                                  }
+                                  className="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer"
+                                  aria-label={`Expand roles for ${app}`}
+                                >
+                                  {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                                </button>
+                              </div>
+
+                              {isExpanded && (
+                                <div className="pl-7 pr-2 pb-1.5 flex flex-col gap-1">
+                                  {['Admin', 'Viewer'].map((role) => (
+                                    <label
+                                      key={role}
+                                      className="flex items-center gap-2 py-0.5 text-[12px] text-slate-600 cursor-pointer"
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={selectedRoles.includes(role)}
+                                        onChange={() =>
+                                          setStagedFilterRoles((prev) => {
+                                            const cur = prev[app] || [];
+                                            return {
+                                              ...prev,
+                                              [app]: cur.includes(role)
+                                                ? cur.filter((r) => r !== role)
+                                                : [...cur, role],
+                                            };
+                                          })
+                                        }
+                                        className="w-3.5 h-3.5 rounded border-slate-300 text-[#1867FF] cursor-pointer"
+                                      />
+                                      <span>{role}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </>
                 )}
@@ -679,7 +777,7 @@ export function AccountDetailView({
 
               <button
                 type="button"
-                onClick={() => onShowToast?.('Bulk user upload template ready', 'info')}
+                onClick={() => setShowBulkUploadModal(true)}
                 className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF] text-[12.5px] font-extrabold cursor-pointer"
               >
                 <Plus size={13} />
@@ -811,84 +909,31 @@ export function AccountDetailView({
         </div>
       )}
 
-      {/* Add User Modal for Account Detail */}
+      {/* Add New User Modal */}
       {showAddUserModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
-            onClick={() => setShowAddUserModal(false)}
-          />
-          <form
-            onSubmit={handleAddAccountUser}
-            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-[16px] font-black text-slate-900">
-                Add User to {account.name}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowAddUserModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Name
-              </label>
-              <input
-                type="text"
-                required
-                value={newUserName}
-                onChange={(e) => setNewUserName(e.target.value)}
-                placeholder="e.g. aarav.sharma"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF]"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={newUserEmail}
-                onChange={(e) => setNewUserEmail(e.target.value)}
-                placeholder="e.g. aarav@bajajauto.co.in"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF]"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Applications
-              </label>
-              <input
-                type="text"
-                value={newUserApps}
-                onChange={(e) => setNewUserApps(e.target.value)}
-                placeholder="GeoBiz, Socionix"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF]"
-              />
-            </div>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowAddUserModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
-              >
-                Add User
-              </button>
-            </div>
-          </form>
-        </div>
+        <AddNewUserModal
+          accountName={account.name}
+          onClose={() => setShowAddUserModal(false)}
+          onSave={(newUser) => {
+            const nextUsers = [newUser, ...accountUsers];
+            onUpdateAccount({
+              ...account,
+              accountUsers: nextUsers,
+              usersCount: account.usersCount + 1,
+            });
+            setShowAddUserModal(false);
+            onShowToast?.(`Added user "${newUser.name}" to ${account.name}`, 'success');
+          }}
+        />
+      )}
+
+      {/* Bulk Upload Modal */}
+      {showBulkUploadModal && (
+        <BulkUploadModal
+          accountName={account.name}
+          onClose={() => setShowBulkUploadModal(false)}
+          onShowToast={onShowToast}
+        />
       )}
     </div>
   );

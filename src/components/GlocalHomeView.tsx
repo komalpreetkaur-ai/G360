@@ -27,6 +27,7 @@ import { AccountDetailView, AccountRecord } from './AccountDetailView';
 import { AddAgencyUserModal } from './AccountUsersModals';
 import { DealerMasterView } from './DealerMasterView';
 import { ProductMasterView } from './ProductMasterView';
+import { GlocalActivityLogsView } from './GlocalActivityLogsView';
 
 export type GlocalNavTab =
   | 'my-applications'
@@ -1405,33 +1406,7 @@ export function GlocalHomeView({
         )}
 
         {activeNav === 'activity-logs' && (
-          <div className="max-w-[1040px] mx-auto bg-white border border-slate-200/85 rounded-2xl p-6 shadow-2xs">
-            <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100">
-              <ClipboardList size={18} className="text-[#1867FF]" />
-              <h2 className="text-[15.5px] font-black text-slate-900">Suite Activity Logs</h2>
-            </div>
-            <div className="space-y-3">
-              {[
-                { app: 'GeoBiz', action: 'Updated Auto Responder AI & Manual settings for Store #14390', time: 'Just now' },
-                { app: 'Socionix', action: 'Published 6 multi-outlet posts across Facebook & Instagram', time: '2 hours ago' },
-                { app: 'BAM', action: 'Added new festive campaign creatives to central repository', time: 'Yesterday' },
-                { app: 'Mint360', action: 'Synced 42 showroom inquiry leads for Bajaj & Triumph dealers', time: '2 days ago' },
-              ].map((log, i) => (
-                <div
-                  key={i}
-                  className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/60 flex items-center justify-between gap-3"
-                >
-                  <div>
-                    <span className="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-[#1867FF] text-[10.5px] font-extrabold mr-2">
-                      {log.app}
-                    </span>
-                    <span className="text-[12.5px] font-semibold text-slate-800">{log.action}</span>
-                  </div>
-                  <span className="text-[11px] font-bold text-slate-400 shrink-0">{log.time}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <GlocalActivityLogsView onShowToast={onShowToast} />
         )}
       </div>
 

@@ -28,8 +28,11 @@ import {
   Search,
   GraduationCap,
   BarChart2,
-  X
+  X,
+  Users,
+  Building2
 } from 'lucide-react';
+import type { GlocalNavTab } from './GlocalHomeView';
 
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -183,8 +186,35 @@ const platformWordmarks: Record<string, { first: string; accent: string; spaced?
   'campnex': { first: 'CAMP', accent: 'NEX', Icon: CampnexIcon }
 };
 
+const GlocalLogo = ({ collapsed }: { collapsed?: boolean }) => (
+  <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
+    {collapsed ? (
+      <GlocalHomeIcon className="w-7 h-7 shrink-0" />
+    ) : (
+      <div className="relative inline-flex items-center select-none pt-2">
+        <svg
+          viewBox="0 0 38 14"
+          fill="none"
+          className="absolute -top-0.5 left-[19px] w-7 h-3 pointer-events-none"
+        >
+          <path
+            d="M3 12C9 2 29 2 35 12"
+            stroke="#FF5A1F"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className="text-[22px] font-black tracking-tight text-slate-900 leading-none">
+          Glocal
+        </span>
+      </div>
+    )}
+  </div>
+);
+
 export const PlatformBrandLogo = ({ workspace, collapsed }: { workspace: string; collapsed?: boolean }) => {
   const key = workspace.toLowerCase();
+  if (key === 'glocal home') return <GlocalLogo collapsed={collapsed} />;
   if (key === 'bam') return <BamLogo collapsed={collapsed} />;
   if (key === 'mint360' || key === 'mint-360') return <Mint360Logo collapsed={collapsed} />;
   if (key === 'socionix') return <SocionixLogo collapsed={collapsed} scale={1.05} />;
@@ -234,6 +264,8 @@ export function Sidebar({
   setActiveBamTab,
   activeMint360Tab = 'dashboard',
   setActiveMint360Tab,
+  activeGlocalTab = 'my-applications',
+  setActiveGlocalTab,
   userProfile,
   setUserProfile,
   mobileOpen = false,
@@ -247,6 +279,8 @@ export function Sidebar({
   setActiveBamTab: (tab: 'repository' | 'creative-approval' | 'translation' | 'image-editor') => void;
   activeMint360Tab?: 'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads';
   setActiveMint360Tab?: (tab: 'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads') => void;
+  activeGlocalTab?: GlocalNavTab;
+  setActiveGlocalTab?: (tab: GlocalNavTab) => void;
   userProfile: 'publisher' | 'editor' | 'superadmin';
   setUserProfile: (profile: 'publisher' | 'editor' | 'superadmin') => void;
   mobileOpen?: boolean;
@@ -779,6 +813,77 @@ export function Sidebar({
                     </motion.span>
                   )}
                 </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
+        ) : selectedWorkspace === 'Glocal Home' ? (
+          [
+            { id: 'my-applications' as const, label: 'My Applications', icon: Home },
+            { id: 'account' as const, label: 'Account', icon: Building2 },
+            { id: 'agency-users' as const, label: 'Agency Users', icon: Users },
+            { id: 'master' as const, label: 'Master', icon: FileText, hasArrow: true },
+            { id: 'activity-logs' as const, label: 'Activity Logs', icon: MessageSquare },
+          ].map((item) => {
+            const isActive = activeGlocalTab === item.id;
+            const IconComponent = item.icon;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveGlocalTab?.(item.id);
+                  onCloseMobile?.();
+                }}
+                className={`relative flex items-center group ${
+                  isCollapsed
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full'
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5 justify-between'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                )}
+
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <IconComponent
+                    size={20}
+                    strokeWidth={isActive ? 2.5 : 2}
+                    className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
+                      isActive ? 'text-primary-light' : 'text-text-tertiary group-hover:text-text-secondary'
+                    }`}
+                  />
+
+                  <AnimatePresence mode="wait">
+                    {!isCollapsed && (
+                      <motion.span
+                        initial={{ opacity: 0, width: 0 }}
+                        animate={{ opacity: 1, width: 'auto' }}
+                        exit={{ opacity: 0, width: 0 }}
+                        className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
+                          isActive ? 'font-semibold' : 'font-medium'
+                        }`}
+                      >
+                        {item.label}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {!isCollapsed && item.hasArrow && (
+                  <ChevronDown size={14} className="text-text-tertiary shrink-0" />
+                )}
 
                 {isCollapsed && (
                   <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">

@@ -29,6 +29,7 @@ import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
 import { GeoBizView } from './components/GeoBizView';
 import { Mint360View } from './components/Mint360View';
+import { GlocalHomeView, GlocalNavTab } from './components/GlocalHomeView';
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
   <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
     <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
@@ -49,7 +50,8 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'dashboard' | 'create-image-post'>('dashboard');
   const [activeTab, setActiveTab] = useState<'recent' | 'calendar' | 'accounts' | 'reports' | 'competitors' | 'approvals' | 'activity-logs' | 'learning'>('recent');
-  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Socionix');
+  const [selectedWorkspace, setSelectedWorkspace] = useState<string>('Glocal Home');
+  const [activeGlocalTab, setActiveGlocalTab] = useState<GlocalNavTab>('my-applications');
   const [activeBamTab, setActiveBamTab] = useState<'repository' | 'creative-approval' | 'translation' | 'image-editor'>('repository');
   const [activeMint360Tab, setActiveMint360Tab] = useState<'dashboard' | 'leads' | 'followups' | 'settings' | 'lead-listing' | 'open-leads'>('dashboard');
   const [dashboardTab, setDashboardTab] = useState<string>('recent');
@@ -376,6 +378,8 @@ export default function App() {
           setActiveBamTab={setActiveBamTab}
           activeMint360Tab={activeMint360Tab}
           setActiveMint360Tab={setActiveMint360Tab}
+          activeGlocalTab={activeGlocalTab}
+          setActiveGlocalTab={setActiveGlocalTab}
           userProfile={userProfile}
           setUserProfile={setUserProfile}
           mobileOpen={isMobileMenuOpen}
@@ -412,7 +416,17 @@ export default function App() {
         {selectedPost && (
           <div className="absolute inset-0 z-30 bg-black/10 pointer-events-none transition-opacity duration-300" />
         )}
-        {selectedWorkspace === 'BAM' ? (
+        {selectedWorkspace === 'Glocal Home' ? (
+          <GlocalHomeView
+            activeNav={activeGlocalTab}
+            onSelectWorkspace={(ws) => {
+              setSelectedWorkspace(ws);
+              setActiveTab('recent');
+              setCurrentView('dashboard');
+            }}
+            onShowToast={(message, type = 'info') => setToast({ message, type })}
+          />
+        ) : selectedWorkspace === 'BAM' ? (
           activeBamTab === 'repository' ? (
             <BamRepositoryView creatives={bamCreatives} setCreatives={setBamCreatives} />
           ) : activeBamTab === 'creative-approval' ? (

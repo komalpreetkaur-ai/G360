@@ -15,6 +15,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { AddNewUserModal, BulkUploadModal } from './AccountUsersModals';
+import { AccountOnboardingTab } from './AccountOnboardingTab';
 
 export interface AccountServiceSubscription {
   name: string;
@@ -83,7 +84,7 @@ export function AccountDetailView({
   onUpdateAccount,
   onShowToast,
 }: AccountDetailViewProps) {
-  const [activeTab, setActiveTab] = useState<'info' | 'services' | 'users'>('info');
+  const [activeTab, setActiveTab] = useState<'info' | 'services' | 'users' | 'onboarding'>('info');
   const [showSecret, setShowSecret] = useState(false);
   const [copiedSecret, setCopiedSecret] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
@@ -315,6 +316,7 @@ export function AccountDetailView({
           { id: 'info' as const, label: 'Account Info' },
           { id: 'services' as const, label: 'Active Services' },
           { id: 'users' as const, label: 'Users' },
+          { id: 'onboarding' as const, label: 'Onboarding' },
         ].map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -907,6 +909,14 @@ export function AccountDetailView({
             </div>
           </div>
         </div>
+      )}
+
+      {/* TAB 4: ONBOARDING */}
+      {activeTab === 'onboarding' && (
+        <AccountOnboardingTab
+          accountName={account.name}
+          onShowToast={onShowToast}
+        />
       )}
 
       {/* Add New User Modal */}

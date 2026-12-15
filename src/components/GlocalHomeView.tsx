@@ -1,18 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Bell,
-  Building2,
   Check,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Download,
   ExternalLink,
+  FileText,
   Globe,
   Layers,
-  ShieldCheck,
+  MoreVertical,
+  Search,
   Sparkles,
   User,
-  Users,
+  UserCheck,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -40,14 +44,66 @@ interface PlatformAppItem {
   category: string;
 }
 
-const ACCOUNTS_LIST = ['NADA', 'Bajaj Auto', 'Triumph India', 'Chetak EV'] as const;
+const ACCOUNTS_LIST = ['NADA', 'Bajaj', 'Suzuki', 'Triumph India', 'Chetak EV'] as const;
 
-const AGENCY_USERS = [
-  { id: 'u-1', name: 'Komalpreet Kaur', email: 'komalpreet@adglobal360.com', role: 'Superadmin', accounts: 'All Accounts', status: 'Active' },
-  { id: 'u-2', name: 'Rohan Mehta', email: 'rohan.mehta@adglobal360.com', role: 'Account Lead', accounts: 'NADA, Triumph India', status: 'Active' },
-  { id: 'u-3', name: 'Ananya Sharma', email: 'ananya.sharma@adglobal360.com', role: 'Publisher', accounts: 'Bajaj Auto, Chetak EV', status: 'Active' },
-  { id: 'u-4', name: 'Vikram Patel', email: 'vikram.patel@adglobal360.com', role: 'Analyst', accounts: 'NADA', status: 'Active' },
+interface AccountRecord {
+  id: string;
+  name: string;
+  activeService: number;
+  usersCount: number;
+  status: 'Active' | 'Inactive';
+}
+
+const INITIAL_ACCOUNT_RECORDS: AccountRecord[] = [
+  { id: 'acc-1', name: 'Bajaj', activeService: 5, usersCount: 1466, status: 'Active' },
+  { id: 'acc-2', name: 'Chola Insurance', activeService: 1, usersCount: 0, status: 'Active' },
+  { id: 'acc-3', name: 'Fenesta', activeService: 1, usersCount: 306, status: 'Active' },
+  { id: 'acc-4', name: 'Hindware', activeService: 1, usersCount: 0, status: 'Active' },
+  { id: 'acc-5', name: 'MSIL', activeService: 1, usersCount: 24, status: 'Active' },
+  { id: 'acc-6', name: 'NADA', activeService: 9, usersCount: 22, status: 'Active' },
+  { id: 'acc-7', name: 'PACCL', activeService: 2, usersCount: 0, status: 'Active' },
+  { id: 'acc-8', name: 'S7 Cars India Pvt. Ltd.', activeService: 1, usersCount: 1, status: 'Active' },
+  { id: 'acc-9', name: 'Shriram Bioseed Genetics', activeService: 1, usersCount: 2, status: 'Active' },
+  { id: 'acc-10', name: 'Suzuki', activeService: 3, usersCount: 742, status: 'Active' },
+  { id: 'acc-11', name: 'Triumph India', activeService: 4, usersCount: 118, status: 'Active' },
+  { id: 'acc-12', name: 'KTM Network', activeService: 3, usersCount: 84, status: 'Active' },
+  { id: 'acc-13', name: 'Chetak EV', activeService: 2, usersCount: 65, status: 'Active' },
 ];
+
+interface AgencyUserRecord {
+  id: string;
+  name: string;
+  email: string;
+  accounts: string;
+  lastActive: string;
+  status: 'Active' | 'Inactive';
+}
+
+const INITIAL_AGENCY_USERS: AgencyUserRecord[] = [
+  { id: 'u-1', name: 'giriraj.vyas', email: 'giriraj.vyas@adglobal360.com', accounts: 'bajaj, fenesta, s7 cars india ...', lastActive: '18/11/2026, 12:09:50', status: 'Active' },
+  { id: 'u-2', name: 'puja.mishra@adglobal360.com', email: 'puja.mishra@adglobal360.com', accounts: 'fenesta, suzuki, bajaj, nada, ...', lastActive: '15/12/2026, 12:06:53', status: 'Active' },
+  { id: 'u-3', name: 'tausif.shahbaz@adglobal360.com', email: 'tausif.shahbaz@adglobal360.com', accounts: 'Suzuki, Bajaj', lastActive: '--', status: 'Active' },
+  { id: 'u-4', name: 'karan.narang', email: 'karan.narang@adglobal360.com', accounts: 'Bajaj, Suzuki, S7 Cars India P...', lastActive: '--', status: 'Active' },
+  { id: 'u-5', name: 'payal.1@adglobal360.com', email: 'payal.1@adglobal360.com', accounts: 'fenesta, suzuki, bajaj', lastActive: '11/12/2026, 16:15:10', status: 'Active' },
+  { id: 'u-6', name: 'mahendra.singh', email: 'mahendra.singh@adglobal360.com', accounts: 'bajaj', lastActive: '--', status: 'Inactive' },
+  { id: 'u-7', name: 'rajesh.yadav@adglobal360.com', email: 'rajesh.yadav@adglobal360.com', accounts: 'bajaj, nada', lastActive: '14/12/2026, 15:29:51', status: 'Active' },
+  { id: 'u-8', name: 'AccountManager', email: 'AccountManager@adglobal360.com', accounts: 'bajaj, Suzuki, nada', lastActive: '--', status: 'Active' },
+  { id: 'u-9', name: 'ravindar.chilwal', email: 'ravindar.chilwal@adglobal360.com', accounts: 'bajaj, nada', lastActive: '--', status: 'Active' },
+  { id: 'u-10', name: 'shakti.saini@adglobal360.com', email: 'shakti.saini@adglobal360.com', accounts: 'bajaj', lastActive: '01/12/2026, 13:07:35', status: 'Active' },
+  { id: 'u-11', name: 'komalpreet.kaur', email: 'komalpreet.kaur@adglobal360.com', accounts: 'bajaj, suzuki, nada, triumph', lastActive: '15/12/2026, 11:45:00', status: 'Active' },
+  { id: 'u-12', name: 'ananya.sharma', email: 'ananya.sharma@adglobal360.com', accounts: 'bajaj, chetak', lastActive: '14/12/2026, 18:22:10', status: 'Active' },
+];
+
+interface RequestLogRecord {
+  id: string;
+  account: string;
+  requestedService: string;
+  requestType: string;
+  requestedBy: string;
+  date: string;
+}
+
+const INITIAL_REQUEST_LOGS: RequestLogRecord[] = [];
 
 const MASTER_RECORDS = [
   { id: 'm-1', title: 'Dealer Hierarchy & Zones', count: '148 Outlets', updated: '2 hours ago' },
@@ -266,6 +322,128 @@ export function GlocalHomeView({
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [previewApp, setPreviewApp] = useState<PlatformAppItem | null>(null);
 
+  // Accounts & Request Log states
+  const [accountSubTab, setAccountSubTab] = useState<'account' | 'request-log'>('account');
+  const [accountsList, setAccountsList] = useState<AccountRecord[]>(INITIAL_ACCOUNT_RECORDS);
+  const [accountSearch, setAccountSearch] = useState('');
+  const [accountPage, setAccountPage] = useState(1);
+  const [accountPageSize, setAccountPageSize] = useState(10);
+  const [requestLogs] = useState<RequestLogRecord[]>(INITIAL_REQUEST_LOGS);
+  const [requestSearch, setRequestSearch] = useState('');
+  const [showAddAccountModal, setShowAddAccountModal] = useState(false);
+  const [newAccountName, setNewAccountName] = useState('');
+  const [newAccountServices, setNewAccountServices] = useState('1');
+
+  // Agency Users states
+  const [agencyUsers, setAgencyUsers] = useState<AgencyUserRecord[]>(INITIAL_AGENCY_USERS);
+  const [userSearch, setUserSearch] = useState('');
+  const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
+  const [userPage, setUserPage] = useState(1);
+  const [userPageSize, setUserPageSize] = useState(10);
+  const [openUserActionId, setOpenUserActionId] = useState<string | null>(null);
+  const [showAddUserModal, setShowAddUserModal] = useState(false);
+  const [newUserName, setNewUserName] = useState('');
+  const [newUserEmail, setNewUserEmail] = useState('');
+  const [newUserAccounts, setNewUserAccounts] = useState('bajaj, nada');
+
+  const filteredAccounts = useMemo(() => {
+    const q = accountSearch.trim().toLowerCase();
+    return q ? accountsList.filter((a) => a.name.toLowerCase().includes(q)) : accountsList;
+  }, [accountsList, accountSearch]);
+
+  const totalAccountPages = Math.max(1, Math.ceil(filteredAccounts.length / accountPageSize));
+  const pagedAccounts = filteredAccounts.slice(
+    (accountPage - 1) * accountPageSize,
+    accountPage * accountPageSize
+  );
+
+  const filteredRequests = useMemo(() => {
+    const q = requestSearch.trim().toLowerCase();
+    return q
+      ? requestLogs.filter(
+          (r) =>
+            r.account.toLowerCase().includes(q) ||
+            r.requestedService.toLowerCase().includes(q) ||
+            r.requestedBy.toLowerCase().includes(q)
+        )
+      : requestLogs;
+  }, [requestLogs, requestSearch]);
+
+  const filteredUsers = useMemo(() => {
+    const q = userSearch.trim().toLowerCase();
+    return q
+      ? agencyUsers.filter(
+          (u) =>
+            u.name.toLowerCase().includes(q) ||
+            u.email.toLowerCase().includes(q) ||
+            u.accounts.toLowerCase().includes(q)
+        )
+      : agencyUsers;
+  }, [agencyUsers, userSearch]);
+
+  const totalUserPages = Math.max(1, Math.ceil(filteredUsers.length / userPageSize));
+  const pagedUsers = filteredUsers.slice(
+    (userPage - 1) * userPageSize,
+    userPage * userPageSize
+  );
+
+  const handleExportUsersCsv = () => {
+    const headers = ['Name', 'Email', 'Accounts', 'Last Active', 'Status'];
+    const csvRows = [
+      headers.join(','),
+      ...filteredUsers.map((u) =>
+        [u.name, u.email, u.accounts, u.lastActive, u.status]
+          .map((cell) => `"${cell.replace(/"/g, '""')}"`)
+          .join(',')
+      ),
+    ];
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Glocal360_Agency_Users.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+    onShowToast?.(`Exported ${filteredUsers.length} agency users to CSV`, 'success');
+  };
+
+  const handleAddAccount = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newAccountName.trim()) return;
+    const next: AccountRecord = {
+      id: `acc-${Date.now()}`,
+      name: newAccountName.trim(),
+      activeService: Math.max(1, Number(newAccountServices) || 1),
+      usersCount: 0,
+      status: 'Active',
+    };
+    setAccountsList((prev) => [next, ...prev]);
+    setNewAccountName('');
+    setNewAccountServices('1');
+    setShowAddAccountModal(false);
+    setAccountPage(1);
+    onShowToast?.(`Added account "${next.name}"`, 'success');
+  };
+
+  const handleAddUser = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newUserName.trim() || !newUserEmail.trim()) return;
+    const next: AgencyUserRecord = {
+      id: `u-${Date.now()}`,
+      name: newUserName.trim(),
+      email: newUserEmail.trim(),
+      accounts: newUserAccounts.trim() || 'bajaj',
+      lastActive: '--',
+      status: 'Active',
+    };
+    setAgencyUsers((prev) => [next, ...prev]);
+    setNewUserName('');
+    setNewUserEmail('');
+    setShowAddUserModal(false);
+    setUserPage(1);
+    onShowToast?.(`Added agency user "${next.name}"`, 'success');
+  };
+
   const handleCardClick = (app: PlatformAppItem) => {
     if (app.workspaceKey) {
       onSelectWorkspace(app.workspaceKey);
@@ -422,77 +600,489 @@ export function GlocalHomeView({
         )}
 
         {activeNav === 'account' && (
-          <div className="max-w-[960px] mx-auto bg-white border border-slate-200/85 rounded-2xl p-6 shadow-2xs">
-            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center">
-                <Building2 size={20} />
-              </div>
-              <div>
-                <h2 className="text-[16px] font-black text-slate-900">Account Overview — {selectedAccount}</h2>
-                <p className="text-[12px] text-slate-500 font-medium">
-                  Active workspace configuration & subscribed Glocal360 suite modules
-                </p>
-              </div>
+          <div className="max-w-[1320px] mx-auto space-y-5">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+              <span>Dashboard</span>
+              <span>&gt;</span>
+              <span className="font-bold text-slate-800">Accounts</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-[11px] font-extrabold uppercase text-slate-400">Account Code</div>
-                <div className="text-[16px] font-black text-slate-900 mt-1">{selectedAccount}</div>
-              </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-[11px] font-extrabold uppercase text-slate-400">Active Platforms</div>
-                <div className="text-[16px] font-black text-slate-900 mt-1">10 Applications</div>
-              </div>
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-[11px] font-extrabold uppercase text-slate-400">Subscription Status</div>
-                <div className="inline-flex items-center gap-1.5 text-[14px] font-black text-emerald-600 mt-1">
-                  <ShieldCheck size={16} />
-                  Enterprise Active
+
+            {/* Account / Request Log Tab Card */}
+            <div className="bg-white border border-slate-200/85 rounded-2xl px-5 flex items-center gap-6 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => setAccountSubTab('account')}
+                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-bold border-b-2 transition-colors cursor-pointer ${
+                  accountSubTab === 'account'
+                    ? 'border-[#1867FF] text-[#1867FF]'
+                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <FileText size={15} />
+                <span>Account</span>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                    accountSubTab === 'account'
+                      ? 'bg-blue-50 text-[#1867FF]'
+                      : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {accountsList.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAccountSubTab('request-log')}
+                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-bold border-b-2 transition-colors cursor-pointer ${
+                  accountSubTab === 'request-log'
+                    ? 'border-[#1867FF] text-[#1867FF]'
+                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <UserCheck size={15} />
+                <span>Request Log</span>
+              </button>
+            </div>
+
+            {accountSubTab === 'account' ? (
+              <>
+                {/* Title + Search + Add New Account */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+                    Account List
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative">
+                      <Search
+                        size={15}
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                      />
+                      <input
+                        type="text"
+                        value={accountSearch}
+                        onChange={(e) => {
+                          setAccountSearch(e.target.value);
+                          setAccountPage(1);
+                        }}
+                        placeholder="Search"
+                        className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddAccountModal(true)}
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                    >
+                      <UserPlus size={15} />
+                      <span>Add New Account</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </div>
+
+                {/* Account List Table */}
+                <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                        <tr>
+                          <th className="px-6 py-3.5">Account Name</th>
+                          <th className="px-6 py-3.5">Active Service</th>
+                          <th className="px-6 py-3.5">User</th>
+                          <th className="px-6 py-3.5">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-[13px]">
+                        {pagedAccounts.length > 0 ? (
+                          pagedAccounts.map((acc) => (
+                            <tr key={acc.id} className="hover:bg-slate-50/70 transition-colors">
+                              <td className="px-6 py-3.5">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedAccount(acc.name);
+                                    onShowToast?.(`Selected account "${acc.name}"`, 'info');
+                                  }}
+                                  className="font-bold text-[#1867FF] hover:underline cursor-pointer text-left"
+                                >
+                                  {acc.name}
+                                </button>
+                              </td>
+                              <td className="px-6 py-3.5 font-semibold text-slate-700 tabular-nums">
+                                {acc.activeService}
+                              </td>
+                              <td className="px-6 py-3.5 font-semibold text-slate-700 tabular-nums">
+                                {acc.usersCount}
+                              </td>
+                              <td className="px-6 py-3.5">
+                                <span
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                                    acc.status === 'Active'
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                                      : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  }`}
+                                >
+                                  {acc.status}
+                                </span>
+                              </td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={4} className="px-6 py-10 text-center text-slate-500 font-medium">
+                              No accounts match "{accountSearch}".
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Pagination */}
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    disabled={accountPage <= 1}
+                    onClick={() => setAccountPage((p) => Math.max(1, p - 1))}
+                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                  {Array.from({ length: totalAccountPages }, (_, idx) => idx + 1).map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => setAccountPage(pageNum)}
+                      className={`w-8 h-8 rounded-lg border text-[12px] font-extrabold flex items-center justify-center transition-colors cursor-pointer ${
+                        accountPage === pageNum
+                          ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    disabled={accountPage >= totalAccountPages}
+                    onClick={() => setAccountPage((p) => Math.min(totalAccountPages, p + 1))}
+                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+
+                  <select
+                    value={accountPageSize}
+                    onChange={(e) => {
+                      setAccountPageSize(Number(e.target.value));
+                      setAccountPage(1);
+                    }}
+                    className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] ml-1 cursor-pointer"
+                  >
+                    <option value={10}>10 / Page</option>
+                    <option value={20}>20 / Page</option>
+                  </select>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Request List View */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+                    Request List
+                  </h2>
+                  <div className="relative">
+                    <Search
+                      size={15}
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                    />
+                    <input
+                      type="text"
+                      value={requestSearch}
+                      onChange={(e) => setRequestSearch(e.target.value)}
+                      placeholder="Search"
+                      className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                        <tr>
+                          <th className="px-6 py-3.5">Account</th>
+                          <th className="px-6 py-3.5">Requested Service</th>
+                          <th className="px-6 py-3.5">Request Type</th>
+                          <th className="px-6 py-3.5">Requested By</th>
+                          <th className="px-6 py-3.5">Date</th>
+                          <th className="px-6 py-3.5">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredRequests.length > 0 ? (
+                          filteredRequests.map((req) => (
+                            <tr key={req.id} className="border-t border-slate-100 text-[13px]">
+                              <td className="px-6 py-3.5 font-bold text-slate-900">{req.account}</td>
+                              <td className="px-6 py-3.5 text-slate-700">{req.requestedService}</td>
+                              <td className="px-6 py-3.5 text-slate-700">{req.requestType}</td>
+                              <td className="px-6 py-3.5 text-slate-600">{req.requestedBy}</td>
+                              <td className="px-6 py-3.5 text-slate-500">{req.date}</td>
+                              <td className="px-6 py-3.5 text-slate-400">--</td>
+                            </tr>
+                          ))
+                        ) : (
+                          <tr>
+                            <td colSpan={6} className="px-6 py-12 text-center text-[13.5px] font-medium text-slate-700">
+                              No Activity has been reported on this account yet.
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         )}
 
         {activeNav === 'agency-users' && (
-          <div className="max-w-[1040px] mx-auto bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <Users size={18} className="text-[#1867FF]" />
-                <h2 className="text-[15.5px] font-black text-slate-900">Agency Users</h2>
-              </div>
-              <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#1867FF] text-[11px] font-extrabold">
-                {AGENCY_USERS.length} Members
-              </span>
+          <div className="max-w-[1320px] mx-auto space-y-5">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+              <span>Dashboard</span>
+              <span>&gt;</span>
+              <span className="font-bold text-slate-800">Agency Users</span>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
-                <thead className="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200/70">
-                  <tr>
-                    <th className="px-6 py-3">User</th>
-                    <th className="px-6 py-3">Role</th>
-                    <th className="px-6 py-3">Assigned Accounts</th>
-                    <th className="px-6 py-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {AGENCY_USERS.map((u) => (
-                    <tr key={u.id} className="hover:bg-slate-50/70">
-                      <td className="px-6 py-3.5">
-                        <div className="font-bold text-slate-900">{u.name}</div>
-                        <div className="text-[11.5px] text-slate-500">{u.email}</div>
-                      </td>
-                      <td className="px-6 py-3.5 font-semibold text-slate-700">{u.role}</td>
-                      <td className="px-6 py-3.5 text-slate-600">{u.accounts}</td>
-                      <td className="px-6 py-3.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-bold">
-                          {u.status}
-                        </span>
-                      </td>
+
+            {/* Header Row: Title + Search + Export Data + Add User */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+                Agency Users
+              </h2>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="relative">
+                  <Search
+                    size={15}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    value={userSearch}
+                    onChange={(e) => {
+                      setUserSearch(e.target.value);
+                      setUserPage(1);
+                    }}
+                    placeholder="Search"
+                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleExportUsersCsv}
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/70 text-[#1867FF] text-[12.5px] font-extrabold transition-colors cursor-pointer"
+                >
+                  <Download size={14} />
+                  <span>Export Data</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAddUserModal(true)}
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                >
+                  <UserPlus size={15} />
+                  <span>Add User</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Agency Users Table */}
+            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                    <tr>
+                      <th className="pl-5 pr-2 py-3.5 w-10">
+                        <input
+                          type="checkbox"
+                          checked={
+                            pagedUsers.length > 0 &&
+                            pagedUsers.every((u) => selectedUserIds.includes(u.id))
+                          }
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedUserIds([
+                                ...new Set([...selectedUserIds, ...pagedUsers.map((u) => u.id)]),
+                              ]);
+                            } else {
+                              const pageIds = new Set(pagedUsers.map((u) => u.id));
+                              setSelectedUserIds((prev) => prev.filter((id) => !pageIds.has(id)));
+                            }
+                          }}
+                          className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                        />
+                      </th>
+                      <th className="px-4 py-3.5">Name</th>
+                      <th className="px-4 py-3.5">Email</th>
+                      <th className="px-4 py-3.5">Accounts</th>
+                      <th className="px-4 py-3.5">Last Active</th>
+                      <th className="px-4 py-3.5">Status</th>
+                      <th className="px-4 py-3.5 text-right pr-6">Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                    {pagedUsers.length > 0 ? (
+                      pagedUsers.map((u) => {
+                        const checked = selectedUserIds.includes(u.id);
+                        return (
+                          <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
+                            <td className="pl-5 pr-2 py-3.5">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() =>
+                                  setSelectedUserIds((prev) =>
+                                    prev.includes(u.id)
+                                      ? prev.filter((id) => id !== u.id)
+                                      : [...prev, u.id]
+                                  )
+                                }
+                                className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                              />
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <button
+                                type="button"
+                                onClick={() => onShowToast?.(`Viewing profile for ${u.name}`, 'info')}
+                                className="font-bold text-[#1867FF] hover:underline text-left cursor-pointer"
+                              >
+                                {u.name}
+                              </button>
+                            </td>
+                            <td className="px-4 py-3.5 font-medium text-slate-700">{u.email}</td>
+                            <td className="px-4 py-3.5 text-slate-700 max-w-[230px] truncate" title={u.accounts}>
+                              {u.accounts}
+                            </td>
+                            <td className="px-4 py-3.5 text-slate-600 tabular-nums whitespace-nowrap">
+                              {u.lastActive}
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <span
+                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                                  u.status === 'Active'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                                    : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                }`}
+                              >
+                                {u.status}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3.5 text-right pr-6 relative">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setOpenUserActionId((cur) => (cur === u.id ? null : u.id))
+                                }
+                                className="w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 cursor-pointer"
+                              >
+                                <MoreVertical size={15} />
+                              </button>
+                              {openUserActionId === u.id && (
+                                <>
+                                  <div
+                                    className="fixed inset-0 z-20"
+                                    onClick={() => setOpenUserActionId(null)}
+                                  />
+                                  <div className="absolute right-6 top-full mt-1 w-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-30 text-left">
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setAgencyUsers((prev) =>
+                                          prev.map((row) =>
+                                            row.id === u.id
+                                              ? {
+                                                  ...row,
+                                                  status: row.status === 'Active' ? 'Inactive' : 'Active',
+                                                }
+                                              : row
+                                          )
+                                        );
+                                        setOpenUserActionId(null);
+                                        onShowToast?.(`Updated status for ${u.name}`, 'success');
+                                      }}
+                                      className="w-full px-3 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+                                    >
+                                      {u.status === 'Active' ? 'Mark Inactive' : 'Mark Active'}
+                                    </button>
+                                  </div>
+                                </>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })
+                    ) : (
+                      <tr>
+                        <td colSpan={7} className="px-6 py-10 text-center text-slate-500 font-medium">
+                          No agency users match "{userSearch}".
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Pagination */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                disabled={userPage <= 1}
+                onClick={() => setUserPage((p) => Math.max(1, p - 1))}
+                className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft size={14} />
+              </button>
+              {Array.from({ length: totalUserPages }, (_, idx) => idx + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  type="button"
+                  onClick={() => setUserPage(pageNum)}
+                  className={`w-8 h-8 rounded-lg border text-[12px] font-extrabold flex items-center justify-center transition-colors cursor-pointer ${
+                    userPage === pageNum
+                      ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={userPage >= totalUserPages}
+                onClick={() => setUserPage((p) => Math.min(totalUserPages, p + 1))}
+                className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronRight size={14} />
+              </button>
+
+              <select
+                value={userPageSize}
+                onChange={(e) => {
+                  setUserPageSize(Number(e.target.value));
+                  setUserPage(1);
+                }}
+                className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] ml-1 cursor-pointer"
+              >
+                <option value={10}>10 / Page</option>
+                <option value={20}>20 / Page</option>
+              </select>
             </div>
           </div>
         )}
@@ -614,6 +1204,148 @@ export function GlocalHomeView({
           </div>
         )}
       </AnimatePresence>
+      {/* Add New Account Modal */}
+      {showAddAccountModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
+            onClick={() => setShowAddAccountModal(false)}
+          />
+          <form
+            onSubmit={handleAddAccount}
+            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16px] font-black text-slate-900">Add New Account</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddAccountModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Account Name
+              </label>
+              <input
+                type="text"
+                required
+                value={newAccountName}
+                onChange={(e) => setNewAccountName(e.target.value)}
+                placeholder="e.g. Hero MotoCorp"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Active Services
+              </label>
+              <input
+                type="number"
+                min={1}
+                value={newAccountServices}
+                onChange={(e) => setNewAccountServices(e.target.value)}
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAddAccountModal(false)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+              >
+                Save Account
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Add Agency User Modal */}
+      {showAddUserModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/30 backdrop-blur-[2px]"
+            onClick={() => setShowAddUserModal(false)}
+          />
+          <form
+            onSubmit={handleAddUser}
+            className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16px] font-black text-slate-900">Add Agency User</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddUserModal(false)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Username / Name
+              </label>
+              <input
+                type="text"
+                required
+                value={newUserName}
+                onChange={(e) => setNewUserName(e.target.value)}
+                placeholder="e.g. rohan.mehta"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                value={newUserEmail}
+                onChange={(e) => setNewUserEmail(e.target.value)}
+                placeholder="e.g. rohan.mehta@adglobal360.com"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                Assigned Accounts
+              </label>
+              <input
+                type="text"
+                value={newUserAccounts}
+                onChange={(e) => setNewUserAccounts(e.target.value)}
+                placeholder="bajaj, suzuki, nada"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAddUserModal(false)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+              >
+                Add User
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

@@ -5012,90 +5012,42 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 return (
                   <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-3">
                     {/* Header Row: Title + Granularity + Export */}
-                    <div className="space-y-2.5 border-b border-border-default pb-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-[16px] font-black text-text-primary tracking-tight">
-                            Graphical Analysis
-                          </h3>
-                          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-bold text-slate-600">
-                            {chartGranularity} · {displayedDates.length}{' '}
-                            {displayedDates.length === 1 ? 'period' : 'periods'}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0">
-                          <select
-                            aria-label="Chart granularity"
-                            value={chartGranularity}
-                            onChange={(e) => {
-                              setChartGranularity(
-                                e.target.value as 'Daily' | 'Weekly' | 'Monthly'
-                              );
-                              setHoveredChartIdx(null);
-                            }}
-                            className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer hover:border-slate-300 focus:border-primary"
-                          >
-                            <option value="Daily">Daily</option>
-                            <option value="Weekly">Weekly</option>
-                            <option value="Monthly">Monthly</option>
-                          </select>
-
-                          <button
-                            type="button"
-                            onClick={handleExportChartCsv}
-                            className="w-8.5 h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                            title="Download Data"
-                          >
-                            <Download size={14} />
-                          </button>
-                        </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-3.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                          Graphical Analysis
+                        </h3>
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-bold text-slate-600">
+                          {chartGranularity} · {displayedDates.length}{' '}
+                          {displayedDates.length === 1 ? 'period' : 'periods'}
+                        </span>
                       </div>
 
-                      {/* Interactive Metric Legend Pills */}
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex items-center gap-2 shrink-0">
+                        <select
+                          aria-label="Chart granularity"
+                          value={chartGranularity}
+                          onChange={(e) => {
+                            setChartGranularity(
+                              e.target.value as 'Daily' | 'Weekly' | 'Monthly'
+                            );
+                            setHoveredChartIdx(null);
+                          }}
+                          className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer hover:border-slate-300 focus:border-primary"
+                        >
+                          <option value="Daily">Daily</option>
+                          <option value="Weekly">Weekly</option>
+                          <option value="Monthly">Monthly</option>
+                        </select>
+
                         <button
                           type="button"
-                          onClick={() => setSelectedMetrics([])}
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition-colors cursor-pointer ${
-                            selectedMetrics.length === 0
-                              ? 'bg-primary text-white border-primary shadow-2xs'
-                              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                          }`}
+                          onClick={handleExportChartCsv}
+                          className="w-8.5 h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                          title="Download Data"
                         >
-                          All Metrics
+                          <Download size={14} />
                         </button>
-                        {metrics.map((mObj) => {
-                          const color = metricColors[mObj.id] || '#3B82F6';
-                          const isAll = selectedMetrics.length === 0;
-                          const isChecked = isAll || selectedMetrics.includes(mObj.id);
-                          return (
-                            <button
-                              key={mObj.id}
-                              type="button"
-                              onClick={() => {
-                                setSelectedMetrics((prev) => {
-                                  if (prev.length === 0) return [mObj.id];
-                                  if (prev.includes(mObj.id)) {
-                                    return prev.filter((id) => id !== mObj.id);
-                                  }
-                                  return [...prev, mObj.id];
-                                });
-                              }}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
-                                isChecked
-                                  ? 'bg-slate-100/90 text-slate-800 border-slate-200/90 hover:border-slate-300'
-                                  : 'bg-white text-slate-400 border-slate-200/60 opacity-65 hover:opacity-100'
-                              }`}
-                            >
-                              <span
-                                className="w-2 h-2 rounded-full shrink-0"
-                                style={{ backgroundColor: color }}
-                              />
-                              <span>{mObj.label}</span>
-                            </button>
-                          );
-                        })}
                       </div>
                     </div>
 

@@ -319,7 +319,7 @@ export function AccountOnboardingTab({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
-              National Onboarding Dashboard
+              Onboarding Dashboard
             </h3>
             <p className="text-[12px] font-medium text-slate-500 mt-0.5">
               {accountName} · India-wide outlet onboarding tracker

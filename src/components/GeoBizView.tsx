@@ -1534,7 +1534,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   };
 
   // Hover state for line chart tooltip
-  const [chartTooltip, setChartTooltip] = useState<{ x: number; y: number; date: string; val: number } | null>(null);
+  const [hoveredChartIdx, setHoveredChartIdx] = useState<number | null>(null);
 
   // Toast / Report notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -1633,9 +1633,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // Metric cards definitions with dynamic data generator based on filters
   const metrics: MetricCardData[] = useMemo(() => {
-    const isFiltered = activeFilterCount > 0;
     const filterFactor = activeFilterCount > 0 ? Math.max(0.2, 1 - activeFilterCount * 0.15) : 1;
     const factor = filterFactor;
+    const scaleSeries = (arr: number[]) => arr.map(v => Math.round(v * factor));
 
     return [
       {
@@ -1645,7 +1645,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(4241879 * factor),
         icon: Search,
         color: 'text-blue-600 bg-blue-50/90 border-blue-200/80',
-        chartData: [68000, 66000, 78000, 67000, 68000, 77000, 68000, 72000, 82000, 73000, 76000, 70000, 65000, 72000, 64426, 74000, 63000, 71000]
+        chartData: scaleSeries([68000, 66000, 78000, 67000, 68000, 77000, 68000, 72000, 82000, 73000, 76000, 70000, 65000, 72000, 64426, 74000, 63000, 71000])
       },
       {
         id: 'websiteClicks',
@@ -1654,7 +1654,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(14196 * factor),
         icon: Globe,
         color: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80',
-        chartData: [420, 480, 510, 490, 530, 620, 580, 610, 720, 690, 640, 590, 610, 680, 650, 710, 580, 640]
+        chartData: scaleSeries([420, 480, 510, 490, 530, 620, 580, 610, 720, 690, 640, 590, 610, 680, 650, 710, 580, 640])
       },
       {
         id: 'reviews',
@@ -1663,7 +1663,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(212190 * factor),
         icon: MessageSquare,
         color: 'text-amber-600 bg-amber-50/90 border-amber-200/80',
-        chartData: [3200, 3100, 3800, 3500, 3900, 4200, 3950, 4100, 4600, 4300, 4100, 3900, 4050, 4400, 4150, 4500, 3800, 4200]
+        chartData: scaleSeries([3200, 3100, 3800, 3500, 3900, 4200, 3950, 4100, 4600, 4300, 4100, 3900, 4050, 4400, 4150, 4500, 3800, 4200])
       },
       {
         id: 'ratings',
@@ -1681,7 +1681,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(251094 * factor),
         icon: Phone,
         color: 'text-rose-600 bg-rose-50/90 border-rose-200/80',
-        chartData: [3800, 3600, 4200, 3900, 4100, 4800, 4300, 4600, 5200, 4900, 4700, 4200, 4400, 4900, 4600, 5100, 4300, 4700]
+        chartData: scaleSeries([3800, 3600, 4200, 3900, 4100, 4800, 4300, 4600, 5200, 4900, 4700, 4200, 4400, 4900, 4600, 5100, 4300, 4700])
       },
       {
         id: 'directions',
@@ -1690,7 +1690,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(342884 * factor),
         icon: Navigation,
         color: 'text-purple-600 bg-purple-50/90 border-purple-200/80',
-        chartData: [5200, 5000, 5800, 5400, 5700, 6400, 6100, 6300, 7100, 6800, 6500, 6100, 6300, 6900, 6400, 7200, 6100, 6600]
+        chartData: scaleSeries([5200, 5000, 5800, 5400, 5700, 6400, 6100, 6300, 7100, 6800, 6500, 6100, 6300, 6900, 6400, 7200, 6100, 6600])
       },
       {
         id: 'postCount',
@@ -1699,7 +1699,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(53403 * factor),
         icon: FileText,
         color: 'text-teal-600 bg-teal-50/90 border-teal-200/80',
-        chartData: [850, 820, 950, 890, 920, 1050, 980, 1010, 1150, 1080, 1040, 970, 990, 1100, 1030, 1140, 960, 1020]
+        chartData: scaleSeries([850, 820, 950, 890, 920, 1050, 980, 1010, 1150, 1080, 1040, 970, 990, 1100, 1030, 1140, 960, 1020])
       },
       {
         id: 'gmbCount',
@@ -1708,7 +1708,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         numValue: Math.round(683 * factor),
         icon: Store,
         color: 'text-cyan-600 bg-cyan-50/90 border-cyan-200/80',
-        chartData: [683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683]
+        chartData: scaleSeries([683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683, 683])
       }
     ];
   }, [activeFilterCount]);
@@ -4842,140 +4842,501 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               })()}
 
               {/* Graphical Analysis Line Chart Card */}
-              <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-                
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-[16px] font-black text-text-primary tracking-tight mr-1">
-                      Graphical Analysis
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {activeMetrics.map((mObj, idx) => {
-                        const colors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1', '#14B8A6'];
-                        const color = colors[idx % colors.length];
-                        return (
-                          <span key={mObj.id} className="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold text-slate-700">
-                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
-                            <span>{mObj.label}</span>
+              {(() => {
+                const metricColors: Record<string, string> = {
+                  search: '#3B82F6',
+                  websiteClicks: '#10B981',
+                  reviews: '#F59E0B',
+                  ratings: '#8B5CF6',
+                  call: '#EC4899',
+                  directions: '#06B6D4',
+                  postCount: '#6366F1',
+                  gmbCount: '#14B8A6',
+                };
+
+                const bucketSpecs =
+                  chartGranularity === 'Weekly'
+                    ? [
+                        { label: 'May 21–27', start: 0, end: 3 },
+                        { label: 'Jun 1–11', start: 3, end: 6 },
+                        { label: 'Jun 16–26', start: 6, end: 9 },
+                        { label: 'Jul 1–6', start: 9, end: 12 },
+                        { label: 'Jul 8–11', start: 12, end: 15 },
+                        { label: 'Jul 13–15', start: 15, end: 18 },
+                      ]
+                    : chartGranularity === 'Monthly'
+                    ? [
+                        { label: 'May 2026', start: 0, end: 3 },
+                        { label: 'Jun 2026', start: 3, end: 9 },
+                        { label: 'Jul 2026', start: 9, end: 18 },
+                      ]
+                    : chartDates.map((d, i) => ({ label: d, start: i, end: i + 1 }));
+
+                const displayedDates = bucketSpecs.map((b) => b.label);
+
+                const transformedMetrics = activeMetrics.map((mObj) => {
+                  const isAvg = mObj.id === 'ratings' || mObj.id === 'gmbCount';
+                  const series = bucketSpecs.map((b) => {
+                    const slice = mObj.chartData.slice(b.start, b.end);
+                    if (slice.length === 0) return 0;
+                    if (isAvg) {
+                      const avg = slice.reduce((acc, v) => acc + v, 0) / slice.length;
+                      return mObj.id === 'ratings' ? Number(avg.toFixed(2)) : Math.round(avg);
+                    }
+                    return slice.reduce((acc, v) => acc + v, 0);
+                  });
+                  return {
+                    ...mObj,
+                    strokeColor: metricColors[mObj.id] || '#3B82F6',
+                    series,
+                  };
+                });
+
+                const rawMax = Math.max(
+                  ...transformedMetrics.flatMap((m) => m.series),
+                  1
+                );
+
+                const getNiceMax = (val: number) => {
+                  if (val <= 5) return 5;
+                  if (val <= 10) return 10;
+                  const exp = Math.pow(10, Math.floor(Math.log10(val)));
+                  const frac = val / exp;
+                  const niceFrac =
+                    frac <= 1.2
+                      ? 1.2
+                      : frac <= 1.5
+                      ? 1.5
+                      : frac <= 2
+                      ? 2
+                      : frac <= 2.5
+                      ? 2.5
+                      : frac <= 3
+                      ? 3
+                      : frac <= 4
+                      ? 4
+                      : frac <= 5
+                      ? 5
+                      : frac <= 6
+                      ? 6
+                      : frac <= 8
+                      ? 8
+                      : 10;
+                  return Math.ceil(niceFrac * exp);
+                };
+
+                const yMax = getNiceMax(rawMax);
+                const formatTick = (v: number) => {
+                  if (v === 0) return '0';
+                  if (yMax <= 10) return Number.isInteger(v) ? String(v) : v.toFixed(1);
+                  if (v >= 1000000) return `${Number((v / 1000000).toFixed(1))}M`;
+                  if (v >= 1000) return `${Number((v / 1000).toFixed(v % 1000 === 0 ? 0 : 1))}k`;
+                  return Math.round(v).toLocaleString();
+                };
+
+                const svgW = 660;
+                const svgH = 315;
+                const padLeft = 50;
+                const padRight = 644;
+                const plotTop = 16;
+                const plotBottom = 278;
+                const plotHeight = plotBottom - plotTop;
+                const startX = 68;
+                const endX = 630;
+                const rangeX = endX - startX;
+                const pointCount = Math.max(displayedDates.length, 1);
+                const getX = (idx: number) =>
+                  pointCount === 1
+                    ? (startX + endX) / 2
+                    : startX + (idx * rangeX) / (pointCount - 1);
+                const getY = (val: number) =>
+                  plotBottom - Math.min(1, Math.max(0, val / yMax)) * plotHeight;
+
+                const primaryMetric = transformedMetrics[0];
+                const primaryPeak = primaryMetric
+                  ? Math.max(...primaryMetric.series, 0)
+                  : 0;
+                const primaryAvg = primaryMetric
+                  ? primaryMetric.series.reduce((a, b) => a + b, 0) /
+                    Math.max(primaryMetric.series.length, 1)
+                  : 0;
+                const primaryLatest = primaryMetric
+                  ? primaryMetric.series[primaryMetric.series.length - 1] ?? 0
+                  : 0;
+
+                const handleExportChartCsv = () => {
+                  const headers = ['Period', ...transformedMetrics.map((m) => m.label)];
+                  const rows = displayedDates.map((d, i) => [
+                    `"${d}"`,
+                    ...transformedMetrics.map((m) => m.series[i] ?? 0),
+                  ]);
+                  const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+                  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `graphical_analysis_${chartGranularity.toLowerCase()}.csv`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                  showToast(
+                    `Exported ${chartGranularity.toLowerCase()} graphical analysis (${displayedDates.length} periods).`
+                  );
+                };
+
+                const activeTooltipIdx =
+                  hoveredChartIdx !== null && hoveredChartIdx < displayedDates.length
+                    ? hoveredChartIdx
+                    : null;
+
+                return (
+                  <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-4">
+                    {/* Header Row: Title + Granularity + Export */}
+                    <div className="space-y-3 border-b border-border-default pb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                            Graphical Analysis
+                          </h3>
+                          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-bold text-slate-600">
+                            {chartGranularity} · {displayedDates.length}{' '}
+                            {displayedDates.length === 1 ? 'period' : 'periods'}
                           </span>
-                        );
-                      })}
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <select
+                            aria-label="Chart granularity"
+                            value={chartGranularity}
+                            onChange={(e) => {
+                              setChartGranularity(
+                                e.target.value as 'Daily' | 'Weekly' | 'Monthly'
+                              );
+                              setHoveredChartIdx(null);
+                            }}
+                            className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer hover:border-slate-300 focus:border-primary"
+                          >
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="Monthly">Monthly</option>
+                          </select>
+
+                          <button
+                            type="button"
+                            onClick={handleExportChartCsv}
+                            className="w-8.5 h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                            title="Download Data"
+                          >
+                            <Download size={14} />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Interactive Metric Legend Pills */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedMetrics([])}
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition-colors cursor-pointer ${
+                            selectedMetrics.length === 0
+                              ? 'bg-primary text-white border-primary shadow-2xs'
+                              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          All Metrics
+                        </button>
+                        {metrics.map((mObj) => {
+                          const color = metricColors[mObj.id] || '#3B82F6';
+                          const isAll = selectedMetrics.length === 0;
+                          const isChecked = isAll || selectedMetrics.includes(mObj.id);
+                          return (
+                            <button
+                              key={mObj.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedMetrics((prev) => {
+                                  if (prev.length === 0) return [mObj.id];
+                                  if (prev.includes(mObj.id)) {
+                                    return prev.filter((id) => id !== mObj.id);
+                                  }
+                                  return [...prev, mObj.id];
+                                });
+                              }}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+                                isChecked
+                                  ? 'bg-slate-100/90 text-slate-800 border-slate-200/90 hover:border-slate-300'
+                                  : 'bg-white text-slate-400 border-slate-200/60 opacity-65 hover:opacity-100'
+                              }`}
+                            >
+                              <span
+                                className="w-2 h-2 rounded-full shrink-0"
+                                style={{ backgroundColor: color }}
+                              />
+                              <span>{mObj.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={chartGranularity}
-                      onChange={(e) => setChartGranularity(e.target.value as any)}
-                      className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer"
+                    {/* Chart Plot Area */}
+                    <div
+                      className="relative w-full flex-1 flex items-center"
+                      onMouseLeave={() => setHoveredChartIdx(null)}
                     >
-                      <option value="Daily">Daily</option>
-                      <option value="Weekly">Weekly</option>
-                      <option value="Monthly">Monthly</option>
-                    </select>
+                      <svg
+                        viewBox={`0 0 ${svgW} ${svgH}`}
+                        preserveAspectRatio="xMidYMid meet"
+                        className="w-full h-auto max-h-[330px]"
+                      >
+                        <defs>
+                          {transformedMetrics.map((mObj) => (
+                            <linearGradient
+                              key={`grad-${mObj.id}`}
+                              id={`grad-${mObj.id}`}
+                              x1="0"
+                              y1="0"
+                              x2="0"
+                              y2="1"
+                            >
+                              <stop offset="0%" stopColor={mObj.strokeColor} stopOpacity="0.16" />
+                              <stop offset="100%" stopColor={mObj.strokeColor} stopOpacity="0.01" />
+                            </linearGradient>
+                          ))}
+                        </defs>
 
-                    <button 
-                      onClick={() => showToast(`Exported ${activeMetrics[0]?.label || 'Metrics'} graphical analysis dataset.`)}
-                      className="w-8 h-8 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
-                      title="Download Data"
-                    >
-                      <Download size={14} />
-                    </button>
-                  </div>
-                </div>
+                        {/* Y-axis grid lines & labels */}
+                        {[0, 1, 2, 3, 4].map((idx) => {
+                          const y = plotTop + (idx * plotHeight) / 4;
+                          const tickVal = yMax * (1 - idx / 4);
+                          return (
+                            <g key={idx}>
+                              <line
+                                x1={padLeft}
+                                x2={padRight}
+                                y1={y}
+                                y2={y}
+                                stroke={idx === 4 ? '#E2E8F0' : '#F1F5F9'}
+                                strokeWidth="1"
+                              />
+                              <text
+                                x={padLeft - 10}
+                                y={y + 4}
+                                textAnchor="end"
+                                className="text-[11px] font-extrabold fill-slate-400"
+                              >
+                                {formatTick(tickVal)}
+                              </text>
+                            </g>
+                          );
+                        })}
 
-                <div className="relative w-full h-[260px] my-2">
-                  <svg width="100%" height="100%" viewBox="0 0 950 250" className="w-full h-full">
-                    {/* Y-axis grid lines */}
-                    {[0, 1, 2, 3, 4].map(idx => {
-                      const y = 25 + idx * 45;
-                      return (
-                        <line key={idx} x1="55" x2="925" y1={y} y2={y} stroke="#F1F5F9" strokeWidth="1" />
-                      );
-                    })}
-
-                    {/* Y-axis labels */}
-                    {[100000, 75000, 50000, 25000, 0].map((val, idx) => {
-                      const y = 25 + idx * 45;
-                      return (
-                        <text key={idx} x="45" y={y + 4} textAnchor="end" className="text-[11px] font-extrabold fill-slate-400">
-                          {val >= 1000 ? `${val / 1000}k` : val}
-                        </text>
-                      );
-                    })}
-
-                    {/* Metric Polylines & Circles */}
-                    {activeMetrics.map((mObj, mIdx) => {
-                      const strokeColors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1', '#14B8A6'];
-                      const strokeColor = strokeColors[mIdx % strokeColors.length];
-                      const data = mObj.chartData;
-                      const max = 100000;
-                      const startX = 70;
-                      const endX = 915;
-                      const rangeX = endX - startX;
-
-                      const points = data.map((val, idx) => {
-                        const x = startX + (idx * (rangeX / (data.length - 1)));
-                        const y = 205 - (val / max) * 180;
-                        return `${x},${y}`;
-                      }).join(' ');
-
-                      return (
-                        <g key={mObj.id}>
-                          <polyline
-                            fill="none"
-                            stroke={strokeColor}
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            points={points}
+                        {/* Vertical hover guide line */}
+                        {activeTooltipIdx !== null && (
+                          <line
+                            x1={getX(activeTooltipIdx)}
+                            x2={getX(activeTooltipIdx)}
+                            y1={plotTop}
+                            y2={plotBottom}
+                            stroke="#CBD5E1"
+                            strokeWidth="1.5"
+                            strokeDasharray="4 4"
                           />
-                          {data.map((val, idx) => {
-                            const x = startX + (idx * (rangeX / (data.length - 1)));
-                            const y = 205 - (val / max) * 180;
+                        )}
+
+                        {/* Subtle area fill for the top-most visible series */}
+                        {transformedMetrics.length <= 2 &&
+                          transformedMetrics.map((mObj) => {
+                            const coords = mObj.series.map((val, idx) => ({
+                              x: getX(idx),
+                              y: getY(val),
+                            }));
+                            if (coords.length < 2) return null;
+                            const areaPath = [
+                              `M ${coords[0].x},${plotBottom}`,
+                              ...coords.map((c) => `L ${c.x},${c.y}`),
+                              `L ${coords[coords.length - 1].x},${plotBottom}`,
+                              'Z',
+                            ].join(' ');
                             return (
-                              <circle
-                                key={idx}
-                                cx={x}
-                                cy={y}
-                                r={idx === 14 ? 5 : 3.5}
-                                fill={idx === 14 ? strokeColor : '#FFFFFF'}
-                                stroke={strokeColor}
-                                strokeWidth="2.5"
-                                className="cursor-pointer transition-all hover:r-6"
-                                onMouseEnter={() => setChartTooltip({ x: (x / 950) * 100, y: (y / 250) * 100, date: chartDates[idx] || 'Jul 6', val, label: mObj.label })}
-                                onMouseLeave={() => setChartTooltip(null)}
+                              <path
+                                key={`area-${mObj.id}`}
+                                d={areaPath}
+                                fill={`url(#grad-${mObj.id})`}
                               />
                             );
                           })}
-                        </g>
-                      );
-                    })}
 
-                    {/* X-axis date labels matching exact point coordinates */}
-                    {chartDates.map((d, idx) => {
-                      const startX = 70;
-                      const endX = 915;
-                      const x = startX + (idx * ((endX - startX) / (chartDates.length - 1)));
-                      return (
-                        <text key={d} x={x} y="240" textAnchor="middle" className="text-[10.5px] font-extrabold fill-slate-400">
-                          {d}
-                        </text>
-                      );
-                    })}
-                  </svg>
+                        {/* Metric Polylines & Data Points */}
+                        {transformedMetrics.map((mObj) => {
+                          const points = mObj.series
+                            .map((val, idx) => `${getX(idx)},${getY(val)}`)
+                            .join(' ');
+                          return (
+                            <g key={mObj.id}>
+                              <polyline
+                                fill="none"
+                                stroke={mObj.strokeColor}
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                points={points}
+                              />
+                              {mObj.series.map((val, idx) => {
+                                const cx = getX(idx);
+                                const cy = getY(val);
+                                const isHovered = activeTooltipIdx === idx;
+                                return (
+                                  <circle
+                                    key={idx}
+                                    cx={cx}
+                                    cy={cy}
+                                    r={isHovered ? 5.5 : 3.5}
+                                    fill={isHovered ? mObj.strokeColor : '#FFFFFF'}
+                                    stroke={mObj.strokeColor}
+                                    strokeWidth="2.25"
+                                  />
+                                );
+                              })}
+                            </g>
+                          );
+                        })}
 
-                  {chartTooltip && (
-                    <div 
-                      className="absolute z-30 bg-slate-900 text-white border border-slate-700 shadow-2xl rounded-xl p-2.5 text-[11px] font-bold pointer-events-none transform -translate-x-1/2 -translate-y-full mt-[-10px]"
-                      style={{ left: `${chartTooltip.x}%`, top: `${chartTooltip.y}%` }}
-                    >
-                      <div className="text-text-tertiary text-[9px] uppercase tracking-widest">{chartTooltip.date}</div>
-                      <div className="text-primary-light font-black mt-0.5">{((chartTooltip as any).label || 'VALUE').toUpperCase()}: {chartTooltip.val.toLocaleString()}</div>
+                        {/* X-axis period labels */}
+                        {displayedDates.map((d, idx) => {
+                          const showLabel =
+                            chartGranularity !== 'Daily' ||
+                            idx === displayedDates.length - 1 ||
+                            (idx % 2 === 0 && idx < displayedDates.length - 2);
+                          if (!showLabel) return null;
+                          return (
+                            <text
+                              key={d}
+                              x={getX(idx)}
+                              y="302"
+                              textAnchor="middle"
+                              className={`text-[10.5px] font-extrabold ${
+                                activeTooltipIdx === idx ? 'fill-slate-800' : 'fill-slate-400'
+                              }`}
+                            >
+                              {d}
+                            </text>
+                          );
+                        })}
+
+                        {/* Interactive column hit targets for smooth multi-metric hover */}
+                        {displayedDates.map((d, idx) => {
+                          const colStep =
+                            pointCount > 1 ? rangeX / (pointCount - 1) : rangeX;
+                          const hitX = Math.max(padLeft, getX(idx) - colStep / 2);
+                          const hitW =
+                            pointCount === 1
+                              ? rangeX
+                              : Math.min(colStep, padRight - hitX);
+                          return (
+                            <rect
+                              key={`hit-${d}`}
+                              x={hitX}
+                              y={plotTop}
+                              width={Math.max(hitW, 20)}
+                              height={plotHeight}
+                              fill="transparent"
+                              className="cursor-crosshair"
+                              onMouseEnter={() => setHoveredChartIdx(idx)}
+                            />
+                          );
+                        })}
+                      </svg>
+
+                      {activeTooltipIdx !== null && (
+                        <div
+                          className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-2xl rounded-xl p-3 text-[11px] font-semibold pointer-events-none min-w-[170px]"
+                          style={{
+                            left: `${Math.min(
+                              78,
+                              Math.max(18, (getX(activeTooltipIdx) / svgW) * 100)
+                            )}%`,
+                            top: '8px',
+                            transform: 'translateX(-50%)',
+                          }}
+                        >
+                          <div className="text-slate-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
+                            {displayedDates[activeTooltipIdx]} ({chartGranularity})
+                          </div>
+                          <div className="space-y-1">
+                            {transformedMetrics.slice(0, 5).map((mObj) => (
+                              <div
+                                key={mObj.id}
+                                className="flex items-center justify-between gap-4"
+                              >
+                                <span className="inline-flex items-center gap-1.5 text-slate-200">
+                                  <span
+                                    className="w-2 h-2 rounded-full"
+                                    style={{ backgroundColor: mObj.strokeColor }}
+                                  />
+                                  <span>{mObj.label}</span>
+                                </span>
+                                <span className="font-black text-white tabular-nums">
+                                  {mObj.id === 'ratings'
+                                    ? (mObj.series[activeTooltipIdx] ?? 0).toFixed(2)
+                                    : (mObj.series[activeTooltipIdx] ?? 0).toLocaleString()}
+                                </span>
+                              </div>
+                            ))}
+                            {transformedMetrics.length > 5 && (
+                              <div className="text-[10px] text-slate-400 pt-0.5">
+                                +{transformedMetrics.length - 5} more selected metrics
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              </div>
+
+                    {/* Compact Bottom Summary Strip */}
+                    {primaryMetric && (
+                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px]">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full"
+                            style={{ backgroundColor: primaryMetric.strokeColor }}
+                          />
+                          <span className="font-bold text-slate-700">
+                            {primaryMetric.label} ({chartGranularity})
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4 text-slate-500 font-medium">
+                          <span>
+                            Latest:{' '}
+                            <strong className="text-slate-900 tabular-nums">
+                              {primaryMetric.id === 'ratings'
+                                ? primaryLatest.toFixed(2)
+                                : primaryLatest.toLocaleString()}
+                            </strong>
+                          </span>
+                          <span>
+                            Avg:{' '}
+                            <strong className="text-slate-900 tabular-nums">
+                              {primaryMetric.id === 'ratings'
+                                ? primaryAvg.toFixed(2)
+                                : Math.round(primaryAvg).toLocaleString()}
+                            </strong>
+                          </span>
+                          <span>
+                            Peak:{' '}
+                            <strong className="text-slate-900 tabular-nums">
+                              {primaryMetric.id === 'ratings'
+                                ? primaryPeak.toFixed(2)
+                                : primaryPeak.toLocaleString()}
+                            </strong>
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}

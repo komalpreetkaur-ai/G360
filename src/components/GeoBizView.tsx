@@ -688,8 +688,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [chartGranularity, setChartGranularity] = useState<'Daily' | 'Weekly' | 'Monthly'>('Daily');
   const [hoveredDeviceSegment, setHoveredDeviceSegment] = useState<string | null>(null);
 
-  // Table search query
+  // Table search query & column-specific filter
   const [tableSearch, setTableSearch] = useState('');
+  const [tableFilterField, setTableFilterField] = useState<
+    | 'all'
+    | 'business'
+    | 'storeCode'
+    | 'verificationStatus'
+    | 'search'
+    | 'websiteClicks'
+    | 'reviews'
+    | 'ratings'
+    | 'call'
+    | 'directions'
+  >('all');
+  const [isTableFilterOpen, setIsTableFilterOpen] = useState(false);
 
   // Table sorting
   const [sortField, setSortField] = useState<keyof StoreRecord>('search');
@@ -1731,7 +1744,54 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       if (filters.parentDealer && filters.parentDealer.length > 0 && !filters.parentDealer.map(d => d.toLowerCase()).some(d => store.business.toLowerCase().includes(d))) return false;
       
       if (tableSearch.trim() !== '') {
-        const q = tableSearch.toLowerCase();
+        const raw = tableSearch.trim();
+        const q = raw.toLowerCase();
+
+        const matchesNumericFilter = (val: number, query: string) => {
+          const opMatch = query.match(/^(>=|<=|>|<|=)\s*([\d.]+)$/);
+          if (opMatch) {
+            const target = parseFloat(opMatch[2]);
+            if (Number.isNaN(target)) return false;
+            if (opMatch[1] === '>=') return val >= target;
+            if (opMatch[1] === '<=') return val <= target;
+            if (opMatch[1] === '>') return val > target;
+            if (opMatch[1] === '<') return val < target;
+            return val === target;
+          }
+          return String(val).includes(query) || val.toLocaleString().toLowerCase().includes(query);
+        };
+
+        if (tableFilterField === 'business') {
+          return store.business.toLowerCase().includes(q);
+        }
+        if (tableFilterField === 'storeCode') {
+          return store.storeCode.toLowerCase().includes(q);
+        }
+        if (tableFilterField === 'verificationStatus') {
+          const statusStr = store.verified ? 'verified' : 'unverified';
+          if (q === 'verified' || q === 'yes') return store.verified;
+          if (q === 'unverified' || q === 'no') return !store.verified;
+          return statusStr.includes(q);
+        }
+        if (tableFilterField === 'search') {
+          return matchesNumericFilter(store.search, q);
+        }
+        if (tableFilterField === 'websiteClicks') {
+          return matchesNumericFilter(store.websiteClicks, q);
+        }
+        if (tableFilterField === 'reviews') {
+          return matchesNumericFilter(store.reviews, q);
+        }
+        if (tableFilterField === 'ratings') {
+          return matchesNumericFilter(store.ratings, q);
+        }
+        if (tableFilterField === 'call') {
+          return matchesNumericFilter(store.call, q);
+        }
+        if (tableFilterField === 'directions') {
+          return matchesNumericFilter(store.directions, q);
+        }
+
         return (
           store.business.toLowerCase().includes(q) ||
           store.storeCode.toLowerCase().includes(q) ||
@@ -1740,7 +1800,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       }
       return true;
     });
-  }, [tableSearch, filters]);
+  }, [tableSearch, tableFilterField, filters]);
 
   // Dynamic status tab counts based on quick filters
   const statusCounts = useMemo(() => {
@@ -5321,16 +5381,133 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-                  <div className="relative flex-1 sm:flex-initial w-full sm:w-64 min-w-[160px] group">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors" />
-                    <input
-                      type="text"
-                      placeholder="Search and Filter"
-                      value={tableSearch}
-                      onChange={(e) => setTableSearch(e.target.value)}
-                      className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-slate-50/50 text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
-                    />
-                  </div>
+                  {(() => {
+                    const tableFilterOptions = [
+                      { id: 'business' as const, label: 'Business' },
+                      { id: 'storeCode' as const, label: 'Store code' },
+                      { id: 'verificationStatus' as const, label: 'Verification Status' },
+                      { id: 'search' as const, label: 'Search' },
+                      { id: 'websiteClicks' as const, label: 'Website Clicks' },
+                      { id: 'reviews' as const, label: 'Reviews' },
+                      { id: 'ratings' as const, label: 'Ratings' },
+                      { id: 'call' as const, label: 'Call' },
+                      { id: 'directions' as const, label: 'Directions' },
+                    ];
+                    const activeFieldMeta = tableFilterOptions.find(
+                      (o) => o.id === tableFilterField
+                    );
+
+                    return (
+                      <div className="relative flex-1 sm:flex-initial w-full sm:w-72 min-w-[200px]">
+                        {isTableFilterOpen && (
+                          <div
+                            className="fixed inset-0 z-30"
+                            onClick={() => setIsTableFilterOpen(false)}
+                          />
+                        )}
+                        <div
+                          className={`relative z-40 flex items-center gap-1.5 h-[36px] px-2.5 rounded-xl border bg-slate-50/50 transition-all ${
+                            isTableFilterOpen
+                              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 bg-white'
+                              : 'border-border-default hover:border-slate-300'
+                          }`}
+                        >
+                          <Search className="w-4 h-4 text-text-tertiary shrink-0" />
+                          {activeFieldMeta && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-[11px] font-bold text-[#1867FF] shrink-0">
+                              <span>{activeFieldMeta.label}</span>
+                              <button
+                                type="button"
+                                aria-label="Clear filter field"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setTableFilterField('all');
+                                  setTableSearch('');
+                                }}
+                                className="hover:text-blue-900 cursor-pointer"
+                              >
+                                <X size={11} />
+                              </button>
+                            </span>
+                          )}
+                          <input
+                            type="text"
+                            aria-label="Search and Filter"
+                            placeholder={
+                              activeFieldMeta
+                                ? `Filter ${activeFieldMeta.label}...`
+                                : 'Search and Filter'
+                            }
+                            value={tableSearch}
+                            onFocus={() => setIsTableFilterOpen(true)}
+                            onChange={(e) => setTableSearch(e.target.value)}
+                            className="flex-1 min-w-0 h-full bg-transparent text-[12.5px] font-semibold text-text-primary outline-none placeholder:text-text-tertiary"
+                          />
+                          {(tableSearch || tableFilterField !== 'all') && (
+                            <button
+                              type="button"
+                              aria-label="Clear table search"
+                              onClick={() => {
+                                setTableSearch('');
+                                setTableFilterField('all');
+                              }}
+                              className="p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+                            >
+                              <X size={13} />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label="Toggle search filter fields"
+                            onClick={() => setIsTableFilterOpen((prev) => !prev)}
+                            className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+                          >
+                            <ChevronDown
+                              size={14}
+                              className={`transition-transform duration-150 ${
+                                isTableFilterOpen ? 'rotate-180 text-[#1867FF]' : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
+
+                        {isTableFilterOpen && (
+                          <div
+                            role="listbox"
+                            aria-label="Search filter columns"
+                            className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 max-h-96 overflow-y-auto"
+                          >
+                            {tableFilterOptions.map((opt) => {
+                              const isSelected = tableFilterField === opt.id;
+                              return (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={isSelected}
+                                  onClick={() => {
+                                    setTableFilterField(opt.id);
+                                    if (opt.id === 'verificationStatus' && !tableSearch) {
+                                      setTableSearch('Verified');
+                                    }
+                                    setIsTableFilterOpen(false);
+                                  }}
+                                  className={`w-full px-3.5 py-2 text-left text-[13px] font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                                    isSelected
+                                      ? 'bg-blue-50 text-[#1867FF] font-bold'
+                                      : 'text-slate-800 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  <span>{opt.label}</span>
+                                  {isSelected && <Check size={14} className="text-[#1867FF]" />}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   <button 
                     onClick={() => showToast('Exporting store directory CSV...')}

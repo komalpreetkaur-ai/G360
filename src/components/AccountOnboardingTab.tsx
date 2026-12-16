@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
-  Download,
   RotateCcw,
   Search,
 } from 'lucide-react';
@@ -12,7 +11,7 @@ import {
   type OnboardingRegionRecord,
 } from '../data/onboardingDemoData';
 
-type OnboardingSubTab = 'overview' | 'regional' | 'outlets' | 'reports';
+type OnboardingSubTab = 'overview' | 'regional' | 'outlets';
 
 type MetricKey = 'details' | 'ad' | 'metaSent' | 'metaReceived' | 'gmb' | 'virtual';
 
@@ -84,22 +83,8 @@ const ProgressRow: React.FC<{
   );
 };
 
-function downloadCsv(filename: string, rows: Array<Array<string | number>>) {
-  const csv = rows
-    .map((row) => row.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-    .join('\r\n');
-  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
 export function AccountOnboardingTab({
   accountName,
-  onShowToast,
 }: {
   accountName: string;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
@@ -232,65 +217,6 @@ export function AccountOnboardingTab({
     setSubTab('outlets');
   };
 
-  const handleExportRegionalCsv = () => {
-    const head = [
-      'Zone',
-      'Circle',
-      'Region',
-      'Total',
-      'Details Received',
-      'Ad Account Created',
-      'Meta Access Sent',
-      'Meta Access Received',
-      'Completion %',
-      'GMB Completed',
-      'Virtual Number Enabled',
-    ];
-    downloadCsv(`${accountName.toLowerCase().replace(/\s+/g, '-')}-regional-onboarding.csv`, [
-      head,
-      ...filteredRegions.map((r) => [
-        r.zone,
-        r.circle,
-        r.region,
-        r.total,
-        r.details,
-        r.ad,
-        r.metaSent,
-        r.metaReceived,
-        r.completion,
-        r.gmb,
-        r.virtual,
-      ]),
-    ]);
-    onShowToast?.(`Downloaded Regional MIS CSV (${filteredRegions.length} regions)`, 'success');
-  };
-
-  const handleExportOutletsCsv = () => {
-    downloadCsv(`${accountName.toLowerCase().replace(/\s+/g, '-')}-outlet-onboarding.csv`, [
-      ['Outlet ID', 'Outlet', 'Zone', 'Circle', 'Region', ...ACTIVITY_FIELDS.map((f) => f.label)],
-      ...scopedOutlets.map((o) => [
-        o.outletId,
-        o.outlet,
-        o.zone,
-        o.circle,
-        o.region,
-        ...ACTIVITY_FIELDS.map((f) => (o[f.key] ? 'Completed' : 'Pending')),
-      ]),
-    ]);
-    onShowToast?.(`Downloaded Outlet MIS CSV (${scopedOutlets.length} outlets)`, 'success');
-  };
-
-  const handleExportKpiCsv = () => {
-    downloadCsv(`${accountName.toLowerCase().replace(/\s+/g, '-')}-kpi-summary.csv`, [
-      ['Metric', 'Value'],
-      ['Account', accountName],
-      ['Total outlets', totalOutlets],
-      ...ACTIVITY_FIELDS.map((f) => [f.label, totalsByMetric[f.key]]),
-      ['Overall completion %', overallCompletion],
-    ]);
-    onShowToast?.(`Downloaded KPI Summary CSV for ${accountName}`, 'success');
-  };
-
   return (
     <div className="space-y-4">
       {/* Scope Header + Filters Toolbar */}
@@ -405,7 +331,6 @@ export function AccountOnboardingTab({
           { id: 'overview' as const, label: 'National Overview' },
           { id: 'regional' as const, label: 'Regional Performance' },
           { id: 'outlets' as const, label: 'Outlet Details' },
-          { id: 'reports' as const, label: 'Reports & Export' },
         ].map((t) => {
           const active = subTab === t.id;
           return (
@@ -859,73 +784,6 @@ export function AccountOnboardingTab({
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* SUB-TAB 5: REPORTS & EXPORT */}
-      {subTab === 'reports' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
-            <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Regional MIS
-              </div>
-              <h4 className="text-[16px] font-black text-slate-900 mt-1">Region-wise summary</h4>
-              <p className="text-[12.5px] text-slate-500 mt-1">
-                Zone, circle, outlet count and all activity totals for {filteredRegions.length}{' '}
-                filtered regions.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleExportRegionalCsv}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold cursor-pointer"
-            >
-              <Download size={14} />
-              <span>Download regional CSV</span>
-            </button>
-          </div>
-
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
-            <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Outlet MIS
-              </div>
-              <h4 className="text-[16px] font-black text-slate-900 mt-1">Outlet-level tracker</h4>
-              <p className="text-[12.5px] text-slate-500 mt-1">
-                Outlet names and onboarding status fields for {scopedOutlets.length} outlets in the
-                selected scope.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleExportOutletsCsv}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold cursor-pointer"
-            >
-              <Download size={14} />
-              <span>Download outlet CSV</span>
-            </button>
-          </div>
-
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
-            <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                Management Snapshot
-              </div>
-              <h4 className="text-[16px] font-black text-slate-900 mt-1">KPI summary</h4>
-              <p className="text-[12.5px] text-slate-500 mt-1">
-                Current filtered totals and overall completion percentage ({overallCompletion}%).
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleExportKpiCsv}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold cursor-pointer"
-            >
-              <Download size={14} />
-              <span>Download KPI CSV</span>
-            </button>
           </div>
         </div>
       )}

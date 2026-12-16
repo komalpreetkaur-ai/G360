@@ -95,6 +95,7 @@ export function AccountOnboardingTab(_props: {
   // Platform Tracking metric selector
   const [selectedActivityMetric, setSelectedActivityMetric] = useState<MetricKey>('details');
   const [selectedRegionCard, setSelectedRegionCard] = useState<string | null>(null);
+  const [hoveredMonthIdx, setHoveredMonthIdx] = useState<number | null>(null);
   const regionalTableRef = useRef<HTMLDivElement | null>(null);
 
   // Outlet Details filters
@@ -602,6 +603,325 @@ export function AccountOnboardingTab(_props: {
               </div>
             </div>
           </div>
+
+          {/* Monthly Onboarding Progress Graph */}
+          {(() => {
+            const months = [
+              'Jul 2026',
+              'Aug 2026',
+              'Sep 2026',
+              'Oct 2026',
+              'Nov 2026',
+              'Dec 2026',
+            ];
+            const monthlySeries = [
+              {
+                id: 'details',
+                label: 'Details Received',
+                color: '#3B82F6',
+                weights: [0.16, 0.34, 0.52, 0.71, 0.88, 1.0],
+                current: totalsByMetric.details,
+              },
+              {
+                id: 'ad',
+                label: 'Ad Account Created',
+                color: '#6366F1',
+                weights: [0.08, 0.21, 0.39, 0.58, 0.8, 1.0],
+                current: totalsByMetric.ad,
+              },
+              {
+                id: 'metaReceived',
+                label: 'Meta Access Received',
+                color: '#10B981',
+                weights: [0.06, 0.19, 0.36, 0.57, 0.81, 1.0],
+                current: totalsByMetric.metaReceived,
+              },
+              {
+                id: 'gmb',
+                label: 'GMB & Virtual No.',
+                color: '#F59E0B',
+                weights: [0.03, 0.12, 0.28, 0.49, 0.74, 1.0],
+                current: totalsByMetric.gmb,
+              },
+            ].map((s) => ({
+              ...s,
+              values: s.weights.map((w) => Math.round(s.current * w)),
+            }));
+
+            const rawMax = Math.max(totalOutlets, 10);
+            const exp = Math.pow(10, Math.floor(Math.log10(rawMax)));
+            const frac = rawMax / exp;
+            const yMax =
+              (frac <= 1.2
+                ? 1.2
+                : frac <= 1.5
+                ? 1.5
+                : frac <= 2
+                ? 2
+                : frac <= 3
+                ? 3
+                : frac <= 4
+                ? 4
+                : frac <= 5
+                ? 5
+                : frac <= 6
+                ? 6
+                : frac <= 8
+                ? 8
+                : 10) * exp;
+
+            const svgW = 920;
+            const svgH = 260;
+            const padLeft = 52;
+            const padRight = 890;
+            const plotTop = 18;
+            const plotBottom = 220;
+            const plotHeight = plotBottom - plotTop;
+            const startX = 88;
+            const endX = 860;
+            const rangeX = endX - startX;
+            const getX = (idx: number) =>
+              startX + (idx * rangeX) / Math.max(months.length - 1, 1);
+            const getY = (val: number) =>
+              plotBottom - Math.min(1, Math.max(0, val / yMax)) * plotHeight;
+
+            return (
+              <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                        Onboarding progress
+                      </h4>
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-extrabold">
+                        Monthly
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                      Cumulative monthly onboarding milestones across {totalOutlets.toLocaleString()}{' '}
+                      outlets
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-bold text-slate-600">
+                    {monthlySeries.map((s) => (
+                      <span key={s.id} className="inline-flex items-center gap-1.5">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: s.color }}
+                        />
+                        <span>{s.label}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div
+                  className="relative w-full"
+                  onMouseLeave={() => setHoveredMonthIdx(null)}
+                >
+                  <svg
+                    viewBox={`0 0 ${svgW} ${svgH}`}
+                    preserveAspectRatio="xMidYMid meet"
+                    className="w-full h-auto max-h-[270px]"
+                  >
+                    <defs>
+                      {monthlySeries.slice(0, 3).map((s) => (
+                        <linearGradient
+                          key={`ob-grad-${s.id}`}
+                          id={`ob-grad-${s.id}`}
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop offset="0%" stopColor={s.color} stopOpacity="0.12" />
+                          <stop offset="100%" stopColor={s.color} stopOpacity="0.0" />
+                        </linearGradient>
+                      ))}
+                    </defs>
+
+                    {[0, 1, 2, 3, 4].map((idx) => {
+                      const y = plotTop + (idx * plotHeight) / 4;
+                      const val = Math.round(yMax * (1 - idx / 4));
+                      return (
+                        <g key={idx}>
+                          <line
+                            x1={padLeft}
+                            x2={padRight}
+                            y1={y}
+                            y2={y}
+                            stroke={idx === 4 ? '#E2E8F0' : '#F1F5F9'}
+                            strokeWidth="1"
+                          />
+                          <text
+                            x={padLeft - 10}
+                            y={y + 4}
+                            textAnchor="end"
+                            className="text-[11px] font-extrabold fill-slate-400"
+                          >
+                            {val}
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    {hoveredMonthIdx !== null && (
+                      <line
+                        x1={getX(hoveredMonthIdx)}
+                        x2={getX(hoveredMonthIdx)}
+                        y1={plotTop}
+                        y2={plotBottom}
+                        stroke="#CBD5E1"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 4"
+                      />
+                    )}
+
+                    {/* Subtle area fills for Details & Meta Received */}
+                    {monthlySeries
+                      .filter((s) => s.id === 'details' || s.id === 'metaReceived')
+                      .map((s) => {
+                        const coords = s.values.map((v, i) => ({
+                          x: getX(i),
+                          y: getY(v),
+                        }));
+                        const path = [
+                          `M ${coords[0].x},${plotBottom}`,
+                          ...coords.map((c) => `L ${c.x},${c.y}`),
+                          `L ${coords[coords.length - 1].x},${plotBottom}`,
+                          'Z',
+                        ].join(' ');
+                        return (
+                          <path
+                            key={`ob-area-${s.id}`}
+                            d={path}
+                            fill={`url(#ob-grad-${s.id})`}
+                          />
+                        );
+                      })}
+
+                    {/* Series Lines & Nodes */}
+                    {monthlySeries.map((s) => {
+                      const points = s.values
+                        .map((v, i) => `${getX(i)},${getY(v)}`)
+                        .join(' ');
+                      return (
+                        <g key={s.id}>
+                          <polyline
+                            fill="none"
+                            stroke={s.color}
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            points={points}
+                          />
+                          {s.values.map((v, i) => {
+                            const active = hoveredMonthIdx === i;
+                            return (
+                              <circle
+                                key={i}
+                                cx={getX(i)}
+                                cy={getY(v)}
+                                r={active ? 5.5 : 4}
+                                fill={active ? s.color : '#FFFFFF'}
+                                stroke={s.color}
+                                strokeWidth="2.5"
+                              />
+                            );
+                          })}
+                        </g>
+                      );
+                    })}
+
+                    {months.map((m, idx) => (
+                      <text
+                        key={m}
+                        x={getX(idx)}
+                        y="244"
+                        textAnchor="middle"
+                        className={`text-[11px] font-extrabold ${
+                          hoveredMonthIdx === idx ? 'fill-slate-800' : 'fill-slate-400'
+                        }`}
+                      >
+                        {m}
+                      </text>
+                    ))}
+
+                    {months.map((m, idx) => {
+                      const step = rangeX / Math.max(months.length - 1, 1);
+                      return (
+                        <rect
+                          key={`ob-hit-${m}`}
+                          x={getX(idx) - step / 2}
+                          y={plotTop}
+                          width={step}
+                          height={plotHeight}
+                          fill="transparent"
+                          className="cursor-crosshair"
+                          onMouseEnter={() => setHoveredMonthIdx(idx)}
+                        />
+                      );
+                    })}
+                  </svg>
+
+                  {hoveredMonthIdx !== null && (
+                    <div
+                      className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-xl rounded-xl p-3 text-[11px] font-semibold pointer-events-none min-w-[195px]"
+                      style={{
+                        left: `${Math.min(
+                          82,
+                          Math.max(18, (getX(hoveredMonthIdx) / svgW) * 100)
+                        )}%`,
+                        top: '8px',
+                        transform: 'translateX(-50%)',
+                      }}
+                    >
+                      <div className="text-slate-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
+                        {months[hoveredMonthIdx]} (Monthly)
+                      </div>
+                      <div className="space-y-1">
+                        {monthlySeries.map((s) => {
+                          const val = s.values[hoveredMonthIdx] ?? 0;
+                          return (
+                            <div
+                              key={s.id}
+                              className="flex items-center justify-between gap-4"
+                            >
+                              <span className="inline-flex items-center gap-1.5 text-slate-200">
+                                <span
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: s.color }}
+                                />
+                                <span>{s.label}</span>
+                              </span>
+                              <span className="font-black text-white tabular-nums">
+                                {val} ({pct(val, totalOutlets)}%)
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px] font-medium text-slate-500">
+                  <span>Showing 6-month progression (Jul 2026 – Dec 2026)</span>
+                  <div className="flex flex-wrap items-center gap-4">
+                    {monthlySeries.map((s) => (
+                      <span key={s.id}>
+                        {s.label}:{' '}
+                        <strong className="text-slate-900 tabular-nums">
+                          {s.current} ({pct(s.current, totalOutlets)}%)
+                        </strong>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
 

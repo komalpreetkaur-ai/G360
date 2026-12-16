@@ -851,7 +851,7 @@ export function Sidebar({
           })
         ) : selectedWorkspace === 'Glocal Home' ? (
           [
-            { id: 'my-applications' as const, label: 'My Applications', icon: Home },
+            { id: 'my-applications' as const, label: 'Dashboard', icon: Home },
             { id: 'account' as const, label: 'Account', icon: Building2 },
             { id: 'agency-users' as const, label: 'Agency Users', icon: Users },
             { id: 'master' as const, label: 'Master', icon: FilePlus2, isExpandable: true },

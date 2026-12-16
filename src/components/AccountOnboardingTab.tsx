@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Calendar,
   CheckCircle2,
+  ChevronDown,
   Clock,
-  RotateCcw,
   Search,
 } from 'lucide-react';
 import {
@@ -92,10 +93,21 @@ export function AccountOnboardingTab({
   const { regions, outlets } = ONBOARDING_DEMO_DATA;
 
   const [subTab, setSubTab] = useState<OnboardingSubTab>('overview');
+
+  // Applied & staged filters matching Glocal filter bar
+  const [stagedVertical, setStagedVertical] = useState('');
+  const [stagedZone, setStagedZone] = useState('');
+  const [stagedRegion, setStagedRegion] = useState('');
+  const [stagedDealerGroup, setStagedDealerGroup] = useState('');
+  const [stagedDealer, setStagedDealer] = useState('');
+
+  const [appliedVertical, setAppliedVertical] = useState('');
   const [zoneFilter, setZoneFilter] = useState('');
   const [circleFilter, setCircleFilter] = useState('');
   const [regionFilter, setRegionFilter] = useState('');
-  const [globalSearch, setGlobalSearch] = useState('');
+  const [dealerFilter, setDealerFilter] = useState('');
+  const [dateRange, setDateRange] = useState('01-Dec-26 - 15-Dec-26');
+  const [isDateMenuOpen, setIsDateMenuOpen] = useState(false);
 
   // Platform Tracking metric selector
   const [selectedActivityMetric, setSelectedActivityMetric] = useState<MetricKey>('details');
@@ -106,51 +118,84 @@ export function AccountOnboardingTab({
     '' | 'pending' | 'complete' | 'metaPending' | 'gmbPending' | 'virtualPending'
   >('');
 
-  const availableCircles = useMemo(
-    () => [...new Set(regions.filter((r) => !zoneFilter || r.zone === zoneFilter).map((r) => r.circle))],
-    [regions, zoneFilter]
+  const verticalOptions = ['Motorcycles', 'Scooters', 'Electric Vehicles', 'Commercial'];
+
+  const stagedDealerGroupOptions = useMemo(
+    () => [...new Set(regions.filter((r) => !stagedZone || r.zone === stagedZone).map((r) => r.circle))],
+    [regions, stagedZone]
   );
 
-  const availableRegions = useMemo(
+  const stagedRegionOptions = useMemo(
     () =>
       [
         ...new Set(
           regions
             .filter(
               (r) =>
-                (!zoneFilter || r.zone === zoneFilter) &&
-                (!circleFilter || r.circle === circleFilter)
+                (!stagedZone || r.zone === stagedZone) &&
+                (!stagedDealerGroup || r.circle === stagedDealerGroup)
             )
             .map((r) => r.region)
         ),
       ],
-    [regions, zoneFilter, circleFilter]
+    [regions, stagedZone, stagedDealerGroup]
   );
 
-  const filteredRegions = useMemo(() => {
-    const q = globalSearch.trim().toLowerCase();
-    return regions.filter(
-      (r) =>
-        (!zoneFilter || r.zone === zoneFilter) &&
-        (!circleFilter || r.circle === circleFilter) &&
-        (!regionFilter || r.region === regionFilter) &&
-        (!q || r.region.toLowerCase().includes(q) || r.circle.toLowerCase().includes(q))
-    );
-  }, [regions, zoneFilter, circleFilter, regionFilter, globalSearch]);
+  const stagedDealerOptions = useMemo(
+    () =>
+      outlets
+        .filter(
+          (o) =>
+            (!stagedZone || o.zone === stagedZone) &&
+            (!stagedDealerGroup || o.circle === stagedDealerGroup) &&
+            (!stagedRegion || o.region === stagedRegion)
+        )
+        .map((o) => o.outlet),
+    [outlets, stagedZone, stagedDealerGroup, stagedRegion]
+  );
 
   const scopedOutlets = useMemo(() => {
-    const q = globalSearch.trim().toLowerCase();
     return outlets.filter(
       (o) =>
         (!zoneFilter || o.zone === zoneFilter) &&
         (!circleFilter || o.circle === circleFilter) &&
         (!regionFilter || o.region === regionFilter) &&
-        (!q ||
-          o.region.toLowerCase().includes(q) ||
-          o.outlet.toLowerCase().includes(q) ||
-          o.outletId.toLowerCase().includes(q))
+        (!dealerFilter || o.outlet === dealerFilter)
     );
-  }, [outlets, zoneFilter, circleFilter, regionFilter, globalSearch]);
+  }, [outlets, zoneFilter, circleFilter, regionFilter, dealerFilter]);
+
+  const filteredRegions = useMemo(() => {
+    return regions
+      .filter(
+        (r) =>
+          (!zoneFilter || r.zone === zoneFilter) &&
+          (!circleFilter || r.circle === circleFilter) &&
+          (!regionFilter || r.region === regionFilter) &&
+          (!dealerFilter || scopedOutlets.some((o) => o.region === r.region))
+      )
+      .map((r) => {
+        if (!dealerFilter) return r;
+        const matching = scopedOutlets.filter((o) => o.region === r.region);
+        const total = matching.length;
+        const details = matching.filter((o) => o.details).length;
+        const ad = matching.filter((o) => o.ad).length;
+        const metaSent = matching.filter((o) => o.metaSent).length;
+        const metaReceived = matching.filter((o) => o.metaReceived).length;
+        const gmb = matching.filter((o) => o.gmb).length;
+        const virtual = matching.filter((o) => o.virtual).length;
+        return {
+          ...r,
+          total,
+          details,
+          ad,
+          metaSent,
+          metaReceived,
+          completion: pct(metaReceived, total),
+          gmb,
+          virtual,
+        };
+      });
+  }, [regions, zoneFilter, circleFilter, regionFilter, dealerFilter, scopedOutlets, appliedVertical]);
 
   const filteredOutlets = useMemo(() => {
     const q = outletSearch.trim().toLowerCase();
@@ -205,23 +250,73 @@ export function AccountOnboardingTab({
     [filteredRegions]
   );
 
-  const handleResetFilters = () => {
+  const handleApplyFilters = () => {
+    setAppliedVertical(stagedVertical);
+    setZoneFilter(stagedZone);
+    setCircleFilter(stagedDealerGroup);
+    setRegionFilter(stagedRegion);
+    setDealerFilter(stagedDealer);
+  };
+
+  const handleClearFilters = () => {
+    setStagedVertical('');
+    setStagedZone('');
+    setStagedRegion('');
+    setStagedDealerGroup('');
+    setStagedDealer('');
+    setAppliedVertical('');
     setZoneFilter('');
     setCircleFilter('');
     setRegionFilter('');
-    setGlobalSearch('');
+    setDealerFilter('');
   };
 
   const handleSelectRegionRow = (region: string) => {
+    setStagedRegion(region);
     setRegionFilter(region);
     setSubTab('outlets');
   };
 
+  const renderSelectBox = (
+    label: string,
+    value: string,
+    options: string[],
+    onChange: (val: string) => void
+  ) => (
+    <div
+      className={`relative ${
+        label === 'Business Vertical'
+          ? 'flex-[1.35] min-w-[140px]'
+          : 'flex-1 min-w-[96px]'
+      }`}
+    >
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={label}
+        className={`w-full h-9 pl-3 pr-7 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium appearance-none outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 cursor-pointer transition-all ${
+          value ? 'text-slate-900' : 'text-slate-600'
+        }`}
+      >
+        <option value="">{label}</option>
+        {options.map((opt) => (
+          <option key={opt} value={opt} className="text-slate-800">
+            {opt}
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        size={13}
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
+      />
+    </div>
+  );
+
   return (
     <div className="space-y-4">
-      {/* Scope Header + Filters Toolbar */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Scope Header */}
+      <div className="bg-white border border-slate-200/85 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
               National Onboarding Dashboard
@@ -232,96 +327,89 @@ export function AccountOnboardingTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr_auto] gap-3 items-end">
-          <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-              Zone
-            </label>
-            <select
-              value={zoneFilter}
-              onChange={(e) => {
-                const nextZone = e.target.value;
-                setZoneFilter(nextZone);
-                setCircleFilter('');
-                setRegionFilter('');
-              }}
-              aria-label="Filter by Zone"
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 cursor-pointer"
-            >
-              <option value="">All India</option>
-              <option value="India 1">India 1</option>
-              <option value="India 2">India 2</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-              Circle
-            </label>
-            <select
-              value={circleFilter}
-              onChange={(e) => {
-                setCircleFilter(e.target.value);
-                setRegionFilter('');
-              }}
-              aria-label="Filter by Circle"
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 cursor-pointer"
-            >
-              <option value="">All Circles</option>
-              {availableCircles.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-              Region
-            </label>
-            <select
-              value={regionFilter}
-              onChange={(e) => setRegionFilter(e.target.value)}
-              aria-label="Filter by Region"
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 cursor-pointer"
-            >
-              <option value="">All Regions</option>
-              {availableRegions.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-              Quick Search
-            </label>
-            <div className="relative">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-              />
-              <input
-                type="text"
-                value={globalSearch}
-                onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Search region or outlet ID"
-                className="w-full h-10 pl-8 pr-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
-              />
-            </div>
-          </div>
+        {/* Filter Bar matching reference */}
+        <div className="flex flex-wrap items-center gap-2">
+          {renderSelectBox('Business Vertical', stagedVertical, verticalOptions, setStagedVertical)}
+          {renderSelectBox('Zones', stagedZone, ['India 1', 'India 2'], (val) => {
+            setStagedZone(val);
+            setStagedDealerGroup('');
+            setStagedRegion('');
+            setStagedDealer('');
+          })}
+          {renderSelectBox('Regions', stagedRegion, stagedRegionOptions, (val) => {
+            setStagedRegion(val);
+            setStagedDealer('');
+          })}
+          {renderSelectBox('Dealer Group', stagedDealerGroup, stagedDealerGroupOptions, (val) => {
+            setStagedDealerGroup(val);
+            setStagedRegion('');
+            setStagedDealer('');
+          })}
+          {renderSelectBox('Dealer', stagedDealer, stagedDealerOptions, setStagedDealer)}
 
           <button
             type="button"
-            onClick={handleResetFilters}
-            className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12.5px] font-bold transition-colors cursor-pointer"
+            onClick={handleApplyFilters}
+            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-[#1867FF] text-white text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
           >
-            <RotateCcw size={13} />
-            <span>Reset filters</span>
+            Apply
           </button>
+
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-[#1867FF] text-white text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
+          >
+            Clear
+          </button>
+
+          <span className="h-6 w-px bg-slate-200 hidden sm:inline-block shrink-0" />
+
+          {/* Date Range Picker Pill */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsDateMenuOpen((v) => !v)}
+              className="h-9 px-3.5 rounded-full border border-[#2D7FF9] bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+            >
+              <span>{dateRange}</span>
+              <Calendar size={14} className="text-slate-600" />
+            </button>
+
+            {isDateMenuOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-20"
+                  onClick={() => setIsDateMenuOpen(false)}
+                />
+                <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl p-1.5 z-30">
+                  {[
+                    '01-Dec-26 - 15-Dec-26',
+                    'Last 7 Days',
+                    'Last 30 Days',
+                    'This Month',
+                    'All Time',
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => {
+                        setDateRange(preset);
+                        setIsDateMenuOpen(false);
+                      }}
+                      className={`w-full px-3 py-2 rounded-xl text-left text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                        dateRange === preset
+                          ? 'bg-blue-50 text-[#1867FF]'
+                          : 'text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
 

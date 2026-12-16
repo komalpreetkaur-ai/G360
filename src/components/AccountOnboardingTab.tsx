@@ -94,6 +94,7 @@ export function AccountOnboardingTab(_props: {
 
   // Platform Tracking metric selector
   const [selectedActivityMetric, setSelectedActivityMetric] = useState<MetricKey>('details');
+  const [selectedRegionCard, setSelectedRegionCard] = useState<string | null>(null);
 
   // Outlet Details filters
   const [outletSearch, setOutletSearch] = useState('');
@@ -232,6 +233,7 @@ export function AccountOnboardingTab(_props: {
     setCircleFilter(stagedDealerGroup);
     setRegionFilter(stagedRegion);
     setDealerFilter(stagedDealer);
+    setSelectedRegionCard(null);
   };
 
   const handleClearFilters = () => {
@@ -245,6 +247,7 @@ export function AccountOnboardingTab(_props: {
     setCircleFilter('');
     setRegionFilter('');
     setDealerFilter('');
+    setSelectedRegionCard(null);
   };
 
   const handleSelectRegionRow = (region: string) => {
@@ -610,21 +613,33 @@ export function AccountOnboardingTab(_props: {
                   Activity completion by region
                 </h4>
                 <span className="text-[11.5px] font-medium text-slate-400">
-                  Compact regional breakdown · Click any region card to inspect outlets
+                  Compact regional breakdown · Click any region card to filter the table below
                 </span>
               </div>
-              <select
-                value={selectedActivityMetric}
-                onChange={(e) => setSelectedActivityMetric(e.target.value as MetricKey)}
-                aria-label="Select platform tracking metric"
-                className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
-              >
-                {ACTIVITY_FIELDS.map((f) => (
-                  <option key={f.key} value={f.key}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
+              <div className="flex items-center gap-2">
+                {selectedRegionCard && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRegionCard(null)}
+                    className="h-9 px-3 rounded-xl border border-[#1867FF]/30 bg-blue-50 text-[#1867FF] hover:bg-blue-100/70 text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Region: {selectedRegionCard}</span>
+                    <X size={13} />
+                  </button>
+                )}
+                <select
+                  value={selectedActivityMetric}
+                  onChange={(e) => setSelectedActivityMetric(e.target.value as MetricKey)}
+                  aria-label="Select platform tracking metric"
+                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
+                >
+                  {ACTIVITY_FIELDS.map((f) => (
+                    <option key={f.key} value={f.key}>
+                      {f.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             {filteredRegions.length === 0 ? (
@@ -640,6 +655,7 @@ export function AccountOnboardingTab(_props: {
                   .map((r) => {
                     const done = r[selectedActivityMetric];
                     const ratio = pct(done, r.total);
+                    const isSelected = selectedRegionCard === r.region;
                     const barColor =
                       ratio >= 80
                         ? 'bg-emerald-500'
@@ -660,8 +676,17 @@ export function AccountOnboardingTab(_props: {
                       <button
                         key={r.region}
                         type="button"
-                        onClick={() => handleSelectRegionRow(r.region)}
-                        className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:border-[#1867FF]/50 hover:bg-blue-50/30 transition-all text-left cursor-pointer"
+                        aria-pressed={isSelected}
+                        onClick={() =>
+                          setSelectedRegionCard((prev) =>
+                            prev === r.region ? null : r.region
+                          )
+                        }
+                        className={`p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
+                          isSelected
+                            ? 'border-[#1867FF] bg-blue-50/70 ring-2 ring-[#1867FF]/20 shadow-2xs'
+                            : 'border-slate-200/80 bg-slate-50/50 hover:border-[#1867FF]/50 hover:bg-blue-50/30'
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[12.5px] font-bold text-slate-800 truncate">
@@ -692,8 +717,20 @@ export function AccountOnboardingTab(_props: {
           </div>
 
           <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-              <h4 className="text-[14.5px] font-extrabold text-slate-900">Regional performance</h4>
+            <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <h4 className="text-[14.5px] font-extrabold text-slate-900">Regional performance</h4>
+                {selectedRegionCard && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRegionCard(null)}
+                    className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#1867FF]/25 text-[11.5px] font-bold text-[#1867FF] hover:bg-blue-100/70 inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>{selectedRegionCard}</span>
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
               <span className="text-[11.5px] font-medium text-slate-400">
                 Click any region row to drill down into outlet records
               </span>
@@ -716,7 +753,10 @@ export function AccountOnboardingTab(_props: {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredRegions.map((r) => (
+                  {(selectedRegionCard
+                    ? filteredRegions.filter((r) => r.region === selectedRegionCard)
+                    : filteredRegions
+                  ).map((r) => (
                     <tr
                       key={r.region}
                       onClick={() => handleSelectRegionRow(r.region)}

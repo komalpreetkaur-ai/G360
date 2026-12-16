@@ -12,7 +12,7 @@ import {
   type OnboardingRegionRecord,
 } from '../data/onboardingDemoData';
 
-type OnboardingSubTab = 'overview' | 'regional' | 'activity' | 'outlets' | 'reports';
+type OnboardingSubTab = 'overview' | 'regional' | 'outlets' | 'reports';
 
 type MetricKey = 'details' | 'ad' | 'metaSent' | 'metaReceived' | 'gmb' | 'virtual';
 
@@ -404,7 +404,6 @@ export function AccountOnboardingTab({
         {[
           { id: 'overview' as const, label: 'National Overview' },
           { id: 'regional' as const, label: 'Regional Performance' },
-          { id: 'activity' as const, label: 'Platform Tracking' },
           { id: 'outlets' as const, label: 'Outlet Details' },
           { id: 'reports' as const, label: 'Reports & Export' },
         ].map((t) => {
@@ -596,7 +595,96 @@ export function AccountOnboardingTab({
 
       {/* SUB-TAB 2: REGIONAL PERFORMANCE */}
       {subTab === 'regional' && (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          {/* Compact Activity Completion by Region Grid */}
+          <div className="bg-white border border-slate-200/85 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                  Activity completion by region
+                </h4>
+                <span className="text-[11.5px] font-medium text-slate-400">
+                  Compact regional breakdown · Click any region card to inspect outlets
+                </span>
+              </div>
+              <select
+                value={selectedActivityMetric}
+                onChange={(e) => setSelectedActivityMetric(e.target.value as MetricKey)}
+                aria-label="Select platform tracking metric"
+                className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
+              >
+                {ACTIVITY_FIELDS.map((f) => (
+                  <option key={f.key} value={f.key}>
+                    {f.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {filteredRegions.length === 0 ? (
+              <p className="text-[12.5px] text-slate-400 py-2">No regions in this selection.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+                {[...filteredRegions]
+                  .sort(
+                    (a, b) =>
+                      pct(b[selectedActivityMetric], b.total) -
+                      pct(a[selectedActivityMetric], a.total)
+                  )
+                  .map((r) => {
+                    const done = r[selectedActivityMetric];
+                    const ratio = pct(done, r.total);
+                    const barColor =
+                      ratio >= 80
+                        ? 'bg-emerald-500'
+                        : ratio >= 20
+                        ? 'bg-[#1867FF]'
+                        : ratio > 0
+                        ? 'bg-amber-500'
+                        : 'bg-slate-300';
+                    const badgeCls =
+                      ratio >= 80
+                        ? 'text-emerald-700 bg-emerald-50 border-emerald-200/80'
+                        : ratio >= 20
+                        ? 'text-[#1867FF] bg-blue-50 border-blue-200/80'
+                        : ratio > 0
+                        ? 'text-amber-700 bg-amber-50 border-amber-200/80'
+                        : 'text-slate-500 bg-slate-100 border-slate-200';
+                    return (
+                      <button
+                        key={r.region}
+                        type="button"
+                        onClick={() => handleSelectRegionRow(r.region)}
+                        className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:border-[#1867FF]/50 hover:bg-blue-50/30 transition-all text-left cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12.5px] font-bold text-slate-800 truncate">
+                            {r.region}
+                          </span>
+                          <span
+                            className={`px-1.5 py-0.5 rounded-md border text-[10.5px] font-extrabold tabular-nums shrink-0 ${badgeCls}`}
+                          >
+                            {ratio}%
+                          </span>
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <div className="flex-1 h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-300 ${barColor}`}
+                              style={{ width: `${ratio}%` }}
+                            />
+                          </div>
+                          <span className="text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">
+                            {done}/{r.total}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
+
           <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
               <h4 className="text-[14.5px] font-extrabold text-slate-900">Regional performance</h4>
@@ -653,54 +741,6 @@ export function AccountOnboardingTab({
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* SUB-TAB 3: PLATFORM TRACKING */}
-      {subTab === 'activity' && (
-        <div className="space-y-4">
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h4 className="text-[14.5px] font-extrabold text-slate-900">
-                Activity completion by region
-              </h4>
-              <select
-                value={selectedActivityMetric}
-                onChange={(e) => setSelectedActivityMetric(e.target.value as MetricKey)}
-                aria-label="Select platform tracking metric"
-                className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
-              >
-                {ACTIVITY_FIELDS.map((f) => (
-                  <option key={f.key} value={f.key}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="space-y-2.5">
-              {[...filteredRegions]
-                .sort(
-                  (a, b) =>
-                    pct(b[selectedActivityMetric], b.total) -
-                    pct(a[selectedActivityMetric], a.total)
-                )
-                .map((r) => (
-                  <ProgressRow
-                    key={r.region}
-                    label={r.region}
-                    count={r[selectedActivityMetric]}
-                    total={r.total}
-                    tone={
-                      selectedActivityMetric === 'metaReceived' ||
-                      selectedActivityMetric === 'gmb'
-                        ? 'green'
-                        : 'blue'
-                    }
-                  />
-                ))}
             </div>
           </div>
         </div>

@@ -429,6 +429,31 @@ export function AccountOnboardingTab({
       {/* SUB-TAB 1: NATIONAL OVERVIEW */}
       {subTab === 'overview' && (
         <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {ACTIVITY_FIELDS.map((f) => {
+              const count = totalsByMetric[f.key];
+              const ratio = pct(count, totalOutlets);
+              return (
+                <div
+                  key={f.key}
+                  className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs"
+                >
+                  <div className="text-[12px] font-bold text-slate-500">{f.label}</div>
+                  <div className="text-[26px] font-black text-slate-900 mt-1">{count}</div>
+                  <div className="text-[11.5px] font-medium text-slate-400">
+                    {ratio}% of {totalOutlets} outlets
+                  </div>
+                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                    <div
+                      className="h-full bg-emerald-500 rounded-full"
+                      style={{ width: `${ratio}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4">
             <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between gap-2">
@@ -636,31 +661,6 @@ export function AccountOnboardingTab({
       {/* SUB-TAB 3: PLATFORM TRACKING */}
       {subTab === 'activity' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {ACTIVITY_FIELDS.map((f) => {
-              const count = totalsByMetric[f.key];
-              const ratio = pct(count, totalOutlets);
-              return (
-                <div
-                  key={f.key}
-                  className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs"
-                >
-                  <div className="text-[12px] font-bold text-slate-500">{f.label}</div>
-                  <div className="text-[26px] font-black text-slate-900 mt-1">{count}</div>
-                  <div className="text-[11.5px] font-medium text-slate-400">
-                    {ratio}% of {totalOutlets} outlets
-                  </div>
-                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
-                    <div
-                      className="h-full bg-emerald-500 rounded-full"
-                      style={{ width: `${ratio}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
           <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h4 className="text-[14.5px] font-extrabold text-slate-900">

@@ -304,10 +304,6 @@ export function AccountOnboardingTab({
               {accountName} · India-wide outlet onboarding tracker
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[12px] font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            Showing {totalOutlets.toLocaleString()} outlets · {filteredRegions.length} regions
-          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr_auto] gap-3 items-end">
@@ -433,46 +429,6 @@ export function AccountOnboardingTab({
       {/* SUB-TAB 1: NATIONAL OVERVIEW */}
       {subTab === 'overview' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs">
-              <div className="text-[12px] font-bold text-slate-500">Total outlets</div>
-              <div className="text-[28px] font-black text-slate-900 tracking-tight mt-1">
-                {totalOutlets.toLocaleString()}
-              </div>
-              <div className="text-[11.5px] font-medium text-slate-400">Across selected scope</div>
-            </div>
-
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs">
-              <div className="text-[12px] font-bold text-slate-500">Overall completion</div>
-              <div className="text-[28px] font-black text-emerald-600 tracking-tight mt-1">
-                {overallCompletion}%
-              </div>
-              <div className="text-[11.5px] font-medium text-slate-400">
-                {totalsByMetric.metaReceived} Meta access received
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs">
-              <div className="text-[12px] font-bold text-slate-500">Details received</div>
-              <div className="text-[28px] font-black text-slate-900 tracking-tight mt-1">
-                {totalsByMetric.details}
-              </div>
-              <div className="text-[11.5px] font-medium text-slate-400">
-                {pct(totalsByMetric.details, totalOutlets)}% of total
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs">
-              <div className="text-[12px] font-bold text-slate-500">Ad accounts created</div>
-              <div className="text-[28px] font-black text-slate-900 tracking-tight mt-1">
-                {totalsByMetric.ad}
-              </div>
-              <div className="text-[11.5px] font-medium text-slate-400">
-                {pct(totalsByMetric.ad, totalOutlets)}% of total
-              </div>
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4">
             <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between gap-2">

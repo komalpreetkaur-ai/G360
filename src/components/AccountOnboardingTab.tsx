@@ -62,28 +62,6 @@ function StatusMark({ done }: { done: boolean }) {
   );
 }
 
-const ProgressRow: React.FC<{
-  label: string;
-  count: number;
-  total: number;
-  tone?: 'blue' | 'green' | 'amber';
-}> = ({ label, count, total, tone = 'blue' }) => {
-  const ratio = pct(count, total);
-  const fillCls =
-    tone === 'green' ? 'bg-emerald-500' : tone === 'amber' ? 'bg-amber-500' : 'bg-[#1867FF]';
-  return (
-    <div className="grid grid-cols-[198px_1fr_92px] items-center gap-3 text-[12.5px]">
-      <span className="font-medium text-slate-700 truncate">{label}</span>
-      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-        <div className={`h-full rounded-full transition-all duration-300 ${fillCls}`} style={{ width: `${ratio}%` }} />
-      </div>
-      <span className="text-right font-bold text-slate-800 tabular-nums">
-        {count} <span className="text-slate-400 font-semibold">({ratio}%)</span>
-      </span>
-    </div>
-  );
-};
-
 export function AccountOnboardingTab({
   accountName,
 }: {
@@ -233,13 +211,6 @@ export function AccountOnboardingTab({
     };
     return map;
   }, [filteredRegions]);
-
-  const overallCompletion = pct(totalsByMetric.metaReceived, totalOutlets);
-
-  const rankedRegions = useMemo(
-    () => [...filteredRegions].sort((a, b) => b.completion - a.completion).slice(0, 7),
-    [filteredRegions]
-  );
 
   const attentionRegions = useMemo(
     () =>
@@ -466,29 +437,7 @@ export function AccountOnboardingTab({
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4">
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">
-                  Platform-wise progress
-                </h4>
-                <span className="text-[11.5px] font-medium text-slate-400">
-                  Completed / total outlets
-                </span>
-              </div>
-              <div className="space-y-3">
-                {ACTIVITY_FIELDS.map((f) => (
-                  <ProgressRow
-                    key={f.key}
-                    label={f.label}
-                    count={totalsByMetric[f.key]}
-                    total={totalOutlets}
-                    tone={f.highlightGreen ? 'green' : 'blue'}
-                  />
-                ))}
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-3">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -522,52 +471,6 @@ export function AccountOnboardingTab({
               <p className="text-[11.5px] font-medium text-slate-400">
                 Completion = Meta Business Access Received ÷ Total Outlets.
               </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4">
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">
-                  Regional performance snapshot
-                </h4>
-                <button
-                  type="button"
-                  onClick={() => setSubTab('regional')}
-                  className="text-[12px] font-bold text-[#1867FF] hover:underline cursor-pointer"
-                >
-                  View all regions →
-                </button>
-              </div>
-              <div className="space-y-3">
-                {rankedRegions.length === 0 ? (
-                  <p className="text-[12.5px] text-slate-400">No regions in this selection.</p>
-                ) : (
-                  rankedRegions.map((r) => (
-                    <div
-                      key={r.region}
-                      className="grid grid-cols-[120px_1fr_48px] items-center gap-3 text-[12.5px]"
-                    >
-                      <span className="font-medium text-slate-700 truncate">{r.region}</span>
-                      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${
-                            r.completion >= 80
-                              ? 'bg-emerald-500'
-                              : r.completion < 20
-                              ? 'bg-amber-500'
-                              : 'bg-[#1867FF]'
-                          }`}
-                          style={{ width: `${r.completion}%` }}
-                        />
-                      </div>
-                      <span className="text-right font-bold text-slate-800 tabular-nums">
-                        {r.completion}%
-                      </span>
-                    </div>
-                  ))
-                )}
-              </div>
             </div>
 
             <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3">

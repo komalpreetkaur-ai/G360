@@ -416,7 +416,7 @@ export function AccountOnboardingTab({
       {/* Onboarding Sub-Tabs */}
       <div className="bg-white border border-slate-200/85 rounded-2xl px-5 flex items-center gap-5 overflow-x-auto shadow-2xs">
         {[
-          { id: 'overview' as const, label: 'National Overview' },
+          { id: 'overview' as const, label: 'Overview' },
           { id: 'regional' as const, label: 'Regional Performance' },
           { id: 'outlets' as const, label: 'Outlet Details' },
         ].map((t) => {

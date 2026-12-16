@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   Calendar,
   CheckCircle2,
@@ -95,6 +95,7 @@ export function AccountOnboardingTab(_props: {
   // Platform Tracking metric selector
   const [selectedActivityMetric, setSelectedActivityMetric] = useState<MetricKey>('details');
   const [selectedRegionCard, setSelectedRegionCard] = useState<string | null>(null);
+  const regionalTableRef = useRef<HTMLDivElement | null>(null);
 
   // Outlet Details filters
   const [outletSearch, setOutletSearch] = useState('');
@@ -184,6 +185,9 @@ export function AccountOnboardingTab(_props: {
   const filteredOutlets = useMemo(() => {
     const q = outletSearch.trim().toLowerCase();
     return scopedOutlets.filter((o: OnboardingOutletRecord) => {
+      if (selectedRegionCard && o.region !== selectedRegionCard) {
+        return false;
+      }
       if (
         q &&
         !o.outlet.toLowerCase().includes(q) &&
@@ -203,7 +207,7 @@ export function AccountOnboardingTab(_props: {
       if (outletStatus === 'virtualPending') return !o.virtual;
       return true;
     });
-  }, [scopedOutlets, outletSearch, outletStatus]);
+  }, [scopedOutlets, selectedRegionCard, outletSearch, outletStatus]);
 
   const totalOutlets = useMemo(() => sumField(filteredRegions, 'total'), [filteredRegions]);
   const totalsByMetric = useMemo(() => {
@@ -251,8 +255,7 @@ export function AccountOnboardingTab(_props: {
   };
 
   const handleSelectRegionRow = (region: string) => {
-    setStagedRegion(region);
-    setRegionFilter(region);
+    setSelectedRegionCard(region);
     setSubTab('outlets');
   };
 
@@ -677,11 +680,18 @@ export function AccountOnboardingTab(_props: {
                         key={r.region}
                         type="button"
                         aria-pressed={isSelected}
-                        onClick={() =>
-                          setSelectedRegionCard((prev) =>
-                            prev === r.region ? null : r.region
-                          )
-                        }
+                        onClick={() => {
+                          const next = isSelected ? null : r.region;
+                          setSelectedRegionCard(next);
+                          if (next) {
+                            requestAnimationFrame(() => {
+                              regionalTableRef.current?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'nearest',
+                              });
+                            });
+                          }
+                        }}
                         className={`p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
                           isSelected
                             ? 'border-[#1867FF] bg-blue-50/70 ring-2 ring-[#1867FF]/20 shadow-2xs'
@@ -716,7 +726,10 @@ export function AccountOnboardingTab(_props: {
             )}
           </div>
 
-          <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+          <div
+            ref={regionalTableRef}
+            className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden"
+          >
             <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <h4 className="text-[14.5px] font-extrabold text-slate-900">Regional performance</h4>
@@ -797,7 +810,19 @@ export function AccountOnboardingTab(_props: {
         <div className="space-y-3">
           <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-[14.5px] font-extrabold text-slate-900">Outlet-level details</h4>
+              <div className="flex items-center gap-2.5">
+                <h4 className="text-[14.5px] font-extrabold text-slate-900">Outlet-level details</h4>
+                {selectedRegionCard && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRegionCard(null)}
+                    className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#1867FF]/25 text-[11.5px] font-bold text-[#1867FF] hover:bg-blue-100/70 inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Region: {selectedRegionCard}</span>
+                    <X size={12} />
+                  </button>
+                )}
+              </div>
               <span className="text-[11.5px] font-medium text-slate-500">
                 {filteredOutlets.length} matching outlets · {scopedOutlets.length} in selected scope
                 {filteredOutlets.length > 250 ? ' · showing first 250; export includes all matches' : ''}
@@ -856,7 +881,10 @@ export function AccountOnboardingTab(_props: {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+          <div
+            ref={regionalTableRef}
+            className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden"
+          >
             <div className="overflow-x-auto max-h-[540px]">
               <table className="w-full text-left border-collapse text-[12.5px] whitespace-nowrap">
                 <thead className="sticky top-0 z-10">

@@ -1,8 +1,13 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { DayPicker, type DateRange } from 'react-day-picker';
+import { format } from 'date-fns';
 import {
   Calendar,
+  Check,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Search,
   X,
@@ -63,7 +68,9 @@ function StatusMark({ done }: { done: boolean }) {
   );
 }
 
-export function AccountOnboardingTab(_props: {
+export function AccountOnboardingTab({
+  onShowToast,
+}: {
   accountName: string;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
 }) {
@@ -91,6 +98,10 @@ export function AccountOnboardingTab(_props: {
   const [dealerFilter, setDealerFilter] = useState('');
   const [dateRange, setDateRange] = useState('01-Dec-26 - 15-Dec-26');
   const [isDateMenuOpen, setIsDateMenuOpen] = useState(false);
+  const [customRange, setCustomRange] = useState<DateRange | undefined>({
+    from: new Date(2026, 11, 1),
+    to: new Date(2026, 11, 15),
+  });
 
   // Platform Tracking metric selector
   const [selectedActivityMetric, setSelectedActivityMetric] = useState<MetricKey>('details');
@@ -253,6 +264,11 @@ export function AccountOnboardingTab(_props: {
     setRegionFilter('');
     setDealerFilter('');
     setSelectedRegionCard(null);
+    setDateRange('01-Dec-26 - 15-Dec-26');
+    setCustomRange({
+      from: new Date(2026, 11, 1),
+      to: new Date(2026, 11, 15),
+    });
   };
 
   const handleSelectRegionRow = (region: string) => {
@@ -349,43 +365,266 @@ export function AccountOnboardingTab(_props: {
           <div className="relative shrink-0">
             <button
               type="button"
+              aria-label="Onboarding date filter"
               onClick={() => setIsDateMenuOpen((v) => !v)}
-              className="h-9 px-3.5 rounded-full border border-[#2D7FF9] bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
+              className={`h-9 px-3.5 rounded-full border bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
+                isDateMenuOpen
+                  ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                  : 'border-[#2D7FF9]'
+              }`}
             >
               <span>{dateRange}</span>
-              <Calendar size={14} className="text-slate-600" />
+              <Calendar size={14} className={isDateMenuOpen ? 'text-[#1867FF]' : 'text-slate-600'} />
             </button>
 
             {isDateMenuOpen && (
               <>
                 <div
-                  className="fixed inset-0 z-20"
+                  className="fixed inset-0 z-40"
                   onClick={() => setIsDateMenuOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl p-1.5 z-30">
-                  {[
-                    '01-Dec-26 - 15-Dec-26',
-                    'Last 7 Days',
-                    'Last 30 Days',
-                    'This Month',
-                    'All Time',
-                  ].map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => {
-                        setDateRange(preset);
-                        setIsDateMenuOpen(false);
-                      }}
-                      className={`w-full px-3 py-2 rounded-xl text-left text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                        dateRange === preset
-                          ? 'bg-blue-50 text-[#1867FF]'
-                          : 'text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      {preset}
-                    </button>
-                  ))}
+                <div
+                  role="dialog"
+                  aria-label="Onboarding date range picker"
+                  className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[630px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
+                >
+                  {/* Left Side: PRESET PERIODS */}
+                  <div className="w-full md:w-[230px] bg-slate-50/70 py-4.5 px-3 flex flex-col shrink-0">
+                    <div className="px-3 pb-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      PRESET PERIODS
+                    </div>
+                    <div className="flex flex-col gap-1 w-full">
+                      {[
+                        '01-Dec-26 - 15-Dec-26',
+                        'Today',
+                        'Last 7 Days',
+                        'Last 30 Days',
+                        'Last 60 Days',
+                        'Last 90 Days',
+                        'Year to Date',
+                      ].map((preset) => {
+                        const isActive = dateRange === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => {
+                              setDateRange(preset);
+                              setIsDateMenuOpen(false);
+                              onShowToast?.(`Date range filtered for ${preset}`, 'info');
+                            }}
+                            className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl cursor-pointer text-[12px] whitespace-nowrap transition-all text-left focus:outline-none ${
+                              isActive
+                                ? 'bg-blue-50/90 text-[#1867FF] font-black border border-blue-100/80 shadow-2xs'
+                                : 'text-slate-700 hover:bg-slate-100/70 font-bold border border-transparent hover:text-slate-900'
+                            }`}
+                          >
+                            <span>{preset}</span>
+                            {isActive && (
+                              <Check className="w-4 h-4 text-[#1867FF] shrink-0" strokeWidth={2.5} />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Right Side: Custom Range Calendar */}
+                  <div
+                    className="p-5 flex flex-col bg-white flex-1 relative"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex flex-col mb-3">
+                      <h4 className="text-[15px] font-black text-slate-800 tracking-tight">
+                        Select custom range
+                      </h4>
+                      <p className="text-[12px] text-slate-400 font-medium mt-0.5">
+                        Pick custom start and end dates
+                      </p>
+                    </div>
+
+                    {/* Start Date & End Date Input Boxes */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="flex flex-col gap-1 flex-1 min-w-0">
+                        <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">
+                          START DATE
+                        </span>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
+                          <Calendar className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                          <span className="truncate">
+                            {customRange?.from ? format(customRange.from, 'yyyy-MM-dd') : 'Select'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <span className="text-slate-300 self-end mb-2.5 font-light text-[13px] px-1">
+                        →
+                      </span>
+
+                      <div className="flex flex-col gap-1 flex-1 min-w-0">
+                        <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">
+                          END DATE
+                        </span>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
+                          <Calendar className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                          <span className="truncate">
+                            {customRange?.to ? format(customRange.to, 'yyyy-MM-dd') : 'Select'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-slate-100 my-1" />
+
+                    <div className="onboarding-calendar-wrapper relative pt-1">
+                      <style>{`
+                        .onboarding-calendar-wrapper .rdp-root {
+                          margin: 0;
+                          font-family: inherit;
+                          --rdp-accent-color: #1867FF;
+                          --rdp-accent-background-color: #eff6ff;
+                        }
+                        .onboarding-calendar-wrapper .rdp-months {
+                          display: flex;
+                          flex-direction: column;
+                          gap: 8px;
+                        }
+                        .onboarding-calendar-wrapper .rdp-month_caption {
+                          font-size: 14.5px;
+                          font-weight: 800;
+                          color: #1e293b;
+                          text-align: left;
+                          margin-left: 6px;
+                          margin-bottom: 6px;
+                          text-transform: capitalize;
+                        }
+                        .onboarding-calendar-wrapper .rdp-weekday {
+                          font-size: 11px;
+                          font-weight: 800;
+                          color: #94a3b8;
+                          width: 40px;
+                          height: 32px;
+                          text-align: center;
+                        }
+                        .onboarding-calendar-wrapper .rdp-day {
+                          width: 40px;
+                          height: 36px;
+                          padding: 0;
+                        }
+                        .onboarding-calendar-wrapper .rdp-day_button {
+                          font-size: 12.5px;
+                          font-weight: 700;
+                          color: #334155;
+                          width: 36px;
+                          height: 34px;
+                          margin: 0 auto;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          background: transparent;
+                          border: none;
+                          cursor: pointer;
+                          border-radius: 10px;
+                          transition: all 120ms ease;
+                        }
+                        .onboarding-calendar-wrapper .rdp-selected:not(.rdp-range_middle) .rdp-day_button,
+                        .onboarding-calendar-wrapper .rdp-range_start .rdp-day_button,
+                        .onboarding-calendar-wrapper .rdp-range_end .rdp-day_button {
+                          background-color: #1867FF !important;
+                          color: #ffffff !important;
+                          font-weight: 800 !important;
+                          border-radius: 10px !important;
+                        }
+                        .onboarding-calendar-wrapper .rdp-range_middle .rdp-day_button {
+                          background-color: #eff6ff !important;
+                          color: #1867FF !important;
+                          border-radius: 8px !important;
+                          font-weight: 700 !important;
+                        }
+                        .onboarding-calendar-wrapper .rdp-selected {
+                          background-color: transparent !important;
+                        }
+                        .onboarding-calendar-wrapper .rdp-day_button:hover:not(.rdp-range_start):not(.rdp-range_end) {
+                          background-color: #f1f5f9;
+                          color: #0f172a;
+                        }
+                        .onboarding-calendar-wrapper .rdp-root .rdp-nav {
+                          position: absolute;
+                          right: 6px;
+                          top: 4px;
+                          display: flex;
+                          gap: 4px;
+                          z-index: 20;
+                        }
+                        .onboarding-calendar-wrapper .rdp-button_next,
+                        .onboarding-calendar-wrapper .rdp-button_previous {
+                          position: static !important;
+                          width: 28px !important;
+                          height: 28px !important;
+                          display: flex !important;
+                          align-items: center !important;
+                          justify-content: center !important;
+                          background: #ffffff !important;
+                          border: 1px solid #e2e8f0 !important;
+                          border-radius: 8px !important;
+                          color: #475569 !important;
+                          cursor: pointer !important;
+                        }
+                        .onboarding-calendar-wrapper .rdp-button_next:hover,
+                        .onboarding-calendar-wrapper .rdp-button_previous:hover {
+                          background: #f8fafc !important;
+                          color: #0f172a !important;
+                        }
+                      `}</style>
+                      <DayPicker
+                        mode="range"
+                        selected={customRange}
+                        onSelect={setCustomRange}
+                        defaultMonth={customRange?.from || new Date(2026, 11, 1)}
+                        numberOfMonths={1}
+                        pagedNavigation
+                        components={{
+                          Chevron: (props) => {
+                            const Icon =
+                              props.orientation === 'left'
+                                ? ChevronLeft
+                                : props.orientation === 'right'
+                                ? ChevronRight
+                                : ChevronDown;
+                            return <Icon size={15} className={props.className} />;
+                          },
+                        }}
+                      />
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => setIsDateMenuOpen(false)}
+                        className="px-4 py-2 rounded-xl text-[12.5px] font-extrabold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!customRange?.from || !customRange?.to}
+                        onClick={() => {
+                          if (!customRange?.from || !customRange?.to) return;
+                          const label = `${format(customRange.from, 'dd-MMM-yy')} - ${format(
+                            customRange.to,
+                            'dd-MMM-yy'
+                          )}`;
+                          setDateRange(label);
+                          setIsDateMenuOpen(false);
+                          onShowToast?.(`Date range filtered for ${label}`, 'info');
+                        }}
+                        className="bg-[#1867FF] hover:bg-[#0E57E8] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white px-5 py-2 rounded-2xl text-[12.5px] font-black shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+                      >
+                        Apply Range
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </>
             )}

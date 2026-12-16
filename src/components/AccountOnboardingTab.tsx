@@ -432,72 +432,156 @@ export function AccountOnboardingTab(_props: {
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-3">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <h4 className="text-[14.5px] font-extrabold text-slate-900">Zone comparison</h4>
-                  <span className="text-[11.5px] font-medium text-slate-400">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            {/* Left Card: Zone comparison */}
+            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                      Zone comparison
+                    </h4>
+                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                      Meta Business Access Received ÷ Total Outlets
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-extrabold shrink-0">
                     Meta access received
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+
+                <div className="space-y-3">
                   {['India 1', 'India 2'].map((z) => {
                     const rows = filteredRegions.filter((r) => r.zone === z);
                     const zoneTotal = sumField(rows, 'total');
                     const zoneMeta = sumField(rows, 'metaReceived');
+                    const zoneDetails = sumField(rows, 'details');
+                    const zoneAd = sumField(rows, 'ad');
+                    const zoneGmb = sumField(rows, 'gmb');
+                    const ratio = pct(zoneMeta, zoneTotal);
+                    const barColor =
+                      ratio >= 50
+                        ? 'bg-emerald-500'
+                        : ratio >= 20
+                        ? 'bg-[#1867FF]'
+                        : 'bg-amber-500';
                     return (
                       <div
                         key={z}
-                        className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50"
+                        className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"
                       >
-                        <div className="text-[13px] font-bold text-slate-800">{z}</div>
-                        <div className="text-[26px] font-black text-slate-900 my-1">
-                          {pct(zoneMeta, zoneTotal)}%
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[13.5px] font-extrabold text-slate-900">{z}</span>
+                            <span className="text-[11px] font-bold text-slate-400">
+                              · {rows.length} {rows.length === 1 ? 'region' : 'regions'}
+                            </span>
+                          </div>
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-[11.5px] font-bold text-slate-500 tabular-nums">
+                              {zoneMeta} / {zoneTotal}
+                            </span>
+                            <span className="text-[20px] font-black text-slate-900 tracking-tight leading-none">
+                              {ratio}%
+                            </span>
+                          </div>
                         </div>
-                        <div className="text-[11.5px] font-medium text-slate-500">
-                          {zoneMeta} / {zoneTotal} Meta access received
+
+                        <div className="h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-300 ${barColor}`}
+                            style={{ width: `${ratio}%` }}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                          <span>Details: {pct(zoneDetails, zoneTotal)}%</span>
+                          <span>Ad Accounts: {pct(zoneAd, zoneTotal)}%</span>
+                          <span>GMB: {pct(zoneGmb, zoneTotal)}%</span>
                         </div>
                       </div>
                     );
                   })}
                 </div>
               </div>
-              <p className="text-[11.5px] font-medium text-slate-400">
-                Completion = Meta Business Access Received ÷ Total Outlets.
-              </p>
-            </div>
 
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">
-                  Attention required
-                </h4>
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-extrabold">
-                  Needs follow-up
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px] font-medium text-slate-400">
+                <span>Completion = Meta Business Access Received ÷ Total Outlets</span>
+                <span className="font-bold text-slate-600 tabular-nums">
+                  {totalOutlets.toLocaleString()} outlets
                 </span>
               </div>
-              <div className="divide-y divide-slate-100">
+            </div>
+
+            {/* Right Card: Attention required */}
+            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                      Attention required
+                    </h4>
+                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                      Regions below 20% Meta access · Click to inspect
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-extrabold shrink-0">
+                    Needs follow-up
+                  </span>
+                </div>
+
                 {attentionRegions.length === 0 ? (
-                  <p className="text-[12.5px] font-bold text-emerald-700 py-2">
-                    No low-completion regions in this selection.
-                  </p>
+                  <div className="p-6 rounded-xl border border-emerald-200/70 bg-emerald-50/50 text-center">
+                    <p className="text-[13px] font-bold text-emerald-700">
+                      No low-completion regions in this selection.
+                    </p>
+                  </div>
                 ) : (
-                  attentionRegions.map((r) => (
-                    <div
-                      key={r.region}
-                      className="py-2.5 flex items-center justify-between gap-3"
-                    >
-                      <div>
-                        <div className="text-[13px] font-bold text-slate-900">{r.region}</div>
-                        <div className="text-[11.5px] font-medium text-slate-500">
-                          {r.total - r.metaReceived} outlets awaiting Meta access
-                        </div>
-                      </div>
-                      <CompletionPill value={r.completion} />
-                    </div>
-                  ))
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {attentionRegions.map((r) => {
+                      const awaiting = r.total - r.metaReceived;
+                      const barCls =
+                        r.completion === 0 ? 'bg-red-400' : 'bg-amber-500';
+                      return (
+                        <button
+                          key={r.region}
+                          type="button"
+                          onClick={() => handleSelectRegionRow(r.region)}
+                          className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:border-[#1867FF]/45 hover:bg-blue-50/30 transition-all text-left cursor-pointer flex flex-col justify-between gap-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[13px] font-bold text-slate-900 truncate">
+                              {r.region}
+                            </span>
+                            <CompletionPill value={r.completion} />
+                          </div>
+                          <div>
+                            <div className="text-[11.5px] font-medium text-slate-500">
+                              {awaiting} awaiting Meta access
+                            </div>
+                            <div className="h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-1.5">
+                              <div
+                                className={`h-full rounded-full ${barCls}`}
+                                style={{ width: `${Math.max(r.completion, 3)}%` }}
+                              />
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px] font-medium text-slate-400">
+                <span>Sorted by highest pending outlets</span>
+                <button
+                  type="button"
+                  onClick={() => setSubTab('regional')}
+                  className="font-bold text-[#1867FF] hover:underline cursor-pointer"
+                >
+                  View all regions →
+                </button>
               </div>
             </div>
           </div>

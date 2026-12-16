@@ -1546,8 +1546,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     showToast(`Downloaded Audit Scores table for ${tableAuditStores.length} outlets (CSV)`);
   };
 
-  // Hover state for line chart tooltip
+  // Hover state for line chart tooltip & granularity menu
   const [hoveredChartIdx, setHoveredChartIdx] = useState<number | null>(null);
+  const [isGranularityMenuOpen, setIsGranularityMenuOpen] = useState(false);
 
   // Toast / Report notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -5065,26 +5066,74 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        <select
-                          aria-label="Chart granularity"
-                          value={chartGranularity}
-                          onChange={(e) => {
-                            setChartGranularity(
-                              e.target.value as 'Daily' | 'Weekly' | 'Monthly'
-                            );
-                            setHoveredChartIdx(null);
-                          }}
-                          className="h-[34px] px-3 rounded-xl border border-border-default bg-slate-50 text-[12px] font-extrabold text-text-secondary outline-none cursor-pointer hover:border-slate-300 focus:border-primary"
-                        >
-                          <option value="Daily">Daily</option>
-                          <option value="Weekly">Weekly</option>
-                          <option value="Monthly">Monthly</option>
-                        </select>
+                        <div className="relative">
+                          {isGranularityMenuOpen && (
+                            <div
+                              className="fixed inset-0 z-30"
+                              onClick={() => setIsGranularityMenuOpen(false)}
+                            />
+                          )}
+                          <button
+                            type="button"
+                            aria-label="Chart granularity"
+                            aria-haspopup="listbox"
+                            aria-expanded={isGranularityMenuOpen}
+                            onClick={() => setIsGranularityMenuOpen((prev) => !prev)}
+                            className={`relative z-40 h-[34px] px-3 rounded-xl border text-[12px] font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+                              isGranularityMenuOpen
+                                ? 'bg-white border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                                : 'bg-slate-50/90 border-border-default text-slate-700 hover:bg-white hover:border-slate-300'
+                            }`}
+                          >
+                            <span>{chartGranularity}</span>
+                            <ChevronDown
+                              size={13}
+                              className={`transition-transform duration-150 ${
+                                isGranularityMenuOpen
+                                  ? 'rotate-180 text-[#1867FF]'
+                                  : 'text-slate-500'
+                              }`}
+                            />
+                          </button>
+
+                          {isGranularityMenuOpen && (
+                            <div
+                              role="listbox"
+                              aria-label="Granularity options"
+                              className="absolute right-0 top-full mt-1.5 w-32 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1 z-40"
+                            >
+                              {(['Daily', 'Weekly', 'Monthly'] as const).map((g) => {
+                                const isActive = chartGranularity === g;
+                                return (
+                                  <button
+                                    key={g}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={isActive}
+                                    onClick={() => {
+                                      setChartGranularity(g);
+                                      setHoveredChartIdx(null);
+                                      setIsGranularityMenuOpen(false);
+                                    }}
+                                    className={`w-full px-3 py-1.5 text-left text-[12px] flex items-center justify-between transition-colors cursor-pointer ${
+                                      isActive
+                                        ? 'bg-blue-50 text-[#1867FF] font-bold'
+                                        : 'text-slate-700 font-medium hover:bg-slate-50'
+                                    }`}
+                                  >
+                                    <span>{g}</span>
+                                    {isActive && <Check size={12} className="text-[#1867FF]" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
 
                         <button
                           type="button"
                           onClick={handleExportChartCsv}
-                          className="w-8.5 h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                          className="w-[34px] h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer"
                           title="Download Data"
                         >
                           <Download size={14} />

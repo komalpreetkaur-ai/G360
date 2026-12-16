@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
+  AlertTriangle,
   Check,
   ChevronDown,
   ChevronUp,
@@ -116,6 +117,7 @@ export function AccountDetailView({
   );
   const [editingDateService, setEditingDateService] = useState<string | null>(null);
   const [tempDateVal, setTempDateVal] = useState('');
+  const [cancelConfirmService, setCancelConfirmService] = useState<string | null>(null);
 
   // Users tab state
   const accountUsers: AccountDetailUser[] = account.accountUsers || [];
@@ -545,7 +547,7 @@ export function AccountDetailView({
                           <td className="px-6 py-3.5 text-right pr-8">
                             <button
                               type="button"
-                              onClick={() => handleCancelSubscription(svc.name)}
+                              onClick={() => setCancelConfirmService(svc.name)}
                               className="text-[12.5px] font-bold text-rose-500 hover:text-rose-700 hover:underline cursor-pointer"
                             >
                               Cancel Subscription
@@ -940,6 +942,55 @@ export function AccountDetailView({
           onClose={() => setShowBulkUploadModal(false)}
           onShowToast={onShowToast}
         />
+      )}
+
+      {/* Cancel Subscription Confirmation Popup */}
+      {cancelConfirmService && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm cancel subscription"
+        >
+          <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            onClick={() => setCancelConfirmService(null)}
+          />
+          <div className="relative bg-white rounded-[20px] shadow-2xl max-w-md w-full overflow-hidden border border-slate-200/90 p-6 flex flex-col items-center text-center">
+            <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-500 mb-4">
+              <AlertTriangle className="w-6 h-6" />
+            </div>
+
+            <h3 className="text-[17px] font-black text-slate-900 tracking-tight mb-2">
+              Cancel {cancelConfirmService} Subscription?
+            </h3>
+            <p className="text-[13px] font-medium text-slate-500 mb-6 leading-relaxed">
+              Are you sure you want to cancel{' '}
+              <span className="font-bold text-slate-800">{cancelConfirmService}</span>{' '}
+              for <span className="font-bold text-slate-800">{account.name}</span>? Users under this account will lose access to this service.
+            </p>
+
+            <div className="flex w-full gap-3">
+              <button
+                type="button"
+                onClick={() => setCancelConfirmService(null)}
+                className="flex-1 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+              >
+                Keep Subscription
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleCancelSubscription(cancelConfirmService);
+                  setCancelConfirmService(null);
+                }}
+                className="flex-1 h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[12.5px] font-extrabold transition-colors shadow-sm cursor-pointer"
+              >
+                Yes, Cancel
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -1167,8 +1167,8 @@ export function Sidebar({
           </div>
         )}
       </div>
-      {/* 3. Account & Platform Switcher Footer (inside platform workspaces) */}
-      {selectedWorkspace !== 'Glocal Home' && (
+      {/* 3. Account & Profile Switcher Footer (Socionix only) */}
+      {selectedWorkspace.toLowerCase() === 'socionix' && (
         <div className="mt-auto flex flex-col gap-2 px-3 pt-3 overflow-visible relative" ref={profileMenuRef}>
           <div className="h-[1px] bg-bg-surface-secondary mx-2 my-1" />
 

@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Clock,
   Search,
+  X,
 } from 'lucide-react';
 import {
   ONBOARDING_DEMO_DATA,
@@ -69,6 +70,12 @@ export function AccountOnboardingTab(_props: {
   const { regions, outlets } = ONBOARDING_DEMO_DATA;
 
   const [subTab, setSubTab] = useState<OnboardingSubTab>('overview');
+  const [attentionDrawerRegion, setAttentionDrawerRegion] =
+    useState<OnboardingRegionRecord | null>(null);
+  const [drawerFilter, setDrawerFilter] = useState<
+    'awaiting' | 'all' | 'completed'
+  >('awaiting');
+  const [drawerSearch, setDrawerSearch] = useState('');
 
   // Applied & staged filters matching Glocal filter bar
   const [stagedVertical, setStagedVertical] = useState('');
@@ -546,7 +553,11 @@ export function AccountOnboardingTab(_props: {
                         <button
                           key={r.region}
                           type="button"
-                          onClick={() => handleSelectRegionRow(r.region)}
+                          onClick={() => {
+                            setAttentionDrawerRegion(r);
+                            setDrawerFilter('awaiting');
+                            setDrawerSearch('');
+                          }}
                           className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:border-[#1867FF]/45 hover:bg-blue-50/30 transition-all text-left cursor-pointer flex flex-col justify-between gap-2"
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -857,6 +868,265 @@ export function AccountOnboardingTab(_props: {
           </div>
         </div>
       )}
+
+      {/* Attention Required Region Shutter Drawer */}
+      {attentionDrawerRegion &&
+        (() => {
+          const regionOutlets = scopedOutlets.filter(
+            (o) => o.region === attentionDrawerRegion.region
+          );
+          const awaitingCount = regionOutlets.filter(
+            (o) => !o.metaReceived
+          ).length;
+          const completedCount = regionOutlets.filter(
+            (o) => o.metaReceived
+          ).length;
+          const q = drawerSearch.trim().toLowerCase();
+          const displayedOutlets = regionOutlets.filter((o) => {
+            if (drawerFilter === 'awaiting' && o.metaReceived) return false;
+            if (drawerFilter === 'completed' && !o.metaReceived) return false;
+            if (
+              q &&
+              !o.outlet.toLowerCase().includes(q) &&
+              !o.outletId.toLowerCase().includes(q)
+            ) {
+              return false;
+            }
+            return true;
+          });
+
+          return (
+            <div
+              className="fixed inset-0 z-50 overflow-hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${attentionDrawerRegion.region} outlets drawer`}
+            >
+              <div
+                className="fixed inset-0 bg-slate-900/30 backdrop-blur-xs transition-opacity"
+                onClick={() => setAttentionDrawerRegion(null)}
+              />
+              <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+                <div className="w-screen max-w-[880px] bg-white shadow-2xl border-l border-slate-200/85 flex flex-col h-full">
+                  {/* Drawer Header */}
+                  <div className="px-6 py-4 border-b border-slate-200/80 flex items-start justify-between gap-4 bg-white">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h3 className="text-[17px] font-black text-slate-900 tracking-tight truncate">
+                          {attentionDrawerRegion.region}
+                        </h3>
+                        <CompletionPill
+                          value={attentionDrawerRegion.completion}
+                        />
+                      </div>
+                      <p className="text-[12.5px] font-medium text-slate-500 mt-0.5">
+                        {attentionDrawerRegion.zone} ·{' '}
+                        {attentionDrawerRegion.circle} Circle ·{' '}
+                        {attentionDrawerRegion.total -
+                          attentionDrawerRegion.metaReceived}{' '}
+                        awaiting Meta access
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setAttentionDrawerRegion(null)}
+                      aria-label="Close drawer"
+                      className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+
+                  {/* Region KPI Strip */}
+                  <div className="px-6 py-3.5 bg-slate-50/70 border-b border-slate-200/75 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-semibold text-slate-500">
+                        Total Outlets
+                      </div>
+                      <div className="text-[16px] font-black text-slate-900 tabular-nums mt-0.5">
+                        {attentionDrawerRegion.total}
+                      </div>
+                    </div>
+                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-semibold text-slate-500">
+                        Meta Received
+                      </div>
+                      <div className="text-[16px] font-black text-emerald-600 tabular-nums mt-0.5">
+                        {attentionDrawerRegion.metaReceived}
+                      </div>
+                    </div>
+                    <div className="bg-white border border-amber-200/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-semibold text-amber-700">
+                        Awaiting Meta
+                      </div>
+                      <div className="text-[16px] font-black text-amber-700 tabular-nums mt-0.5">
+                        {attentionDrawerRegion.total -
+                          attentionDrawerRegion.metaReceived}
+                      </div>
+                    </div>
+                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-semibold text-slate-500">
+                        Details Received
+                      </div>
+                      <div className="text-[16px] font-black text-[#1867FF] tabular-nums mt-0.5">
+                        {attentionDrawerRegion.details}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Filter Tabs + Search */}
+                  <div className="px-6 py-3 border-b border-slate-200/75 flex flex-wrap items-center justify-between gap-2.5 bg-white">
+                    <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200/70">
+                      {(
+                        [
+                          {
+                            id: 'awaiting',
+                            label: `Awaiting Meta (${awaitingCount})`,
+                          },
+                          {
+                            id: 'all',
+                            label: `All (${regionOutlets.length})`,
+                          },
+                          {
+                            id: 'completed',
+                            label: `Completed (${completedCount})`,
+                          },
+                        ] as const
+                      ).map((tab) => {
+                        const active = drawerFilter === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setDrawerFilter(tab.id)}
+                            className={`px-2.5 py-1 rounded-md text-[12px] font-bold transition-all cursor-pointer ${
+                              active
+                                ? 'bg-white text-[#1867FF] shadow-2xs'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="relative flex-1 min-w-[180px] max-w-[260px]">
+                      <Search
+                        size={14}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                      />
+                      <input
+                        type="text"
+                        value={drawerSearch}
+                        onChange={(e) => setDrawerSearch(e.target.value)}
+                        placeholder="Search outlet name or ID..."
+                        className="w-full h-8.5 pl-8 pr-3 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12.5px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Outlet List Table */}
+                  <div className="flex-1 overflow-y-auto overflow-x-auto">
+                    {displayedOutlets.length === 0 ? (
+                      <div className="p-10 text-center text-[13px] font-medium text-slate-500">
+                        No outlets match the selected filter in{' '}
+                        {attentionDrawerRegion.region}.
+                      </div>
+                    ) : (
+                      <table className="w-full text-left border-collapse text-[12px] whitespace-nowrap">
+                        <thead className="sticky top-0 z-10">
+                          <tr className="bg-slate-50 border-b border-slate-200/80 font-bold text-slate-700">
+                            <th className="py-2.5 px-3">Outlet ID</th>
+                            <th className="py-2.5 px-3">Outlet name</th>
+                            <th className="py-2.5 px-2 text-center">Details</th>
+                            <th className="py-2.5 px-2 text-center">
+                              Ad account
+                            </th>
+                            <th className="py-2.5 px-2 text-center">
+                              Meta sent
+                            </th>
+                            <th className="py-2.5 px-2 text-center">
+                              Meta received
+                            </th>
+                            <th className="py-2.5 px-2 text-center">GMB</th>
+                            <th className="py-2.5 px-2.5 text-center">
+                              Virtual no.
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {displayedOutlets.map((o) => (
+                            <tr
+                              key={`${o.region}-${o.outletId}`}
+                              className="hover:bg-slate-50/80"
+                            >
+                              <td className="py-2.5 px-3 font-semibold text-[#1867FF]">
+                                {o.outletId}
+                              </td>
+                              <td className="py-2.5 px-3 font-bold text-slate-800 max-w-[200px] truncate">
+                                {o.outlet}
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <StatusMark done={o.details} />
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <StatusMark done={o.ad} />
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <StatusMark done={o.metaSent} />
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <StatusMark done={o.metaReceived} />
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <StatusMark done={o.gmb} />
+                              </td>
+                              <td className="py-2.5 px-2.5 text-center">
+                                <StatusMark done={o.virtual} />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+
+                  {/* Drawer Footer */}
+                  <div className="px-6 py-3.5 border-t border-slate-200/80 bg-slate-50/80 flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-medium text-slate-500">
+                      Showing{' '}
+                      <strong className="text-slate-800">
+                        {displayedOutlets.length}
+                      </strong>{' '}
+                      of {regionOutlets.length} outlets
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAttentionDrawerRegion(null)}
+                        className="h-9 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] font-bold transition-colors cursor-pointer"
+                      >
+                        Close
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const regionName = attentionDrawerRegion.region;
+                          setAttentionDrawerRegion(null);
+                          handleSelectRegionRow(regionName);
+                        }}
+                        className="h-9 px-4 rounded-xl bg-[#1867FF] hover:bg-[#1559dc] text-white text-[12.5px] font-bold transition-colors cursor-pointer"
+                      >
+                        Open in Outlet Details →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
     </div>
   );
 }

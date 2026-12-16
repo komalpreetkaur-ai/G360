@@ -1535,6 +1535,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // Hover state for line chart tooltip
   const [hoveredChartIdx, setHoveredChartIdx] = useState<number | null>(null);
+  const [chartScaleMode, setChartScaleMode] = useState<'auto' | 'normalized' | 'raw'>('auto');
 
   // Toast / Report notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -4892,10 +4893,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   };
                 });
 
-                const rawMax = Math.max(
-                  ...transformedMetrics.flatMap((m) => m.series),
-                  1
+                const maxPerMetric = transformedMetrics.map((m) =>
+                  Math.max(...m.series, 0)
                 );
+                const rawMax = Math.max(...maxPerMetric, 1);
+                const positiveMinMax = Math.min(
+                  ...maxPerMetric.filter((v) => v > 0),
+                  rawMax
+                );
+                const hasDisparateScales =
+                  transformedMetrics.length > 1 &&
+                  rawMax / Math.max(positiveMinMax, 1) > 4;
+                const useNormalized =
+                  chartScaleMode === 'normalized' ||
+                  (chartScaleMode === 'auto' && hasDisparateScales);
 
                 const getNiceMax = (val: number) => {
                   if (val <= 5) return 5;
@@ -4925,8 +4936,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   return Math.ceil(niceFrac * exp);
                 };
 
-                const yMax = getNiceMax(rawMax);
+                const yMax = useNormalized ? 100 : getNiceMax(rawMax);
                 const formatTick = (v: number) => {
+                  if (useNormalized) return `${Math.round(v)}%`;
                   if (v === 0) return '0';
                   if (yMax <= 10) return Number.isInteger(v) ? String(v) : v.toFixed(1);
                   if (v >= 1000000) return `${Number((v / 1000000).toFixed(1))}M`;
@@ -4934,23 +4946,34 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   return Math.round(v).toLocaleString();
                 };
 
-                const svgW = 660;
-                const svgH = 315;
-                const padLeft = 50;
-                const padRight = 644;
-                const plotTop = 16;
-                const plotBottom = 278;
+                const svgW = 680;
+                const svgH = 350;
+                const padLeft = 48;
+                const padRight = 664;
+                const plotTop = 14;
+                const plotBottom = 314;
                 const plotHeight = plotBottom - plotTop;
-                const startX = 68;
-                const endX = 630;
+                const startX = 64;
+                const endX = 650;
                 const rangeX = endX - startX;
                 const pointCount = Math.max(displayedDates.length, 1);
                 const getX = (idx: number) =>
                   pointCount === 1
                     ? (startX + endX) / 2
                     : startX + (idx * rangeX) / (pointCount - 1);
-                const getY = (val: number) =>
-                  plotBottom - Math.min(1, Math.max(0, val / yMax)) * plotHeight;
+                const getPlotValue = (val: number, metricSeries: number[]) => {
+                  if (!useNormalized) return val;
+                  const mPeak = Math.max(...metricSeries, 1);
+                  const mMin = Math.min(...metricSeries, mPeak);
+                  if (mPeak === mMin) return 50;
+                  // Scale each series within 22%–92% so all active metrics stay clearly separated above zero
+                  const ratio = (val - mMin) / (mPeak - mMin);
+                  return 22 + ratio * 70;
+                };
+                const getY = (val: number, metricSeries?: number[]) => {
+                  const plotted = metricSeries ? getPlotValue(val, metricSeries) : val;
+                  return plotBottom - Math.min(1, Math.max(0, plotted / yMax)) * plotHeight;
+                };
 
                 const primaryMetric = transformedMetrics[0];
                 const primaryPeak = primaryMetric
@@ -4991,11 +5014,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     : null;
 
                 return (
-                  <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-4">
+                  <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-3">
                     {/* Header Row: Title + Granularity + Export */}
-                    <div className="space-y-3 border-b border-border-default pb-4">
+                    <div className="space-y-2.5 border-b border-border-default pb-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="text-[16px] font-black text-text-primary tracking-tight">
                             Graphical Analysis
                           </h3>
@@ -5003,6 +5026,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             {chartGranularity} · {displayedDates.length}{' '}
                             {displayedDates.length === 1 ? 'period' : 'periods'}
                           </span>
+                          {hasDisparateScales && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setChartScaleMode(useNormalized ? 'raw' : 'normalized')
+                              }
+                              className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[10.5px] font-extrabold text-[#1867FF] hover:bg-blue-100/70 transition-colors cursor-pointer"
+                              title="Toggle between normalized percentage scale and raw value scale"
+                            >
+                              {useNormalized ? 'Scale: Normalized %' : 'Scale: Actual'}
+                            </button>
+                          )}
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
@@ -5082,13 +5117,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* Chart Plot Area */}
                     <div
-                      className="relative w-full flex-1 flex items-center"
+                      className="relative w-full flex-1 flex flex-col justify-center"
                       onMouseLeave={() => setHoveredChartIdx(null)}
                     >
                       <svg
                         viewBox={`0 0 ${svgW} ${svgH}`}
                         preserveAspectRatio="xMidYMid meet"
-                        className="w-full h-auto max-h-[330px]"
+                        className="w-full h-full max-h-[380px]"
                       >
                         <defs>
                           {transformedMetrics.map((mObj) => (
@@ -5150,7 +5185,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           transformedMetrics.map((mObj) => {
                             const coords = mObj.series.map((val, idx) => ({
                               x: getX(idx),
-                              y: getY(val),
+                              y: getY(val, mObj.series),
                             }));
                             if (coords.length < 2) return null;
                             const areaPath = [
@@ -5171,7 +5206,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         {/* Metric Polylines & Data Points */}
                         {transformedMetrics.map((mObj) => {
                           const points = mObj.series
-                            .map((val, idx) => `${getX(idx)},${getY(val)}`)
+                            .map((val, idx) => `${getX(idx)},${getY(val, mObj.series)}`)
                             .join(' ');
                           return (
                             <g key={mObj.id}>
@@ -5185,7 +5220,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               />
                               {mObj.series.map((val, idx) => {
                                 const cx = getX(idx);
-                                const cy = getY(val);
+                                const cy = getY(val, mObj.series);
                                 const isHovered = activeTooltipIdx === idx;
                                 return (
                                   <circle
@@ -5214,7 +5249,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             <text
                               key={d}
                               x={getX(idx)}
-                              y="302"
+                              y="336"
                               textAnchor="middle"
                               className={`text-[10.5px] font-extrabold ${
                                 activeTooltipIdx === idx ? 'fill-slate-800' : 'fill-slate-400'

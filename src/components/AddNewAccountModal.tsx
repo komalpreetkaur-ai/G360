@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Info, X } from 'lucide-react';
 import type { AccountServiceSubscription } from './AccountDetailView';
+import { UserLimitSelect } from './UserLimitSelect';
 
 export interface NewAccountSubmitPayload {
   name: string;
@@ -591,25 +592,15 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                       </span>
                     </div>
 
-                    <select
+                    <UserLimitSelect
                       value={cfg.userLimit}
+                      options={USER_LIMIT_OPTIONS}
                       disabled={!cfg.enabled}
-                      onChange={(e) => handleChangeLimit(service, e.target.value)}
-                      className={`h-9 w-44 px-3 rounded-xl border text-[12.5px] font-medium outline-none transition-all ${
-                        cfg.enabled
-                          ? `border-slate-300 bg-white focus:border-[#1867FF] cursor-pointer ${
-                              cfg.userLimit ? 'text-slate-800' : 'text-slate-400'
-                            }`
-                          : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
-                      }`}
-                    >
-                      <option value="">User Limit...</option>
-                      {USER_LIMIT_OPTIONS.map((limit) => (
-                        <option key={limit} value={limit}>
-                          {limit}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="User Limit..."
+                      className="w-44"
+                      ariaLabel={`User limit for ${service}`}
+                      onChange={(val) => handleChangeLimit(service, val)}
+                    />
                   </div>
                 );
               })}

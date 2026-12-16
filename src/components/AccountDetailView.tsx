@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { AddNewUserModal, BulkUploadModal } from './AccountUsersModals';
 import { AccountOnboardingTab } from './AccountOnboardingTab';
+import { UserLimitSelect } from './UserLimitSelect';
 
 export interface AccountServiceSubscription {
   name: string;
@@ -534,17 +535,12 @@ export function AccountDetailView({
                             )}
                           </td>
                           <td className="px-6 py-3.5">
-                            <select
+                            <UserLimitSelect
                               value={svc.userLimit}
-                              onChange={(e) => handleUpdateServiceLimit(svc.name, e.target.value)}
-                              className="h-9 w-36 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
-                            >
-                              {USER_LIMIT_OPTIONS.map((limit) => (
-                                <option key={limit} value={limit}>
-                                  {limit}
-                                </option>
-                              ))}
-                            </select>
+                              options={USER_LIMIT_OPTIONS}
+                              ariaLabel={`User limit for ${svc.name}`}
+                              onChange={(val) => handleUpdateServiceLimit(svc.name, val)}
+                            />
                           </td>
                           <td className="px-6 py-3.5 text-right pr-8">
                             <button

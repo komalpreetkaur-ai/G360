@@ -62,9 +62,7 @@ function StatusMark({ done }: { done: boolean }) {
   );
 }
 
-export function AccountOnboardingTab({
-  accountName,
-}: {
+export function AccountOnboardingTab(_props: {
   accountName: string;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
 }) {
@@ -292,9 +290,6 @@ export function AccountOnboardingTab({
             <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
               Onboarding Dashboard
             </h3>
-            <p className="text-[12px] font-medium text-slate-500 mt-0.5">
-              {accountName} · India-wide outlet onboarding tracker
-            </p>
           </div>
         </div>
 

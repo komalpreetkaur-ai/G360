@@ -1535,7 +1535,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
   // Hover state for line chart tooltip
   const [hoveredChartIdx, setHoveredChartIdx] = useState<number | null>(null);
-  const [chartScaleMode, setChartScaleMode] = useState<'auto' | 'normalized' | 'raw'>('auto');
 
   // Toast / Report notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -4901,12 +4900,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   ...maxPerMetric.filter((v) => v > 0),
                   rawMax
                 );
-                const hasDisparateScales =
+                const useNormalized =
                   transformedMetrics.length > 1 &&
                   rawMax / Math.max(positiveMinMax, 1) > 4;
-                const useNormalized =
-                  chartScaleMode === 'normalized' ||
-                  (chartScaleMode === 'auto' && hasDisparateScales);
 
                 const getNiceMax = (val: number) => {
                   if (val <= 5) return 5;
@@ -5026,18 +5022,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             {chartGranularity} · {displayedDates.length}{' '}
                             {displayedDates.length === 1 ? 'period' : 'periods'}
                           </span>
-                          {hasDisparateScales && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setChartScaleMode(useNormalized ? 'raw' : 'normalized')
-                              }
-                              className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[10.5px] font-extrabold text-[#1867FF] hover:bg-blue-100/70 transition-colors cursor-pointer"
-                              title="Toggle between normalized percentage scale and raw value scale"
-                            >
-                              {useNormalized ? 'Scale: Normalized %' : 'Scale: Actual'}
-                            </button>
-                          )}
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">

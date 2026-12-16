@@ -98,6 +98,8 @@ export function AccountOnboardingTab({
   const [dealerFilter, setDealerFilter] = useState('');
   const [dateRange, setDateRange] = useState('01-Dec-26 - 15-Dec-26');
   const [isDateMenuOpen, setIsDateMenuOpen] = useState(false);
+  const [openFilterMenu, setOpenFilterMenu] = useState<string | null>(null);
+  const [filterMenuSearch, setFilterMenuSearch] = useState('');
   const [customRange, setCustomRange] = useState<DateRange | undefined>({
     from: new Date(2026, 11, 1),
     to: new Date(2026, 11, 15),
@@ -281,35 +283,139 @@ export function AccountOnboardingTab({
     value: string,
     options: string[],
     onChange: (val: string) => void
-  ) => (
-    <div
-      className={`relative ${
-        label === 'Business Vertical'
-          ? 'flex-[1.35] min-w-[140px]'
-          : 'flex-1 min-w-[96px]'
-      }`}
-    >
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-label={label}
-        className={`w-full h-9 pl-3 pr-7 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium appearance-none outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 cursor-pointer transition-all ${
-          value ? 'text-slate-900' : 'text-slate-600'
-        }`}
+  ) => {
+    const isOpen = openFilterMenu === label;
+    const showSearch = options.length > 6;
+    const q = isOpen ? filterMenuSearch.trim().toLowerCase() : '';
+    const visibleOptions = q
+      ? options.filter((opt) => opt.toLowerCase().includes(q))
+      : options;
+
+    return (
+      <div
+        className={`relative ${
+          label === 'Business Vertical'
+            ? 'flex-[1.35] min-w-[140px]'
+            : 'flex-1 min-w-[96px]'
+        } ${isOpen ? 'z-40' : 'z-10'}`}
       >
-        <option value="">{label}</option>
-        {options.map((opt) => (
-          <option key={opt} value={opt} className="text-slate-800">
-            {opt}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        size={13}
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
-      />
-    </div>
-  );
+        {isOpen && (
+          <div
+            className="fixed inset-0 z-30"
+            onClick={() => {
+              setOpenFilterMenu(null);
+              setFilterMenuSearch('');
+            }}
+          />
+        )}
+
+        <button
+          type="button"
+          aria-label={label}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          onClick={() => {
+            setFilterMenuSearch('');
+            setOpenFilterMenu((prev) => (prev === label ? null : label));
+          }}
+          className={`relative z-40 w-full h-9 px-3 rounded-lg border bg-white text-[12.5px] font-medium flex items-center justify-between gap-2 outline-none transition-all cursor-pointer ${
+            isOpen
+              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-slate-900'
+              : value
+              ? 'border-[#1867FF]/50 bg-blue-50/30 text-slate-900 font-semibold'
+              : 'border-slate-200 hover:border-slate-300 text-slate-600'
+          }`}
+        >
+          <span className="truncate text-left">{value || label}</span>
+          <ChevronDown
+            size={13}
+            className={`shrink-0 transition-transform duration-150 ${
+              isOpen ? 'rotate-180 text-[#1867FF]' : 'text-slate-500'
+            }`}
+          />
+        </button>
+
+        {isOpen && (
+          <div
+            role="listbox"
+            aria-label={`${label} options`}
+            className="absolute left-0 top-full mt-1.5 min-w-full w-56 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 overflow-hidden"
+          >
+            {showSearch && (
+              <div className="px-2 pb-1.5 mb-1 border-b border-slate-100">
+                <div className="relative">
+                  <Search
+                    size={12.5}
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
+                  <input
+                    type="text"
+                    value={filterMenuSearch}
+                    onChange={(e) => setFilterMenuSearch(e.target.value)}
+                    placeholder={`Search ${label.toLowerCase()}...`}
+                    autoFocus
+                    className="w-full h-8 pl-7 pr-2 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="max-h-60 overflow-y-auto px-1 space-y-0.5">
+              <button
+                type="button"
+                role="option"
+                aria-selected={value === ''}
+                onClick={() => {
+                  onChange('');
+                  setOpenFilterMenu(null);
+                  setFilterMenuSearch('');
+                }}
+                className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between transition-colors cursor-pointer ${
+                  value === ''
+                    ? 'bg-blue-50 text-[#1867FF] font-bold'
+                    : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
+                }`}
+              >
+                <span className="truncate">All {label}</span>
+                {value === '' && <Check size={13} className="text-[#1867FF] shrink-0" />}
+              </button>
+
+              {visibleOptions.length === 0 ? (
+                <div className="px-3 py-2 text-[12px] text-slate-400 text-center">
+                  No matches
+                </div>
+              ) : (
+                visibleOptions.slice(0, 100).map((opt) => {
+                  const active = value === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        onChange(opt);
+                        setOpenFilterMenu(null);
+                        setFilterMenuSearch('');
+                      }}
+                      className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-blue-50 text-[#1867FF] font-bold'
+                          : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      <span className="truncate">{opt}</span>
+                      {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4">

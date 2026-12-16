@@ -4711,17 +4711,6 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">{m.value}</h3>
                         </div>
                       </div>
-
-                      {/* Multi-Select Checkbox Badge */}
-                      <div className="shrink-0 ml-2">
-                        {isSelected ? (
-                          <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center shadow-xs">
-                            <Check size={12} strokeWidth={3} />
-                          </div>
-                        ) : (
-                          <div className="w-5 h-5 rounded-full border-2 border-slate-300 group-hover:border-slate-400 transition-colors" />
-                        )}
-                      </div>
                     </div>
                   );
                 })}

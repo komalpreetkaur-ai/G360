@@ -4666,8 +4666,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="mb-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
-                <div className="flex items-center gap-3">
-                  {selectedMetrics.length > 0 ? (
+                {selectedMetrics.length > 0 && (
+                  <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setSelectedMetrics([])}
@@ -4675,16 +4675,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     >
                       Clear Selection (Show All)
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedMetrics(metrics.map(m => m.id))}
-                      className="text-[11.5px] font-extrabold text-primary hover:underline cursor-pointer"
-                    >
-                      Select All
-                    </button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

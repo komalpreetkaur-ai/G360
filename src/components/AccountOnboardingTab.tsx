@@ -1058,7 +1058,7 @@ export function AccountOnboardingTab({
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-bold text-slate-600">
+                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-normal text-slate-600">
                     {monthlySeries.map((s) => (
                       <span key={s.id} className="inline-flex items-center gap-1.5">
                         <span
@@ -1113,7 +1113,7 @@ export function AccountOnboardingTab({
                             x={padLeft - 10}
                             y={y + 4}
                             textAnchor="end"
-                            className="text-[11px] font-extrabold fill-slate-400"
+                            className="text-[11px] font-normal fill-slate-400"
                           >
                             {val}
                           </text>
@@ -1195,7 +1195,7 @@ export function AccountOnboardingTab({
                         x={getX(idx)}
                         y="244"
                         textAnchor="middle"
-                        className={`text-[11px] font-extrabold ${
+                        className={`text-[11px] font-normal ${
                           hoveredMonthIdx === idx ? 'fill-slate-800' : 'fill-slate-400'
                         }`}
                       >
@@ -1261,15 +1261,15 @@ export function AccountOnboardingTab({
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px] font-medium text-slate-500">
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px] font-normal text-slate-500">
                   <span>Showing 6-month progression (Jul 2026 – Dec 2026)</span>
                   <div className="flex flex-wrap items-center gap-4">
                     {monthlySeries.map((s) => (
                       <span key={s.id}>
                         {s.label}:{' '}
-                        <strong className="text-slate-900 tabular-nums">
+                        <span className="font-normal text-slate-900 tabular-nums">
                           {s.current} ({pct(s.current, totalOutlets)}%)
-                        </strong>
+                        </span>
                       </span>
                     ))}
                   </div>

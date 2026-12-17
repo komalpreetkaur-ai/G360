@@ -1305,18 +1305,75 @@ export function AccountOnboardingTab({
                     <X size={13} />
                   </button>
                 )}
-                <select
-                  value={selectedActivityMetric}
-                  onChange={(e) => setSelectedActivityMetric(e.target.value as MetricKey)}
-                  aria-label="Select platform tracking metric"
-                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
-                >
-                  {ACTIVITY_FIELDS.map((f) => (
-                    <option key={f.key} value={f.key}>
-                      {f.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  {openFilterMenu === 'activityMetric' && (
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setOpenFilterMenu(null)}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Select platform tracking metric"
+                    aria-haspopup="listbox"
+                    aria-expanded={openFilterMenu === 'activityMetric'}
+                    onClick={() =>
+                      setOpenFilterMenu((prev) =>
+                        prev === 'activityMetric' ? null : 'activityMetric'
+                      )
+                    }
+                    className={`relative z-40 h-9 px-3.5 rounded-xl border bg-white text-[12.5px] font-semibold inline-flex items-center justify-between gap-2.5 outline-none transition-all cursor-pointer whitespace-nowrap ${
+                      openFilterMenu === 'activityMetric'
+                        ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                        : 'border-slate-200 hover:border-slate-300 text-slate-800'
+                    }`}
+                  >
+                    <span>
+                      {ACTIVITY_FIELDS.find((f) => f.key === selectedActivityMetric)?.label ||
+                        'Details Received'}
+                    </span>
+                    <ChevronDown
+                      size={13}
+                      className={`shrink-0 transition-transform duration-150 ${
+                        openFilterMenu === 'activityMetric'
+                          ? 'rotate-180 text-[#1867FF]'
+                          : 'text-slate-500'
+                      }`}
+                    />
+                  </button>
+
+                  {openFilterMenu === 'activityMetric' && (
+                    <div
+                      role="listbox"
+                      aria-label="Platform tracking metric options"
+                      className="absolute right-0 top-full mt-1.5 w-60 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
+                    >
+                      {ACTIVITY_FIELDS.map((f) => {
+                        const active = selectedActivityMetric === f.key;
+                        return (
+                          <button
+                            key={f.key}
+                            type="button"
+                            role="option"
+                            aria-selected={active}
+                            onClick={() => {
+                              setSelectedActivityMetric(f.key);
+                              setOpenFilterMenu(null);
+                            }}
+                            className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-blue-50 text-[#1867FF] font-bold'
+                                : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                            }`}
+                          >
+                            <span>{f.label}</span>
+                            {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -1374,11 +1431,11 @@ export function AccountOnboardingTab({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-bold text-slate-800 truncate">
+                          <span className="text-[12.5px] font-normal text-slate-800 truncate">
                             {r.region}
                           </span>
                           <span
-                            className={`px-1.5 py-0.5 rounded-md border text-[10.5px] font-extrabold tabular-nums shrink-0 ${badgeCls}`}
+                            className={`px-1.5 py-0.5 rounded-md border text-[10.5px] font-normal tabular-nums shrink-0 ${badgeCls}`}
                           >
                             {ratio}%
                           </span>
@@ -1390,7 +1447,7 @@ export function AccountOnboardingTab({
                               style={{ width: `${ratio}%` }}
                             />
                           </div>
-                          <span className="text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">
+                          <span className="text-[11px] font-normal text-slate-500 tabular-nums shrink-0">
                             {done}/{r.total}
                           </span>
                         </div>

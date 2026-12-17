@@ -1330,7 +1330,7 @@ export function AccountOnboardingTab({
                         prev === 'activityMetric' ? null : 'activityMetric'
                       )
                     }
-                    className={`relative z-40 h-9 px-3.5 rounded-xl border bg-white text-[12.5px] font-semibold inline-flex items-center justify-between gap-2.5 outline-none transition-all cursor-pointer whitespace-nowrap ${
+                    className={`relative z-40 h-9 px-3.5 rounded-xl border bg-white text-[12.5px] font-normal inline-flex items-center justify-between gap-2.5 outline-none transition-all cursor-pointer whitespace-nowrap ${
                       openFilterMenu === 'activityMetric'
                         ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
                         : 'border-slate-200 hover:border-slate-300 text-slate-800'
@@ -1368,10 +1368,10 @@ export function AccountOnboardingTab({
                               setSelectedActivityMetric(f.key);
                               setOpenFilterMenu(null);
                             }}
-                            className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] font-normal flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                               active
-                                ? 'bg-blue-50 text-[#1867FF] font-bold'
-                                : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                                ? 'bg-blue-50 text-[#1867FF]'
+                                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                             }`}
                           >
                             <span>{f.label}</span>

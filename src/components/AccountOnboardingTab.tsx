@@ -491,7 +491,7 @@ export function AccountOnboardingTab({
               type="button"
               aria-label="Onboarding date filter"
               onClick={() => setIsDateMenuOpen((v) => !v)}
-              className={`h-9 px-3.5 rounded-full border bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
+              className={`h-9 px-3.5 rounded-full border bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-normal inline-flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
                 isDateMenuOpen
                   ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
                   : 'border-[#2D7FF9]'

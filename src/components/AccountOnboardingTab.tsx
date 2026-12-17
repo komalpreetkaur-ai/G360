@@ -87,6 +87,33 @@ function StatusMark({ done, regular = false }: { done: boolean; regular?: boolea
   );
 }
 
+/** Triggers a browser CSV download from tabular headers and row values. */
+function downloadCsvReport(
+  filename: string,
+  headers: string[],
+  rows: (string | number)[][]
+) {
+  const escapeCell = (val: string | number) => {
+    const str = String(val);
+    return typeof val === 'string'
+      ? `"${str.replace(/"/g, '""')}"`
+      : str;
+  };
+  const csv = [
+    headers.join(','),
+    ...rows.map((row) => row.map(escapeCell).join(',')),
+  ].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 export function AccountOnboardingTab({
   onShowToast,
 }: {
@@ -1493,46 +1520,36 @@ export function AccountOnboardingTab({
                   const rows = selectedRegionCard
                     ? filteredRegions.filter((r) => r.region === selectedRegionCard)
                     : filteredRegions;
-                  const headers = [
-                    'Zone',
-                    'Circle',
-                    'Region',
-                    'Total',
-                    'Details',
-                    'Ad accounts',
-                    'Meta sent',
-                    'Meta received',
-                    'Completion %',
-                    'GMB',
-                    'Virtual no.',
-                  ];
-                  const csvRows = rows.map((r) => [
-                    `"${r.zone}"`,
-                    `"${r.circle}"`,
-                    `"${r.region}"`,
-                    r.total,
-                    r.details,
-                    r.ad,
-                    r.metaSent,
-                    r.metaReceived,
-                    `${r.completion}%`,
-                    r.gmb,
-                    r.virtual,
-                  ]);
-                  const csv = [headers.join(','), ...csvRows.map((row) => row.join(','))].join(
-                    '\n'
+                  const slug = dateRange.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                  downloadCsvReport(
+                    `regional_performance_${slug}.csv`,
+                    [
+                      'Zone',
+                      'Circle',
+                      'Region',
+                      'Total',
+                      'Details',
+                      'Ad accounts',
+                      'Meta sent',
+                      'Meta received',
+                      'Completion %',
+                      'GMB',
+                      'Virtual no.',
+                    ],
+                    rows.map((r) => [
+                      r.zone,
+                      r.circle,
+                      r.region,
+                      r.total,
+                      r.details,
+                      r.ad,
+                      r.metaSent,
+                      r.metaReceived,
+                      `${r.completion}%`,
+                      r.gmb,
+                      r.virtual,
+                    ])
                   );
-                  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-                  const url = URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.href = url;
-                  a.download = `regional_performance_${dateRange
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, '_')}.csv`;
-                  document.body.appendChild(a);
-                  a.click();
-                  document.body.removeChild(a);
-                  URL.revokeObjectURL(url);
                   onShowToast?.(
                     `Exported regional performance report (${rows.length} ${
                       rows.length === 1 ? 'region' : 'regions'
@@ -1620,10 +1637,6 @@ export function AccountOnboardingTab({
                   </button>
                 )}
               </div>
-              <span className="text-[11.5px] font-medium text-slate-500">
-                {filteredOutlets.length} matching outlets · {scopedOutlets.length} in selected scope
-                {filteredOutlets.length > 250 ? ' · showing first 250; export includes all matches' : ''}
-              </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
@@ -1734,6 +1747,53 @@ export function AccountOnboardingTab({
                 className="h-10 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12.5px] font-bold cursor-pointer"
               >
                 Clear search
+              </button>
+
+              <button
+                type="button"
+                aria-label="Download Outlet details report"
+                title="Download Report"
+                onClick={() => {
+                  const slug = dateRange.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                  downloadCsvReport(
+                    `outlet_details_${slug}.csv`,
+                    [
+                      'Outlet ID',
+                      'Outlet name',
+                      'Zone',
+                      'Circle',
+                      'Region',
+                      'Details',
+                      'Ad account',
+                      'Meta sent',
+                      'Meta received',
+                      'GMB',
+                      'Virtual no.',
+                    ],
+                    filteredOutlets.map((o) => [
+                      o.outletId,
+                      o.outlet,
+                      o.zone,
+                      o.circle,
+                      o.region,
+                      o.details ? 'Done' : 'Pending',
+                      o.ad ? 'Done' : 'Pending',
+                      o.metaSent ? 'Done' : 'Pending',
+                      o.metaReceived ? 'Done' : 'Pending',
+                      o.gmb ? 'Done' : 'Pending',
+                      o.virtual ? 'Done' : 'Pending',
+                    ])
+                  );
+                  onShowToast?.(
+                    `Exported outlet details report (${filteredOutlets.length} ${
+                      filteredOutlets.length === 1 ? 'outlet' : 'outlets'
+                    }).`,
+                    'success'
+                  );
+                }}
+                className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <Download size={15} />
               </button>
             </div>
           </div>

@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Download,
   Search,
   X,
 } from 'lucide-react';
@@ -1484,9 +1485,65 @@ export function AccountOnboardingTab({
                   </button>
                 )}
               </div>
-              <span className="text-[11.5px] font-medium text-slate-400">
-                Click any region row to drill down into outlet records
-              </span>
+              <button
+                type="button"
+                aria-label="Download Regional performance report"
+                title="Download Report"
+                onClick={() => {
+                  const rows = selectedRegionCard
+                    ? filteredRegions.filter((r) => r.region === selectedRegionCard)
+                    : filteredRegions;
+                  const headers = [
+                    'Zone',
+                    'Circle',
+                    'Region',
+                    'Total',
+                    'Details',
+                    'Ad accounts',
+                    'Meta sent',
+                    'Meta received',
+                    'Completion %',
+                    'GMB',
+                    'Virtual no.',
+                  ];
+                  const csvRows = rows.map((r) => [
+                    `"${r.zone}"`,
+                    `"${r.circle}"`,
+                    `"${r.region}"`,
+                    r.total,
+                    r.details,
+                    r.ad,
+                    r.metaSent,
+                    r.metaReceived,
+                    `${r.completion}%`,
+                    r.gmb,
+                    r.virtual,
+                  ]);
+                  const csv = [headers.join(','), ...csvRows.map((row) => row.join(','))].join(
+                    '\n'
+                  );
+                  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `regional_performance_${dateRange
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '_')}.csv`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                  onShowToast?.(
+                    `Exported regional performance report (${rows.length} ${
+                      rows.length === 1 ? 'region' : 'regions'
+                    }).`,
+                    'success'
+                  );
+                }}
+                className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <Download size={15} />
+              </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[12.5px]">

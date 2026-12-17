@@ -1497,7 +1497,7 @@ export function AccountOnboardingTab({
                     <th className="py-3 px-3 text-right">Virtual no.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 font-normal">
                   {(selectedRegionCard
                     ? filteredRegions.filter((r) => r.region === selectedRegionCard)
                     : filteredRegions
@@ -1509,8 +1509,8 @@ export function AccountOnboardingTab({
                     >
                       <td className="py-3 px-3.5 text-slate-600">{r.zone}</td>
                       <td className="py-3 px-3.5 text-slate-600">{r.circle}</td>
-                      <td className="py-3 px-3.5 font-bold text-[#1867FF]">{r.region}</td>
-                      <td className="py-3 px-3 text-right font-semibold text-slate-800 tabular-nums">
+                      <td className="py-3 px-3.5 font-normal text-[#1867FF]">{r.region}</td>
+                      <td className="py-3 px-3 text-right font-normal text-slate-800 tabular-nums">
                         {r.total}
                       </td>
                       <td className="py-3 px-3 text-right text-slate-700 tabular-nums">{r.details}</td>
@@ -1522,7 +1522,7 @@ export function AccountOnboardingTab({
                         {r.metaReceived}
                       </td>
                       <td className="py-3 px-3.5">
-                        <CompletionPill value={r.completion} />
+                        <CompletionPill value={r.completion} regular />
                       </td>
                       <td className="py-3 px-3 text-right text-slate-700 tabular-nums">{r.gmb}</td>
                       <td className="py-3 px-3 text-right text-slate-700 tabular-nums">

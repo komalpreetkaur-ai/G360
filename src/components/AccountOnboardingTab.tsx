@@ -775,8 +775,8 @@ export function AccountOnboardingTab({
                   key={f.key}
                   className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs"
                 >
-                  <div className="text-[12px] font-bold text-slate-500">{f.label}</div>
-                  <div className="text-[26px] font-black text-slate-900 mt-1">{count}</div>
+                  <div className="text-[12px] font-medium text-slate-500">{f.label}</div>
+                  <div className="text-[26px] font-medium text-slate-900 mt-1 tabular-nums">{count}</div>
                   <div className="text-[11.5px] font-medium text-slate-400">
                     {ratio}% of {totalOutlets} outlets
                   </div>

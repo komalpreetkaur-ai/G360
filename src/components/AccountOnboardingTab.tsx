@@ -40,7 +40,13 @@ const pct = (part: number, total: number) => (total ? Math.round((part / total) 
 const sumField = (rows: OnboardingRegionRecord[], key: keyof OnboardingRegionRecord) =>
   rows.reduce((acc, r) => acc + Number(r[key] || 0), 0);
 
-function CompletionPill({ value }: { value: number }) {
+function CompletionPill({
+  value,
+  regular = false,
+}: {
+  value: number;
+  regular?: boolean;
+}) {
   const cls =
     value >= 80
       ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
@@ -48,7 +54,11 @@ function CompletionPill({ value }: { value: number }) {
       ? 'bg-red-50 text-red-700 border-red-200/80'
       : 'bg-amber-50 text-amber-700 border-amber-200/80';
   return (
-    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${cls}`}>
+    <span
+      className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] ${
+        regular ? 'font-normal' : 'font-extrabold'
+      } border ${cls}`}
+    >
       {value}%
     </span>
   );
@@ -831,16 +841,16 @@ export function AccountOnboardingTab({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-[13.5px] font-extrabold text-slate-900">{z}</span>
-                            <span className="text-[11px] font-bold text-slate-400">
+                            <span className="text-[13.5px] font-normal text-slate-900">{z}</span>
+                            <span className="text-[11px] font-normal text-slate-400">
                               · {rows.length} {rows.length === 1 ? 'region' : 'regions'}
                             </span>
                           </div>
                           <div className="flex items-baseline gap-2">
-                            <span className="text-[11.5px] font-bold text-slate-500 tabular-nums">
+                            <span className="text-[11.5px] font-normal text-slate-500 tabular-nums">
                               {zoneMeta} / {zoneTotal}
                             </span>
-                            <span className="text-[20px] font-black text-slate-900 tracking-tight leading-none">
+                            <span className="text-[20px] font-normal text-slate-900 tracking-tight leading-none tabular-nums">
                               {ratio}%
                             </span>
                           </div>
@@ -853,7 +863,7 @@ export function AccountOnboardingTab({
                           />
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                        <div className="flex items-center justify-between text-[11px] font-normal text-slate-500">
                           <span>Details: {pct(zoneDetails, zoneTotal)}%</span>
                           <span>Ad Accounts: {pct(zoneAd, zoneTotal)}%</span>
                           <span>GMB: {pct(zoneGmb, zoneTotal)}%</span>
@@ -913,13 +923,13 @@ export function AccountOnboardingTab({
                           className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:border-[#1867FF]/45 hover:bg-blue-50/30 transition-all text-left cursor-pointer flex flex-col justify-between gap-2"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[13px] font-bold text-slate-900 truncate">
+                            <span className="text-[13px] font-normal text-slate-900 truncate">
                               {r.region}
                             </span>
-                            <CompletionPill value={r.completion} />
+                            <CompletionPill value={r.completion} regular />
                           </div>
                           <div>
-                            <div className="text-[11.5px] font-medium text-slate-500">
+                            <div className="text-[11.5px] font-normal text-slate-500">
                               {awaiting} awaiting Meta access
                             </div>
                             <div className="h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-1.5">

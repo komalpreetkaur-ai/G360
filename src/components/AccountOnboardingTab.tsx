@@ -64,14 +64,22 @@ function CompletionPill({
   );
 }
 
-function StatusMark({ done }: { done: boolean }) {
+function StatusMark({ done, regular = false }: { done: boolean; regular?: boolean }) {
   return done ? (
-    <span className="inline-flex items-center gap-1 text-[12px] font-bold text-emerald-700">
+    <span
+      className={`inline-flex items-center gap-1 text-[12px] ${
+        regular ? 'font-normal' : 'font-bold'
+      } text-emerald-700`}
+    >
       <CheckCircle2 size={13} />
       <span>Done</span>
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-400">
+    <span
+      className={`inline-flex items-center gap-1 text-[12px] ${
+        regular ? 'font-normal' : 'font-semibold'
+      } text-slate-400`}
+    >
       <Clock size={12} />
       <span>Pending</span>
     </span>
@@ -1576,29 +1584,89 @@ export function AccountOnboardingTab({
                 />
               </div>
 
-              <select
-                value={outletStatus}
-                onChange={(e) =>
-                  setOutletStatus(
-                    e.target.value as
-                      | ''
-                      | 'pending'
-                      | 'complete'
-                      | 'metaPending'
-                      | 'gmbPending'
-                      | 'virtualPending'
-                  )
-                }
-                aria-label="Filter outlets by onboarding status"
-                className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 outline-none focus:border-[#1867FF] cursor-pointer"
-              >
-                <option value="">All onboarding statuses</option>
-                <option value="pending">Any activity pending</option>
-                <option value="complete">All activities complete</option>
-                <option value="metaPending">Meta access pending</option>
-                <option value="gmbPending">GMB pending</option>
-                <option value="virtualPending">Virtual number pending</option>
-              </select>
+              {(() => {
+                const statusOptions = [
+                  { id: '', label: 'All onboarding statuses' },
+                  { id: 'pending', label: 'Any activity pending' },
+                  { id: 'complete', label: 'All activities complete' },
+                  { id: 'metaPending', label: 'Meta access pending' },
+                  { id: 'gmbPending', label: 'GMB pending' },
+                  { id: 'virtualPending', label: 'Virtual number pending' },
+                ] as const;
+                const activeStatusLabel =
+                  statusOptions.find((s) => s.id === outletStatus)?.label ||
+                  'All onboarding statuses';
+                const isStatusOpen = openFilterMenu === 'outletStatus';
+
+                return (
+                  <div className={`relative ${isStatusOpen ? 'z-40' : 'z-10'}`}>
+                    {isStatusOpen && (
+                      <div
+                        className="fixed inset-0 z-30"
+                        onClick={() => setOpenFilterMenu(null)}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      aria-label="Filter outlets by onboarding status"
+                      aria-haspopup="listbox"
+                      aria-expanded={isStatusOpen}
+                      onClick={() =>
+                        setOpenFilterMenu((prev) =>
+                          prev === 'outletStatus' ? null : 'outletStatus'
+                        )
+                      }
+                      className={`relative z-40 h-10 px-3.5 rounded-xl border bg-white text-[13px] font-medium inline-flex items-center justify-between gap-2.5 min-w-[215px] outline-none transition-all cursor-pointer ${
+                        isStatusOpen
+                          ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                          : outletStatus
+                          ? 'border-[#1867FF]/50 bg-blue-50/30 text-slate-900 font-semibold'
+                          : 'border-slate-200 hover:border-slate-300 text-slate-800'
+                      }`}
+                    >
+                      <span className="truncate">{activeStatusLabel}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`shrink-0 transition-transform duration-150 ${
+                          isStatusOpen ? 'rotate-180 text-[#1867FF]' : 'text-slate-500'
+                        }`}
+                      />
+                    </button>
+
+                    {isStatusOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="Onboarding status options"
+                        className="absolute left-0 top-full mt-1.5 w-60 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
+                      >
+                        {statusOptions.map((opt) => {
+                          const active = outletStatus === opt.id;
+                          return (
+                            <button
+                              key={opt.id || 'all'}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => {
+                                setOutletStatus(opt.id);
+                                setOpenFilterMenu(null);
+                              }}
+                              className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-blue-50 text-[#1867FF] font-bold'
+                                  : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                              }`}
+                            >
+                              <span>{opt.label}</span>
+                              {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               <button
                 type="button"
@@ -1613,10 +1681,7 @@ export function AccountOnboardingTab({
             </div>
           </div>
 
-          <div
-            ref={regionalTableRef}
-            className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden"
-          >
+          <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
             <div className="overflow-x-auto max-h-[540px]">
               <table className="w-full text-left border-collapse text-[12.5px] whitespace-nowrap">
                 <thead className="sticky top-0 z-10">
@@ -1634,31 +1699,31 @@ export function AccountOnboardingTab({
                     <th className="py-3 px-3.5">Virtual no.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 font-normal">
                   {filteredOutlets.slice(0, 250).map((o) => (
                     <tr key={`${o.region}-${o.outletId}`} className="hover:bg-slate-50/80">
-                      <td className="py-2.5 px-3.5 font-semibold text-[#1867FF]">{o.outletId}</td>
-                      <td className="py-2.5 px-3.5 font-bold text-slate-800">{o.outlet}</td>
-                      <td className="py-2.5 px-3.5 text-slate-600">{o.zone}</td>
-                      <td className="py-2.5 px-3.5 text-slate-600">{o.circle}</td>
-                      <td className="py-2.5 px-3.5 text-slate-700">{o.region}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-[#1867FF]">{o.outletId}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-slate-800">{o.outlet}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-slate-600">{o.zone}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-slate-600">{o.circle}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-slate-700">{o.region}</td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.details} />
+                        <StatusMark done={o.details} regular />
                       </td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.ad} />
+                        <StatusMark done={o.ad} regular />
                       </td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.metaSent} />
+                        <StatusMark done={o.metaSent} regular />
                       </td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.metaReceived} />
+                        <StatusMark done={o.metaReceived} regular />
                       </td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.gmb} />
+                        <StatusMark done={o.gmb} regular />
                       </td>
                       <td className="py-2.5 px-3.5">
-                        <StatusMark done={o.virtual} />
+                        <StatusMark done={o.virtual} regular />
                       </td>
                     </tr>
                   ))}

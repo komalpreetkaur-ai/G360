@@ -1954,7 +1954,7 @@ export function ReportsView() {
                   </div>
 
                   {/* Right Percentage */}
-                  <div className="w-[60px] text-right text-[14px] font-normal text-text-primary shrink-0 font-mono">
+                  <div className="w-[60px] text-right text-[14px] font-normal text-text-primary shrink-0 font-sans tabular-nums">
                     {item.rate.toFixed(2)}%
                   </div>
                 </div>
@@ -2011,7 +2011,7 @@ export function ReportsView() {
                       <td className="sticky left-[60px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-primary font-normal z-10 whitespace-nowrap w-[260px] min-w-[260px] max-w-[260px]">
                         {row.dealerOutlet}
                       </td>
-                      <td className="sticky left-[320px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-secondary z-10 font-mono text-[13px] w-[110px] min-w-[110px] max-w-[110px]">
+                      <td className="sticky left-[320px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-secondary z-10 font-sans tabular-nums text-[13px] w-[110px] min-w-[110px] max-w-[110px]">
                         {row.dealerCode}
                       </td>
                       <td className="sticky left-[430px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-secondary z-10 w-[100px] min-w-[100px] max-w-[100px]">
@@ -2035,7 +2035,7 @@ export function ReportsView() {
                       </td>
 
                       {/* Horizontally scrolling data cells */}
-                      <td className="px-6 py-4 border-r border-border-default font-mono text-[12px] text-text-secondary">{row.pageId}</td>
+                      <td className="px-6 py-4 border-r border-border-default font-sans tabular-nums text-[12px] text-text-secondary">{row.pageId}</td>
                       <td className="px-6 py-4 border-r border-border-default">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-normal ${
                           row.status === 'Active' 

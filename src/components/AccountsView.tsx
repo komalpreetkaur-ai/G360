@@ -818,7 +818,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                       className="group bg-bg-surface transition-colors hover:bg-bg-surface-secondary/80"
                     >
                       {/* Serial Number */}
-                      <td className="pl-3 pr-1.5 py-3 text-center font-mono font-normal text-text-tertiary align-middle select-none whitespace-nowrap">
+                      <td className="pl-3 pr-1.5 py-3 text-center font-sans tabular-nums font-normal text-text-tertiary align-middle select-none whitespace-nowrap">
                         {account.sNo}
                       </td>
 
@@ -828,7 +828,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                       </td>
 
                       {/* Outlet Code */}
-                      <td className="px-2 py-3 font-mono font-normal text-text-secondary align-middle select-none whitespace-nowrap">
+                      <td className="px-2 py-3 font-sans tabular-nums font-normal text-text-secondary align-middle select-none whitespace-nowrap">
                         {account.outletCode}
                       </td>
 
@@ -848,7 +848,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                       </td>
 
                       {/* Instagram ID */}
-                      <td className="px-2 py-3 font-mono text-text-secondary align-middle whitespace-nowrap">
+                      <td className="px-2 py-3 font-sans tabular-nums text-text-secondary align-middle whitespace-nowrap">
                         {account.instagramId ? (
                           <div className="flex flex-col gap-0.5">
                             <span className="flex items-center gap-1.5 text-primary font-normal">
@@ -869,7 +869,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                       </td>
 
                       {/* Facebook ID */}
-                      <td className="px-2 py-3 font-mono text-text-secondary align-middle whitespace-nowrap">
+                      <td className="px-2 py-3 font-sans tabular-nums text-text-secondary align-middle whitespace-nowrap">
                         {account.facebookId ? (
                           <span className="flex items-center gap-1.5 text-primary font-normal">
                             <Link className="w-3.5 h-3.5 text-[#1877F2] shrink-0" />

@@ -444,7 +444,7 @@ export function AccountDetailView({
                     Account Secret Key
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[13px] font-mono font-normal text-text-primary tracking-wider truncate">
+                    <span className="text-[13px] font-sans tabular-nums font-normal text-text-primary tracking-wider truncate">
                       {showSecret ? secretKeyValue : '••••••••••••••••••••••••••••••••'}
                     </span>
                     <button

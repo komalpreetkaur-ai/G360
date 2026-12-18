@@ -2170,7 +2170,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <tr key={log.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
                           <td className="py-3.5 px-4 font-normal text-text-primary">{log.name}</td>
                           <td className="py-3.5 px-4 font-normal text-text-secondary">{log.type}</td>
-                          <td className="py-3.5 px-4 text-text-secondary font-mono text-[12px]">{log.date}</td>
+                          <td className="py-3.5 px-4 text-text-secondary font-sans tabular-nums text-[12px]">{log.date}</td>
                           <td className="py-3.5 px-4 font-normal text-primary">{log.stores} Stores</td>
                           <td className="py-3.5 px-4">
                             <span className="inline-flex items-center gap-1.5 bg-bg-surface-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal text-text-secondary">
@@ -4427,14 +4427,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               key={store.code}
                               className="bg-bg-surface hover:bg-bg-surface-secondary/80 transition-colors"
                             >
-                              <td className="py-3 px-3 text-center font-mono font-normal text-text-secondary sticky left-0 z-10 bg-bg-surface">
+                              <td className="py-3 px-3 text-center font-sans tabular-nums font-normal text-text-secondary sticky left-0 z-10 bg-bg-surface">
                                 {idx + 1}
                               </td>
                               <td className="py-3 px-4 sticky left-12 z-10 border-r border-border-default bg-bg-surface">
                                 <div className="flex flex-col">
                                   <span className="font-normal text-text-primary text-[13px] leading-snug">{store.name}</span>
                                   <span className="text-[11px] text-text-tertiary font-normal">
-                                    Code: <span className="font-mono text-text-secondary">{store.code}</span> • {store.city}
+                                    Code: <span className="font-sans tabular-nums text-text-secondary">{store.code}</span> • {store.city}
                                   </span>
                                 </div>
                               </td>
@@ -5886,7 +5886,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             />
                             <span className="font-normal text-text-primary text-[13px]">{store.business}</span>
                           </div>
-                          <span className="text-[11px] font-mono font-normal text-text-secondary bg-bg-surface px-2 py-0.5 rounded border border-border-default">
+                          <span className="text-[11px] font-sans tabular-nums font-normal text-text-secondary bg-bg-surface px-2 py-0.5 rounded border border-border-default">
                             {store.storeCode}
                           </span>
                         </label>

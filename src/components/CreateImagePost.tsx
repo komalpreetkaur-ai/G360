@@ -2431,7 +2431,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                         className="w-full text-left flex items-center justify-between gap-3 px-3 py-2 hover:bg-bg-surface-secondary transition-colors cursor-pointer group whitespace-nowrap"
                                       >
                                         <span className="text-[13px] font-normal text-text-secondary group-hover:text-text-primary">{ph.label}</span>
-                                        <span className="text-[11px] font-mono text-text-tertiary bg-bg-surface-secondary px-1.5 py-0.5 rounded">{ph.value}</span>
+                                        <span className="text-[11px] font-sans tabular-nums text-text-tertiary bg-bg-surface-secondary px-1.5 py-0.5 rounded">{ph.value}</span>
                                       </button>
                                     ))}
                                   </motion.div>
@@ -3886,7 +3886,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                         <div className="text-[13px] font-normal text-text-primary truncate">{asset.name}</div>
                         <div className="flex items-center justify-between text-[11px] text-text-tertiary">
                           <span className="truncate">{folderName}</span>
-                          <span className="shrink-0 font-mono">{asset.dimension}</span>
+                          <span className="shrink-0 font-sans tabular-nums">{asset.dimension}</span>
                         </div>
                       </div>
                     </button>

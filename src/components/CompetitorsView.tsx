@@ -1625,7 +1625,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           : 'bg-bg-surface hover:bg-bg-surface-secondary/80'
                       }`}
                     >
-                      <td className="py-3 pl-3.5 pr-1.5 text-center font-mono font-normal text-text-secondary whitespace-nowrap">
+                      <td className="py-3 pl-3.5 pr-1.5 text-center font-sans tabular-nums font-normal text-text-secondary whitespace-nowrap">
                         #{idx + 1}
                       </td>
                       <td className="py-3 pl-1.5 pr-2">

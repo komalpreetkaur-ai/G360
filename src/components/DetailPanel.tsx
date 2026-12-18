@@ -1151,7 +1151,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               )}
                               <td className="px-2.5 py-2.5 text-text-primary font-normal">{outlet.name}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary">{outlet.time}</td>
-                              <td className="px-2.5 py-2.5 text-text-secondary font-mono font-normal">{outlet.code}</td>
+                              <td className="px-2.5 py-2.5 text-text-secondary font-sans tabular-nums font-normal">{outlet.code}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary font-normal">{outlet.zone}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary font-normal">{outlet.region}</td>
                               <td className="px-2.5 py-2.5 text-text-secondary font-normal">{outlet.city}</td>

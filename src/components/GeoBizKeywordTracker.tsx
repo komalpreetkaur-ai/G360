@@ -2660,7 +2660,7 @@ export function GeoBizKeywordTracker() {
                             {profile.assignedPincodes.map(pin => (
                               <span
                                 key={pin}
-                                className={`px-2 py-0.5 rounded font-mono text-[11px] font-normal ${
+                                className={`px-2 py-0.5 rounded font-sans tabular-nums text-[11px] font-normal ${
                                   pin === profile.pincode
                                     ? 'bg-warning-container text-on-warning-container border border-warning/30'
                                     : 'bg-bg-surface-secondary text-text-secondary'
@@ -2699,7 +2699,7 @@ export function GeoBizKeywordTracker() {
                           <div className="flex items-center gap-2">
                             <MapPin className="w-4 h-4 text-[#6366f1] shrink-0" />
                             <div className="flex flex-col">
-                              <span className="font-normal text-text-primary font-mono text-[13px]">
+                              <span className="font-normal text-text-primary font-sans tabular-nums text-[13px]">
                                 {p.pincode} <span className="font-sans font-normal text-text-secondary text-[12px]">({p.area}, {p.city})</span>
                               </span>
                               <span className="text-[11px] text-text-tertiary">
@@ -2755,7 +2755,7 @@ export function GeoBizKeywordTracker() {
 
             <div className="flex items-center gap-2 text-[12px] text-text-secondary font-normal">
               <span>Base Pincode:</span>
-              <span className="font-normal text-text-primary font-mono">{activeListing.pincode}</span>
+              <span className="font-normal text-text-primary font-sans tabular-nums">{activeListing.pincode}</span>
             </div>
           </div>
 
@@ -2879,7 +2879,7 @@ export function GeoBizKeywordTracker() {
               <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
               <span>Location:</span>
               <strong className="text-text-primary">{currentPincodeObj.area}, {currentPincodeObj.city}</strong>
-              <span className="text-text-tertiary font-mono text-[11px]">({currentPincodeObj.pincode})</span>
+              <span className="text-text-tertiary font-sans tabular-nums text-[11px]">({currentPincodeObj.pincode})</span>
             </div>
 
             <div className="flex items-center gap-1.5 bg-bg-page border border-border-default/80 px-2.5 py-1 rounded-lg">
@@ -3053,7 +3053,7 @@ export function GeoBizKeywordTracker() {
                   <tr key={outlet.id} className={`hover:bg-bg-surface-secondary/70 transition-colors ${outlet.isYou ? 'bg-indigo-50/20' : ''}`}>
                     {/* S.No. Serial Number */}
                     <td className="px-4 py-3.5 align-middle text-center">
-                      <span className="w-7 h-7 rounded-lg bg-bg-surface-secondary text-text-secondary font-normal text-[12px] flex items-center justify-center font-mono border border-border-default/80 mx-auto">
+                      <span className="w-7 h-7 rounded-lg bg-bg-surface-secondary text-text-secondary font-normal text-[12px] flex items-center justify-center font-sans tabular-nums border border-border-default/80 mx-auto">
                         {idx + 1}
                       </span>
                     </td>
@@ -3103,7 +3103,7 @@ export function GeoBizKeywordTracker() {
                     </td>
 
                     {/* Distance */}
-                    <td className="px-4 py-3.5 align-middle text-center font-normal text-text-secondary font-mono">
+                    <td className="px-4 py-3.5 align-middle text-center font-normal text-text-secondary font-sans tabular-nums">
                       {outlet.distance}
                     </td>
 
@@ -3311,7 +3311,7 @@ export function GeoBizKeywordTracker() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-text-tertiary shrink-0" />
-                <span className="font-mono font-normal">{inspectedOutlet.phone}</span>
+                <span className="font-sans tabular-nums font-normal">{inspectedOutlet.phone}</span>
               </div>
             </div>
 
@@ -3338,11 +3338,11 @@ export function GeoBizKeywordTracker() {
             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-default">
               <div className="p-3 rounded-xl bg-bg-page border border-border-default/80">
                 <div className="text-[11px] font-normal text-text-secondary">Google Local Rank</div>
-                <div className="text-[20px] font-normal text-on-error-container mt-0.5 font-mono">#{inspectedOutlet.rank.toFixed(2)}</div>
+                <div className="text-[20px] font-normal text-on-error-container mt-0.5 font-sans tabular-nums">#{inspectedOutlet.rank.toFixed(2)}</div>
               </div>
               <div className="p-3 rounded-xl bg-bg-page border border-border-default/80">
                 <div className="text-[11px] font-normal text-text-secondary">Share of Voice</div>
-                <div className="text-[20px] font-normal text-[#6366f1] mt-0.5 font-mono">{inspectedOutlet.shareOfVoice}%</div>
+                <div className="text-[20px] font-normal text-[#6366f1] mt-0.5 font-sans tabular-nums">{inspectedOutlet.shareOfVoice}%</div>
               </div>
             </div>
 

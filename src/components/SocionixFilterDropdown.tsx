@@ -75,21 +75,21 @@ export function SocionixMultiFilter({
         }}
         className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
           selected.length > 0
-            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+            ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs'
+            : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
         }`}
       >
-        <span className="truncate font-bold socionix-filter-font">{label}</span>
+        <span className="truncate font-normal socionix-filter-font">{label}</span>
         <div className="flex items-center gap-1.5 shrink-0">
           {selected.length > 0 && (
-            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
+            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary text-white text-[10px] font-normal">
               {selected.length}
             </span>
           )}
           <ChevronDown
             size={14}
-            className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-blue-600' : ''
+            className={`text-text-tertiary shrink-0 transition-transform duration-200 ${
+              isOpen ? 'rotate-180 text-primary' : ''
             }`}
           />
         </div>
@@ -99,10 +99,10 @@ export function SocionixMultiFilter({
         <div
           className={`absolute top-full mt-2 ${
             align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto'
-          } min-w-[210px] sm:min-w-[260px] max-w-[min(340px,calc(100vw-2rem))] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
+          } min-w-[210px] sm:min-w-[260px] max-w-[min(340px,calc(100vw-2rem))] w-max bg-bg-surface border border-border-default/90 shadow-2xl shadow-slate-900/15 rounded-xl overflow-hidden z-50 animate-scale-in flex flex-col`}
         >
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
-            <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
+          <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between bg-bg-surface shrink-0">
+            <span className="text-[11px] font-normal uppercase text-text-tertiary tracking-wider block">
               {label}
             </span>
             {selected.length > 0 && (
@@ -112,7 +112,7 @@ export function SocionixMultiFilter({
                   e.stopPropagation();
                   onChange([]);
                 }}
-                className="text-[11.5px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                className="text-[12px] font-normal text-error hover:underline cursor-pointer"
               >
                 Clear ({selected.length})
               </button>
@@ -120,7 +120,7 @@ export function SocionixMultiFilter({
           </div>
 
           {showSearch && (
-            <div className="p-2.5 pb-1 border-b border-slate-100/80 bg-slate-50/50 shrink-0">
+            <div className="p-2.5 pb-1 border-b border-border-default/80 bg-bg-page/50 shrink-0">
               <div className="relative">
                 <input
                   type="text"
@@ -128,9 +128,9 @@ export function SocionixMultiFilter({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 rounded-lg text-[12px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                  className="w-full h-8 pl-8 pr-3 bg-bg-surface border border-border-default rounded-lg text-[12px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary transition-all"
                 />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-text-tertiary absolute left-2.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
           )}
@@ -143,11 +143,11 @@ export function SocionixMultiFilter({
                   <label
                     key={opt.value}
                     className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
-                      isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                      isChecked ? 'bg-primary-container/70 hover:bg-primary-container' : 'hover:bg-bg-surface-secondary'
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="text-[13px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1 flex items-center gap-2">
+                    <span className="text-[13px] font-normal text-text-primary leading-snug break-words flex-1 pr-1 flex items-center gap-2">
                       {opt.dotColor && (
                         <span
                           className="w-2 h-2 rounded-full shrink-0"
@@ -163,10 +163,10 @@ export function SocionixMultiFilter({
                       onChange={() => toggleOption(opt.value)}
                     />
                     <div
-                      className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                      className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all shrink-0 ${
                         isChecked
-                          ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs'
-                          : 'border-slate-300 bg-white hover:border-slate-400'
+                          ? 'bg-primary border-primary text-white shadow-2xs'
+                          : 'border-border-emphasis bg-bg-surface hover:border-border-emphasis'
                       }`}
                     >
                       {isChecked && <Check size={13} strokeWidth={3} />}
@@ -175,7 +175,7 @@ export function SocionixMultiFilter({
                 );
               })
             ) : (
-              <div className="py-4 text-center text-[12.5px] text-slate-400 font-medium">
+              <div className="py-4 text-center text-[13px] text-text-tertiary font-normal">
                 No matching options found
               </div>
             )}
@@ -245,15 +245,15 @@ export function SocionixSingleFilter({
         }}
         className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
           isSelected
-            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+            ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs'
+            : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
         }`}
       >
-        <span className="truncate font-bold socionix-filter-font">{buttonText}</span>
+        <span className="truncate font-normal socionix-filter-font">{buttonText}</span>
         <ChevronDown
           size={14}
-          className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-blue-600' : ''
+          className={`text-text-tertiary shrink-0 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-primary' : ''
           }`}
         />
       </button>
@@ -262,10 +262,10 @@ export function SocionixSingleFilter({
         <div
           className={`absolute top-full mt-2 ${
             align === 'right' ? 'right-0 left-auto' : 'left-0 right-auto'
-          } min-w-[200px] sm:min-w-[240px] max-w-[min(320px,calc(100vw-2rem))] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}
+          } min-w-[200px] sm:min-w-[240px] max-w-[min(320px,calc(100vw-2rem))] w-max bg-bg-surface border border-border-default/90 shadow-2xl shadow-slate-900/15 rounded-xl overflow-hidden z-50 animate-scale-in flex flex-col`}
         >
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
-            <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
+          <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between bg-bg-surface shrink-0">
+            <span className="text-[11px] font-normal uppercase text-text-tertiary tracking-wider block">
               {label}
             </span>
             {isSelected && (
@@ -276,7 +276,7 @@ export function SocionixSingleFilter({
                   onChange(defaultValue);
                   setIsOpen(false);
                 }}
-                className="text-[11.5px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                className="text-[12px] font-normal text-error hover:underline cursor-pointer"
               >
                 Clear
               </button>
@@ -284,7 +284,7 @@ export function SocionixSingleFilter({
           </div>
 
           {showSearch && (
-            <div className="p-2.5 pb-1 border-b border-slate-100/80 bg-slate-50/50 shrink-0">
+            <div className="p-2.5 pb-1 border-b border-border-default/80 bg-bg-page/50 shrink-0">
               <div className="relative">
                 <input
                   type="text"
@@ -292,9 +292,9 @@ export function SocionixSingleFilter({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 rounded-lg text-[12px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                  className="w-full h-8 pl-8 pr-3 bg-bg-surface border border-border-default rounded-lg text-[12px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary transition-all"
                 />
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-text-tertiary absolute left-2.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
           )}
@@ -314,8 +314,8 @@ export function SocionixSingleFilter({
                     }}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left cursor-pointer select-none transition-colors ${
                       active
-                        ? 'bg-blue-50/80 text-blue-700 font-bold'
-                        : 'text-slate-800 font-medium hover:bg-slate-50'
+                        ? 'bg-primary-container/80 text-primary font-normal'
+                        : 'text-text-primary font-normal hover:bg-bg-surface-secondary'
                     }`}
                   >
                     <span className="text-[13px] leading-snug flex items-center gap-2 truncate">
@@ -327,12 +327,12 @@ export function SocionixSingleFilter({
                       )}
                       <span className="truncate">{opt.label}</span>
                     </span>
-                    {active && <Check size={14} className="text-[#1867FF] shrink-0" strokeWidth={2.5} />}
+                    {active && <Check size={14} className="text-primary shrink-0" strokeWidth={2.5} />}
                   </button>
                 );
               })
             ) : (
-              <div className="py-4 text-center text-[12.5px] text-slate-400 font-medium">
+              <div className="py-4 text-center text-[13px] text-text-tertiary font-normal">
                 No matching options found
               </div>
             )}

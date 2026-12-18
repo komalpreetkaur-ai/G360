@@ -144,10 +144,10 @@ export function GeoBizReviewsCharts({
     <div className="flex flex-col gap-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">
+        <h2 className="text-[14px] font-normal text-text-primary tracking-tight">
           Graphical Analysis
         </h2>
-        <div className="flex items-center gap-1 bg-white border border-slate-200/80 rounded-xl p-1 shadow-2xs">
+        <div className="flex items-center gap-1 bg-bg-surface border border-border-default/80 rounded-xl p-1 shadow-2xs">
           {(['Daily', 'Weekly', 'Monthly'] as const).map((g) => (
             <button
               key={g}
@@ -156,10 +156,10 @@ export function GeoBizReviewsCharts({
                 onGranularityChange(g);
                 setActiveNodeIdx(null);
               }}
-              className={`px-3 py-1 rounded-lg text-[11.5px] font-extrabold transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                 granularity === g
-                  ? 'bg-[#1867FF] text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-primary text-white shadow-2xs'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               {g}
@@ -173,26 +173,26 @@ export function GeoBizReviewsCharts({
         {/* LEFT COLUMN: Reviews & Ratings overview cards */}
         <div className="lg:col-span-5 flex flex-col gap-5">
           {/* Reviews Summary Card */}
-          <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex items-center justify-between gap-6">
+          <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex items-center justify-between gap-6">
             <div className="flex flex-col">
-              <span className="text-[12px] font-extrabold text-slate-400 uppercase tracking-wider">
+              <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">
                 Reviews
               </span>
-              <span className="text-[38px] font-black text-[#1867FF] leading-none mt-1 tabular-nums">
+              <span className="text-[25px] font-normal text-primary leading-none mt-1 tabular-nums">
                 212,190
               </span>
-              <span className="text-[11px] font-bold text-slate-400 mt-1.5">Total Reviews</span>
+              <span className="text-[11px] font-normal text-text-tertiary mt-1.5">Total Reviews</span>
             </div>
 
-            <div className="flex-1 flex flex-col gap-3 font-bold text-[12px]">
+            <div className="flex-1 flex flex-col gap-3 font-normal text-[12px]">
               {/* Manual Reply */}
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500">
-                    <span className="font-extrabold text-slate-800">152,776</span> Manual Reply
+                  <span className="text-text-secondary">
+                    <span className="font-normal text-text-primary">152,776</span> Manual Reply
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
                   <div className="h-full bg-primary rounded-full" style={{ width: '72%' }} />
                 </div>
               </div>
@@ -200,53 +200,53 @@ export function GeoBizReviewsCharts({
               {/* Auto Reply */}
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500">
-                    <span className="font-extrabold text-slate-800">38,194</span> Auto Reply
+                  <span className="text-text-secondary">
+                    <span className="font-normal text-text-primary">38,194</span> Auto Reply
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: '18%' }} />
+                <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
+                  <div className="h-full bg-success rounded-full" style={{ width: '18%' }} />
                 </div>
               </div>
 
               {/* Un-replied */}
               <div className="flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500">
-                    <span className="font-extrabold text-slate-800">21,220</span> Un-replied
+                  <span className="text-text-secondary">
+                    <span className="font-normal text-text-primary">21,220</span> Un-replied
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="h-full bg-[#1867FF] rounded-full" style={{ width: '10%' }} />
+                <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
+                  <div className="h-full bg-primary rounded-full" style={{ width: '10%' }} />
                 </div>
               </div>
             </div>
           </div>
 
           {/* Ratings overview Card */}
-          <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex-1 flex flex-col justify-between gap-4">
-            <div className="flex items-center gap-1.5 text-[14px] font-black text-slate-800">
+          <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex-1 flex flex-col justify-between gap-4">
+            <div className="flex items-center gap-1.5 text-[14px] font-normal text-text-primary">
               <span>Ratings overview</span>
-              <HelpCircle size={14} className="text-slate-400" />
+              <HelpCircle size={14} className="text-text-tertiary" />
             </div>
 
             <div className="flex items-baseline gap-2">
-              <span className="text-[42px] font-black text-slate-800 leading-none tabular-nums">
+              <span className="text-[25px] font-normal text-text-primary leading-none tabular-nums">
                 4.08
               </span>
-              <span className="text-[12px] font-extrabold text-slate-400">
+              <span className="text-[12px] font-normal text-text-tertiary">
                 based on 212,190 ratings
               </span>
             </div>
 
-            <div className="flex items-center gap-1 text-amber-400 -mt-1.5">
+            <div className="flex items-center gap-1 text-warning -mt-1.5">
               {[1, 2, 3, 4].map((s) => (
                 <Star key={s} size={18} fill="currentColor" />
               ))}
               <Star size={18} fill="currentColor" className="opacity-40" />
             </div>
 
-            <div className="flex flex-col gap-2.5 mt-1 text-[12px] font-bold">
+            <div className="flex flex-col gap-2.5 mt-1 text-[12px] font-normal">
               {[
                 { label: 'Excellent', count: '152,776', pct: '72%' },
                 { label: 'Very Good', count: '38,194', pct: '18%' },
@@ -255,11 +255,11 @@ export function GeoBizReviewsCharts({
                 { label: 'Terrible', count: '4,246', pct: '2%' },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between gap-3">
-                  <span className="w-16 text-slate-400">{row.label}</span>
-                  <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <span className="w-16 text-text-tertiary">{row.label}</span>
+                  <div className="flex-1 h-2 rounded-full bg-bg-surface-secondary overflow-hidden">
                     <div className="h-full bg-primary rounded-full" style={{ width: row.pct }} />
                   </div>
-                  <span className="w-16 text-right text-slate-800 font-extrabold tabular-nums">
+                  <span className="w-16 text-right text-text-primary font-normal tabular-nums">
                     {row.count}
                   </span>
                 </div>
@@ -269,21 +269,21 @@ export function GeoBizReviewsCharts({
         </div>
 
         {/* RIGHT CARD: Review Trends Smooth Area Chart */}
-        <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-4">
+        <div className="lg:col-span-7 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-4">
           {/* Card Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-4">
             <div className="flex items-center gap-2.5">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
+                  <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                     Review Trends
                   </h3>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 text-[#1867FF] text-[10.5px] font-extrabold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container border border-primary-container text-primary text-[11px] font-normal">
                     <TrendingUp size={11} />
                     {granularity}
                   </span>
                 </div>
-                <p className="text-[12px] text-slate-500 font-semibold mt-0.5">
+                <p className="text-[12px] text-text-secondary font-normal mt-0.5">
                   {isRating
                     ? 'Star rating trajectory across active locations'
                     : 'Incoming customer review volume over time'}
@@ -292,16 +292,16 @@ export function GeoBizReviewsCharts({
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center bg-slate-100/80 p-1 rounded-xl">
+              <div className="flex items-center bg-bg-surface-secondary/80 p-1 rounded-xl">
                 {(['Average Rating', 'Review Count'] as const).map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => onMetricTypeChange(m)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-normal transition-all cursor-pointer ${
                       metricType === m
-                        ? 'bg-white text-[#1867FF] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-bg-surface text-primary shadow-2xs'
+                        : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
                     {m}
@@ -312,7 +312,7 @@ export function GeoBizReviewsCharts({
               <button
                 type="button"
                 onClick={onExport}
-                className="w-8 h-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 hover:text-[#1867FF] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary hover:text-primary flex items-center justify-center transition-colors cursor-pointer"
                 title="Export Chart Data"
               >
                 <Download size={14} />
@@ -324,15 +324,15 @@ export function GeoBizReviewsCharts({
           <div className="w-full h-[230px] relative">
             {/* Floating Hover Readout */}
             {activeCoord && (
-              <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50/90 border border-slate-200/70 mb-2 text-[11.5px] font-bold">
-                <span className="text-slate-500">
+              <div className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-bg-page/90 border border-border-default/70 mb-2 text-[12px] font-normal">
+                <span className="text-text-secondary">
                   Selected Period:{' '}
-                  <strong className="text-slate-800 font-extrabold">{activeCoord.label}</strong>
+                  <strong className="text-text-primary font-normal">{activeCoord.label}</strong>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[#1867FF] font-black tabular-nums">
+                <span className="inline-flex items-center gap-1.5 text-primary font-normal tabular-nums">
                   {isRating ? (
                     <>
-                      <Star size={12} className="fill-amber-400 text-amber-400" />
+                      <Star size={12} className="fill-amber-400 text-warning" />
                       {activeCoord.val.toFixed(1)} / 5.0 Avg Rating
                     </>
                   ) : (
@@ -374,7 +374,7 @@ export function GeoBizReviewsCharts({
                       x="38"
                       y={y + 3.5}
                       textAnchor="end"
-                      className="text-[10px] font-extrabold fill-slate-400 tabular-nums"
+                      className="text-[10px] font-normal fill-slate-400 tabular-nums"
                     >
                       {isRating ? tick.toFixed(1) : tick.toLocaleString()}
                     </text>
@@ -428,7 +428,7 @@ export function GeoBizReviewsCharts({
                       x={pt.x}
                       y={202}
                       textAnchor="middle"
-                      className={`text-[10px] font-extrabold ${
+                      className={`text-[10px] font-normal ${
                         isActive ? 'fill-[#1867FF]' : 'fill-slate-400'
                       }`}
                     >
@@ -441,32 +441,32 @@ export function GeoBizReviewsCharts({
           </div>
 
           {/* Bottom Metric Summary Footer */}
-          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-[11.5px]">
-            <div className="rounded-xl bg-slate-50/80 border border-slate-100 px-3 py-2">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-border-default text-[12px]">
+            <div className="rounded-xl bg-bg-page/80 border border-border-default px-3 py-2">
+              <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
                 Period Avg
               </span>
-              <span className="text-[13px] font-black text-slate-800 tabular-nums">
+              <span className="text-[13px] font-normal text-text-primary tabular-nums">
                 {isRating
                   ? `${chartGeom.avgVal.toFixed(2)} ★`
                   : `${Math.round(chartGeom.avgVal).toLocaleString()} / period`}
               </span>
             </div>
-            <div className="rounded-xl bg-slate-50/80 border border-slate-100 px-3 py-2">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="rounded-xl bg-bg-page/80 border border-border-default px-3 py-2">
+              <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
                 Peak High
               </span>
-              <span className="text-[13px] font-black text-[#1867FF] tabular-nums">
+              <span className="text-[13px] font-normal text-primary tabular-nums">
                 {isRating
                   ? `${chartGeom.peakVal.toFixed(1)} ★`
                   : `${chartGeom.peakVal.toLocaleString()} reviews`}
               </span>
             </div>
-            <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 px-3 py-2">
-              <span className="block text-[10px] font-bold text-emerald-600 uppercase tracking-wider">
+            <div className="rounded-xl bg-success-container/70 border border-success-container px-3 py-2">
+              <span className="block text-[10px] font-normal text-success-dark uppercase tracking-wider">
                 Trend Lift
               </span>
-              <span className="text-[13px] font-black text-emerald-700 tabular-nums">
+              <span className="text-[13px] font-normal text-on-success-container tabular-nums">
                 +6.4% positive
               </span>
             </div>

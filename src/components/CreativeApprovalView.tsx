@@ -79,7 +79,7 @@ function StatusBadge({ status, comments }: { status: StatusVal; comments?: strin
   const c = config[status];
   return (
     <div className="flex items-center gap-1.5 select-none">
-      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
+      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-normal border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
         <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
         {c.label}
       </span>
@@ -88,7 +88,7 @@ function StatusBadge({ status, comments }: { status: StatusVal; comments?: strin
           <Info size={13.5} />
           
           {/* Comments Tooltip */}
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-slate-900 text-white rounded-lg p-2.5 shadow-xl w-48 text-[11px] font-medium leading-relaxed hidden group-hover:block z-10 pointer-events-none text-center border border-white/5">
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 bg-slate-900 text-white rounded-lg p-2.5 shadow-xl w-48 text-[11px] font-normal leading-relaxed hidden group-hover:block z-10 pointer-events-none text-center border border-white/5">
             {comments}
           </div>
         </div>
@@ -371,7 +371,7 @@ export function CreativeApprovalView() {
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className={`fixed top-6 left-1/2 -translate-x-1/2 z-55 px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-[13.5px] font-bold text-white border ${
+            className={`fixed top-6 left-1/2 -translate-x-1/2 z-55 px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-[14px] font-normal text-white border ${
               toast.type === 'success' 
                 ? 'bg-success border-success-dark/10' 
                 : 'bg-error border-error-container/10'
@@ -387,14 +387,14 @@ export function CreativeApprovalView() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 select-none shrink-0">
         
         {/* Approved Card */}
-        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
               <BarChart2 size={18} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">APPROVED</span>
-              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalApproved}</span>
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider block">APPROVED</span>
+              <span className="text-[20px] font-normal text-text-primary mt-0.5 block">{totalApproved}</span>
             </div>
           </div>
           <div className="w-6 h-6 rounded-full bg-success-container/70 flex items-center justify-center text-success border border-success/15 shadow-sm">
@@ -403,14 +403,14 @@ export function CreativeApprovalView() {
         </div>
 
         {/* Pending Card */}
-        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
               <BarChart2 size={18} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">PENDING APPROVAL</span>
-              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalPending}</span>
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider block">PENDING APPROVAL</span>
+              <span className="text-[20px] font-normal text-text-primary mt-0.5 block">{totalPending}</span>
             </div>
           </div>
           <div className="w-6 h-6 rounded-full bg-warning-container/70 flex items-center justify-center text-warning border border-warning/15 shadow-sm">
@@ -419,14 +419,14 @@ export function CreativeApprovalView() {
         </div>
 
         {/* Rejected Card */}
-        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
               <BarChart2 size={18} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">REJECTED REQUESTS</span>
-              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalRejected}</span>
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider block">REJECTED REQUESTS</span>
+              <span className="text-[20px] font-normal text-text-primary mt-0.5 block">{totalRejected}</span>
             </div>
           </div>
           <div className="w-6 h-6 rounded-full bg-error-container/70 flex items-center justify-center text-error border border-error/15 shadow-sm">
@@ -435,14 +435,14 @@ export function CreativeApprovalView() {
         </div>
 
         {/* Total Card */}
-        <div className="bg-white border border-border-default rounded-[18px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-4.5 flex items-center justify-between shadow-sm relative overflow-hidden">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shadow-inner shrink-0">
               <BarChart2 size={18} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider block">TOTAL REQUESTS</span>
-              <span className="text-[20px] font-black text-text-primary mt-0.5 block">{totalCount}</span>
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider block">TOTAL REQUESTS</span>
+              <span className="text-[20px] font-normal text-text-primary mt-0.5 block">{totalCount}</span>
             </div>
           </div>
           <div className="w-6 h-6 rounded-full bg-primary-container/70 flex items-center justify-center text-primary border border-primary/15 shadow-sm">
@@ -463,7 +463,7 @@ export function CreativeApprovalView() {
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
               placeholder="Search approvals..."
-              className="w-[240px] h-10 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[12.5px] font-semibold text-text-primary focus:border-primary focus:outline-none transition-all placeholder:text-text-tertiary"
+              className="w-[240px] h-10 pl-11 pr-4 bg-bg-surface border border-border-default rounded-xl text-[13px] font-normal text-text-primary focus:border-primary focus:outline-none transition-all placeholder:text-text-tertiary"
             />
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary" />
           </div>
@@ -473,21 +473,21 @@ export function CreativeApprovalView() {
             <button 
               type="button" 
               onClick={() => setActiveDropdown(activeDropdown === 'platform' ? null : 'platform')}
-              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'platform' ? 'border-primary text-primary' : ''}`}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'platform' ? 'border-primary text-primary' : ''}`}
             >
               <span>Platform: {selectedPlatform ? selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1) : 'All'}</span>
               <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'platform' ? 'rotate(180deg)' : '' }} />
             </button>
             {activeDropdown === 'platform' && (
-              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
                 {['All', 'Facebook', 'Instagram'].map(p => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => { setSelectedPlatform(p === 'All' ? '' : p.toLowerCase()); setCurrentPage(1); setActiveDropdown(null); }}
-                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2.5 text-left text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
                       (p === 'All' && !selectedPlatform) || (selectedPlatform === p.toLowerCase())
-                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        ? 'text-primary bg-primary-container/20 font-normal' 
                         : 'text-text-secondary'
                     }`}
                   >
@@ -503,21 +503,21 @@ export function CreativeApprovalView() {
             <button 
               type="button" 
               onClick={() => setActiveDropdown(activeDropdown === 'type' ? null : 'type')}
-              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'type' ? 'border-primary text-primary' : ''}`}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'type' ? 'border-primary text-primary' : ''}`}
             >
               <span>Post Type: {selectedPostType || 'All'}</span>
               <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'type' ? 'rotate(180deg)' : '' }} />
             </button>
             {activeDropdown === 'type' && (
-              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
                 {['All', 'Image', 'Video'].map(t => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => { setSelectedPostType(t === 'All' ? '' : t); setCurrentPage(1); setActiveDropdown(null); }}
-                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2.5 text-left text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
                       (t === 'All' && !selectedPostType) || (selectedPostType === t)
-                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        ? 'text-primary bg-primary-container/20 font-normal' 
                         : 'text-text-secondary'
                     }`}
                   >
@@ -533,21 +533,21 @@ export function CreativeApprovalView() {
             <button 
               type="button" 
               onClick={() => setActiveDropdown(activeDropdown === 'status' ? null : 'status')}
-              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'status' ? 'border-primary text-primary' : ''}`}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'status' ? 'border-primary text-primary' : ''}`}
             >
               <span>Status: {selectedStatus || 'All'}</span>
               <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'status' ? 'rotate(180deg)' : '' }} />
             </button>
             {activeDropdown === 'status' && (
-              <div className="absolute top-full left-0 mt-1.5 w-40 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+              <div className="absolute top-full left-0 mt-1.5 w-40 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
                 {['All', 'Pending', 'Approved', 'Rejected'].map(s => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => { setSelectedStatus(s === 'All' ? '' : s); setCurrentPage(1); setActiveDropdown(null); }}
-                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2.5 text-left text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
                       (s === 'All' && !selectedStatus) || (selectedStatus === s)
-                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        ? 'text-primary bg-primary-container/20 font-normal' 
                         : 'text-text-secondary'
                     }`}
                   >
@@ -568,9 +568,9 @@ export function CreativeApprovalView() {
               type="button"
               onClick={() => setViewMode('table')}
               title="Table View"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white text-primary shadow-sm border border-border-default/50'
+                  ? 'bg-bg-surface text-primary shadow-sm border border-border-default/50'
                   : 'text-text-tertiary hover:text-text-secondary'
               }`}
             >
@@ -581,9 +581,9 @@ export function CreativeApprovalView() {
               type="button"
               onClick={() => setViewMode('card')}
               title="Card View"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                 viewMode === 'card'
-                  ? 'bg-white text-primary shadow-sm border border-border-default/50'
+                  ? 'bg-bg-surface text-primary shadow-sm border border-border-default/50'
                   : 'text-text-tertiary hover:text-text-secondary'
               }`}
             >
@@ -597,22 +597,22 @@ export function CreativeApprovalView() {
             <button 
               type="button" 
               onClick={() => setActiveDropdown(activeDropdown === 'date' ? null : 'date')}
-              className={`flex h-10 items-center gap-1.5 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'date' ? 'border-primary text-primary' : ''}`}
+              className={`flex h-10 items-center gap-1.5 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-colors ${activeDropdown === 'date' ? 'border-primary text-primary' : ''}`}
             >
               <Calendar size={14} className="text-text-tertiary" />
               <span>{dateRange}</span>
               <ChevronDown size={14} className="text-text-tertiary transition-transform duration-200" style={{ transform: activeDropdown === 'date' ? 'rotate(180deg)' : '' }} />
             </button>
             {activeDropdown === 'date' && (
-              <div className="absolute top-full right-0 mt-1.5 w-44 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+              <div className="absolute top-full right-0 mt-1.5 w-44 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
                 {['All Time', 'Today', 'Last 7 Days', 'Last 30 Days'].map(d => (
                   <button
                     key={d}
                     type="button"
                     onClick={() => { setDateRange(d); setCurrentPage(1); setActiveDropdown(null); }}
-                    className={`px-3.5 py-2.5 text-left text-[12.5px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2.5 text-left text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${
                       dateRange === d
-                        ? 'text-primary bg-primary-container/20 font-semibold' 
+                        ? 'text-primary bg-primary-container/20 font-normal' 
                         : 'text-text-secondary'
                     }`}
                   >
@@ -626,7 +626,7 @@ export function CreativeApprovalView() {
           {/* Detail Refine Toggle Button */}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center border border-border-default bg-white rounded-xl text-text-secondary hover:bg-bg-surface-secondary shadow-sm transition-all active:scale-95"
+            className="flex h-10 w-10 items-center justify-center border border-border-default bg-bg-surface rounded-xl text-text-secondary hover:bg-bg-surface-secondary shadow-sm transition-all active:scale-95"
             title="Refine filters"
           >
             <Filter size={15} />
@@ -640,20 +640,20 @@ export function CreativeApprovalView() {
         
         {viewMode === 'table' ? (
           /* TABLE VIEW MODE */
-          <div className="flex-1 bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
+          <div className="flex-1 bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
             <div className="overflow-auto flex-1">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
-                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
-                    <th className="px-4 py-3 w-16 text-center bg-bg-surface-secondary font-bold">S.No</th>
-                    <th className="px-4 py-3 w-[220px] bg-bg-surface-secondary font-bold">Date & Time</th>
-                    <th className="px-4 py-3 w-18 bg-bg-surface-secondary font-bold">Preview</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Type</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Platform</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Request Name</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Requested By</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Status</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold text-center w-16">Action</th>
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
+                    <th className="px-4 py-3 w-16 text-center bg-bg-surface-secondary font-normal">S.No</th>
+                    <th className="px-4 py-3 w-[220px] bg-bg-surface-secondary font-normal">Date & Time</th>
+                    <th className="px-4 py-3 w-18 bg-bg-surface-secondary font-normal">Preview</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Type</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Platform</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Request Name</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Requested By</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Status</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal text-center w-16">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -661,19 +661,19 @@ export function CreativeApprovalView() {
                     visibleApprovals.map((item, idx) => (
                       <tr 
                         key={item.id} 
-                        className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
+                        className="group border-b border-border-default bg-bg-surface transition-colors hover:bg-bg-surface-secondary"
                       >
                         {/* S.No */}
-                        <td className="px-4 py-3 text-center font-medium text-text-tertiary text-[12.5px] align-middle select-none">
+                        <td className="px-4 py-3 text-center font-normal text-text-tertiary text-[13px] align-middle select-none">
                           {idx + 1 + (currentPage - 1) * pageSize}
                         </td>
 
                         {/* Date & Time */}
                         <td className="px-4 py-3 align-middle">
-                          <div className="flex flex-col gap-0.5 text-text-secondary text-[11.5px] font-semibold">
+                          <div className="flex flex-col gap-0.5 text-text-secondary text-[12px] font-normal">
                             <div>Requested: {item.assignedDate}</div>
                             {item.status !== 'Pending' && (
-                              <div className="text-text-tertiary text-[11px] font-medium">
+                              <div className="text-text-tertiary text-[11px] font-normal">
                                 Resolved: {item.approvedDate}
                               </div>
                             )}
@@ -698,10 +698,10 @@ export function CreativeApprovalView() {
                         </td>
 
                         {/* Post Type */}
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle select-none">{item.type}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle select-none">{item.type}</td>
 
                         {/* Platform */}
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle">
                           <div className="flex items-center gap-2 select-none">
                             <PlatformIcon platform={item.platform} size={16} />
                             <span className="capitalize">{item.platform}</span>
@@ -709,10 +709,10 @@ export function CreativeApprovalView() {
                         </td>
 
                         {/* Request Name */}
-                        <td className="px-4 py-3 text-[12.5px] font-bold text-text-primary align-middle truncate max-w-[180px]">{item.requestName}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-primary align-middle truncate max-w-[180px]">{item.requestName}</td>
 
                         {/* Requested By */}
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.requestedBy}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.requestedBy}</td>
 
                         {/* Status badge */}
                         <td className="px-4 py-3 align-middle">
@@ -728,7 +728,7 @@ export function CreativeApprovalView() {
                               setIsRejectMode(false);
                               setRejectionReason('');
                             }}
-                            className="w-8 h-8 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors mx-auto"
+                            className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors mx-auto"
                             title="Review Request Details"
                           >
                             <MessageSquare size={14} className="text-primary" />
@@ -738,7 +738,7 @@ export function CreativeApprovalView() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={9} className="px-4 py-24 text-center text-text-tertiary text-[13px] font-medium">
+                      <td colSpan={9} className="px-4 py-24 text-center text-text-tertiary text-[13px] font-normal">
                         No approval requests match your filter options.
                       </td>
                     </tr>
@@ -748,10 +748,10 @@ export function CreativeApprovalView() {
             </div>
 
             {/* Pagination Footer */}
-            <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
+            <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-bg-surface text-[13px] font-normal text-text-secondary">
               
               {/* Counter */}
-              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+              <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
                 Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
               </span>
 
@@ -763,14 +763,14 @@ export function CreativeApprovalView() {
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm bg-white"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm bg-bg-surface"
                   title="Previous Page"
                 >
                   <ChevronLeft size={16} />
                 </button>
 
                 {/* Page index box */}
-                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm">
+                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[13px] font-normal bg-primary/5 shadow-sm">
                   {currentPage}
                 </span>
 
@@ -779,7 +779,7 @@ export function CreativeApprovalView() {
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm bg-white"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm bg-bg-surface"
                   title="Next Page"
                 >
                   <ChevronRight size={16} />
@@ -790,20 +790,20 @@ export function CreativeApprovalView() {
                   <button 
                     type="button"
                     onClick={() => setActiveDropdown(activeDropdown === 'page' ? null : 'page')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
+                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-normal text-text-secondary bg-bg-surface hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
                   >
                     <span>{pageSize} / page</span>
                     <ChevronDown size={14} className="text-text-tertiary" />
                   </button>
 
                   {activeDropdown === 'page' && (
-                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
+                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-40 flex flex-col">
                       {[10, 25, 50].map(size => (
                         <button
                           key={size}
                           type="button"
                           onClick={() => { setPageSize(size); setCurrentPage(1); setActiveDropdown(null); }}
-                          className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                          className={`px-3 py-1.5 text-left text-[12px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-normal' : 'text-text-secondary'}`}
                         >
                           {size} / page
                         </button>
@@ -823,14 +823,14 @@ export function CreativeApprovalView() {
                 visibleApprovals.map((item) => (
                   <div 
                     key={item.id}
-                    className="group bg-white border border-border-default rounded-[16px] overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all h-full flex flex-col"
+                    className="group bg-bg-surface border border-border-default rounded-xl overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all h-full flex flex-col"
                   >
                     {/* Visual Area */}
                     <div className="relative aspect-video bg-bg-surface-secondary overflow-hidden flex items-center justify-center border-b border-border-default">
                       {item.isPlaceholder ? (
                         <div className="w-full h-full flex flex-col items-center justify-center text-text-tertiary gap-1 bg-primary-container/10">
                           <ImageIcon size={32} />
-                          <span className="text-[11px] font-bold">No Image Attached</span>
+                          <span className="text-[11px] font-normal">No Image Attached</span>
                         </div>
                       ) : (
                         <img 
@@ -844,7 +844,7 @@ export function CreativeApprovalView() {
                         <StatusBadge status={item.status} comments={item.comments} />
                       </div>
                       {/* Platform Indicator */}
-                      <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-[2px] p-1.5 rounded-lg border border-border-default/45 shadow-sm">
+                      <div className="absolute bottom-3 left-3 bg-bg-surface/95 backdrop-blur-[2px] p-1.5 rounded-lg border border-border-default/45 shadow-sm">
                         <PlatformIcon platform={item.platform} size={15} />
                       </div>
                     </div>
@@ -852,22 +852,22 @@ export function CreativeApprovalView() {
                     {/* Details Area */}
                     <div className="p-4 flex flex-col gap-2 flex-1 min-w-0">
                       <div className="flex justify-between items-start gap-2">
-                        <h3 className="text-[13.5px] font-bold text-text-primary truncate">{item.requestName}</h3>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-bg-surface-secondary text-text-secondary border border-border-default/60">
+                        <h3 className="text-[14px] font-normal text-text-primary truncate">{item.requestName}</h3>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-normal bg-bg-surface-secondary text-text-secondary border border-border-default/60">
                           {item.type}
                         </span>
                       </div>
                       
-                      <div className="flex flex-col gap-0.5 text-[11.5px] text-text-secondary">
+                      <div className="flex flex-col gap-0.5 text-[12px] text-text-secondary">
                         <div>
-                          <span className="text-text-tertiary font-semibold">Requested By:</span> {item.requestedBy}
+                          <span className="text-text-tertiary font-normal">Requested By:</span> {item.requestedBy}
                         </div>
                         <div>
-                          <span className="text-text-tertiary font-semibold">Assigned On:</span> {item.assignedDate}
+                          <span className="text-text-tertiary font-normal">Assigned On:</span> {item.assignedDate}
                         </div>
                         {item.status !== 'Pending' && (
                           <div className="truncate">
-                            <span className="text-text-tertiary font-semibold">Resolved By:</span> {item.approvedBy} ({item.approvedDate})
+                            <span className="text-text-tertiary font-normal">Resolved By:</span> {item.approvedBy} ({item.approvedDate})
                           </div>
                         )}
                       </div>
@@ -875,7 +875,7 @@ export function CreativeApprovalView() {
 
                     {/* Footer Action Area */}
                     <div className="border-t border-border-default px-4 py-3 bg-bg-surface-secondary/20 flex justify-between items-center shrink-0">
-                      <span className="text-[11px] text-text-tertiary font-semibold truncate max-w-[150px]">
+                      <span className="text-[11px] text-text-tertiary font-normal truncate max-w-[150px]">
                         {item.status !== 'Pending' && item.comments ? `"${item.comments}"` : 'No reviews yet'}
                       </span>
                       <button
@@ -885,7 +885,7 @@ export function CreativeApprovalView() {
                           setIsRejectMode(false);
                           setRejectionReason('');
                         }}
-                        className="h-8 px-3 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-[11px] font-bold text-primary flex items-center gap-1.5 shadow-sm transition-all cursor-pointer select-none active:scale-[0.97]"
+                        className="h-8 px-3 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[11px] font-normal text-primary flex items-center gap-1.5 shadow-sm transition-all cursor-pointer select-none active:scale-[0.97]"
                       >
                         <MessageSquare size={12} />
                         <span>Review</span>
@@ -894,15 +894,15 @@ export function CreativeApprovalView() {
                   </div>
                 ))
               ) : (
-                <div className="col-span-full py-24 text-center text-text-tertiary text-[13px] font-medium">
+                <div className="col-span-full py-24 text-center text-text-tertiary text-[13px] font-normal">
                   No approval requests match your filter options.
                 </div>
               )}
             </div>
 
             {/* Pagination Footer (under Card list) */}
-            <div className="h-16 mt-6 px-6 border border-border-default rounded-[18px] flex items-center justify-between select-none bg-white text-[13px] font-medium text-text-secondary shrink-0">
-              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+            <div className="h-16 mt-6 px-6 border border-border-default rounded-[20px] flex items-center justify-between select-none bg-bg-surface text-[13px] font-normal text-text-secondary shrink-0">
+              <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
                 Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
               </span>
 
@@ -911,18 +911,18 @@ export function CreativeApprovalView() {
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-white shadow-sm bg-white"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-bg-surface shadow-sm bg-bg-surface"
                 >
                   <ChevronLeft size={16} />
                 </button>
-                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm animate-scaleIn">
+                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[13px] font-normal bg-primary/5 shadow-sm animate-scaleIn">
                   {currentPage}
                 </span>
                 <button 
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-white shadow-sm bg-white"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer bg-bg-surface shadow-sm bg-bg-surface"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -931,20 +931,20 @@ export function CreativeApprovalView() {
                   <button 
                     type="button"
                     onClick={() => setActiveDropdown(activeDropdown === 'page' ? null : 'page')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer shadow-sm"
+                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-normal text-text-secondary bg-bg-surface hover:bg-bg-surface-secondary cursor-pointer shadow-sm"
                   >
                     <span>{pageSize} / page</span>
                     <ChevronDown size={14} className="text-text-tertiary" />
                   </button>
 
                   {activeDropdown === 'page' && (
-                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-45 flex flex-col">
+                    <div className="absolute bottom-full right-0 mb-1.5 w-28 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-45 flex flex-col">
                       {[10, 25, 50].map(size => (
                         <button
                           key={size}
                           type="button"
                           onClick={() => { setPageSize(size); setCurrentPage(1); setActiveDropdown(null); }}
-                          className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                          className={`px-3 py-1.5 text-left text-[12px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-normal' : 'text-text-secondary'}`}
                         >
                           {size} / page
                         </button>
@@ -978,21 +978,21 @@ export function CreativeApprovalView() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', ease: [0.34, 1.56, 0.64, 1], duration: 0.32 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[500px] bg-white border-l border-border-default shadow-2xl z-50 flex flex-col text-left font-sans"
+              className="fixed top-0 right-0 h-full w-full max-w-[500px] bg-bg-surface border-l border-border-default shadow-xl z-50 flex flex-col text-left font-sans"
             >
               {/* Header */}
-              <div className="h-[64px] border-b border-border-default px-6 flex items-center gap-4 shrink-0 bg-white select-none">
+              <div className="h-[64px] border-b border-border-default px-6 flex items-center gap-4 shrink-0 bg-bg-surface select-none">
                 <button 
                   onClick={() => setSelectedItem(null)}
                   className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
                   <X size={20} />
                 </button>
-                <h3 className="text-[16px] font-bold text-text-primary">{selectedItem.requestName}</h3>
+                <h3 className="text-[16px] font-normal text-text-primary">{selectedItem.requestName}</h3>
               </div>
 
               {/* Scrollable Body */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-bg-surface">
                 
                 {/* Content Row: Avatar + Image Card */}
                 <div className="flex gap-3">
@@ -1010,7 +1010,7 @@ export function CreativeApprovalView() {
                       {selectedItem.isPlaceholder ? (
                         <div className="w-full aspect-video rounded-xl bg-primary-container/10 border border-border-default flex flex-col items-center justify-center text-primary-light gap-2">
                           <ImageIcon size={36} />
-                          <span className="text-[11px] font-bold">No Image Attached</span>
+                          <span className="text-[11px] font-normal">No Image Attached</span>
                         </div>
                       ) : (
                         <img 
@@ -1022,7 +1022,7 @@ export function CreativeApprovalView() {
                     </div>
 
                     {/* Metadata stack */}
-                    <div className="flex justify-between items-center text-[11px] text-text-tertiary font-bold px-1 select-none">
+                    <div className="flex justify-between items-center text-[11px] text-text-tertiary font-normal px-1 select-none">
                       <span>{selectedItem.requestedBy}</span>
                       <span>{formatDisplayDate(selectedItem.assignedDate)}</span>
                     </div>
@@ -1036,8 +1036,8 @@ export function CreativeApprovalView() {
                       <Check size={12} strokeWidth={3.5} />
                     </div>
                     <div>
-                      <div className="text-success text-[13px] font-black uppercase tracking-wider">Approved Request</div>
-                      <p className="text-text-secondary text-[12.5px] font-semibold mt-1">
+                      <div className="text-success text-[13px] font-normal uppercase tracking-wider">Approved Request</div>
+                      <p className="text-text-secondary text-[13px] font-normal mt-1">
                         This creative request is approved by - {selectedItem.approvedBy} ({selectedItem.approvedBy.toLowerCase().replace(' ', '')}@gmail.com)
                       </p>
                     </div>
@@ -1050,12 +1050,12 @@ export function CreativeApprovalView() {
                       <X size={12} strokeWidth={3.5} />
                     </div>
                     <div>
-                      <div className="text-error text-[13px] font-black uppercase tracking-wider">Rejected Request</div>
-                      <p className="text-text-secondary text-[12.5px] font-semibold mt-1">
+                      <div className="text-error text-[13px] font-normal uppercase tracking-wider">Rejected Request</div>
+                      <p className="text-text-secondary text-[13px] font-normal mt-1">
                         This creative request is rejected by - {selectedItem.approvedBy} ({selectedItem.approvedBy.toLowerCase().replace(' ', '')}@gmail.com)
                       </p>
                       {selectedItem.comments && (
-                        <div className="mt-2 text-text-tertiary text-[11.5px] font-medium leading-relaxed italic">
+                        <div className="mt-2 text-text-tertiary text-[12px] font-normal leading-relaxed italic">
                           Reason: "{selectedItem.comments}"
                         </div>
                       )}
@@ -1074,7 +1074,7 @@ export function CreativeApprovalView() {
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                           </svg>
                         </div>
-                        <div className="bg-bg-surface-secondary/70 border border-border-default/80 rounded-2xl px-4 py-2 text-[12.5px] text-text-primary font-medium max-w-[80%] leading-relaxed">
+                        <div className="bg-bg-surface-secondary/70 border border-border-default/80 rounded-xl px-4 py-2 text-[13px] text-text-primary font-normal max-w-[80%] leading-relaxed">
                           {msg}
                         </div>
                       </div>
@@ -1085,17 +1085,17 @@ export function CreativeApprovalView() {
               </div>
 
               {/* Footer review controls */}
-              <div className="p-6 border-t border-border-default shrink-0 bg-white space-y-4">
+              <div className="p-6 border-t border-border-default shrink-0 bg-bg-surface space-y-4">
                 {selectedItem.status === 'Pending' ? (
                   <>
                     {/* Chat Type Box */}
-                    <div className="border border-border-default bg-[#F8FAFC] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
+                    <div className="border border-border-default bg-bg-page rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
                       <input 
                         type="text"
                         value={messageText}
                         onChange={(e) => setMessageText(e.target.value)}
                         placeholder="Type a message"
-                        className="flex-1 bg-transparent border-none outline-none text-[13px] text-text-primary placeholder:text-text-tertiary font-semibold"
+                        className="flex-1 bg-transparent border-none outline-none text-[13px] text-text-primary placeholder:text-text-tertiary font-normal"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             handleSendMessage();
@@ -1105,7 +1105,7 @@ export function CreativeApprovalView() {
                       <button
                         onClick={handleSendMessage}
                         disabled={!messageText.trim()}
-                        className="w-8 h-8 rounded-full bg-primary hover:bg-primary-dark disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed flex items-center justify-center text-white cursor-pointer transition-colors shadow-sm"
+                        className="w-8 h-8 rounded-full bg-primary hover:bg-primary-dark disabled:bg-border-default disabled:text-text-tertiary disabled:cursor-not-allowed flex items-center justify-center text-white cursor-pointer transition-colors shadow-sm"
                       >
                         <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current rotate-45 -translate-x-[1px] translate-y-[1px]" fill="currentColor">
                           <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
@@ -1117,7 +1117,7 @@ export function CreativeApprovalView() {
                     <div className="flex items-center justify-between gap-3 pt-2">
                       <button
                         type="button"
-                        className="h-10 px-4.5 border border-border-default bg-white text-text-secondary text-[12.5px] font-bold rounded-xl hover:bg-bg-surface-secondary transition-all shadow-sm cursor-pointer select-none active:scale-[0.98]"
+                        className="h-10 px-4.5 border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal rounded-xl hover:bg-bg-surface-secondary transition-all shadow-sm cursor-pointer select-none active:scale-[0.98]"
                       >
                         Re-upload Revised
                       </button>
@@ -1128,7 +1128,7 @@ export function CreativeApprovalView() {
                             setIsRejectMode(true);
                             setRejectionReason('');
                           }}
-                          className="h-10 px-4.5 border border-error/30 hover:bg-error-container text-error text-[12.5px] font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+                          className="h-10 px-4.5 border border-error/30 hover:bg-error-container text-error text-[13px] font-normal rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
                         >
                           <XCircle size={14} />
                           Reject
@@ -1136,7 +1136,7 @@ export function CreativeApprovalView() {
                         <button
                           type="button"
                           onClick={() => handleApprove(selectedItem.id)}
-                          className="h-10 px-5 bg-success hover:brightness-95 text-white text-[12.5px] font-bold rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+                          className="h-10 px-5 bg-success hover:brightness-95 text-white text-[13px] font-normal rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-1.5"
                         >
                           <CheckCircle2 size={14} />
                           Approve
@@ -1147,7 +1147,7 @@ export function CreativeApprovalView() {
                     {/* Rejection input flow */}
                     {isRejectMode && (
                       <div className="space-y-2.5 pt-3 border-t border-border-default animate-fadeIn text-left">
-                        <label className="text-[10.5px] font-extrabold text-text-tertiary uppercase tracking-wider block">
+                        <label className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider block">
                           Provide Rejection Reason
                         </label>
                         <div className="flex gap-2">
@@ -1156,13 +1156,13 @@ export function CreativeApprovalView() {
                             value={rejectionReason}
                             onChange={(e) => setRejectionReason(e.target.value)}
                             placeholder="Explain why this request is being rejected..."
-                            className="flex-1 h-16 px-3.5 py-2.5 bg-white border border-error/30 focus:border-error focus:ring-2 focus:ring-error/10 rounded-xl text-[13px] text-text-primary focus:outline-none transition-all placeholder:text-text-tertiary font-semibold resize-none shadow-sm"
+                            className="flex-1 h-16 px-3.5 py-2.5 bg-bg-surface border border-error/30 focus:border-error focus:ring-2 focus:ring-error/10 rounded-xl text-[13px] text-text-primary focus:outline-none transition-all placeholder:text-text-tertiary font-normal resize-none shadow-sm"
                           />
                           <button
                             type="button"
                             onClick={() => handleReject(selectedItem.id, rejectionReason)}
                             disabled={!rejectionReason.trim()}
-                            className="bg-error hover:brightness-95 disabled:bg-slate-200 disabled:text-text-tertiary text-white px-4 rounded-xl text-[12.5px] font-bold transition-all shadow-md cursor-pointer h-16 shrink-0 flex items-center justify-center"
+                            className="bg-error hover:brightness-95 disabled:bg-border-default disabled:text-text-tertiary text-white px-4 rounded-xl text-[13px] font-normal transition-all shadow-md cursor-pointer h-16 shrink-0 flex items-center justify-center"
                           >
                             Submit
                           </button>
@@ -1174,7 +1174,7 @@ export function CreativeApprovalView() {
                   <button
                     type="button"
                     onClick={() => setSelectedItem(null)}
-                    className="w-full h-11 border border-border-default bg-white text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-bold rounded-xl transition-colors cursor-pointer shadow-sm text-center"
+                    className="w-full h-11 border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-normal rounded-xl transition-colors cursor-pointer shadow-sm text-center"
                   >
                     Close Review Panel
                   </button>

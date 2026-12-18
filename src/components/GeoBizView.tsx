@@ -313,7 +313,7 @@ function GeoBizFilterBar({
   }, [filters]);
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs mb-4">
+    <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-4 shadow-2xs mb-4">
       {/* FILTER PILLS FLEX CONTAINER - EXPANDS TO FILL FULL WIDTH */}
       <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
         {Object.keys(filterOptions).map((key) => {
@@ -336,20 +336,20 @@ function GeoBizFilterBar({
                   e.stopPropagation();
                   setOpenDropdown(isDropdownOpen ? null : filterKey);
                 }}
-                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-extrabold transition-all cursor-pointer select-none ${
+                className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-normal transition-all cursor-pointer select-none ${
                   selectedCount > 0 
-                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                    ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs' 
+                    : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
                 }`}
               >
-                <span className="truncate text-slate-800 font-extrabold">{label}</span>
+                <span className="truncate text-text-primary font-normal">{label}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10.5px] font-black bg-blue-600 text-white">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-normal bg-primary text-white">
                       {allSelected ? 'All' : selectedCount}
                     </span>
                   )}
-                  <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                  <ChevronDown size={14} className={`text-text-tertiary shrink-0 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-primary' : ''}`} />
                 </div>
               </button>
 
@@ -358,16 +358,16 @@ function GeoBizFilterBar({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
                   <div
-                    className="absolute left-0 top-full mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl p-2.5 z-50 w-64 animate-scale-in"
+                    className="absolute left-0 top-full mt-2 bg-bg-surface border border-border-default shadow-lg rounded-xl p-2.5 z-50 w-64 animate-scale-in"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="px-2 py-1.5 border-b border-slate-100 mb-2 flex items-center justify-between">
-                      <span className="text-[11px] font-black uppercase text-slate-400">Select {label}</span>
+                    <div className="px-2 py-1.5 border-b border-border-default mb-2 flex items-center justify-between">
+                      <span className="text-[11px] font-normal uppercase text-text-tertiary">Select {label}</span>
                       {selectedCount > 0 && (
                         <button
                           type="button"
                           onClick={() => setFilters(prev => ({ ...prev, [filterKey]: [] }))}
-                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
+                          className="text-[11px] font-normal text-on-error-container hover:underline cursor-pointer"
                         >
                           Clear
                         </button>
@@ -381,7 +381,7 @@ function GeoBizFilterBar({
                         value={dropdownSearch}
                         onChange={(e) => setDropdownSearch(e.target.value)}
                         placeholder="Search"
-                        className="w-full h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50/60 focus:bg-white text-[12px] font-semibold text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-8 px-2.5 rounded-lg border border-border-default bg-bg-page/60 focus:bg-bg-surface text-[12px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                       />
                     </div>
 
@@ -389,8 +389,8 @@ function GeoBizFilterBar({
                       {/* ALL Checkbox Row */}
                       {dropdownSearch.trim() === '' && allOptions.length > 0 && (
                         <label
-                          className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                            allSelected ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                          className={`w-full text-left px-3 py-2 text-[12px] font-normal rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                            allSelected ? 'bg-primary-container text-primary font-normal' : 'text-text-secondary hover:bg-bg-surface-secondary'
                           }`}
                         >
                           <span className="truncate pr-2">ALL</span>
@@ -403,7 +403,7 @@ function GeoBizFilterBar({
                                 [filterKey]: allSelected ? [] : [...allOptions],
                               }));
                             }}
-                            className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                            className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                           />
                         </label>
                       )}
@@ -414,8 +414,8 @@ function GeoBizFilterBar({
                           return (
                             <label
                               key={opt}
-                              className={`w-full text-left px-3 py-2 text-[12px] font-bold rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
-                                isChecked ? 'bg-blue-50 text-blue-700 font-extrabold' : 'text-slate-700 hover:bg-slate-50'
+                              className={`w-full text-left px-3 py-2 text-[12px] font-normal rounded-xl transition-all flex items-center justify-between cursor-pointer select-none ${
+                                isChecked ? 'bg-primary-container text-primary font-normal' : 'text-text-secondary hover:bg-bg-surface-secondary'
                               }`}
                             >
                               <span className="truncate pr-2">{opt}</span>
@@ -431,13 +431,13 @@ function GeoBizFilterBar({
                                     return { ...prev, [filterKey]: updated };
                                   });
                                 }}
-                                className="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                                className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                               />
                             </label>
                           );
                         })
                       ) : (
-                        <div className="px-3 py-3 text-[12px] text-slate-400 text-center">
+                        <div className="px-3 py-3 text-[12px] text-text-tertiary text-center">
                           No options match
                         </div>
                       )}
@@ -452,9 +452,9 @@ function GeoBizFilterBar({
 
       {/* ACTIVE FILTER CHIPS BAR */}
       {activeFilterCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-3.5 p-3.5 bg-blue-50/50 rounded-2xl border border-blue-100/90 animate-fade-in">
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-3.5 p-3.5 bg-primary-container/50 rounded-xl border border-primary-container/90 animate-fade-in">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-extrabold uppercase text-slate-400 tracking-wider mr-1">
+            <span className="text-[11px] font-normal uppercase text-text-tertiary tracking-wider mr-1">
               Active Filters ({activeFilterCount}):
             </span>
             {Object.keys(filters).map(key => {
@@ -465,9 +465,9 @@ function GeoBizFilterBar({
               return selectedItems.map(val => (
                 <span
                   key={`${key}-${val}`}
-                  className="inline-flex items-center gap-1.5 bg-white border border-blue-200 text-blue-700 px-3 py-1 rounded-full text-[11.5px] font-extrabold shadow-2xs"
+                  className="inline-flex items-center gap-1.5 bg-bg-surface border border-primary/25 text-primary px-3 py-1 rounded-full text-[12px] font-normal shadow-2xs"
                 >
-                  <span className="text-slate-400 font-bold">{filterLabels[filterKey as string] || key}:</span>
+                  <span className="text-text-tertiary font-normal">{filterLabels[filterKey as string] || key}:</span>
                   <span>{val}</span>
                   <button
                     type="button"
@@ -475,7 +475,7 @@ function GeoBizFilterBar({
                       ...prev,
                       [filterKey]: prev[filterKey].filter(i => i !== val)
                     }))}
-                    className="text-slate-400 hover:text-rose-600 transition-colors ml-0.5 cursor-pointer"
+                    className="text-text-tertiary hover:text-on-error-container transition-colors ml-0.5 cursor-pointer"
                   >
                     <X size={12} />
                   </button>
@@ -487,7 +487,7 @@ function GeoBizFilterBar({
             <button
               type="button"
               onClick={onClearFilters}
-              className="text-[11.5px] font-black text-rose-600 hover:text-rose-700 hover:underline cursor-pointer transition-colors"
+              className="text-[12px] font-normal text-on-error-container hover:text-on-error-container hover:underline cursor-pointer transition-colors"
             >
               Reset All Filters
             </button>
@@ -541,11 +541,11 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-[40px] items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 text-[12.5px] font-bold text-slate-700 hover:border-primary hover:text-primary transition-all cursor-pointer shadow-2xs focus:outline-none"
+        className="flex h-[40px] items-center gap-2.5 rounded-full border border-border-default bg-bg-surface px-4.5 text-[13px] font-normal text-text-secondary hover:border-primary hover:text-primary transition-all cursor-pointer shadow-2xs focus:outline-none"
       >
         <CalendarIcon className="w-4 h-4 text-primary shrink-0" />
-        <span className="font-extrabold text-slate-800 tracking-tight">{value}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <span className="font-normal text-text-primary tracking-tight">{value}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       {isOpen && (
@@ -554,11 +554,11 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
 
           {/* Date Picker Card matching user screenshot */}
-          <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[610px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible animate-scale-in">
+          <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/15 rounded-xl z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border-default w-[min(340px,calc(100vw-2rem))] md:w-[610px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible animate-scale-in">
             
             {/* Left Side: PRESET PERIODS */}
-            <div className="w-full md:w-[210px] bg-slate-50/70 py-4.5 px-3 flex flex-col shrink-0">
-              <div className="px-3 pb-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+            <div className="w-full md:w-[210px] bg-bg-page/70 py-4.5 px-3 flex flex-col shrink-0">
+              <div className="px-3 pb-3 text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                 PRESET PERIODS
               </div>
               <div className="flex flex-col gap-1 w-full">
@@ -569,14 +569,14 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
                       key={preset}
                       type="button"
                       onClick={() => handleSelectPreset(preset)}
-                      className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl cursor-pointer text-[12.5px] transition-all text-left focus:outline-none ${
+                      className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl cursor-pointer text-[13px] transition-all text-left focus:outline-none ${
                         isActive 
-                          ? 'bg-blue-50/90 text-[#1867FF] font-black border border-blue-100/80 shadow-2xs' 
-                          : 'text-slate-700 hover:bg-slate-100/70 font-bold border border-transparent hover:text-slate-900'
+                          ? 'bg-primary-container/90 text-primary font-normal border border-primary-container/80 shadow-2xs' 
+                          : 'text-text-secondary hover:bg-bg-surface-secondary/70 font-normal border border-transparent hover:text-text-primary'
                       }`}
                     >
                       <span>{preset}</span>
-                      {isActive && <Check className="w-4 h-4 text-[#1867FF] shrink-0" strokeWidth={2.5} />}
+                      {isActive && <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />}
                     </button>
                   );
                 })}
@@ -584,80 +584,80 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
             </div>
 
             {/* Right Side: Custom Range Calendar */}
-            <div className="p-5 flex flex-col bg-white flex-1 relative" onClick={(e) => e.stopPropagation()}>
+            <div className="p-5 flex flex-col bg-bg-surface flex-1 relative" onClick={(e) => e.stopPropagation()}>
               
               {/* Header: Title and Subtitle */}
               <div className="flex flex-col mb-3">
-                <h4 className="text-[15px] font-black text-slate-800 tracking-tight">Select custom range</h4>
-                <p className="text-[12px] text-slate-400 font-medium mt-0.5">Pick custom start and end dates</p>
+                <h4 className="text-[14px] font-normal text-text-primary tracking-tight">Select custom range</h4>
+                <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Pick custom start and end dates</p>
               </div>
 
               {/* Start Date & End Date Input Boxes */}
               <div className="flex items-center gap-2 mb-4">
                 <div className="flex flex-col gap-1 flex-1 min-w-0">
-                  <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">START DATE</span>
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
-                    <CalendarIcon className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">START DATE</span>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
+                    <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span className="truncate">{startDate}</span>
                   </div>
                 </div>
 
-                <span className="text-slate-300 self-end mb-2.5 font-light text-[13px] px-1">→</span>
+                <span className="text-text-tertiary self-end mb-2.5 font-normal text-[13px] px-1">→</span>
 
                 <div className="flex flex-col gap-1 flex-1 min-w-0">
-                  <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">END DATE</span>
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
-                    <CalendarIcon className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">END DATE</span>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
+                    <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span className="truncate">{endDate}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 my-1" />
+              <div className="border-t border-border-default my-1" />
 
               {/* Month Header & Calendar */}
               <div className="flex items-center justify-between py-2">
-                <h5 className="text-[15px] font-black text-slate-800">{currentMonth}</h5>
+                <h5 className="text-[14px] font-normal text-text-primary">{currentMonth}</h5>
                 <div className="flex items-center gap-1">
-                  <button type="button" className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                  <button type="button" className="p-1.5 rounded-lg text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer">
                     <ChevronLeft size={16} />
                   </button>
-                  <button type="button" className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+                  <button type="button" className="p-1.5 rounded-lg text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer">
                     <ChevronRight size={16} />
                   </button>
                 </div>
               </div>
 
               {/* Days Header */}
-              <div className="grid grid-cols-7 text-center text-[12px] font-extrabold text-slate-400 py-1">
+              <div className="grid grid-cols-7 text-center text-[12px] font-normal text-text-tertiary py-1">
                 <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
               </div>
 
               {/* Days Grid */}
-              <div className="grid grid-cols-7 gap-1 text-center text-[12.5px] font-bold text-slate-700 py-1">
-                <span className="col-start-7 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">1</span>
+              <div className="grid grid-cols-7 gap-1 text-center text-[13px] font-normal text-text-secondary py-1">
+                <span className="col-start-7 py-1.5 rounded-lg hover:bg-bg-surface-secondary cursor-pointer">1</span>
                 {[2, 3, 4].map(d => (
-                  <span key={d} className="py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">{d}</span>
+                  <span key={d} className="py-1.5 rounded-lg hover:bg-bg-surface-secondary cursor-pointer">{d}</span>
                 ))}
-                <span className="py-1.5 rounded-lg bg-blue-50 text-[#1867FF] font-black cursor-pointer shadow-2xs">5</span>
+                <span className="py-1.5 rounded-lg bg-primary-container text-primary font-normal cursor-pointer shadow-2xs">5</span>
                 {[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31].map(d => (
-                  <span key={d} className="py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">{d}</span>
+                  <span key={d} className="py-1.5 rounded-lg hover:bg-bg-surface-secondary cursor-pointer">{d}</span>
                 ))}
               </div>
 
               {/* Footer Actions */}
-              <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-border-default">
                 <button 
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-2 rounded-xl text-[12.5px] font-extrabold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-[13px] font-normal text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button 
                   type="button"
                   onClick={handleApplyCustom}
-                  className="bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 py-2 rounded-2xl text-[12.5px] font-black shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+                  className="bg-primary hover:bg-primary-dark text-white px-5 py-2 rounded-xl text-[13px] font-normal shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
                 >
                   Apply Range
                 </button>
@@ -1433,21 +1433,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       : '0';
 
     return [
-      { key: 'verified', label: 'Verified', filterLabel: 'Unverified', issueBadge: 'Unverified', okBadge: 'All Clear', icon: ShieldCheck, iconColor: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80', isMissing: s => s.verified === 'No' },
-      { key: 'nameCheck', label: 'Name', filterLabel: 'Name Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Store, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.nameCheck === 'No' },
+      { key: 'verified', label: 'Verified', filterLabel: 'Unverified', issueBadge: 'Unverified', okBadge: 'All Clear', icon: ShieldCheck, iconColor: 'text-success-dark bg-success-container/90 border-success/80', isMissing: s => s.verified === 'No' },
+      { key: 'nameCheck', label: 'Name', filterLabel: 'Name Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Store, iconColor: 'text-primary bg-primary-container/90 border-primary/80', isMissing: s => s.nameCheck === 'No' },
       { key: 'categoryCheck', label: 'Category', filterLabel: 'Category Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Tag, iconColor: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80', isMissing: s => s.categoryCheck === 'No' },
       { key: 'addressCheck', label: 'Address', filterLabel: 'Address Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: MapPin, iconColor: 'text-sky-600 bg-sky-50/90 border-sky-200/80', isMissing: s => s.addressCheck === 'No' },
-      { key: 'hours', label: 'Hours', filterLabel: 'Hours Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Clock, iconColor: 'text-amber-600 bg-amber-50/90 border-amber-200/80', isMissing: s => s.hours === 'No' },
+      { key: 'hours', label: 'Hours', filterLabel: 'Hours Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Clock, iconColor: 'text-on-warning-container bg-warning-container/90 border-warning/80', isMissing: s => s.hours === 'No' },
       { key: 'phone', label: 'Phone', filterLabel: 'Phone Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Phone, iconColor: 'text-cyan-600 bg-cyan-50/90 border-cyan-200/80', isMissing: s => s.phone === 'No' },
-      { key: 'website', label: 'Website', filterLabel: 'Website Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Globe, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.website === 'No' },
+      { key: 'website', label: 'Website', filterLabel: 'Website Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Globe, iconColor: 'text-primary bg-primary-container/90 border-primary/80', isMissing: s => s.website === 'No' },
       { key: 'logo', label: 'Logo', filterLabel: 'Logo Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: ImageIcon, iconColor: 'text-violet-600 bg-violet-50/90 border-violet-200/80', isMissing: s => s.logo === 'No' },
-      { key: 'cover', label: 'Cover Photo', filterLabel: 'Cover Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Layers, iconColor: 'text-rose-600 bg-rose-50/90 border-rose-200/80', isMissing: s => s.cover === 'No' },
+      { key: 'cover', label: 'Cover Photo', filterLabel: 'Cover Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Layers, iconColor: 'text-on-error-container bg-error-container/90 border-error/80', isMissing: s => s.cover === 'No' },
       { key: 'customerImages', label: 'Cust. Images', filterLabel: 'Cust. Images Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Camera, iconColor: 'text-pink-600 bg-pink-50/90 border-pink-200/80', isMissing: s => s.customerImages === 'No' },
-      { key: 'description', label: 'Description', filterLabel: 'Description Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: FileText, iconColor: 'text-slate-600 bg-slate-100/90 border-slate-200/80', isMissing: s => s.description === 'No' },
+      { key: 'description', label: 'Description', filterLabel: 'Description Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: FileText, iconColor: 'text-text-secondary bg-bg-surface-secondary/90 border-border-default/80', isMissing: s => s.description === 'No' },
       { key: 'post', label: 'Post', filterLabel: 'Post Missing', issueBadge: 'Missing', okBadge: 'All Clear', icon: Send, iconColor: 'text-indigo-600 bg-indigo-50/90 border-indigo-200/80', isMissing: s => s.post === 'No' },
-      { key: 'resp', label: 'Resp. %', filterLabel: '0% Review Response', avgLabel: `${avgResp}% Avg.`, issueBadge: 'At 0%', okBadge: 'All Clear', icon: MessageSquare, iconColor: 'text-amber-600 bg-amber-50/90 border-amber-200/80', isMissing: s => s.resp === '0.00%' },
-      { key: 'rev7', label: 'Rev 7d', filterLabel: 'No Reviews (7d)', avgLabel: `${avgRev7} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: Star, iconColor: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80', isMissing: s => s.rev7 === '0' },
-      { key: 'rev15', label: 'Rev 15d', filterLabel: 'No Reviews (15d)', avgLabel: `${avgRev15} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: BarChart2, iconColor: 'text-blue-600 bg-blue-50/90 border-blue-200/80', isMissing: s => s.rev15 === '0' }
+      { key: 'resp', label: 'Resp. %', filterLabel: '0% Review Response', avgLabel: `${avgResp}% Avg.`, issueBadge: 'At 0%', okBadge: 'All Clear', icon: MessageSquare, iconColor: 'text-on-warning-container bg-warning-container/90 border-warning/80', isMissing: s => s.resp === '0.00%' },
+      { key: 'rev7', label: 'Rev 7d', filterLabel: 'No Reviews (7d)', avgLabel: `${avgRev7} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: Star, iconColor: 'text-success-dark bg-success-container/90 border-success/80', isMissing: s => s.rev7 === '0' },
+      { key: 'rev15', label: 'Rev 15d', filterLabel: 'No Reviews (15d)', avgLabel: `${avgRev15} Avg.`, issueBadge: 'No Rev', okBadge: 'All Clear', icon: BarChart2, iconColor: 'text-primary bg-primary-container/90 border-primary/80', isMissing: s => s.rev15 === '0' }
     ];
   }, [filteredAuditStores]);
 
@@ -1658,7 +1658,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(4241879 * factor).toLocaleString(),
         numValue: Math.round(4241879 * factor),
         icon: Search,
-        color: 'text-blue-600 bg-blue-50/90 border-blue-200/80',
+        color: 'text-primary bg-primary-container/90 border-primary/80',
         chartData: scaleSeries([68000, 66000, 78000, 67000, 68000, 77000, 68000, 72000, 82000, 73000, 76000, 70000, 65000, 72000, 64426, 74000, 63000, 71000])
       },
       {
@@ -1676,7 +1676,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(212190 * factor).toLocaleString(),
         numValue: Math.round(212190 * factor),
         icon: MessageSquare,
-        color: 'text-amber-600 bg-amber-50/90 border-amber-200/80',
+        color: 'text-on-warning-container bg-warning-container/90 border-warning/80',
         chartData: scaleSeries([3200, 3100, 3800, 3500, 3900, 4200, 3950, 4100, 4600, 4300, 4100, 3900, 4050, 4400, 4150, 4500, 3800, 4200])
       },
       {
@@ -1685,7 +1685,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: '4.08',
         numValue: 4.08,
         icon: Star,
-        color: 'text-emerald-600 bg-emerald-50/90 border-emerald-200/80',
+        color: 'text-success-dark bg-success-container/90 border-success/80',
         chartData: [4.1, 4.0, 4.2, 4.1, 4.1, 4.2, 4.0, 4.1, 4.3, 4.2, 4.1, 4.0, 4.1, 4.2, 4.1, 4.2, 4.0, 4.1]
       },
       {
@@ -1694,7 +1694,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         value: Math.round(251094 * factor).toLocaleString(),
         numValue: Math.round(251094 * factor),
         icon: Phone,
-        color: 'text-rose-600 bg-rose-50/90 border-rose-200/80',
+        color: 'text-on-error-container bg-error-container/90 border-error/80',
         chartData: scaleSeries([3800, 3600, 4200, 3900, 4100, 4800, 4300, 4600, 5200, 4900, 4700, 4200, 4400, 4900, 4600, 5100, 4300, 4700])
       },
       {
@@ -1912,11 +1912,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   ];
 
   return (
-    <div className="flex-1 flex min-w-0 bg-[#F8FAFC] font-sans h-screen overflow-hidden select-none relative">
+    <div className="flex-1 flex min-w-0 bg-bg-page font-sans h-screen overflow-hidden select-none relative">
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-slide-up border border-slate-700 text-[13px] font-bold">
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-slide-up border border-slate-700 text-[13px] font-normal">
           <CheckCircle2 size={16} className="text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
@@ -1936,20 +1936,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="flex items-center gap-3">
                 <button 
                   onClick={() => setIsCreateReportView(false)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer shadow-2xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer shadow-2xs"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to Dashboard</span>
                 </button>
-                <div className="flex items-center gap-2 text-[13px] font-extrabold text-text-tertiary">
+                <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
                   <span className="hover:text-text-primary cursor-pointer" onClick={() => setIsCreateReportView(false)}>Dashboard</span>
                   <span>/</span>
-                  <span className="text-text-primary font-black">Create Report</span>
+                  <span className="text-text-primary font-normal">Create Report</span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-[38px] items-center gap-2 rounded-xl border border-border-default bg-white px-3.5 text-[12.5px] font-bold text-text-secondary shadow-2xs">
+                <div className="flex h-[38px] items-center gap-2 rounded-xl border border-border-default bg-bg-surface px-3.5 text-[13px] font-normal text-text-secondary shadow-2xs">
                   <CalendarIcon size={14} className="text-text-tertiary" />
                   <span>16 MAY - 15 JUL</span>
                 </div>
@@ -1959,55 +1959,55 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 2. SUGGESTED REPORTS SECTION */}
             <div>
               <div className="flex items-center justify-between mb-3.5">
-                <h2 className="text-[16px] font-black text-text-primary tracking-tight">Suggested Reports</h2>
-                <span className="text-[12px] font-bold text-text-tertiary">Pick a pre-configured template or build a custom report</span>
+                <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Suggested Reports</h2>
+                <span className="text-[12px] font-normal text-text-tertiary">Pick a pre-configured template or build a custom report</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
                 {/* Custom Report Card */}
-                <div className="bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 text-white rounded-[22px] p-5 shadow-md flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all border border-blue-400/30">
-                  <div className="absolute -right-4 -bottom-4 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform" />
+                <div className="bg-gradient-to-br from-blue-600 via-blue-600 to-indigo-700 text-white rounded-[20px] p-5 shadow-md flex flex-col justify-between relative overflow-hidden group hover:shadow-xl transition-all border border-primary/30">
+                  <div className="absolute -right-4 -bottom-4 w-28 h-28 bg-bg-surface/10 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform" />
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-bg-surface/20 backdrop-blur-md flex items-center justify-center text-white mb-3">
                       <SlidersHorizontal size={20} />
                     </div>
-                    <h3 className="text-[16px] font-black leading-snug">Create custom Report</h3>
-                    <p className="text-[11.5px] text-blue-100 font-semibold mt-1 leading-relaxed">
+                    <h3 className="text-[16px] font-normal leading-snug">Create custom Report</h3>
+                    <p className="text-[12px] text-blue-100 font-normal mt-1 leading-relaxed">
                       Configure custom metric parameters, date ranges, and brand locations.
                     </p>
                   </div>
                   <button
                     onClick={() => handleOpenReportModal('Custom')}
-                    className="mt-5 w-full py-2.5 rounded-xl bg-white text-blue-700 text-[12.5px] font-black hover:bg-blue-50 active:scale-95 transition-all shadow-sm cursor-pointer uppercase tracking-wider"
+                    className="mt-5 w-full py-2.5 rounded-xl bg-bg-surface text-primary text-[13px] font-normal hover:bg-primary-container active:scale-95 transition-all shadow-sm cursor-pointer uppercase tracking-wider"
                   >
                     CREATE
                   </button>
                 </div>
 
                 {/* Performance Report Card */}
-                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-blue-300 hover:shadow-md transition-all group">
+                <div className="bg-bg-surface rounded-[20px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-primary/40 hover:shadow-md transition-all group">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                      <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container">
                         <TrendingUp size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black uppercase">PDF / CSV</span>
+                      <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal uppercase">PDF / CSV</span>
                     </div>
-                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Report</h3>
-                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                    <h3 className="text-[14px] font-normal text-text-primary leading-snug">Performance Report</h3>
+                    <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Complete overview of search views, map traffic, calls, and direction clicks.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 mt-5">
                     <button
                       onClick={() => handleOpenReportModal('Performance')}
-                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all cursor-pointer uppercase"
+                      className="flex-1 py-2 rounded-xl border border-border-default bg-bg-page text-text-primary text-[12px] font-normal hover:bg-primary-container hover:text-primary hover:border-primary/25 transition-all cursor-pointer uppercase"
                     >
                       SELECT GMB
                     </button>
                     <button
                       onClick={() => showToast('Instant export of Performance Report for 683 GMBs generated.')}
-                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-blue-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-primary hover:bg-bg-surface-secondary transition-all cursor-pointer"
                       title="Quick Download"
                     >
                       <Download size={14} />
@@ -2016,29 +2016,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Review Report Card */}
-                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-amber-300 hover:shadow-md transition-all group">
+                <div className="bg-bg-surface rounded-[20px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-warning/40 hover:shadow-md transition-all group">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
+                      <div className="w-10 h-10 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container">
                         <Star size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-black uppercase">PDF / CSV</span>
+                      <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[10px] font-normal uppercase">PDF / CSV</span>
                     </div>
-                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Review Report</h3>
-                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                    <h3 className="text-[14px] font-normal text-text-primary leading-snug">Review Report</h3>
+                    <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Rating distribution, review counts, customer sentiment & reply speeds.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 mt-5">
                     <button
                       onClick={() => handleOpenReportModal('Review')}
-                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all cursor-pointer uppercase"
+                      className="flex-1 py-2 rounded-xl border border-border-default bg-bg-page text-text-primary text-[12px] font-normal hover:bg-warning-container hover:text-on-warning-container hover:border-warning/30 transition-all cursor-pointer uppercase"
                     >
                       SELECT GMB
                     </button>
                     <button
                       onClick={() => showToast('Instant export of Review Report generated.')}
-                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-amber-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-on-warning-container hover:bg-bg-surface-secondary transition-all cursor-pointer"
                       title="Quick Download"
                     >
                       <Download size={14} />
@@ -2047,29 +2047,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Performance Desktop Card */}
-                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition-all group">
+                <div className="bg-bg-surface rounded-[20px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition-all group">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
                         <Laptop size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase">PDF</span>
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-normal uppercase">PDF</span>
                     </div>
-                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Desktop</h3>
-                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                    <h3 className="text-[14px] font-normal text-text-primary leading-snug">Performance Desktop</h3>
+                    <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Desktop search queries and desktop Google Maps impressions.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 mt-5">
                     <button
                       onClick={() => handleOpenReportModal('Performance Desktop')}
-                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all cursor-pointer uppercase"
+                      className="flex-1 py-2 rounded-xl border border-border-default bg-bg-page text-text-primary text-[12px] font-normal hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all cursor-pointer uppercase"
                     >
                       SELECT GMB
                     </button>
                     <button
                       onClick={() => showToast('Desktop performance dataset exported.')}
-                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-indigo-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-indigo-600 hover:bg-bg-surface-secondary transition-all cursor-pointer"
                       title="Quick Download"
                     >
                       <Download size={14} />
@@ -2078,29 +2078,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Performance Mobile Card */}
-                <div className="bg-white rounded-[22px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-purple-300 hover:shadow-md transition-all group">
+                <div className="bg-bg-surface rounded-[20px] p-5 border border-border-default/80 flex flex-col justify-between hover:border-purple-300 hover:shadow-md transition-all group">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
                         <Smartphone size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-black uppercase">PDF</span>
+                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-normal uppercase">PDF</span>
                     </div>
-                    <h3 className="text-[15px] font-black text-text-primary leading-snug">Performance Mobile</h3>
-                    <p className="text-[11.5px] text-text-tertiary font-semibold mt-1 leading-relaxed">
+                    <h3 className="text-[14px] font-normal text-text-primary leading-snug">Performance Mobile</h3>
+                    <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Mobile search impressions and mobile map navigation requests.
                     </p>
                   </div>
                   <div className="flex items-center gap-2 mt-5">
                     <button
                       onClick={() => handleOpenReportModal('Performance Mobile')}
-                      className="flex-1 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-[11.5px] font-extrabold hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition-all cursor-pointer uppercase"
+                      className="flex-1 py-2 rounded-xl border border-border-default bg-bg-page text-text-primary text-[12px] font-normal hover:bg-purple-50 hover:text-purple-600 hover:border-purple-200 transition-all cursor-pointer uppercase"
                     >
                       SELECT GMB
                     </button>
                     <button
                       onClick={() => showToast('Mobile performance report exported.')}
-                      className="p-2 rounded-xl border border-slate-200 bg-white text-text-secondary hover:text-purple-600 hover:bg-slate-50 transition-all cursor-pointer"
+                      className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-purple-600 hover:bg-bg-surface-secondary transition-all cursor-pointer"
                       title="Quick Download"
                     >
                       <Download size={14} />
@@ -2111,52 +2111,52 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
 
             {/* 3. REPORT LOGS & HISTORY SECTION */}
-            <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-sm">
+            <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-default">
-                <h3 className="text-[16px] font-black text-text-primary tracking-tight">Report Logs</h3>
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Report Logs</h3>
 
-                <div className="flex items-center gap-6 border-b border-slate-200">
+                <div className="flex items-center gap-6 border-b border-border-default">
                   <button
                     onClick={() => setReportLogsTab('Scheduled')}
-                    className={`py-2.5 px-1 border-b-2 text-[13px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      reportLogsTab === 'Scheduled' ? 'border-primary text-primary font-black' : 'border-transparent text-slate-400 hover:text-slate-800'
+                    className={`py-2.5 px-1 border-b-2 text-[13px] font-normal transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Scheduled' ? 'border-primary text-primary font-normal' : 'border-transparent text-text-tertiary hover:text-text-primary'
                     }`}
                   >
                     <span>Scheduled</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px] font-black">0</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal">0</span>
                   </button>
 
                   <button
                     onClick={() => setReportLogsTab('Sent')}
-                    className={`py-2.5 px-1 border-b-2 text-[13px] font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      reportLogsTab === 'Sent' ? 'border-primary text-primary font-black' : 'border-transparent text-slate-400 hover:text-slate-800'
+                    className={`py-2.5 px-1 border-b-2 text-[13px] font-normal transition-all cursor-pointer flex items-center gap-1.5 ${
+                      reportLogsTab === 'Sent' ? 'border-primary text-primary font-normal' : 'border-transparent text-text-tertiary hover:text-text-primary'
                     }`}
                   >
                     <span>Sent / History</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black">{sentReportLogs.length}</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-primary-container text-primary text-[10px] font-normal">{sentReportLogs.length}</span>
                   </button>
                 </div>
               </div>
 
               {reportLogsTab === 'Scheduled' ? (
                 <div className="py-16 flex flex-col items-center justify-center text-center">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 mb-3">
+                  <div className="w-14 h-14 rounded-xl bg-bg-page border border-border-default flex items-center justify-center text-text-tertiary mb-3">
                     <Clock size={24} />
                   </div>
-                  <h4 className="text-[15px] font-extrabold text-slate-700">No scheduled reports found.</h4>
+                  <h4 className="text-[14px] font-normal text-text-secondary">No scheduled reports found.</h4>
                   <p className="text-[12px] text-text-tertiary max-w-sm mt-1 mb-4">Set up recurring weekly or monthly automated report delivery to your email inbox.</p>
                   <button
                     onClick={() => handleOpenReportModal('Scheduled Automated')}
-                    className="px-4 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-extrabold hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-normal hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
                   >
                     + Schedule Automated Report
                   </button>
                 </div>
               ) : (
                 <div className="overflow-x-auto custom-scrollbar mt-4">
-                  <table className="w-full text-left text-[12.5px] border-collapse">
+                  <table className="w-full text-left text-[13px] border-collapse">
                     <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                      <tr className="bg-bg-page border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
                         <th className="py-3 px-4">Report Name</th>
                         <th className="py-3 px-4">Template Type</th>
                         <th className="py-3 px-4">Generated Date</th>
@@ -2165,22 +2165,22 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <th className="py-3 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                    <tbody className="divide-y divide-border-default font-normal text-text-secondary">
                       {sentReportLogs.map(log => (
-                        <tr key={log.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-3.5 px-4 font-bold text-slate-900">{log.name}</td>
-                          <td className="py-3.5 px-4 font-medium text-slate-600">{log.type}</td>
-                          <td className="py-3.5 px-4 text-slate-500 font-mono text-[11.5px]">{log.date}</td>
-                          <td className="py-3.5 px-4 font-bold text-blue-600">{log.stores} Stores</td>
+                        <tr key={log.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
+                          <td className="py-3.5 px-4 font-normal text-text-primary">{log.name}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-secondary">{log.type}</td>
+                          <td className="py-3.5 px-4 text-text-secondary font-mono text-[12px]">{log.date}</td>
+                          <td className="py-3.5 px-4 font-normal text-primary">{log.stores} Stores</td>
                           <td className="py-3.5 px-4">
-                            <span className="inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-0.5 rounded-full text-[11px] font-black text-slate-700">
+                            <span className="inline-flex items-center gap-1.5 bg-bg-surface-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal text-text-secondary">
                               {log.format} ({log.size})
                             </span>
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             <button
                               onClick={() => showToast(`Downloaded ${log.name} (${log.format})`)}
-                              className="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 text-[11.5px] font-extrabold hover:bg-blue-100 transition-colors cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg border border-primary/25 bg-primary-container text-primary text-[12px] font-normal hover:bg-primary-container transition-colors cursor-pointer"
                             >
                               Download
                             </button>
@@ -2196,11 +2196,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
           </div>
         ) : activeTab === 'geobiz-status' ? (
           /* SUB-VIEW: STATUS MATCHING YOUR SHARED SCREENSHOT EXACTLY */
-          <div className="flex flex-col gap-5 bg-white rounded-[24px] border border-border-default/80 p-6 shadow-sm">
+          <div className="flex flex-col gap-5 bg-bg-surface rounded-xl border border-border-default/80 p-6 shadow-sm">
             
             {/* Header Title */}
             <div className="flex items-center justify-between">
-              <h1 className="text-[18px] font-black text-slate-800 tracking-tight">Status</h1>
+              <h1 className="text-[20px] font-normal text-text-primary tracking-tight">Status</h1>
             </div>
 
             {/* ⚡ QUICK FILTERS BAR MATCHING SHARED DESIGN */}
@@ -2215,14 +2215,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             />
 
             {/* 1. TOP HORIZONTAL STATUS TAB CONTROLLER - REDESIGNED */}
-            <div className="w-full bg-slate-50/70 border border-slate-200/80 rounded-2xl p-1.5 shadow-2xs">
+            <div className="w-full bg-bg-page/70 border border-border-default/80 rounded-xl p-1.5 shadow-2xs">
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2 w-full">
                 {[
-                  { id: 'VERIFIED', label: 'VERIFIED', count: statusCounts.VERIFIED, icon: CheckCircle2, activeClass: 'bg-white border-emerald-300 text-emerald-700 shadow-xs ring-2 ring-emerald-500/10', badgeBg: 'bg-emerald-600 text-white', iconColor: 'text-emerald-600' },
-                  { id: 'UNVERIFIED', label: 'UNVERIFIED', count: statusCounts.UNVERIFIED, icon: XCircle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-500 text-white', iconColor: 'text-rose-500' },
-                  { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: statusCounts['IN VERIFICATION'], icon: Clock, activeClass: 'bg-white border-amber-300 text-amber-700 shadow-xs ring-2 ring-amber-500/10', badgeBg: 'bg-amber-500 text-white', iconColor: 'text-amber-500' },
-                  { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: statusCounts['ACTION NEEDED'], icon: AlertTriangle, activeClass: 'bg-white border-rose-300 text-rose-700 shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-rose-600 text-white', iconColor: 'text-rose-600' },
-                  { id: 'UNKNOWN', label: 'UNKNOWN', count: statusCounts.UNKNOWN, icon: HelpCircle, activeClass: 'bg-white border-blue-300 text-blue-700 shadow-xs ring-2 ring-blue-500/10', badgeBg: 'bg-blue-600 text-white', iconColor: 'text-blue-600' },
+                  { id: 'VERIFIED', label: 'VERIFIED', count: statusCounts.VERIFIED, icon: CheckCircle2, activeClass: 'bg-bg-surface border-success/40 text-on-success-container shadow-xs ring-2 ring-emerald-500/10', badgeBg: 'bg-success-dark text-white', iconColor: 'text-success-dark' },
+                  { id: 'UNVERIFIED', label: 'UNVERIFIED', count: statusCounts.UNVERIFIED, icon: XCircle, activeClass: 'bg-bg-surface border-rose-300 text-on-error-container shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-error text-white', iconColor: 'text-error' },
+                  { id: 'IN VERIFICATION', label: 'IN VERIFICATION', count: statusCounts['IN VERIFICATION'], icon: Clock, activeClass: 'bg-bg-surface border-warning/40 text-on-warning-container shadow-xs ring-2 ring-amber-500/10', badgeBg: 'bg-warning text-white', iconColor: 'text-warning' },
+                  { id: 'ACTION NEEDED', label: 'ACTION NEEDED', count: statusCounts['ACTION NEEDED'], icon: AlertTriangle, activeClass: 'bg-bg-surface border-rose-300 text-on-error-container shadow-xs ring-2 ring-rose-500/10', badgeBg: 'bg-error-strong text-white', iconColor: 'text-on-error-container' },
+                  { id: 'UNKNOWN', label: 'UNKNOWN', count: statusCounts.UNKNOWN, icon: HelpCircle, activeClass: 'bg-bg-surface border-primary/40 text-primary shadow-xs ring-2 ring-primary/10', badgeBg: 'bg-primary text-white', iconColor: 'text-primary' },
                 ].map((tab) => {
                   const isActive = statusTab === tab.id;
                   const IconComponent = tab.icon;
@@ -2230,17 +2230,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <button
                       key={tab.id}
                       onClick={() => setStatusTab(tab.id as any)}
-                      className={`w-full py-3 px-3.5 rounded-xl border flex items-center justify-between gap-2 text-[12px] font-extrabold transition-all duration-200 cursor-pointer select-none ${
+                      className={`w-full py-3 px-3.5 rounded-xl border flex items-center justify-between gap-2 text-[12px] font-normal transition-all duration-200 cursor-pointer select-none ${
                         isActive 
                           ? tab.activeClass 
-                          : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'
+                          : 'border-transparent text-text-secondary hover:bg-bg-surface/70 hover:text-text-primary'
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <IconComponent size={16} className={isActive ? tab.iconColor : 'text-slate-400'} />
+                        <IconComponent size={16} className={isActive ? tab.iconColor : 'text-text-tertiary'} />
                         <span className="truncate tracking-tight">{tab.label}</span>
                       </div>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black shrink-0 shadow-2xs ${tab.badgeBg}`}>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-normal shrink-0 shadow-2xs ${tab.badgeBg}`}>
                         {tab.count}
                       </span>
                     </button>
@@ -2258,7 +2258,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   placeholder="Search and Filter"
                   value={statusSearch}
                   onChange={(e) => setStatusSearch(e.target.value)}
-                  className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-[12.5px] font-semibold text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
+                  className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
                 />
                 <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary pointer-events-none" />
               </div>
@@ -2269,7 +2269,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="relative">
                   <button
                     onClick={() => setShowSetupDropdown(!showSetupDropdown)}
-                    className="flex h-[38px] items-center gap-2 rounded-xl bg-[#1867FF] px-4 text-[12px] font-extrabold uppercase text-white hover:bg-[#0E57E8] active:scale-95 transition-all shadow-sm cursor-pointer select-none"
+                    className="flex h-[38px] items-center gap-2 rounded-xl bg-primary px-4 text-[12px] font-normal uppercase text-white hover:bg-primary-dark active:scale-95 transition-all shadow-sm cursor-pointer select-none"
                   >
                     <RotateCw size={14} />
                     <span>SETUP</span>
@@ -2282,16 +2282,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="fixed inset-0 z-30" onClick={() => setShowSetupDropdown(false)} />
 
                       {/* Dropdown Card */}
-                      <div className="absolute right-0 top-full mt-2 w-64 bg-white border border-slate-200/90 shadow-2xl rounded-2xl py-2 z-40 animate-fade-in flex flex-col text-slate-800 text-[13.5px] font-bold">
+                      <div className="absolute right-0 top-full mt-2 w-64 bg-bg-surface border border-border-default/90 shadow-lg rounded-xl py-2 z-40 animate-fade-in flex flex-col text-text-primary text-[14px] font-normal">
                         <button
                           type="button"
                           onClick={() => {
                             setShowSetupDropdown(false);
                             setShowSingleBusinessModal(true);
                           }}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-bg-surface-secondary text-left transition-colors cursor-pointer text-text-primary hover:text-primary"
                         >
-                          <Building2 size={16} className="text-slate-400 shrink-0" />
+                          <Building2 size={16} className="text-text-tertiary shrink-0" />
                           <span>Add a single business</span>
                         </button>
 
@@ -2301,9 +2301,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             setShowSetupDropdown(false);
                             setShowBulkImportModal(true);
                           }}
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF] border-t border-slate-100"
+                          className="flex items-center gap-3 px-4 py-3 hover:bg-bg-surface-secondary text-left transition-colors cursor-pointer text-text-primary hover:text-primary border-t border-border-default"
                         >
-                          <Upload size={16} className="text-slate-400 shrink-0" />
+                          <Upload size={16} className="text-text-tertiary shrink-0" />
                           <span>Bulk Import (max. 50)</span>
                         </button>
                       </div>
@@ -2316,7 +2316,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={() => setShowMoreStatusDropdown(!showMoreStatusDropdown)}
-                    className="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer select-none"
+                    className="w-9 h-9 rounded-xl border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer select-none"
                     title="More Options"
                   >
                     <MoreVertical size={16} />
@@ -2328,16 +2328,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="fixed inset-0 z-30" onClick={() => setShowMoreStatusDropdown(false)} />
 
                       {/* Dropdown Card matching screenshot options */}
-                      <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-slate-200/90 shadow-2xl rounded-2xl py-1.5 z-40 animate-fade-in flex flex-col text-slate-800 text-[13.5px] font-bold">
+                      <div className="absolute right-0 top-full mt-2 w-48 bg-bg-surface border border-border-default/90 shadow-lg rounded-xl py-1.5 z-40 animate-fade-in flex flex-col text-text-primary text-[14px] font-normal">
                         <button
                           type="button"
                           onClick={() => {
                             setShowMoreStatusDropdown(false);
                             setShowBulkImportModal(true);
                           }}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 text-left transition-colors cursor-pointer text-[#1867FF] font-extrabold"
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-primary-container text-left transition-colors cursor-pointer text-primary font-normal"
                         >
-                          <Edit3 size={16} className="text-[#1867FF] shrink-0" />
+                          <Edit3 size={16} className="text-primary shrink-0" />
                           <span>Bulk Upload</span>
                         </button>
 
@@ -2347,9 +2347,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             setShowMoreStatusDropdown(false);
                             showToast('Downloaded status report dataset (CSV).');
                           }}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF]"
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-bg-surface-secondary text-left transition-colors cursor-pointer text-text-primary hover:text-primary"
                         >
-                          <Download size={15} className="text-slate-400 shrink-0" />
+                          <Download size={15} className="text-text-tertiary shrink-0" />
                           <span>Download</span>
                         </button>
 
@@ -2364,11 +2364,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           }}
                           className={`flex items-center gap-3 px-4 py-2.5 text-left transition-colors ${
                             selectedStatusRows.length > 0
-                              ? 'text-rose-600 hover:bg-rose-50 cursor-pointer font-bold'
-                              : 'text-slate-300 cursor-not-allowed font-medium'
+                              ? 'text-on-error-container hover:bg-error-container cursor-pointer font-normal'
+                              : 'text-text-tertiary cursor-not-allowed font-normal'
                           }`}
                         >
-                          <Trash2 size={15} className={selectedStatusRows.length > 0 ? 'text-rose-500 shrink-0' : 'text-slate-300 shrink-0'} />
+                          <Trash2 size={15} className={selectedStatusRows.length > 0 ? 'text-error shrink-0' : 'text-text-tertiary shrink-0'} />
                           <span>Delete</span>
                         </button>
 
@@ -2378,9 +2378,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             setShowMoreStatusDropdown(false);
                             showToast('Opening advanced status view...');
                           }}
-                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50 text-left transition-colors cursor-pointer text-slate-800 hover:text-[#1867FF] border-t border-slate-100"
+                          className="flex items-center gap-3 px-4 py-2.5 hover:bg-bg-surface-secondary text-left transition-colors cursor-pointer text-text-primary hover:text-primary border-t border-border-default"
                         >
-                          <ExternalLink size={15} className="text-slate-400 shrink-0" />
+                          <ExternalLink size={15} className="text-text-tertiary shrink-0" />
                           <span>Open Up...</span>
                         </button>
                       </div>
@@ -2391,10 +2391,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
 
             {/* 3. STATUS LOCATION TABLE MATCHING SCREENSHOT */}
-            <div className="overflow-x-auto custom-scrollbar border border-slate-200/80 rounded-xl mt-2">
+            <div className="overflow-x-auto custom-scrollbar border border-border-default/80 rounded-xl mt-2">
               <table className="w-full border-collapse text-left text-[12px]">
                 <thead>
-                  <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">
+                  <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
                     <th className="py-3.5 px-4 w-10">
                       <input 
                         type="checkbox" 
@@ -2403,25 +2403,25 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           if (selectedStatusRows.length === filteredStatusRecords.length) setSelectedStatusRows([]);
                           else setSelectedStatusRows(filteredStatusRecords.map(r => r.id));
                         }}
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                        className="rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                       />
                     </th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Business Name</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Store code</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800 min-w-[280px]">Business (Address)</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Status</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Match Status</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Category</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Phone Number</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800">Opening Hours</th>
-                    <th className="py-3.5 px-4 font-black text-slate-800 min-w-[220px]">website URL</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Business Name</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Store code</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary min-w-[280px]">Business (Address)</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Status</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Match Status</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Category</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Phone Number</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary">Opening Hours</th>
+                    <th className="py-3.5 px-4 font-normal text-text-primary min-w-[220px]">website URL</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/60 font-semibold text-slate-700">
+                <tbody className="divide-y divide-border-default/60 font-normal text-text-secondary">
                   {filteredStatusRecords.map((row) => {
                     const isSelected = selectedStatusRows.includes(row.id);
                     return (
-                      <tr key={row.id} className={`hover:bg-slate-50/70 transition-colors ${isSelected ? 'bg-blue-50/30' : ''}`}>
+                      <tr key={row.id} className={`hover:bg-bg-surface-secondary/70 transition-colors ${isSelected ? 'bg-primary-container/30' : ''}`}>
                         <td className="py-4 px-4">
                           <input 
                             type="checkbox"
@@ -2429,39 +2429,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             onChange={() => {
                               setSelectedStatusRows(prev => prev.includes(row.id) ? prev.filter(i => i !== row.id) : [...prev, row.id]);
                             }}
-                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                            className="rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                           />
                         </td>
-                        <td className="py-4 px-4 font-bold text-slate-900">{row.businessName}</td>
-                        <td className="py-4 px-4 font-medium text-slate-700">{row.storeCode}</td>
-                        <td className="py-4 px-4 text-slate-600 leading-relaxed max-w-xs">{row.address}</td>
+                        <td className="py-4 px-4 font-normal text-text-primary">{row.businessName}</td>
+                        <td className="py-4 px-4 font-normal text-text-secondary">{row.storeCode}</td>
+                        <td className="py-4 px-4 text-text-secondary leading-relaxed max-w-xs">{row.address}</td>
                         <td className="py-4 px-4">
-                          <span className={`inline-flex items-center gap-1 font-bold ${
-                            row.status === 'Verified' ? 'text-emerald-700' : row.status === 'Unverified' ? 'text-rose-600' : 'text-amber-600'
+                          <span className={`inline-flex items-center gap-1 font-normal ${
+                            row.status === 'Verified' ? 'text-on-success-container' : row.status === 'Unverified' ? 'text-on-error-container' : 'text-on-warning-container'
                           }`}>
                             {row.status}
                           </span>
                         </td>
                         <td className="py-4 px-4">
-                          <span className={`font-bold ${row.matchStatus ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
+                          <span className={`font-normal ${row.matchStatus ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
                             {row.matchStatus ? 'True' : 'False'}
                           </span>
                         </td>
-                        <td className="py-4 px-4 text-slate-700">{row.category}</td>
-                        <td className="py-4 px-4 font-medium text-slate-800">{row.phoneNumber}</td>
+                        <td className="py-4 px-4 text-text-secondary">{row.category}</td>
+                        <td className="py-4 px-4 font-normal text-text-primary">{row.phoneNumber}</td>
                         <td className="py-4 px-4">
-                          <button className="flex items-center gap-1 text-slate-800 font-bold hover:text-blue-600 cursor-pointer">
+                          <button className="flex items-center gap-1 text-text-primary font-normal hover:text-primary cursor-pointer">
                             <span>{row.openingHours}</span>
-                            <ChevronDown size={13} className="text-slate-400" />
+                            <ChevronDown size={13} className="text-text-tertiary" />
                           </button>
                         </td>
-                        <td className="py-4 px-4 text-slate-600 truncate max-w-[200px]" title={row.websiteUrl}>
+                        <td className="py-4 px-4 text-text-secondary truncate max-w-[200px]" title={row.websiteUrl}>
                           {row.websiteUrl ? (
-                            <a href={row.websiteUrl} target="_blank" rel="noreferrer" className="text-slate-700 hover:text-blue-600 hover:underline flex items-center gap-1">
+                            <a href={row.websiteUrl} target="_blank" rel="noreferrer" className="text-text-secondary hover:text-primary hover:underline flex items-center gap-1">
                               <span className="truncate">{row.websiteUrl}</span>
                             </a>
                           ) : (
-                            <span className="text-slate-400 italic">-</span>
+                            <span className="text-text-tertiary italic">-</span>
                           )}
                         </td>
                       </tr>
@@ -2479,25 +2479,25 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* Header bar with aligned title and control actions */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-[22px] font-black text-text-primary tracking-tight">Reviews</h1>
+                <h1 className="text-[20px] font-normal text-text-primary tracking-tight">Reviews</h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 {/* Search location bar aligned cleanly inside right controls group */}
                 <div className="relative w-72 sm:w-80">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary pointer-events-none" />
                   <input
                     type="text"
                     value={reviewsSearchInput}
                     onChange={(e) => setReviewsSearchInput(e.target.value)}
                     placeholder="Search location (e.g. Triumph, 14390)"
-                    className="w-full h-[40px] pl-10 pr-9 rounded-xl border border-slate-200 bg-white text-[12.5px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-xs placeholder:text-slate-400 placeholder:font-semibold"
+                    className="w-full h-[40px] pl-10 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-xs placeholder:text-text-tertiary placeholder:font-normal"
                   />
                   {reviewsSearchInput && (
                     <button
                       type="button"
                       onClick={() => setReviewsSearchInput('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 font-black cursor-pointer text-[11px] w-5 h-5 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-secondary font-normal cursor-pointer text-[11px] w-5 h-5 flex items-center justify-center rounded-full hover:bg-bg-surface-secondary transition-colors"
                       title="Clear search"
                     >
                       ✕
@@ -2515,7 +2515,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <button
                   type="button"
                   onClick={() => showToast('Initiated reviews dataset export.')}
-                  className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-extrabold text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
+                  className="flex h-[40px] items-center gap-2 rounded-xl bg-primary px-4 text-[13px] font-normal text-white hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
                 >
                   <Download size={15} />
                   <span>EXPORTS</span>
@@ -2525,9 +2525,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={() => showToast('Opening historical reviews download queue...')}
-                    className="flex h-[40px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
+                    className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-bg-surface px-4 text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-all cursor-pointer shadow-xs"
                   >
-                    <Clock size={14} className="text-slate-400" />
+                    <Clock size={14} className="text-text-tertiary" />
                     <span>HISTORICAL DOWNLOAD</span>
                   </button>
                 )}
@@ -2554,15 +2554,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             />
 
             {/* Sub-tab selection bar */}
-            <div className="flex flex-wrap items-center justify-between border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4 gap-4">
-              <div className="flex gap-8 text-[13px] font-extrabold tracking-wider">
+            <div className="flex flex-wrap items-center justify-between border-b border-border-default bg-bg-surface px-6 rounded-t-2xl mb-4 gap-4">
+              <div className="flex gap-8 text-[13px] font-normal tracking-wider">
                 <button
                   type="button"
                   onClick={() => setReviewsSubTab('DASHBOARD_REVIEW')}
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'DASHBOARD_REVIEW'
-                      ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-400 hover:text-slate-800'
+                      ? 'border-primary text-primary font-normal'
+                      : 'border-transparent text-text-tertiary hover:text-text-primary'
                   }`}
                 >
                   Dashboard
@@ -2572,8 +2572,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   onClick={() => setReviewsSubTab('REVIEW')}
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'REVIEW'
-                      ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-400 hover:text-slate-800'
+                      ? 'border-primary text-primary font-normal'
+                      : 'border-transparent text-text-tertiary hover:text-text-primary'
                   }`}
                 >
                   Review Feed
@@ -2583,8 +2583,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   onClick={() => setReviewsSubTab('SENTIMENT')}
                   className={`py-3.5 px-1 border-b-2 transition-all cursor-pointer ${
                     reviewsSubTab === 'SENTIMENT'
-                      ? 'border-primary text-primary font-black'
-                      : 'border-transparent text-slate-400 hover:text-slate-800'
+                      ? 'border-primary text-primary font-normal'
+                      : 'border-transparent text-text-tertiary hover:text-text-primary'
                   }`}
                 >
                   Sentiment Analysis
@@ -2597,7 +2597,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={() => setShowQrModal(true)}
-                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-normal text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
                   >
                     <span>GENERATE QR CODE</span>
                   </button>
@@ -2606,17 +2606,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     onClick={() => {
                       showToast('Fetched latest Google Business Profile reviews successfully!');
                     }}
-                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-black text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
+                    className="flex h-[34px] items-center gap-2 rounded-lg bg-primary px-4 text-[11px] font-normal text-white hover:brightness-110 active:scale-95 transition-all shadow-xs cursor-pointer"
                   >
                     <span>FETCH LATEST REVIEWS</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowAutoResponderDrawer(true)}
-                    className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-black transition-all cursor-pointer ${
+                    className={`flex h-[34px] items-center gap-2 rounded-lg border px-4 text-[11px] font-normal transition-all cursor-pointer ${
                       autoResponderActive
-                        ? 'bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100/70'
-                        : 'bg-white border-slate-200 text-blue-600 hover:bg-slate-50'
+                        ? 'bg-primary-container border-primary/40 text-primary hover:bg-primary-container/70'
+                        : 'bg-bg-surface border-border-default text-primary hover:bg-bg-surface-secondary'
                     }`}
                   >
                     <span>{autoResponderActive ? 'AUTO RESPONDER ACTIVE' : 'AUTO RESPONDER INACTIVE'}</span>
@@ -2630,18 +2630,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 {!selectedStoreCard ? (
                   /* ALL BUSINESS CARDS GRID VIEW */
                   <div className="flex flex-col gap-6 animate-fade-in">
-                    <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-4 bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs">
                       <div>
-                        <h2 className="text-[17px] font-black text-slate-800 tracking-tight">
+                        <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
                           All Business Locations ({filteredStoresList.length})
                         </h2>
-                        <p className="text-[12px] font-medium text-slate-500 mt-0.5">
+                        <p className="text-[12px] font-normal text-text-secondary mt-0.5">
                           Click on any business card below to view its detailed review analytics, ratings, and customer feedback.
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11.5px] font-bold text-slate-400">Total Locations:</span>
-                        <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[12px] font-black">
+                        <span className="text-[12px] font-normal text-text-tertiary">Total Locations:</span>
+                        <span className="px-3 py-1 rounded-full bg-primary-container border border-primary/25 text-primary text-[12px] font-normal">
                           {filteredStoresList.length} Active GMBs
                         </span>
                       </div>
@@ -2663,7 +2663,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             <div
                               key={store.id}
                               onClick={() => setSelectedStoreCard(storeLabel)}
-                              className="group bg-white border border-slate-200/80 hover:border-primary/70 rounded-[22px] p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
+                              className="group bg-bg-surface border border-border-default/80 hover:border-primary/70 rounded-[20px] p-5 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
                             >
                               {/* Accent Line on hover */}
                               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -2672,54 +2672,54 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 {/* Header: Avatar, Name & Store Code */}
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="flex items-center gap-3 min-w-0">
-                                    <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center text-[16px] font-black shrink-0 group-hover:scale-105 transition-transform">
+                                    <div className="w-11 h-11 rounded-xl bg-primary-container border border-primary-container text-primary flex items-center justify-center text-[16px] font-normal shrink-0 group-hover:scale-105 transition-transform">
                                       {initial}
                                     </div>
                                     <div className="flex flex-col min-w-0">
-                                      <h3 className="text-[14px] font-extrabold text-slate-800 group-hover:text-primary transition-colors truncate">
+                                      <h3 className="text-[14px] font-normal text-text-primary group-hover:text-primary transition-colors truncate">
                                         {store.business}
                                       </h3>
-                                      <span className="text-[11px] font-bold text-slate-400">
+                                      <span className="text-[11px] font-normal text-text-tertiary">
                                         Code: #{store.storeCode}
                                       </span>
                                     </div>
                                   </div>
 
                                   {/* Rating Badge */}
-                                  <div className="flex items-center gap-1 bg-amber-50 border border-amber-200/80 text-amber-700 px-2.5 py-1 rounded-full text-[11.5px] font-black shrink-0">
-                                    <Star size={12} fill="currentColor" className="text-amber-400" />
+                                  <div className="flex items-center gap-1 bg-warning-container border border-warning/80 text-on-warning-container px-2.5 py-1 rounded-full text-[12px] font-normal shrink-0">
+                                    <Star size={12} fill="currentColor" className="text-warning" />
                                     <span>{ratingVal}</span>
                                   </div>
                                 </div>
 
                                 {/* Location Tag */}
-                                <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-slate-500 bg-slate-50 border border-slate-100 px-3 py-1.5 rounded-xl w-fit">
-                                  <MapPin size={13} className="text-slate-400 shrink-0" />
+                                <div className="flex items-center gap-1.5 text-[12px] font-normal text-text-secondary bg-bg-page border border-border-default px-3 py-1.5 rounded-xl w-fit">
+                                  <MapPin size={13} className="text-text-tertiary shrink-0" />
                                   <span className="truncate">{store.city}, {store.region}</span>
                                 </div>
                               </div>
 
                               {/* Key Insights Row on Card */}
-                              <div className="flex flex-col gap-3 pt-3 border-t border-slate-100">
+                              <div className="flex flex-col gap-3 pt-3 border-t border-border-default">
                                 <div className="grid grid-cols-3 gap-2 text-center">
-                                  <div className="flex flex-col p-2 rounded-xl bg-slate-50/80 border border-slate-100">
-                                    <span className="text-[10px] font-extrabold text-slate-400 uppercase">Reviews</span>
-                                    <span className="text-[15px] font-black text-slate-800 mt-0.5">{totalRev}</span>
+                                  <div className="flex flex-col p-2 rounded-xl bg-bg-page/80 border border-border-default">
+                                    <span className="text-[10px] font-normal text-text-tertiary uppercase">Reviews</span>
+                                    <span className="text-[14px] font-normal text-text-primary mt-0.5">{totalRev}</span>
                                   </div>
-                                  <div className="flex flex-col p-2 rounded-xl bg-emerald-50/60 border border-emerald-100/80">
-                                    <span className="text-[10px] font-extrabold text-emerald-600 uppercase">Replied</span>
-                                    <span className="text-[15px] font-black text-emerald-700 mt-0.5">{respondedRev}</span>
+                                  <div className="flex flex-col p-2 rounded-xl bg-success-container/60 border border-success-container/80">
+                                    <span className="text-[10px] font-normal text-success-dark uppercase">Replied</span>
+                                    <span className="text-[14px] font-normal text-on-success-container mt-0.5">{respondedRev}</span>
                                   </div>
-                                  <div className="flex flex-col p-2 rounded-xl bg-rose-50/60 border border-rose-100/80">
-                                    <span className="text-[10px] font-extrabold text-rose-500 uppercase">Pending</span>
-                                    <span className="text-[15px] font-black text-rose-700 mt-0.5">{unrespondedRev}</span>
+                                  <div className="flex flex-col p-2 rounded-xl bg-error-container/60 border border-error-container/80">
+                                    <span className="text-[10px] font-normal text-error uppercase">Pending</span>
+                                    <span className="text-[14px] font-normal text-on-error-container mt-0.5">{unrespondedRev}</span>
                                   </div>
                                 </div>
 
                                 {/* CTA Button */}
                                 <button
                                   type="button"
-                                  className="w-full h-[36px] mt-1 rounded-xl bg-blue-50 group-hover:bg-primary border border-blue-200/80 group-hover:border-primary text-blue-700 group-hover:text-white text-[12px] font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                                  className="w-full h-[36px] mt-1 rounded-xl bg-primary-container group-hover:bg-primary border border-primary/80 group-hover:border-primary text-primary group-hover:text-white text-[12px] font-normal flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs"
                                 >
                                   <span>View Business Reviews</span>
                                   <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -2731,20 +2731,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                     ) : (
                       /* EMPTY SEARCH RESULTS STATE */
-                      <div className="bg-white border border-slate-200/80 rounded-[22px] p-12 text-center flex flex-col items-center justify-center gap-3">
-                        <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+                      <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-12 text-center flex flex-col items-center justify-center gap-3">
+                        <div className="w-14 h-14 rounded-full bg-bg-surface-secondary text-text-tertiary flex items-center justify-center">
                           <Search size={24} />
                         </div>
-                        <h3 className="text-[16px] font-extrabold text-slate-800">
+                        <h3 className="text-[16px] font-normal text-text-primary">
                           No business locations found
                         </h3>
-                        <p className="text-[12.5px] font-medium text-slate-500 max-w-md">
-                          We couldn't find any location matching <span className="font-bold text-slate-800">"{reviewsSearchInput}"</span>. Try searching by store name, store code (e.g. #14390), or city.
+                        <p className="text-[13px] font-normal text-text-secondary max-w-md">
+                          We couldn't find any location matching <span className="font-normal text-text-primary">"{reviewsSearchInput}"</span>. Try searching by store name, store code (e.g. #14390), or city.
                         </p>
                         <button
                           type="button"
                           onClick={() => setReviewsSearchInput('')}
-                          className="mt-2 px-4 py-2 bg-primary text-white text-[12px] font-extrabold rounded-xl hover:brightness-110 transition-all cursor-pointer shadow-xs"
+                          className="mt-2 px-4 py-2 bg-primary text-white text-[12px] font-normal rounded-xl hover:brightness-110 transition-all cursor-pointer shadow-xs"
                         >
                           Clear Search & Show All Cards
                         </button>
@@ -2755,18 +2755,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   /* SPECIFIC STORE FILTERED DATA (When card is clicked) */
                   <div className="flex flex-col gap-6 animate-fade-in">
                     {/* Back navigation banner */}
-                    <div className="flex flex-wrap items-center justify-between bg-blue-50/60 border border-blue-100 rounded-2xl p-4 gap-3">
+                    <div className="flex flex-wrap items-center justify-between bg-primary-container/60 border border-primary-container rounded-xl p-4 gap-3">
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
                           onClick={() => setSelectedStoreCard(null)}
-                          className="flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary px-3.5 py-1.5 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer shadow-2xs"
+                          className="flex items-center gap-1.5 bg-bg-surface border border-border-default text-text-secondary hover:text-primary hover:border-primary px-3.5 py-1.5 rounded-xl text-[12px] font-normal transition-all cursor-pointer shadow-2xs"
                         >
                           <ChevronLeft size={16} />
                           <span>Back to All Business Cards</span>
                         </button>
-                        <div className="h-5 w-[1px] bg-slate-200 hidden sm:block" />
-                        <span className="text-[15px] font-black text-slate-800">
+                        <div className="h-5 w-[1px] bg-border-default hidden sm:block" />
+                        <span className="text-[14px] font-normal text-text-primary">
                           Viewing: {selectedStoreCard}
                         </span>
                       </div>
@@ -2774,7 +2774,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <button
                         type="button"
                         onClick={() => setSelectedStoreCard(null)}
-                        className="text-[11.5px] font-bold text-rose-600 hover:underline cursor-pointer"
+                        className="text-[12px] font-normal text-on-error-container hover:underline cursor-pointer"
                       >
                         Clear Selection
                       </button>
@@ -2786,26 +2786,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <div className="lg:col-span-4 flex flex-col gap-6">
                       
                       {/* Reviews Summary Card */}
-                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex items-center justify-between gap-6">
+                      <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex items-center justify-between gap-6">
                         <div className="flex flex-col">
-                          <span className="text-[12px] font-extrabold text-slate-400 uppercase tracking-wider">Reviews</span>
-                          <span className="text-[40px] font-black text-[#1867FF] leading-none mt-1">
+                          <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Reviews</span>
+                          <span className="text-[25px] font-normal text-primary leading-none mt-1">
                             {reviewsFeedList.length}
                           </span>
-                          <span className="text-[11px] font-bold text-slate-400 mt-1">Total Reviews</span>
+                          <span className="text-[11px] font-normal text-text-tertiary mt-1">Total Reviews</span>
                         </div>
                         
-                        <div className="flex-1 flex flex-col gap-3 font-bold text-[12px]">
+                        <div className="flex-1 flex flex-col gap-3 font-normal text-[12px]">
                           {/* Manual Reply */}
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">
+                              <span className="text-text-secondary">
+                                <span className="font-normal text-text-primary">
                                   {reviewsFeedList.filter(r => r.replies.length > 0).length}
                                 </span> Manual Reply
                               </span>
                             </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
                               <div 
                                 className="h-full bg-primary rounded-full transition-all duration-300"
                                 style={{ width: `${(reviewsFeedList.filter(r => r.replies.length > 0).length / reviewsFeedList.length) * 100}%` }}
@@ -2816,27 +2816,27 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           {/* Auto Reply */}
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">0</span> Auto Reply
+                              <span className="text-text-secondary">
+                                <span className="font-normal text-text-primary">0</span> Auto Reply
                               </span>
                             </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                              <div className="h-full bg-emerald-500 rounded-full" style={{ width: '0%' }} />
+                            <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
+                              <div className="h-full bg-success rounded-full" style={{ width: '0%' }} />
                             </div>
                           </div>
 
                           {/* Un-replied */}
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center justify-between text-[11px]">
-                              <span className="text-slate-500">
-                                <span className="font-extrabold text-slate-800">
+                              <span className="text-text-secondary">
+                                <span className="font-normal text-text-primary">
                                   {reviewsFeedList.filter(r => r.replies.length === 0).length}
                                 </span> Un-replied
                               </span>
                             </div>
-                            <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="w-full h-1.5 rounded-full bg-bg-surface-secondary overflow-hidden">
                               <div 
-                                className="h-full bg-[#1867FF] rounded-full transition-all duration-300"
+                                className="h-full bg-primary rounded-full transition-all duration-300"
                                 style={{ width: `${(reviewsFeedList.filter(r => r.replies.length === 0).length / reviewsFeedList.length) * 100}%` }}
                               />
                             </div>
@@ -2845,27 +2845,27 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
 
                       {/* Ratings overview Card */}
-                      <div className="bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-4">
-                        <div className="flex items-center gap-1.5 text-[14px] font-black text-slate-800">
+                      <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-4">
+                        <div className="flex items-center gap-1.5 text-[14px] font-normal text-text-primary">
                           <span>Ratings overview</span>
-                          <HelpCircle size={14} className="text-slate-400" />
+                          <HelpCircle size={14} className="text-text-tertiary" />
                         </div>
 
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[44px] font-black text-slate-800 leading-none">
+                          <span className="text-[25px] font-normal text-text-primary leading-none">
                             {(
                               reviewsFeedList.reduce((sum, r) => sum + r.stars, 0) /
                               Math.max(1, reviewsFeedList.length)
                             ).toFixed(1)}
                           </span>
-                          <span className="text-[12px] font-extrabold text-slate-400">based on {reviewsFeedList.length} ratings</span>
+                          <span className="text-[12px] font-normal text-text-tertiary">based on {reviewsFeedList.length} ratings</span>
                         </div>
 
-                        <div className="flex items-center gap-1 text-amber-400 -mt-1.5">
+                        <div className="flex items-center gap-1 text-warning -mt-1.5">
                           {[1, 2, 3, 4, 5].map(s => <Star key={s} size={18} fill="currentColor" />)}
                         </div>
 
-                        <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-bold">
+                        <div className="flex flex-col gap-2.5 mt-2 text-[12px] font-normal">
                           {[
                             { label: 'Excellent', star: 5 },
                             { label: 'Very Good', star: 4 },
@@ -2877,11 +2877,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             const pct = `${Math.round((count / Math.max(1, reviewsFeedList.length)) * 100)}%`;
                             return (
                               <div key={tier.label} className="flex items-center justify-between gap-3">
-                                <span className="w-16 text-slate-400">{tier.label}</span>
-                                <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <span className="w-16 text-text-tertiary">{tier.label}</span>
+                                <div className="flex-1 h-2 rounded-full bg-bg-surface-secondary overflow-hidden">
                                   <div className="h-full bg-primary rounded-full" style={{ width: pct }} />
                                 </div>
-                                <span className="w-6 text-right text-slate-800 font-extrabold">{count}</span>
+                                <span className="w-6 text-right text-text-primary font-normal">{count}</span>
                               </div>
                             );
                           })}
@@ -2891,21 +2891,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </div>
 
                     {/* Right Column: Reviews Feed */}
-                    <div className="lg:col-span-8 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5">
+                    <div className="lg:col-span-8 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5">
                       
                       {/* Header bar within feed card */}
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="text-[14.5px] font-black text-slate-800 tracking-tight">
+                        <h2 className="text-[14px] font-normal text-text-primary tracking-tight">
                           Reviews ({filteredSortedReviews.length})
                         </h2>
                         
                         <div className="flex flex-wrap items-center gap-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[11.5px] font-extrabold text-slate-400">Star Rating</span>
+                            <span className="text-[12px] font-normal text-text-tertiary">Star Rating</span>
                             <select
                               value={reviewsStarFilter}
                               onChange={(e) => setReviewsStarFilter(e.target.value as any)}
-                              className="h-[32px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                              className="h-[32px] px-2.5 rounded-lg border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary outline-none cursor-pointer"
                             >
                               <option value="ALL">All Stars</option>
                               <option value="5">5 Star</option>
@@ -2917,11 +2917,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </div>
 
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[11.5px] font-extrabold text-slate-400">Sort By</span>
+                            <span className="text-[12px] font-normal text-text-tertiary">Sort By</span>
                             <select
                               value={reviewsSortBy}
                               onChange={(e) => setReviewsSortBy(e.target.value)}
-                              className="h-[32px] px-2.5 rounded-lg border border-slate-200 bg-white text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                              className="h-[32px] px-2.5 rounded-lg border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary outline-none cursor-pointer"
                             >
                               <option value="Latest">Latest</option>
                               <option value="Highest">Highest</option>
@@ -2939,36 +2939,36 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                           // Letter Avatar Styling
                           const initial = rev.author.charAt(0).toUpperCase();
-                          let avatarBg = 'bg-blue-100 text-blue-700';
-                          if (initial === 'I') avatarBg = 'bg-rose-100 text-rose-700';
-                          if (initial === 'R') avatarBg = 'bg-emerald-100 text-emerald-700';
+                          let avatarBg = 'bg-primary-container text-primary';
+                          if (initial === 'I') avatarBg = 'bg-error-container text-on-error-container';
+                          if (initial === 'R') avatarBg = 'bg-success-container text-on-success-container';
 
                           return (
-                            <div key={rev.id} className="p-5 border border-slate-100 rounded-2xl flex flex-col gap-3.5 hover:shadow-xs transition-shadow">
+                            <div key={rev.id} className="p-5 border border-border-default rounded-xl flex flex-col gap-3.5 hover:shadow-xs transition-shadow">
                               
                               <div className="flex items-start justify-between gap-4">
                                 <div className="flex items-center gap-3">
                                   {/* Avatar */}
-                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-black ${avatarBg} shrink-0`}>
+                                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-[14px] font-normal ${avatarBg} shrink-0`}>
                                     {initial}
                                   </div>
                                   <div className="flex flex-col">
-                                    <span className="text-[13px] font-black text-slate-800">{rev.author}</span>
-                                    <span className="text-[11px] font-extrabold text-slate-400">{rev.date}</span>
+                                    <span className="text-[13px] font-normal text-text-primary">{rev.author}</span>
+                                    <span className="text-[11px] font-normal text-text-tertiary">{rev.date}</span>
                                   </div>
                                 </div>
 
                                 <div className="flex items-center gap-1.5">
-                                  <div className="flex items-center gap-0.5 text-amber-400">
+                                  <div className="flex items-center gap-0.5 text-warning">
                                     {Array.from({ length: 5 }).map((_, idx) => (
-                                      <Star key={idx} size={14} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? '' : 'text-slate-200'} />
+                                      <Star key={idx} size={14} fill={idx < rev.stars ? 'currentColor' : 'none'} className={idx < rev.stars ? '' : 'text-border-default'} />
                                     ))}
                                   </div>
-                                  <span className="text-[12.5px] font-black text-slate-700">{rev.stars.toFixed(1)}</span>
+                                  <span className="text-[13px] font-normal text-text-secondary">{rev.stars.toFixed(1)}</span>
                                 </div>
                               </div>
 
-                              <p className="text-[13px] font-medium text-slate-600 leading-relaxed pl-1">
+                              <p className="text-[13px] font-normal text-text-secondary leading-relaxed pl-1">
                                 {rev.comment}
                               </p>
 
@@ -2976,12 +2976,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               {hasReplied && (
                                 <div className="ml-4 mt-1 pl-4 border-l-2 border-primary/20 flex flex-col gap-2">
                                   {rev.replies.map((rep, idx) => (
-                                    <div key={idx} className="bg-blue-50/50 border border-blue-100/50 rounded-xl p-3 text-[12px]">
-                                      <div className="flex items-center gap-1.5 mb-1 font-black text-slate-800">
+                                    <div key={idx} className="bg-primary-container/50 border border-primary-container/50 rounded-xl p-3 text-[12px]">
+                                      <div className="flex items-center gap-1.5 mb-1 font-normal text-text-primary">
                                         <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                                         <span>Our Response</span>
                                       </div>
-                                      <p className="text-slate-600 font-medium leading-relaxed">{rep}</p>
+                                      <p className="text-text-secondary font-normal leading-relaxed">{rep}</p>
                                     </div>
                                   ))}
                                 </div>
@@ -2996,24 +2996,24 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                       setReplyTarget(rev.id);
                                       setReplyText('');
                                     }}
-                                    className="self-start flex items-center gap-1 text-[12px] font-bold text-slate-500 hover:text-primary transition-colors cursor-pointer pl-1 mt-0.5"
+                                    className="self-start flex items-center gap-1 text-[12px] font-normal text-text-secondary hover:text-primary transition-colors cursor-pointer pl-1 mt-0.5"
                                   >
                                     <span>↩ Reply</span>
                                   </button>
                                 ) : (
-                                  <div className="mt-2 flex flex-col gap-2 bg-slate-50 border border-slate-100 rounded-xl p-3">
+                                  <div className="mt-2 flex flex-col gap-2 bg-bg-page border border-border-default rounded-xl p-3">
                                     <textarea
                                       value={replyText}
                                       onChange={(e) => setReplyText(e.target.value)}
                                       placeholder="Type your reply here..."
                                       rows={2}
-                                      className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary transition-all resize-none"
+                                      className="w-full p-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all resize-none"
                                     />
-                                    <div className="flex items-center justify-end gap-2 text-[11px] font-extrabold">
+                                    <div className="flex items-center justify-end gap-2 text-[11px] font-normal">
                                       <button
                                         type="button"
                                         onClick={() => setReplyTarget(null)}
-                                        className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 cursor-pointer"
+                                        className="px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                                       >
                                         Cancel
                                       </button>
@@ -3057,80 +3057,80 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 {/* 1. Review & Rating KPI Cards Strip (matching Socionix StatsStrip design) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
                   {/* Average Rating */}
-                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group">
+                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-warning/30 transition-all flex flex-col justify-between group">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
                         Average Rating
                       </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-amber-500 border border-amber-100 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-warning-container text-warning border border-warning-container shrink-0 group-hover:scale-105 transition-transform">
                         <Star size={17} strokeWidth={2.2} />
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         4.5
                       </span>
-                      <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                      <span className="text-[11px] font-normal text-on-warning-container bg-warning-container border border-warning-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
                         Out of 5 Star
                       </span>
                     </div>
                   </div>
 
                   {/* Total Reviews */}
-                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group">
+                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-primary/25 transition-all flex flex-col justify-between group">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
                         Total Reviews
                       </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary border border-primary-container shrink-0 group-hover:scale-105 transition-transform">
                         <MessageSquare size={17} strokeWidth={2.2} />
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         9,067
                       </span>
-                      <span className="text-[11px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                      <span className="text-[11px] font-normal text-primary bg-primary-container border border-primary-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
                         All reviews
                       </span>
                     </div>
                   </div>
 
                   {/* Responded */}
-                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between group">
+                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-success/25 transition-all flex flex-col justify-between group">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
                         Responded
                       </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-success-container text-success-dark border border-success-container shrink-0 group-hover:scale-105 transition-transform">
                         <CheckCircle2 size={17} strokeWidth={2.2} />
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         2,425
                       </span>
-                      <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                      <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
                         26.7% replied
                       </span>
                     </div>
                   </div>
 
                   {/* Unresponded */}
-                  <div className="bg-white border border-[#E2E8F0] rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between group">
+                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-error/30 transition-all flex flex-col justify-between group">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-bold text-slate-500 tracking-wider uppercase leading-tight">
+                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
                         Unresponded
                       </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-rose-50 text-rose-500 border border-rose-100 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-error-container text-error border border-error-container shrink-0 group-hover:scale-105 transition-transform">
                         <Clock size={17} strokeWidth={2.2} />
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[28px] font-bold text-[#0F172A] leading-none tracking-tight tabular-nums">
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         6,642
                       </span>
-                      <span className="text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-full select-none whitespace-nowrap">
+                      <span className="text-[11px] font-normal text-on-error-container bg-error-container border border-error-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
                         Pending reply
                       </span>
                     </div>
@@ -3161,19 +3161,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
           <div className="flex flex-col gap-6 animate-fade-in">
             
             {/* Header Title & Bulk Uploads Action */}
-            <div className="flex items-center justify-between border-b border-slate-200/80 pb-4">
-              <h1 className="text-[20px] font-black text-slate-800 tracking-tight">Uploads</h1>
+            <div className="flex items-center justify-between border-b border-border-default/80 pb-4">
+              <h1 className="text-[20px] font-normal text-text-primary tracking-tight">Uploads</h1>
               <button 
                 type="button"
                 onClick={() => showToast('Opening Bulk Uploads Manager...')}
-                className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-normal shadow-sm hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 Bulk Uploads
               </button>
             </div>
 
             {/* Sub-Tabs Selection Bar (UPLOADS | OFFER | EVENT) */}
-            <div className="flex items-center gap-8 border-b border-slate-200 bg-white px-6 rounded-t-2xl mb-4">
+            <div className="flex items-center gap-8 border-b border-border-default bg-bg-surface px-6 rounded-t-2xl mb-4">
               {[
                 { id: 'UPLOADS', label: 'UPLOADS' },
                 { id: 'OFFER', label: 'OFFER' },
@@ -3183,10 +3183,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => setUpdatesSubTab(tab.id as any)}
-                  className={`py-3.5 px-1 border-b-2 text-[13px] font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`py-3.5 px-1 border-b-2 text-[13px] font-normal uppercase tracking-wider transition-all cursor-pointer ${
                     updatesSubTab === tab.id 
-                      ? 'border-primary text-primary font-black' 
-                      : 'border-transparent text-slate-400 hover:text-slate-800'
+                      ? 'border-primary text-primary font-normal' 
+                      : 'border-transparent text-text-tertiary hover:text-text-primary'
                   }`}
                 >
                   {tab.label}
@@ -3202,27 +3202,27 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="lg:col-span-5 flex flex-col gap-5">
                   
                   {/* Post to * Field with Inline Filters and Applied Tags */}
-                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                  <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
                     <div className="flex items-center justify-between">
-                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                      <label className="text-[13px] font-normal text-text-primary flex items-center gap-1">
                         <span>Post to</span>
-                        <span className="text-rose-500">*</span>
+                        <span className="text-error">*</span>
                       </label>
                       
                       <button 
                         type="button"
                         onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-normal transition-all cursor-pointer ${
                           showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
-                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
-                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                            ? 'bg-primary-container text-primary border border-primary/25 shadow-2xs' 
+                            : 'text-text-tertiary hover:text-text-secondary hover:bg-bg-surface-secondary'
                         }`}
                         title="Filter Locations"
                       >
                         <Filter size={15} />
                         <span>Filter</span>
                         {activeUpdatesFilterTags.length > 0 && (
-                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                          <span className="bg-primary text-white w-4.5 h-4.5 rounded-full text-[10px] font-normal flex items-center justify-center ml-0.5">
                             {activeUpdatesFilterTags.length}
                           </span>
                         )}
@@ -3232,7 +3232,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <select
                       value={postTargetStore}
                       onChange={(e) => setPostTargetStore(e.target.value)}
-                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                      className="w-full h-[42px] px-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all cursor-pointer"
                     >
                       <option value="Select Business Name">Select Business Name</option>
                       <option value="All Business Locations (12)">All Business Locations (12)</option>
@@ -3245,19 +3245,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
-                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
+                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container border border-primary/25 text-primary text-[12px] font-normal shadow-2xs"
                           >
-                            <span className="text-slate-400 font-bold">{tag.label}:</span>
-                            <span className="font-black">{tag.val}</span>
+                            <span className="text-text-tertiary font-normal">{tag.label}:</span>
+                            <span className="font-normal">{tag.val}</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
-                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                              className="hover:bg-primary-container rounded-full p-0.5 text-primary transition-colors cursor-pointer ml-0.5"
                             >
                               <X size={12} />
                             </button>
@@ -3266,7 +3266,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <button
                           type="button"
                           onClick={handleClearUpdatesFilters}
-                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                          className="text-[11px] font-normal text-on-error-container hover:underline cursor-pointer ml-1"
                         >
                           Clear All
                         </button>
@@ -3275,13 +3275,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* INLINE FILTERS EXPANDABLE POPOVER (SINGLE LINE + MULTI-SELECT + NUMBER COUNT BADGES) */}
                     {showInlineUpdatesFilter && (
-                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                      <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-border-default pb-2">
+                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
-                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="text-text-tertiary hover:text-text-secondary cursor-pointer"
                           >
                             <X size={16} />
                           </button>
@@ -3297,14 +3297,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           setOpenDropdown={setInlineOpenDropdown}
                         />
 
-                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-border-default">
                           <button
                             type="button"
                             onClick={() => {
                               handleClearUpdatesFilters();
                               setShowInlineUpdatesFilter(false);
                             }}
-                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-normal hover:bg-primary-container transition-all cursor-pointer bg-bg-surface"
                           >
                             Clear
                           </button>
@@ -3315,7 +3315,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               setShowInlineUpdatesFilter(false);
                               showToast('Applied location filters!');
                             }}
-                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                           >
                             Apply
                           </button>
@@ -3325,22 +3325,22 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
 
                   {/* Media * Field */}
-                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3">
-                    <label className="text-[13px] font-extrabold text-slate-800">
-                      Media <span className="text-rose-500">*</span>
+                  <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3">
+                    <label className="text-[13px] font-normal text-text-primary">
+                      Media <span className="text-error">*</span>
                     </label>
-                    <p className="text-[12px] font-semibold text-slate-400">
+                    <p className="text-[12px] font-normal text-text-tertiary">
                       Share photos. Google posts can not exceed 1 photos.
                     </p>
 
-                    <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 hover:bg-slate-50 transition-colors">
+                    <div className="flex flex-col items-center justify-center border-2 border-dashed border-border-default rounded-xl p-6 bg-bg-page/50 hover:bg-bg-surface-secondary transition-colors">
                       {postImage ? (
-                        <div className="relative w-full max-w-sm h-44 rounded-xl overflow-hidden border border-slate-200 group">
+                        <div className="relative w-full max-w-sm h-44 rounded-xl overflow-hidden border border-border-default group">
                           <img src={postImage} alt="Post Upload" className="w-full h-full object-cover" />
                           <button
                             type="button"
                             onClick={() => setPostImage(null)}
-                            className="absolute top-2 right-2 bg-slate-900/80 text-white p-1.5 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                            className="absolute top-2 right-2 bg-slate-900/80 text-white p-1.5 rounded-full hover:bg-error-strong transition-colors cursor-pointer"
                             title="Remove Photo"
                           >
                             <X size={14} />
@@ -3360,7 +3360,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               }
                             }}
                           />
-                          <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-[13px] font-bold shadow-xs hover:brightness-110 transition-all flex items-center gap-2">
+                          <span className="px-5 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal shadow-xs hover:brightness-110 transition-all flex items-center gap-2">
                             <Camera size={16} />
                             ADD PHOTOS
                           </span>
@@ -3370,26 +3370,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
 
                   {/* Caption * & CTA Fields */}
-                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-5">
+                  <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-5">
                     <div className="flex flex-col gap-2">
-                      <label className="text-[13px] font-extrabold text-slate-800">
-                        Caption<span className="text-rose-500">*</span>
+                      <label className="text-[13px] font-normal text-text-primary">
+                        Caption<span className="text-error">*</span>
                       </label>
                       <textarea
                         value={postCaption}
                         onChange={(e) => setPostCaption(e.target.value)}
                         placeholder="Write your post caption..."
                         rows={4}
-                        className="w-full p-4 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-700 outline-none focus:border-primary transition-all resize-none"
+                        className="w-full p-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all resize-none"
                       />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="text-[13px] font-extrabold text-slate-800">CTA</label>
+                      <label className="text-[13px] font-normal text-text-primary">CTA</label>
                       <select
                         value={postCta}
                         onChange={(e) => setPostCta(e.target.value)}
-                        className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                        className="w-full h-[42px] px-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all cursor-pointer"
                       >
                         <option value="NONE">NONE</option>
                         <option value="BOOK">BOOK</option>
@@ -3402,18 +3402,18 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 pt-3 border-t border-border-default">
                       <button
                         type="button"
                         onClick={() => showToast('Opening Post Scheduler calendar...')}
-                        className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer"
                       >
                         SCHEDULE POST
                       </button>
                       <button
                         type="button"
                         onClick={() => showToast('GMB Post published successfully!')}
-                        className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                        className="px-6 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                       >
                         POST
                       </button>
@@ -3423,42 +3423,42 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Google Business Profile Preview */}
-                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[14px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Post Mock Preview Card */}
-                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-black text-[15px] shrink-0">
+                  <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
+                    <div className="p-4 flex items-center gap-3 bg-bg-page/60 border-b border-border-default">
+                      <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-normal text-[14px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[13.5px] font-black text-slate-800 truncate">
+                        <span className="text-[14px] font-normal text-text-primary truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[11px] font-bold text-slate-400">Google Business Post &middot; Just now</span>
+                        <span className="text-[11px] font-normal text-text-tertiary">Google Business Post &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-bg-surface-secondary overflow-hidden">
                         <img src={postImage} alt="Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
+                      <div className="w-full h-64 bg-bg-page flex items-center justify-center text-text-tertiary font-normal text-[13px]">
                         No Image Selected
                       </div>
                     )}
 
                     <div className="p-5 flex flex-col gap-3">
-                      <p className="text-[13px] font-medium text-slate-700 leading-relaxed whitespace-pre-wrap">
+                      <p className="text-[13px] font-normal text-text-secondary leading-relaxed whitespace-pre-wrap">
                         {postCaption || 'Your post caption preview will appear here...'}
                       </p>
 
                       {postCta !== 'NONE' && (
                         <button
                           type="button"
-                          className="self-start px-4 py-1.5 rounded-lg bg-primary text-white text-[11.5px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                          className="self-start px-4 py-1.5 rounded-lg bg-primary text-white text-[12px] font-normal shadow-2xs hover:brightness-110 transition-all cursor-pointer"
                         >
                           {postCta.replace('_', ' ')}
                         </button>
@@ -3475,31 +3475,31 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
                 
                 {/* Left Column: Offer Form Controls */}
-                <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
-                  <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Offer</h2>
+                <div className="lg:col-span-5 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-6">
+                  <h2 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Add Offer</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
-                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                  <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
                     <div className="flex items-center justify-between">
-                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                      <label className="text-[13px] font-normal text-text-primary flex items-center gap-1">
                         <span>Post to</span>
-                        <span className="text-rose-500">*</span>
+                        <span className="text-error">*</span>
                       </label>
                       
                       <button 
                         type="button"
                         onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-normal transition-all cursor-pointer ${
                           showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
-                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
-                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                            ? 'bg-primary-container text-primary border border-primary/25 shadow-2xs' 
+                            : 'text-text-tertiary hover:text-text-secondary hover:bg-bg-surface-secondary'
                         }`}
                         title="Filter Locations"
                       >
                         <Filter size={15} />
                         <span>Filter</span>
                         {activeUpdatesFilterTags.length > 0 && (
-                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                          <span className="bg-primary text-white w-4.5 h-4.5 rounded-full text-[10px] font-normal flex items-center justify-center ml-0.5">
                             {activeUpdatesFilterTags.length}
                           </span>
                         )}
@@ -3509,7 +3509,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <select
                       value={postTargetStore}
                       onChange={(e) => setPostTargetStore(e.target.value)}
-                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                      className="w-full h-[42px] px-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all cursor-pointer"
                     >
                       <option value="Select Business Name">Select Business Name</option>
                       <option value="All Business Locations (12)">All Business Locations (12)</option>
@@ -3519,19 +3519,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
-                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
+                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container border border-primary/25 text-primary text-[12px] font-normal shadow-2xs"
                           >
-                            <span className="text-slate-400 font-bold">{tag.label}:</span>
-                            <span className="font-black">{tag.val}</span>
+                            <span className="text-text-tertiary font-normal">{tag.label}:</span>
+                            <span className="font-normal">{tag.val}</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
-                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                              className="hover:bg-primary-container rounded-full p-0.5 text-primary transition-colors cursor-pointer ml-0.5"
                             >
                               <X size={12} />
                             </button>
@@ -3540,7 +3540,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <button
                           type="button"
                           onClick={handleClearUpdatesFilters}
-                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                          className="text-[11px] font-normal text-on-error-container hover:underline cursor-pointer ml-1"
                         >
                           Clear All
                         </button>
@@ -3548,13 +3548,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     )}
                     {/* INLINE FILTERS EXPANDABLE POPOVER (MULTI-SELECT PILL BAR) */}
                     {showInlineUpdatesFilter && (
-                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                      <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-border-default pb-2">
+                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
-                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="text-text-tertiary hover:text-text-secondary cursor-pointer"
                           >
                             <X size={16} />
                           </button>
@@ -3570,14 +3570,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           setOpenDropdown={setInlineOpenDropdown}
                         />
 
-                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-border-default">
                           <button
                             type="button"
                             onClick={() => {
                               handleClearUpdatesFilters();
                               setShowInlineUpdatesFilter(false);
                             }}
-                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-normal hover:bg-primary-container transition-all cursor-pointer bg-bg-surface"
                           >
                             Clear
                           </button>
@@ -3588,7 +3588,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               setShowInlineUpdatesFilter(false);
                               showToast('Applied location filters!');
                             }}
-                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                           >
                             Apply
                           </button>
@@ -3600,17 +3600,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Media Dropzone */}
                     <div className="flex flex-col gap-2">
-                      <label className="text-[13px] font-extrabold text-slate-800">
-                        Media <span className="text-rose-500">*</span>
+                      <label className="text-[13px] font-normal text-text-primary">
+                        Media <span className="text-error">*</span>
                       </label>
-                      <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition-colors h-44">
+                      <div className="border-2 border-dashed border-border-default rounded-xl p-6 bg-bg-page/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-bg-surface-secondary transition-colors h-44">
                         {postImage ? (
                           <div className="relative w-full h-full rounded-xl overflow-hidden group">
                             <img src={postImage} alt="Offer Upload" className="w-full h-full object-cover" />
                             <button
                               type="button"
                               onClick={() => setPostImage(null)}
-                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-error-strong transition-colors cursor-pointer"
                             >
                               <X size={12} />
                             </button>
@@ -3628,11 +3628,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 }
                               }}
                             />
-                            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-primary flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center">
                               <Upload size={20} />
                             </div>
-                            <span className="text-[12.5px] font-black text-slate-800">Click or drag file to upload</span>
-                            <span className="text-[10.5px] font-semibold text-slate-400">Single image upload support.</span>
+                            <span className="text-[13px] font-normal text-text-primary">Click or drag file to upload</span>
+                            <span className="text-[11px] font-normal text-text-tertiary">Single image upload support.</span>
                           </label>
                         )}
                       </div>
@@ -3642,39 +3642,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <div className="flex flex-col gap-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">
-                            Start Date <span className="text-rose-500">*</span>
+                          <label className="text-[13px] font-normal text-text-primary">
+                            Start Date <span className="text-error">*</span>
                           </label>
                           <input
                             type="date"
                             value={offerStartDate}
                             onChange={(e) => setOfferStartDate(e.target.value)}
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">
-                            End Date <span className="text-rose-500">*</span>
+                          <label className="text-[13px] font-normal text-text-primary">
+                            End Date <span className="text-error">*</span>
                           </label>
                           <input
                             type="date"
                             value={offerEndDate}
                             onChange={(e) => setOfferEndDate(e.target.value)}
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                           />
                         </div>
                       </div>
 
                       <div className="flex flex-col gap-1.5">
                         <div className="flex items-center justify-between">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">Add more details (Optional)</label>
-                          <span className="text-[11px] font-bold text-slate-400">{offerDetails.length}/1500</span>
+                          <label className="text-[13px] font-normal text-text-primary">Add more details (Optional)</label>
+                          <span className="text-[11px] font-normal text-text-tertiary">{offerDetails.length}/1500</span>
                         </div>
                         <textarea
                           value={offerDetails}
                           onChange={(e) => setOfferDetails(e.target.value)}
                           rows={3}
-                          className="w-full p-3.5 rounded-xl border border-slate-200 bg-white text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                          className="w-full p-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary resize-none"
                         />
                       </div>
                     </div>
@@ -3684,27 +3684,27 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
                       <div className="flex items-center justify-between">
-                        <label className="text-[12.5px] font-extrabold text-slate-800">
-                          Offer Title <span className="text-rose-500">*</span>
+                        <label className="text-[13px] font-normal text-text-primary">
+                          Offer Title <span className="text-error">*</span>
                         </label>
-                        <span className="text-[11px] font-bold text-slate-400">{offerTitle.length}/58</span>
+                        <span className="text-[11px] font-normal text-text-tertiary">{offerTitle.length}/58</span>
                       </div>
                       <input
                         type="text"
                         value={offerTitle}
                         onChange={(e) => setOfferTitle(e.target.value)}
                         placeholder="Example: 20% off in store"
-                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                        className="h-[40px] px-4 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12.5px] font-extrabold text-slate-800">Voucher Code (Optional)</label>
+                      <label className="text-[13px] font-normal text-text-primary">Voucher Code (Optional)</label>
                       <input
                         type="text"
                         value={offerVoucherCode}
                         onChange={(e) => setOfferVoucherCode(e.target.value)}
-                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                        className="h-[40px] px-4 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                       />
                     </div>
                   </div>
@@ -3712,39 +3712,39 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   {/* Redeem Link & Terms */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12.5px] font-extrabold text-slate-800">Link to redeem offer (Optional)</label>
+                      <label className="text-[13px] font-normal text-text-primary">Link to redeem offer (Optional)</label>
                       <input
                         type="text"
                         value={offerRedeemLink}
                         onChange={(e) => setOfferRedeemLink(e.target.value)}
-                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                        className="h-[40px] px-4 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12.5px] font-extrabold text-slate-800">Terms and Conditions (Optional)</label>
+                      <label className="text-[13px] font-normal text-text-primary">Terms and Conditions (Optional)</label>
                       <textarea
                         value={offerTerms}
                         onChange={(e) => setOfferTerms(e.target.value)}
                         rows={2}
-                        className="w-full p-3 rounded-xl border border-slate-200 text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                        className="w-full p-3 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary resize-none"
                       />
                     </div>
                   </div>
 
                   {/* Footer Buttons (SCHEDULE POST & POST) */}
-                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-border-default">
                     <button
                       type="button"
                       onClick={() => showToast('Opening Offer Scheduler calendar...')}
-                      className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer"
                     >
                       SCHEDULE POST
                     </button>
                     <button
                       type="button"
                       onClick={() => showToast('Offer published successfully!')}
-                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                     >
                       POST
                     </button>
@@ -3753,62 +3753,62 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Offer Preview Panel */}
-                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[14px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Offer Preview Card */}
-                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-[15px] shrink-0">
+                  <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
+                    <div className="p-4 flex items-center gap-3 bg-bg-page/60 border-b border-border-default">
+                      <div className="w-10 h-10 rounded-full bg-success-dark text-white flex items-center justify-center font-normal text-[14px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[13.5px] font-black text-slate-800 truncate">
+                        <span className="text-[14px] font-normal text-text-primary truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[11px] font-bold text-slate-400">Google Business Offer &middot; Just now</span>
+                        <span className="text-[11px] font-normal text-text-tertiary">Google Business Offer &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-bg-surface-secondary overflow-hidden">
                         <img src={postImage} alt="Offer Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
+                      <div className="w-full h-64 bg-bg-page flex items-center justify-center text-text-tertiary font-normal text-[13px]">
                         No Offer Media Selected
                       </div>
                     )}
 
                     <div className="p-4 flex flex-col gap-2.5">
-                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-black uppercase">
+                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success/25 text-[11px] font-normal uppercase">
                         <span>Special Offer</span>
                       </div>
 
-                      <h4 className="text-[14px] font-black text-slate-800 leading-snug">
+                      <h4 className="text-[14px] font-normal text-text-primary leading-snug">
                         {offerTitle || 'Your Offer Title Preview'}
                       </h4>
 
                       {(offerStartDate || offerEndDate) && (
-                        <div className="text-[11px] font-extrabold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-100">
+                        <div className="text-[11px] font-normal text-text-secondary bg-bg-page px-2.5 py-1 rounded-lg border border-border-default">
                           Valid: {offerStartDate || 'Start Date'} &ndash; {offerEndDate || 'End Date'}
                         </div>
                       )}
 
-                      <p className="text-[12px] font-medium text-slate-600 leading-relaxed whitespace-pre-wrap mt-0.5">
+                      <p className="text-[12px] font-normal text-text-secondary leading-relaxed whitespace-pre-wrap mt-0.5">
                         {offerDetails || 'Offer details preview will appear here...'}
                       </p>
 
                       {offerVoucherCode && (
-                        <div className="p-2.5 bg-amber-50 border border-dashed border-amber-300 rounded-xl text-center">
-                          <span className="text-[10px] font-black uppercase text-amber-600 block">Voucher Code</span>
-                          <span className="text-[13px] font-black text-amber-800">{offerVoucherCode}</span>
+                        <div className="p-2.5 bg-warning-container border border-dashed border-warning/40 rounded-xl text-center">
+                          <span className="text-[10px] font-normal uppercase text-on-warning-container block">Voucher Code</span>
+                          <span className="text-[13px] font-normal text-on-warning-container">{offerVoucherCode}</span>
                         </div>
                       )}
 
                       <button
                         type="button"
-                        className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                        className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-normal shadow-2xs hover:brightness-110 transition-all cursor-pointer"
                       >
                         REDEEM OFFER
                       </button>
@@ -3823,31 +3823,31 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
                 
                 {/* Left Column: Event Form Controls */}
-                <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-6">
-                  <h2 className="text-[16px] font-black text-slate-800 border-b border-slate-100 pb-3">Add Event</h2>
+                <div className="lg:col-span-5 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-6">
+                  <h2 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Add Event</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
-                  <div className="bg-white border border-slate-200/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
+                  <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
                     <div className="flex items-center justify-between">
-                      <label className="text-[13px] font-extrabold text-slate-800 flex items-center gap-1">
+                      <label className="text-[13px] font-normal text-text-primary flex items-center gap-1">
                         <span>Post to</span>
-                        <span className="text-rose-500">*</span>
+                        <span className="text-error">*</span>
                       </label>
                       
                       <button 
                         type="button"
                         onClick={() => setShowInlineUpdatesFilter(!showInlineUpdatesFilter)}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-extrabold transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-xl text-[12px] font-normal transition-all cursor-pointer ${
                           showInlineUpdatesFilter || activeUpdatesFilterTags.length > 0
-                            ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs' 
-                            : 'text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                            ? 'bg-primary-container text-primary border border-primary/25 shadow-2xs' 
+                            : 'text-text-tertiary hover:text-text-secondary hover:bg-bg-surface-secondary'
                         }`}
                         title="Filter Locations"
                       >
                         <Filter size={15} />
                         <span>Filter</span>
                         {activeUpdatesFilterTags.length > 0 && (
-                          <span className="bg-blue-600 text-white w-4.5 h-4.5 rounded-full text-[9.5px] font-black flex items-center justify-center ml-0.5">
+                          <span className="bg-primary text-white w-4.5 h-4.5 rounded-full text-[10px] font-normal flex items-center justify-center ml-0.5">
                             {activeUpdatesFilterTags.length}
                           </span>
                         )}
@@ -3857,7 +3857,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <select
                       value={postTargetStore}
                       onChange={(e) => setPostTargetStore(e.target.value)}
-                      className="w-full h-[42px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary transition-all cursor-pointer"
+                      className="w-full h-[42px] px-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary transition-all cursor-pointer"
                     >
                       <option value="Select Business Name">Select Business Name</option>
                       <option value="All Business Locations (12)">All Business Locations (12)</option>
@@ -3867,19 +3867,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 mt-1 animate-fade-in">
-                        <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
+                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11.5px] font-extrabold shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container border border-primary/25 text-primary text-[12px] font-normal shadow-2xs"
                           >
-                            <span className="text-slate-400 font-bold">{tag.label}:</span>
-                            <span className="font-black">{tag.val}</span>
+                            <span className="text-text-tertiary font-normal">{tag.label}:</span>
+                            <span className="font-normal">{tag.val}</span>
                             <button
                               type="button"
                               onClick={() => handleRemoveUpdatesFilterTag(tag.key, tag.val)}
-                              className="hover:bg-blue-100 rounded-full p-0.5 text-blue-600 transition-colors cursor-pointer ml-0.5"
+                              className="hover:bg-primary-container rounded-full p-0.5 text-primary transition-colors cursor-pointer ml-0.5"
                             >
                               <X size={12} />
                             </button>
@@ -3888,7 +3888,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <button
                           type="button"
                           onClick={handleClearUpdatesFilters}
-                          className="text-[11px] font-black text-rose-600 hover:underline cursor-pointer ml-1"
+                          className="text-[11px] font-normal text-on-error-container hover:underline cursor-pointer ml-1"
                         >
                           Clear All
                         </button>
@@ -3897,13 +3897,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* INLINE FILTERS EXPANDABLE POPOVER (MULTI-SELECT PILL BAR) */}
                     {showInlineUpdatesFilter && (
-                      <div className="mt-2 p-4 bg-white border border-slate-200/90 rounded-2xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
-                        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                          <h3 className="text-[13px] font-black text-slate-800 tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                      <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
+                        <div className="flex items-center justify-between border-b border-border-default pb-2">
+                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
-                            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="text-text-tertiary hover:text-text-secondary cursor-pointer"
                           >
                             <X size={16} />
                           </button>
@@ -3919,14 +3919,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           setOpenDropdown={setInlineOpenDropdown}
                         />
 
-                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-slate-100">
+                        <div className="flex items-center justify-end gap-3 pt-2.5 border-t border-border-default">
                           <button
                             type="button"
                             onClick={() => {
                               handleClearUpdatesFilters();
                               setShowInlineUpdatesFilter(false);
                             }}
-                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-extrabold hover:bg-blue-50 transition-all cursor-pointer bg-white"
+                            className="px-5 py-1.5 rounded-xl border border-primary text-primary text-[12px] font-normal hover:bg-primary-container transition-all cursor-pointer bg-bg-surface"
                           >
                             Clear
                           </button>
@@ -3937,7 +3937,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               setShowInlineUpdatesFilter(false);
                               showToast('Applied location filters!');
                             }}
-                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-extrabold hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                            className="px-6 py-1.5 rounded-xl bg-primary text-white text-[12px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                           >
                             Apply
                           </button>
@@ -3949,17 +3949,17 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Media Dropzone */}
                     <div className="flex flex-col gap-2">
-                      <label className="text-[13px] font-extrabold text-slate-800">
-                        Media <span className="text-rose-500">*</span>
+                      <label className="text-[13px] font-normal text-text-primary">
+                        Media <span className="text-error">*</span>
                       </label>
-                      <div className="border-2 border-dashed border-slate-200 rounded-2xl p-6 bg-slate-50/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-slate-50 transition-colors h-44">
+                      <div className="border-2 border-dashed border-border-default rounded-xl p-6 bg-bg-page/50 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-bg-surface-secondary transition-colors h-44">
                         {postImage ? (
                           <div className="relative w-full h-full rounded-xl overflow-hidden group">
                             <img src={postImage} alt="Event Upload" className="w-full h-full object-cover" />
                             <button
                               type="button"
                               onClick={() => setPostImage(null)}
-                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+                              className="absolute top-2 right-2 bg-slate-900/80 text-white p-1 rounded-full hover:bg-error-strong transition-colors cursor-pointer"
                             >
                               <X size={12} />
                             </button>
@@ -3977,11 +3977,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 }
                               }}
                             />
-                            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                               <Upload size={20} />
                             </div>
-                            <span className="text-[12.5px] font-black text-slate-800">Click or drag file to upload</span>
-                            <span className="text-[10.5px] font-semibold text-slate-400">Single image upload support.</span>
+                            <span className="text-[13px] font-normal text-text-primary">Click or drag file to upload</span>
+                            <span className="text-[11px] font-normal text-text-tertiary">Single image upload support.</span>
                           </label>
                         )}
                       </div>
@@ -3991,48 +3991,48 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <div className="flex flex-col gap-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">
-                            Start Date <span className="text-rose-500">*</span>
+                          <label className="text-[13px] font-normal text-text-primary">
+                            Start Date <span className="text-error">*</span>
                           </label>
                           <input
                             type="date"
                             value={eventStartDate}
                             onChange={(e) => setEventStartDate(e.target.value)}
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">
-                            End Date <span className="text-rose-500">*</span>
+                          <label className="text-[13px] font-normal text-text-primary">
+                            End Date <span className="text-error">*</span>
                           </label>
                           <input
                             type="date"
                             value={eventEndDate}
                             onChange={(e) => setEventEndDate(e.target.value)}
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">Start Time</label>
+                          <label className="text-[13px] font-normal text-text-primary">Start Time</label>
                           <input
                             type="text"
                             value={eventStartTime}
                             onChange={(e) => setEventStartTime(e.target.value)}
                             placeholder="e.g. 10:00 AM"
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[12.5px] font-extrabold text-slate-800">End Time</label>
+                          <label className="text-[13px] font-normal text-text-primary">End Time</label>
                           <input
                             type="text"
                             value={eventEndTime}
                             onChange={(e) => setEventEndTime(e.target.value)}
                             placeholder="e.g. 06:00 PM"
-                            className="h-[40px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-primary"
+                            className="h-[40px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                           />
                         </div>
                       </div>
@@ -4042,24 +4042,24 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   {/* Event Title & Details */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12.5px] font-extrabold text-slate-800">
-                        Event Title <span className="text-rose-500">*</span>
+                      <label className="text-[13px] font-normal text-text-primary">
+                        Event Title <span className="text-error">*</span>
                       </label>
                       <input
                         type="text"
                         value={eventTitle}
                         onChange={(e) => setEventTitle(e.target.value)}
                         placeholder="e.g. Test Ride Camp"
-                        className="h-[40px] px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 outline-none focus:border-primary"
+                        className="h-[40px] px-4 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary"
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12.5px] font-extrabold text-slate-800">Add Button (CTA)</label>
+                      <label className="text-[13px] font-normal text-text-primary">Add Button (CTA)</label>
                       <select
                         value={eventCta}
                         onChange={(e) => setEventCta(e.target.value)}
-                        className="w-full h-[40px] px-4 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                        className="w-full h-[40px] px-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                       >
                         <option value="NONE">NONE</option>
                         <option value="BOOK">BOOK</option>
@@ -4073,29 +4073,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[12.5px] font-extrabold text-slate-800">Add more details (Optional)</label>
+                    <label className="text-[13px] font-normal text-text-primary">Add more details (Optional)</label>
                     <textarea
                       value={eventDetails}
                       onChange={(e) => setEventDetails(e.target.value)}
                       rows={3}
                       placeholder="Write event description..."
-                      className="w-full p-3.5 rounded-xl border border-slate-200 text-[12.5px] font-medium text-slate-700 outline-none focus:border-primary resize-none"
+                      className="w-full p-3.5 rounded-xl border border-border-default text-[13px] font-normal text-text-secondary outline-none focus:border-primary resize-none"
                     />
                   </div>
 
                   {/* Footer Buttons (SCHEDULE POST & POST) */}
-                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-end gap-3 pt-4 border-t border-border-default">
                     <button
                       type="button"
                       onClick={() => showToast('Opening Event Scheduler calendar...')}
-                      className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer"
                     >
                       SCHEDULE POST
                     </button>
                     <button
                       type="button"
                       onClick={() => showToast('Event published successfully!')}
-                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-black hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
                     >
                       POST
                     </button>
@@ -4104,59 +4104,59 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Right Column: Live Event Preview Panel */}
-                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-white border border-slate-200/80 rounded-[24px] p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[15px] font-black text-slate-800 border-b border-slate-100 pb-3">Preview</h3>
+                <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
+                  <h3 className="text-[14px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Event Preview Card */}
-                  <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-xs flex flex-col">
-                    <div className="p-4 flex items-center gap-3 bg-slate-50/60 border-b border-slate-100">
-                      <div className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-[15px] shrink-0">
+                  <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
+                    <div className="p-4 flex items-center gap-3 bg-bg-page/60 border-b border-border-default">
+                      <div className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-normal text-[14px] shrink-0">
                         G
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-[13.5px] font-black text-slate-800 truncate">
+                        <span className="text-[14px] font-normal text-text-primary truncate">
                           {postTargetStore === 'Select Business Name' ? 'Sai Service Bajaj' : postTargetStore}
                         </span>
-                        <span className="text-[11px] font-bold text-slate-400">Google Business Event &middot; Just now</span>
+                        <span className="text-[11px] font-normal text-text-tertiary">Google Business Event &middot; Just now</span>
                       </div>
                     </div>
 
                     {postImage ? (
-                      <div className="w-full h-72 bg-slate-100 overflow-hidden">
+                      <div className="w-full h-72 bg-bg-surface-secondary overflow-hidden">
                         <img src={postImage} alt="Event Preview" className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-full h-64 bg-slate-50 flex items-center justify-center text-slate-300 font-extrabold text-[13px]">
+                      <div className="w-full h-64 bg-bg-page flex items-center justify-center text-text-tertiary font-normal text-[13px]">
                         No Event Media Selected
                       </div>
                     )}
 
                     <div className="p-4 flex flex-col gap-2.5">
-                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10.5px] font-black uppercase">
+                      <div className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-normal uppercase">
                         <span>Event</span>
                       </div>
 
-                      <h4 className="text-[14px] font-black text-slate-800 leading-snug">
+                      <h4 className="text-[14px] font-normal text-text-primary leading-snug">
                         {eventTitle || 'Your Event Title Preview'}
                       </h4>
 
                       {(eventStartDate || eventEndDate || eventStartTime || eventEndTime) && (
-                        <div className="text-[11px] font-extrabold text-indigo-800 bg-indigo-50/70 px-2.5 py-1.5 rounded-xl border border-indigo-100 flex flex-col gap-0.5">
+                        <div className="text-[11px] font-normal text-indigo-800 bg-indigo-50/70 px-2.5 py-1.5 rounded-xl border border-indigo-100 flex flex-col gap-0.5">
                           <span>📅 {eventStartDate || 'Start'} &ndash; {eventEndDate || 'End'}</span>
                           {(eventStartTime || eventEndTime) && (
-                            <span className="text-[10px] font-bold text-indigo-600">⏰ {eventStartTime} - {eventEndTime}</span>
+                            <span className="text-[10px] font-normal text-indigo-600">⏰ {eventStartTime} - {eventEndTime}</span>
                           )}
                         </div>
                       )}
 
-                      <p className="text-[12px] font-medium text-slate-600 leading-relaxed whitespace-pre-wrap mt-0.5">
+                      <p className="text-[12px] font-normal text-text-secondary leading-relaxed whitespace-pre-wrap mt-0.5">
                         {eventDetails || 'Event details preview will appear here...'}
                       </p>
 
                       {eventCta !== 'NONE' && (
                         <button
                           type="button"
-                          className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-extrabold shadow-2xs hover:brightness-110 transition-all cursor-pointer"
+                          className="w-full mt-2 py-2 rounded-xl bg-primary text-white text-[12px] font-normal shadow-2xs hover:brightness-110 transition-all cursor-pointer"
                         >
                           {eventCta.replace('_', ' ')}
                         </button>
@@ -4176,12 +4176,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 1. CLEAN PAGE HEADER WITH SEGMENTED VIEW SWITCHER */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1867FF] to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/15 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1867FF] to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/15 shrink-0">
                   <FileCheck size={20} />
                 </div>
                 <div>
-                  <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">Audit Report</h1>
-                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">
+                  <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Audit Report</h1>
+                  <p className="text-[12px] text-text-tertiary font-normal mt-0.5">
                     Monitor Google Business Profile completeness scores and profile change logs across all outlets.
                   </p>
                 </div>
@@ -4192,7 +4192,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={() => showToast('Opening Email Recipients configuration...')}
-                    className="flex h-[40px] items-center gap-1.5 px-4 rounded-xl bg-[#1867FF] text-white text-[12px] font-bold shadow-2xs hover:bg-blue-700 active:scale-95 transition-all cursor-pointer"
+                    className="flex h-[40px] items-center gap-1.5 px-4 rounded-xl bg-primary text-white text-[12px] font-normal shadow-2xs hover:bg-primary-dark active:scale-95 transition-all cursor-pointer"
                   >
                     <span>⚙</span>
                     <span>Email Recipients</span>
@@ -4200,19 +4200,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 )}
 
                 {/* Segmented Sub-Tab Switcher */}
-                <div className="flex items-center bg-slate-100/90 border border-slate-200/80 p-1 rounded-xl">
+                <div className="flex items-center bg-bg-surface-secondary/90 border border-border-default/80 p-1 rounded-xl">
                   <button
                     type="button"
                     onClick={() => setAuditSubTab('SCORES')}
-                    className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[12px] font-extrabold tracking-wide transition-all cursor-pointer ${
+                    className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-[12px] font-normal tracking-wide transition-all cursor-pointer ${
                       auditSubTab === 'SCORES'
-                        ? 'bg-white text-[#1867FF] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-bg-surface text-primary shadow-2xs'
+                        : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
                     <span>Scores</span>
-                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
-                      auditSubTab === 'SCORES' ? 'bg-blue-50 text-[#1867FF]' : 'bg-slate-200/70 text-slate-600'
+                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-normal ${
+                      auditSubTab === 'SCORES' ? 'bg-primary-container text-primary' : 'bg-border-default/70 text-text-secondary'
                     }`}>
                       {tableAuditStores.length}
                     </span>
@@ -4220,10 +4220,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={() => setAuditSubTab('PROFILE CRAWLER')}
-                    className={`px-4 py-1.5 rounded-lg text-[12px] font-extrabold tracking-wide transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-lg text-[12px] font-normal tracking-wide transition-all cursor-pointer ${
                       auditSubTab === 'PROFILE CRAWLER'
-                        ? 'bg-white text-[#1867FF] shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800'
+                        ? 'bg-bg-surface text-primary shadow-2xs'
+                        : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
                     Profile Crawler
@@ -4252,12 +4252,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   {/* Section Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Content Dashboard</h2>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200/80">
+                      <h2 className="text-[14px] font-normal text-text-primary tracking-tight">Content Dashboard</h2>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-bg-surface-secondary text-text-secondary border border-border-default/80">
                         {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'Listing' : 'Listings'}
                       </span>
                       {activeAuditMetrics.length > 0 && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-[#1867FF] border border-blue-200/80">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-primary-container text-primary border border-primary/80">
                           {activeAuditMetrics.length} Selected
                         </span>
                       )}
@@ -4267,7 +4267,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <button
                         type="button"
                         onClick={() => setSelectedAuditMetrics([])}
-                        className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
+                        className="text-[12px] font-normal text-on-error-container hover:underline cursor-pointer"
                       >
                         Clear Filter (Show All)
                       </button>
@@ -4286,48 +4286,48 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           type="button"
                           onClick={() => toggleAuditMetric(card.key)}
                           aria-pressed={isSelected}
-                          className={`group relative text-left bg-white rounded-[20px] p-3.5 px-4 border transition-all duration-200 cursor-pointer flex items-center gap-3 ${
+                          className={`group relative text-left bg-bg-surface rounded-[20px] p-3.5 px-4 border transition-all duration-200 cursor-pointer flex items-center gap-3 ${
                             isSelected
-                              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md -translate-y-0.5 bg-blue-50/20'
-                              : 'border-slate-200/90 shadow-2xs hover:border-slate-300 hover:shadow-xs'
+                              ? 'border-primary ring-2 ring-primary/20 shadow-md -translate-y-0.5 bg-primary-container/20'
+                              : 'border-border-default/90 shadow-2xs hover:border-border-emphasis hover:shadow-xs'
                           }`}
                         >
                           {/* Icon Badge */}
-                          <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}>
+                          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconColor}`}>
                             <IconComp size={17} strokeWidth={2.4} />
                           </div>
 
                           {/* Parallel Label + Value Stack */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1.5">
-                              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider leading-tight whitespace-nowrap">
+                              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider leading-tight whitespace-nowrap">
                                 {card.label}
                               </span>
                               {isSelected ? (
-                                <span className="w-4 h-4 rounded-full bg-[#1867FF] text-white flex items-center justify-center shadow-xs shrink-0">
+                                <span className="w-4 h-4 rounded-full bg-primary text-white flex items-center justify-center shadow-xs shrink-0">
                                   <Check size={9.5} strokeWidth={3} />
                                 </span>
                               ) : (
-                                <span className="w-4 h-4 rounded-full border-2 border-slate-200 group-hover:border-slate-300 transition-colors shrink-0" />
+                                <span className="w-4 h-4 rounded-full border-2 border-border-default group-hover:border-border-emphasis transition-colors shrink-0" />
                               )}
                             </div>
 
                             <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                              <span className={`text-[20px] font-black tracking-tight tabular-nums leading-none ${
-                                missingCount > 0 ? 'text-slate-800' : 'text-emerald-600'
+                              <span className={`text-[20px] font-normal tracking-tight tabular-nums leading-none ${
+                                missingCount > 0 ? 'text-text-primary' : 'text-success-dark'
                               }`}>
                                 {missingCount}
                               </span>
-                              <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-bold border leading-none whitespace-nowrap ${
+                              <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-normal border leading-none whitespace-nowrap ${
                                 missingCount > 0
-                                  ? 'bg-rose-50 text-rose-600 border-rose-200/70'
-                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200/70'
+                                  ? 'bg-error-container text-on-error-container border-error/70'
+                                  : 'bg-success-container text-on-success-container border-success/70'
                               }`}>
                                 {missingCount === 0 && <Check size={9} strokeWidth={3} />}
                                 {missingCount > 0 ? card.issueBadge : card.okBadge}
                               </span>
                               {card.avgLabel && (
-                                <span className="text-[10px] font-semibold text-slate-400 whitespace-nowrap">
+                                <span className="text-[10px] font-normal text-text-tertiary whitespace-nowrap">
                                   {card.avgLabel.replace('.', '.').toLowerCase()}
                                 </span>
                               )}
@@ -4340,32 +4340,32 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* Unified Scores Table Card */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] overflow-hidden shadow-2xs">
                 {/* Integrated Search & Download Toolbar */}
-                <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-3.5 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
                     <div className="relative w-full max-w-xs min-w-[220px]">
-                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Search className="w-3.5 h-3.5 text-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         placeholder="Search outlet name, code, city..."
                         value={scoresSearch}
                         onChange={(e) => setScoresSearch(e.target.value)}
-                        className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF] transition-colors"
+                        className="w-full h-[38px] pl-9 pr-8 rounded-xl border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[12px] font-normal text-text-secondary outline-none focus:border-primary transition-colors"
                       />
                       {scoresSearch && (
                         <button
                           type="button"
                           onClick={() => setScoresSearch('')}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-secondary cursor-pointer"
                         >
                           <X size={13} />
                         </button>
                       )}
                     </div>
 
-                    <div className="hidden sm:flex flex-wrap items-center gap-2 text-[11.5px] font-semibold text-slate-500">
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-slate-700 font-bold">
+                    <div className="hidden sm:flex flex-wrap items-center gap-2 text-[12px] font-normal text-text-secondary">
+                      <span className="px-2.5 py-1 rounded-lg bg-bg-page border border-border-default/70 text-text-secondary font-normal">
                         {tableAuditStores.length} {tableAuditStores.length === 1 ? 'Outlet' : 'Outlets'}
                       </span>
                       {activeAuditMetrics.map(m => (
@@ -4373,7 +4373,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           key={m.key}
                           type="button"
                           onClick={() => toggleAuditMetric(m.key)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1867FF] font-bold hover:bg-blue-100/80 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary-container border border-primary/25 text-primary font-normal hover:bg-primary-container/80 transition-colors cursor-pointer"
                         >
                           <span>{m.filterLabel}</span>
                           <X size={12} />
@@ -4385,7 +4385,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <button
                     type="button"
                     onClick={handleDownloadScoresCSV}
-                    className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer shrink-0"
+                    className="w-[38px] h-[38px] rounded-xl border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-primary hover:border-primary/25 transition-colors cursor-pointer shrink-0"
                     title="Download Table (CSV)"
                     aria-label="Download Data"
                   >
@@ -4397,9 +4397,9 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[1650px]">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-                          <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-slate-50 w-12">S.No.</th>
-                          <th className="py-3.5 px-4 sticky left-12 z-20 bg-slate-50 min-w-[230px] border-r border-slate-200/80">Outlet Name & Code</th>
+                        <tr className="bg-bg-page border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider whitespace-nowrap">
+                          <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-bg-page w-12">S.No.</th>
+                          <th className="py-3.5 px-4 sticky left-12 z-20 bg-bg-page min-w-[230px] border-r border-border-default/80">Outlet Name & Code</th>
                           <th className="py-3.5 px-3 text-center">Grade</th>
                           <th className="py-3.5 px-3 text-center">Verified</th>
                           <th className="py-3.5 px-3 text-center">Logo</th>
@@ -4420,49 +4420,49 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <th className="py-3.5 px-3 text-center">Post</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 text-[12px]">
+                      <tbody className="divide-y divide-border-default text-[12px]">
                         {tableAuditStores.length > 0 ? (
                           tableAuditStores.map((store, idx) => (
                             <tr
                               key={store.code}
-                              className="bg-white hover:bg-slate-50/80 transition-colors"
+                              className="bg-bg-surface hover:bg-bg-surface-secondary/80 transition-colors"
                             >
-                              <td className="py-3 px-3 text-center font-mono font-semibold text-slate-500 sticky left-0 z-10 bg-white">
+                              <td className="py-3 px-3 text-center font-mono font-normal text-text-secondary sticky left-0 z-10 bg-bg-surface">
                                 {idx + 1}
                               </td>
-                              <td className="py-3 px-4 sticky left-12 z-10 border-r border-slate-100 bg-white">
+                              <td className="py-3 px-4 sticky left-12 z-10 border-r border-border-default bg-bg-surface">
                                 <div className="flex flex-col">
-                                  <span className="font-bold text-slate-900 text-[12.5px] leading-snug">{store.name}</span>
-                                  <span className="text-[11px] text-slate-400 font-medium">
-                                    Code: <span className="font-mono text-slate-600">{store.code}</span> • {store.city}
+                                  <span className="font-normal text-text-primary text-[13px] leading-snug">{store.name}</span>
+                                  <span className="text-[11px] text-text-tertiary font-normal">
+                                    Code: <span className="font-mono text-text-secondary">{store.code}</span> • {store.city}
                                   </span>
                                 </div>
                               </td>
-                              <td className="py-3 px-3 text-center whitespace-nowrap font-semibold text-slate-800">
+                              <td className="py-3 px-3 text-center whitespace-nowrap font-normal text-text-primary">
                                 {store.grade} ({store.percent}%)
                               </td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.verified}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.logo}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.cover}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.customerImages}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.nameCheck}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.categoryCheck}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.addressCheck}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.hours}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.website}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.phone}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.description}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rating}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.resp}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev7}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev15}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{store.rev30}</td>
-                              <td className="py-3 px-3 text-center font-medium text-slate-700 whitespace-nowrap">{store.post}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.verified}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.logo}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.cover}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.customerImages}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.nameCheck}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.categoryCheck}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.addressCheck}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.hours}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.website}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.phone}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.description}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.rating}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.resp}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.rev7}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.rev15}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.rev30}</td>
+                              <td className="py-3 px-3 text-center font-normal text-text-secondary whitespace-nowrap">{store.post}</td>
                             </tr>
                           ))
                         ) : (
                           <tr>
-                            <td colSpan={20} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                            <td colSpan={20} className="py-10 text-center text-text-tertiary text-[13px] font-normal">
                               No outlets match your current filters or search.
                             </td>
                           </tr>
@@ -4482,48 +4482,48 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     { label: 'Name Changes', val: 165, icon: '✨', bg: 'bg-pink-50 text-pink-500' },
-                    { label: 'Address Changes', val: 618, icon: '📍', bg: 'bg-emerald-50 text-emerald-600' },
-                    { label: 'Website Changes', val: 63, icon: '🌐', bg: 'bg-blue-50 text-blue-600' },
+                    { label: 'Address Changes', val: 618, icon: '📍', bg: 'bg-success-container text-success-dark' },
+                    { label: 'Website Changes', val: 63, icon: '🌐', bg: 'bg-primary-container text-primary' },
                     { label: 'Phone Changes', val: 117, icon: '📞', bg: 'bg-sky-50 text-sky-600' }
                   ].map((card, idx) => (
-                    <div key={idx} className="bg-white border border-slate-200/90 rounded-[20px] p-5 shadow-2xs flex items-center gap-4">
+                    <div key={idx} className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex items-center gap-4">
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-[16px] shrink-0 ${card.bg}`}>
                         {card.icon}
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[12.5px] font-bold text-slate-700">{card.label}</span>
-                        <span className="text-[18px] font-black text-slate-900 tracking-tight">{card.val}</span>
+                        <span className="text-[13px] font-normal text-text-secondary">{card.label}</span>
+                        <span className="text-[20px] font-normal text-text-primary tracking-tight">{card.val}</span>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 {/* Unified Crawler Table Card */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] overflow-hidden shadow-2xs">
                   {/* Integrated Search & Toggle Toolbar */}
-                  <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="px-5 py-3.5 border-b border-border-default flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="relative w-full sm:w-72">
-                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Search className="w-3.5 h-3.5 text-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         placeholder="Search crawler records..."
                         value={crawlerSearch}
                         onChange={(e) => setCrawlerSearch(e.target.value)}
-                        className="w-full h-[38px] pl-9 pr-4 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-700 outline-none focus:border-[#1867FF] transition-colors"
+                        className="w-full h-[38px] pl-9 pr-4 rounded-xl border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[12px] font-normal text-text-secondary outline-none focus:border-primary transition-colors"
                       />
                     </div>
 
                     <div className="flex items-center gap-4 self-end sm:self-auto">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-[12px] font-bold text-slate-700">Hide All Matched Records</span>
+                        <span className="text-[12px] font-normal text-text-secondary">Hide All Matched Records</span>
                         <button
                           type="button"
                           onClick={() => setHideMatchedRecords(!hideMatchedRecords)}
                           className={`w-10 h-5 rounded-full p-0.5 transition-colors cursor-pointer ${
-                            hideMatchedRecords ? 'bg-blue-600' : 'bg-slate-300'
+                            hideMatchedRecords ? 'bg-primary' : 'bg-border-emphasis'
                           }`}
                         >
-                          <div className={`w-4 h-4 rounded-full bg-white shadow-2xs transition-transform ${
+                          <div className={`w-4 h-4 rounded-full bg-bg-surface shadow-2xs transition-transform ${
                             hideMatchedRecords ? 'translate-x-5' : 'translate-x-0'
                           }`} />
                         </button>
@@ -4532,7 +4532,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <button
                         type="button"
                         onClick={() => showToast('Exporting crawler report dataset...')}
-                        className="w-[38px] h-[38px] rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-50 hover:text-[#1867FF] hover:border-blue-200 transition-colors cursor-pointer"
+                        className="w-[38px] h-[38px] rounded-xl border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-primary hover:border-primary/25 transition-colors cursor-pointer"
                         title="Download Data"
                       >
                         <Download size={16} />
@@ -4544,7 +4544,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse min-w-[1100px]">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200 text-[11.5px] font-extrabold text-slate-800 tracking-wide">
+                        <tr className="bg-bg-page border-b border-border-default text-[12px] font-normal text-text-primary tracking-wide">
                           <th className="p-3.5">Master Store Code</th>
                           <th className="p-3.5">Master Name</th>
                           <th className="p-3.5">Crawled Name</th>
@@ -4556,7 +4556,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <th className="p-3.5">Crawled URL</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 text-[12px] font-semibold text-slate-700">
+                      <tbody className="divide-y divide-border-default text-[12px] font-normal text-text-secondary">
                         {mockCrawlerRows
                           .filter(r => {
                             // Apply active quick filters
@@ -4573,30 +4573,30 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           .filter(r => !hideMatchedRecords || !r.matched)
                           .filter(r => crawlerSearch === '' || r.masterName.toLowerCase().includes(crawlerSearch.toLowerCase()) || r.code.includes(crawlerSearch))
                           .map((row, idx) => (
-                            <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                              <td className="p-3.5 font-bold text-slate-900">{row.code}</td>
-                              <td className="p-3.5 font-bold text-slate-900">{row.masterName}</td>
-                              <td className="p-3.5 font-bold text-slate-900">{row.crawledName}</td>
-                              <td className="p-3.5 text-slate-600 max-w-xs">{row.masterAddress}</td>
-                              <td className="p-3.5 font-bold text-slate-900 max-w-xs">{row.crawledAddress}</td>
-                              <td className="p-3.5 text-slate-600">{row.masterPhone}</td>
+                            <tr key={idx} className="hover:bg-bg-surface-secondary/70 transition-colors">
+                              <td className="p-3.5 font-normal text-text-primary">{row.code}</td>
+                              <td className="p-3.5 font-normal text-text-primary">{row.masterName}</td>
+                              <td className="p-3.5 font-normal text-text-primary">{row.crawledName}</td>
+                              <td className="p-3.5 text-text-secondary max-w-xs">{row.masterAddress}</td>
+                              <td className="p-3.5 font-normal text-text-primary max-w-xs">{row.crawledAddress}</td>
+                              <td className="p-3.5 text-text-secondary">{row.masterPhone}</td>
                               <td className="p-3.5">
                                 {row.crawledPhone === 'Matched' ? (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-bold">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-normal">
                                     Matched
                                   </span>
                                 ) : (
-                                  <span className="font-bold text-slate-800">{row.crawledPhone}</span>
+                                  <span className="font-normal text-text-primary">{row.crawledPhone}</span>
                                 )}
                               </td>
-                              <td className="p-3.5 text-slate-600">{row.masterUrl}</td>
+                              <td className="p-3.5 text-text-secondary">{row.masterUrl}</td>
                               <td className="p-3.5">
                                 {row.crawledUrl === 'Matched' ? (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-bold">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-normal">
                                     Matched
                                   </span>
                                 ) : (
-                                  <span className="font-bold text-slate-800">{row.crawledUrl}</span>
+                                  <span className="font-normal text-text-primary">{row.crawledUrl}</span>
                                 )}
                               </td>
                             </tr>
@@ -4618,7 +4618,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <button
                   type="button"
                   onClick={() => setIsKeywordTrackerView(false)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-[12px] font-bold shadow-2xs transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-emphasis bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary text-[12px] font-normal shadow-2xs transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back to GeoBiz Insights</span>
@@ -4633,12 +4633,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* HEADER BAR */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10">
-                  <MapPin size={20} className="animate-pulse" />
+                <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <MapPin size={20} strokeWidth={2} />
                 </div>
                 <div>
-                  <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
-                  <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
+                  <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
+                  <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
                 </div>
               </div>
 
@@ -4666,13 +4666,13 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 3. INSIGHTS 8-METRIC CARDS GRID (MULTI-SELECT) */}
             <div className="mb-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h2 className="text-[15px] font-extrabold text-text-primary tracking-tight">Insights</h2>
+                <h2 className="text-[14px] font-normal text-text-primary tracking-tight">Insights</h2>
                 {selectedMetrics.length > 0 && (
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setSelectedMetrics([])}
-                      className="text-[11.5px] font-extrabold text-rose-600 hover:underline cursor-pointer"
+                      className="text-[12px] font-normal text-on-error-container hover:underline cursor-pointer"
                     >
                       Clear Selection (Show All)
                     </button>
@@ -4697,19 +4697,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           }
                         });
                       }}
-                      className={`relative bg-white p-4.5 px-5 rounded-[22px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
+                      className={`relative bg-bg-surface p-4.5 px-5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
                         isSelected 
-                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5 bg-blue-50/20' 
-                          : 'border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs'
+                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5 bg-primary-container/20' 
+                          : 'border-border-default/90 hover:border-border-emphasis shadow-2xs hover:shadow-xs'
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
-                        <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 ${m.color}`}>
+                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${m.color}`}>
                           <IconComp size={18} strokeWidth={2.5} />
                         </div>
                         <div>
-                          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight block">{m.label}</span>
-                          <h3 className="text-[22px] font-black text-slate-800 tracking-tight mt-0.5">{m.value}</h3>
+                          <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest leading-tight block">{m.label}</span>
+                          <h3 className="text-[20px] font-normal text-text-primary tracking-tight mt-0.5">{m.value}</h3>
                         </div>
                       </div>
                     </div>
@@ -4731,8 +4731,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     views: '2,080,429',
                     pct: 49,
                     barGradient: 'from-rose-500 to-red-500',
-                    iconBg: 'bg-rose-50 text-rose-600 border-rose-100',
-                    pillClass: 'bg-rose-50 text-rose-700 border-rose-200/80',
+                    iconBg: 'bg-error-container text-on-error-container border-error-container',
+                    pillClass: 'bg-error-container text-on-error-container border-error/80',
                     channelIcon: Search
                   },
                   {
@@ -4742,8 +4742,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     views: '1,927,513',
                     pct: 45,
                     barGradient: 'from-blue-500 to-indigo-600',
-                    iconBg: 'bg-blue-50 text-blue-600 border-blue-100',
-                    pillClass: 'bg-blue-50 text-blue-700 border-blue-200/80',
+                    iconBg: 'bg-primary-container text-primary border-primary-container',
+                    pillClass: 'bg-primary-container text-primary border-primary/80',
                     channelIcon: MapPin
                   },
                   {
@@ -4753,8 +4753,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     views: '169,301',
                     pct: 4,
                     barGradient: 'from-amber-400 to-orange-500',
-                    iconBg: 'bg-amber-50 text-amber-600 border-amber-100',
-                    pillClass: 'bg-amber-50 text-amber-700 border-amber-200/80',
+                    iconBg: 'bg-warning-container text-on-warning-container border-warning-container',
+                    pillClass: 'bg-warning-container text-on-warning-container border-warning/80',
                     channelIcon: Search
                   },
                   {
@@ -4764,50 +4764,50 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     views: '64,636',
                     pct: 2,
                     barGradient: 'from-emerald-400 to-teal-500',
-                    iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                    pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+                    iconBg: 'bg-success-container text-success-dark border-success-container',
+                    pillClass: 'bg-success-container text-on-success-container border-success/80',
                     channelIcon: MapPin
                   }
                 ];
 
                 return (
-                  <div className="lg:col-span-5 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
+                  <div className="lg:col-span-5 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
                     {/* Card Header + Total Views Hero Stat */}
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                        <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                           Platform and device breakdown
                         </h3>
-                        <p className="text-[12px] text-text-tertiary font-semibold mt-1">
+                        <p className="text-[12px] text-text-tertiary font-normal mt-1">
                           Platform and devices that people used to find your profile
                         </p>
                       </div>
-                      <div className="shrink-0 bg-slate-50 border border-slate-200/80 rounded-2xl px-3.5 py-2 text-right">
-                        <span className="block text-[20px] font-black text-text-primary leading-none tracking-tight tabular-nums">
+                      <div className="shrink-0 bg-bg-page border border-border-default/80 rounded-xl px-3.5 py-2 text-right">
+                        <span className="block text-[20px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                           4.24M
                         </span>
-                        <span className="block text-[9.5px] font-extrabold text-text-tertiary uppercase tracking-wider mt-1">
+                        <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider mt-1">
                           Total Views
                         </span>
                       </div>
                     </div>
 
                     {/* Stacked Proportional Overview Bar + Mobile vs Desktop Split */}
-                    <div className="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-3.5 space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold">
-                        <span className="inline-flex items-center gap-1.5 text-slate-700">
-                          <Smartphone className="w-3.5 h-3.5 text-blue-600" />
-                          Mobile Share <strong className="text-slate-900 font-black tabular-nums">94%</strong>
-                          <span className="text-slate-400 font-semibold">(4.01M)</span>
+                    <div className="bg-bg-page/80 border border-border-default/70 rounded-xl p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between text-[11px] font-normal">
+                        <span className="inline-flex items-center gap-1.5 text-text-secondary">
+                          <Smartphone className="w-3.5 h-3.5 text-primary" />
+                          Mobile Share <strong className="text-text-primary font-normal tabular-nums">94%</strong>
+                          <span className="text-text-tertiary font-normal">(4.01M)</span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-slate-700">
-                          <Laptop className="w-3.5 h-3.5 text-amber-600" />
-                          Desktop <strong className="text-slate-900 font-black tabular-nums">6%</strong>
-                          <span className="text-slate-400 font-semibold">(234K)</span>
+                        <span className="inline-flex items-center gap-1.5 text-text-secondary">
+                          <Laptop className="w-3.5 h-3.5 text-on-warning-container" />
+                          Desktop <strong className="text-text-primary font-normal tabular-nums">6%</strong>
+                          <span className="text-text-tertiary font-normal">(234K)</span>
                         </span>
                       </div>
 
-                      <div className="flex h-3.5 w-full rounded-full overflow-hidden gap-1 bg-white p-0.5 border border-slate-200/80">
+                      <div className="flex h-3.5 w-full rounded-full overflow-hidden gap-1 bg-bg-surface p-0.5 border border-border-default/80">
                         {breakdownItems.map(item => {
                           const isDimmed = hoveredDeviceSegment !== null && hoveredDeviceSegment !== item.id;
                           return (
@@ -4838,10 +4838,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             key={item.id}
                             onMouseEnter={() => setHoveredDeviceSegment(item.id)}
                             onMouseLeave={() => setHoveredDeviceSegment(null)}
-                            className={`rounded-2xl border p-3 transition-all duration-200 cursor-pointer ${
+                            className={`rounded-xl border p-3 transition-all duration-200 cursor-pointer ${
                               isHovered
-                                ? 'bg-slate-50/95 border-slate-300 shadow-xs -translate-y-0.5'
-                                : 'bg-white border-slate-100 hover:border-slate-200'
+                                ? 'bg-bg-page/95 border-border-emphasis shadow-xs -translate-y-0.5'
+                                : 'bg-bg-surface border-border-default hover:border-border-default'
                             } ${isDimmed ? 'opacity-55' : 'opacity-100'}`}
                           >
                             <div className="flex items-center justify-between gap-2 mb-2">
@@ -4850,26 +4850,26 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                   <ChannelIcon size={14} strokeWidth={2.3} />
                                 </div>
                                 <div className="flex items-center gap-1.5 min-w-0">
-                                  <span className="text-[12.5px] font-bold text-slate-800 truncate">
+                                  <span className="text-[13px] font-normal text-text-primary truncate">
                                     {item.label}
                                   </span>
-                                  <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold shrink-0">
+                                  <span className="px-1.5 py-0.5 rounded-md bg-bg-surface-secondary text-text-secondary text-[10px] font-normal shrink-0">
                                     {item.device}
                                   </span>
                                 </div>
                               </div>
 
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-[12.5px] font-black text-slate-900 tabular-nums">
+                                <span className="text-[13px] font-normal text-text-primary tabular-nums">
                                   {item.views}
                                 </span>
-                                <span className={`px-2 py-0.5 rounded-full border text-[10.5px] font-extrabold tabular-nums ${item.pillClass}`}>
+                                <span className={`px-2 py-0.5 rounded-full border text-[11px] font-normal tabular-nums ${item.pillClass}`}>
                                   {item.pct}%
                                 </span>
                               </div>
                             </div>
 
-                            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="w-full h-2 rounded-full bg-bg-surface-secondary overflow-hidden">
                               <div
                                 style={{ width: `${item.pct}%` }}
                                 className={`h-full min-w-[10px] rounded-full bg-gradient-to-r ${item.barGradient} transition-all duration-500`}
@@ -5052,14 +5052,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     : null;
 
                 return (
-                  <div className="lg:col-span-7 bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-3">
+                  <div className="lg:col-span-7 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex flex-col gap-3">
                     {/* Header Row: Title + Granularity + Export */}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-3.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-[16px] font-black text-text-primary tracking-tight">
+                        <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                           Graphical Analysis
                         </h3>
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-bold text-slate-600">
+                        <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-[11px] font-normal text-text-secondary">
                           {chartGranularity} · {displayedDates.length}{' '}
                           {displayedDates.length === 1 ? 'period' : 'periods'}
                         </span>
@@ -5079,10 +5079,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             aria-haspopup="listbox"
                             aria-expanded={isGranularityMenuOpen}
                             onClick={() => setIsGranularityMenuOpen((prev) => !prev)}
-                            className={`relative z-40 h-[34px] px-3 rounded-xl border text-[12px] font-bold inline-flex items-center gap-2 transition-all cursor-pointer ${
+                            className={`relative z-40 h-[34px] px-3 rounded-xl border text-[12px] font-normal inline-flex items-center gap-2 transition-all cursor-pointer ${
                               isGranularityMenuOpen
-                                ? 'bg-white border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
-                                : 'bg-slate-50/90 border-border-default text-slate-700 hover:bg-white hover:border-slate-300'
+                                ? 'bg-bg-surface border-primary ring-2 ring-primary/15 text-primary'
+                                : 'bg-bg-page/90 border-border-default text-text-secondary hover:bg-bg-surface hover:border-border-emphasis'
                             }`}
                           >
                             <span>{chartGranularity}</span>
@@ -5090,8 +5090,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               size={13}
                               className={`transition-transform duration-150 ${
                                 isGranularityMenuOpen
-                                  ? 'rotate-180 text-[#1867FF]'
-                                  : 'text-slate-500'
+                                  ? 'rotate-180 text-primary'
+                                  : 'text-text-secondary'
                               }`}
                             />
                           </button>
@@ -5100,7 +5100,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             <div
                               role="listbox"
                               aria-label="Granularity options"
-                              className="absolute right-0 top-full mt-1.5 w-32 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1 z-40"
+                              className="absolute right-0 top-full mt-1.5 w-32 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1 z-40"
                             >
                               {(['Daily', 'Weekly', 'Monthly'] as const).map((g) => {
                                 const isActive = chartGranularity === g;
@@ -5117,12 +5117,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                     }}
                                     className={`w-full px-3 py-1.5 text-left text-[12px] flex items-center justify-between transition-colors cursor-pointer ${
                                       isActive
-                                        ? 'bg-blue-50 text-[#1867FF] font-bold'
-                                        : 'text-slate-700 font-medium hover:bg-slate-50'
+                                        ? 'bg-primary-container text-primary font-normal'
+                                        : 'text-text-secondary font-normal hover:bg-bg-surface-secondary'
                                     }`}
                                   >
                                     <span>{g}</span>
-                                    {isActive && <Check size={12} className="text-[#1867FF]" />}
+                                    {isActive && <Check size={12} className="text-primary" />}
                                   </button>
                                 );
                               })}
@@ -5133,7 +5133,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <button
                           type="button"
                           onClick={handleExportChartCsv}
-                          className="w-[34px] h-[34px] rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer"
+                          className="w-[34px] h-[34px] rounded-xl border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-colors cursor-pointer"
                           title="Download Data"
                         >
                           <Download size={14} />
@@ -5185,7 +5185,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 x={padLeft - 10}
                                 y={y + 4}
                                 textAnchor="end"
-                                className="text-[11px] font-extrabold fill-slate-400"
+                                className="text-[11px] font-normal fill-slate-400"
                               >
                                 {formatTick(tickVal)}
                               </text>
@@ -5277,7 +5277,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               x={getX(idx)}
                               y="336"
                               textAnchor="middle"
-                              className={`text-[10.5px] font-extrabold ${
+                              className={`text-[11px] font-normal ${
                                 activeTooltipIdx === idx ? 'fill-slate-800' : 'fill-slate-400'
                               }`}
                             >
@@ -5312,7 +5312,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                       {activeTooltipIdx !== null && (
                         <div
-                          className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-2xl rounded-xl p-3 text-[11px] font-semibold pointer-events-none min-w-[170px]"
+                          className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-2xl rounded-xl p-3 text-[11px] font-normal pointer-events-none min-w-[170px]"
                           style={{
                             left: `${Math.min(
                               78,
@@ -5322,7 +5322,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             transform: 'translateX(-50%)',
                           }}
                         >
-                          <div className="text-slate-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
+                          <div className="text-text-tertiary text-[10px] font-normal uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
                             {displayedDates[activeTooltipIdx]} ({chartGranularity})
                           </div>
                           <div className="space-y-1">
@@ -5331,14 +5331,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 key={mObj.id}
                                 className="flex items-center justify-between gap-4"
                               >
-                                <span className="inline-flex items-center gap-1.5 text-slate-200">
+                                <span className="inline-flex items-center gap-1.5 text-border-default">
                                   <span
                                     className="w-2 h-2 rounded-full"
                                     style={{ backgroundColor: mObj.strokeColor }}
                                   />
                                   <span>{mObj.label}</span>
                                 </span>
-                                <span className="font-black text-white tabular-nums">
+                                <span className="font-normal text-white tabular-nums">
                                   {mObj.id === 'ratings'
                                     ? (mObj.series[activeTooltipIdx] ?? 0).toFixed(2)
                                     : (mObj.series[activeTooltipIdx] ?? 0).toLocaleString()}
@@ -5346,7 +5346,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               </div>
                             ))}
                             {transformedMetrics.length > 5 && (
-                              <div className="text-[10px] text-slate-400 pt-0.5">
+                              <div className="text-[10px] text-text-tertiary pt-0.5">
                                 +{transformedMetrics.length - 5} more selected metrics
                               </div>
                             )}
@@ -5357,20 +5357,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                     {/* Compact Bottom Summary Strip */}
                     {primaryMetric && (
-                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px]">
+                      <div className="pt-3 border-t border-border-default flex flex-wrap items-center justify-between gap-3 text-[12px]">
                         <div className="flex items-center gap-2">
                           <span
                             className="w-2.5 h-2.5 rounded-full"
                             style={{ backgroundColor: primaryMetric.strokeColor }}
                           />
-                          <span className="font-bold text-slate-700">
+                          <span className="font-normal text-text-secondary">
                             {primaryMetric.label} ({chartGranularity})
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-4 text-slate-500 font-medium">
+                        <div className="flex flex-wrap items-center gap-4 text-text-secondary font-normal">
                           <span>
                             Latest:{' '}
-                            <strong className="text-slate-900 tabular-nums">
+                            <strong className="text-text-primary tabular-nums">
                               {primaryMetric.id === 'ratings'
                                 ? primaryLatest.toFixed(2)
                                 : primaryLatest.toLocaleString()}
@@ -5378,7 +5378,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </span>
                           <span>
                             Avg:{' '}
-                            <strong className="text-slate-900 tabular-nums">
+                            <strong className="text-text-primary tabular-nums">
                               {primaryMetric.id === 'ratings'
                                 ? primaryAvg.toFixed(2)
                                 : Math.round(primaryAvg).toLocaleString()}
@@ -5386,7 +5386,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           </span>
                           <span>
                             Peak:{' '}
-                            <strong className="text-slate-900 tabular-nums">
+                            <strong className="text-text-primary tabular-nums">
                               {primaryMetric.id === 'ratings'
                                 ? primaryPeak.toFixed(2)
                                 : primaryPeak.toLocaleString()}
@@ -5401,11 +5401,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
 
             {/* 5. STORE / BUSINESS PERFORMANCE TABLE SECTION */}
-            <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
+            <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-[16px] font-black text-text-primary tracking-tight">Location Store Directory</h3>
-                  <span className="bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+                  <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Location Store Directory</h3>
+                  <span className="bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">
                     {sortedStores.length} Verified Stores
                   </span>
                 </div>
@@ -5436,15 +5436,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           />
                         )}
                         <div
-                          className={`relative z-40 flex items-center gap-1.5 h-[36px] px-2.5 rounded-xl border bg-slate-50/50 transition-all ${
+                          className={`relative z-40 flex items-center gap-1.5 h-[36px] px-2.5 rounded-xl border bg-bg-page/50 transition-all ${
                             isTableFilterOpen
-                              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/20 bg-white'
-                              : 'border-border-default hover:border-slate-300'
+                              ? 'border-primary ring-2 ring-primary/20 bg-bg-surface'
+                              : 'border-border-default hover:border-border-emphasis'
                           }`}
                         >
                           <Search className="w-4 h-4 text-text-tertiary shrink-0" />
                           {activeFieldMeta && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200/80 text-[11px] font-bold text-[#1867FF] shrink-0">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary-container border border-primary/80 text-[11px] font-normal text-primary shrink-0">
                               <span>{activeFieldMeta.label}</span>
                               <button
                                 type="button"
@@ -5471,7 +5471,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             value={tableSearch}
                             onFocus={() => setIsTableFilterOpen(true)}
                             onChange={(e) => setTableSearch(e.target.value)}
-                            className="flex-1 min-w-0 h-full bg-transparent text-[12.5px] font-semibold text-text-primary outline-none placeholder:text-text-tertiary"
+                            className="flex-1 min-w-0 h-full bg-transparent text-[13px] font-normal text-text-primary outline-none placeholder:text-text-tertiary"
                           />
                           {(tableSearch || tableFilterField !== 'all') && (
                             <button
@@ -5481,7 +5481,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                 setTableSearch('');
                                 setTableFilterField('all');
                               }}
-                              className="p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+                              className="p-0.5 text-text-tertiary hover:text-text-secondary cursor-pointer shrink-0"
                             >
                               <X size={13} />
                             </button>
@@ -5490,12 +5490,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                             type="button"
                             aria-label="Toggle search filter fields"
                             onClick={() => setIsTableFilterOpen((prev) => !prev)}
-                            className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+                            className="p-1 text-text-tertiary hover:text-text-secondary cursor-pointer shrink-0"
                           >
                             <ChevronDown
                               size={14}
                               className={`transition-transform duration-150 ${
-                                isTableFilterOpen ? 'rotate-180 text-[#1867FF]' : ''
+                                isTableFilterOpen ? 'rotate-180 text-primary' : ''
                               }`}
                             />
                           </button>
@@ -5505,7 +5505,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <div
                             role="listbox"
                             aria-label="Search filter columns"
-                            className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 max-h-96 overflow-y-auto"
+                            className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1.5 max-h-96 overflow-y-auto"
                           >
                             {tableFilterOptions.map((opt) => {
                               const isSelected = tableFilterField === opt.id;
@@ -5522,14 +5522,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                     }
                                     setIsTableFilterOpen(false);
                                   }}
-                                  className={`w-full px-3.5 py-2 text-left text-[13px] font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                                  className={`w-full px-3.5 py-2 text-left text-[13px] font-normal flex items-center justify-between transition-colors cursor-pointer ${
                                     isSelected
-                                      ? 'bg-blue-50 text-[#1867FF] font-bold'
-                                      : 'text-slate-800 hover:bg-slate-50'
+                                      ? 'bg-primary-container text-primary font-normal'
+                                      : 'text-text-primary hover:bg-bg-surface-secondary'
                                   }`}
                                 >
                                   <span>{opt.label}</span>
-                                  {isSelected && <Check size={14} className="text-[#1867FF]" />}
+                                  {isSelected && <Check size={14} className="text-primary" />}
                                 </button>
                               );
                             })}
@@ -5541,7 +5541,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                   <button 
                     onClick={() => showToast('Exporting store directory CSV...')}
-                    className="w-9 h-9 rounded-xl border border-border-default bg-white flex items-center justify-center text-text-secondary hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-xl border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                     title="Export Data"
                   >
                     <Download size={15} />
@@ -5549,7 +5549,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                   <button
                     onClick={() => { setTempVisibleColumns(visibleColumns); setColumnSearchText(''); setShowCustomizeModal(true); }}
-                    className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-white px-3 text-[12px] font-extrabold text-text-primary hover:bg-slate-50 transition-all cursor-pointer"
+                    className="flex h-[36px] items-center gap-1.5 rounded-xl border border-border-default bg-bg-surface px-3 text-[12px] font-normal text-text-primary hover:bg-bg-surface-secondary transition-all cursor-pointer"
                   >
                     <SlidersHorizontal size={14} />
                     <span>CUSTOMIZE</span>
@@ -5560,19 +5560,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="bg-slate-50/80 border-b border-border-default text-[11px] font-extrabold text-text-secondary uppercase tracking-wider">
+                    <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
                       {visibleColumns.business && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('business')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('business')}>
                           <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.storeCode && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('storeCode')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('storeCode')}>
                           <span className="flex items-center gap-1">Store code <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.phoneNumber && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors whitespace-nowrap" onClick={() => handleSort('phoneNumber')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors whitespace-nowrap" onClick={() => handleSort('phoneNumber')}>
                           <span className="flex items-center gap-1">Phone Number <ArrowUpDown size={12} /></span>
                         </th>
                       )}
@@ -5580,74 +5580,74 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <th className="py-3 px-4">Verification Status</th>
                       )}
                       {visibleColumns.search && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('search')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('search')}>
                           <span className="flex items-center gap-1">Search <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.websiteClicks && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('websiteClicks')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('websiteClicks')}>
                           <span className="flex items-center gap-1">Website Clicks <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.reviews && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('reviews')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('reviews')}>
                           <span className="flex items-center gap-1">Reviews <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.ratings && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('ratings')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('ratings')}>
                           <span className="flex items-center gap-1">Ratings <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.call && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('call')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('call')}>
                           <span className="flex items-center gap-1">Call <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                       {visibleColumns.directions && (
-                        <th className="py-3 px-4 cursor-pointer hover:bg-slate-100 transition-colors" onClick={() => handleSort('directions')}>
+                        <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('directions')}>
                           <span className="flex items-center gap-1">Directions <ArrowUpDown size={12} /></span>
                         </th>
                       )}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-default/60 text-[12.5px] font-bold text-text-secondary">
+                  <tbody className="divide-y divide-border-default/60 text-[13px] font-normal text-text-secondary">
                     {sortedStores.map((store) => (
-                      <tr key={store.id} className="hover:bg-slate-50/50 transition-colors">
+                      <tr key={store.id} className="hover:bg-bg-surface-secondary/50 transition-colors">
                           {visibleColumns.business && (
-                            <td className="py-3.5 px-4 font-black text-text-primary text-[13px]">{store.business}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-primary text-[13px]">{store.business}</td>
                           )}
                           {visibleColumns.storeCode && (
-                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.storeCode}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary">{store.storeCode}</td>
                           )}
                           {visibleColumns.phoneNumber && (
-                            <td className="py-3.5 px-4 font-semibold text-text-secondary whitespace-nowrap tabular-nums">{store.phoneNumber}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary whitespace-nowrap tabular-nums">{store.phoneNumber}</td>
                           )}
                           {visibleColumns.verificationStatus && (
                             <td className="py-3.5 px-4">
-                              <span className="inline-flex items-center gap-1 text-[10.5px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-normal text-on-success-container bg-success-container px-2 py-0.5 rounded-full border border-success/50">
                                 <CheckCircle2 size={12} />
                                 Verified
                               </span>
                             </td>
                           )}
                           {visibleColumns.search && (
-                            <td className="py-3.5 px-4 font-extrabold text-blue-600">{store.search.toLocaleString()}</td>
+                            <td className="py-3.5 px-4 font-normal text-primary">{store.search.toLocaleString()}</td>
                           )}
                           {visibleColumns.websiteClicks && (
-                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.websiteClicks}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary">{store.websiteClicks}</td>
                           )}
                           {visibleColumns.reviews && (
-                            <td className="py-3.5 px-4 font-bold text-text-secondary">{store.reviews}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary">{store.reviews}</td>
                           )}
                           {visibleColumns.ratings && (
-                            <td className="py-3.5 px-4 font-extrabold text-amber-600">{store.ratings.toFixed(1)}</td>
+                            <td className="py-3.5 px-4 font-normal text-on-warning-container">{store.ratings.toFixed(1)}</td>
                           )}
                           {visibleColumns.call && (
-                            <td className="py-3.5 px-4 font-extrabold text-indigo-600">{store.call.toLocaleString()}</td>
+                            <td className="py-3.5 px-4 font-normal text-indigo-600">{store.call.toLocaleString()}</td>
                           )}
                           {visibleColumns.directions && (
-                            <td className="py-3.5 px-4 font-extrabold text-purple-600">{store.directions.toLocaleString()}</td>
+                            <td className="py-3.5 px-4 font-normal text-purple-600">{store.directions.toLocaleString()}</td>
                           )}
                       </tr>
                     ))}
@@ -5663,25 +5663,25 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       {/* REVIEW QR CODE GENERATOR MODAL */}
       {showQrModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200 shadow-2xl rounded-3xl w-full max-w-md overflow-hidden flex flex-col p-6 gap-5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Review QR Code</h3>
+          <div className="bg-bg-surface border border-border-default shadow-2xl rounded-xl w-full max-w-md overflow-hidden flex flex-col p-6 gap-5">
+            <div className="flex items-center justify-between border-b border-border-default pb-3">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Review QR Code</h3>
               <button 
                 onClick={() => setShowQrModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer transition-colors text-[16px] font-bold"
+                className="w-8 h-8 rounded-full hover:bg-bg-surface-secondary flex items-center justify-center text-text-secondary cursor-pointer transition-colors text-[16px] font-normal"
               >
                 ✖
               </button>
             </div>
 
             <div className="flex flex-col items-center justify-center text-center gap-4 py-3">
-              <span className="text-[13px] font-extrabold text-slate-500 uppercase tracking-wider">
+              <span className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
                 Scan to leave a Google Review
               </span>
 
               {/* Beautiful Mock SVG QR Code with Triumph center logo icon */}
-              <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl relative shadow-inner">
-                <svg width="180" height="180" viewBox="0 0 180 180" className="text-[#1867FF]">
+              <div className="p-4 bg-bg-page border border-border-default rounded-xl relative shadow-inner">
+                <svg width="180" height="180" viewBox="0 0 180 180" className="text-primary">
                   {/* Outer square borders */}
                   <rect x="10" y="10" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="6" rx="4" />
                   <rect x="20" y="20" width="20" height="20" fill="currentColor" rx="2" />
@@ -5718,10 +5718,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               <div className="flex flex-col">
-                <span className="text-[15px] font-black text-slate-800">
+                <span className="text-[14px] font-normal text-text-primary">
                   {reviewsSearchInput || 'All GMB Locations'}
                 </span>
-                <span className="text-[12px] text-slate-400 font-semibold mt-0.5">
+                <span className="text-[12px] text-text-tertiary font-normal mt-0.5">
                   google.com/maps/place/triumph-imphal
                 </span>
               </div>
@@ -5734,7 +5734,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   navigator.clipboard.writeText('https://g.page/r/triumph-imphal-review');
                   showToast('Google Review shortlink copied to clipboard!');
                 }}
-                className="py-2.5 rounded-xl border border-slate-200 bg-white text-[12.5px] font-extrabold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer text-center"
+                className="py-2.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-all cursor-pointer text-center"
               >
                 Copy Link
               </button>
@@ -5744,7 +5744,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   showToast('Downloaded High-Res Review QR Code!');
                   setShowQrModal(false);
                 }}
-                className="py-2.5 rounded-xl bg-primary text-white text-[12.5px] font-extrabold hover:brightness-110 transition-all cursor-pointer text-center"
+                className="py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:brightness-110 transition-all cursor-pointer text-center"
               >
                 Download PNG
               </button>
@@ -5756,16 +5756,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       {/* STREAMLINED HIGH-UX REPORT CONFIGURATION MODAL */}
       {showReportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-bg-surface border border-border-default shadow-2xl rounded-xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal Header matching screenshots with close button */}
-            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
+            <div className="bg-bg-surface-secondary/80 px-6 py-4 border-b border-border-default flex items-center justify-between">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 {reportModalType === 'Custom' ? 'Create Custom Report' : `${reportModalType} Report`}
               </h3>
               <button 
                 onClick={() => setShowReportModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-border-default/60 flex items-center justify-center text-text-secondary cursor-pointer transition-colors"
               >
                 <X size={16} />
               </button>
@@ -5776,8 +5776,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               
               {/* Field 1: Report Name */}
               <div>
-                <label className="block text-[12.5px] font-black text-slate-800 mb-1.5">
-                  Report Name <span className="text-rose-500">*</span>
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                  Report Name <span className="text-error">*</span>
                 </label>
                 <input
                   type="text"
@@ -5785,15 +5785,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   placeholder="Enter custom report name..."
                   value={reportFormName}
                   onChange={(e) => setReportFormName(e.target.value)}
-                  className="w-full h-[40px] px-3.5 rounded-xl border border-slate-300 bg-white text-[13px] font-bold text-slate-900 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all placeholder:text-slate-400"
+                  className="w-full h-[40px] px-3.5 rounded-xl border border-border-emphasis bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-text-tertiary"
                 />
               </div>
 
               {/* Field 2: Select GMBs with UX Quick Select Shortcuts */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[12.5px] font-black text-slate-800">
-                    Select GMBs <span className="text-rose-500">*</span>
+                  <label className="block text-[13px] font-normal text-text-primary">
+                    Select GMBs <span className="text-error">*</span>
                   </label>
 
                   {/* UX Quick Select Shortcuts */}
@@ -5801,15 +5801,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedGmbIds(mockStores.map(s => s.id))}
-                      className="text-[11px] font-extrabold text-blue-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-normal text-primary hover:underline cursor-pointer"
                     >
                       Select All ({mockStores.length})
                     </button>
-                    <span className="text-slate-300">•</span>
+                    <span className="text-text-tertiary">•</span>
                     <button
                       type="button"
                       onClick={() => setSelectedGmbIds([])}
-                      className="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 cursor-pointer"
+                      className="text-[11px] font-normal text-text-secondary hover:text-text-primary cursor-pointer"
                     >
                       Clear All
                     </button>
@@ -5819,20 +5819,20 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 {/* Search & Brand Filter Bar */}
                 <div className="flex items-center gap-2 mb-2.5">
                   <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-tertiary pointer-events-none" />
                     <input
                       type="text"
                       placeholder="Search store code, name, or city..."
                       value={reportModalSearch}
                       onChange={(e) => setReportModalSearch(e.target.value)}
-                      className="w-full h-[34px] pl-8 pr-3 rounded-lg border border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-500 transition-all placeholder:text-slate-400"
+                      className="w-full h-[34px] pl-8 pr-3 rounded-lg border border-border-default bg-bg-page text-[12px] font-normal text-text-primary outline-none focus:bg-bg-surface focus:border-primary transition-all placeholder:text-text-tertiary"
                     />
                   </div>
 
                   <select
                     value={selectedBrandFilter}
                     onChange={(e) => setSelectedBrandFilter(e.target.value)}
-                    className="h-[34px] px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-[11.5px] font-extrabold text-slate-700 outline-none cursor-pointer"
+                    className="h-[34px] px-2.5 rounded-lg border border-border-default bg-bg-page text-[12px] font-normal text-text-secondary outline-none cursor-pointer"
                   >
                     <option value="All">All Brands</option>
                     <option value="bajaj">Bajaj</option>
@@ -5843,8 +5843,8 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* GMB Selection Box List matching screenshot but styled beautifully */}
-                <div className="border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar bg-slate-50/50 divide-y divide-slate-100">
-                  <div className="p-3 bg-slate-100/80 font-black text-slate-800 text-[12px] flex items-center justify-between sticky top-0 z-10">
+                <div className="border border-border-default rounded-xl max-h-52 overflow-y-auto custom-scrollbar bg-bg-page/50 divide-y divide-border-default">
+                  <div className="p-3 bg-bg-surface-secondary/80 font-normal text-text-primary text-[12px] flex items-center justify-between sticky top-0 z-10">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -5853,11 +5853,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           if (selectedGmbIds.length === mockStores.length) setSelectedGmbIds([]);
                           else setSelectedGmbIds(mockStores.map(s => s.id));
                         }}
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                        className="rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                       />
                       <span>Businesses (Select All)</span>
                     </label>
-                    <span className="text-[11px] text-blue-600 font-extrabold">
+                    <span className="text-[11px] text-primary font-normal">
                       {selectedGmbIds.length} of {mockStores.length} selected
                     </span>
                   </div>
@@ -5874,7 +5874,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     .map(store => {
                       const isChecked = selectedGmbIds.includes(store.id);
                       return (
-                        <label key={store.id} className={`p-3 flex items-center justify-between hover:bg-slate-100/80 cursor-pointer transition-colors ${isChecked ? 'bg-blue-50/40' : ''}`}>
+                        <label key={store.id} className={`p-3 flex items-center justify-between hover:bg-bg-surface-secondary/80 cursor-pointer transition-colors ${isChecked ? 'bg-primary-container/40' : ''}`}>
                           <div className="flex items-center gap-3">
                             <input
                               type="checkbox"
@@ -5882,11 +5882,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               onChange={() => {
                                 setSelectedGmbIds(prev => prev.includes(store.id) ? prev.filter(i => i !== store.id) : [...prev, store.id]);
                               }}
-                              className="rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 cursor-pointer"
+                              className="rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                             />
-                            <span className="font-extrabold text-slate-800 text-[12.5px]">{store.business}</span>
+                            <span className="font-normal text-text-primary text-[13px]">{store.business}</span>
                           </div>
-                          <span className="text-[11px] font-mono font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                          <span className="text-[11px] font-mono font-normal text-text-secondary bg-bg-surface px-2 py-0.5 rounded border border-border-default">
                             {store.storeCode}
                           </span>
                         </label>
@@ -5897,7 +5897,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
               {/* Field 3: Format Choice */}
               <div>
-                <label className="block text-[12.5px] font-black text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Export Format & Channel
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -5910,10 +5910,10 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       key={fmt.id}
                       type="button"
                       onClick={() => setExportFormat(fmt.id as any)}
-                      className={`py-2 px-3 rounded-xl border text-[12px] font-extrabold transition-all cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border text-[12px] font-normal transition-all cursor-pointer ${
                         exportFormat === fmt.id
-                          ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-2xs'
-                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                          ? 'bg-primary-container border-primary/40 text-primary shadow-2xs'
+                          : 'bg-bg-surface border-border-default text-text-secondary hover:bg-bg-surface-secondary'
                       }`}
                     >
                       {fmt.label}
@@ -5923,11 +5923,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               {/* Modal Actions */}
-              <div className="flex justify-end gap-3 border-t border-slate-200 pt-4 mt-2">
+              <div className="flex justify-end gap-3 border-t border-border-default pt-4 mt-2">
                 <button
                   type="button"
                   onClick={() => setShowReportModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-[12.5px] font-extrabold hover:bg-slate-50 transition-all cursor-pointer uppercase tracking-wider"
+                  className="px-5 py-2.5 rounded-xl border border-border-emphasis bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer uppercase tracking-wider"
                 >
                   CANCEL
                 </button>
@@ -5935,7 +5935,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <button
                   type="submit"
                   disabled={selectedGmbIds.length === 0}
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 text-white text-[12.5px] font-black hover:bg-blue-700 active:scale-95 transition-all shadow-md cursor-pointer uppercase tracking-wider disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:bg-primary-dark active:scale-95 transition-all shadow-md cursor-pointer uppercase tracking-wider disabled:opacity-50"
                 >
                   CREATE & EXPORT
                 </button>
@@ -5949,11 +5949,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       {/* CUSTOMIZE COLUMNS MODAL - PRODUCT DESIGN EXACT MATCH */}
       {showCustomizeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-[#F8FAFC] border-2 border-[#1867FF] shadow-2xl rounded-2xl p-6 w-full max-w-2xl text-slate-900 animate-scale-in">
+          <div className="bg-bg-page border-2 border-primary shadow-2xl rounded-xl p-6 w-full max-w-2xl text-text-primary animate-scale-in">
             
             {/* HEADER */}
             <div className="flex items-center justify-between pb-2 mb-3">
-              <h3 className="text-[17px] font-bold text-slate-900 tracking-tight">Customize Columns</h3>
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customize Columns</h3>
             </div>
 
             {/* 2-COLUMN CONTENT */}
@@ -5962,21 +5962,21 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               {/* LEFT COLUMN: SEARCH BAR + PERFORMANCE METRICS CHECKBOX LIST */}
               <div className="flex flex-col">
                 {/* SEARCH INPUT */}
-                <div className="bg-white border border-slate-300 rounded-lg h-[40px] px-3 flex items-center gap-2 mb-3 shadow-2xs focus-within:border-[#1867FF] transition-all">
-                  <Search size={16} className="text-slate-400 shrink-0" />
+                <div className="bg-bg-surface border border-border-emphasis rounded-lg h-[40px] px-3 flex items-center gap-2 mb-3 shadow-2xs focus-within:border-primary transition-all">
+                  <Search size={16} className="text-text-tertiary shrink-0" />
                   <input 
                     type="text"
                     placeholder="Search"
                     value={columnSearchText}
                     onChange={(e) => setColumnSearchText(e.target.value)}
-                    className="w-full text-[13px] font-medium outline-none text-slate-800 placeholder:text-slate-400 bg-transparent"
+                    className="w-full text-[13px] font-normal outline-none text-text-primary placeholder:text-text-tertiary bg-transparent"
                   />
                 </div>
 
-                <span className="text-[14px] font-bold text-slate-900 mb-2 block">Performance metrics</span>
+                <span className="text-[14px] font-normal text-text-primary mb-2 block">Performance metrics</span>
 
                 {/* CHECKBOXES LIST AREA */}
-                <div className="bg-white border border-slate-200/80 rounded-xl p-3.5 h-[260px] overflow-y-auto custom-scrollbar flex flex-col gap-2.5 shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/80 rounded-xl p-3.5 h-[260px] overflow-y-auto custom-scrollbar flex flex-col gap-2.5 shadow-2xs">
                   {(() => {
                     const columnsMap: Record<string, string> = {
                       search: 'Search',
@@ -6002,16 +6002,16 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         const label = columnsMap[colKey];
 
                         return (
-                          <label key={colKey} className="flex items-center gap-3 cursor-pointer select-none py-0.5 hover:text-[#1867FF] transition-colors">
+                          <label key={colKey} className="flex items-center gap-3 cursor-pointer select-none py-0.5 hover:text-primary transition-colors">
                             <input 
                               type="checkbox"
                               checked={isChecked}
                               onChange={(e) => {
                                 setTempVisibleColumns(prev => ({ ...prev, [colKey]: e.target.checked }));
                               }}
-                              className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF]/20 cursor-pointer"
+                              className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                             />
-                            <span className="text-[13px] font-medium text-slate-800">{label}</span>
+                            <span className="text-[13px] font-normal text-text-primary">{label}</span>
                           </label>
                         );
                       });
@@ -6021,7 +6021,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
               {/* RIGHT COLUMN: SELECTED COLUMNS COUNTER + CARDS */}
               <div className="flex flex-col">
-                <span className="text-[15px] font-bold text-slate-900 mb-3 block">
+                <span className="text-[14px] font-normal text-text-primary mb-3 block">
                   {Object.keys(tempVisibleColumns).filter(k => (tempVisibleColumns as any)[k]).length} Columns Selected
                 </span>
 
@@ -6050,14 +6050,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         const label = columnsMap[colKey] || colKey;
 
                         return (
-                          <div key={colKey} className="bg-white border border-slate-200 rounded-lg px-4 py-2.5 flex items-center justify-between shadow-2xs transition-all hover:border-slate-300">
-                            <span className="text-[13.5px] font-medium text-slate-900">{label}</span>
+                          <div key={colKey} className="bg-bg-surface border border-border-default rounded-lg px-4 py-2.5 flex items-center justify-between shadow-2xs transition-all hover:border-border-emphasis">
+                            <span className="text-[14px] font-normal text-text-primary">{label}</span>
                             <button
                               type="button"
                               onClick={() => {
                                 setTempVisibleColumns(prev => ({ ...prev, [colKey]: false }));
                               }}
-                              className="w-6 h-6 rounded-md hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                              className="w-6 h-6 rounded-md hover:bg-bg-surface-secondary flex items-center justify-center text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer"
                             >
                               <X size={15} />
                             </button>
@@ -6070,11 +6070,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             </div>
 
             {/* FOOTER ACTION BUTTONS */}
-            <div className="flex items-center justify-end gap-3 border-t border-slate-200/60 pt-4 mt-2">
+            <div className="flex items-center justify-end gap-3 border-t border-border-default/60 pt-4 mt-2">
               <button
                 type="button"
                 onClick={() => setShowCustomizeModal(false)}
-                className="px-6 py-2.5 bg-white border border-slate-300 rounded-lg text-[13px] font-bold text-slate-700 hover:bg-slate-50 transition-all cursor-pointer uppercase shadow-2xs"
+                className="px-6 py-2.5 bg-bg-surface border border-border-emphasis rounded-lg text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-all cursor-pointer uppercase shadow-2xs"
               >
                 CANCEL
               </button>
@@ -6085,7 +6085,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   setShowCustomizeModal(false);
                   showToast('Table columns updated successfully.');
                 }}
-                className="px-6 py-2.5 bg-[#1867FF] text-white rounded-lg text-[13px] font-bold hover:bg-blue-700 transition-all cursor-pointer uppercase shadow-sm"
+                className="px-6 py-2.5 bg-primary text-white rounded-lg text-[13px] font-normal hover:bg-primary-dark transition-all cursor-pointer uppercase shadow-sm"
               >
                 APPLY
               </button>
@@ -6155,40 +6155,40 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       {/* BULK IMPORT MODAL (MAX 50) */}
       {showBulkImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-border-default shadow-2xl rounded-3xl w-full max-w-md overflow-hidden flex flex-col">
-            <div className="bg-slate-100/80 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div className="bg-bg-surface border border-border-default shadow-2xl rounded-xl w-full max-w-md overflow-hidden flex flex-col">
+            <div className="bg-bg-surface-secondary/80 px-6 py-4 border-b border-border-default flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container">
                   <Upload size={16} />
                 </div>
-                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Bulk Import (max. 50)</h3>
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Bulk Import (max. 50)</h3>
               </div>
               <button 
                 onClick={() => setShowBulkImportModal(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-200/60 flex items-center justify-center text-slate-500 cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-border-default/60 flex items-center justify-center text-text-secondary cursor-pointer transition-colors"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="p-6 flex flex-col gap-4 text-[12.5px]">
-              <p className="text-slate-600 font-medium leading-relaxed">
+            <div className="p-6 flex flex-col gap-4 text-[13px]">
+              <p className="text-text-secondary font-normal leading-relaxed">
                 Upload a `.csv` or `.xlsx` spreadsheet containing up to <strong>50 store locations</strong> at a time.
               </p>
 
               {/* Drag and drop box */}
               <div 
                 onClick={() => showToast('File picker opened. Select CSV/XLSX file.')}
-                className="border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 hover:bg-blue-50 transition-all rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer group"
+                className="border-2 border-dashed border-primary/40 hover:border-primary bg-primary-container/40 hover:bg-primary-container transition-all rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white text-blue-600 shadow-sm border border-blue-100 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-bg-surface text-primary shadow-sm border border-primary-container flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
                   <Upload size={22} />
                 </div>
-                <span className="font-extrabold text-slate-900 text-[13px]">Click to upload or drag & drop</span>
-                <span className="text-[11px] text-slate-500 font-semibold mt-1">CSV, XLSX (max 50 locations per file)</span>
+                <span className="font-normal text-text-primary text-[13px]">Click to upload or drag & drop</span>
+                <span className="text-[11px] text-text-secondary font-normal mt-1">CSV, XLSX (max 50 locations per file)</span>
               </div>
 
-              <div className="flex items-center justify-between text-[11.5px] font-bold text-blue-600 pt-1">
+              <div className="flex items-center justify-between text-[12px] font-normal text-primary pt-1">
                 <button 
                   onClick={() => showToast('Downloaded GMB_Bulk_Import_Template.csv')}
                   className="hover:underline cursor-pointer flex items-center gap-1"
@@ -6196,14 +6196,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <Download size={13} />
                   <span>Download Sample CSV Template</span>
                 </button>
-                <span className="text-slate-400 font-normal">Max. 50 rows</span>
+                <span className="text-text-tertiary font-normal">Max. 50 rows</span>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 mt-2">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-border-default mt-2">
                 <button
                   type="button"
                   onClick={() => setShowBulkImportModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-emphasis bg-bg-surface text-text-secondary font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -6213,7 +6213,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     showToast('Bulk import of 50 location stores completed.');
                     setShowBulkImportModal(false);
                   }}
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] text-white font-extrabold hover:bg-[#0E57E8] transition-colors cursor-pointer shadow-sm"
+                  className="px-5 py-2 rounded-xl bg-primary text-white font-normal hover:bg-primary-dark transition-colors cursor-pointer shadow-sm"
                 >
                   Upload & Process
                 </button>

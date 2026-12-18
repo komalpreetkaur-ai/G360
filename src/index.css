@@ -32,6 +32,7 @@
 
   /* Status — error */
   --color-error: #EF5350;
+  --color-error-strong: #C62828;
   --color-error-container: #FEECEC;
   --color-on-error-container: #C62828;
 
@@ -39,6 +40,18 @@
   --color-warning: #FF9800;
   --color-warning-container: #FFF3E0;
   --color-on-warning-container: #E65100;
+
+  /* Brand accent (logos & wordmarks only — never UI states) */
+  --color-accent: #FF5A1F;
+
+  /* Radius tokens */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-nav: 14px;
+  --radius-card: 20px;
+  --radius-full: 9999px;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
@@ -64,6 +77,7 @@
 
 body {
   font-family: var(--font-sans);
+  font-weight: 400;
   background-color: var(--color-bg-page);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
@@ -113,6 +127,13 @@ img, video {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .nav-drawer-dialog::backdrop,
   .nav-drawer-sheet {
     transition: none;
@@ -135,11 +156,11 @@ img, video {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-border-emphasis);
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-text-tertiary);
 }
 
 /* Dedicated custom scrollbar style for popovers & lists */
@@ -148,22 +169,22 @@ img, video {
   height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: var(--color-bg-surface-secondary);
   border-radius: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: var(--color-border-emphasis);
   border-radius: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #64748B;
+  background: var(--color-text-tertiary);
 }
 
-/* Explicit Socionix Filter Font Spec (Inter, Bold 700, 12px, 18px line height, 0px letter-spacing) */
+/* G360 Filter Font Spec (Inter Regular 400, 12px, 18px line height, 0px letter-spacing) */
 .socionix-filter-font {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-family: var(--font-sans) !important;
   font-size: 12px !important;
-  font-weight: 700 !important;
+  font-weight: 400 !important;
   line-height: 18px !important;
   letter-spacing: 0px !important;
 }

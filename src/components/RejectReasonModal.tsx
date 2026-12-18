@@ -37,7 +37,7 @@ export function RejectReasonModal({ post, isOpen, onClose, onConfirm }: RejectRe
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[4px]"
             onClick={onClose}
           />
 
@@ -46,32 +46,33 @@ export function RejectReasonModal({ post, isOpen, onClose, onConfirm }: RejectRe
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="relative bg-white rounded-[20px] shadow-2xl max-w-md w-full overflow-hidden border border-border-default p-6 flex flex-col font-sans"
+            className="relative bg-bg-surface rounded-[20px] shadow-2xl max-w-md w-full overflow-hidden border border-border-default p-6 flex flex-col font-sans"
           >
             {/* Close button in top-right */}
             <button
+              type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-all text-text-secondary cursor-pointer"
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-bg-surface-secondary transition-all text-text-secondary cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-red-500 mb-4">
+              <div className="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-error mb-4">
                 <FileX className="w-6 h-6" />
               </div>
 
-              <h3 className="text-[16px] font-semibold text-text-primary mb-2">Reject Post</h3>
-              <p className="text-[13px] text-text-secondary mb-4 leading-relaxed">
-                Please enter a reason for rejecting the post from <span className="font-semibold text-text-secondary">"{post.accountName}"</span>.
+              <h3 className="text-[16px] font-normal text-text-primary mb-2">Reject post?</h3>
+              <p className="text-[13px] font-normal text-text-secondary mb-4 leading-[1.5]">
+                Please enter a reason for rejecting the post from <span className="font-normal text-text-primary">"{post.accountName}"</span>.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
               <div>
-                <label htmlFor="rejection-reason" className="block text-[11px] font-bold text-text-secondary uppercase tracking-wider mb-2">
-                  Rejection Reason <span className="text-red-500">*</span>
+                <label htmlFor="rejection-reason" className="block text-[13px] font-normal text-text-primary mb-1.5">
+                  Rejection reason <span className="text-error">*</span>
                 </label>
                 <textarea
                   id="rejection-reason"
@@ -79,7 +80,7 @@ export function RejectReasonModal({ post, isOpen, onClose, onConfirm }: RejectRe
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="Explain why this post is rejected..."
-                  className="w-full p-3.5 text-[13px] border border-border-default rounded-xl bg-white placeholder-slate-400 text-text-primary focus:border-primary focus:outline-none transition-colors resize-none"
+                  className="w-full p-3 text-[13px] font-normal border border-border-emphasis rounded-xl bg-bg-surface placeholder:text-text-tertiary text-text-primary focus:border-primary focus:ring-3 focus:ring-primary/15 focus:outline-none transition-colors resize-none"
                   required
                 />
               </div>
@@ -88,16 +89,16 @@ export function RejectReasonModal({ post, isOpen, onClose, onConfirm }: RejectRe
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 py-2.5 rounded-full border border-border-default text-xs font-semibold text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+                  className="flex-1 h-10 px-4 rounded-xl border border-border-emphasis bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!reason.trim()}
-                  className="flex-1 py-2.5 rounded-full bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold transition-all shadow-sm shadow-red-900/10 cursor-pointer"
+                  className="flex-1 h-10 px-4 rounded-xl bg-error-strong hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed text-on-primary text-[13px] font-normal transition-all active:scale-95 cursor-pointer"
                 >
-                  Reject Post
+                  Reject post
                 </button>
               </div>
             </form>

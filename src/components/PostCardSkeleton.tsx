@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 
 export function PostCardSkeleton() {
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-[16px] border border-border-default bg-white shadow-sm h-full">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-border-default bg-bg-surface shadow-sm h-full">
       {/* Shimmer overlay */}
       <motion.div
         className="absolute inset-0 z-10 bg-gradient-to-r from-transparent via-white/50 to-transparent -skew-x-12"
@@ -25,7 +25,7 @@ export function PostCardSkeleton() {
             <div className="h-2 w-1/3 rounded bg-bg-page" />
           </div>
         </div>
-        <div className="h-6 w-16 rounded-[6px] bg-bg-page shrink-0 ml-4" />
+        <div className="h-6 w-16 rounded-md bg-bg-page shrink-0 ml-4" />
       </div>
 
       {/* IMAGE ZONE */}
@@ -38,8 +38,8 @@ export function PostCardSkeleton() {
           <div className="h-3 w-5/6 rounded bg-bg-page" />
         </div>
         <div className="flex gap-2 mt-2">
-          <div className="h-6 w-20 rounded-[6px] bg-bg-page" />
-          <div className="h-6 w-16 rounded-[6px] bg-bg-page" />
+          <div className="h-6 w-20 rounded-md bg-bg-page" />
+          <div className="h-6 w-16 rounded-md bg-bg-page" />
         </div>
         <div className="grid grid-cols-2 gap-3 mt-1 pt-2.5 border-t border-border-default/40">
           <div className="flex flex-col gap-1">
@@ -54,7 +54,7 @@ export function PostCardSkeleton() {
       </div>
 
       {/* FOOTER ZONE */}
-      <div className="flex items-center justify-between border-t border-border-default px-3 py-2.5 bg-white shrink-0 relative z-0 mt-auto">
+      <div className="flex items-center justify-between border-t border-border-default px-3 py-2.5 bg-bg-surface shrink-0 relative z-0 mt-auto">
         <div className="h-4 w-28 rounded bg-bg-page" />
         <div className="h-6 w-24 rounded-full bg-bg-page" />
       </div>

@@ -1201,40 +1201,40 @@ export function ReportsView() {
     thClassName: string;
     align?: 'center' | 'left';
   }> = [
-    { key: 'sNo', label: 'S.No', thClassName: 'sticky left-0 bg-[#F8FAFC] px-2.5 py-4 font-bold text-slate-600 w-[60px] min-w-[60px] max-w-[60px] text-center border-r border-[#E2E8F0] z-30', align: 'center' },
-    { key: 'dealerOutlet', label: 'Dealer Outlet', thClassName: 'sticky left-[60px] bg-[#F8FAFC] px-6 py-4 font-bold text-slate-700 w-[260px] min-w-[260px] max-w-[260px] border-r border-[#E2E8F0] z-30' },
-    { key: 'dealerCode', label: 'Dealer Code', thClassName: 'sticky left-[320px] bg-[#F8FAFC] px-2.5 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r border-[#E2E8F0] z-30' },
-    { key: 'zone', label: 'Zone', thClassName: 'sticky left-[430px] bg-[#F8FAFC] px-5 py-4 font-bold text-slate-600 w-[100px] min-w-[100px] max-w-[100px] border-r border-[#E2E8F0] z-30' },
-    { key: 'region', label: 'Region', thClassName: 'sticky left-[530px] bg-[#F8FAFC] px-5 py-4 font-bold text-slate-600 w-[110px] min-w-[110px] max-w-[110px] border-r-2 border-slate-300 z-30 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)]' },
-    { key: 'state', label: 'State', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[140px] border-r border-[#E2E8F0]' },
-    { key: 'platform', label: 'Platform', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[130px] border-r border-[#E2E8F0]' },
-    { key: 'pageId', label: 'Page Id', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0]' },
-    { key: 'status', label: 'Status', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]' },
-    { key: 'period', label: 'Period', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[110px] border-r border-[#E2E8F0]' },
-    { key: 'publishedPost', label: 'Published Post', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[155px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'publishedStaticPost', label: 'Static Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'publishedVideoPost', label: 'Video Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'publishedStoryPost', label: 'Story Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'dealerPublishedPosts', label: 'Dealer Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'adminPublishedPosts', label: 'Admin Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'sentForApproval', label: 'Sent For Approval', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'rejectedPost', label: 'Rejected Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[145px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'approvedPost', label: 'Approved Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'awaitingApproval', label: 'Awaiting Approval', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'totalPagePost', label: 'Total Page Post', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'totalFailedPost', label: 'Total Failed Post', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[165px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'totalFollowers', label: 'Total Followers', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[160px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'netFollowers', label: 'Net Followers', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[150px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'reach', label: 'Post Reach', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[145px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'engagements', label: 'Total Engagements', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[180px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'likes', label: 'Likes & Reactions', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[170px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'comments', label: 'Comments', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[135px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'shares', label: 'Shares', thClassName: 'px-6 py-4 font-bold text-slate-700 min-w-[130px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'prevMonthPosts', label: 'Prev. Month Posts', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[175px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'newFollowersPaid', label: 'New Followers Paid', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[180px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'newFollowersOrganic', label: 'New Followers Organic', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[200px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'reachPaid', label: 'Reach Paid', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[135px] border-r border-[#E2E8F0] text-center', align: 'center' },
-    { key: 'reachOrganic', label: 'Reach Organic', thClassName: 'px-6 py-4 font-bold text-slate-600 min-w-[145px] text-center', align: 'center' }
+    { key: 'sNo', label: 'S.No', thClassName: 'sticky left-0 bg-bg-page px-2.5 py-4 font-normal text-text-secondary w-[60px] min-w-[60px] max-w-[60px] text-center border-r border-border-default z-30', align: 'center' },
+    { key: 'dealerOutlet', label: 'Dealer Outlet', thClassName: 'sticky left-[60px] bg-bg-page px-6 py-4 font-normal text-text-secondary w-[260px] min-w-[260px] max-w-[260px] border-r border-border-default z-30' },
+    { key: 'dealerCode', label: 'Dealer Code', thClassName: 'sticky left-[320px] bg-bg-page px-2.5 py-4 font-normal text-text-secondary w-[110px] min-w-[110px] max-w-[110px] border-r border-border-default z-30' },
+    { key: 'zone', label: 'Zone', thClassName: 'sticky left-[430px] bg-bg-page px-5 py-4 font-normal text-text-secondary w-[100px] min-w-[100px] max-w-[100px] border-r border-border-default z-30' },
+    { key: 'region', label: 'Region', thClassName: 'sticky left-[530px] bg-bg-page px-5 py-4 font-normal text-text-secondary w-[110px] min-w-[110px] max-w-[110px] border-r-2 border-border-emphasis z-30 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)]' },
+    { key: 'state', label: 'State', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[140px] border-r border-border-default' },
+    { key: 'platform', label: 'Platform', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[130px] border-r border-border-default' },
+    { key: 'pageId', label: 'Page Id', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default' },
+    { key: 'status', label: 'Status', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[110px] border-r border-border-default' },
+    { key: 'period', label: 'Period', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[110px] border-r border-border-default' },
+    { key: 'publishedPost', label: 'Published Post', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[155px] border-r border-border-default text-center', align: 'center' },
+    { key: 'publishedStaticPost', label: 'Static Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default text-center', align: 'center' },
+    { key: 'publishedVideoPost', label: 'Video Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default text-center', align: 'center' },
+    { key: 'publishedStoryPost', label: 'Story Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default text-center', align: 'center' },
+    { key: 'dealerPublishedPosts', label: 'Dealer Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[170px] border-r border-border-default text-center', align: 'center' },
+    { key: 'adminPublishedPosts', label: 'Admin Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[170px] border-r border-border-default text-center', align: 'center' },
+    { key: 'sentForApproval', label: 'Sent For Approval', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[175px] border-r border-border-default text-center', align: 'center' },
+    { key: 'rejectedPost', label: 'Rejected Post', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[145px] border-r border-border-default text-center', align: 'center' },
+    { key: 'approvedPost', label: 'Approved Post', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[150px] border-r border-border-default text-center', align: 'center' },
+    { key: 'awaitingApproval', label: 'Awaiting Approval', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[175px] border-r border-border-default text-center', align: 'center' },
+    { key: 'totalPagePost', label: 'Total Page Post', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default text-center', align: 'center' },
+    { key: 'totalFailedPost', label: 'Total Failed Post', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[165px] border-r border-border-default text-center', align: 'center' },
+    { key: 'totalFollowers', label: 'Total Followers', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[160px] border-r border-border-default text-center', align: 'center' },
+    { key: 'netFollowers', label: 'Net Followers', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[150px] border-r border-border-default text-center', align: 'center' },
+    { key: 'reach', label: 'Post Reach', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[145px] border-r border-border-default text-center', align: 'center' },
+    { key: 'engagements', label: 'Total Engagements', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[180px] border-r border-border-default text-center', align: 'center' },
+    { key: 'likes', label: 'Likes & Reactions', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[170px] border-r border-border-default text-center', align: 'center' },
+    { key: 'comments', label: 'Comments', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[135px] border-r border-border-default text-center', align: 'center' },
+    { key: 'shares', label: 'Shares', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[130px] border-r border-border-default text-center', align: 'center' },
+    { key: 'prevMonthPosts', label: 'Prev. Month Posts', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[175px] border-r border-border-default text-center', align: 'center' },
+    { key: 'newFollowersPaid', label: 'New Followers Paid', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[180px] border-r border-border-default text-center', align: 'center' },
+    { key: 'newFollowersOrganic', label: 'New Followers Organic', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[200px] border-r border-border-default text-center', align: 'center' },
+    { key: 'reachPaid', label: 'Reach Paid', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[135px] border-r border-border-default text-center', align: 'center' },
+    { key: 'reachOrganic', label: 'Reach Organic', thClassName: 'px-6 py-4 font-normal text-text-secondary min-w-[145px] text-center', align: 'center' }
   ];
 
   // CSV Export
@@ -1302,7 +1302,7 @@ export function ReportsView() {
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC] overflow-hidden select-none font-sans">
+    <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden select-none font-sans">
       <style dangerouslySetInnerHTML={{ __html: `
         .reports-table {
           border-collapse: separate !important;
@@ -1366,7 +1366,7 @@ export function ReportsView() {
         }
         .custom-calendar-wrapper .rdp-month_caption {
           font-size: 13.5px;
-          font-weight: 700;
+          font-weight: 400;
           color: #334155;
           text-align: left;
           margin-left: 10px;
@@ -1375,7 +1375,7 @@ export function ReportsView() {
         }
         .custom-calendar-wrapper .rdp-weekday {
           font-size: 10.5px;
-          font-weight: 700;
+          font-weight: 400;
           color: #94a3b8;
           width: 36px;
           height: 36px;
@@ -1389,7 +1389,7 @@ export function ReportsView() {
         }
         .custom-calendar-wrapper .rdp-day_button {
           font-size: 12px;
-          font-weight: 500;
+          font-weight: 400;
           color: #334155;
           width: 36px;
           height: 36px;
@@ -1412,20 +1412,20 @@ export function ReportsView() {
           background-color: #1867FF !important;
           color: white !important;
           border-radius: 9999px !important;
-          font-weight: 700 !important;
+          font-weight: 400 !important;
           border: none !important;
         }
         .custom-calendar-wrapper .rdp-range_end .rdp-day_button {
           background-color: #1867FF !important;
           color: white !important;
           border-radius: 9999px !important;
-          font-weight: 700 !important;
+          font-weight: 400 !important;
           border: none !important;
         }
         .custom-calendar-wrapper .rdp-selected .rdp-day_button {
           background-color: #1867FF !important;
           color: white !important;
-          font-weight: 700 !important;
+          font-weight: 400 !important;
           border-radius: 9999px !important;
           border: none !important;
         }
@@ -1467,13 +1467,13 @@ export function ReportsView() {
       `}} />
 
       {/* Top Header */}
-      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-white justify-between gap-3 shrink-0 border-b border-[#E2E8F0] z-20 relative">
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-bg-surface justify-between gap-3 shrink-0 border-b border-border-default z-20 relative">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <h1 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-[#0F172A]">Reports</h1>
+          <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">Reports</h1>
         </div>
         <button 
           onClick={handleDownloadCSV}
-          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
+          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-normal text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
           title="Download complete CSV report"
         >
           <Download className="w-4 h-4" />
@@ -1485,30 +1485,30 @@ export function ReportsView() {
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-5 sm:gap-6 custom-scrollbar">
         
         {/* ─── SECTION 1: SEARCH & FILTER BAR (Canonical Socionix Design) ─────────────── */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs relative z-40 flex flex-col gap-3">
+        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-3.5 sm:px-4 shadow-2xs relative z-40 flex flex-col gap-3">
           
           {/* Top Row: Search (Above Filters) + Date Range */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border-default">
             
             {/* Search Dealer Name or Code */}
             <div className="relative flex-1 min-w-[200px] sm:min-w-[240px] max-w-[440px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
               <input
                 type="text"
                 placeholder="Search dealer name or code..."
                 value={searchName}
                 onChange={(e) => { setSearchName(e.target.value); setCurrentPage(1); }}
-                className={`w-full h-[40px] pl-10 pr-8 text-[12.5px] font-medium rounded-xl border outline-none transition-all placeholder-slate-400 ${
+                className={`w-full h-[40px] pl-10 pr-8 text-[13px] font-normal rounded-xl border outline-none transition-all placeholder:text-text-tertiary ${
                   searchName
-                    ? 'border-blue-300 text-blue-700 bg-blue-50/40 ring-2 ring-blue-500/10'
-                    : 'border-slate-200/80 text-slate-800 bg-white hover:border-slate-300 focus:border-[#1867FF] focus:ring-2 focus:ring-blue-500/10'
+                    ? 'border-primary/40 text-primary bg-primary-container/40 ring-2 ring-primary/10'
+                    : 'border-border-default/80 text-text-primary bg-bg-surface hover:border-border-emphasis focus:border-primary focus:ring-2 focus:ring-primary/10'
                 }`}
               />
               {searchName && (
                 <button 
                   type="button"
                   onClick={() => setSearchName('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-secondary p-0.5 rounded cursor-pointer"
                 >
                   <X size={14} />
                 </button>
@@ -1525,12 +1525,12 @@ export function ReportsView() {
                   onClick={() => setIsCalendarOpen(!isCalendarOpen)}
                   className={`flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none whitespace-nowrap ${
                     range?.from || datePreset !== 'Select Period'
-                      ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-                      : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                      ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs'
+                      : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
                   }`}
                 >
                   <Calendar className="w-4 h-4 text-primary shrink-0" />
-                  <span className="font-bold socionix-filter-font">
+                  <span className="font-normal socionix-filter-font">
                     {range?.from ? (
                       range.to ? (
                         `${format(range.from, 'dd MMM yyyy')} - ${format(range.to, 'dd MMM yyyy')}`
@@ -1541,18 +1541,18 @@ export function ReportsView() {
                       datePreset === 'Select Period' ? 'Date Range: All Time' : datePreset
                     )}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${isCalendarOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary shrink-0 transition-transform duration-200 ${isCalendarOpen ? 'rotate-180 text-primary' : ''}`} />
                 </button>
 
                 {/* Calendar Dropdown Popover */}
                 {isCalendarOpen && (
-                  <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-white border border-[#E2E8F0] shadow-2xl rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col w-[min(340px,calc(100vw-2rem))] sm:min-w-[340px]">
-                    <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
-                      <span className="text-[12.5px] font-bold text-slate-800 uppercase tracking-wider">Select Date Range</span>
+                  <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-bg-surface border border-border-default shadow-lg rounded-[20px] z-50 p-4 custom-calendar-wrapper flex flex-col w-[min(340px,calc(100vw-2rem))] sm:min-w-[340px]">
+                    <div className="flex items-center justify-between pb-3 mb-2 border-b border-border-default">
+                      <span className="text-[13px] font-normal text-text-primary uppercase tracking-wider">Select Date Range</span>
                       <button 
                         type="button"
                         onClick={() => setIsCalendarOpen(false)}
-                        className="text-slate-400 hover:text-slate-600 p-1 rounded cursor-pointer"
+                        className="text-text-tertiary hover:text-text-secondary p-1 rounded cursor-pointer"
                       >
                         <X size={15} />
                       </button>
@@ -1565,10 +1565,10 @@ export function ReportsView() {
                           key={preset}
                           type="button"
                           onClick={() => handleSelectDatePreset(preset)}
-                          className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                             datePreset === preset && !range
-                              ? 'bg-[#3B82F6] text-white shadow-xs'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                              ? 'bg-primary-light text-white shadow-xs'
+                              : 'bg-bg-surface-secondary text-text-secondary hover:bg-border-default'
                           }`}
                         >
                           {preset}
@@ -1599,7 +1599,7 @@ export function ReportsView() {
                       }}
                     />
                     
-                    <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E8F0] shrink-0">
+                    <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-border-default shrink-0">
                       <button
                         type="button"
                         onClick={() => {
@@ -1608,14 +1608,14 @@ export function ReportsView() {
                           setIsCalendarOpen(false);
                           setCurrentPage(1);
                         }}
-                        className="px-3.5 py-1.5 text-[12px] font-semibold text-slate-500 hover:bg-slate-100 rounded-lg cursor-pointer transition-colors"
+                        className="px-3.5 py-1.5 text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary rounded-lg cursor-pointer transition-colors"
                       >
                         Reset
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsCalendarOpen(false)}
-                        className="px-4 py-1.5 bg-[#3B82F6] text-white text-[12px] font-bold rounded-lg hover:bg-[#2563EB] cursor-pointer transition-colors shadow-sm"
+                        className="px-4 py-1.5 bg-primary-light text-white text-[12px] font-normal rounded-lg hover:bg-[#2563EB] cursor-pointer transition-colors shadow-sm"
                       >
                         Apply
                       </button>
@@ -1651,14 +1651,14 @@ export function ReportsView() {
               <button
                 type="button"
                 onClick={handleApplyFilters}
-                className="h-[40px] px-4 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
+                className="h-[40px] px-4 bg-primary hover:bg-primary-dark active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
               >
                 Apply
               </button>
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="h-[40px] px-4 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
+                className="h-[40px] px-4 bg-bg-surface border border-border-default/80 hover:bg-bg-surface-secondary hover:border-border-emphasis active:scale-[0.98] text-text-secondary socionix-filter-font rounded-xl transition-all cursor-pointer"
               >
                 Clear
               </button>
@@ -1675,26 +1675,26 @@ export function ReportsView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             
             {/* KPI 1: Total Posts */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-primary/25 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Total Posts
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center border border-blue-100 group-hover:scale-110 transition-transform">
+                  <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container group-hover:scale-110 transition-transform">
                     <BarChart3 size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalPosts.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevPosts.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.totalPosts, kpiStats.prevPosts)}
                   </span>
                 </div>
@@ -1702,26 +1702,26 @@ export function ReportsView() {
             </div>
 
             {/* KPI 2: Total Reach */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-warning/30 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Post Reach
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 group-hover:scale-110 transition-transform">
+                  <div className="w-9 h-9 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container group-hover:scale-110 transition-transform">
                     <Eye size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postReach.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevReach.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.postReach, kpiStats.prevReach)}
                   </span>
                 </div>
@@ -1729,26 +1729,26 @@ export function ReportsView() {
             </div>
 
             {/* KPI 3: Total Engagements */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-purple-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-purple-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Total Engagements
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 group-hover:scale-110 transition-transform">
                     <Activity size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalEngagements.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevEngagements.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.totalEngagements, kpiStats.prevEngagements)}
                   </span>
                 </div>
@@ -1756,26 +1756,26 @@ export function ReportsView() {
             </div>
 
             {/* KPI 4: Total Followers */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-cyan-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-cyan-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Total Followers
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center border border-cyan-100 group-hover:scale-110 transition-transform">
                     <Users size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalFollowers.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevFollowers.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.totalFollowers, kpiStats.prevFollowers)}
                   </span>
                 </div>
@@ -1788,26 +1788,26 @@ export function ReportsView() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             
             {/* KPI 5: Likes & Reactions */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-rose-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-error/30 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Post Likes & Reactions
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center border border-rose-100 group-hover:scale-110 transition-transform">
+                  <div className="w-9 h-9 rounded-xl bg-error-container text-error flex items-center justify-center border border-error-container group-hover:scale-110 transition-transform">
                     <Heart size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postLikes.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevLikes.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.postLikes, kpiStats.prevLikes)}
                   </span>
                 </div>
@@ -1815,26 +1815,26 @@ export function ReportsView() {
             </div>
 
             {/* KPI 6: Post Comments */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-success/25 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Post Comments
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform">
+                  <div className="w-9 h-9 rounded-xl bg-success-container text-success-dark flex items-center justify-center border border-success-container group-hover:scale-110 transition-transform">
                     <MessageCircle size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postComments.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevComments.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.postComments, kpiStats.prevComments)}
                   </span>
                 </div>
@@ -1842,26 +1842,26 @@ export function ReportsView() {
             </div>
 
             {/* KPI 7: Post Shares */}
-            <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 shadow-xs hover:shadow-md hover:border-indigo-200 transition-all flex flex-col justify-between group">
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-indigo-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
                     Post Shares
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 group-hover:scale-110 transition-transform">
                     <Share2 size={18} />
                   </div>
                 </div>
-                <div className="text-[28px] font-black text-slate-900 leading-none tracking-tight">
+                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postShares.toLocaleString()}
                 </div>
               </div>
               {/* Previous Month data in small font size - clean single line */}
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px]">
-                <span className="text-slate-400 font-medium">vs Prev. Month:</span>
-                <div className="flex items-center gap-2 font-bold text-slate-700">
+              <div className="mt-4 pt-3 border-t border-border-default flex items-center justify-between text-[12px]">
+                <span className="text-text-tertiary font-normal">vs Prev. Month:</span>
+                <div className="flex items-center gap-2 font-normal text-text-secondary">
                   <span>{kpiStats.prevShares.toLocaleString()}</span>
-                  <span className="text-[10.5px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success/25 px-2 py-0.5 rounded-full">
                     {getPercentageChange(kpiStats.postShares, kpiStats.prevShares)}
                   </span>
                 </div>
@@ -1873,26 +1873,26 @@ export function ReportsView() {
         </div>
 
         {/* ─── SECTION 3: ENGAGEMENT RATE BREAKDOWN (Above Data Table) ─────────── */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 shadow-xs flex flex-col gap-5">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-[17px] font-bold text-[#0F172A] tracking-tight">Engagement rate</h2>
-              <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+              <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Engagement rate</h2>
+              <span className="text-[12px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-full border border-primary/25">
                 {periodBadgeText}
               </span>
             </div>
 
             <div className="flex items-center gap-3">
               {/* Platform Switcher (Instagram and Facebook tabs only) */}
-              <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold">
+              <div className="flex items-center p-0.5 bg-bg-surface-secondary rounded-lg border border-border-default text-[12px] font-normal">
                 <button
                   type="button"
                   onClick={() => setFormatPlatformTab('Instagram')}
                   className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
                     formatPlatformTab === 'Instagram' 
-                      ? 'bg-white text-[#e1306c] shadow-2xs font-bold' 
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-bg-surface text-[#e1306c] shadow-2xs font-normal' 
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#e1306c]" />
@@ -1903,8 +1903,8 @@ export function ReportsView() {
                   onClick={() => setFormatPlatformTab('Facebook')}
                   className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all cursor-pointer ${
                     formatPlatformTab === 'Facebook' 
-                      ? 'bg-white text-[#1877f2] shadow-2xs font-bold' 
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-bg-surface text-[#1877f2] shadow-2xs font-normal' 
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1877f2]" />
@@ -1924,26 +1924,26 @@ export function ReportsView() {
               return (
                 <div 
                   key={item.id} 
-                  className="flex items-center gap-4 text-[13px] py-1 px-2 rounded-xl hover:bg-slate-50/80 transition-colors group"
+                  className="flex items-center gap-4 text-[13px] py-1 px-2 rounded-xl hover:bg-bg-surface-secondary/80 transition-colors group"
                   title={`${item.platformBadge} ${item.format} • Count: ${item.count} • ER: ${item.rate.toFixed(2)}%`}
                 >
                   {/* Left Label: Platform Badge + Format Name + Count */}
                   <div className="flex items-center gap-2.5 w-[170px] sm:w-[195px] shrink-0">
                     <span 
-                      className={`w-[22px] h-[22px] rounded-[6px] flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-2xs ${item.badgeBg}`}
+                      className={`w-[22px] h-[22px] rounded-md flex items-center justify-center text-[10px] font-normal text-white shrink-0 shadow-2xs ${item.badgeBg}`}
                     >
                       {item.platformBadge}
                     </span>
-                    <span className="font-semibold text-slate-800 text-[13.5px]">
+                    <span className="font-normal text-text-primary text-[14px]">
                       {item.format}
                     </span>
-                    <span className="text-[12px] text-slate-400 font-normal ml-0.5">
+                    <span className="text-[12px] text-text-tertiary font-normal ml-0.5">
                       {item.count}
                     </span>
                   </div>
 
                   {/* Middle Progress Track & Bar */}
-                  <div className="flex-1 h-[8px] bg-slate-100 rounded-full overflow-hidden relative border border-slate-200/50">
+                  <div className="flex-1 h-[8px] bg-bg-surface-secondary rounded-full overflow-hidden relative border border-border-default/50">
                     <div 
                       className="h-full rounded-full transition-all duration-700 ease-out"
                       style={{ 
@@ -1954,7 +1954,7 @@ export function ReportsView() {
                   </div>
 
                   {/* Right Percentage */}
-                  <div className="w-[60px] text-right text-[13.5px] font-bold text-slate-800 shrink-0 font-mono">
+                  <div className="w-[60px] text-right text-[14px] font-normal text-text-primary shrink-0 font-mono">
                     {item.rate.toFixed(2)}%
                   </div>
                 </div>
@@ -1964,12 +1964,12 @@ export function ReportsView() {
         </div>
 
         {/* ─── SECTION 4: EXPANDED COLUMNS & ROOMY DATA TABLE ───────────────── */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] shadow-sm overflow-hidden flex flex-col shrink-0 min-h-[580px]">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col shrink-0 min-h-[580px]">
           <div className="w-full overflow-x-auto relative flex-1 min-h-[500px] table-scroll-container">
             <table className="w-full reports-table text-left text-[13px] min-w-max">
               
               {/* Table Header with Roomy Sortable Columns & No Truncation */}
-              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-0 z-20">
+              <thead className="bg-bg-page border-b border-border-default sticky top-0 z-20">
                 <tr>
                   {reportColumns.map((col) => {
                     const isActive = sortKey === col.key;
@@ -1979,18 +1979,18 @@ export function ReportsView() {
                         onClick={() => handleSort(col.key)}
                         aria-sort={isActive ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
                         title={`Sort by ${col.label}`}
-                        className={`${col.thClassName} cursor-pointer select-none hover:bg-slate-100/90 transition-colors group/th`}
+                        className={`${col.thClassName} cursor-pointer select-none hover:bg-bg-surface-secondary/90 transition-colors group/th`}
                       >
                         <div className={`inline-flex items-center gap-1 whitespace-nowrap ${col.align === 'center' ? 'justify-center' : ''}`}>
-                          <span className={isActive ? 'text-[#1867FF]' : ''}>{col.label}</span>
+                          <span className={isActive ? 'text-primary' : ''}>{col.label}</span>
                           {isActive ? (
                             sortDirection === 'asc' ? (
-                              <ArrowUp className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                              <ArrowUp className="w-3.5 h-3.5 text-primary shrink-0" />
                             ) : (
-                              <ArrowDown className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                              <ArrowDown className="w-3.5 h-3.5 text-primary shrink-0" />
                             )
                           ) : (
-                            <ArrowUpDown className="w-3 h-3 text-slate-400/80 group-hover/th:text-slate-600 shrink-0 transition-colors" />
+                            <ArrowUpDown className="w-3 h-3 text-text-tertiary/80 group-hover/th:text-text-secondary shrink-0 transition-colors" />
                           )}
                         </div>
                       </th>
@@ -2000,90 +2000,90 @@ export function ReportsView() {
               </thead>
               
               {/* Table Body with Roomy Columns & Full Text Display */}
-              <tbody className="divide-y divide-[#E2E8F0] text-[#334155] font-normal">
+              <tbody className="divide-y divide-[#E2E8F0] text-text-secondary font-normal">
                 {paginatedData.length > 0 ? (
                   paginatedData.map((row) => (
-                    <tr key={row.sNo} className="group hover:bg-slate-50 transition-colors">
+                    <tr key={row.sNo} className="group hover:bg-bg-surface-secondary transition-colors">
                       {/* Sticky columns: S.No, Dealer Outlet, Dealer Code, Zone, Region */}
-                      <td className="sticky left-0 bg-white group-hover:bg-[#F8FAFC] transition-colors px-4 py-4 text-center border-r border-[#E2E8F0] text-slate-400 font-normal z-10 w-[60px] min-w-[60px] max-w-[60px]">
+                      <td className="sticky left-0 bg-bg-surface group-hover:bg-bg-page transition-colors px-4 py-4 text-center border-r border-border-default text-text-tertiary font-normal z-10 w-[60px] min-w-[60px] max-w-[60px]">
                         {row.sNo}
                       </td>
-                      <td className="sticky left-[60px] bg-white group-hover:bg-[#F8FAFC] transition-colors px-6 py-4 border-r border-[#E2E8F0] text-[#0F172A] font-bold z-10 whitespace-nowrap w-[260px] min-w-[260px] max-w-[260px]">
+                      <td className="sticky left-[60px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-primary font-normal z-10 whitespace-nowrap w-[260px] min-w-[260px] max-w-[260px]">
                         {row.dealerOutlet}
                       </td>
-                      <td className="sticky left-[320px] bg-white group-hover:bg-[#F8FAFC] transition-colors px-6 py-4 border-r border-[#E2E8F0] text-slate-500 z-10 font-mono text-[12.5px] w-[110px] min-w-[110px] max-w-[110px]">
+                      <td className="sticky left-[320px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-secondary z-10 font-mono text-[13px] w-[110px] min-w-[110px] max-w-[110px]">
                         {row.dealerCode}
                       </td>
-                      <td className="sticky left-[430px] bg-white group-hover:bg-[#F8FAFC] transition-colors px-6 py-4 border-r border-[#E2E8F0] text-slate-600 z-10 w-[100px] min-w-[100px] max-w-[100px]">
+                      <td className="sticky left-[430px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r border-border-default text-text-secondary z-10 w-[100px] min-w-[100px] max-w-[100px]">
                         {row.zone}
                       </td>
-                      <td className="sticky left-[530px] bg-white group-hover:bg-[#F8FAFC] transition-colors px-6 py-4 border-r-2 border-slate-300 text-slate-600 z-10 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)] font-medium w-[110px] min-w-[110px] max-w-[110px]">
+                      <td className="sticky left-[530px] bg-bg-surface group-hover:bg-bg-page transition-colors px-6 py-4 border-r-2 border-border-emphasis text-text-secondary z-10 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.08)] font-normal w-[110px] min-w-[110px] max-w-[110px]">
                         {row.region}
                       </td>
 
                       {/* State & Platform Columns */}
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-slate-600 font-medium whitespace-nowrap">{row.state}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-bold ${
+                      <td className="px-6 py-4 border-r border-border-default text-text-secondary font-normal whitespace-nowrap">{row.state}</td>
+                      <td className="px-6 py-4 border-r border-border-default whitespace-nowrap">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-normal ${
                           row.platform === 'Facebook'
-                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                            ? 'bg-primary-container text-primary border border-primary/25'
                             : 'bg-pink-50 text-pink-700 border border-pink-200'
                         }`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${row.platform === 'Facebook' ? 'bg-blue-600' : 'bg-pink-600'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${row.platform === 'Facebook' ? 'bg-primary' : 'bg-pink-600'}`} />
                           {row.platform}
                         </span>
                       </td>
 
                       {/* Horizontally scrolling data cells */}
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] font-mono text-[12px] text-slate-500">{row.pageId}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0]">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                      <td className="px-6 py-4 border-r border-border-default font-mono text-[12px] text-text-secondary">{row.pageId}</td>
+                      <td className="px-6 py-4 border-r border-border-default">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-normal ${
                           row.status === 'Active' 
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
-                            : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            ? 'bg-success-container text-on-success-container border border-success/25' 
+                            : 'bg-bg-surface-secondary text-text-secondary border border-border-default'
                         }`}>
                           {row.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-slate-500 whitespace-nowrap">{row.period}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center font-bold text-slate-900">{row.publishedPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedStaticPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedVideoPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.publishedStoryPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.dealerPublishedPosts}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.adminPublishedPosts}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.sentForApproval}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.rejectedPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.approvedPost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.awaitingApproval}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center font-bold text-slate-900">{row.totalPagePost}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-rose-500 font-bold">{row.totalFailedPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-text-secondary whitespace-nowrap">{row.period}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center font-normal text-text-primary">{row.publishedPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.publishedStaticPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.publishedVideoPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.publishedStoryPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.dealerPublishedPosts}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.adminPublishedPosts}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.sentForApproval}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.rejectedPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.approvedPost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.awaitingApproval}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center font-normal text-text-primary">{row.totalPagePost}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-error font-normal">{row.totalFailedPost}</td>
                       
                       {/* Metric Values */}
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center font-bold text-slate-900">{row.totalFollowers.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.netFollowers}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center font-bold text-slate-900">{row.reach.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center font-bold text-slate-900">{row.engagements.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-700">{row.likes.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-700">{row.comments.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-700">{row.shares.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-500 font-medium">{row.prevMonthPosts}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.newFollowersPaid}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.newFollowersOrganic}</td>
-                      <td className="px-6 py-4 border-r border-[#E2E8F0] text-center text-slate-600">{row.reachPaid.toLocaleString()}</td>
-                      <td className="px-6 py-4 border-r border-transparent text-center text-slate-600">{row.reachOrganic.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center font-normal text-text-primary">{row.totalFollowers.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.netFollowers}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center font-normal text-text-primary">{row.reach.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center font-normal text-text-primary">{row.engagements.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.likes.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.comments.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.shares.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary font-normal">{row.prevMonthPosts}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.newFollowersPaid}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.newFollowersOrganic}</td>
+                      <td className="px-6 py-4 border-r border-border-default text-center text-text-secondary">{row.reachPaid.toLocaleString()}</td>
+                      <td className="px-6 py-4 border-r border-transparent text-center text-text-secondary">{row.reachOrganic.toLocaleString()}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
                     <td colSpan={35} className="py-20 text-center text-text-tertiary">
                       <div className="flex flex-col items-center justify-center">
-                        <FileSpreadsheet className="w-10 h-10 text-slate-300 mb-3" />
-                        <h4 className="text-[14px] font-bold text-slate-700">No matching reports found</h4>
-                        <p className="text-[12px] text-slate-400 mt-1">Try relaxing your search terms or filter selection.</p>
+                        <FileSpreadsheet className="w-10 h-10 text-text-tertiary mb-3" />
+                        <h4 className="text-[14px] font-normal text-text-secondary">No matching reports found</h4>
+                        <p className="text-[12px] text-text-tertiary mt-1">Try relaxing your search terms or filter selection.</p>
                         <button
                           onClick={handleClearAllFilters}
-                          className="mt-4 px-4 py-2 bg-blue-50 text-[#1867FF] text-[12px] font-bold rounded-xl border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
+                          className="mt-4 px-4 py-2 bg-primary-container text-primary text-[12px] font-normal rounded-xl border border-primary/25 hover:bg-primary-container transition-colors cursor-pointer"
                         >
                           Clear All Filters
                         </button>
@@ -2096,9 +2096,9 @@ export function ReportsView() {
           </div>
 
           {/* Pagination Footer */}
-          <div className="h-[64px] px-6 border-t border-[#E2E8F0] bg-white flex items-center justify-between shrink-0">
-            <div className="text-[12px] text-slate-500 font-medium">
-              Showing <span className="font-bold text-slate-800">{filteredData.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0}</span> to <span className="font-bold text-slate-800">{Math.min(currentPage * itemsPerPage, filteredData.length)}</span> of <span className="font-bold text-slate-800">{filteredData.length}</span> reports
+          <div className="h-[64px] px-6 border-t border-border-default bg-bg-surface flex items-center justify-between shrink-0">
+            <div className="text-[12px] text-text-secondary font-normal">
+              Showing <span className="font-normal text-text-primary">{filteredData.length > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0}</span> to <span className="font-normal text-text-primary">{Math.min(currentPage * itemsPerPage, filteredData.length)}</span> of <span className="font-normal text-text-primary">{filteredData.length}</span> reports
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -2106,7 +2106,7 @@ export function ReportsView() {
               <button
                 onClick={() => handlePageChange(1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-border-default flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-text-secondary disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-text-secondary transition-colors cursor-pointer"
                 title="First page"
               >
                 <ChevronsLeft className="w-4 h-4" />
@@ -2116,7 +2116,7 @@ export function ReportsView() {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-border-default flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-text-secondary disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-text-secondary transition-colors cursor-pointer"
                 title="Previous page"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -2130,10 +2130,10 @@ export function ReportsView() {
                   <button
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`w-8 h-8 rounded-lg text-[13px] font-bold transition-all cursor-pointer ${
+                    className={`w-8 h-8 rounded-lg text-[13px] font-normal transition-all cursor-pointer ${
                       active 
-                        ? 'bg-[#1867FF] text-white shadow-md shadow-[#1867FF]/20 border border-[#1867FF]' 
-                        : 'border border-[#E2E8F0] text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+                        ? 'bg-primary text-white shadow-md shadow-[#1867FF]/20 border border-primary' 
+                        : 'border border-border-default text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
                     }`}
                   >
                     {pageNum}
@@ -2145,7 +2145,7 @@ export function ReportsView() {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-border-default flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-text-secondary disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-text-secondary transition-colors cursor-pointer"
                 title="Next page"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -2155,7 +2155,7 @@ export function ReportsView() {
               <button
                 onClick={() => handlePageChange(totalPages)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center text-slate-500 hover:bg-slate-50 hover:text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg border border-border-default flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary hover:text-text-secondary disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-text-secondary transition-colors cursor-pointer"
                 title="Last page"
               >
                 <ChevronsRight className="w-4 h-4" />

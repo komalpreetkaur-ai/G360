@@ -301,20 +301,20 @@ export function AccountDetailView({
   return (
     <div className="max-w-[1320px] mx-auto space-y-5 font-sans">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+      <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
         <button
           type="button"
           onClick={onBack}
-          className="hover:text-[#1867FF] transition-colors cursor-pointer"
+          className="hover:text-primary transition-colors cursor-pointer"
         >
           Accounts
         </button>
         <span>&gt;</span>
-        <span className="font-bold text-slate-900">{account.name}</span>
+        <span className="font-normal text-text-primary">{account.name}</span>
       </div>
 
       {/* Tabs Strip */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl px-6 flex items-center gap-7 shadow-2xs">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl px-6 flex items-center gap-7 shadow-2xs">
         {[
           { id: 'info' as const, label: 'Account Info' },
           { id: 'services' as const, label: 'Active Services' },
@@ -327,10 +327,10 @@ export function AccountDetailView({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`py-3.5 text-[13px] font-bold border-b-2 transition-colors cursor-pointer ${
+              className={`py-3.5 text-[13px] font-normal border-b-2 transition-colors cursor-pointer ${
                 isActive
-                  ? 'border-[#1867FF] text-[#1867FF]'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               {tab.label}
@@ -343,20 +343,20 @@ export function AccountDetailView({
       {activeTab === 'info' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-[14px] font-black uppercase tracking-wide text-slate-900">
+            <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
               Account Information
             </h2>
             <button
               type="button"
               onClick={() => setIsEditingInfo((v) => !v)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               <Pencil size={13} />
               <span>{isEditingInfo ? 'Cancel Edit' : 'Edit Details'}</span>
             </button>
           </div>
 
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-6 sm:p-7 shadow-2xs">
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl p-6 sm:p-7 shadow-2xs">
             {isEditingInfo ? (
               <form onSubmit={handleSaveDetails} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -377,7 +377,7 @@ export function AccountDetailView({
                     { key: 'billingType', label: 'Billing Type' },
                   ].map((field) => (
                     <div key={field.key}>
-                      <label className="block text-[11.5px] font-bold text-slate-500 mb-1">
+                      <label className="block text-[12px] font-normal text-text-secondary mb-1">
                         {field.label}
                       </label>
                       <input
@@ -386,12 +386,12 @@ export function AccountDetailView({
                         onChange={(e) =>
                           setDraftInfo((prev) => ({ ...prev, [field.key]: e.target.value }))
                         }
-                        className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-900 outline-none focus:border-[#1867FF]"
+                        className="w-full h-9 px-3 rounded-xl border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:border-primary"
                       />
                     </div>
                   ))}
                   <div>
-                    <label className="block text-[11.5px] font-bold text-slate-500 mb-1">
+                    <label className="block text-[12px] font-normal text-text-secondary mb-1">
                       Client Type
                     </label>
                     <select
@@ -402,24 +402,24 @@ export function AccountDetailView({
                           clientType: e.target.value as 'Brand' | 'Hyperlocal',
                         }))
                       }
-                      className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-[13px] font-semibold text-slate-900 outline-none focus:border-[#1867FF]"
+                      className="w-full h-9 px-3 rounded-xl border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:border-primary"
                     >
                       <option value="Brand">Brand</option>
                       <option value="Hyperlocal">Hyperlocal</option>
                     </select>
                   </div>
                 </div>
-                <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-border-default">
                   <button
                     type="button"
                     onClick={() => setIsEditingInfo(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-border-default text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[12px] font-normal cursor-pointer"
                   >
                     Save Changes
                   </button>
@@ -429,10 +429,10 @@ export function AccountDetailView({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
                 {infoGridItems.map((item) => (
                   <div key={item.label}>
-                    <div className="text-[12px] font-medium text-slate-500 mb-1">
+                    <div className="text-[12px] font-normal text-text-secondary mb-1">
                       {item.label}
                     </div>
-                    <div className="text-[13.5px] font-extrabold text-slate-900 break-words">
+                    <div className="text-[14px] font-normal text-text-primary break-words">
                       {item.value}
                     </div>
                   </div>
@@ -440,17 +440,17 @@ export function AccountDetailView({
 
                 {/* Account Secret Key */}
                 <div className="sm:col-span-2 lg:col-span-1">
-                  <div className="text-[12px] font-medium text-slate-500 mb-1.5">
+                  <div className="text-[12px] font-normal text-text-secondary mb-1.5">
                     Account Secret Key
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[13px] font-mono font-bold text-slate-900 tracking-wider truncate">
+                    <span className="text-[13px] font-mono font-normal text-text-primary tracking-wider truncate">
                       {showSecret ? secretKeyValue : '••••••••••••••••••••••••••••••••'}
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowSecret((v) => !v)}
-                      className="w-7 h-7 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 flex items-center justify-center shrink-0 cursor-pointer"
+                      className="w-7 h-7 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center shrink-0 cursor-pointer"
                       aria-label={showSecret ? 'Hide secret key' : 'Reveal secret key'}
                     >
                       {showSecret ? <Eye size={13} /> : <EyeOff size={13} />}
@@ -458,11 +458,11 @@ export function AccountDetailView({
                     <button
                       type="button"
                       onClick={handleCopySecret}
-                      className="w-7 h-7 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 flex items-center justify-center shrink-0 cursor-pointer"
+                      className="w-7 h-7 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center shrink-0 cursor-pointer"
                       aria-label="Copy secret key"
                     >
                       {copiedSecret ? (
-                        <Check size={13} className="text-emerald-600" />
+                        <Check size={13} className="text-success-dark" />
                       ) : (
                         <Copy size={13} />
                       )}
@@ -480,13 +480,13 @@ export function AccountDetailView({
         <div className="space-y-6">
           {/* ACTIVE SERVICES TABLE */}
           <div className="space-y-3">
-            <h2 className="text-[14px] font-black uppercase tracking-wide text-slate-900">
+            <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
               Active Services
             </h2>
-            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                     <tr>
                       <th className="px-6 py-3.5">Services</th>
                       <th className="px-6 py-3.5">Subscription End Date</th>
@@ -494,11 +494,11 @@ export function AccountDetailView({
                       <th className="px-6 py-3.5 text-right pr-8">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                  <tbody className="divide-y divide-border-default text-[13px]">
                     {activeServices.length > 0 ? (
                       activeServices.map((svc) => (
-                        <tr key={svc.name} className="hover:bg-slate-50/60 transition-colors">
-                          <td className="px-6 py-3.5 font-bold text-slate-800">{svc.name}</td>
+                        <tr key={svc.name} className="hover:bg-bg-surface-secondary/60 transition-colors">
+                          <td className="px-6 py-3.5 font-normal text-text-primary">{svc.name}</td>
                           <td className="px-6 py-3.5">
                             {editingDateService === svc.name ? (
                               <div className="inline-flex items-center gap-1.5">
@@ -507,19 +507,19 @@ export function AccountDetailView({
                                   value={tempDateVal}
                                   onChange={(e) => setTempDateVal(e.target.value)}
                                   placeholder="DD/MM/YYYY"
-                                  className="h-8 w-28 px-2 rounded-lg border border-blue-300 text-[12px] font-semibold text-slate-800 outline-none"
+                                  className="h-8 w-28 px-2 rounded-lg border border-primary/40 text-[12px] font-normal text-text-primary outline-none"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => handleSaveServiceDate(svc.name)}
-                                  className="px-2 py-1 rounded-md bg-[#1867FF] text-white text-[11px] font-bold cursor-pointer"
+                                  className="px-2 py-1 rounded-md bg-primary text-white text-[11px] font-normal cursor-pointer"
                                 >
                                   Save
                                 </button>
                               </div>
                             ) : (
                               <div className="inline-flex items-center gap-3">
-                                <span className="font-semibold text-slate-700 tabular-nums">
+                                <span className="font-normal text-text-secondary tabular-nums">
                                   {svc.endDate}
                                 </span>
                                 <button
@@ -528,7 +528,7 @@ export function AccountDetailView({
                                     setEditingDateService(svc.name);
                                     setTempDateVal(svc.endDate);
                                   }}
-                                  className="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 flex items-center justify-center cursor-pointer"
+                                  className="w-6 h-6 rounded-md border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer"
                                   aria-label={`Edit end date for ${svc.name}`}
                                 >
                                   <Pencil size={11} />
@@ -548,7 +548,7 @@ export function AccountDetailView({
                             <button
                               type="button"
                               onClick={() => setCancelConfirmService(svc.name)}
-                              className="text-[12.5px] font-bold text-rose-500 hover:text-rose-700 hover:underline cursor-pointer"
+                              className="text-[13px] font-normal text-error hover:text-on-error-container hover:underline cursor-pointer"
                             >
                               Cancel Subscription
                             </button>
@@ -557,7 +557,7 @@ export function AccountDetailView({
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={4} className="px-6 py-8 text-center text-slate-500 font-medium">
+                        <td colSpan={4} className="px-6 py-8 text-center text-text-secondary font-normal">
                           No active subscriptions configured for this account. Subscribe below.
                         </td>
                       </tr>
@@ -571,27 +571,27 @@ export function AccountDetailView({
           {/* OTHER SERVICES TABLE */}
           {otherServices.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-[14px] font-black uppercase tracking-wide text-slate-900">
+              <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
                 Other Services
               </h2>
-              <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+              <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                    <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                       <tr>
                         <th className="px-6 py-3.5">Services</th>
                         <th className="px-6 py-3.5 text-right pr-8">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-[13px]">
+                    <tbody className="divide-y divide-border-default text-[13px]">
                       {otherServices.map((svcName) => (
-                        <tr key={svcName} className="hover:bg-slate-50/60 transition-colors">
-                          <td className="px-6 py-3.5 font-bold text-slate-800">{svcName}</td>
+                        <tr key={svcName} className="hover:bg-bg-surface-secondary/60 transition-colors">
+                          <td className="px-6 py-3.5 font-normal text-text-primary">{svcName}</td>
                           <td className="px-6 py-3.5 text-right pr-8">
                             <button
                               type="button"
                               onClick={() => handleSubscribeService(svcName)}
-                              className="px-4 py-1.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold shadow-2xs active:scale-95 transition-all cursor-pointer"
+                              className="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-[12px] font-normal shadow-2xs active:scale-95 transition-all cursor-pointer"
                             >
                               Subscribe
                             </button>
@@ -611,20 +611,20 @@ export function AccountDetailView({
       {activeTab === 'users' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Accounts</h2>
+            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Accounts</h2>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
                 <Search
                   size={15}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                 />
                 <input
                   type="text"
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Search"
-                  className="h-9 w-56 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                  className="h-9 w-56 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
                 />
               </div>
 
@@ -632,10 +632,10 @@ export function AccountDetailView({
                 <button
                   type="button"
                   onClick={() => setShowFilterMenu((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-[12.5px] font-extrabold cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-[13px] font-normal cursor-pointer transition-colors ${
                     appliedFilterApps.length > 0
-                      ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                      : 'border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF]'
+                      ? 'border-primary bg-primary-container text-primary'
+                      : 'border-primary/25 bg-bg-surface hover:bg-primary-container/60 text-primary'
                   }`}
                 >
                   <Filter size={13} />
@@ -647,7 +647,7 @@ export function AccountDetailView({
                       className="fixed inset-0 z-20"
                       onClick={() => setShowFilterMenu(false)}
                     />
-                    <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-3 z-30">
+                    <div className="absolute right-0 top-full mt-2 w-72 bg-bg-surface border border-border-default rounded-xl shadow-lg p-3 z-30">
                       {/* Header: Clear filters | Apply */}
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <button
@@ -658,7 +658,7 @@ export function AccountDetailView({
                             setAppliedFilterApps([]);
                             setFilterSearch('');
                           }}
-                          className="text-[12.5px] font-bold text-[#1867FF] hover:underline cursor-pointer"
+                          className="text-[13px] font-normal text-primary hover:underline cursor-pointer"
                         >
                           Clear filters
                         </button>
@@ -668,7 +668,7 @@ export function AccountDetailView({
                             setAppliedFilterApps(stagedFilterApps);
                             setShowFilterMenu(false);
                           }}
-                          className="px-3.5 py-1.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-[12px] font-normal cursor-pointer"
                         >
                           Apply
                         </button>
@@ -678,19 +678,19 @@ export function AccountDetailView({
                       <div className="relative mb-2">
                         <Search
                           size={14}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                         />
                         <input
                           type="text"
                           value={filterSearch}
                           onChange={(e) => setFilterSearch(e.target.value)}
                           placeholder="Search"
-                          className="w-full h-9 pl-8 pr-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                          className="w-full h-9 pl-8 pr-3 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
                         />
                       </div>
 
                       {/* Apps Accordion Checkbox List */}
-                      <div className="max-h-64 overflow-y-auto custom-scrollbar divide-y divide-slate-100">
+                      <div className="max-h-64 overflow-y-auto custom-scrollbar divide-y divide-border-default">
                         {FILTER_APPS_LIST.filter((app) =>
                           app.toLowerCase().includes(filterSearch.trim().toLowerCase())
                         ).map((app) => {
@@ -699,7 +699,7 @@ export function AccountDetailView({
                           const selectedRoles = stagedFilterRoles[app] || [];
                           return (
                             <div key={app} className="py-1">
-                              <div className="flex items-center justify-between gap-2 px-1 py-1.5 hover:bg-slate-50 rounded-lg">
+                              <div className="flex items-center justify-between gap-2 px-1 py-1.5 hover:bg-bg-surface-secondary rounded-lg">
                                 <label className="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
                                   <input
                                     type="checkbox"
@@ -711,9 +711,9 @@ export function AccountDetailView({
                                           : [...prev, app]
                                       )
                                     }
-                                    className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                                    className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                                   />
-                                  <span className="text-[13px] font-medium text-slate-800 truncate">
+                                  <span className="text-[13px] font-normal text-text-primary truncate">
                                     {app}
                                   </span>
                                 </label>
@@ -722,7 +722,7 @@ export function AccountDetailView({
                                   onClick={() =>
                                     setExpandedFilterApp((cur) => (cur === app ? null : app))
                                   }
-                                  className="w-6 h-6 rounded flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer"
+                                  className="w-6 h-6 rounded flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                                   aria-label={`Expand roles for ${app}`}
                                 >
                                   {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -734,7 +734,7 @@ export function AccountDetailView({
                                   {['Admin', 'Viewer'].map((role) => (
                                     <label
                                       key={role}
-                                      className="flex items-center gap-2 py-0.5 text-[12px] text-slate-600 cursor-pointer"
+                                      className="flex items-center gap-2 py-0.5 text-[12px] text-text-secondary cursor-pointer"
                                     >
                                       <input
                                         type="checkbox"
@@ -750,7 +750,7 @@ export function AccountDetailView({
                                             };
                                           })
                                         }
-                                        className="w-3.5 h-3.5 rounded border-slate-300 text-[#1867FF] cursor-pointer"
+                                        className="w-3.5 h-3.5 rounded border-border-emphasis text-primary cursor-pointer"
                                       />
                                       <span>{role}</span>
                                     </label>
@@ -769,7 +769,7 @@ export function AccountDetailView({
               <button
                 type="button"
                 onClick={handleExportAccountUsers}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF] text-[12.5px] font-extrabold cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-primary/25 bg-bg-surface hover:bg-primary-container/60 text-primary text-[13px] font-normal cursor-pointer"
               >
                 <Download size={13} />
                 <span>Export Data</span>
@@ -778,7 +778,7 @@ export function AccountDetailView({
               <button
                 type="button"
                 onClick={() => setShowBulkUploadModal(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/60 text-[#1867FF] text-[12.5px] font-extrabold cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-primary/25 bg-bg-surface hover:bg-primary-container/60 text-primary text-[13px] font-normal cursor-pointer"
               >
                 <Plus size={13} />
                 <span>Bulk Upload</span>
@@ -787,7 +787,7 @@ export function AccountDetailView({
               <button
                 type="button"
                 onClick={() => setShowAddUserModal(true)}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
               >
                 <UserPlus size={14} />
                 <span>Add User</span>
@@ -795,10 +795,10 @@ export function AccountDetailView({
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                   <tr>
                     <th className="pl-5 pr-2 py-3.5 w-10">
                       <input
@@ -814,7 +814,7 @@ export function AccountDetailView({
                             setSelectedUserIds([]);
                           }
                         }}
-                        className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                        className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                       />
                     </th>
                     <th className="px-4 py-3.5">Name</th>
@@ -825,10 +825,10 @@ export function AccountDetailView({
                     <th className="px-4 py-3.5 text-right pr-6">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-[13px]">
+                <tbody className="divide-y divide-border-default text-[13px]">
                   {filteredUsers.length > 0 ? (
                     filteredUsers.map((u) => (
-                      <tr key={u.id} className="hover:bg-slate-50/70">
+                      <tr key={u.id} className="hover:bg-bg-surface-secondary/70">
                         <td className="pl-5 pr-2 py-3.5">
                           <input
                             type="checkbox"
@@ -840,19 +840,19 @@ export function AccountDetailView({
                                   : [...prev, u.id]
                               )
                             }
-                            className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                            className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                           />
                         </td>
-                        <td className="px-4 py-3.5 font-bold text-[#1867FF]">{u.name}</td>
-                        <td className="px-4 py-3.5 font-medium text-slate-700">{u.email}</td>
-                        <td className="px-4 py-3.5 text-slate-700">{u.applications}</td>
-                        <td className="px-4 py-3.5 text-slate-600 tabular-nums">{u.lastActive}</td>
+                        <td className="px-4 py-3.5 font-normal text-primary">{u.name}</td>
+                        <td className="px-4 py-3.5 font-normal text-text-secondary">{u.email}</td>
+                        <td className="px-4 py-3.5 text-text-secondary">{u.applications}</td>
+                        <td className="px-4 py-3.5 text-text-secondary tabular-nums">{u.lastActive}</td>
                         <td className="px-4 py-3.5">
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-normal ${
                               u.status === 'Active'
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                                : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                ? 'bg-success-container text-on-success-container border border-success/70'
+                                : 'bg-bg-surface-secondary text-text-secondary border border-border-default'
                             }`}
                           >
                             {u.status}
@@ -875,7 +875,7 @@ export function AccountDetailView({
                               onUpdateAccount({ ...account, accountUsers: toggled });
                               onShowToast?.(`Toggled status for ${u.name}`, 'info');
                             }}
-                            className="w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 cursor-pointer"
+                            className="w-8 h-8 rounded-lg hover:bg-bg-surface-secondary inline-flex items-center justify-center text-text-secondary cursor-pointer"
                             title="Toggle Active / Inactive"
                           >
                             <MoreVertical size={15} />
@@ -886,15 +886,15 @@ export function AccountDetailView({
                   ) : (
                     <tr>
                       <td colSpan={7} className="px-6 py-12 text-center">
-                        <div className="text-[13.5px] font-medium text-slate-700">
+                        <div className="text-[14px] font-normal text-text-secondary">
                           No users has been created for your account yet.
                         </div>
-                        <div className="text-[13px] text-slate-600 mt-1.5">
+                        <div className="text-[13px] text-text-secondary mt-1.5">
                           Please click on{' '}
                           <button
                             type="button"
                             onClick={() => setShowAddUserModal(true)}
-                            className="font-bold text-[#1867FF] hover:underline cursor-pointer"
+                            className="font-normal text-primary hover:underline cursor-pointer"
                           >
                             Add User.
                           </button>
@@ -956,25 +956,25 @@ export function AccountDetailView({
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
             onClick={() => setCancelConfirmService(null)}
           />
-          <div className="relative bg-white rounded-[20px] shadow-2xl max-w-md w-full overflow-hidden border border-slate-200/90 p-6 flex flex-col items-center text-center">
-            <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-500 mb-4">
+          <div className="relative bg-bg-surface rounded-[20px] shadow-2xl max-w-md w-full overflow-hidden border border-border-default/90 p-6 flex flex-col items-center text-center">
+            <div className="w-12 h-12 rounded-full bg-error-container border border-error-container flex items-center justify-center text-error mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-[17px] font-black text-slate-900 tracking-tight mb-2">
+            <h3 className="text-[16px] font-normal text-text-primary tracking-tight mb-2">
               Cancel {cancelConfirmService} Subscription?
             </h3>
-            <p className="text-[13px] font-medium text-slate-500 mb-6 leading-relaxed">
+            <p className="text-[13px] font-normal text-text-secondary mb-6 leading-relaxed">
               Are you sure you want to cancel{' '}
-              <span className="font-bold text-slate-800">{cancelConfirmService}</span>{' '}
-              for <span className="font-bold text-slate-800">{account.name}</span>? Users under this account will lose access to this service.
+              <span className="font-normal text-text-primary">{cancelConfirmService}</span>{' '}
+              for <span className="font-normal text-text-primary">{account.name}</span>? Users under this account will lose access to this service.
             </p>
 
             <div className="flex w-full gap-3">
               <button
                 type="button"
                 onClick={() => setCancelConfirmService(null)}
-                className="flex-1 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+                className="flex-1 h-10 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
               >
                 Keep Subscription
               </button>
@@ -984,7 +984,7 @@ export function AccountDetailView({
                   handleCancelSubscription(cancelConfirmService);
                   setCancelConfirmService(null);
                 }}
-                className="flex-1 h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[12.5px] font-extrabold transition-colors shadow-sm cursor-pointer"
+                className="flex-1 h-10 rounded-xl bg-error-strong hover:bg-rose-700 text-white text-[13px] font-normal transition-colors shadow-sm cursor-pointer"
               >
                 Yes, Cancel
               </button>

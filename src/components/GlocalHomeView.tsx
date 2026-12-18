@@ -181,11 +181,11 @@ const MASTER_RECORDS = [
 const GlocalTopLogoMarks = {
   bam: (
     <div className="flex items-center select-none">
-      <span className="relative text-[24px] font-black tracking-tight text-slate-900 leading-none pl-1.5">
+      <span className="relative text-[24px] font-normal tracking-tight text-text-primary leading-none pl-1.5">
         <span className="absolute left-0 top-0.5 bottom-0.5 w-[3.5px] bg-[#FF5A1F] rounded-full" />
         B
       </span>
-      <span className="text-[24px] font-black tracking-tight text-slate-900 leading-none ml-0.5">AM</span>
+      <span className="text-[24px] font-normal tracking-tight text-text-primary leading-none ml-0.5">AM</span>
     </div>
   ),
   trendvizor: (
@@ -194,7 +194,7 @@ const GlocalTopLogoMarks = {
         <path d="M4 5h16L13.5 19H9l5-10H4V5z" fill="#FF5A1F" />
         <path d="M16 11l7-6v4l-7 6v-4z" fill="#1E293B" />
       </svg>
-      <span className="text-[20px] font-extrabold tracking-tight text-slate-900 leading-none -ml-0.5">
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none -ml-0.5">
         rendVizor
       </span>
     </div>
@@ -208,14 +208,14 @@ const GlocalTopLogoMarks = {
         </svg>
       </div>
       <div className="flex flex-col leading-none">
-        <span className="text-[16px] font-black text-slate-900 tracking-tight">Sales</span>
-        <span className="text-[9.5px] font-extrabold tracking-[0.18em] text-slate-600 uppercase mt-0.5">CONNECT</span>
+        <span className="text-[16px] font-normal text-text-primary tracking-tight">Sales</span>
+        <span className="text-[10px] font-normal tracking-[0.18em] text-text-secondary uppercase mt-0.5">CONNECT</span>
       </div>
     </div>
   ),
   socionix: (
     <div className="flex items-center select-none">
-      <span className="text-[19px] font-black tracking-tight text-slate-900 leading-none mr-0.5">S</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none mr-0.5">S</span>
       <svg viewBox="0 0 100 100" fill="#FF5A1F" className="w-5 h-5 shrink-0">
         <circle cx="50" cy="15" r="7" />
         <circle cx="75" cy="25" r="6" />
@@ -231,12 +231,12 @@ const GlocalTopLogoMarks = {
         <circle cx="34" cy="50" r="6" />
         <path d="M50 15V34M75 25L61 39M85 50H66M75 75L61 61M50 85V66M25 75L39 61M15 50H34M25 25L39 39" stroke="#FF5A1F" strokeWidth="5" strokeLinecap="round" />
       </svg>
-      <span className="text-[19px] font-black tracking-tight text-slate-900 leading-none ml-0.5">CIONIX</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none ml-0.5">CIONIX</span>
     </div>
   ),
   contentx: (
     <div className="flex items-center gap-0.5 select-none">
-      <span className="text-[20px] font-extrabold tracking-tight text-slate-900 leading-none">content</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">content</span>
       <svg viewBox="0 0 28 24" fill="none" className="w-6 h-6 shrink-0">
         <path d="M3 5l8 7-8 7h4l6-5.2L19 19h4l-8-7 8-7h-4l-6 5.2L7 5H3z" fill="#FF5A1F" />
         <path d="M21 6h5M22 10h5M21 14h5" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" />
@@ -245,25 +245,25 @@ const GlocalTopLogoMarks = {
   ),
   geobiz: (
     <div className="flex items-center select-none">
-      <span className="text-[21px] font-black tracking-tight text-slate-900 leading-none">Ge</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">Ge</span>
       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 mx-0.5 shrink-0">
         <circle cx="12" cy="10" r="7" stroke="#FF7A1A" strokeWidth="2.5" />
         <circle cx="12" cy="10" r="2.5" fill="#FF7A1A" />
         <path d="M12 17v4" stroke="#FF7A1A" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
-      <span className="text-[21px] font-black tracking-tight text-slate-900 leading-none">biz</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">biz</span>
     </div>
   ),
   vizorex: (
     <div className="flex items-center select-none">
-      <span className="text-[19px] font-black tracking-wide text-slate-900 leading-none">
+      <span className="text-[20px] font-normal tracking-wide text-text-primary leading-none">
         V<span className="text-[#FF5A1F]">I</span>ZOREX
       </span>
     </div>
   ),
   campnex: (
     <div className="flex items-center select-none">
-      <span className="text-[20px] font-extrabold tracking-tight text-slate-900 leading-none">campne</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">campne</span>
       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5 -ml-0.5 shrink-0">
         <path d="M5 6l10 12M15 6L5 18" stroke="#FF6B1A" strokeWidth="2.8" strokeLinecap="round" />
         <path d="M10 6l9 12M19 6l-9 12" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" opacity="0.4" />
@@ -276,14 +276,14 @@ const GlocalTopLogoMarks = {
         <path d="M2 18L7.5 6L13 14L18.5 6L24 18H2Z" fill="#F59E0B" />
         <path d="M7.5 6L13 18L18.5 6" stroke="#FFFFFF" strokeWidth="1.5" strokeLinejoin="round" />
       </svg>
-      <span className="text-[18px] font-extrabold tracking-tight text-slate-800 leading-none">
-        MINT<span className="font-semibold text-slate-600">360</span>
+      <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">
+        MINT<span className="font-normal text-text-secondary">360</span>
       </span>
     </div>
   ),
   webscan: (
     <div className="flex items-center gap-2 select-none">
-      <span className="text-[17px] font-extrabold tracking-tight text-slate-900 leading-none">
+      <span className="text-[16px] font-normal tracking-tight text-text-primary leading-none">
         Web - Scan
       </span>
     </div>
@@ -541,9 +541,9 @@ export function GlocalHomeView({
   };
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-[#F8FAFC] font-sans overflow-hidden">
+    <div className="flex-1 flex flex-col min-h-0 bg-bg-page font-sans overflow-hidden">
       {/* Top Bar matching reference & G360 polish */}
-      <header className="h-[64px] px-5 sm:px-8 bg-white border-b border-slate-200/80 flex items-center justify-between gap-4 shrink-0 relative z-20">
+      <header className="h-[64px] px-5 sm:px-8 bg-bg-surface border-b border-border-default/80 flex items-center justify-between gap-4 shrink-0 relative z-20">
         {/* Account Selector Pill + Main Dashboard Button */}
         <div className="flex items-center gap-2.5">
           {(activeNav !== 'my-applications' || selectedDetailAccount) && (
@@ -553,7 +553,7 @@ export function GlocalHomeView({
                 setSelectedDetailAccountId(null);
                 onSelectNav?.('my-applications');
               }}
-              className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50 hover:border-[#1867FF]/40 text-slate-700 hover:text-[#1867FF] text-[12.5px] font-bold transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-border-default bg-bg-page/70 hover:bg-primary-container hover:border-primary/40 text-text-secondary hover:text-primary text-[13px] font-normal transition-colors cursor-pointer shrink-0"
             >
               <Home size={14} />
               <span className="hidden sm:inline">Main Dashboard</span>
@@ -567,20 +567,20 @@ export function GlocalHomeView({
               setIsAccountDropdownOpen((v) => !v);
               setIsNotifOpen(false);
             }}
-            className="inline-flex items-center gap-2.5 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs transition-all cursor-pointer select-none"
+            className="inline-flex items-center gap-2.5 h-10 px-4 rounded-xl bg-bg-surface border border-border-default hover:border-border-emphasis shadow-2xs transition-all cursor-pointer select-none"
           >
-            <span className="w-2 h-2 rounded-full bg-[#1867FF] shrink-0" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+            <span className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary">
               Account
             </span>
-            <span className="h-3.5 w-px bg-slate-200" />
-            <span className="text-[13px] font-extrabold text-slate-900">
+            <span className="h-3.5 w-px bg-border-default" />
+            <span className="text-[13px] font-normal text-text-primary">
               {selectedDetailAccount ? selectedDetailAccount.name : selectedAccount}
             </span>
             <ChevronDown
               size={14}
-              className={`text-slate-400 ml-1 transition-transform duration-200 ${
-                isAccountDropdownOpen ? 'rotate-180 text-[#1867FF]' : ''
+              className={`text-text-tertiary ml-1 transition-transform duration-200 ${
+                isAccountDropdownOpen ? 'rotate-180 text-primary' : ''
               }`}
             />
           </button>
@@ -591,8 +591,8 @@ export function GlocalHomeView({
                 className="fixed inset-0 z-30"
                 onClick={() => setIsAccountDropdownOpen(false)}
               />
-              <div className="absolute left-0 top-full mt-2 w-60 bg-white border border-slate-200 shadow-xl rounded-2xl p-1.5 z-40 max-h-72 overflow-y-auto">
-                <div className="px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+              <div className="absolute left-0 top-full mt-2 w-60 bg-bg-surface border border-border-default shadow-xl rounded-xl p-1.5 z-40 max-h-72 overflow-y-auto">
+                <div className="px-3 py-1.5 text-[11px] font-normal uppercase tracking-wider text-text-tertiary border-b border-border-default mb-1">
                   Switch Account
                 </div>
                 {(selectedDetailAccount
@@ -615,14 +615,14 @@ export function GlocalHomeView({
                         setIsAccountDropdownOpen(false);
                         onShowToast?.(`Active account switched to ${acc}`, 'success');
                       }}
-                      className={`w-full px-3 py-2 rounded-xl text-left text-[12.5px] font-bold flex items-center justify-between transition-colors cursor-pointer ${
+                      className={`w-full px-3 py-2 rounded-xl text-left text-[13px] font-normal flex items-center justify-between transition-colors cursor-pointer ${
                         active
-                          ? 'bg-blue-50 text-[#1867FF]'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-primary-container text-primary'
+                          : 'text-text-secondary hover:bg-bg-surface-secondary'
                       }`}
                     >
                       <span className="truncate">{acc}</span>
-                      {active && <Check size={14} className="text-[#1867FF] shrink-0" />}
+                      {active && <Check size={14} className="text-primary shrink-0" />}
                     </button>
                   );
                 })}
@@ -638,17 +638,17 @@ export function GlocalHomeView({
             type="button"
             aria-label="Notifications"
             onClick={() => setIsNotifOpen((v) => !v)}
-            className="relative w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+            className="relative w-10 h-10 rounded-full border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center transition-colors cursor-pointer"
           >
             <Bell size={17} />
-            <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
+            <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-primary" />
           </button>
 
           <button
             type="button"
             aria-label="Account profile"
             onClick={() => onShowToast?.(`Signed in as Komalpreet (${selectedAccount})`, 'info')}
-            className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center transition-colors cursor-pointer"
           >
             <User size={17} />
           </button>
@@ -656,17 +656,17 @@ export function GlocalHomeView({
           {isNotifOpen && (
             <>
               <div className="fixed inset-0 z-30" onClick={() => setIsNotifOpen(false)} />
-              <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-slate-200 shadow-xl rounded-2xl p-3 z-40">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                  <span className="text-[12px] font-extrabold text-slate-900">Platform Updates</span>
-                  <span className="text-[10.5px] font-bold text-[#1867FF]">10 Active</span>
+              <div className="absolute right-0 top-full mt-2 w-72 bg-bg-surface border border-border-default shadow-xl rounded-xl p-3 z-40">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-border-default">
+                  <span className="text-[12px] font-normal text-text-primary">Platform Updates</span>
+                  <span className="text-[11px] font-normal text-primary">10 Active</span>
                 </div>
-                <div className="space-y-2 text-[11.5px]">
-                  <div className="p-2 rounded-xl bg-slate-50 text-slate-700">
-                    <span className="font-bold text-slate-900">GeoBiz:</span> Auto Responder & Sentiment Analysis active across {selectedAccount}.
+                <div className="space-y-2 text-[12px]">
+                  <div className="p-2 rounded-xl bg-bg-page text-text-secondary">
+                    <span className="font-normal text-text-primary">GeoBiz:</span> Auto Responder & Sentiment Analysis active across {selectedAccount}.
                   </div>
-                  <div className="p-2 rounded-xl bg-slate-50 text-slate-700">
-                    <span className="font-bold text-slate-900">Socionix:</span> Scheduled posts synced for connected outlets.
+                  <div className="p-2 rounded-xl bg-bg-page text-text-secondary">
+                    <span className="font-normal text-text-primary">Socionix:</span> Scheduled posts synced for connected outlets.
                   </div>
                 </div>
               </div>
@@ -680,10 +680,10 @@ export function GlocalHomeView({
         {activeNav === 'my-applications' && (
           <div className="max-w-[1320px] mx-auto">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h1 className="text-[12px] font-extrabold uppercase tracking-wider text-slate-800">
+              <h1 className="text-[12px] font-normal uppercase tracking-wider text-text-primary">
                 Your Active Applications
               </h1>
-              <span className="text-[11.5px] font-bold text-slate-400">
+              <span className="text-[12px] font-normal text-text-tertiary">
                 {ACTIVE_APPLICATIONS.length} platforms enabled for {selectedAccount}
               </span>
             </div>
@@ -694,17 +694,17 @@ export function GlocalHomeView({
                   key={app.id}
                   type="button"
                   onClick={() => handleCardClick(app)}
-                  className="group text-left bg-white border border-slate-200/85 hover:border-blue-300 rounded-[18px] p-5 sm:p-6 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[144px] cursor-pointer"
+                  className="group text-left bg-bg-surface border border-border-default/85 hover:border-primary/40 rounded-[20px] p-5 sm:p-6 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[144px] cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="min-h-[32px] flex items-center">{app.logo}</div>
                     <ChevronRight
                       size={18}
                       strokeWidth={2.4}
-                      className="text-slate-700 group-hover:text-[#1867FF] group-hover:translate-x-0.5 transition-all shrink-0"
+                      className="text-text-secondary group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0"
                     />
                   </div>
-                  <p className="text-[12.5px] font-medium text-slate-600 leading-relaxed">
+                  <p className="text-[13px] font-normal text-text-secondary leading-relaxed">
                     {app.description}
                   </p>
                 </button>
@@ -727,30 +727,30 @@ export function GlocalHomeView({
         {activeNav === 'account' && !selectedDetailAccount && (
           <div className="max-w-[1320px] mx-auto space-y-5">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+            <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
               <span>Dashboard</span>
               <span>&gt;</span>
-              <span className="font-bold text-slate-800">Accounts</span>
+              <span className="font-normal text-text-primary">Accounts</span>
             </div>
 
             {/* Account / Request Log Tab Card */}
-            <div className="bg-white border border-slate-200/85 rounded-2xl px-5 flex items-center gap-6 shadow-2xs">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl px-5 flex items-center gap-6 shadow-2xs">
               <button
                 type="button"
                 onClick={() => setAccountSubTab('account')}
-                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-bold border-b-2 transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-normal border-b-2 transition-colors cursor-pointer ${
                   accountSubTab === 'account'
-                    ? 'border-[#1867FF] text-[#1867FF]'
-                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <FileText size={15} />
                 <span>Account</span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-normal ${
                     accountSubTab === 'account'
-                      ? 'bg-blue-50 text-[#1867FF]'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-primary-container text-primary'
+                      : 'bg-bg-surface-secondary text-text-secondary'
                   }`}
                 >
                   {accountsList.length}
@@ -760,10 +760,10 @@ export function GlocalHomeView({
               <button
                 type="button"
                 onClick={() => setAccountSubTab('request-log')}
-                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-bold border-b-2 transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 py-3.5 text-[13px] font-normal border-b-2 transition-colors cursor-pointer ${
                   accountSubTab === 'request-log'
-                    ? 'border-[#1867FF] text-[#1867FF]'
-                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <UserCheck size={15} />
@@ -775,14 +775,14 @@ export function GlocalHomeView({
               <>
                 {/* Title + Search + Add New Account */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+                  <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
                     Account List
                   </h2>
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="relative">
                       <Search
                         size={15}
-                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                       />
                       <input
                         type="text"
@@ -792,13 +792,13 @@ export function GlocalHomeView({
                           setAccountPage(1);
                         }}
                         placeholder="Search"
-                        className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                        className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowAddAccountModal(true)}
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
                     >
                       <UserPlus size={15} />
                       <span>Add New Account</span>
@@ -807,10 +807,10 @@ export function GlocalHomeView({
                 </div>
 
                 {/* Account List Table */}
-                <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+                <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                         <tr>
                           <th className="px-6 py-3.5">Account Name</th>
                           <th className="px-6 py-3.5">Active Service</th>
@@ -818,10 +818,10 @@ export function GlocalHomeView({
                           <th className="px-6 py-3.5">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 text-[13px]">
+                      <tbody className="divide-y divide-border-default text-[13px]">
                         {pagedAccounts.length > 0 ? (
                           pagedAccounts.map((acc) => (
-                            <tr key={acc.id} className="hover:bg-slate-50/70 transition-colors">
+                            <tr key={acc.id} className="hover:bg-bg-surface-secondary/70 transition-colors">
                               <td className="px-6 py-3.5">
                                 <button
                                   type="button"
@@ -829,23 +829,23 @@ export function GlocalHomeView({
                                     setSelectedAccount(acc.name);
                                     setSelectedDetailAccountId(acc.id);
                                   }}
-                                  className="font-bold text-[#1867FF] hover:underline cursor-pointer text-left"
+                                  className="font-normal text-primary hover:underline cursor-pointer text-left"
                                 >
                                   {acc.name}
                                 </button>
                               </td>
-                              <td className="px-6 py-3.5 font-semibold text-slate-700 tabular-nums">
+                              <td className="px-6 py-3.5 font-normal text-text-secondary tabular-nums">
                                 {acc.activeService}
                               </td>
-                              <td className="px-6 py-3.5 font-semibold text-slate-700 tabular-nums">
+                              <td className="px-6 py-3.5 font-normal text-text-secondary tabular-nums">
                                 {acc.usersCount}
                               </td>
                               <td className="px-6 py-3.5">
                                 <span
-                                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-bold ${
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-normal ${
                                     acc.status === 'Active'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                                      : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                      ? 'bg-success-container text-on-success-container border border-success/70'
+                                      : 'bg-bg-surface-secondary text-text-secondary border border-border-default'
                                   }`}
                                 >
                                   {acc.status}
@@ -855,7 +855,7 @@ export function GlocalHomeView({
                           ))
                         ) : (
                           <tr>
-                            <td colSpan={4} className="px-6 py-10 text-center text-slate-500 font-medium">
+                            <td colSpan={4} className="px-6 py-10 text-center text-text-secondary font-normal">
                               No accounts match "{accountSearch}".
                             </td>
                           </tr>
@@ -871,7 +871,7 @@ export function GlocalHomeView({
                     type="button"
                     disabled={accountPage <= 1}
                     onClick={() => setAccountPage((p) => Math.max(1, p - 1))}
-                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft size={14} />
                   </button>
@@ -880,10 +880,10 @@ export function GlocalHomeView({
                       key={pageNum}
                       type="button"
                       onClick={() => setAccountPage(pageNum)}
-                      className={`w-8 h-8 rounded-lg border text-[12px] font-extrabold flex items-center justify-center transition-colors cursor-pointer ${
+                      className={`w-8 h-8 rounded-lg border text-[12px] font-normal flex items-center justify-center transition-colors cursor-pointer ${
                         accountPage === pageNum
-                          ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                          ? 'border-primary bg-primary-container text-primary'
+                          : 'border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary'
                       }`}
                     >
                       {pageNum}
@@ -893,7 +893,7 @@ export function GlocalHomeView({
                     type="button"
                     disabled={accountPage >= totalAccountPages}
                     onClick={() => setAccountPage((p) => Math.min(totalAccountPages, p + 1))}
-                    className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronRight size={14} />
                   </button>
@@ -904,7 +904,7 @@ export function GlocalHomeView({
                       setAccountPageSize(Number(e.target.value));
                       setAccountPage(1);
                     }}
-                    className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] ml-1 cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary outline-none focus:border-primary ml-1 cursor-pointer"
                   >
                     <option value={10}>10 / Page</option>
                     <option value={20}>20 / Page</option>
@@ -915,28 +915,28 @@ export function GlocalHomeView({
               <>
                 {/* Request List View */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+                  <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
                     Request List
                   </h2>
                   <div className="relative">
                     <Search
                       size={15}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                     />
                     <input
                       type="text"
                       value={requestSearch}
                       onChange={(e) => setRequestSearch(e.target.value)}
                       placeholder="Search"
-                      className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                      className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+                <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                         <tr>
                           <th className="px-6 py-3.5">Account</th>
                           <th className="px-6 py-3.5">Requested Service</th>
@@ -949,18 +949,18 @@ export function GlocalHomeView({
                       <tbody>
                         {filteredRequests.length > 0 ? (
                           filteredRequests.map((req) => (
-                            <tr key={req.id} className="border-t border-slate-100 text-[13px]">
-                              <td className="px-6 py-3.5 font-bold text-slate-900">{req.account}</td>
-                              <td className="px-6 py-3.5 text-slate-700">{req.requestedService}</td>
-                              <td className="px-6 py-3.5 text-slate-700">{req.requestType}</td>
-                              <td className="px-6 py-3.5 text-slate-600">{req.requestedBy}</td>
-                              <td className="px-6 py-3.5 text-slate-500">{req.date}</td>
-                              <td className="px-6 py-3.5 text-slate-400">--</td>
+                            <tr key={req.id} className="border-t border-border-default text-[13px]">
+                              <td className="px-6 py-3.5 font-normal text-text-primary">{req.account}</td>
+                              <td className="px-6 py-3.5 text-text-secondary">{req.requestedService}</td>
+                              <td className="px-6 py-3.5 text-text-secondary">{req.requestType}</td>
+                              <td className="px-6 py-3.5 text-text-secondary">{req.requestedBy}</td>
+                              <td className="px-6 py-3.5 text-text-secondary">{req.date}</td>
+                              <td className="px-6 py-3.5 text-text-tertiary">--</td>
                             </tr>
                           ))
                         ) : (
                           <tr>
-                            <td colSpan={6} className="px-6 py-12 text-center text-[13.5px] font-medium text-slate-700">
+                            <td colSpan={6} className="px-6 py-12 text-center text-[14px] font-normal text-text-secondary">
                               No Activity has been reported on this account yet.
                             </td>
                           </tr>
@@ -977,15 +977,15 @@ export function GlocalHomeView({
         {activeNav === 'agency-users' && (
           <div className="max-w-[1320px] mx-auto space-y-5">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+            <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
               <span>Dashboard</span>
               <span>&gt;</span>
-              <span className="font-bold text-slate-800">Agency Users</span>
+              <span className="font-normal text-text-primary">Agency Users</span>
             </div>
 
             {/* Header Row: Title + Search + Export Data + Add User */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+              <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
                 Agency Users
               </h2>
 
@@ -993,7 +993,7 @@ export function GlocalHomeView({
                 <div className="relative">
                   <Search
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                   />
                   <input
                     type="text"
@@ -1003,14 +1003,14 @@ export function GlocalHomeView({
                       setUserPage(1);
                     }}
                     placeholder="Search"
-                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={handleExportUsersCsv}
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-blue-200 bg-white hover:bg-blue-50/70 text-[#1867FF] text-[12.5px] font-extrabold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-primary/25 bg-bg-surface hover:bg-primary-container/70 text-primary text-[13px] font-normal transition-colors cursor-pointer"
                 >
                   <Download size={14} />
                   <span>Export Data</span>
@@ -1019,7 +1019,7 @@ export function GlocalHomeView({
                 <button
                   type="button"
                   onClick={() => setShowAddUserModal(true)}
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
                 >
                   <UserPlus size={15} />
                   <span>Add User</span>
@@ -1028,10 +1028,10 @@ export function GlocalHomeView({
             </div>
 
             {/* Agency Users Table */}
-            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-slate-50/70 border-b border-slate-200/80 text-[12px] font-extrabold text-slate-700">
+                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                     <tr>
                       <th className="pl-5 pr-2 py-3.5 w-10">
                         <input
@@ -1050,7 +1050,7 @@ export function GlocalHomeView({
                               setSelectedUserIds((prev) => prev.filter((id) => !pageIds.has(id)));
                             }
                           }}
-                          className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                          className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                         />
                       </th>
                       <th className="px-3 py-3.5">Name</th>
@@ -1061,12 +1061,12 @@ export function GlocalHomeView({
                       <th className="px-3 py-3.5 text-right pr-5">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[12.5px]">
+                  <tbody className="divide-y divide-border-default text-[13px]">
                     {pagedUsers.length > 0 ? (
                       pagedUsers.map((u) => {
                         const checked = selectedUserIds.includes(u.id);
                         return (
-                          <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
+                          <tr key={u.id} className="hover:bg-bg-surface-secondary/70 transition-colors">
                             <td className="pl-4 pr-2 py-3.5">
                               <input
                                 type="checkbox"
@@ -1078,31 +1078,31 @@ export function GlocalHomeView({
                                       : [...prev, u.id]
                                   )
                                 }
-                                className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                                className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                               />
                             </td>
                             <td className="px-3 py-3.5 max-w-[200px] truncate">
                               <button
                                 type="button"
                                 onClick={() => onShowToast?.(`Viewing profile for ${u.name}`, 'info')}
-                                className="font-bold text-[#1867FF] hover:underline text-left cursor-pointer truncate max-w-full"
+                                className="font-normal text-primary hover:underline text-left cursor-pointer truncate max-w-full"
                               >
                                 {u.name}
                               </button>
                             </td>
-                            <td className="px-3 py-3.5 font-medium text-slate-700 max-w-[215px] truncate">{u.email}</td>
-                            <td className="px-3 py-3.5 text-slate-700 max-w-[180px] truncate" title={u.accounts}>
+                            <td className="px-3 py-3.5 font-normal text-text-secondary max-w-[215px] truncate">{u.email}</td>
+                            <td className="px-3 py-3.5 text-text-secondary max-w-[180px] truncate" title={u.accounts}>
                               {u.accounts}
                             </td>
-                            <td className="px-3 py-3.5 text-slate-600 tabular-nums whitespace-nowrap">
+                            <td className="px-3 py-3.5 text-text-secondary tabular-nums whitespace-nowrap">
                               {u.lastActive}
                             </td>
                             <td className="px-3 py-3.5">
                               <span
-                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-normal ${
                                   u.status === 'Active'
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                                    : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                    ? 'bg-success-container text-on-success-container border border-success/70'
+                                    : 'bg-bg-surface-secondary text-text-secondary border border-border-default'
                                 }`}
                               >
                                 {u.status}
@@ -1114,7 +1114,7 @@ export function GlocalHomeView({
                                 onClick={() =>
                                   setOpenUserActionId((cur) => (cur === u.id ? null : u.id))
                                 }
-                                className="w-8 h-8 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 cursor-pointer"
+                                className="w-8 h-8 rounded-lg hover:bg-bg-surface-secondary inline-flex items-center justify-center text-text-secondary cursor-pointer"
                               >
                                 <MoreVertical size={15} />
                               </button>
@@ -1124,7 +1124,7 @@ export function GlocalHomeView({
                                     className="fixed inset-0 z-20"
                                     onClick={() => setOpenUserActionId(null)}
                                   />
-                                  <div className="absolute right-6 top-full mt-1 w-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1 z-30 text-left">
+                                  <div className="absolute right-6 top-full mt-1 w-40 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1 z-30 text-left">
                                     <button
                                       type="button"
                                       onClick={() => {
@@ -1141,7 +1141,7 @@ export function GlocalHomeView({
                                         setOpenUserActionId(null);
                                         onShowToast?.(`Updated status for ${u.name}`, 'success');
                                       }}
-                                      className="w-full px-3 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 text-left cursor-pointer"
+                                      className="w-full px-3 py-1.5 rounded-lg text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary text-left cursor-pointer"
                                     >
                                       {u.status === 'Active' ? 'Mark Inactive' : 'Mark Active'}
                                     </button>
@@ -1154,7 +1154,7 @@ export function GlocalHomeView({
                       })
                     ) : (
                       <tr>
-                        <td colSpan={7} className="px-6 py-10 text-center text-slate-500 font-medium">
+                        <td colSpan={7} className="px-6 py-10 text-center text-text-secondary font-normal">
                           No agency users match "{userSearch}".
                         </td>
                       </tr>
@@ -1170,7 +1170,7 @@ export function GlocalHomeView({
                 type="button"
                 disabled={userPage <= 1}
                 onClick={() => setUserPage((p) => Math.max(1, p - 1))}
-                className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <ChevronLeft size={14} />
               </button>
@@ -1179,10 +1179,10 @@ export function GlocalHomeView({
                   key={pageNum}
                   type="button"
                   onClick={() => setUserPage(pageNum)}
-                  className={`w-8 h-8 rounded-lg border text-[12px] font-extrabold flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`w-8 h-8 rounded-lg border text-[12px] font-normal flex items-center justify-center transition-colors cursor-pointer ${
                     userPage === pageNum
-                      ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-primary bg-primary-container text-primary'
+                      : 'border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary'
                   }`}
                 >
                   {pageNum}
@@ -1192,7 +1192,7 @@ export function GlocalHomeView({
                 type="button"
                 disabled={userPage >= totalUserPages}
                 onClick={() => setUserPage((p) => Math.min(totalUserPages, p + 1))}
-                className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface flex items-center justify-center text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
                 <ChevronRight size={14} />
               </button>
@@ -1203,7 +1203,7 @@ export function GlocalHomeView({
                   setUserPageSize(Number(e.target.value));
                   setUserPage(1);
                 }}
-                className="h-8 px-2.5 rounded-lg border border-slate-200 bg-white text-[12px] font-bold text-slate-700 outline-none focus:border-[#1867FF] ml-1 cursor-pointer"
+                className="h-8 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary outline-none focus:border-primary ml-1 cursor-pointer"
               >
                 <option value={10}>10 / Page</option>
                 <option value={20}>20 / Page</option>
@@ -1215,27 +1215,27 @@ export function GlocalHomeView({
         {(activeNav === 'master' || activeNav === 'masters') && (
           <div className="max-w-[1320px] mx-auto space-y-5">
             {/* Breadcrumb */}
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+            <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
               <span>Dashboard</span>
               <span>&gt;</span>
-              <span className="font-bold text-slate-800">Masters</span>
+              <span className="font-normal text-text-primary">Masters</span>
             </div>
 
             {/* Title + Search + Filter + Add New Master */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-black text-slate-900 tracking-tight">Masters</h2>
+              <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Masters</h2>
               <div className="flex flex-wrap items-center gap-2.5 relative">
                 <div className="relative">
                   <Search
                     size={15}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                   />
                   <input
                     type="text"
                     value={masterSearch}
                     onChange={(e) => setMasterSearch(e.target.value)}
                     placeholder="Search"
-                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                    className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                   />
                 </div>
 
@@ -1243,10 +1243,10 @@ export function GlocalHomeView({
                   <button
                     type="button"
                     onClick={() => setIsMasterFilterOpen((v) => !v)}
-                    className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[12.5px] font-extrabold transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] font-normal transition-colors cursor-pointer ${
                       masterStatusFilter !== 'All'
-                        ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                        : 'border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF]'
+                        ? 'border-primary bg-primary-container text-primary'
+                        : 'border-primary bg-bg-surface hover:bg-primary-container text-primary'
                     }`}
                   >
                     <Filter size={14} />
@@ -1259,8 +1259,8 @@ export function GlocalHomeView({
                         className="fixed inset-0 z-20"
                         onClick={() => setIsMasterFilterOpen(false)}
                       />
-                      <div className="absolute right-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30">
-                        <div className="px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                      <div className="absolute right-0 top-full mt-2 w-44 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-30">
+                        <div className="px-2.5 py-1 text-[11px] font-normal uppercase tracking-wider text-text-tertiary border-b border-border-default mb-1">
                           Status
                         </div>
                         {(['All', 'Active', 'Inactive'] as const).map((statusOpt) => (
@@ -1271,15 +1271,15 @@ export function GlocalHomeView({
                               setMasterStatusFilter(statusOpt);
                               setIsMasterFilterOpen(false);
                             }}
-                            className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                            className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
                               masterStatusFilter === statusOpt
-                                ? 'bg-blue-50 text-[#1867FF]'
-                                : 'text-slate-700 hover:bg-slate-50'
+                                ? 'bg-primary-container text-primary'
+                                : 'text-text-secondary hover:bg-bg-surface-secondary'
                             }`}
                           >
                             <span>{statusOpt}</span>
                             {masterStatusFilter === statusOpt && (
-                              <Check size={13} className="text-[#1867FF]" />
+                              <Check size={13} className="text-primary" />
                             )}
                           </button>
                         ))}
@@ -1295,7 +1295,7 @@ export function GlocalHomeView({
                     setMasterKeyName('');
                     setShowMasterKeyModal(true);
                   }}
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
                 >
                   <Plus size={15} strokeWidth={2.4} />
                   <span>Add New Master</span>
@@ -1304,11 +1304,11 @@ export function GlocalHomeView({
             </div>
 
             {/* Masters Table */}
-            <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-visible">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-visible">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+                    <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
                       <th className="py-3.5 px-4 w-24">S.No</th>
                       <th className="py-3.5 px-4">Masters</th>
                       <th className="py-3.5 px-4">Date</th>
@@ -1316,7 +1316,7 @@ export function GlocalHomeView({
                       <th className="py-3.5 px-4 w-24 text-center">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                  <tbody className="divide-y divide-border-default text-[13px]">
                     {(() => {
                       const q = masterSearch.trim().toLowerCase();
                       const filteredMasters = mastersList.filter((item) => {
@@ -1330,7 +1330,7 @@ export function GlocalHomeView({
                         return (
                           <tr>
                             <td colSpan={5} className="py-16 px-4 text-center">
-                              <span className="text-[14px] font-medium text-slate-800">
+                              <span className="text-[14px] font-normal text-text-primary">
                                 {mastersList.length === 0
                                   ? 'To add a New Master, click on + Add New Master button'
                                   : 'No masters match the current search or filter.'}
@@ -1341,14 +1341,14 @@ export function GlocalHomeView({
                       }
 
                       return filteredMasters.map((item, idx) => (
-                        <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-3.5 px-4 font-semibold text-slate-700">{idx + 1}</td>
-                          <td className="py-3.5 px-4 font-semibold text-[#1867FF]">{item.name}</td>
-                          <td className="py-3.5 px-4 text-slate-600">{item.date}</td>
+                        <tr key={item.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
+                          <td className="py-3.5 px-4 font-normal text-text-secondary">{idx + 1}</td>
+                          <td className="py-3.5 px-4 font-normal text-primary">{item.name}</td>
+                          <td className="py-3.5 px-4 text-text-secondary">{item.date}</td>
                           <td className="py-3.5 px-4">
                             <span
-                              className={`text-[12.5px] font-semibold ${
-                                item.status === 'Active' ? 'text-slate-800' : 'text-slate-400'
+                              className={`text-[13px] font-normal ${
+                                item.status === 'Active' ? 'text-text-primary' : 'text-text-tertiary'
                               }`}
                             >
                               {item.status}
@@ -1361,7 +1361,7 @@ export function GlocalHomeView({
                               onClick={() =>
                                 setOpenMasterActionId((prev) => (prev === item.id ? null : item.id))
                               }
-                              className="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 inline-flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-lg hover:bg-bg-surface-secondary text-text-secondary inline-flex items-center justify-center transition-colors cursor-pointer"
                             >
                               <MoreVertical size={15} />
                             </button>
@@ -1372,7 +1372,7 @@ export function GlocalHomeView({
                                   className="fixed inset-0 z-20"
                                   onClick={() => setOpenMasterActionId(null)}
                                 />
-                                <div className="absolute right-8 top-10 w-36 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30 text-left">
+                                <div className="absolute right-8 top-10 w-36 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-30 text-left">
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -1381,7 +1381,7 @@ export function GlocalHomeView({
                                       setShowMasterKeyModal(true);
                                       setOpenMasterActionId(null);
                                     }}
-                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary cursor-pointer text-left"
                                   >
                                     Edit Name
                                   </button>
@@ -1401,7 +1401,7 @@ export function GlocalHomeView({
                                       setOpenMasterActionId(null);
                                       onShowToast?.(`Updated status for "${item.name}"`, 'success');
                                     }}
-                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer text-left"
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary cursor-pointer text-left"
                                   >
                                     Toggle Status
                                   </button>
@@ -1412,7 +1412,7 @@ export function GlocalHomeView({
                                       setOpenMasterActionId(null);
                                       onShowToast?.(`Deleted "${item.name}"`, 'info');
                                     }}
-                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-bold text-red-600 hover:bg-red-50 cursor-pointer text-left"
+                                    className="w-full px-2.5 py-1.5 rounded-lg text-[12px] font-normal text-on-error-container hover:bg-error-container cursor-pointer text-left"
                                   >
                                     Delete
                                   </button>
@@ -1464,27 +1464,27 @@ export function GlocalHomeView({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl p-6"
+              className="relative z-10 w-full max-w-md bg-bg-surface rounded-xl border border-border-default shadow-2xl p-6"
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>{previewApp.logo}</div>
                 <button
                   type="button"
                   onClick={() => setPreviewApp(null)}
-                  className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+                  className="w-8 h-8 rounded-full hover:bg-bg-surface-secondary flex items-center justify-center text-text-secondary cursor-pointer"
                 >
                   <X size={16} />
                 </button>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-extrabold mb-3">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container border border-success/70 text-on-success-container text-[11px] font-normal mb-3">
                 <Globe size={12} />
                 <span>{previewApp.category} • {selectedAccount}</span>
               </div>
-              <p className="text-[13px] text-slate-600 leading-relaxed mb-5">
+              <p className="text-[13px] text-text-secondary leading-relaxed mb-5">
                 {previewApp.description}
               </p>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[12px] text-slate-600 flex items-center gap-2.5 mb-5">
-                <Sparkles size={16} className="text-[#1867FF] shrink-0" />
+              <div className="p-3.5 rounded-xl bg-bg-page border border-border-default/70 text-[12px] text-text-secondary flex items-center gap-2.5 mb-5">
+                <Sparkles size={16} className="text-primary shrink-0" />
                 <span>
                   Connected to your <strong>{selectedAccount}</strong> organization workspace.
                 </span>
@@ -1493,7 +1493,7 @@ export function GlocalHomeView({
                 <button
                   type="button"
                   onClick={() => setPreviewApp(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                 >
                   Close
                 </button>
@@ -1503,7 +1503,7 @@ export function GlocalHomeView({
                     onShowToast?.(`${previewApp.name} workspace is synced for ${selectedAccount}`, 'success');
                     setPreviewApp(null);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1867FF] text-white text-[12px] font-extrabold hover:bg-[#0E57E8] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-[12px] font-normal hover:bg-primary-dark cursor-pointer"
                 >
                   <ExternalLink size={13} />
                   Open {previewApp.name}
@@ -1559,12 +1559,12 @@ export function GlocalHomeView({
             }}
           />
 
-          <div className="relative z-10 w-full max-w-[540px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+          <div className="relative z-10 w-full max-w-[540px] bg-bg-surface rounded-xl border border-border-default shadow-2xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
+            <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
               <h3
                 id="master-key-modal-title"
-                className="text-[16px] font-extrabold text-slate-900"
+                className="text-[16px] font-normal text-text-primary"
               >
                 {editingMasterId ? 'Edit Master Key' : 'Master Key'}
               </h3>
@@ -1576,7 +1576,7 @@ export function GlocalHomeView({
                   setEditingMasterId(null);
                   setMasterKeyName('');
                 }}
-                className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -1619,10 +1619,10 @@ export function GlocalHomeView({
               }}
               className="flex flex-col"
             >
-              <div className="p-6 bg-white">
+              <div className="p-6 bg-bg-surface">
                 <label
                   htmlFor="master-key-name-input"
-                  className="block text-[12.5px] font-bold text-slate-800 mb-1.5"
+                  className="block text-[13px] font-normal text-text-primary mb-1.5"
                 >
                   Name
                 </label>
@@ -1633,11 +1633,11 @@ export function GlocalHomeView({
                   value={masterKeyName}
                   onChange={(e) => setMasterKeyName(e.target.value)}
                   placeholder="Enter Name"
-                  className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+                  className="w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                 />
               </div>
 
-              <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
+              <div className="px-6 py-4 border-t border-border-default bg-bg-surface flex items-center justify-end gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -1645,13 +1645,13 @@ export function GlocalHomeView({
                     setEditingMasterId(null);
                     setMasterKeyName('');
                   }}
-                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
                 >
                   Save
                 </button>

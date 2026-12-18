@@ -71,13 +71,13 @@ export function UserLimitSelect({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={openMenu}
-        className={`w-full h-9 px-3 rounded-xl border text-[12.5px] font-semibold flex items-center justify-between gap-2 outline-none transition-all ${
+        className={`w-full h-9 px-3 rounded-xl border text-[13px] font-normal flex items-center justify-between gap-2 outline-none transition-all ${
           disabled
-            ? 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
+            ? 'border-border-default bg-bg-page text-text-tertiary cursor-not-allowed'
             : isOpen
-            ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 bg-white text-slate-900 cursor-pointer'
-            : `border-slate-200 bg-white hover:border-slate-300 cursor-pointer ${
-                value ? 'text-slate-800' : 'text-slate-400'
+            ? 'border-primary ring-2 ring-primary/15 bg-bg-surface text-text-primary cursor-pointer'
+            : `border-border-default bg-bg-surface hover:border-border-emphasis cursor-pointer ${
+                value ? 'text-text-primary' : 'text-text-tertiary'
               }`
         }`}
       >
@@ -85,7 +85,7 @@ export function UserLimitSelect({
         <ChevronDown
           size={13}
           className={`shrink-0 transition-transform duration-150 ${
-            isOpen ? 'rotate-180 text-[#1867FF]' : 'text-slate-500'
+            isOpen ? 'rotate-180 text-primary' : 'text-text-secondary'
           }`}
         />
       </button>
@@ -101,7 +101,7 @@ export function UserLimitSelect({
             left: coords.left,
             width: coords.width,
           }}
-          className="z-[90] bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 max-h-60 overflow-y-auto px-1 space-y-0.5"
+          className="z-[90] bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1.5 max-h-60 overflow-y-auto px-1 space-y-0.5"
         >
           {options.map((opt) => {
             const active = value === opt;
@@ -115,14 +115,14 @@ export function UserLimitSelect({
                   onChange(opt);
                   setIsOpen(false);
                 }}
-                className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 tabular-nums transition-colors cursor-pointer ${
+                className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] flex items-center justify-between gap-2 tabular-nums transition-colors cursor-pointer ${
                   active
-                    ? 'bg-blue-50 text-[#1867FF] font-bold'
-                    : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-primary-container text-primary font-normal'
+                    : 'text-text-secondary font-normal hover:bg-bg-surface-secondary hover:text-text-primary'
                 }`}
               >
                 <span>{opt}</span>
-                {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                {active && <Check size={13} className="text-primary shrink-0" />}
               </button>
             );
           })}

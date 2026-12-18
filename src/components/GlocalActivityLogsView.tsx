@@ -76,15 +76,15 @@ export function GlocalActivityLogsView({
   return (
     <div className="max-w-[1320px] mx-auto space-y-5">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+      <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
         <span>Dashboard</span>
         <span>&gt;</span>
-        <span className="font-bold text-slate-800">Activity Logs</span>
+        <span className="font-normal text-text-primary">Activity Logs</span>
       </div>
 
       {/* Header Row: Title + Search + Date Picker + Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
           Activity Logs
         </h2>
 
@@ -92,7 +92,7 @@ export function GlocalActivityLogsView({
           <div className="relative">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
             />
             <input
               type="text"
@@ -102,7 +102,7 @@ export function GlocalActivityLogsView({
                 setPage(1);
               }}
               placeholder="Search logs..."
-              className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+              className="h-10 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
             />
           </div>
 
@@ -115,7 +115,7 @@ export function GlocalActivityLogsView({
                 setPage(1);
               }}
               aria-label="Filter logs by date"
-              className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-700 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer"
+              className="h-10 px-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer"
             />
             {dateFilter && (
               <button
@@ -125,7 +125,7 @@ export function GlocalActivityLogsView({
                   setDateFilter('');
                   setPage(1);
                 }}
-                className="ml-1.5 w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer"
+                className="ml-1.5 w-8 h-8 rounded-lg hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -136,13 +136,13 @@ export function GlocalActivityLogsView({
             <button
               type="button"
               onClick={() => setIsFilterOpen((v) => !v)}
-              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] font-normal transition-colors cursor-pointer ${
                 hasActiveFilter
-                  ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                  : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                  ? 'border-primary bg-primary-container text-primary'
+                  : 'border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary'
               }`}
             >
-              <Filter size={14} className={hasActiveFilter ? 'text-[#1867FF]' : 'text-slate-500'} />
+              <Filter size={14} className={hasActiveFilter ? 'text-primary' : 'text-text-secondary'} />
               <span>Filter</span>
               <ChevronDown
                 size={14}
@@ -158,9 +158,9 @@ export function GlocalActivityLogsView({
                   className="fixed inset-0 z-20"
                   onClick={() => setIsFilterOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-2 w-60 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 z-30 space-y-3">
+                <div className="absolute right-0 top-full mt-2 w-60 bg-bg-surface border border-border-default rounded-xl shadow-xl p-3 z-30 space-y-3">
                   <div>
-                    <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary mb-1.5">
                       Activity Module
                     </div>
                     <div className="space-y-0.5">
@@ -172,21 +172,21 @@ export function GlocalActivityLogsView({
                             setModuleFilter(mod);
                             setPage(1);
                           }}
-                          className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                          className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
                             moduleFilter === mod
-                              ? 'bg-blue-50 text-[#1867FF]'
-                              : 'text-slate-700 hover:bg-slate-50'
+                              ? 'bg-primary-container text-primary'
+                              : 'text-text-secondary hover:bg-bg-surface-secondary'
                           }`}
                         >
                           <span>{mod}</span>
-                          {moduleFilter === mod && <Check size={13} className="text-[#1867FF]" />}
+                          {moduleFilter === mod && <Check size={13} className="text-primary" />}
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-100 pt-2.5">
-                    <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+                  <div className="border-t border-border-default pt-2.5">
+                    <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary mb-1.5">
                       Activity Type
                     </div>
                     <div className="space-y-0.5">
@@ -198,14 +198,14 @@ export function GlocalActivityLogsView({
                             setTypeFilter(t);
                             setPage(1);
                           }}
-                          className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                          className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
                             typeFilter === t
-                              ? 'bg-blue-50 text-[#1867FF]'
-                              : 'text-slate-700 hover:bg-slate-50'
+                              ? 'bg-primary-container text-primary'
+                              : 'text-text-secondary hover:bg-bg-surface-secondary'
                           }`}
                         >
                           <span>{t}</span>
-                          {typeFilter === t && <Check size={13} className="text-[#1867FF]" />}
+                          {typeFilter === t && <Check size={13} className="text-primary" />}
                         </button>
                       ))}
                     </div>
@@ -220,7 +220,7 @@ export function GlocalActivityLogsView({
                         setPage(1);
                         setIsFilterOpen(false);
                       }}
-                      className="w-full py-1.5 rounded-lg text-[12px] font-bold text-[#1867FF] hover:bg-blue-50 transition-colors cursor-pointer"
+                      className="w-full py-1.5 rounded-lg text-[12px] font-normal text-primary hover:bg-primary-container transition-colors cursor-pointer"
                     >
                       Reset Filters
                     </button>
@@ -233,11 +233,11 @@ export function GlocalActivityLogsView({
       </div>
 
       {/* Activity Logs Table */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
                 <th className="py-3.5 px-4">Date and Time</th>
                 <th className="py-3.5 px-4">Username</th>
                 <th className="py-3.5 px-4">User Role</th>
@@ -247,17 +247,17 @@ export function GlocalActivityLogsView({
                 <th className="py-3.5 px-4">IP Address</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-[13px]">
+            <tbody className="divide-y divide-border-default text-[13px]">
               {pagedLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-14 px-4 text-center text-slate-500 font-medium">
+                  <td colSpan={7} className="py-14 px-4 text-center text-text-secondary font-normal">
                     No activity logs match your current search or filters.
                   </td>
                 </tr>
               ) : (
                 pagedLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 text-slate-800 font-medium whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
+                    <td className="py-3.5 px-4 text-text-primary font-normal whitespace-nowrap">
                       {log.dateTime}
                     </td>
                     <td className="py-3.5 px-4">
@@ -268,20 +268,20 @@ export function GlocalActivityLogsView({
                           setPage(1);
                           onShowToast?.(`Filtered logs by "${log.username}"`, 'info');
                         }}
-                        className="font-semibold text-[#1867FF] hover:underline cursor-pointer text-left"
+                        className="font-normal text-primary hover:underline cursor-pointer text-left"
                       >
                         {log.username}
                       </button>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">{log.userRole}</td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">{log.client}</td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">
+                    <td className="py-3.5 px-4 text-text-primary font-normal">{log.userRole}</td>
+                    <td className="py-3.5 px-4 text-text-primary font-normal">{log.client}</td>
+                    <td className="py-3.5 px-4 text-text-primary font-normal">
                       {log.activityModule}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">
+                    <td className="py-3.5 px-4 text-text-primary font-normal">
                       {log.activityType}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">{log.ipAddress}</td>
+                    <td className="py-3.5 px-4 text-text-primary font-normal">{log.ipAddress}</td>
                   </tr>
                 ))
               )}
@@ -297,7 +297,7 @@ export function GlocalActivityLogsView({
           onClick={() => setPage((p) => Math.max(1, p - 1))}
           disabled={page === 1}
           aria-label="Previous activity log page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronLeft size={15} />
         </button>
@@ -307,10 +307,10 @@ export function GlocalActivityLogsView({
             key={p}
             type="button"
             onClick={() => setPage(p)}
-            className={`w-9 h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-lg border text-[13px] font-normal flex items-center justify-center transition-colors cursor-pointer ${
               page === p
-                ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-container text-primary'
+                : 'border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary'
             }`}
           >
             {p}
@@ -322,7 +322,7 @@ export function GlocalActivityLogsView({
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
           disabled={page === totalPages}
           aria-label="Next activity log page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronRight size={15} />
         </button>
@@ -334,7 +334,7 @@ export function GlocalActivityLogsView({
             setPage(1);
           }}
           aria-label="Activity log rows per page"
-          className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-700 outline-none cursor-pointer"
+          className="h-9 px-3 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none cursor-pointer"
         >
           {[10, 20, 50].map((size) => (
             <option key={size} value={size}>

@@ -135,7 +135,7 @@ const createInitialCustomFields = (existing?: CustomFieldEntry[]): CustomFieldEn
 };
 
 const inputBaseClass =
-  'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+  'w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all';
 
 export function StatusToggle({
   status,
@@ -155,11 +155,11 @@ export function StatusToggle({
         isActive ? 'bg-[#0D8BFF] pl-3 pr-1.5' : 'bg-[#8E939D] pl-1.5 pr-3'
       }`}
     >
-      {!isActive && <span className="w-5 h-5 rounded-full bg-white shadow-xs shrink-0" />}
-      <span className="flex-1 text-center text-[11px] font-bold text-white leading-none">
+      {!isActive && <span className="w-5 h-5 rounded-full bg-bg-surface shadow-xs shrink-0" />}
+      <span className="flex-1 text-center text-[11px] font-normal text-white leading-none">
         {isActive ? 'Active' : 'Inactive'}
       </span>
-      {isActive && <span className="w-5 h-5 rounded-full bg-white shadow-xs shrink-0" />}
+      {isActive && <span className="w-5 h-5 rounded-full bg-bg-surface shadow-xs shrink-0" />}
     </button>
   );
 }
@@ -283,7 +283,7 @@ export function DealerMasterView({
 
     return (
       <div key={spec.key}>
-        <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+        <label className="block text-[13px] font-normal text-text-primary mb-1.5">
           {spec.label}
         </label>
         {spec.kind === 'select' ? (
@@ -292,19 +292,19 @@ export function DealerMasterView({
               value={val}
               onChange={(e) => updateVal(e.target.value)}
               className={`${inputBaseClass} appearance-none pr-9 ${
-                val ? 'text-slate-800' : 'text-slate-400'
+                val ? 'text-text-primary' : 'text-text-tertiary'
               }`}
             >
               <option value="">{spec.placeholder}</option>
               {(spec.options || []).map((opt) => (
-                <option key={opt} value={opt} className="text-slate-800">
+                <option key={opt} value={opt} className="text-text-primary">
                   {opt}
                 </option>
               ))}
             </select>
             <ChevronDown
               size={15}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
             />
           </div>
         ) : (
@@ -324,18 +324,18 @@ export function DealerMasterView({
     return (
       <div className="max-w-[1320px] mx-auto space-y-5">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+        <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
           <span>Dashboard</span>
           <span>&gt;</span>
           <button
             type="button"
             onClick={() => setFormMode('list')}
-            className="hover:text-[#1867FF] transition-colors cursor-pointer"
+            className="hover:text-primary transition-colors cursor-pointer"
           >
             Dealer Master
           </button>
           <span>&gt;</span>
-          <span className="font-bold text-slate-800">
+          <span className="font-normal text-text-primary">
             {formMode === 'edit' ? 'Edit Dealer' : 'Add New Dealer'}
           </span>
         </div>
@@ -343,11 +343,11 @@ export function DealerMasterView({
         {/* Form Card */}
         <form
           onSubmit={handleSaveForm}
-          className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs p-6 sm:p-7 space-y-6"
+          className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-6 sm:p-7 space-y-6"
         >
           {/* Card Header */}
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[18px] font-black text-slate-900 tracking-tight">
+            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
               {formMode === 'edit' ? 'Edit Dealer' : 'Add New Dealer'}
             </h2>
             <StatusToggle
@@ -362,7 +362,7 @@ export function DealerMasterView({
           </div>
 
           {/* Virtual Numbers Repeatable Section */}
-          <div className="pt-4 border-t border-slate-200/80 space-y-4">
+          <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex justify-end">
               <button
                 type="button"
@@ -378,7 +378,7 @@ export function DealerMasterView({
                     },
                   ])
                 }
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
               >
                 <Plus size={15} strokeWidth={2.4} />
                 <span>Add New VN</span>
@@ -392,7 +392,7 @@ export function DealerMasterView({
                   className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
                 >
                   <div>
-                    <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                    <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                       Type
                     </label>
                     <div className="relative">
@@ -415,13 +415,13 @@ export function DealerMasterView({
                       </select>
                       <ChevronDown
                         size={15}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                    <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                       Virtual Number
                     </label>
                     <input
@@ -440,7 +440,7 @@ export function DealerMasterView({
                   </div>
 
                   <div>
-                    <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                    <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                       Sales Forwarding Number
                     </label>
                     <input
@@ -462,7 +462,7 @@ export function DealerMasterView({
 
                   <div className="flex items-end gap-2">
                     <div className="flex-1 min-w-0">
-                      <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                      <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                         Service Forwarding Number
                       </label>
                       <input
@@ -488,7 +488,7 @@ export function DealerMasterView({
                         onClick={() =>
                           setVirtualNumbers((prev) => prev.filter((item) => item.id !== vn.id))
                         }
-                        className="h-10 w-10 rounded-xl border border-slate-200 text-slate-500 hover:text-red-600 hover:bg-red-50 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                        className="h-10 w-10 rounded-xl border border-border-default text-text-secondary hover:text-on-error-container hover:bg-error-container flex items-center justify-center shrink-0 cursor-pointer transition-colors"
                       >
                         <Trash2 size={15} />
                       </button>
@@ -500,14 +500,14 @@ export function DealerMasterView({
           </div>
 
           {/* Location, Accounts, Social & Contact Fields */}
-          <div className="pt-4 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+          <div className="pt-4 border-t border-border-default/80 grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
             {MAIN_GRID_FIELDS.map(renderField)}
           </div>
 
           {/* Working Hours Section */}
           <div className="pt-2 space-y-3">
-            <h3 className="text-[15px] font-extrabold text-slate-900">Working Hours</h3>
-            <p className="text-[12.5px] font-bold text-slate-800">Set Business Hours</p>
+            <h3 className="text-[14px] font-normal text-text-primary">Working Hours</h3>
+            <p className="text-[13px] font-normal text-text-primary">Set Business Hours</p>
             <div className="space-y-3">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
@@ -518,10 +518,10 @@ export function DealerMasterView({
                   className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
                 />
                 <div>
-                  <span className="block text-[13px] font-bold text-slate-900">
+                  <span className="block text-[13px] font-normal text-text-primary">
                     24 hours x 7 days
                   </span>
-                  <span className="block text-[12px] text-slate-500">
+                  <span className="block text-[12px] text-text-secondary">
                     Round the clock support
                   </span>
                 </div>
@@ -536,33 +536,33 @@ export function DealerMasterView({
                   className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
                 />
                 <div>
-                  <span className="block text-[13px] font-bold text-slate-900">
+                  <span className="block text-[13px] font-normal text-text-primary">
                     Custom Business Hours
                   </span>
-                  <span className="block text-[12px] text-slate-500">
+                  <span className="block text-[12px] text-text-secondary">
                     Setup custom Business Hours for your team
                   </span>
                 </div>
               </label>
 
               {workingHoursMode === 'custom' && (
-                <div className="ml-7 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center gap-3 max-w-md">
+                <div className="ml-7 p-3.5 rounded-xl bg-bg-page border border-border-default/80 flex flex-wrap items-center gap-3 max-w-md">
                   <div className="flex items-center gap-2">
-                    <span className="text-[12px] font-bold text-slate-600">Open:</span>
+                    <span className="text-[12px] font-normal text-text-secondary">Open:</span>
                     <input
                       type="time"
                       value={customHoursStart}
                       onChange={(e) => setCustomHoursStart(e.target.value)}
-                      className="h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-800"
+                      className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
                     />
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[12px] font-bold text-slate-600">Close:</span>
+                    <span className="text-[12px] font-normal text-text-secondary">Close:</span>
                     <input
                       type="time"
                       value={customHoursEnd}
                       onChange={(e) => setCustomHoursEnd(e.target.value)}
-                      className="h-9 px-2.5 rounded-lg border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-800"
+                      className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
                     />
                   </div>
                 </div>
@@ -571,9 +571,9 @@ export function DealerMasterView({
           </div>
 
           {/* Custom Fields Section */}
-          <div className="pt-4 border-t border-slate-200/80 space-y-4">
+          <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[15px] font-extrabold text-slate-900">Custom Fields</h3>
+              <h3 className="text-[14px] font-normal text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>
@@ -582,7 +582,7 @@ export function DealerMasterView({
                     { id: `cf-${Date.now()}`, fieldName: '', value: '' },
                   ])
                 }
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
               >
                 <Plus size={15} strokeWidth={2.4} />
                 <span>Add New Field</span>
@@ -596,7 +596,7 @@ export function DealerMasterView({
                   className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3 items-end"
                 >
                   <div>
-                    <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                    <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                       Field Name
                     </label>
                     <input
@@ -615,7 +615,7 @@ export function DealerMasterView({
                   </div>
 
                   <div>
-                    <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                    <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                       Value
                     </label>
                     <input
@@ -639,7 +639,7 @@ export function DealerMasterView({
                     onClick={() =>
                       setCustomFields((prev) => prev.filter((item) => item.id !== cf.id))
                     }
-                    className="h-10 w-10 rounded-xl hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                    className="h-10 w-10 rounded-xl hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <X size={16} />
                   </button>
@@ -649,17 +649,17 @@ export function DealerMasterView({
           </div>
 
           {/* Form Actions Footer */}
-          <div className="pt-4 border-t border-slate-200/80 flex items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-border-default/80 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setFormMode('list')}
-              className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Save
             </button>
@@ -672,15 +672,15 @@ export function DealerMasterView({
   return (
     <div className="max-w-[1320px] mx-auto space-y-5">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+      <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
         <span>Dashboard</span>
         <span>&gt;</span>
-        <span className="font-bold text-slate-800">Dealer Master</span>
+        <span className="font-normal text-text-primary">Dealer Master</span>
       </div>
 
       {/* Header Row: Title + Search + Filter + Export Data + Bulk Upload + Add Dealer */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
           Dealer Master
         </h2>
 
@@ -688,7 +688,7 @@ export function DealerMasterView({
           <div className="relative">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
             />
             <input
               type="text"
@@ -698,7 +698,7 @@ export function DealerMasterView({
                 setPage(1);
               }}
               placeholder="Search"
-              className="h-10 w-60 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+              className="h-10 w-60 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
             />
           </div>
 
@@ -706,10 +706,10 @@ export function DealerMasterView({
             <button
               type="button"
               onClick={() => setIsFilterOpen((v) => !v)}
-              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[12.5px] font-extrabold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] font-normal transition-colors cursor-pointer ${
                 statusFilter !== 'All'
-                  ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                  : 'border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF]'
+                  ? 'border-primary bg-primary-container text-primary'
+                  : 'border-primary bg-bg-surface hover:bg-primary-container text-primary'
               }`}
             >
               <Filter size={14} />
@@ -722,8 +722,8 @@ export function DealerMasterView({
                   className="fixed inset-0 z-20"
                   onClick={() => setIsFilterOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30">
-                  <div className="px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                <div className="absolute right-0 top-full mt-2 w-44 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-30">
+                  <div className="px-2.5 py-1 text-[11px] font-normal uppercase tracking-wider text-text-tertiary border-b border-border-default mb-1">
                     Status
                   </div>
                   {(['All', 'Active', 'Inactive'] as const).map((opt) => (
@@ -735,14 +735,14 @@ export function DealerMasterView({
                         setPage(1);
                         setIsFilterOpen(false);
                       }}
-                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
                         statusFilter === opt
-                          ? 'bg-blue-50 text-[#1867FF]'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-primary-container text-primary'
+                          : 'text-text-secondary hover:bg-bg-surface-secondary'
                       }`}
                     >
                       <span>{opt}</span>
-                      {statusFilter === opt && <Check size={13} className="text-[#1867FF]" />}
+                      {statusFilter === opt && <Check size={13} className="text-primary" />}
                     </button>
                   ))}
                 </div>
@@ -758,7 +758,7 @@ export function DealerMasterView({
                 'success'
               )
             }
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-extrabold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-primary bg-bg-surface hover:bg-primary-container text-primary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
           >
             <Download size={15} />
             <span>Export Data</span>
@@ -767,7 +767,7 @@ export function DealerMasterView({
           <button
             type="button"
             onClick={() => setShowBulkModal(true)}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-extrabold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-primary bg-bg-surface hover:bg-primary-container text-primary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
           >
             <Plus size={15} strokeWidth={2.4} />
             <span>Bulk Upload</span>
@@ -776,7 +776,7 @@ export function DealerMasterView({
           <button
             type="button"
             onClick={openAddForm}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
           >
             <Plus size={15} strokeWidth={2.4} />
             <span>Add Dealer</span>
@@ -785,11 +785,11 @@ export function DealerMasterView({
       </div>
 
       {/* Dealer Master Table */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
                 <th className="py-3.5 px-3 w-10">
                   <input
                     type="checkbox"
@@ -808,7 +808,7 @@ export function DealerMasterView({
                         setSelectedIds((prev) => prev.filter((id) => !pageSet.has(id)));
                       }
                     }}
-                    className="w-4 h-4 rounded border-slate-300 accent-[#1867FF] cursor-pointer"
+                    className="w-4 h-4 rounded border-border-emphasis accent-[#1867FF] cursor-pointer"
                   />
                 </th>
                 <th className="py-3.5 px-3 w-20">S.No</th>
@@ -819,16 +819,16 @@ export function DealerMasterView({
                 <th className="py-3.5 px-4 w-32">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-[13px]">
+            <tbody className="divide-y divide-border-default text-[13px]">
               {pagedDealers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-14 px-4 text-center text-slate-500 font-medium">
+                  <td colSpan={7} className="py-14 px-4 text-center text-text-secondary font-normal">
                     No dealers match your current search or filter.
                   </td>
                 </tr>
               ) : (
                 pagedDealers.map((dealer, index) => (
-                  <tr key={dealer.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={dealer.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
                     <td className="py-3 px-3">
                       <input
                         type="checkbox"
@@ -841,28 +841,28 @@ export function DealerMasterView({
                               : [...prev, dealer.id]
                           )
                         }
-                        className="w-4 h-4 rounded border-slate-300 accent-[#1867FF] cursor-pointer"
+                        className="w-4 h-4 rounded border-border-emphasis accent-[#1867FF] cursor-pointer"
                       />
                     </td>
-                    <td className="py-3 px-3 font-medium text-slate-700">
+                    <td className="py-3 px-3 font-normal text-text-secondary">
                       {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="py-3 px-3">
                       <button
                         type="button"
                         onClick={() => openEditForm(dealer)}
-                        className="font-semibold text-[#1867FF] hover:underline cursor-pointer text-left"
+                        className="font-normal text-primary hover:underline cursor-pointer text-left"
                       >
                         {dealer.dealerCode}
                       </button>
                     </td>
-                    <td className="py-3 px-3 text-slate-800 font-medium">
+                    <td className="py-3 px-3 text-text-primary font-normal">
                       {dealer.parentDealerCode}
                     </td>
-                    <td className="py-3 px-3 text-slate-800 font-medium">
+                    <td className="py-3 px-3 text-text-primary font-normal">
                       {dealer.parentDealer}
                     </td>
-                    <td className="py-3 px-3 text-slate-800 font-medium">
+                    <td className="py-3 px-3 text-text-primary font-normal">
                       {dealer.outletName}
                     </td>
                     <td className="py-3 px-4">
@@ -898,7 +898,7 @@ export function DealerMasterView({
           onClick={() => setPage((p) => Math.max(1, p - 1))}
           disabled={page === 1}
           aria-label="Previous dealer page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronLeft size={15} />
         </button>
@@ -908,10 +908,10 @@ export function DealerMasterView({
             key={p}
             type="button"
             onClick={() => setPage(p)}
-            className={`w-9 h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-lg border text-[13px] font-normal flex items-center justify-center transition-colors cursor-pointer ${
               page === p
-                ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-container text-primary'
+                : 'border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary'
             }`}
           >
             {p}
@@ -923,7 +923,7 @@ export function DealerMasterView({
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
           disabled={page === totalPages}
           aria-label="Next dealer page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronRight size={15} />
         </button>
@@ -935,7 +935,7 @@ export function DealerMasterView({
             setPage(1);
           }}
           aria-label="Dealer rows per page"
-          className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-700 outline-none cursor-pointer"
+          className="h-9 px-3 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none cursor-pointer"
         >
           {[10, 20, 50].map((size) => (
             <option key={size} value={size}>

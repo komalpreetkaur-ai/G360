@@ -77,7 +77,7 @@ function ActionTypeBadge({ status }: { status: ActivityLog['actionType'] }) {
   const c = config[status];
 
   return (
-    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-normal border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
       <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
       <span>{status}</span>
     </span>
@@ -552,15 +552,15 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
-      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">Activity log</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">Activity log</h1>
         
         {/* Right side controls: Download CSV */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={handleDownloadCSV}
-            className="flex h-10 items-center gap-2 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-all active:scale-[0.98]"
+            className="flex h-10 items-center gap-2 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-all active:scale-[0.98]"
             title="Download CSV log report"
           >
             <Download size={14} className="text-text-tertiary" />
@@ -571,8 +571,8 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* ─── Horizontal Filter Card Bar (Canonical Socionix Design) ─────────────── */}
-      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none relative z-30">
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-3.5 sm:px-4 shadow-2xs">
+      <div className="bg-bg-surface px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none relative z-30">
+        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-3.5 sm:px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             <SocionixMultiFilter
               label="Platform"
@@ -606,15 +606,15 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
                 className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none whitespace-nowrap ${
                   isDatePickerOpen || dateFilterLabel !== '12 May - 11 Jun'
-                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs'
-                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                    ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs'
+                    : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
                 }`}
               >
                 <span className="flex items-center gap-2 truncate">
                   <Calendar size={14} className="text-primary shrink-0" />
-                  <span className="truncate font-bold socionix-filter-font">Date Range: {dateFilterLabel}</span>
+                  <span className="truncate font-normal socionix-filter-font">Date Range: {dateFilterLabel}</span>
                 </span>
-                <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isDatePickerOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                <ChevronDown size={14} className={`text-text-tertiary shrink-0 transition-transform duration-200 ${isDatePickerOpen ? 'rotate-180 text-primary' : ''}`} />
               </button>
 
               <AnimatePresence>
@@ -624,11 +624,11 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.97 }}
                     transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="absolute top-full left-0 md:left-auto md:right-0 mt-2 bg-white border border-border-default shadow-2xl rounded-[18px] z-50 overflow-hidden flex flex-col md:flex-row w-[min(340px,calc(100vw-2rem))] md:w-[560px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
+                    className="absolute top-full left-0 md:left-auto md:right-0 mt-2 bg-bg-surface border border-border-default shadow-lg rounded-[20px] z-50 overflow-hidden flex flex-col md:flex-row w-[min(340px,calc(100vw-2rem))] md:w-[560px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
                   >
                     {/* Presets List */}
                     <div className="w-full md:w-[180px] bg-bg-surface-secondary/70 py-4 flex flex-col shrink-0 border-b md:border-b-0 md:border-r border-border-default">
-                      <div className="px-4 pb-2 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                      <div className="px-4 pb-2 text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                         Presets
                       </div>
                       {['Today', 'Last 7 Days', 'Last 30 Days', 'Last 90 Days', 'All Time'].map(preset => (
@@ -636,7 +636,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                           key={preset}
                           type="button"
                           onClick={() => handleSelectPreset(preset)}
-                          className="px-4 py-2.5 text-left text-[12.5px] font-medium text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                          className="px-4 py-2.5 text-left text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
                         >
                           {preset}
                         </button>
@@ -644,8 +644,8 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                     </div>
 
                     {/* Calendar Widget */}
-                    <div className="p-4 flex flex-col bg-white flex-1" onClick={(e) => e.stopPropagation()}>
-                      <h4 className="text-[13.5px] font-bold text-text-primary mb-1">Custom range</h4>
+                    <div className="p-4 flex flex-col bg-bg-surface flex-1" onClick={(e) => e.stopPropagation()}>
+                      <h4 className="text-[14px] font-normal text-text-primary mb-1">Custom range</h4>
                       <p className="text-[11px] text-text-tertiary mb-3">Select start and end dates</p>
                       
                       <div className="flex justify-center border border-border-default/50 rounded-xl p-2 bg-bg-surface-secondary/30">
@@ -671,7 +671,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                         <button
                           type="button"
                           onClick={() => { setRange(undefined); setDateFilterLabel('All Time'); setIsDatePickerOpen(false); }}
-                          className="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                         >
                           Clear
                         </button>
@@ -679,7 +679,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                           type="button"
                           onClick={handleApplyCustomRange}
                           disabled={!range?.from}
-                          className="bg-primary hover:bg-primary-dark disabled:bg-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-4 py-1.5 rounded-lg text-[12px] font-bold transition-all shadow-sm cursor-pointer"
+                          className="bg-primary hover:bg-primary-dark disabled:bg-border-default disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-4 py-1.5 rounded-lg text-[12px] font-normal transition-all shadow-sm cursor-pointer"
                         >
                           Apply
                         </button>
@@ -704,7 +704,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               placeholder="Search logs by User, Platform, Post Type or action words..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-11 pl-11 pr-4 bg-white border border-border-default rounded-xl text-[13px] font-medium placeholder-text-tertiary focus:border-primary focus:outline-none transition-all shadow-sm"
+              className="w-full h-11 pl-11 pr-4 bg-bg-surface border border-border-default rounded-xl text-[13px] font-normal placeholder-text-tertiary focus:border-primary focus:outline-none transition-all shadow-sm"
             />
             <Search className="w-4 h-4 text-text-tertiary absolute left-4 top-1/2 -translate-y-1/2" />
           </div>
@@ -714,7 +714,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="h-11 px-4 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
+              className="h-11 px-4 rounded-xl border border-error/30 bg-error-container/70 socionix-filter-font text-on-error-container hover:bg-error-container transition-colors cursor-pointer shrink-0"
             >
               Clear All Filters
             </button>
@@ -722,7 +722,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
         </div>
 
         {/* Activity Log Table Container */}
-        <div className="flex-1 min-h-[350px] bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-[350px] bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
           
           {/* Scroll container */}
           <div className="flex-1 overflow-auto" tabIndex={0} role="region" aria-label="Activity log table">
@@ -730,7 +730,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               
               {/* Table Header */}
               <thead className="sticky top-0 z-10 border-b border-border-default select-none">
-                <tr className="bg-bg-surface-secondary border-b border-border-default text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
+                <tr className="bg-bg-surface-secondary border-b border-border-default text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
                   {[
                     { key: 'sNo', label: 'S.No', width: 'w-16 text-center' },
                     { key: 'dateTime', label: 'Date & Time', width: 'w-44' },
@@ -768,20 +768,20 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                   visibleLogs.map(log => (
                     <tr
                       key={log.sNo}
-                      className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
+                      className="group border-b border-border-default bg-bg-surface transition-colors hover:bg-bg-surface-secondary"
                     >
                       {/* S.No */}
-                      <td className="px-4 py-3 text-center font-medium text-text-tertiary text-[12.5px] align-middle select-none">
+                      <td className="px-4 py-3 text-center font-normal text-text-tertiary text-[13px] align-middle select-none">
                         {log.sNo}
                       </td>
 
                       {/* Date & Time */}
-                      <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">
+                      <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">
                         {log.dateTime}
                       </td>
 
                       {/* Platform */}
-                      <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">
+                      <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle">
                         <div className="flex items-center gap-2">
                           <PlatformIcon platform={log.platform} />
                           <span className="capitalize">{log.platform}</span>
@@ -789,7 +789,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                       </td>
 
                       {/* User */}
-                      <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle truncate max-w-[200px]">
+                      <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle truncate max-w-[200px]">
                         {log.user}
                       </td>
 
@@ -813,12 +813,12 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                       </td>
 
                       {/* Post Count */}
-                      <td className="px-4 py-3 text-center font-medium text-text-secondary text-[12.5px] align-middle select-none">
+                      <td className="px-4 py-3 text-center font-normal text-text-secondary text-[13px] align-middle select-none">
                         {log.postCount}
                       </td>
 
                       {/* Post Type */}
-                      <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle select-none">
+                      <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle select-none">
                         {log.postType}
                       </td>
 
@@ -832,10 +832,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                   <tr>
                     <td colSpan={8} className="py-24 text-center">
                       <div className="flex flex-col items-center justify-center text-text-tertiary select-none">
-                        <div className="w-16 h-16 rounded-2xl bg-bg-surface-secondary flex items-center justify-center mb-4">
+                        <div className="w-16 h-16 rounded-xl bg-bg-surface-secondary flex items-center justify-center mb-4">
                           <FileCheck className="w-7 h-7 text-text-tertiary" />
                         </div>
-                        <h3 className="text-[14.5px] font-bold text-text-primary">No activity logs found</h3>
+                        <h3 className="text-[14px] font-normal text-text-primary">No activity logs found</h3>
                         <p className="text-[12px] text-text-tertiary mt-1">Try resetting the date range or checking your search query.</p>
                       </div>
                     </td>
@@ -847,10 +847,10 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
           </div>
 
           {/* Interactive Pagination Footer */}
-          <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
+          <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-bg-surface text-[13px] font-normal text-text-secondary">
             
             {/* Counter */}
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
               Showing {processedLogs.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, processedLogs.length)} of {processedLogs.length} logs
             </span>
 
@@ -862,14 +862,14 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 type="button" 
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                 title="Previous Page"
               >
                 <ChevronLeft size={16} />
               </button>
 
               {/* Active page index */}
-              <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm">
+              <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[13px] font-normal bg-primary/5 shadow-sm">
                 {currentPage}
               </span>
 
@@ -878,7 +878,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 type="button" 
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages || totalPages === 0}
-                className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                 title="Next Page"
               >
                 <ChevronRight size={16} />
@@ -889,7 +889,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 <button 
                   type="button"
                   onClick={() => setIsPageDropdownOpen(!isPageDropdownOpen)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
+                  className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-normal text-text-secondary bg-bg-surface hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
                 >
                   <span>{pageSize} / page</span>
                   <ChevronDown size={14} className="text-text-tertiary" />
@@ -897,7 +897,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
 
                 {/* Dropdown Options List */}
                 {isPageDropdownOpen && (
-                  <div className="absolute bottom-full right-0 mb-1 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
+                  <div className="absolute bottom-full right-0 mb-1 w-28 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
                     {[10, 25, 50].map(size => (
                       <button
                         key={size}
@@ -907,7 +907,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                           setCurrentPage(1);
                           setIsPageDropdownOpen(false);
                         }}
-                        className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                        className={`px-3 py-1.5 text-left text-[12px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-normal' : 'text-text-secondary'}`}
                       >
                         {size} / page
                       </button>
@@ -944,11 +944,11 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 240 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[500px] bg-white shadow-2xl z-50 flex flex-col border-l border-border-default font-sans"
+              className="fixed top-0 right-0 h-full w-full max-w-[500px] bg-bg-surface shadow-xl z-50 flex flex-col border-l border-border-default font-sans"
             >
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-border-default shrink-0">
-                <h2 className="text-[16px] font-bold text-text-primary">Post Activity Audit</h2>
+                <h2 className="text-[16px] font-normal text-text-primary">Post Activity Audit</h2>
                 <button
                   onClick={() => setPreviewLog(null)}
                   className="w-8 h-8 flex items-center justify-center rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
@@ -961,7 +961,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
                 
                 {/* Image Preview */}
-                <div className="relative aspect-video rounded-xl overflow-hidden border border-border-default bg-slate-50 flex items-center justify-center shadow-inner">
+                <div className="relative aspect-video rounded-xl overflow-hidden border border-border-default bg-bg-page flex items-center justify-center shadow-inner">
                   <img
                     src={previewLog.postPreview}
                     alt="Audit Preview"
@@ -975,37 +975,37 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 {/* Audit Meta Grid */}
                 <div className="grid grid-cols-2 gap-4 border-b border-border-default/50 pb-5">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Log S.No</span>
-                    <span className="text-[14px] font-bold text-text-primary mt-1">#{previewLog.sNo}</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Log S.No</span>
+                    <span className="text-[14px] font-normal text-text-primary mt-1">#{previewLog.sNo}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Status</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Status</span>
                     <div className="mt-1">
                       <ActionTypeBadge status={previewLog.actionType} />
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">User Account</span>
-                    <span className="text-[13px] font-semibold text-text-secondary mt-1 truncate">{previewLog.user}</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">User Account</span>
+                    <span className="text-[13px] font-normal text-text-secondary mt-1 truncate">{previewLog.user}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Timestamp</span>
-                    <span className="text-[13px] font-semibold text-text-secondary mt-1">{previewLog.dateTime}</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Timestamp</span>
+                    <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.dateTime}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Post Type</span>
-                    <span className="text-[13px] font-semibold text-text-secondary mt-1">{previewLog.postType}</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Post Type</span>
+                    <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.postType}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Post Count</span>
-                    <span className="text-[13px] font-semibold text-text-secondary mt-1">{previewLog.postCount}</span>
+                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Post Count</span>
+                    <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.postCount}</span>
                   </div>
                 </div>
 
                 {/* Caption Details */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-wider">Caption Text</span>
-                  <div className="bg-bg-surface-secondary/70 p-4 rounded-xl border border-border-default/80 text-[12.5px] text-text-secondary font-medium leading-relaxed italic">
+                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Caption Text</span>
+                  <div className="bg-bg-surface-secondary/70 p-4 rounded-xl border border-border-default/80 text-[13px] text-text-secondary font-normal leading-relaxed italic">
                     "{previewLog.caption}"
                   </div>
                 </div>
@@ -1016,7 +1016,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               <div className="p-4 border-t border-border-default shrink-0 flex justify-end">
                 <button
                   onClick={() => setPreviewLog(null)}
-                  className="bg-primary hover:bg-primary-dark text-white font-bold text-[13px] px-6 py-2 rounded-xl transition-all shadow-md active:scale-98 cursor-pointer"
+                  className="bg-primary hover:bg-primary-dark text-white font-normal text-[13px] px-6 py-2 rounded-xl transition-all shadow-md active:scale-98 cursor-pointer"
                 >
                   Close Audit Panel
                 </button>

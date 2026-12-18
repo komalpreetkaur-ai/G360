@@ -249,15 +249,15 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
     <div className="relative w-full font-sans" ref={containerRef}>
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full rounded-xl border bg-white px-4 py-3 pr-10 min-h-[48px] flex items-center justify-between cursor-pointer transition-all shadow-xs ${
+        className={`w-full rounded-xl border bg-bg-surface px-4 py-3 pr-10 min-h-[48px] flex items-center justify-between cursor-pointer transition-all shadow-xs ${
           isOpen 
             ? 'border-[#3b82f6] ring-2 ring-[#3b82f6]/20' 
             : error 
-              ? 'border-red-500 ring-2 ring-red-500/20' 
+              ? 'border-error ring-2 ring-red-500/20' 
               : 'border-border-default hover:border-border-emphasis'
         }`}
       >
-        <span className={`text-[14px] font-medium truncate ${selectedOption ? 'text-text-primary' : 'text-text-tertiary'}`}>
+        <span className={`text-[14px] font-normal truncate ${selectedOption ? 'text-text-primary' : 'text-text-tertiary'}`}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown 
@@ -266,7 +266,7 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
       </div>
 
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fade-in">
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-bg-surface border border-border-default rounded-xl shadow-xl z-50 overflow-hidden max-h-[250px] overflow-y-auto animate-fade-in">
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
@@ -276,10 +276,10 @@ function CustomSingleSelect({ value, onChange, options, placeholder = 'Select Op
                   onChange(opt.value);
                   setIsOpen(false);
                 }}
-                className={`px-4 py-3 text-[14px] font-medium cursor-pointer transition-colors flex items-center justify-between ${
+                className={`px-4 py-3 text-[14px] font-normal cursor-pointer transition-colors flex items-center justify-between ${
                   isSelected 
                     ? 'bg-[#e9f2ff]/60 text-primary hover:bg-[#e9f2ff]' 
-                    : 'bg-white hover:bg-slate-50 text-text-primary'
+                    : 'bg-bg-surface hover:bg-bg-surface-secondary text-text-primary'
                 }`}
               >
                 <span className="truncate">{opt.label}</span>
@@ -348,38 +348,38 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
       {/* Dropdown Trigger */}
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-medium cursor-pointer select-none transition-all ${
+        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[13px] font-normal cursor-pointer select-none transition-all ${
           isOpen 
-            ? 'border-primary ring-2 ring-primary/20 bg-blue-50/30' 
+            ? 'border-primary ring-2 ring-primary/20 bg-primary-container/30' 
             : hasSelections 
-              ? 'border-blue-300 bg-blue-50/90 text-blue-700 shadow-2xs' 
-              : 'border-slate-200/80 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/80'
+              ? 'border-primary/40 bg-primary-container/90 text-primary shadow-2xs' 
+              : 'border-border-default/80 bg-bg-surface text-text-primary hover:border-border-emphasis hover:bg-bg-surface-secondary/80'
         }`}
       >
         {/* Label */}
-        <span className="text-[13px] font-medium text-slate-800 truncate pr-2">
+        <span className="text-[13px] font-normal text-text-primary truncate pr-2">
           {hasSelections ? `${label}: ${selected.join(', ')}` : label}
         </span>
 
         {/* Arrow Icon */}
-        <span className="text-slate-400 shrink-0">
+        <span className="text-text-tertiary shrink-0">
           <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
         </span>
       </div>
 
       {/* Dropdown Options Popover */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+        <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/10 rounded-xl overflow-hidden z-50 animate-scale-in">
           {/* Header */}
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
+          <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between">
+            <span className="text-[12px] font-normal uppercase text-text-tertiary tracking-wider block">
               {label}
             </span>
             <div className="flex items-center gap-2">
               <button 
                 type="button" 
                 onClick={handleSelectAll}
-                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+                className="text-[11px] font-normal text-primary hover:underline cursor-pointer"
               >
                 All
               </button>
@@ -387,7 +387,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 <button 
                   type="button" 
                   onClick={handleClearAll}
-                  className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                  className="text-[11px] font-normal text-error hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -403,7 +403,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full h-8.5 px-3 border border-slate-200 rounded-xl bg-white text-[12.5px] font-medium placeholder-slate-400 text-slate-700 outline-none focus:border-primary transition-all"
+                className="w-full h-8.5 px-3 border border-border-default rounded-xl bg-bg-surface text-[13px] font-normal placeholder:text-text-tertiary text-text-secondary outline-none focus:border-primary transition-all"
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
@@ -421,13 +421,13 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                       e.stopPropagation();
                       handleToggleOption(option);
                     }}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-bg-surface-secondary cursor-pointer select-none transition-colors"
                   >
-                    <span className="text-[14px] font-medium text-slate-800">{option}</span>
-                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                    <span className="text-[14px] font-normal text-text-primary">{option}</span>
+                    <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all shrink-0 ${
                       isChecked 
-                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                        : 'border-slate-300 bg-white hover:border-slate-400'
+                        ? 'bg-primary border-primary text-white shadow-2xs' 
+                        : 'border-border-emphasis bg-bg-surface hover:border-border-emphasis'
                     }`}>
                       {isChecked && <Check size={13} strokeWidth={3} />}
                     </div>
@@ -435,7 +435,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 );
               })
             ) : (
-              <span className="px-3.5 py-3 text-center text-slate-400 text-[12px] font-semibold">
+              <span className="px-3.5 py-3 text-center text-text-tertiary text-[12px] font-normal">
                 No results found
               </span>
             )}
@@ -1376,16 +1376,16 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
       className="flex-1 overflow-hidden bg-bg-page flex flex-col h-full"
     >
       {/* Sticky Header with Frosted Glass Effect */}
-      <header className="sticky top-0 z-30 flex flex-wrap min-h-[64px] lg:h-[76px] shrink-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 lg:py-0 bg-white/80 backdrop-blur-md border-b border-border-default">
+      <header className="sticky top-0 z-30 flex flex-wrap min-h-[64px] lg:h-[76px] shrink-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 lg:py-0 bg-bg-surface/80 backdrop-blur-md border-b border-border-default">
         <div className="flex items-center gap-3 sm:gap-4">
           <button 
             onClick={onBack}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-border-default shadow-sm transition-all hover:scale-105 hover:shadow-md hover:border-border-emphasis active:scale-95 text-text-secondary cursor-pointer shrink-0"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-bg-surface border border-border-default shadow-sm transition-all hover:scale-105 hover:shadow-md hover:border-border-emphasis active:scale-95 text-text-secondary cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[18px] sm:text-[20px] font-semibold tracking-tight text-text-primary leading-none">
+            <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary leading-none">
               {postToEdit ? 'Edit Content' : 'Create Content'}
             </h1>
             <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>
@@ -1395,14 +1395,14 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button 
             onClick={onBack}
-            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-medium text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
           >
             Cancel
           </button>
           {/* Save as Draft */}
           <button
             onClick={handleSaveDraft}
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-medium border border-border-emphasis bg-white text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[13px] sm:text-[14px] font-normal border border-border-emphasis bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-all cursor-pointer shadow-sm"
           >
             <FileEdit className="w-4 h-4" />
             Save Draft
@@ -1500,7 +1500,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                 }
               }
             }}
-            className={`px-6 py-2.5 rounded-full text-[14px] font-medium transition-all flex items-center gap-2 cursor-pointer bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary-dark hover:shadow-lg active:scale-95`}
+            className={`px-6 py-2.5 rounded-full text-[14px] font-normal transition-all flex items-center gap-2 cursor-pointer bg-primary text-white shadow-md shadow-primary/20 hover:bg-primary-dark hover:shadow-lg active:scale-95`}
           >
             {userProfile === 'editor' ? (
               <>
@@ -1535,10 +1535,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                 <div key={step} className="flex flex-col items-center">
                   <button 
                     onClick={() => toggleStep(step)}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-semibold border-2 transition-all cursor-pointer ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-normal border-2 transition-all cursor-pointer ${
                       expandedSteps.includes(step) 
                       ? 'border-primary bg-primary text-white shadow-sm ring-4 ring-primary-container' 
-                      : 'border-border-emphasis bg-white text-text-tertiary hover:border-primary hover:text-primary'
+                      : 'border-border-emphasis bg-bg-surface text-text-tertiary hover:border-primary hover:text-primary'
                     }`}
                   >
                     {step}
@@ -1554,15 +1554,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             <div className="flex-1 flex flex-col gap-4">
               
               {/* Step 1: Destination & Channels */}
-              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(1) ? 'z-40' : 'z-10'}`}>
+              <div className={`bg-bg-surface rounded-xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(1) ? 'z-40' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(1)}
-                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                  className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 1</span>
+                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 1</span>
                     <div>
-                      <h3 className="font-semibold text-text-primary text-[16px]">Destination & Channels</h3>
+                      <h3 className="font-normal text-text-primary text-[16px]">Destination & Channels</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {selectedPlatforms.length > 0 
                           ? `Publishing to: ${selectedPlatforms.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')} • ${postType}` 
@@ -1582,12 +1582,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="border-t border-border-default overflow-visible"
                     >
-                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                      <div className="p-6 flex flex-col gap-6 bg-bg-surface">
                         
                         {/* Platform Selectors */}
                         <div>
-                          <label className="text-[13px] font-semibold text-text-secondary block mb-2.5">Platform Selection <span className="text-red-500">*</span></label>
-                          <div className={`flex flex-wrap gap-2.5 rounded-xl transition-all ${formErrors.platform ? 'p-1.5 border-2 border-red-500 bg-red-50/20' : ''}`}>
+                          <label className="text-[13px] font-normal text-text-secondary block mb-2.5">Platform Selection <span className="text-error">*</span></label>
+                          <div className={`flex flex-wrap gap-2.5 rounded-xl transition-all ${formErrors.platform ? 'p-1.5 border-2 border-error bg-error-container/20' : ''}`}>
                             {[
                               {
                                 id: 'facebook',
@@ -1617,7 +1617,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                   className={`inline-flex items-center justify-between gap-3 min-w-[152px] px-3 py-2 rounded-xl border transition-all text-left group cursor-pointer ${
                                     isSelected
                                       ? plat.activeCardClass
-                                      : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                                      : 'border-border-default bg-bg-surface hover:border-border-emphasis hover:bg-bg-surface-secondary'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2.5">
@@ -1625,12 +1625,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                                         isSelected
                                           ? plat.activeIconClass
-                                          : 'bg-slate-100 text-text-secondary group-hover:bg-slate-200'
+                                          : 'bg-bg-surface-secondary text-text-secondary group-hover:bg-border-default'
                                       }`}
                                     >
                                       <PlatIcon className="w-3.5 h-3.5" />
                                     </div>
-                                    <span className="font-semibold text-text-primary text-[13px] whitespace-nowrap">
+                                    <span className="font-normal text-text-primary text-[13px] whitespace-nowrap">
                                       {plat.label}
                                     </span>
                                   </div>
@@ -1638,7 +1638,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                                       isSelected
                                         ? `${plat.activeCheckClass} text-white`
-                                        : 'border-slate-300 bg-white group-hover:border-slate-400'
+                                        : 'border-border-emphasis bg-bg-surface group-hover:border-border-emphasis'
                                     }`}
                                   >
                                     {isSelected && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
@@ -1648,13 +1648,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             })}
                           </div>
                           {formErrors.platform && (
-                            <span className="text-[12px] text-red-500 font-semibold mt-1.5 block">{formErrors.platform}</span>
+                            <span className="text-[12px] text-error font-normal mt-1.5 block">{formErrors.platform}</span>
                           )}
                         </div>
 
                         {/* Post Type Selection - Full Width */}
                         <div className="flex flex-col gap-2 mb-5">
-                          <label className="text-[13px] font-semibold text-text-secondary">Post Type</label>
+                          <label className="text-[13px] font-normal text-text-secondary">Post Type</label>
                           <CustomSingleSelect
                             value={postType}
                             onChange={val => {
@@ -1691,7 +1691,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                         {/* Publishing Outlet (Single Full-Width Section with Custom Search Dropdown) */}
                         <div className="flex flex-col gap-2 mb-5">
-                          <label className="text-[13px] font-semibold text-text-secondary">Select Outlet</label>
+                          <label className="text-[13px] font-normal text-text-secondary">Select Outlet</label>
                           <div className="flex gap-2 items-start">
                             <div className="relative flex-1" ref={dropdownRef}>
                               {(() => {
@@ -1702,7 +1702,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     <div className="relative">
                                       <div 
                                         onClick={() => setIsOutletDropdownOpen(true)}
-                                        className={`w-full rounded-xl border bg-white px-4 py-2.5 pr-16 min-h-[48px] flex flex-wrap items-center gap-2 cursor-pointer transition-all shadow-xs ${
+                                        className={`w-full rounded-xl border bg-bg-surface px-4 py-2.5 pr-16 min-h-[48px] flex flex-wrap items-center gap-2 cursor-pointer transition-all shadow-xs ${
                                           isOutletDropdownOpen 
                                             ? 'border-[#3b82f6] ring-2 ring-[#3b82f6]/20' 
                                             : 'border-border-default hover:border-border-emphasis'
@@ -1718,7 +1718,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                           value={outletSearchQuery}
                                           onChange={e => setOutletSearchQuery(e.target.value)}
                                           onFocus={() => setIsOutletDropdownOpen(true)}
-                                          className="flex-1 min-w-[120px] bg-transparent outline-none border-none py-1 text-[14px] text-text-primary font-medium focus:ring-0 focus:outline-none"
+                                          className="flex-1 min-w-[120px] bg-transparent outline-none border-none py-1 text-[14px] text-text-primary font-normal focus:ring-0 focus:outline-none"
                                         />
 
                                         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
@@ -1731,13 +1731,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                                 setShowTagsBelow(false);
                                                 setOutletSearchQuery('');
                                               }}
-                                              className="p-1 rounded-full hover:bg-slate-100 text-text-tertiary hover:text-text-secondary cursor-pointer transition-colors focus:outline-none"
+                                              className="p-1 rounded-full hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-secondary cursor-pointer transition-colors focus:outline-none"
                                               title="Clear all selections"
                                             >
                                               <X className="w-4 h-4" />
                                             </button>
                                           )}
-                                          <div className="h-4 w-px bg-slate-200" />
+                                          <div className="h-4 w-px bg-border-default" />
                                           <ChevronDown 
                                             className={`h-5 w-5 text-text-tertiary pointer-events-none transition-transform duration-200 ${
                                               isOutletDropdownOpen ? 'rotate-180 text-primary' : ''
@@ -1747,17 +1747,17 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                       </div>
 
                                       {isOutletDropdownOpen && (
-                                        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-border-default rounded-2xl shadow-xl z-50 overflow-hidden max-h-[300px] overflow-y-auto animate-fade-in">
+                                        <div className="absolute top-full left-0 right-0 mt-1.5 bg-bg-surface border border-border-default rounded-xl shadow-xl z-50 overflow-hidden max-h-[300px] overflow-y-auto animate-fade-in">
                                           {/* Select All option */}
                                           <div
                                             onClick={(e) => {
                                               e.stopPropagation();
                                               toggleSelectAllOutlets();
                                             }}
-                                            className={`px-4 py-3.5 text-[14px] font-medium cursor-pointer transition-colors ${
+                                            className={`px-4 py-3.5 text-[14px] font-normal cursor-pointer transition-colors ${
                                               selectedOutletNames.length === OUTLETS_LIST.length
                                                 ? 'bg-[#e9f2ff] text-primary hover:bg-[#dce9ff]'
-                                                : 'bg-white hover:bg-slate-50 text-text-primary'
+                                                : 'bg-bg-surface hover:bg-bg-surface-secondary text-text-primary'
                                             } border-b border-border-default/50 flex items-center justify-between`}
                                           >
                                             <span>Select All</span>
@@ -1781,10 +1781,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                                     e.stopPropagation();
                                                     toggleOutletSelection(outlet.name);
                                                   }}
-                                                  className={`px-4 py-3 text-[14px] font-medium cursor-pointer transition-colors flex items-center justify-between ${
+                                                  className={`px-4 py-3 text-[14px] font-normal cursor-pointer transition-colors flex items-center justify-between ${
                                                     isSelected 
                                                       ? 'bg-[#e9f2ff]/60 text-primary hover:bg-[#e9f2ff]' 
-                                                      : 'bg-white hover:bg-slate-50 text-text-primary'
+                                                      : 'bg-bg-surface hover:bg-bg-surface-secondary text-text-primary'
                                                   }`}
                                                 >
                                                   <span className="truncate">{outlet.name}</span>
@@ -1805,11 +1805,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                                     {/* Selected tags below input when Select All is active */}
                                     {selectedOutletNames.length > 0 && (
-                                      <div className="mt-2.5 flex flex-wrap gap-2 bg-slate-50/50 p-2.5 rounded-xl border border-slate-100/80 animate-fade-in">
+                                      <div className="mt-2.5 flex flex-wrap gap-2 bg-bg-page/50 p-2.5 rounded-xl border border-border-default/80 animate-fade-in">
                                         {selectedOutletNames.slice(0, 3).map((name) => (
                                           <div 
                                             key={name}
-                                            className="flex items-center gap-1.5 bg-slate-100 text-text-primary px-2.5 py-1 rounded-lg text-xs font-semibold select-none border border-slate-200 shadow-xs"
+                                            className="flex items-center gap-1.5 bg-bg-surface-secondary text-text-primary px-2.5 py-1 rounded-lg text-xs font-normal select-none border border-border-default shadow-xs"
                                           >
                                             <span className="truncate max-w-[250px]">{name}</span>
                                             <button
@@ -1818,7 +1818,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                                 e.stopPropagation();
                                                 toggleOutletSelection(name);
                                               }}
-                                              className="hover:bg-slate-200 rounded-full p-0.5 transition-colors text-text-tertiary hover:text-text-secondary focus:outline-none cursor-pointer"
+                                              className="hover:bg-border-default rounded-full p-0.5 transition-colors text-text-tertiary hover:text-text-secondary focus:outline-none cursor-pointer"
                                             >
                                               <X className="w-3 h-3" />
                                             </button>
@@ -1832,7 +1832,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                         <button
                                           type="button"
                                           onClick={() => setSelectedOutletsModalOpen(true)}
-                                          className="text-[12px] font-bold text-primary hover:text-primary-dark hover:underline transition-colors cursor-pointer focus:outline-none"
+                                          className="text-[12px] font-normal text-primary hover:text-primary-dark hover:underline transition-colors cursor-pointer focus:outline-none"
                                         >
                                           More ({selectedOutletNames.length - 3})
                                         </button>
@@ -1845,7 +1845,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             <button
                               type="button"
                               onClick={() => setIsOutletFilterOpen(true)}
-                              className="h-[48px] px-4 rounded-xl border border-border-default bg-white hover:bg-slate-50 text-text-secondary hover:text-text-primary flex items-center justify-center gap-1.5 transition-all text-xs font-semibold cursor-pointer shadow-xs shrink-0"
+                              className="h-[48px] px-4 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary hover:text-text-primary flex items-center justify-center gap-1.5 transition-all text-xs font-normal cursor-pointer shadow-xs shrink-0"
                               title="Advanced filters"
                             >
                               <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
@@ -1855,7 +1855,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               <button
                                 type="button"
                                 onClick={handleClearFilters}
-                                className="h-[48px] text-[12px] font-bold text-primary hover:text-primary-dark transition-colors cursor-pointer shrink-0 focus:outline-none"
+                                className="h-[48px] text-[12px] font-normal text-primary hover:text-primary-dark transition-colors cursor-pointer shrink-0 focus:outline-none"
                               >
                                 Clear Filters
                               </button>
@@ -1866,7 +1866,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                         {/* Content Category Select */}
                         <div className="flex flex-col gap-2">
-                          <label className="text-[13px] font-semibold text-text-secondary">Select Category <span className="text-red-500">*</span></label>
+                          <label className="text-[13px] font-normal text-text-secondary">Select Category <span className="text-error">*</span></label>
                           <div className="w-full">
                             <CustomSingleSelect
                               value={category}
@@ -1890,7 +1890,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             />
                           </div>
                           {formErrors.category ? (
-                            <span className="text-[11px] text-red-500 font-semibold">{formErrors.category}</span>
+                            <span className="text-[11px] text-error font-normal">{formErrors.category}</span>
                           ) : (
                             <span className="text-[11px] text-text-tertiary">Select a campaign or tag category.</span>
                           )}
@@ -1916,7 +1916,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 setToast({ message: firstErr, type: 'error' });
                               }
                             }}
-                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-normal hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
                             Next
                             <ChevronRight className="w-4 h-4" />
@@ -1930,15 +1930,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               </div>
 
               {/* Step 2: Media Studio */}
-              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(2) ? 'z-30' : 'z-10'}`}>
+              <div className={`bg-bg-surface rounded-xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(2) ? 'z-30' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(2)}
-                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                  className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 2</span>
+                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 2</span>
                     <div>
-                      <h3 className="font-semibold text-text-primary text-[16px]">Media Studio</h3>
+                      <h3 className="font-normal text-text-primary text-[16px]">Media Studio</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {postType === 'Video' || postType === 'Reel' 
                           ? (uploadedVideo ? 'Video ready' : 'No video uploaded')
@@ -1958,11 +1958,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="border-t border-border-default overflow-visible"
                     >
-                      <div className="p-6 flex flex-col gap-5 bg-[#FCFDFE]">
+                      <div className="p-6 flex flex-col gap-5 bg-bg-surface">
 
                         {/* Image Size / Aspect Ratio Selector (1:1 & 9:16) */}
                         <div>
-                          <label className="text-[13px] font-semibold text-text-secondary block mb-2.5">
+                          <label className="text-[13px] font-normal text-text-secondary block mb-2.5">
                             Image Size / Aspect Ratio
                           </label>
                           <div className="grid grid-cols-2 gap-2.5">
@@ -1990,7 +1990,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                   className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                                     isActive
                                       ? 'border-primary bg-primary/5 shadow-2xs'
-                                      : 'border-border-default bg-white hover:border-border-emphasis hover:bg-slate-50'
+                                      : 'border-border-default bg-bg-surface hover:border-border-emphasis hover:bg-bg-surface-secondary'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1998,16 +1998,16 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
                                         isActive
                                           ? 'bg-primary/10 border-primary/30 text-primary'
-                                          : 'bg-slate-100 border-slate-200/80 text-slate-500'
+                                          : 'bg-bg-surface-secondary border-border-default/80 text-text-secondary'
                                       }`}
                                     >
                                       <span className={`${opt.boxClass} rounded-[3px] border-2 border-current block`} />
                                     </div>
                                     <div className="min-w-0">
-                                      <div className="text-[13px] font-semibold text-text-primary leading-tight">
+                                      <div className="text-[13px] font-normal text-text-primary leading-tight">
                                         {opt.title}
                                       </div>
-                                      <div className="text-[10.5px] text-text-tertiary truncate mt-0.5">
+                                      <div className="text-[11px] text-text-tertiary truncate mt-0.5">
                                         {opt.dims}
                                       </div>
                                     </div>
@@ -2016,7 +2016,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                                       isActive
                                         ? 'bg-primary border-primary text-white'
-                                        : 'border-slate-300 bg-white'
+                                        : 'border-border-emphasis bg-bg-surface'
                                     }`}
                                   >
                                     {isActive && <Check className="w-2.5 h-2.5" strokeWidth={3} />}
@@ -2032,39 +2032,39 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           
                           <div className="flex flex-col gap-1.5 mb-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <label className="text-[13px] font-semibold text-text-secondary">
+                              <label className="text-[13px] font-normal text-text-secondary">
                                 {postType === 'Video' || postType === 'Reel' 
                                   ? 'Upload Video File' 
                                   : postType === 'Carousel' 
                                     ? 'Upload Multiple Images (Gallery)' 
-                                    : 'Upload Single Image'} <span className="text-red-500">*</span>
+                                    : 'Upload Single Image'} <span className="text-error">*</span>
                               </label>
                               <button
                                 type="button"
                                 onClick={openBamModal}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50/80 hover:bg-blue-100/80 text-[#1867FF] text-[12px] font-semibold transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/25 bg-primary-container/80 hover:bg-primary-container/80 text-primary text-[12px] font-normal transition-all cursor-pointer"
                               >
                                 <FolderOpen className="w-3.5 h-3.5" />
                                 <span>Select from BAM</span>
                               </button>
                             </div>
                             {getFormatSpecs() && (
-                              <div className="bg-slate-50 border border-slate-200/60 rounded-xl p-3 flex flex-col gap-1 text-[11px] text-text-secondary">
+                              <div className="bg-bg-page border border-border-default/60 rounded-xl p-3 flex flex-col gap-1 text-[11px] text-text-secondary">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-semibold text-[11px]">Supported Formats:</span>
-                                  <span className="font-medium text-text-primary text-[11px] bg-slate-200/50 px-1.5 py-0.5 rounded">{getFormatSpecs()?.formats}</span>
+                                  <span className="font-normal text-[11px]">Supported Formats:</span>
+                                  <span className="font-normal text-text-primary text-[11px] bg-border-default/50 px-1.5 py-0.5 rounded">{getFormatSpecs()?.formats}</span>
                                 </div>
                                 <div className="flex items-center justify-between mt-0.5">
-                                  <span className="font-semibold text-[11px]">File Size:</span>
-                                  <span className="font-medium text-text-primary text-[11px]">{getFormatSpecs()?.size}</span>
+                                  <span className="font-normal text-[11px]">File Size:</span>
+                                  <span className="font-normal text-text-primary text-[11px]">{getFormatSpecs()?.size}</span>
                                 </div>
                                 <div className="flex items-center justify-between mt-0.5">
-                                  <span className="font-semibold text-[11px]">Dimensions / Limits:</span>
-                                  <span className="font-medium text-text-primary text-[11px] text-right">{getFormatSpecs()?.dimensions}</span>
+                                  <span className="font-normal text-[11px]">Dimensions / Limits:</span>
+                                  <span className="font-normal text-text-primary text-[11px] text-right">{getFormatSpecs()?.dimensions}</span>
                                 </div>
-                                <div className="flex items-center justify-between mt-0.5 border-t border-slate-200/40 pt-1">
-                                  <span className="font-semibold text-[11px]">Restrictions:</span>
-                                  <span className="font-medium text-primary text-[11px]">{getFormatSpecs()?.extra}</span>
+                                <div className="flex items-center justify-between mt-0.5 border-t border-border-default/40 pt-1">
+                                  <span className="font-normal text-[11px]">Restrictions:</span>
+                                  <span className="font-normal text-primary text-[11px]">{getFormatSpecs()?.extra}</span>
                                 </div>
                               </div>
                             )}
@@ -2092,7 +2092,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 {uploadedImages.map((img, idx) => (
                                   <div 
                                     key={idx} 
-                                    className="group relative h-[120px] rounded-xl overflow-hidden border border-border-default bg-slate-50 shadow-sm"
+                                    className="group relative h-[120px] rounded-xl overflow-hidden border border-border-default bg-bg-page shadow-sm"
                                   >
                                     <img src={img} alt={`Carousel item ${idx + 1}`} className="w-full h-full object-cover" />
                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
@@ -2104,7 +2104,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                           setIsEditingCropIndex(idx);
                                           setCropModalOpen(true);
                                         }}
-                                        className="p-1.5 rounded-full bg-white text-text-primary hover:bg-slate-100 transition-colors cursor-pointer"
+                                        className="p-1.5 rounded-full bg-bg-surface text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                                         title="Crop image"
                                       >
                                         <Crop className="w-4 h-4" />
@@ -2117,13 +2117,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                             setActiveCarouselIndex(Math.max(0, uploadedImages.length - 2));
                                           }
                                         }}
-                                        className="p-1.5 rounded-full bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer"
+                                        className="p-1.5 rounded-full bg-error-strong text-white hover:bg-error-strong transition-colors cursor-pointer"
                                         title="Delete image"
                                       >
                                         <Trash2 className="w-4 h-4" />
                                       </button>
                                     </div>
-                                    <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                    <div className="absolute top-2 left-2 bg-black/60 text-white text-[10px] font-normal px-1.5 py-0.5 rounded">
                                       {idx + 1}
                                     </div>
                                   </div>
@@ -2133,19 +2133,19 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 <button
                                   type="button"
                                   onClick={() => fileInputRef.current?.click()}
-                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-emphasis bg-white transition-all hover:border-primary hover:bg-primary/5 text-text-secondary hover:text-primary shadow-sm"
+                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border-emphasis bg-bg-surface transition-all hover:border-primary hover:bg-primary/5 text-text-secondary hover:text-primary shadow-sm"
                                 >
                                   <Plus className="w-6 h-6" />
-                                  <span className="text-[11px] font-bold">Add Image</span>
+                                  <span className="text-[11px] font-normal">Add Image</span>
                                 </button>
                                 {/* Add from BAM Card */}
                                 <button
                                   type="button"
                                   onClick={openBamModal}
-                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/40 transition-all hover:border-primary hover:bg-blue-50 text-[#1867FF] shadow-sm"
+                                  className="flex h-[120px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-primary/25 bg-primary-container/40 transition-all hover:border-primary hover:bg-primary-container text-primary shadow-sm"
                                 >
                                   <FolderOpen className="w-5 h-5" />
-                                  <span className="text-[11px] font-bold">From BAM</span>
+                                  <span className="text-[11px] font-normal">From BAM</span>
                                 </button>
                               </div>
                               <span className="text-[11px] text-text-tertiary">Uploaded {uploadedImages.length} images. Click 'Add Image' or 'From BAM' to add more.</span>
@@ -2155,7 +2155,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             <div>
                               {(uploadedImages.length > 0 || uploadedVideo) ? (
                                 /* Active Loaded preview state */
-                                <div className="relative rounded-2xl border border-border-default overflow-hidden bg-slate-50 p-4 flex flex-col md:flex-row items-center gap-5 shadow-sm">
+                                <div className="relative rounded-xl border border-border-default overflow-hidden bg-bg-page p-4 flex flex-col md:flex-row items-center gap-5 shadow-sm">
                                   <div className="w-full md:w-[200px] h-[156px] rounded-xl overflow-hidden border border-border-emphasis bg-black flex items-center justify-center shrink-0 relative">
                                     {uploadedVideo ? (
                                       <div className="w-full h-full overflow-hidden relative flex items-center justify-center">
@@ -2174,7 +2174,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     )}
                                   </div>
                                   <div className="flex flex-col items-start gap-2">
-                                    <h4 className="font-semibold text-text-primary text-[14px]">
+                                    <h4 className="font-normal text-text-primary text-[14px]">
                                       {uploadedVideo ? 'Video File Uploaded' : 'Image File Uploaded'}
                                     </h4>
                                     <p className="text-[11px] text-text-tertiary">
@@ -2190,7 +2190,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                             setIsEditingCropIndex(0);
                                             setCropModalOpen(true);
                                           }}
-                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
+                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-normal text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                                         >
                                           <Crop className="w-3.5 h-3.5 shrink-0" />
                                           Crop Video
@@ -2204,7 +2204,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                             setIsEditingCropIndex(0);
                                             setCropModalOpen(true);
                                           }}
-                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-semibold text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
+                                          className="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-xl text-xs font-normal text-primary transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                                         >
                                           <Crop className="w-3.5 h-3.5 shrink-0" />
                                           Crop Image
@@ -2213,14 +2213,14 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                       <button 
                                         type="button"
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="px-3 py-1.5 bg-white border border-border-default rounded-xl text-xs font-semibold text-text-secondary hover:border-border-emphasis hover:bg-slate-50 transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                                        className="px-3 py-1.5 bg-bg-surface border border-border-default rounded-xl text-xs font-normal text-text-secondary hover:border-border-emphasis hover:bg-bg-surface-secondary transition-all cursor-pointer shadow-xs whitespace-nowrap"
                                       >
                                         Replace File
                                       </button>
                                       <button 
                                         type="button"
                                         onClick={openBamModal}
-                                        className="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-xl text-xs font-semibold text-[#1867FF] hover:bg-blue-100 transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
+                                        className="px-3 py-1.5 bg-primary-container border border-primary/25 rounded-xl text-xs font-normal text-primary hover:bg-primary-container transition-all cursor-pointer shadow-xs flex items-center gap-1.5 whitespace-nowrap"
                                       >
                                         <FolderOpen className="w-3.5 h-3.5 shrink-0" />
                                         From BAM
@@ -2237,7 +2237,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                             return copy;
                                           });
                                         }}
-                                        className="px-3 py-1.5 bg-red-50 text-red-600 rounded-xl text-xs font-semibold hover:bg-red-100 transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+                                        className="px-3 py-1.5 bg-error-container text-on-error-container rounded-xl text-xs font-normal hover:bg-error-container transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                                       >
                                         <Trash2 className="w-3.5 h-3.5 shrink-0" />
                                         Delete
@@ -2251,14 +2251,14 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                   onDragOver={handleDragOver}
                                   onDrop={handleDrop}
                                   onClick={() => fileInputRef.current?.click()}
-                                  className={`group relative flex h-[240px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed bg-white transition-all hover:border-primary hover:bg-primary/5 overflow-hidden shadow-inner ${
-                                    formErrors.media ? 'border-red-500 bg-red-50/20' : 'border-border-emphasis'
+                                  className={`group relative flex h-[240px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed bg-bg-surface transition-all hover:border-primary hover:bg-primary/5 overflow-hidden shadow-inner ${
+                                    formErrors.media ? 'border-error bg-error-container/20' : 'border-border-emphasis'
                                   }`}
                                 >
                                   <div className="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary mb-1 transition-transform group-hover:scale-110">
                                     <UploadCloud className="w-6 h-6" />
                                   </div>
-                                  <span className="font-semibold text-text-primary text-[14px]">
+                                  <span className="font-normal text-text-primary text-[14px]">
                                     {postType === 'Video' || postType === 'Reel' ? 'Drag & Drop Video Here' : 'Drag & Drop Image Here'}
                                   </span>
                                   <div className="flex flex-wrap items-center justify-center gap-2 z-20 mt-0.5">
@@ -2271,7 +2271,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                         e.stopPropagation();
                                         openBamModal();
                                       }}
-                                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1867FF] text-[11.5px] font-semibold transition-colors cursor-pointer"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary-container hover:bg-primary-container border border-primary/25 text-primary text-[12px] font-normal transition-colors cursor-pointer"
                                     >
                                       <FolderOpen className="w-3.5 h-3.5" />
                                       Select from BAM
@@ -2281,10 +2281,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                   {/* Story/Reel overlay guidelines */}
                                   {selectedRatio === '9:16' && (
                                     <div className="absolute inset-x-0 bottom-0 top-0 pointer-events-none z-10 flex flex-col justify-between p-3">
-                                      <div className="border border-red-500/20 bg-red-500/5 text-[9px] text-red-600 font-bold uppercase tracking-widest text-center py-1 rounded">
+                                      <div className="border border-error/20 bg-error/5 text-[10px] text-on-error-container font-normal uppercase tracking-widest text-center py-1 rounded">
                                         Safe Header (Instagram Story Overlay)
                                       </div>
-                                      <div className="border border-red-500/20 bg-red-500/5 text-[9px] text-red-600 font-bold uppercase tracking-widest text-center py-1 rounded">
+                                      <div className="border border-error/20 bg-error/5 text-[10px] text-on-error-container font-normal uppercase tracking-widest text-center py-1 rounded">
                                         Safe Footer (Profile & Actions Overlay)
                                       </div>
                                     </div>
@@ -2292,7 +2292,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 </div>
                               )}
                               {formErrors.media && (
-                                <span className="text-[12px] text-red-500 font-semibold mt-1.5 block">{formErrors.media}</span>
+                                <span className="text-[12px] text-error font-normal mt-1.5 block">{formErrors.media}</span>
                               )}
                             </div>
                           )}
@@ -2303,7 +2303,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
                             onClick={() => setExpandedSteps([1])}
-                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-normal transition-colors cursor-pointer"
                           >
                             Back to Channels
                           </button>
@@ -2323,7 +2323,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 setToast({ message: firstErr, type: 'error' });
                               }
                             }}
-                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-normal hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
                             Next
                             <ChevronRight className="w-4 h-4" />
@@ -2337,15 +2337,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               </div>
 
               {/* Step 3: Content & Copywriter */}
-              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(3) ? 'z-20' : 'z-10'}`}>
+              <div className={`bg-bg-surface rounded-xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(3) ? 'z-20' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(3)}
-                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                  className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 3</span>
+                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 3</span>
                     <div>
-                      <h3 className="font-semibold text-text-primary text-[16px]">Content & Copywriter</h3>
+                      <h3 className="font-normal text-text-primary text-[16px]">Content & Copywriter</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {title ? `Title: ${title.substring(0, 30)}${title.length > 30 ? '...' : ''}` : 'Draft post details and customize content'}
                       </p>
@@ -2363,12 +2363,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="border-t border-border-default overflow-visible"
                     >
-                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                      <div className="p-6 flex flex-col gap-6 bg-bg-surface">
 
                         {/* Post Request Title — matches existing field style */}
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[13px] font-semibold text-text-secondary">
-                            Post Request Title{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
+                          <label className="text-[13px] font-normal text-text-secondary">
+                            Post Request Title{postType !== 'Cover Image' && <span className="text-error"> *</span>}
                           </label>
                           <input
                             type="text"
@@ -2385,27 +2385,27 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               }
                             }}
                             placeholder="Enter a post request title..."
-                            className={`w-full rounded-xl border bg-white px-4 py-3 text-[14px] text-text-primary font-medium outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
-                              formErrors.title ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
+                            className={`w-full rounded-xl border bg-bg-surface px-4 py-3 text-[14px] text-text-primary font-normal outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
+                              formErrors.title ? 'border-error ring-2 ring-red-500/20' : 'border-border-default'
                             }`}
                           />
                           {formErrors.title && (
-                            <span className="text-[11px] text-red-500 font-semibold">{formErrors.title}</span>
+                            <span className="text-[11px] text-error font-normal">{formErrors.title}</span>
                           )}
                         </div>
 
                         {/* Caption & Hashtags with Placeholder dropdown — matches existing field style */}
                         <div className="flex flex-col gap-1.5 relative">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <label className="text-[13px] font-semibold text-text-secondary">
-                              Caption &amp; Hashtags{postType !== 'Cover Image' && <span className="text-red-500"> *</span>}
+                            <label className="text-[13px] font-normal text-text-secondary">
+                              Caption &amp; Hashtags{postType !== 'Cover Image' && <span className="text-error"> *</span>}
                             </label>
                             {/* Placeholder dropdown button */}
                             <div className="relative">
                               <button
                                 type="button"
                                 onClick={() => setIsPlaceholderOpen(p => !p)}
-                                className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border-default bg-white text-[11px] font-bold text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-colors cursor-pointer shadow-sm"
+                                className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border-default bg-bg-surface text-[11px] font-normal text-text-secondary hover:bg-bg-surface-secondary hover:border-border-emphasis transition-colors cursor-pointer shadow-sm"
                               >
                                 <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
                                 Placeholder
@@ -2418,10 +2418,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
                                     exit={{ opacity: 0, y: 4, scale: 0.97 }}
                                     transition={{ duration: 0.14, ease: 'easeOut' }}
-                                    className="absolute right-0 top-full mt-1.5 min-w-[264px] w-max bg-white border border-border-default shadow-xl shadow-slate-900/8 rounded-xl py-1.5 z-50 overflow-hidden"
+                                    className="absolute right-0 top-full mt-1.5 min-w-[264px] w-max bg-bg-surface border border-border-default shadow-xl shadow-slate-900/8 rounded-xl py-1.5 z-50 overflow-hidden"
                                   >
                                     <div className="px-3 pb-1.5 pt-0.5">
-                                      <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Insert placeholder</span>
+                                      <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">Insert placeholder</span>
                                     </div>
                                     {PLACEHOLDERS.map(ph => (
                                       <button
@@ -2430,8 +2430,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                         onClick={() => insertPlaceholder(ph.value)}
                                         className="w-full text-left flex items-center justify-between gap-3 px-3 py-2 hover:bg-bg-surface-secondary transition-colors cursor-pointer group whitespace-nowrap"
                                       >
-                                        <span className="text-[12.5px] font-medium text-text-secondary group-hover:text-text-primary">{ph.label}</span>
-                                        <span className="text-[10.5px] font-mono text-text-tertiary bg-slate-100 px-1.5 py-0.5 rounded">{ph.value}</span>
+                                        <span className="text-[13px] font-normal text-text-secondary group-hover:text-text-primary">{ph.label}</span>
+                                        <span className="text-[11px] font-mono text-text-tertiary bg-bg-surface-secondary px-1.5 py-0.5 rounded">{ph.value}</span>
                                       </button>
                                     ))}
                                   </motion.div>
@@ -2455,8 +2455,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               }
                             }}
                             placeholder="Type caption copy, call-to-actions, or #hashtags here..."
-                            className={`w-full h-[150px] resize-none rounded-xl border bg-white px-4 py-3 text-[14px] text-text-primary outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
-                              formErrors.caption ? 'border-red-500 ring-2 ring-red-500/20' : 'border-border-default'
+                            className={`w-full h-[150px] resize-none rounded-xl border bg-bg-surface px-4 py-3 text-[14px] text-text-primary outline-none focus:border-primary focus:ring-4 focus:ring-primary-container transition-all ${
+                              formErrors.caption ? 'border-error ring-2 ring-red-500/20' : 'border-border-default'
                             }`}
                           />
                           
@@ -2465,24 +2465,24 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             <div className="flex items-center gap-4 flex-wrap">
                               {/* Character Limit */}
                               <div className="flex flex-col">
-                                <span className={`text-[11px] font-semibold ${isOverCharLimit ? 'text-red-500 font-bold' : 'text-text-tertiary'}`}>
+                                <span className={`text-[11px] font-normal ${isOverCharLimit ? 'text-error font-normal' : 'text-text-tertiary'}`}>
                                   Chars: {currentChars} / {selectedPlatforms.includes('instagram') ? MAX_IG_CHARS : 'Unlimited'}
                                 </span>
                               </div>
                               {/* Hashtags Counter */}
                               <div className="flex flex-col">
-                                <span className={`text-[11px] font-semibold ${isOverHashtagLimit ? 'text-red-500 font-bold' : 'text-text-tertiary'}`}>
+                                <span className={`text-[11px] font-normal ${isOverHashtagLimit ? 'text-error font-normal' : 'text-text-tertiary'}`}>
                                   Hashtags: {currentHashtags} / {MAX_HASHTAGS}
                                 </span>
                               </div>
                               {/* Hook warning */}
                               <div className="flex items-center gap-1">
-                                <span className={`text-[11px] font-semibold ${currentChars > HOOK_LIMIT ? 'text-amber-600' : 'text-text-tertiary'}`}>
+                                <span className={`text-[11px] font-normal ${currentChars > HOOK_LIMIT ? 'text-on-warning-container' : 'text-text-tertiary'}`}>
                                   Hook: {Math.min(currentChars, HOOK_LIMIT)} / {HOOK_LIMIT}
                                 </span>
                                 {currentChars > HOOK_LIMIT && (
                                   <div className="group relative">
-                                    <Info className="w-3.5 h-3.5 text-amber-500 cursor-pointer" />
+                                    <Info className="w-3.5 h-3.5 text-warning cursor-pointer" />
                                     <div className="absolute left-1/2 -top-1 -translate-y-full -translate-x-1/2 w-[220px] bg-slate-800 text-white text-[10px] p-2 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20 shadow-lg pointer-events-none">
                                       Texts exceeding {HOOK_LIMIT} characters are collapsed behind "more" on mobile feeds.
                                     </div>
@@ -2493,25 +2493,25 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             
                             {/* Limits Error Alert */}
                             {isOverHashtagLimit && (
-                              <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Over hashtag limit</span>
+                              <span className="text-[10px] font-normal text-on-error-container bg-error-container px-2 py-0.5 rounded border border-error/30">Over hashtag limit</span>
                             )}
                             {isOverCharLimit && (
-                              <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">Over Instagram character limit</span>
+                              <span className="text-[10px] font-normal text-on-error-container bg-error-container px-2 py-0.5 rounded border border-error/30">Over Instagram character limit</span>
                             )}
                           </div>
 
                           {/* AI Hashtag Suggestions Panel (Always Visible) */}
-                          <div className="mt-2 rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-violet-50/40 p-3.5 shadow-2xs space-y-2.5">
+                          <div className="mt-2 rounded-xl border border-primary/80 bg-gradient-to-br from-blue-50/60 via-white to-violet-50/40 p-3.5 shadow-2xs space-y-2.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="w-6 h-6 rounded-lg bg-blue-100/80 text-[#1867FF] flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-lg bg-primary-container/80 text-primary flex items-center justify-center shrink-0">
                                   <Sparkles className={`w-3.5 h-3.5 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
                                 </span>
                                 <div className="min-w-0">
-                                  <div className="text-[12px] font-bold text-slate-800 leading-tight">
+                                  <div className="text-[12px] font-normal text-text-primary leading-tight">
                                     AI Suggested Hashtags
                                   </div>
-                                  <div className="text-[10.5px] text-slate-500 truncate">
+                                  <div className="text-[11px] text-text-secondary truncate">
                                     Based on: {aiContextSummary}
                                   </div>
                                 </div>
@@ -2521,7 +2521,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 <button
                                   type="button"
                                   onClick={handleRegenerateAiHashtags}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[11px] font-normal text-text-secondary cursor-pointer"
                                   title="Generate different hashtag mix"
                                 >
                                   <RotateCcw className={`w-3 h-3 ${isGeneratingHashtags ? 'animate-spin' : ''}`} />
@@ -2530,7 +2530,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 <button
                                   type="button"
                                   onClick={appendAllAiHashtags}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shadow-2xs"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-dark text-white text-[11px] font-normal cursor-pointer shadow-2xs"
                                 >
                                   <Plus className="w-3 h-3" />
                                   Insert All
@@ -2547,17 +2547,17 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     type="button"
                                     onClick={() => appendSingleHashtag(tag)}
                                     disabled={isAdded}
-                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-all ${
+                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-normal border transition-all ${
                                       isAdded
-                                        ? 'bg-blue-50 border-blue-200 text-[#1867FF] cursor-default'
-                                        : 'bg-white border-slate-200/90 text-slate-700 hover:border-[#1867FF] hover:text-[#1867FF] hover:bg-blue-50/40 cursor-pointer'
+                                        ? 'bg-primary-container border-primary/25 text-primary cursor-default'
+                                        : 'bg-bg-surface border-border-default/90 text-text-secondary hover:border-primary hover:text-primary hover:bg-primary-container/40 cursor-pointer'
                                     }`}
                                   >
                                     <span>{tag}</span>
                                     {isAdded ? (
                                       <Check className="w-3 h-3" strokeWidth={3} />
                                     ) : (
-                                      <Plus className="w-3 h-3 text-slate-400" />
+                                      <Plus className="w-3 h-3 text-text-tertiary" />
                                     )}
                                   </button>
                                 );
@@ -2566,7 +2566,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           </div>
 
                           {formErrors.caption && (
-                            <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.caption}</span>
+                            <span className="text-[12px] text-error font-normal mt-1 block">{formErrors.caption}</span>
                           )}
                         </div>
 
@@ -2574,7 +2574,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                         <div className="flex justify-between items-center pt-2 border-t border-border-default">
                           <button 
                             onClick={() => setExpandedSteps([2])}
-                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-normal transition-colors cursor-pointer"
                           >
                             Back to Media
                           </button>
@@ -2595,7 +2595,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 setToast({ message: firstErr, type: 'error' });
                               }
                             }}
-                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
+                            className="px-5 py-2 rounded-xl bg-primary text-white text-[13px] font-normal hover:bg-primary-dark transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shadow-primary/10"
                           >
                             Next
                             <ChevronRight className="w-4 h-4" />
@@ -2609,15 +2609,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               </div>
 
               {/* Step 4: Scheduling & Launch */}
-              <div className={`bg-white rounded-3xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(4) ? 'z-10' : 'z-10'}`}>
+              <div className={`bg-bg-surface rounded-xl shadow-sm border border-border-default transition-all duration-300 relative ${expandedSteps.includes(4) ? 'z-10' : 'z-10'}`}>
                 <button 
                   onClick={() => toggleStep(4)}
-                  className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-slate-50/50 transition-colors text-left outline-none cursor-pointer"
+                  className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 4</span>
+                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 4</span>
                     <div>
-                      <h3 className="font-semibold text-text-primary text-[16px]">Scheduling & Launch</h3>
+                      <h3 className="font-normal text-text-primary text-[16px]">Scheduling & Launch</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {publishType === 'publish-now' ? 'Publish instantly upon review' : `Scheduled for ${scheduleTime.replace('T', ' ')}`}
                       </p>
@@ -2635,11 +2635,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       transition={{ duration: 0.25, ease: 'easeInOut' }}
                       className="border-t border-border-default overflow-visible"
                     >
-                      <div className="p-6 flex flex-col gap-6 bg-[#FCFDFE]">
+                      <div className="p-6 flex flex-col gap-6 bg-bg-surface">
                         
                         {/* Publishing Toggles */}
                         <div>
-                          <label className="text-[13px] font-semibold text-text-secondary block mb-3">Publish Timing</label>
+                          <label className="text-[13px] font-normal text-text-secondary block mb-3">Publish Timing</label>
                           <div className="flex gap-4">
                             {/* Publish Now Option */}
                             <button
@@ -2653,8 +2653,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               }}
                               className={`flex-1 flex items-center justify-between p-4 rounded-xl border-2 transition-all cursor-pointer ${
                                 publishType === 'publish-now' 
-                                ? 'border-primary bg-primary/5 shadow-sm font-semibold' 
-                                : 'border-border-default bg-white hover:border-border-emphasis'
+                                ? 'border-primary bg-primary/5 shadow-sm font-normal' 
+                                : 'border-border-default bg-bg-surface hover:border-border-emphasis'
                               }`}
                             >
                               <div className="flex items-center gap-3">
@@ -2671,8 +2671,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               onClick={() => setPublishType('schedule')}
                               className={`flex-1 flex items-center justify-between p-4 rounded-xl border-2 transition-all cursor-pointer ${
                                 publishType === 'schedule' 
-                                ? 'border-primary bg-primary/5 shadow-sm font-semibold' 
-                                : 'border-border-default bg-white hover:border-border-emphasis'
+                                ? 'border-primary bg-primary/5 shadow-sm font-normal' 
+                                : 'border-border-default bg-bg-surface hover:border-border-emphasis'
                               }`}
                             >
                               <div className="flex items-center gap-3">
@@ -2693,13 +2693,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: 'auto' }}
                               exit={{ opacity: 0, height: 0 }}
-                              className="overflow-visible bg-white border border-border-default rounded-2xl p-5 flex flex-col gap-5 shadow-inner"
+                              className="overflow-visible bg-bg-surface border border-border-default rounded-xl p-5 flex flex-col gap-5 shadow-inner"
                             >
                               <div className="flex flex-col gap-4">
-                                <label className="text-[13px] font-semibold text-text-secondary">Select Publication Date & Time <span className="text-red-500">*</span></label>
+                                <label className="text-[13px] font-normal text-text-secondary">Select Publication Date & Time <span className="text-error">*</span></label>
                                 
                                 {/* Custom Inline Calendar */}
-                                <div className="flex flex-col md:flex-row gap-6 items-start bg-slate-50/50 p-4 rounded-2xl border border-slate-100/50 custom-inline-calendar-wrapper relative">
+                                <div className="flex flex-col md:flex-row gap-6 items-start bg-bg-page/50 p-4 rounded-xl border border-border-default/50 custom-inline-calendar-wrapper relative">
                                   <style>{`
                                     .custom-inline-calendar-wrapper .rdp-root {
                                       margin: 0;
@@ -2716,7 +2716,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     }
                                     .custom-inline-calendar-wrapper .rdp-month_caption {
                                       font-size: 13.5px;
-                                      font-weight: 700;
+                                      font-weight: 400;
                                       color: #334155;
                                       text-align: left;
                                       margin-left: 6px;
@@ -2725,7 +2725,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     }
                                     .custom-inline-calendar-wrapper .rdp-weekday {
                                       font-size: 10.5px;
-                                      font-weight: 700;
+                                      font-weight: 400;
                                       color: #94a3b8;
                                       width: 38px;
                                       height: 38px;
@@ -2739,7 +2739,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     }
                                     .custom-inline-calendar-wrapper .rdp-day_button {
                                       font-size: 12px;
-                                      font-weight: 500;
+                                      font-weight: 400;
                                       color: #334155;
                                       width: 38px;
                                       height: 38px;
@@ -2756,7 +2756,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     .custom-inline-calendar-wrapper .rdp-selected .rdp-day_button {
                                       background-color: #1976D2 !important;
                                       color: white !important;
-                                      font-weight: 700 !important;
+                                      font-weight: 400 !important;
                                       border-radius: 9999px !important;
                                       border: none !important;
                                     }
@@ -2830,15 +2830,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     }}
                                   />
                                   
-                                  <div className="flex flex-col gap-4 w-full md:w-auto md:min-w-[160px] md:border-l md:border-slate-200 md:pl-6 pt-4 md:pt-2">
+                                  <div className="flex flex-col gap-4 w-full md:w-auto md:min-w-[160px] md:border-l md:border-border-default md:pl-6 pt-4 md:pt-2">
                                     <div className="flex flex-col gap-2">
-                                      <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Selected Date</span>
-                                      <span className="text-[14px] font-bold text-text-primary">
+                                      <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Selected Date</span>
+                                      <span className="text-[14px] font-normal text-text-primary">
                                         {selectedDate ? format(selectedDate, 'MMM dd, yyyy') : 'No date selected'}
                                       </span>
                                     </div>
                                     <div className="flex flex-col gap-2">
-                                      <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Schedule Time</span>
+                                      <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Schedule Time</span>
                                       <input 
                                         type="time" 
                                         value={selectedTime}
@@ -2855,20 +2855,20 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                             });
                                           }
                                         }}
-                                        className="w-full rounded-xl border border-border-default px-3 py-2 text-[13px] font-semibold text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white hover:bg-slate-50 transition-colors"
+                                        className="w-full rounded-xl border border-border-default px-3 py-2 text-[13px] font-normal text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-bg-surface hover:bg-bg-surface-secondary transition-colors"
                                       />
                                     </div>
                                   </div>
                                 </div>
 
                                 {formErrors.schedule && (
-                                  <span className="text-[12px] text-red-500 font-semibold mt-1 block">{formErrors.schedule}</span>
+                                  <span className="text-[12px] text-error font-normal mt-1 block">{formErrors.schedule}</span>
                                 )}
                               </div>
 
                               {/* Presets Grid */}
                               <div>
-                                <span className="text-[11px] font-bold text-text-tertiary block mb-2">QUICK SCHEDULE PRESETS</span>
+                                <span className="text-[11px] font-normal text-text-tertiary block mb-2">QUICK SCHEDULE PRESETS</span>
                                 <div className="grid grid-cols-3 gap-2">
                                   {[
                                     { label: 'Tonight (7 PM)', time: '2026-06-10T19:00' },
@@ -2885,10 +2885,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                           return copy;
                                         });
                                       }}
-                                      className={`px-3 py-2 rounded-lg text-[11px] font-semibold border text-center transition-all cursor-pointer ${
+                                      className={`px-3 py-2 rounded-lg text-[11px] font-normal border text-center transition-all cursor-pointer ${
                                         scheduleTime === preset.time 
                                         ? 'bg-primary/10 border-primary text-primary' 
-                                        : 'bg-white border-border-default text-text-secondary hover:bg-slate-50'
+                                        : 'bg-bg-surface border-border-default text-text-secondary hover:bg-bg-surface-secondary'
                                       }`}
                                     >
                                       {preset.label}
@@ -2905,7 +2905,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           className={`flex items-center justify-between gap-4 p-4 rounded-xl border-2 transition-all cursor-pointer select-none ${
                             postToBam
                               ? 'border-primary bg-primary/5 shadow-sm'
-                              : 'border-border-default bg-white hover:border-border-emphasis'
+                              : 'border-border-default bg-bg-surface hover:border-border-emphasis'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
@@ -2916,32 +2916,32 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               className="sr-only"
                             />
                             <div
-                              className={`flex h-5 w-5 items-center justify-center rounded-[6px] border-2 transition-all shrink-0 ${
+                              className={`flex h-5 w-5 items-center justify-center rounded-md border-2 transition-all shrink-0 ${
                                 postToBam
                                   ? 'bg-primary border-primary text-white shadow-2xs'
-                                  : 'border-border-emphasis bg-white'
+                                  : 'border-border-emphasis bg-bg-surface'
                               }`}
                             >
                               {postToBam && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                             </div>
                             <div className="min-w-0">
                               <span
-                                className={`block text-[13.5px] font-semibold leading-tight ${
+                                className={`block text-[14px] font-normal leading-tight ${
                                   postToBam ? 'text-primary' : 'text-text-primary'
                                 }`}
                               >
                                 Also post to BAM module
                               </span>
-                              <span className="block text-[11.5px] text-text-tertiary mt-0.5">
+                              <span className="block text-[12px] text-text-tertiary mt-0.5">
                                 Save this same creative, caption, and hashtags into the BAM repository
                               </span>
                             </div>
                           </div>
                           <span
-                            className={`px-2.5 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider shrink-0 border ${
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-normal uppercase tracking-wider shrink-0 border ${
                               postToBam
                                 ? 'bg-primary text-white border-primary'
-                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                                : 'bg-bg-surface-secondary text-text-secondary border-border-default'
                             }`}
                           >
                             BAM
@@ -2952,7 +2952,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                         <div className="flex justify-start pt-2 border-t border-border-default">
                           <button 
                             onClick={() => setExpandedSteps([3])}
-                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-slate-100 text-[13px] font-semibold transition-colors cursor-pointer"
+                            className="px-4 py-2 rounded-xl text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-normal transition-colors cursor-pointer"
                           >
                             Back to Content
                           </button>
@@ -2976,15 +2976,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
           <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />
 
           {/* Theme & Platform Mockup Switcher controls */}
-          <div className="mb-4 bg-white/80 backdrop-blur-sm p-1.5 rounded-2xl flex items-center justify-between gap-4 border border-border-default shadow-sm z-10 w-[340px]">
+          <div className="mb-4 bg-bg-surface/80 backdrop-blur-sm p-1.5 rounded-xl flex items-center justify-between gap-4 border border-border-default shadow-sm z-10 w-[340px]">
             
             {/* Platform Tabs */}
-            <div className="flex bg-slate-100 p-0.5 rounded-xl">
+            <div className="flex bg-bg-surface-secondary p-0.5 rounded-xl">
               <button 
                 onClick={() => setPreviewPlatform('facebook')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all outline-none cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-normal transition-all outline-none cursor-pointer ${
                   previewPlatform === 'facebook' 
-                  ? 'bg-white text-[#1877F2] shadow-sm font-extrabold' 
+                  ? 'bg-bg-surface text-[#1877F2] shadow-sm font-normal' 
                   : 'text-text-tertiary hover:text-text-secondary'
                 }`}
               >
@@ -2993,9 +2993,9 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               </button>
               <button 
                 onClick={() => setPreviewPlatform('instagram')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all outline-none cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-normal transition-all outline-none cursor-pointer ${
                   previewPlatform === 'instagram' 
-                  ? 'bg-white text-[#E1306C] shadow-sm font-extrabold' 
+                  ? 'bg-bg-surface text-[#E1306C] shadow-sm font-normal' 
                   : 'text-text-tertiary hover:text-text-secondary'
                 }`}
               >
@@ -3005,11 +3005,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             </div>
 
             {/* Dark Mode toggle button */}
-            <div className="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200/50">
+            <div className="flex bg-bg-surface-secondary p-0.5 rounded-xl border border-border-default/50">
               <button 
                 onClick={() => setPreviewTheme('light')}
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
-                  previewTheme === 'light' ? 'bg-white text-amber-500 shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
+                  previewTheme === 'light' ? 'bg-bg-surface text-warning shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
                 }`}
                 title="Light Mode"
               >
@@ -3018,7 +3018,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               <button 
                 onClick={() => setPreviewTheme('dark')}
                 className={`p-1.5 rounded-lg transition-all cursor-pointer ${
-                  previewTheme === 'dark' ? 'bg-white text-indigo-500 shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
+                  previewTheme === 'dark' ? 'bg-bg-surface text-indigo-500 shadow-sm' : 'text-text-tertiary hover:text-text-secondary'
                 }`}
                 title="Dark Mode"
               >
@@ -3045,13 +3045,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
               {/* Screen Body Container */}
               <div className={`flex-1 flex flex-col overflow-hidden relative select-none ${
-                previewTheme === 'dark' ? 'bg-black text-[#F5F5F5]' : 'bg-white text-[#1D1D1D]'
+                previewTheme === 'dark' ? 'bg-black text-[#F5F5F5]' : 'bg-bg-surface text-text-primary'
               }`}>
                 
                 {/* Status Bar */}
-                <div className="h-10 pt-5 px-6 flex justify-between items-center text-[10px] font-bold tracking-tight shrink-0 z-20">
-                  <span className={previewTheme === 'dark' ? 'text-white' : 'text-slate-900'}>15:46</span>
-                  <div className={`flex items-center gap-1.5 ${previewTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+                <div className="h-10 pt-5 px-6 flex justify-between items-center text-[10px] font-normal tracking-tight shrink-0 z-20">
+                  <span className={previewTheme === 'dark' ? 'text-white' : 'text-text-primary'}>15:46</span>
+                  <div className={`flex items-center gap-1.5 ${previewTheme === 'dark' ? 'text-white' : 'text-text-primary'}`}>
                     <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.64 10.49 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
                     <div className="w-4.5 h-2.5 border rounded-sm p-0.5 flex items-center"><div className="h-full w-full bg-current rounded-2xs" /></div>
                   </div>
@@ -3066,17 +3066,17 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       
                       {/* FB Post Card */}
                       <div className={`flex flex-col border-b ${
-                        previewTheme === 'dark' ? 'border-neutral-800 bg-neutral-900/50' : 'border-slate-100 bg-white'
+                        previewTheme === 'dark' ? 'border-neutral-800 bg-neutral-900/50' : 'border-border-default bg-bg-surface'
                       }`}>
                         
                         {/* Profile Info Header */}
                         <div className="p-3.5 pb-2.5 flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
-                            <div className="h-9 w-9 rounded-full bg-[#1877F2] text-white flex items-center justify-center font-bold text-[14px] shadow-sm select-none">
+                            <div className="h-9 w-9 rounded-full bg-[#1877F2] text-white flex items-center justify-center font-normal text-[14px] shadow-sm select-none">
                               F
                             </div>
                             <div className="flex flex-col">
-                              <span className="text-[13px] font-semibold leading-tight flex items-center gap-1">
+                              <span className="text-[13px] font-normal leading-tight flex items-center gap-1">
                                 {selectedOutletNames.length === 0 
                                   ? 'No Outlets' 
                                   : selectedOutletNames.length === OUTLETS_LIST.length 
@@ -3085,31 +3085,31 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               </span>
                               <div className="flex items-center gap-1 text-[10px] text-text-tertiary mt-0.5">
                                 <span>Just now</span>
-                                <span className="text-text-tertiary font-bold">•</span>
+                                <span className="text-text-tertiary font-normal">•</span>
                                 <Globe className="h-2.5 w-2.5 text-text-tertiary" />
                               </div>
                             </div>
                           </div>
-                          <button className="text-text-secondary text-[16px] font-bold h-7 w-7 rounded-full flex items-center justify-center hover:bg-slate-100 active:scale-95 cursor-pointer">⋮</button>
+                          <button className="text-text-secondary text-[16px] font-normal h-7 w-7 rounded-full flex items-center justify-center hover:bg-bg-surface-secondary active:scale-95 cursor-pointer">⋮</button>
                         </div>
 
                         {/* Title (Only FB displays Title before body text) */}
                         {title.trim() && (
                           <div className="px-3.5 pb-1.5">
-                            <h3 className="font-bold text-[14px] leading-snug">{title}</h3>
+                            <h3 className="font-normal text-[14px] leading-snug">{title}</h3>
                           </div>
                         )}
 
                         {/* Caption Area */}
                         <div className="px-3.5 pb-3">
                           {caption.trim() ? (
-                            <p className="text-[12.5px] leading-relaxed whitespace-pre-wrap">
+                            <p className="text-[13px] leading-relaxed whitespace-pre-wrap">
                               {!isCaptionExpanded && caption.length > HOOK_LIMIT ? (
                                 <>
                                   {caption.substring(0, HOOK_LIMIT)}...
                                   <button 
                                     onClick={() => setIsCaptionExpanded(true)}
-                                    className="text-text-tertiary font-semibold hover:underline inline ml-1 cursor-pointer"
+                                    className="text-text-tertiary font-normal hover:underline inline ml-1 cursor-pointer"
                                   >
                                     more
                                   </button>
@@ -3120,7 +3120,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                   {isCaptionExpanded && caption.length > HOOK_LIMIT && (
                                     <button 
                                       onClick={() => setIsCaptionExpanded(false)}
-                                      className="text-text-tertiary font-semibold hover:underline block mt-1 cursor-pointer"
+                                      className="text-text-tertiary font-normal hover:underline block mt-1 cursor-pointer"
                                     >
                                       Show less
                                     </button>
@@ -3129,14 +3129,14 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               )}
                             </p>
                           ) : (
-                            <p className="text-[12.5px] text-text-tertiary italic">Drafting caption...</p>
+                            <p className="text-[13px] text-text-tertiary italic">Drafting caption...</p>
                           )}
                         </div>
 
                         {/* FB Media Frame (Strict Aspect Ratio) */}
                         <div 
                           className={`w-full flex items-center justify-center overflow-hidden relative border-y ${
-                            previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-slate-100 bg-[#fafafa]'
+                            previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-border-default bg-[#fafafa]'
                           }`}
                           style={{
                             aspectRatio: selectedRatio.replace(':', '/')
@@ -3157,7 +3157,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           ) : (postType === 'Video' || postType === 'Reel') ? (
                             <div className="flex flex-col items-center gap-2 text-text-tertiary">
                               <Play className="w-8 h-8 opacity-45" />
-                              <span className="text-[11px] font-semibold">Video Preview (Upload in Step 2)</span>
+                              <span className="text-[11px] font-normal">Video Preview (Upload in Step 2)</span>
                             </div>
                           ) : postType === 'Carousel' ? (
                             uploadedImages.length > 0 ? (
@@ -3188,7 +3188,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                         <div 
                                           key={i} 
                                           className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                            i === activeCarouselIndex ? 'bg-white' : 'bg-white/40'
+                                            i === activeCarouselIndex ? 'bg-bg-surface' : 'bg-bg-surface/40'
                                           }`} 
                                         />
                                       ))}
@@ -3199,7 +3199,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             ) : (
                               <div className="flex flex-col items-center gap-2 text-text-tertiary">
                                 <ImageIcon className="w-8 h-8 opacity-45" />
-                                <span className="text-[11px] font-semibold">Gallery Preview (Upload in Step 2)</span>
+                                <span className="text-[11px] font-normal">Gallery Preview (Upload in Step 2)</span>
                               </div>
                             )
                           ) : (
@@ -3212,14 +3212,14 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             ) : (
                               <div className="flex flex-col items-center gap-2 text-text-tertiary">
                                 <ImageIcon className="w-8 h-8 opacity-45" />
-                                <span className="text-[11px] font-semibold">Image Preview (Upload in Step 2)</span>
+                                <span className="text-[11px] font-normal">Image Preview (Upload in Step 2)</span>
                               </div>
                             )
                           )}
                         </div>
 
                         {/* FB Post Stats bar */}
-                        <div className="px-3.5 py-2 flex items-center justify-between border-b border-border-default/50 text-[11px] text-text-tertiary font-medium">
+                        <div className="px-3.5 py-2 flex items-center justify-between border-b border-border-default/50 text-[11px] text-text-tertiary font-normal">
                           <div className="flex items-center gap-1.5">
                             <div className="bg-[#1877F2] text-white p-0.5 rounded-full"><ThumbsUp className="w-2.5 h-2.5 fill-white" /></div>
                             <span>15 likes</span>
@@ -3229,15 +3229,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                         {/* FB Interaction buttons */}
                         <div className="flex items-center justify-between border-t border-border-default/50 px-2 py-1 select-none">
-                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-normal text-text-tertiary py-2 rounded-lg hover:bg-bg-surface-secondary/50 active:scale-95 transition-all cursor-pointer">
                             <ThumbsUp className="h-[15px] w-[15px]" strokeWidth={2} />
                             Like
                           </button>
-                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-normal text-text-tertiary py-2 rounded-lg hover:bg-bg-surface-secondary/50 active:scale-95 transition-all cursor-pointer">
                             <MessageSquare className="h-[15px] w-[15px]" strokeWidth={2} />
                             Comment
                           </button>
-                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-semibold text-text-tertiary py-2 rounded-lg hover:bg-slate-100/50 active:scale-95 transition-all cursor-pointer">
+                          <button className="flex flex-1 items-center justify-center gap-1.5 text-[11px] font-normal text-text-tertiary py-2 rounded-lg hover:bg-bg-surface-secondary/50 active:scale-95 transition-all cursor-pointer">
                             <Share2 className="h-[15px] w-[15px]" strokeWidth={2} />
                             Share
                           </button>
@@ -3281,12 +3281,12 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               {postType === 'Reel' || postType === 'Video' ? (
                                 <>
                                   <Play className="w-10 h-10 opacity-30" />
-                                  <span className="text-xs font-semibold">Upload Reel Video in Step 2</span>
+                                  <span className="text-xs font-normal">Upload Reel Video in Step 2</span>
                                 </>
                               ) : (
                                 <>
                                   <ImageIcon className="w-10 h-10 opacity-30" />
-                                  <span className="text-xs font-semibold">Upload Story Image in Step 2</span>
+                                  <span className="text-xs font-normal">Upload Story Image in Step 2</span>
                                 </>
                               )}
                             </div>
@@ -3297,20 +3297,20 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                           {/* Instagram Story Top bar */}
                           <div className="absolute top-10 left-0 right-0 z-20 px-3 flex flex-col gap-2">
-                            <div className="h-0.5 bg-white/35 rounded-full w-full flex gap-1">
-                              <div className="h-full bg-white w-2/5 rounded-full" />
+                            <div className="h-0.5 bg-bg-surface/35 rounded-full w-full flex gap-1">
+                              <div className="h-full bg-bg-surface w-2/5 rounded-full" />
                             </div>
                             
                             {/* Profile Tag */}
                             <div className="flex items-center justify-between w-full">
                               <div className="flex items-center gap-2">
                                 <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#F56040] to-[#E1306C] p-0.5">
-                                  <div className="h-full w-full rounded-full border border-black bg-slate-200" />
+                                  <div className="h-full w-full rounded-full border border-black bg-border-default" />
                                 </div>
-                                <span className="text-white text-[12px] font-bold drop-shadow-md">instagram_user</span>
-                                <span className="text-white/70 text-[10px] drop-shadow-sm font-medium">10m</span>
+                                <span className="text-white text-[12px] font-normal drop-shadow-md">instagram_user</span>
+                                <span className="text-white/70 text-[10px] drop-shadow-sm font-normal">10m</span>
                               </div>
-                              <button className="text-white text-[18px] font-bold drop-shadow-md">⋮</button>
+                              <button className="text-white text-[20px] font-normal drop-shadow-md">⋮</button>
                             </div>
                           </div>
 
@@ -3320,19 +3320,19 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             {/* Left content description overlay */}
                             <div className="flex flex-col text-white w-[78%] gap-2.5">
                               <div className="flex items-center gap-2">
-                                <span className="text-[12.5px] font-bold drop-shadow-md">instagram_user</span>
-                                <span className="px-2 py-0.5 bg-white/20 border border-white/20 backdrop-blur-md rounded text-[9px] font-bold uppercase tracking-wider">Follow</span>
+                                <span className="text-[13px] font-normal drop-shadow-md">instagram_user</span>
+                                <span className="px-2 py-0.5 bg-bg-surface/20 border border-white/20 backdrop-blur-md rounded text-[10px] font-normal uppercase tracking-wider">Follow</span>
                               </div>
                               
                               {title.trim() && (
-                                <h4 className="font-bold text-[13px] text-white drop-shadow-sm line-clamp-1">{title}</h4>
+                                <h4 className="font-normal text-[13px] text-white drop-shadow-sm line-clamp-1">{title}</h4>
                               )}
 
                               <p className="text-[12px] text-white/95 leading-normal drop-shadow-md line-clamp-3">
                                 {caption.trim() ? caption : 'Drafting copy details...'}
                               </p>
                               
-                              <div className="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md w-fit text-[10.5px] font-medium flex items-center gap-1 border border-white/10 text-white mt-1">
+                              <div className="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md w-fit text-[11px] font-normal flex items-center gap-1 border border-white/10 text-white mt-1">
                                 <span className="animate-spin text-[10px]">🎵</span>
                                 <span className="truncate max-w-[130px]">Original Audio • instagram_user</span>
                               </div>
@@ -3344,19 +3344,19 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                 <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
                                   <ThumbsUp className="w-5 h-5 fill-white" />
                                 </div>
-                                <span className="text-[10px] font-semibold drop-shadow-md">1.4k</span>
+                                <span className="text-[10px] font-normal drop-shadow-md">1.4k</span>
                               </div>
                               <div className="flex flex-col items-center gap-1 cursor-pointer">
                                 <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
                                   <MessageSquare className="w-5 h-5 fill-white" stroke="white" />
                                 </div>
-                                <span className="text-[10px] font-semibold drop-shadow-md">48</span>
+                                <span className="text-[10px] font-normal drop-shadow-md">48</span>
                               </div>
                               <div className="flex flex-col items-center gap-1 cursor-pointer">
                                 <div className="w-10 h-10 rounded-full bg-black/25 backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
                                   <Share2 className="w-5 h-5" />
                                 </div>
-                                <span className="text-[10px] font-semibold drop-shadow-md">Share</span>
+                                <span className="text-[10px] font-normal drop-shadow-md">Share</span>
                               </div>
                               <div className="w-8 h-8 rounded-lg border-2 border-white/80 overflow-hidden shadow-md mt-1 scale-95 cursor-pointer">
                                 {uploadedVideo ? (
@@ -3380,20 +3380,20 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           <div className="p-3.5 pb-2.5 flex items-center justify-between border-b border-border-default/25">
                             <div className="flex items-center gap-2.5">
                               <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-[#F56040] to-[#E1306C] p-0.5">
-                                <div className="h-full w-full rounded-full border border-white bg-slate-200" />
+                                <div className="h-full w-full rounded-full border border-white bg-border-default" />
                               </div>
                               <div className="flex flex-col">
-                                <span className="text-[12.5px] font-bold leading-tight">instagram_user</span>
+                                <span className="text-[13px] font-normal leading-tight">instagram_user</span>
                                 <span className="text-[10px] text-text-tertiary">Wynwood, Miami</span>
                               </div>
                             </div>
-                            <button className="text-text-secondary text-[16px] font-bold cursor-pointer">⋮</button>
+                            <button className="text-text-secondary text-[16px] font-normal cursor-pointer">⋮</button>
                           </div>
 
                           {/* Image / Video / Carousel Box */}
                           <div 
                             className={`w-full flex items-center justify-center overflow-hidden relative border-y ${
-                              previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-slate-100 bg-[#fafafa]'
+                              previewTheme === 'dark' ? 'border-neutral-800 bg-[#0d0d0d]' : 'border-border-default bg-[#fafafa]'
                             }`}
                             style={{
                               aspectRatio: selectedRatio.replace(':', '/')
@@ -3414,7 +3414,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                             ) : postType === 'Video' ? (
                               <div className="flex flex-col items-center gap-2 text-text-tertiary">
                                 <Play className="w-8 h-8 opacity-45" />
-                                <span className="text-[11px] font-semibold">Video Preview (Upload in Step 2)</span>
+                                <span className="text-[11px] font-normal">Video Preview (Upload in Step 2)</span>
                               </div>
                             ) : postType === 'Carousel' ? (
                               uploadedImages.length > 0 ? (
@@ -3446,7 +3446,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               ) : (
                                 <div className="flex flex-col items-center gap-2 text-text-tertiary">
                                   <ImageIcon className="w-8 h-8 opacity-45" />
-                                  <span className="text-[11px] font-semibold">Gallery Preview (Upload in Step 2)</span>
+                                  <span className="text-[11px] font-normal">Gallery Preview (Upload in Step 2)</span>
                                 </div>
                               )
                             ) : (
@@ -3459,7 +3459,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               ) : (
                                 <div className="flex flex-col items-center gap-2 text-text-tertiary">
                                   <ImageIcon className="w-8 h-8 opacity-45" />
-                                  <span className="text-[11px] font-semibold">Image Preview (Upload in Step 2)</span>
+                                  <span className="text-[11px] font-normal">Image Preview (Upload in Step 2)</span>
                                 </div>
                               )
                             )}
@@ -3493,20 +3493,20 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                           {/* Likes description */}
                           <div className="px-3.5 pb-1">
-                            <span className="text-[12px] font-bold">1,248 likes</span>
+                            <span className="text-[12px] font-normal">1,248 likes</span>
                           </div>
 
                           {/* Caption Copy Details */}
                           <div className="px-3.5 pb-4 leading-normal">
-                            <p className="text-[12.5px] text-text-primary">
-                              <span className="font-bold mr-1.5">instagram_user</span>
+                            <p className="text-[13px] text-text-primary">
+                              <span className="font-normal mr-1.5">instagram_user</span>
                               {caption.trim() ? (
                                 !isCaptionExpanded && caption.length > HOOK_LIMIT ? (
                                   <>
                                     {caption.substring(0, HOOK_LIMIT)}...
                                     <button 
                                       onClick={() => setIsCaptionExpanded(true)}
-                                      className="text-text-tertiary font-semibold hover:underline inline ml-1 cursor-pointer"
+                                      className="text-text-tertiary font-normal hover:underline inline ml-1 cursor-pointer"
                                     >
                                       more
                                     </button>
@@ -3517,7 +3517,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     {isCaptionExpanded && caption.length > HOOK_LIMIT && (
                                       <button 
                                         onClick={() => setIsCaptionExpanded(false)}
-                                        className="text-text-tertiary font-semibold hover:underline block mt-1 cursor-pointer"
+                                        className="text-text-tertiary font-normal hover:underline block mt-1 cursor-pointer"
                                       >
                                         Show less
                                       </button>
@@ -3547,7 +3547,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                 {/* iPhone Home Indicator */}
                 <div className="h-5 flex items-center justify-center shrink-0 z-20 pb-1.5">
-                  <div className={`w-[110px] h-[4px] rounded-full ${previewTheme === 'dark' ? 'bg-white/45' : 'bg-black/35'}`} />
+                  <div className={`w-[110px] h-[4px] rounded-full ${previewTheme === 'dark' ? 'bg-bg-surface/45' : 'bg-black/35'}`} />
                 </div>
 
               </div>
@@ -3578,11 +3578,11 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-              className="fixed right-0 top-0 bottom-0 w-[360px] bg-white shadow-2xl z-50 flex flex-col pointer-events-auto border-l border-border-default font-sans"
+              className="fixed right-0 top-0 bottom-0 w-[360px] bg-bg-surface shadow-xl z-50 flex flex-col pointer-events-auto border-l border-border-default font-sans"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0 bg-white">
-                <h3 className="text-[17px] font-bold text-text-primary">Filters</h3>
+              <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0 bg-bg-surface">
+                <h3 className="text-[16px] font-normal text-text-primary">Filters</h3>
                 <button 
                   onClick={() => setIsOutletFilterOpen(false)}
                   className="p-1 rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-secondary transition-colors cursor-pointer"
@@ -3628,18 +3628,18 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               </div>
 
               {/* Footer Actions */}
-              <div className="p-6 border-t border-border-default bg-white shrink-0 flex gap-4">
+              <div className="p-6 border-t border-border-default bg-bg-surface shrink-0 flex gap-4">
                 <button 
                   type="button"
                   onClick={handleApplyFilters}
-                  className="bg-primary hover:bg-primary-dark text-white font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide shadow-md shadow-primary/10 cursor-pointer active:scale-[0.98] transition-all"
+                  className="bg-primary hover:bg-primary-dark text-white font-normal px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide shadow-md shadow-primary/10 cursor-pointer active:scale-[0.98] transition-all"
                 >
                   APPLY
                 </button>
                 <button 
                   type="button"
                   onClick={handleClearFilters}
-                  className="border border-primary text-primary hover:bg-primary-container/50 font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide cursor-pointer active:scale-[0.98] transition-all"
+                  className="border border-primary text-primary hover:bg-primary-container/50 font-normal px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide cursor-pointer active:scale-[0.98] transition-all"
                 >
                   CLEAR
                 </button>
@@ -3658,34 +3658,34 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[80vh]"
+            className="bg-bg-surface rounded-xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[80vh]"
           >
             {/* Modal Header */}
             <div className="flex h-14 items-center justify-between px-6 border-b border-border-default">
-              <span className="font-bold text-[15px] text-text-primary">Selected Outlets ({selectedOutletNames.length})</span>
+              <span className="font-normal text-[14px] text-text-primary">Selected Outlets ({selectedOutletNames.length})</span>
               <button 
                 type="button"
                 onClick={() => setSelectedOutletsModalOpen(false)}
-                className="p-1 rounded-full hover:bg-slate-100 transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
+                className="p-1 rounded-full hover:bg-bg-surface-secondary transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 flex flex-col gap-4 bg-slate-50 overflow-y-auto max-h-[50vh]">
+            <div className="p-6 flex flex-col gap-4 bg-bg-page overflow-y-auto max-h-[50vh]">
               {selectedOutletNames.length > 0 ? (
                 <div className="flex flex-col gap-2">
                   {selectedOutletNames.map((name) => (
                     <div 
                       key={name}
-                      className="flex items-center justify-between bg-white text-text-primary px-4 py-2.5 rounded-xl border border-slate-200 shadow-2xs"
+                      className="flex items-center justify-between bg-bg-surface text-text-primary px-4 py-2.5 rounded-xl border border-border-default shadow-2xs"
                     >
-                      <span className="text-xs font-semibold text-text-primary truncate max-w-[320px]">{name}</span>
+                      <span className="text-xs font-normal text-text-primary truncate max-w-[320px]">{name}</span>
                       <button
                         type="button"
                         onClick={() => toggleOutletSelection(name)}
-                        className="bg-slate-100 hover:bg-red-50 text-text-tertiary hover:text-red-500 rounded-full p-1 transition-colors focus:outline-none cursor-pointer"
+                        className="bg-bg-surface-secondary hover:bg-error-container text-text-tertiary hover:text-error rounded-full p-1 transition-colors focus:outline-none cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -3693,18 +3693,18 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-6 text-text-tertiary font-medium">
+                <div className="text-center py-6 text-text-tertiary font-normal">
                   No outlets selected
                 </div>
               )}
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-end px-6 py-4 border-t border-border-default bg-white">
+            <div className="flex items-center justify-end px-6 py-4 border-t border-border-default bg-bg-surface">
               <button
                 type="button"
                 onClick={() => setSelectedOutletsModalOpen(false)}
-                className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+                className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-normal shadow-sm transition-colors cursor-pointer"
               >
                 Done
               </button>
@@ -3720,23 +3720,23 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
           onClick={() => setIsBamModalOpen(false)}
         >
           <div
-            className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden"
+            className="bg-bg-surface rounded-xl border border-border-default shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-label="Select Creative from BAM"
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between gap-3 bg-white shrink-0">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between gap-3 bg-bg-surface shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#1867FF] shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-primary-container border border-primary-container flex items-center justify-center text-primary shrink-0">
                   <FolderOpen className="w-4.5 h-4.5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[15px] font-bold text-text-primary leading-tight">
+                  <h3 className="text-[14px] font-normal text-text-primary leading-tight">
                     Select Creative from BAM
                   </h3>
-                  <p className="text-[11.5px] text-text-tertiary mt-0.5 truncate">
+                  <p className="text-[12px] text-text-tertiary mt-0.5 truncate">
                     {postType === 'Carousel'
                       ? 'Choose one or more images from Brand Asset Management'
                       : 'Choose an approved asset from Brand Asset Management'}
@@ -3746,7 +3746,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
               <button
                 type="button"
                 onClick={() => setIsBamModalOpen(false)}
-                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full hover:bg-bg-surface-secondary flex items-center justify-center text-text-tertiary hover:text-text-primary transition-colors cursor-pointer"
                 aria-label="Close BAM picker"
               >
                 <X className="w-4.5 h-4.5" />
@@ -3754,15 +3754,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             </div>
 
             {/* Search & Filters Bar */}
-            <div className="px-6 py-3.5 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-3.5 border-b border-border-default bg-bg-page/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
               <div className="relative flex-1 min-w-[200px]">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-text-tertiary absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={bamSearch}
                   onChange={(e) => setBamSearch(e.target.value)}
                   placeholder="Search BAM assets by name or tag..."
-                  className="w-full h-9 pl-9 pr-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-medium text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="w-full h-9 pl-9 pr-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               </div>
 
@@ -3770,7 +3770,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                 <select
                   value={bamFolderFilter}
                   onChange={(e) => setBamFolderFilter(e.target.value)}
-                  className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-semibold text-slate-700 outline-none focus:border-primary cursor-pointer"
+                  className="h-9 px-3 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary outline-none focus:border-primary cursor-pointer"
                 >
                   <option value="all">All Folders</option>
                   <option value="root">Root Library</option>
@@ -3779,7 +3779,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   ))}
                 </select>
 
-                <div className="flex items-center bg-white border border-slate-200 rounded-xl p-0.5">
+                <div className="flex items-center bg-bg-surface border border-border-default rounded-xl p-0.5">
                   {([
                     { key: 'all', label: 'All' },
                     { key: 'image', label: 'Images' },
@@ -3789,10 +3789,10 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       key={tab.key}
                       type="button"
                       onClick={() => setBamTypeFilter(tab.key)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-normal transition-colors cursor-pointer ${
                         bamTypeFilter === tab.key
                           ? 'bg-primary text-white'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-text-secondary hover:text-text-primary'
                       }`}
                     >
                       {tab.label}
@@ -3822,7 +3822,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
 
                 if (filteredBam.length === 0) {
                   return (
-                    <div className="col-span-full py-12 text-center text-text-tertiary text-[13px] font-medium">
+                    <div className="col-span-full py-12 text-center text-text-tertiary text-[13px] font-normal">
                       No matching assets found in BAM.
                     </div>
                   );
@@ -3838,13 +3838,13 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       key={asset.id}
                       type="button"
                       onClick={() => toggleBamAsset(asset)}
-                      className={`group text-left rounded-2xl border overflow-hidden transition-all flex flex-col cursor-pointer bg-white ${
+                      className={`group text-left rounded-xl border overflow-hidden transition-all flex flex-col cursor-pointer bg-bg-surface ${
                         isPicked
                           ? 'border-primary ring-2 ring-primary/20 shadow-sm'
-                          : 'border-slate-200/90 hover:border-slate-300 hover:shadow-xs'
+                          : 'border-border-default/90 hover:border-border-emphasis hover:shadow-xs'
                       }`}
                     >
-                      <div className="relative w-full aspect-square bg-slate-100 overflow-hidden">
+                      <div className="relative w-full aspect-square bg-bg-surface-secondary overflow-hidden">
                         {asset.category === 'video' ? (
                           <div className="w-full h-full bg-slate-900 relative flex items-center justify-center">
                             <video
@@ -3867,7 +3867,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           />
                         )}
 
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[10px] font-bold uppercase backdrop-blur-xs">
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/60 text-white text-[10px] font-normal uppercase backdrop-blur-xs">
                           {asset.fileExtension.replace('.', '')}
                         </span>
 
@@ -3875,7 +3875,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                           className={`absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center border transition-colors ${
                             isPicked
                               ? 'bg-primary border-primary text-white shadow-xs'
-                              : 'bg-white/90 border-slate-300 text-transparent'
+                              : 'bg-bg-surface/90 border-border-emphasis text-transparent'
                           }`}
                         >
                           <Check className="w-3 h-3" strokeWidth={3} />
@@ -3883,8 +3883,8 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                       </div>
 
                       <div className="p-3 flex flex-col gap-1 flex-1">
-                        <div className="text-[12.5px] font-bold text-text-primary truncate">{asset.name}</div>
-                        <div className="flex items-center justify-between text-[10.5px] text-text-tertiary">
+                        <div className="text-[13px] font-normal text-text-primary truncate">{asset.name}</div>
+                        <div className="flex items-center justify-between text-[11px] text-text-tertiary">
                           <span className="truncate">{folderName}</span>
                           <span className="shrink-0 font-mono">{asset.dimension}</span>
                         </div>
@@ -3896,15 +3896,15 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-border-default bg-slate-50/60 flex items-center justify-between gap-3 shrink-0">
-              <span className="text-[12px] font-semibold text-text-secondary">
+            <div className="px-6 py-4 border-t border-border-default bg-bg-page/60 flex items-center justify-between gap-3 shrink-0">
+              <span className="text-[12px] font-normal text-text-secondary">
                 {bamSelectedIds.length > 0 ? `${bamSelectedIds.length} asset selected` : 'Select an asset to continue'}
               </span>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsBamModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-semibold text-text-secondary cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -3912,7 +3912,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   type="button"
                   onClick={handleConfirmBamSelection}
                   disabled={bamSelectedIds.length === 0}
-                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark disabled:opacity-45 disabled:cursor-not-allowed text-white text-[12.5px] font-semibold shadow-xs transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark disabled:opacity-45 disabled:cursor-not-allowed text-white text-[13px] font-normal shadow-xs transition-all cursor-pointer"
                 >
                   Use Selected
                 </button>
@@ -4167,23 +4167,23 @@ export function ImageCropperModal({
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[999] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-bg-surface rounded-xl border border-border-default shadow-2xl max-w-md w-full overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="flex h-14 items-center justify-between px-6 border-b border-border-default">
-          <span className="font-bold text-[15px] text-text-primary">{title}</span>
+          <span className="font-normal text-[14px] text-text-primary">{title}</span>
           <button 
             type="button"
             onClick={onCancel}
-            className="p-1 rounded-full hover:bg-slate-100 transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
+            className="p-1 rounded-full hover:bg-bg-surface-secondary transition-colors text-text-tertiary hover:text-text-primary cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Content */}
-        <div className="p-6 flex flex-col items-center gap-5 bg-slate-50">
+        <div className="p-6 flex flex-col items-center gap-5 bg-bg-page">
           <div 
-            className="bg-slate-900 rounded-2xl flex items-center justify-center overflow-hidden relative select-none w-full shadow-inner border border-slate-200"
+            className="bg-slate-900 rounded-xl flex items-center justify-center overflow-hidden relative select-none w-full shadow-inner border border-border-default"
             style={{ height: `${maxBoxSize + 40}px` }}
           >
             {imageSize.w === 0 && (
@@ -4261,8 +4261,8 @@ export function ImageCropperModal({
           </div>
 
           {/* Ratio Selector Bar */}
-          <div className="w-full flex items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-xl px-3 py-2">
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider shrink-0">
+          <div className="w-full flex items-center justify-between gap-2 bg-bg-surface border border-border-default/90 rounded-xl px-3 py-2">
+            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider shrink-0">
               Ratio
             </span>
             <div className="flex items-center gap-1.5">
@@ -4281,10 +4281,10 @@ export function ImageCropperModal({
                       onAspectRatioChange?.(opt.value);
                       setOffset({ x: 0, y: 0 });
                     }}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold border transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-normal border transition-all cursor-pointer ${
                       isActive
                         ? 'border-primary bg-primary/10 text-primary shadow-2xs'
-                        : 'border-slate-200 bg-slate-50 text-text-secondary hover:bg-slate-100'
+                        : 'border-border-default bg-bg-page text-text-secondary hover:bg-bg-surface-secondary'
                     }`}
                   >
                     <span className={`${opt.boxClass} rounded-[2px] border-2 border-current inline-block shrink-0`} />
@@ -4297,7 +4297,7 @@ export function ImageCropperModal({
 
           {/* Zoom controls */}
           <div className="w-full flex items-center gap-3 px-1">
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider shrink-0">Zoom</span>
+            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider shrink-0">Zoom</span>
             <input 
               type="range"
               min={1}
@@ -4305,25 +4305,25 @@ export function ImageCropperModal({
               step={0.01}
               value={zoom}
               onChange={(e) => setZoom(parseFloat(e.target.value))}
-              className="flex-1 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+              className="flex-1 h-1 bg-border-default rounded-lg appearance-none cursor-pointer accent-primary"
             />
-            <span className="text-xs font-semibold text-text-secondary w-11 text-right shrink-0 whitespace-nowrap tabular-nums">{Math.round(zoom * 100)}%</span>
+            <span className="text-xs font-normal text-text-secondary w-11 text-right shrink-0 whitespace-nowrap tabular-nums">{Math.round(zoom * 100)}%</span>
           </div>
         </div>
 
         {/* Modal Footer */}
-        <div className="flex h-16 items-center justify-between px-6 border-t border-border-default bg-white">
+        <div className="flex h-16 items-center justify-between px-6 border-t border-border-default bg-bg-surface">
           <button 
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 border border-border-default rounded-xl hover:bg-slate-50 transition-colors text-text-secondary text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 border border-border-default rounded-xl hover:bg-bg-surface-secondary transition-colors text-text-secondary text-xs font-normal cursor-pointer"
           >
             Cancel
           </button>
           <button 
             type="button"
             onClick={handleCropSave}
-            className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-normal hover:bg-primary-dark transition-colors shadow-sm cursor-pointer"
           >
             Crop &amp; Apply
           </button>

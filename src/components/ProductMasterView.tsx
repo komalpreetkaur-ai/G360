@@ -46,7 +46,7 @@ const SUBCATEGORY_OPTIONS = ['PULSAR', 'CHETAK', 'Travel', 'Big Bikes', 'Commute
 const CHANNEL_OPTIONS = ['Bajaj Mc', 'Chetak', 'Ktm', 'Triumph'] as const;
 
 const inputBaseClass =
-  'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+  'w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all';
 
 export function ProductMasterView({
   selectedAccount,
@@ -169,18 +169,18 @@ export function ProductMasterView({
     return (
       <div className="max-w-[1320px] mx-auto space-y-5">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+        <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
           <span>Dashboard</span>
           <span>&gt;</span>
           <button
             type="button"
             onClick={() => setFormMode('list')}
-            className="hover:text-[#1867FF] transition-colors cursor-pointer"
+            className="hover:text-primary transition-colors cursor-pointer"
           >
             Product Master
           </button>
           <span>&gt;</span>
-          <span className="font-bold text-slate-800">
+          <span className="font-normal text-text-primary">
             {formMode === 'edit' ? 'Edit Product' : 'Add New Product'}
           </span>
         </div>
@@ -188,16 +188,16 @@ export function ProductMasterView({
         {/* Add / Edit Product Card */}
         <form
           onSubmit={handleSave}
-          className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs p-6 sm:p-7 space-y-5"
+          className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-6 sm:p-7 space-y-5"
         >
-          <h2 className="text-[18px] font-black text-slate-900 tracking-tight">
+          <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
             {formMode === 'edit' ? 'Edit Product' : 'Add New Product'}
           </h2>
 
           {/* Row 1: Name | Code */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Name
               </label>
               <input
@@ -210,7 +210,7 @@ export function ProductMasterView({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Code
               </label>
               <input
@@ -226,7 +226,7 @@ export function ProductMasterView({
           {/* Row 2: Description | Type */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4 items-start">
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Description
               </label>
               <textarea
@@ -234,12 +234,12 @@ export function ProductMasterView({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Enter Description"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-y"
               />
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Type
               </label>
               <div className="relative">
@@ -247,19 +247,19 @@ export function ProductMasterView({
                   value={productType}
                   onChange={(e) => setProductType(e.target.value)}
                   className={`${inputBaseClass} appearance-none pr-9 ${
-                    productType ? 'text-slate-800' : 'text-slate-400'
+                    productType ? 'text-text-primary' : 'text-text-tertiary'
                   }`}
                 >
                   <option value="">Select Type</option>
                   {PRODUCT_TYPES.map((t) => (
-                    <option key={t} value={t} className="text-slate-800">
+                    <option key={t} value={t} className="text-text-primary">
                       {t}
                     </option>
                   ))}
                 </select>
                 <ChevronDown
                   size={15}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ export function ProductMasterView({
           {/* Row 3: Category | Sub Category */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Category
               </label>
               <div className="relative">
@@ -276,25 +276,25 @@ export function ProductMasterView({
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className={`${inputBaseClass} appearance-none pr-9 ${
-                    category ? 'text-slate-800' : 'text-slate-400'
+                    category ? 'text-text-primary' : 'text-text-tertiary'
                   }`}
                 >
                   <option value="">Select Category</option>
                   {CATEGORY_OPTIONS.map((c) => (
-                    <option key={c} value={c} className="text-slate-800">
+                    <option key={c} value={c} className="text-text-primary">
                       {c}
                     </option>
                   ))}
                 </select>
                 <ChevronDown
                   size={15}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Sub Category
               </label>
               <div className="relative">
@@ -302,19 +302,19 @@ export function ProductMasterView({
                   value={subCategory}
                   onChange={(e) => setSubCategory(e.target.value)}
                   className={`${inputBaseClass} appearance-none pr-9 ${
-                    subCategory ? 'text-slate-800' : 'text-slate-400'
+                    subCategory ? 'text-text-primary' : 'text-text-tertiary'
                   }`}
                 >
                   <option value="">Select Sub Category</option>
                   {SUBCATEGORY_OPTIONS.map((s) => (
-                    <option key={s} value={s} className="text-slate-800">
+                    <option key={s} value={s} className="text-text-primary">
                       {s}
                     </option>
                   ))}
                 </select>
                 <ChevronDown
                   size={15}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                 />
               </div>
             </div>
@@ -323,21 +323,21 @@ export function ProductMasterView({
           {/* Row 4: Channel Multi-Select Chips | Status */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4 items-start">
             <div className="relative">
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Channel
               </label>
               <div
                 onClick={() => setIsChannelPickerOpen((v) => !v)}
-                className="min-h-10 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 cursor-pointer focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15"
+                className="min-h-10 px-2.5 py-1.5 rounded-xl border border-border-default bg-bg-surface flex flex-wrap items-center justify-between gap-2 cursor-pointer focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
               >
                 <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
                   {channels.length === 0 ? (
-                    <span className="text-[13px] text-slate-400 px-1">Select Channels...</span>
+                    <span className="text-[13px] text-text-tertiary px-1">Select Channels...</span>
                   ) : (
                     channels.map((ch) => (
                       <span
                         key={ch}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0D8BFF] text-white text-[12px] font-semibold leading-none"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0D8BFF] text-white text-[12px] font-normal leading-none"
                       >
                         <span>{ch}</span>
                         <button
@@ -356,7 +356,7 @@ export function ProductMasterView({
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0 pl-2 border-l border-slate-200">
+                <div className="flex items-center gap-1.5 shrink-0 pl-2 border-l border-border-default">
                   {channels.length > 0 && (
                     <button
                       type="button"
@@ -365,12 +365,12 @@ export function ProductMasterView({
                         e.stopPropagation();
                         setChannels([]);
                       }}
-                      className="text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                      className="text-text-tertiary hover:text-text-secondary p-0.5 cursor-pointer"
                     >
                       <X size={13} />
                     </button>
                   )}
-                  <ChevronDown size={15} className="text-slate-400" />
+                  <ChevronDown size={15} className="text-text-tertiary" />
                 </div>
               </div>
 
@@ -380,7 +380,7 @@ export function ProductMasterView({
                     className="fixed inset-0 z-20"
                     onClick={() => setIsChannelPickerOpen(false)}
                   />
-                  <div className="absolute left-0 top-full mt-1.5 w-64 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30">
+                  <div className="absolute left-0 top-full mt-1.5 w-64 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-30">
                     {CHANNEL_OPTIONS.map((ch) => {
                       const active = channels.includes(ch);
                       return (
@@ -394,17 +394,17 @@ export function ProductMasterView({
                                 : [...prev, ch]
                             )
                           }
-                          className={`w-full px-3 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
-                            active ? 'bg-blue-50 text-[#1867FF]' : 'text-slate-700 hover:bg-slate-50'
+                          className={`w-full px-3 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
+                            active ? 'bg-primary-container text-primary' : 'text-text-secondary hover:bg-bg-surface-secondary'
                           }`}
                         >
                           <span>{ch}</span>
-                          {active && <Check size={13} className="text-[#1867FF]" />}
+                          {active && <Check size={13} className="text-primary" />}
                         </button>
                       );
                     })}
                     {remainingChannels.length === 0 && (
-                      <div className="px-3 py-1 text-[11px] text-slate-400 font-medium">
+                      <div className="px-3 py-1 text-[11px] text-text-tertiary font-normal">
                         All channels selected
                       </div>
                     )}
@@ -414,7 +414,7 @@ export function ProductMasterView({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-2">
+              <label className="block text-[13px] font-normal text-text-primary mb-2">
                 Status
               </label>
               <StatusToggle
@@ -426,14 +426,14 @@ export function ProductMasterView({
 
           {/* Row 5: Accept Enquiry */}
           <div>
-            <label className="block text-[12.5px] font-bold text-slate-800 mb-2">
+            <label className="block text-[13px] font-normal text-text-primary mb-2">
               Accept Enquiry
             </label>
             <div className="flex items-center gap-6">
               {(['Yes', 'No'] as const).map((opt) => (
                 <label
                   key={opt}
-                  className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-800 cursor-pointer"
+                  className="inline-flex items-center gap-2 text-[13px] font-normal text-text-primary cursor-pointer"
                 >
                   <input
                     type="radio"
@@ -449,9 +449,9 @@ export function ProductMasterView({
           </div>
 
           {/* Custom Fields Section */}
-          <div className="pt-4 border-t border-slate-200/80 space-y-4">
+          <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[15px] font-extrabold text-slate-900">Custom Fields</h3>
+              <h3 className="text-[14px] font-normal text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>
@@ -460,7 +460,7 @@ export function ProductMasterView({
                     { id: `pcf-${Date.now()}`, fieldName: '', value: '' },
                   ])
                 }
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
               >
                 <Plus size={15} strokeWidth={2.4} />
                 <span>Add New Field</span>
@@ -468,7 +468,7 @@ export function ProductMasterView({
             </div>
 
             {customFields.length === 0 ? (
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 py-3.5 px-4 text-center text-[13px] font-medium text-slate-400">
+              <div className="rounded-xl border border-border-default/80 bg-bg-page/70 py-3.5 px-4 text-center text-[13px] font-normal text-text-tertiary">
                 To add a New Field, click &quot;Add New Field&quot;
               </div>
             ) : (
@@ -479,7 +479,7 @@ export function ProductMasterView({
                     className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3 items-end"
                   >
                     <div>
-                      <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                      <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                         Field Name
                       </label>
                       <input
@@ -498,7 +498,7 @@ export function ProductMasterView({
                     </div>
 
                     <div>
-                      <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                      <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                         Value
                       </label>
                       <input
@@ -522,7 +522,7 @@ export function ProductMasterView({
                       onClick={() =>
                         setCustomFields((prev) => prev.filter((item) => item.id !== cf.id))
                       }
-                      className="h-10 w-10 rounded-xl hover:bg-slate-100 text-slate-600 flex items-center justify-center cursor-pointer transition-colors"
+                      className="h-10 w-10 rounded-xl hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer transition-colors"
                     >
                       <X size={16} />
                     </button>
@@ -533,17 +533,17 @@ export function ProductMasterView({
           </div>
 
           {/* Form Actions Footer */}
-          <div className="pt-4 border-t border-slate-200/80 flex items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-border-default/80 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setFormMode('list')}
-              className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Save
             </button>
@@ -556,15 +556,15 @@ export function ProductMasterView({
   return (
     <div className="max-w-[1320px] mx-auto space-y-5">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-400">
+      <div className="flex items-center gap-2 text-[13px] font-normal text-text-tertiary">
         <span>Dashboard</span>
         <span>&gt;</span>
-        <span className="font-bold text-slate-800">Product Master</span>
+        <span className="font-normal text-text-primary">Product Master</span>
       </div>
 
       {/* Header Row: Title + Search + Filter + Export Data + Bulk Upload + Add Product */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-black text-slate-900 tracking-tight">
+        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
           Product Master
         </h2>
 
@@ -572,7 +572,7 @@ export function ProductMasterView({
           <div className="relative">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
             />
             <input
               type="text"
@@ -582,7 +582,7 @@ export function ProductMasterView({
                 setPage(1);
               }}
               placeholder="Search"
-              className="h-10 w-60 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all"
+              className="h-10 w-60 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
             />
           </div>
 
@@ -590,10 +590,10 @@ export function ProductMasterView({
             <button
               type="button"
               onClick={() => setIsFilterOpen((v) => !v)}
-              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[12.5px] font-extrabold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] font-normal transition-colors cursor-pointer ${
                 statusFilter !== 'All'
-                  ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                  : 'border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF]'
+                  ? 'border-primary bg-primary-container text-primary'
+                  : 'border-primary bg-bg-surface hover:bg-primary-container text-primary'
               }`}
             >
               <Filter size={14} />
@@ -606,8 +606,8 @@ export function ProductMasterView({
                   className="fixed inset-0 z-20"
                   onClick={() => setIsFilterOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-30">
-                  <div className="px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">
+                <div className="absolute right-0 top-full mt-2 w-44 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-30">
+                  <div className="px-2.5 py-1 text-[11px] font-normal uppercase tracking-wider text-text-tertiary border-b border-border-default mb-1">
                     Status
                   </div>
                   {(['All', 'Active', 'Inactive'] as const).map((opt) => (
@@ -619,14 +619,14 @@ export function ProductMasterView({
                         setPage(1);
                         setIsFilterOpen(false);
                       }}
-                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-semibold flex items-center justify-between cursor-pointer ${
+                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[13px] font-normal flex items-center justify-between cursor-pointer ${
                         statusFilter === opt
-                          ? 'bg-blue-50 text-[#1867FF]'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-primary-container text-primary'
+                          : 'text-text-secondary hover:bg-bg-surface-secondary'
                       }`}
                     >
                       <span>{opt}</span>
-                      {statusFilter === opt && <Check size={13} className="text-[#1867FF]" />}
+                      {statusFilter === opt && <Check size={13} className="text-primary" />}
                     </button>
                   ))}
                 </div>
@@ -642,7 +642,7 @@ export function ProductMasterView({
                 'success'
               )
             }
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-extrabold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-primary bg-bg-surface hover:bg-primary-container text-primary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
           >
             <Download size={15} />
             <span>Export Data</span>
@@ -651,7 +651,7 @@ export function ProductMasterView({
           <button
             type="button"
             onClick={() => setShowBulkModal(true)}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-blue-400 bg-white hover:bg-blue-50 text-[#1867FF] text-[12.5px] font-extrabold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-primary bg-bg-surface hover:bg-primary-container text-primary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
           >
             <Plus size={15} strokeWidth={2.4} />
             <span>Bulk Upload</span>
@@ -660,7 +660,7 @@ export function ProductMasterView({
           <button
             type="button"
             onClick={openAddForm}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
           >
             <Plus size={15} strokeWidth={2.4} />
             <span>Add Product</span>
@@ -669,11 +669,11 @@ export function ProductMasterView({
       </div>
 
       {/* Product Master Table */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/90 border-b border-slate-200/80 text-[12.5px] font-bold text-slate-800">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
                 <th className="py-3.5 px-3 w-10">
                   <input
                     type="checkbox"
@@ -692,7 +692,7 @@ export function ProductMasterView({
                         setSelectedIds((prev) => prev.filter((id) => !pageSet.has(id)));
                       }
                     }}
-                    className="w-4 h-4 rounded border-slate-300 accent-[#1867FF] cursor-pointer"
+                    className="w-4 h-4 rounded border-border-emphasis accent-[#1867FF] cursor-pointer"
                   />
                 </th>
                 <th className="py-3.5 px-3 w-16">S.No</th>
@@ -704,16 +704,16 @@ export function ProductMasterView({
                 <th className="py-3.5 px-4 w-32">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-[13px]">
+            <tbody className="divide-y divide-border-default text-[13px]">
               {pagedProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-14 px-4 text-center text-slate-500 font-medium">
+                  <td colSpan={8} className="py-14 px-4 text-center text-text-secondary font-normal">
                     No products match your current search or filter.
                   </td>
                 </tr>
               ) : (
                 pagedProducts.map((product, index) => (
-                  <tr key={product.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={product.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
                     <td className="py-3 px-3">
                       <input
                         type="checkbox"
@@ -726,27 +726,27 @@ export function ProductMasterView({
                               : [...prev, product.id]
                           )
                         }
-                        className="w-4 h-4 rounded border-slate-300 accent-[#1867FF] cursor-pointer"
+                        className="w-4 h-4 rounded border-border-emphasis accent-[#1867FF] cursor-pointer"
                       />
                     </td>
-                    <td className="py-3 px-3 font-medium text-slate-700">
+                    <td className="py-3 px-3 font-normal text-text-secondary">
                       {(page - 1) * pageSize + index + 1}
                     </td>
                     <td className="py-3 px-3">
                       <button
                         type="button"
                         onClick={() => openEditForm(product)}
-                        className="font-semibold text-[#1867FF] hover:underline cursor-pointer text-left"
+                        className="font-normal text-primary hover:underline cursor-pointer text-left"
                       >
                         {product.name}
                       </button>
                     </td>
-                    <td className="py-3 px-3 text-slate-800 font-medium">{product.code}</td>
-                    <td className="py-3 px-3 text-slate-700 max-w-[230px] truncate">
+                    <td className="py-3 px-3 text-text-primary font-normal">{product.code}</td>
+                    <td className="py-3 px-3 text-text-secondary max-w-[230px] truncate">
                       {product.description}
                     </td>
-                    <td className="py-3 px-3 text-slate-700">{product.type}</td>
-                    <td className="py-3 px-3 text-slate-800 font-medium">{product.category}</td>
+                    <td className="py-3 px-3 text-text-secondary">{product.type}</td>
+                    <td className="py-3 px-3 text-text-primary font-normal">{product.category}</td>
                     <td className="py-3 px-4">
                       <StatusToggle
                         status={product.status}
@@ -780,7 +780,7 @@ export function ProductMasterView({
           onClick={() => setPage((p) => Math.max(1, p - 1))}
           disabled={page === 1}
           aria-label="Previous product page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronLeft size={15} />
         </button>
@@ -790,10 +790,10 @@ export function ProductMasterView({
             key={p}
             type="button"
             onClick={() => setPage(p)}
-            className={`w-9 h-9 rounded-lg border text-[13px] font-bold flex items-center justify-center transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-lg border text-[13px] font-normal flex items-center justify-center transition-colors cursor-pointer ${
               page === p
-                ? 'border-[#1867FF] bg-blue-50 text-[#1867FF]'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                ? 'border-primary bg-primary-container text-primary'
+                : 'border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary'
             }`}
           >
             {p}
@@ -805,7 +805,7 @@ export function ProductMasterView({
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
           disabled={page === totalPages}
           aria-label="Next product page"
-          className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-45 flex items-center justify-center cursor-pointer"
+          className="w-9 h-9 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary disabled:opacity-45 flex items-center justify-center cursor-pointer"
         >
           <ChevronRight size={15} />
         </button>
@@ -817,7 +817,7 @@ export function ProductMasterView({
             setPage(1);
           }}
           aria-label="Product rows per page"
-          className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-700 outline-none cursor-pointer"
+          className="h-9 px-3 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary outline-none cursor-pointer"
         >
           {[10, 20, 50].map((size) => (
             <option key={size} value={size}>

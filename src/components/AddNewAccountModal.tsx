@@ -186,10 +186,10 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
   };
 
   const inputBaseClass =
-    'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+    'w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all';
   const selectClass = (val: string) =>
-    `w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer ${
-      val ? 'text-slate-800' : 'text-slate-400'
+    `w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer ${
+      val ? 'text-text-primary' : 'text-text-tertiary'
     }`;
 
   return (
@@ -203,30 +203,30 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
         role="dialog"
         aria-modal="true"
         aria-label="Add New Account"
-        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-bg-surface rounded-xl border border-border-default shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-extrabold text-slate-900">Add New Account</h3>
+        <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
+          <h3 className="text-[16px] font-normal text-text-primary">Add New Account</h3>
           <button
             type="button"
             aria-label="Close Add New Account"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Folder-style Tabs */}
-        <div className="px-6 pt-4 border-b border-slate-200 bg-white flex items-end gap-1.5 shrink-0">
+        <div className="px-6 pt-4 border-b border-border-default bg-bg-surface flex items-end gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('basic')}
-            className={`px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
+            className={`px-4 py-2.5 text-[13px] font-normal rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
               activeTab === 'basic'
-                ? 'bg-white text-[#1867FF] border-slate-200'
-                : 'bg-slate-50/70 text-slate-600 border-transparent hover:text-slate-900'
+                ? 'bg-bg-surface text-primary border-border-default'
+                : 'bg-bg-page/70 text-text-secondary border-transparent hover:text-text-primary'
             }`}
           >
             Basic Information
@@ -234,10 +234,10 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
           <button
             type="button"
             onClick={() => setActiveTab('services')}
-            className={`px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
+            className={`px-4 py-2.5 text-[13px] font-normal rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
               activeTab === 'services'
-                ? 'bg-white text-[#1867FF] border-slate-200'
-                : 'bg-slate-50/70 text-slate-600 border-transparent hover:text-slate-900'
+                ? 'bg-bg-surface text-primary border-border-default'
+                : 'bg-bg-page/70 text-text-secondary border-transparent hover:text-text-primary'
             }`}
           >
             Add Services
@@ -245,12 +245,12 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-white">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-bg-surface">
           {activeTab === 'basic' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3">
               {/* Row 1: Account Name | Account Owner */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Account Name
                 </label>
                 <input
@@ -262,7 +262,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Account Owner
                 </label>
                 <select
@@ -281,7 +281,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
               {/* Row 2: Email Address + Company Address */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -293,7 +293,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Company Address
                 </label>
                 <textarea
@@ -301,13 +301,13 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                   value={companyAddress}
                   onChange={(e) => setCompanyAddress(e.target.value)}
                   placeholder="Enter Address"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
+                  className="w-full px-3.5 py-2 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-y"
                 />
               </div>
 
               {/* Row 3: Country | State */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Country
                 </label>
                 <select
@@ -328,7 +328,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   State
                 </label>
                 <select
@@ -350,7 +350,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
               {/* Row 4: City | Industry */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   City
                 </label>
                 <select
@@ -367,7 +367,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Industry
                 </label>
                 <select
@@ -386,7 +386,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
               {/* Row 5: Postal / Zip Code | Contact Number (+91) */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Postal / Zip Code
                 </label>
                 <input
@@ -398,11 +398,11 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Contact Number
                 </label>
-                <div className="flex h-10 rounded-xl border border-slate-200 overflow-hidden focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15 transition-all">
-                  <span className="px-3.5 bg-slate-50 border-r border-slate-200 text-[13px] font-semibold text-slate-700 flex items-center shrink-0">
+                <div className="flex h-10 rounded-xl border border-border-default overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+                  <span className="px-3.5 bg-bg-page border-r border-border-default text-[13px] font-normal text-text-secondary flex items-center shrink-0">
                     +91
                   </span>
                   <input
@@ -410,21 +410,21 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                     value={contactNumber}
                     onChange={(e) => setContactNumber(e.target.value)}
                     placeholder="Enter Account's Contact Number"
-                    className="flex-1 px-3.5 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none"
+                    className="flex-1 px-3.5 bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none"
                   />
                 </div>
               </div>
 
               {/* Row 6: Product Master | Preferred Language */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-2">
+                <label className="block text-[13px] font-normal text-text-primary mb-2">
                   Product Master
                 </label>
                 <div className="flex items-center gap-6 pt-1">
                   {(['Yes', 'No'] as const).map((val) => (
                     <label
                       key={val}
-                      className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-800 cursor-pointer"
+                      className="inline-flex items-center gap-2 text-[13px] font-normal text-text-primary cursor-pointer"
                     >
                       <input
                         type="radio"
@@ -439,15 +439,15 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                 </div>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Preferred Language
                 </label>
-                <div className="min-h-10 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15">
+                <div className="min-h-10 px-2.5 py-1.5 rounded-xl border border-border-default bg-bg-surface flex flex-wrap items-center justify-between gap-2 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
                   <div className="flex flex-wrap items-center gap-1.5 flex-1">
                     {languages.map((lang) => (
                       <span
                         key={lang}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1867FF] text-white text-[12px] font-semibold"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-primary text-white text-[12px] font-normal"
                       >
                         <span>{lang}</span>
                         <button
@@ -465,7 +465,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                     <select
                       value={languagePickerVal}
                       onChange={(e) => handleAddLanguage(e.target.value)}
-                      className="text-[12px] text-slate-500 bg-transparent outline-none cursor-pointer"
+                      className="text-[12px] text-text-secondary bg-transparent outline-none cursor-pointer"
                       aria-label="Add preferred language"
                     >
                       <option value="">{languages.length === 0 ? 'Select Language' : '+ Add'}</option>
@@ -480,7 +480,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                     <button
                       type="button"
                       onClick={() => setLanguages([])}
-                      className="text-slate-400 hover:text-slate-600 px-1 cursor-pointer"
+                      className="text-text-tertiary hover:text-text-secondary px-1 cursor-pointer"
                       aria-label="Clear all languages"
                     >
                       <X size={14} />
@@ -491,14 +491,14 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
               {/* Row 7: Client Type | Preferred Domain Abbreviation */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-2">
+                <label className="block text-[13px] font-normal text-text-primary mb-2">
                   Client Type
                 </label>
                 <div className="flex items-center gap-6 pt-1">
                   {(['Brand', 'Hyperlocal'] as const).map((type) => (
                     <label
                       key={type}
-                      className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-800 cursor-pointer"
+                      className="inline-flex items-center gap-2 text-[13px] font-normal text-text-primary cursor-pointer"
                     >
                       <input
                         type="radio"
@@ -514,7 +514,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
               </div>
               <div className="relative">
                 <div className="flex items-center gap-1.5 mb-1.5">
-                  <label className="text-[12.5px] font-bold text-slate-800">
+                  <label className="text-[13px] font-normal text-text-primary">
                     Preferred Domain Abbreviation
                   </label>
                   <button
@@ -522,14 +522,14 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                     onClick={() => setShowDomainTip((v) => !v)}
                     onMouseEnter={() => setShowDomainTip(true)}
                     onMouseLeave={() => setShowDomainTip(false)}
-                    className="text-[#1867FF] hover:text-[#0E57E8] cursor-pointer"
+                    className="text-primary hover:text-primary-dark cursor-pointer"
                     aria-label="Preferred Domain Abbreviation info"
                   >
                     <Info size={14} />
                   </button>
                 </div>
                 {showDomainTip && (
-                  <div className="absolute right-0 -top-8 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg shadow-md z-20 whitespace-nowrap">
+                  <div className="absolute right-0 -top-8 bg-slate-900 text-white text-[11px] font-normal px-2.5 py-1 rounded-lg shadow-md z-20 whitespace-nowrap">
                     Short prefix used for client portal & microsite URLs (e.g. bajaj, nada)
                   </div>
                 )}
@@ -544,7 +544,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
 
               {/* Row 8: Billing Type */}
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Billing Type
                 </label>
                 <select
@@ -562,7 +562,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
               </div>
             </div>
           ) : (
-            <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+            <div className="divide-y divide-border-default/80 border-t border-b border-border-default/80">
               {SERVICE_ITEMS.map((service) => {
                 const cfg = serviceConfigs[service];
                 return (
@@ -578,16 +578,16 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
                         aria-label={`Enable ${service}`}
                         onClick={() => handleToggleService(service)}
                         className={`w-11 h-6 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0 ${
-                          cfg.enabled ? 'bg-[#1867FF]' : 'bg-slate-300'
+                          cfg.enabled ? 'bg-primary' : 'bg-border-emphasis'
                         }`}
                       >
                         <span
-                          className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                          className={`w-5 h-5 rounded-full bg-bg-surface shadow-xs transition-transform ${
                             cfg.enabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
-                      <span className="text-[13.5px] font-bold text-slate-800">
+                      <span className="text-[14px] font-normal text-text-primary">
                         {service}
                       </span>
                     </div>
@@ -609,11 +609,11 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
         </div>
 
         {/* Footer Buttons */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
+        <div className="px-6 py-4 border-t border-border-default bg-bg-surface flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -621,7 +621,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
             <button
               type="button"
               onClick={() => setActiveTab('services')}
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Next
             </button>
@@ -629,7 +629,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
             <button
               type="button"
               onClick={handleConfirm}
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Confirm
             </button>

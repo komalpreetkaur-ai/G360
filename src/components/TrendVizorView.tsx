@@ -344,7 +344,7 @@ export function TrendVizorView() {
       <div className="relative flex-1 min-w-[140px]">
         <button
           onClick={() => setOpenDropdown(isOpen ? null : type)}
-          className={`flex items-center justify-between w-full h-[40px] px-3.5 rounded-lg border bg-white text-[13.5px] font-semibold text-text-primary transition-all hover:bg-bg-surface-secondary/40 select-none cursor-pointer ${
+          className={`flex items-center justify-between w-full h-[40px] px-3.5 rounded-lg border bg-bg-surface text-[14px] font-normal text-text-primary transition-all hover:bg-bg-surface-secondary/40 select-none cursor-pointer ${
             isOpen ? 'border-primary ring-2 ring-primary/10' : 'border-border-default'
           }`}
         >
@@ -355,7 +355,7 @@ export function TrendVizorView() {
         {isOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
-            <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-border-default shadow-xl rounded-xl max-h-[220px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
+            <div className="absolute top-full left-0 right-0 mt-1.5 bg-bg-surface border border-border-default shadow-xl rounded-xl max-h-[220px] overflow-y-auto z-50 py-1.5 custom-scrollbar">
               {options.map((option) => (
                 <button
                   key={option}
@@ -363,7 +363,7 @@ export function TrendVizorView() {
                     setValue(option);
                     setOpenDropdown(null);
                   }}
-                  className={`flex items-center justify-between w-full px-4 py-2.5 text-left text-[13px] font-bold transition-all cursor-pointer ${
+                  className={`flex items-center justify-between w-full px-4 py-2.5 text-left text-[13px] font-normal transition-all cursor-pointer ${
                     option === value 
                       ? 'bg-primary-container/60 text-primary' 
                       : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
@@ -387,10 +387,10 @@ export function TrendVizorView() {
     return (
       <div 
         key={creative.id} 
-        className="flex flex-col bg-white border border-border-default/80 rounded-[22px] overflow-hidden hover:shadow-lg transition-all duration-300 w-full"
+        className="flex flex-col bg-bg-surface border border-border-default/80 rounded-[20px] overflow-hidden hover:shadow-lg transition-all duration-300 w-full"
       >
         {/* Visual Preview */}
-        <div className={`relative w-full ${aspectClass} bg-slate-100 overflow-hidden group`}>
+        <div className={`relative w-full ${aspectClass} bg-bg-surface-secondary overflow-hidden group`}>
           <img 
             src={creative.image} 
             alt={creative.name} 
@@ -398,7 +398,7 @@ export function TrendVizorView() {
           />
           
           {/* Format Badge (Static vs Video) */}
-          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full text-[10px] font-bold">
+          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full text-[10px] font-normal">
             {creative.type === 'Video' ? (
               <>
                 <Play size={10} className="fill-white" />
@@ -413,7 +413,7 @@ export function TrendVizorView() {
           </div>
 
           {/* Aspect Ratio Badge */}
-          <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-text-primary px-2.5 py-1 rounded-full text-[10px] font-extrabold border border-border-default/20">
+          <div className="absolute bottom-3 right-3 bg-bg-surface/90 backdrop-blur-md text-text-primary px-2.5 py-1 rounded-full text-[10px] font-normal border border-border-default/20">
             {creative.ratio}
           </div>
 
@@ -430,15 +430,15 @@ export function TrendVizorView() {
             {isInfoOpen && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setActiveInfoCreativeId(null)} />
-                <div className="absolute right-0 top-full mt-1.5 bg-white/95 backdrop-blur-md border border-border-default/80 shadow-xl rounded-2xl p-3.5 z-40 w-[220px] font-sans">
-                  <div className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                <div className="absolute right-0 top-full mt-1.5 bg-bg-surface/95 backdrop-blur-md border border-border-default/80 shadow-xl rounded-xl p-3.5 z-40 w-[220px] font-sans">
+                  <div className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest mb-2 flex items-center gap-1.5">
                     <MapPin size={11} className="text-primary" />
                     <span>Live Outlets</span>
                   </div>
                   <div className="flex flex-col gap-1.5 max-h-[140px] overflow-y-auto custom-scrollbar">
                     {creative.outlets.map((outlet, oIdx) => (
-                      <div key={oIdx} className="flex items-center gap-2 text-[11.5px] font-bold text-text-primary">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                      <div key={oIdx} className="flex items-center gap-2 text-[12px] font-normal text-text-primary">
+                        <span className="w-1.5 h-1.5 rounded-full bg-success animate-ping" />
                         <span className="truncate">{outlet}</span>
                       </div>
                     ))}
@@ -453,19 +453,19 @@ export function TrendVizorView() {
         <div className="p-4 flex-1 flex flex-col justify-between">
           <div>
             {/* Creative Title */}
-            <h4 className="text-[13px] font-extrabold text-text-primary leading-snug tracking-tight mb-2 truncate-2-lines" title={creative.name}>
+            <h4 className="text-[13px] font-normal text-text-primary leading-snug tracking-tight mb-2 truncate-2-lines" title={creative.name}>
               {creative.name}
             </h4>
 
             {/* Live dates details */}
-            <div className="flex flex-col gap-1 text-[11px] font-semibold text-text-tertiary mb-3.5">
-              <div className="flex justify-between items-center bg-slate-50 p-1 px-2 rounded-md">
+            <div className="flex flex-col gap-1 text-[11px] font-normal text-text-tertiary mb-3.5">
+              <div className="flex justify-between items-center bg-bg-page p-1 px-2 rounded-md">
                 <span>Live Since</span>
-                <span className="text-text-primary font-bold">{creative.liveSince}</span>
+                <span className="text-text-primary font-normal">{creative.liveSince}</span>
               </div>
-              <div className="flex justify-between items-center bg-slate-50 p-1 px-2 rounded-md">
+              <div className="flex justify-between items-center bg-bg-page p-1 px-2 rounded-md">
                 <span>First Live Date</span>
-                <span className="text-text-primary font-bold">{creative.firstLiveDate}</span>
+                <span className="text-text-primary font-normal">{creative.firstLiveDate}</span>
               </div>
             </div>
           </div>
@@ -473,41 +473,41 @@ export function TrendVizorView() {
           {/* Compact KPI metric cards grid */}
           <div className="grid grid-cols-3 gap-1.5 border-t border-border-default/60 pt-3">
             {/* Impressions */}
-            <div className="bg-slate-50/70 border border-slate-100 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider">Imps</span>
-              <span className="text-[11.5px] font-black text-text-primary mt-0.5">
+            <div className="bg-bg-page/70 border border-border-default p-1.5 rounded-lg text-center flex flex-col justify-center">
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Imps</span>
+              <span className="text-[12px] font-normal text-text-primary mt-0.5">
                 {creative.impressionsNum >= 1000 ? `${(creative.impressionsNum / 1000).toFixed(0)}K` : creative.impressionsNum}
               </span>
             </div>
 
             {/* Clicks */}
-            <div className="bg-slate-50/70 border border-slate-100 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider">Clicks</span>
-              <span className="text-[11.5px] font-black text-text-primary mt-0.5">{creative.clicks}</span>
+            <div className="bg-bg-page/70 border border-border-default p-1.5 rounded-lg text-center flex flex-col justify-center">
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Clicks</span>
+              <span className="text-[12px] font-normal text-text-primary mt-0.5">{creative.clicks}</span>
             </div>
 
             {/* CTR */}
-            <div className="bg-emerald-50/40 border border-emerald-100/30 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-emerald-800 uppercase tracking-wider">CTR</span>
-              <span className="text-[11.5px] font-black text-emerald-700 mt-0.5">{creative.ctrNum.toFixed(2)}%</span>
+            <div className="bg-success-container/40 border border-success-container/30 p-1.5 rounded-lg text-center flex flex-col justify-center">
+              <span className="text-[10px] font-normal text-on-success-container uppercase tracking-wider">CTR</span>
+              <span className="text-[12px] font-normal text-on-success-container mt-0.5">{creative.ctrNum.toFixed(2)}%</span>
             </div>
 
             {/* Spends */}
-            <div className="bg-slate-50/70 border border-slate-100 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider">Spend</span>
-              <span className="text-[11.5px] font-black text-text-primary mt-0.5">₹{(creative.spendsNum / 1000).toFixed(1)}K</span>
+            <div className="bg-bg-page/70 border border-border-default p-1.5 rounded-lg text-center flex flex-col justify-center">
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Spend</span>
+              <span className="text-[12px] font-normal text-text-primary mt-0.5">₹{(creative.spendsNum / 1000).toFixed(1)}K</span>
             </div>
 
             {/* Leads */}
             <div className="bg-indigo-50/40 border border-indigo-100/30 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-indigo-800 uppercase tracking-wider">Leads</span>
-              <span className="text-[11.5px] font-black text-indigo-700 mt-0.5">{creative.leads}</span>
+              <span className="text-[10px] font-normal text-indigo-800 uppercase tracking-wider">Leads</span>
+              <span className="text-[12px] font-normal text-indigo-700 mt-0.5">{creative.leads}</span>
             </div>
 
             {/* CPL */}
-            <div className="bg-slate-50/70 border border-slate-100 p-1.5 rounded-lg text-center flex flex-col justify-center">
-              <span className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider">CPL</span>
-              <span className="text-[11.5px] font-black text-text-primary mt-0.5">₹{Math.round(creative.cplNum)}</span>
+            <div className="bg-bg-page/70 border border-border-default p-1.5 rounded-lg text-center flex flex-col justify-center">
+              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">CPL</span>
+              <span className="text-[12px] font-normal text-text-primary mt-0.5">₹{Math.round(creative.cplNum)}</span>
             </div>
           </div>
         </div>
@@ -516,17 +516,17 @@ export function TrendVizorView() {
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC] overflow-y-auto select-none font-sans p-8">
+    <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-y-auto select-none font-sans p-8">
       
       {/* 1. HEADER ZONE */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3B82F6] to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/10">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#3B82F6] to-cyan-400 flex items-center justify-center text-white shadow-md shadow-blue-500/10">
             <SlidersHorizontal size={20} className="animate-pulse" />
           </div>
           <div>
-            <h1 className="text-[22px] font-black text-text-primary leading-tight tracking-tight">Live Creatives</h1>
-            <p className="text-[12px] text-text-tertiary font-semibold mt-0.5">Dashboard of all active social media campaign creative segments.</p>
+            <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Live Creatives</h1>
+            <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Dashboard of all active social media campaign creative segments.</p>
           </div>
         </div>
 
@@ -534,7 +534,7 @@ export function TrendVizorView() {
         <div className="relative">
           <button 
             onClick={() => setShowDatePicker(!showDatePicker)}
-            className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-white px-4 text-[13.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary/40 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+            className="flex h-[40px] items-center gap-2 rounded-xl border border-border-default bg-bg-surface px-4 text-[14px] font-normal text-text-secondary hover:bg-bg-surface-secondary/40 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
           >
             <CalendarIcon size={14} className="text-text-tertiary" />
             <span>{dateRange}</span>
@@ -544,8 +544,8 @@ export function TrendVizorView() {
           {showDatePicker && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowDatePicker(false)} />
-              <div className="absolute right-0 top-full mt-2 bg-white border border-border-default shadow-2xl rounded-2xl p-4 z-50 w-72">
-                <div className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest mb-3">Select Range</div>
+              <div className="absolute right-0 top-full mt-2 bg-bg-surface border border-border-default shadow-lg rounded-xl p-4 z-50 w-72">
+                <div className="text-[11px] font-normal text-text-tertiary uppercase tracking-widest mb-3">Select Range</div>
                 <div className="grid grid-cols-1 gap-1">
                   {[
                     'Today',
@@ -561,7 +561,7 @@ export function TrendVizorView() {
                         setDateRange(range);
                         setShowDatePicker(false);
                       }}
-                      className={`w-full text-left px-3 py-2 text-[12.5px] font-bold rounded-lg transition-all ${
+                      className={`w-full text-left px-3 py-2 text-[13px] font-normal rounded-lg transition-all ${
                         range === dateRange 
                           ? 'bg-primary-container text-primary' 
                           : 'text-text-secondary hover:bg-bg-surface-secondary'
@@ -578,10 +578,10 @@ export function TrendVizorView() {
       </div>
 
       {/* 2. FILTER BAR */}
-      <div className="bg-white border border-border-default/80 rounded-[20px] p-4 mb-6 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex flex-wrap items-center gap-3">
+      <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-4 mb-6 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 text-text-secondary mr-1.5">
           <Filter size={16} className="text-text-tertiary" />
-          <span className="text-[13px] font-bold tracking-tight">Filters:</span>
+          <span className="text-[13px] font-normal tracking-tight">Filters:</span>
         </div>
 
         {renderDropdown('Vertical', selectedVertical, verticals, 'vertical', setSelectedVertical)}
@@ -593,13 +593,13 @@ export function TrendVizorView() {
         <div className="flex items-center gap-2 ml-auto">
           <button 
             onClick={handleApplyFilters}
-            className="h-[40px] px-5 bg-primary text-white text-[13.5px] font-bold rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
+            className="h-[40px] px-5 bg-primary text-white text-[14px] font-normal rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-sm shadow-primary/10 cursor-pointer"
           >
             Apply
           </button>
           <button 
             onClick={handleClearFilters}
-            className="h-[40px] px-4 border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 text-[13.5px] font-bold rounded-lg text-text-secondary transition-all cursor-pointer"
+            className="h-[40px] px-4 border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 text-[14px] font-normal rounded-lg text-text-secondary transition-all cursor-pointer"
           >
             Clear
           </button>
@@ -609,10 +609,10 @@ export function TrendVizorView() {
       {/* 3. DYNAMIC STATS ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         {/* Total Clicks */}
-        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+        <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Total Clicks</span>
-            <h3 className="text-[24px] font-black text-text-primary mt-1 tracking-tight">{stats.clicks}</h3>
+            <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">Total Clicks</span>
+            <h3 className="text-[24px] font-normal text-text-primary mt-1 tracking-tight">{stats.clicks}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center border border-primary/5">
             <TrendingUp size={18} strokeWidth={2.5} />
@@ -620,32 +620,32 @@ export function TrendVizorView() {
         </div>
 
         {/* Total Spend */}
-        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+        <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Total Spend</span>
-            <h3 className="text-[24px] font-black text-text-primary mt-1 tracking-tight">{stats.spend}</h3>
+            <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">Total Spend</span>
+            <h3 className="text-[24px] font-normal text-text-primary mt-1 tracking-tight">{stats.spend}</h3>
           </div>
-          <div className="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100/50">
+          <div className="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container/50">
             <Clock size={18} strokeWidth={2.5} />
           </div>
         </div>
 
         {/* Average CTR */}
-        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+        <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Avg. CTR</span>
-            <h3 className="text-[24px] font-black text-emerald-700 mt-1 tracking-tight">{stats.ctr}</h3>
+            <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">Avg. CTR</span>
+            <h3 className="text-[24px] font-normal text-on-success-container mt-1 tracking-tight">{stats.ctr}</h3>
           </div>
-          <div className="w-10 h-10 rounded-full bg-[#E8F5E9] text-emerald-700 flex items-center justify-center border border-emerald-100/50">
+          <div className="w-10 h-10 rounded-full bg-[#E8F5E9] text-on-success-container flex items-center justify-center border border-success-container/50">
             <CheckCircle2 size={18} strokeWidth={2.5} />
           </div>
         </div>
 
         {/* Total Leads */}
-        <div className="bg-white p-5 rounded-[22px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
+        <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">Total Leads</span>
-            <h3 className="text-[24px] font-black text-indigo-700 mt-1 tracking-tight">{stats.leads}</h3>
+            <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">Total Leads</span>
+            <h3 className="text-[24px] font-normal text-indigo-700 mt-1 tracking-tight">{stats.leads}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100/50">
             <ShieldAlert size={18} strokeWidth={2.5} />
@@ -656,8 +656,8 @@ export function TrendVizorView() {
       {/* 4. UTILITY SEARCH & GLOBAL INFO */}
       <div className="flex items-center justify-between gap-4 mb-6">
         <div>
-          <span className="text-[11px] font-extrabold text-text-tertiary uppercase tracking-widest">Default Sorting:</span>
-          <span className="text-[12px] font-extrabold text-primary ml-1.5 bg-primary-container px-2 py-1 rounded-md">CTR (Highest → Lowest)</span>
+          <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-widest">Default Sorting:</span>
+          <span className="text-[12px] font-normal text-primary ml-1.5 bg-primary-container px-2 py-1 rounded-md">CTR (Highest → Lowest)</span>
         </div>
 
         {/* Table search query */}
@@ -668,30 +668,30 @@ export function TrendVizorView() {
             placeholder="Search live creatives by name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-white text-[12.5px] font-medium outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+            className="w-full h-[36px] pl-9 pr-4 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
         </div>
       </div>
 
       {/* 5. 1:1 RATIO CREATIVES SECTION */}
-      <div className="bg-white border border-border-default/80 rounded-[24px] p-6 mb-8 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)]">
+      <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 mb-8 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)]">
         <div className="flex items-center gap-2 border-b border-border-default pb-4 mb-6">
           <div className="w-7 h-7 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
             <Layers size={15} />
           </div>
           <div>
-            <h2 className="text-[14.5px] font-extrabold text-text-primary tracking-tight">1:1 Ratio Creatives (Square Layouts)</h2>
-            <p className="text-[11.5px] text-text-tertiary font-medium">Standard square post creatives live across active feeds.</p>
+            <h2 className="text-[14px] font-normal text-text-primary tracking-tight">1:1 Ratio Creatives (Square Layouts)</h2>
+            <p className="text-[12px] text-text-tertiary font-normal">Standard square post creatives live across active feeds.</p>
           </div>
-          <span className="ml-auto bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+          <span className="ml-auto bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">
             {creatives1to1.length} Assets
           </span>
         </div>
 
         {creatives1to1.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 bg-slate-50/50 rounded-2xl border border-dashed border-border-default">
+          <div className="flex flex-col items-center justify-center py-12 bg-bg-page/50 rounded-xl border border-dashed border-border-default">
             <ImageIcon className="w-8 h-8 text-text-tertiary mb-2" />
-            <span className="text-[13px] font-bold text-text-secondary">No active 1:1 creatives.</span>
+            <span className="text-[13px] font-normal text-text-secondary">No active 1:1 creatives.</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -701,24 +701,24 @@ export function TrendVizorView() {
       </div>
 
       {/* 6. 9:16 RATIO CREATIVES SECTION */}
-      <div className="bg-white border border-border-default/80 rounded-[24px] p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)]">
+      <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)]">
         <div className="flex items-center gap-2 border-b border-border-default pb-4 mb-6">
           <div className="w-7 h-7 bg-primary-container text-primary rounded-lg flex items-center justify-center">
             <Play size={14} className="fill-primary" />
           </div>
           <div>
-            <h2 className="text-[14.5px] font-extrabold text-text-primary tracking-tight">9:16 Ratio Creatives (Portrait Layouts)</h2>
-            <p className="text-[11.5px] text-text-tertiary font-medium">Vertical Reels, Stories, and Shorts creatives active across platforms.</p>
+            <h2 className="text-[14px] font-normal text-text-primary tracking-tight">9:16 Ratio Creatives (Portrait Layouts)</h2>
+            <p className="text-[12px] text-text-tertiary font-normal">Vertical Reels, Stories, and Shorts creatives active across platforms.</p>
           </div>
-          <span className="ml-auto bg-slate-100 text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">
+          <span className="ml-auto bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">
             {creatives9to16.length} Assets
           </span>
         </div>
 
         {creatives9to16.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 bg-slate-50/50 rounded-2xl border border-dashed border-border-default">
+          <div className="flex flex-col items-center justify-center py-12 bg-bg-page/50 rounded-xl border border-dashed border-border-default">
             <Play className="w-8 h-8 text-text-tertiary mb-2" />
-            <span className="text-[13px] font-bold text-text-secondary">No active 9:16 creatives.</span>
+            <span className="text-[13px] font-normal text-text-secondary">No active 9:16 creatives.</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">

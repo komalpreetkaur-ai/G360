@@ -545,7 +545,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
   if (currentScreen === 'create-lesson') {
     return (
-      <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
+      <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-bg-page p-6 md:p-8 font-sans">
         <div className="max-w-4xl mx-auto space-y-6 pb-24">
           {/* Top Bar with Back and Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
@@ -553,18 +553,18 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               <button
                 type="button"
                 onClick={() => setCurrentScreen('hub')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] hover:bg-slate-50 text-xs font-bold transition-all shadow-xs cursor-pointer group"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary text-xs font-normal transition-all shadow-xs cursor-pointer group"
               >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                 <span>Back to Learning Hub</span>
               </button>
               <div className="h-4 w-[1px] bg-[#CBD5E1] hidden sm:block" />
-              <div className="text-xs font-semibold text-[#64748B] hidden sm:flex items-center gap-1.5">
+              <div className="text-xs font-normal text-text-secondary hidden sm:flex items-center gap-1.5">
                 <span>Socionix</span>
                 <span>/</span>
                 <span>Learning Hub</span>
                 <span>/</span>
-                <span className="text-[#0F172A] font-bold">Add New Lesson</span>
+                <span className="text-text-primary font-normal">Add New Lesson</span>
               </div>
             </div>
 
@@ -573,14 +573,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               <button
                 type="button"
                 onClick={() => setCurrentScreen('hub')}
-                className="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-text-primary text-xs font-normal transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleCreateLesson}
-                className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-normal shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Publish Lesson</span>
@@ -589,26 +589,26 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           </div>
 
           {/* Screen Title Banner */}
-          <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
+          <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 md:p-8 shadow-xs relative overflow-hidden">
             <div className="space-y-1.5 max-w-2xl">
-              <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
+              <h1 className="text-2xl md:text-[25px] font-normal text-text-primary tracking-tight">
                 Add New Learning Lesson
               </h1>
-              <p className="text-xs md:text-sm text-[#64748B] leading-relaxed">
+              <p className="text-xs md:text-sm text-text-secondary leading-relaxed">
                 Design and publish actionable strategies, hook formulas, carousel storyboards, and algorithm insights for Instagram & Facebook dealership workflows.
               </p>
             </div>
           </div>
 
           {/* Form Container */}
-          <form onSubmit={handleCreateLesson} className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs space-y-6">
+          <form onSubmit={handleCreateLesson} className="bg-bg-surface border border-border-default rounded-[20px] p-6 md:p-8 shadow-xs space-y-6">
             {/* Title */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Lesson Title *
                 </label>
-                <span className="text-[11px] text-[#94A3B8]">{newTitle.length}/100</span>
+                <span className="text-[11px] text-text-tertiary">{newTitle.length}/100</span>
               </div>
               <input
                 type="text"
@@ -617,17 +617,17 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 placeholder="e.g. The 3-Second Hook Rule for Automotive Video Walkthroughs"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-sm md:text-[15px] px-4 py-3 rounded-xl outline-hidden transition-all text-[#0F172A] font-semibold placeholder:text-[#94A3B8]"
+                className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-sm md:text-[14px] px-4 py-3 rounded-xl outline-hidden transition-all text-text-primary font-normal placeholder:text-text-tertiary"
               />
             </div>
 
             {/* Dedicated Image Uploader */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Lesson Cover Image *
                 </label>
-                <span className="text-[11px] text-[#94A3B8]">PNG, JPG, WEBP (max 10MB)</span>
+                <span className="text-[11px] text-text-tertiary">PNG, JPG, WEBP (max 10MB)</span>
               </div>
 
               {imagePreview ? (
@@ -637,7 +637,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
-                    className="relative w-full h-56 rounded-2xl bg-slate-100 border border-[#E2E8F0] overflow-hidden group shadow-inner"
+                    className="relative w-full h-56 rounded-xl bg-bg-surface-secondary border border-border-default overflow-hidden group shadow-inner"
                   >
                     <img
                       src={imagePreview}
@@ -648,15 +648,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-4 py-2 bg-white text-[#0F172A] rounded-xl text-xs font-bold shadow-md hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 bg-bg-surface text-text-primary rounded-xl text-xs font-normal shadow-md hover:bg-bg-surface-secondary transition-all flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#1867FF]" />
+                        <Upload className="w-3.5 h-3.5 text-primary" />
                         Change Image
                       </button>
                       <button
                         type="button"
                         onClick={handleRemoveImage}
-                        className="px-4 py-2 bg-red-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 bg-error-strong text-white rounded-xl text-xs font-normal shadow-md hover:bg-error-strong transition-all flex items-center gap-1.5 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Remove
@@ -664,16 +664,16 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-bg-page border border-border-default">
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
                         <ImageIcon className="w-4 h-4" />
                       </div>
                       <div className="truncate">
-                        <p className="text-xs font-bold text-[#0F172A] truncate">
+                        <p className="text-xs font-normal text-text-primary truncate">
                           {uploadedFileName || 'lesson-cover.jpg'}
                         </p>
-                        <p className="text-[10.5px] text-[#94A3B8] font-medium">
+                        <p className="text-[11px] text-text-tertiary font-normal">
                           {uploadedFileSize || 'Image ready to publish'}
                         </p>
                       </div>
@@ -683,14 +683,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg border border-border-default bg-bg-surface text-xs font-normal text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                       >
                         Change
                       </button>
                       <button
                         type="button"
                         onClick={handleRemoveImage}
-                        className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-error hover:bg-error-container transition-colors cursor-pointer"
                         title="Remove image"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -705,24 +705,24 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`group relative flex h-48 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed transition-all overflow-hidden ${
+                  className={`group relative flex h-48 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border-2 border-dashed transition-all overflow-hidden ${
                     isDragging 
-                      ? 'border-[#1867FF] bg-blue-50/60 scale-[1.01]' 
-                      : 'border-[#CBD5E1] hover:border-[#1867FF] hover:bg-blue-50/20 bg-[#F8FAFC]'
+                      ? 'border-primary bg-primary-container/60 scale-[1.01]' 
+                      : 'border-border-emphasis hover:border-primary hover:bg-primary-container/20 bg-bg-page'
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm flex items-center justify-center text-[#1867FF] group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-bg-surface border border-border-default shadow-sm flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                     <UploadCloud className="w-6 h-6" />
                   </div>
                   <div className="text-center space-y-0.5">
-                    <p className="text-xs md:text-sm font-bold text-[#0F172A]">
+                    <p className="text-xs md:text-sm font-normal text-text-primary">
                       Click to upload image or drag & drop
                     </p>
-                    <p className="text-[11px] text-[#64748B]">
+                    <p className="text-[11px] text-text-secondary">
                       PNG, JPG, WEBP, GIF or SVG (max 10MB)
                     </p>
                   </div>
-                  <span className="text-[10px] font-semibold text-[#1867FF] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mt-1">
+                  <span className="text-[10px] font-normal text-primary bg-primary-container border border-primary/25 px-3 py-1 rounded-full mt-1">
                     Upload Cover Image
                   </span>
                 </div>
@@ -742,13 +742,13 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Platform */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Platform Type *
                 </label>
                 <select
                   value={newPlatform}
                   onChange={(e) => setNewPlatform(e.target.value as 'Instagram' | 'Facebook' | 'Both')}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium cursor-pointer"
+                  className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-text-primary font-normal cursor-pointer"
                 >
                   <option value="Both">Both (Instagram & Facebook)</option>
                   <option value="Instagram">Instagram</option>
@@ -758,13 +758,13 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
               {/* Category */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Category *
                 </label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] font-medium"
+                  className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-text-primary font-normal"
                 >
                   {CATEGORIES.filter(c => c !== 'All Categories').map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -777,7 +777,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             {/* Custom Category if "Other" */}
             {newCategory === 'Other' && (
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Custom Category Name *
                 </label>
                 <input
@@ -786,7 +786,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   placeholder="Enter custom category name"
                   value={newCustomCategory}
                   onChange={(e) => setNewCustomCategory(e.target.value)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-text-primary"
                 />
               </div>
             )}
@@ -794,10 +794,10 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             {/* Description */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Lesson Description & Instructions *
                 </label>
-                <span className="text-[11px] text-[#94A3B8]">Explain what users will learn and actionable steps</span>
+                <span className="text-[11px] text-text-tertiary">Explain what users will learn and actionable steps</span>
               </div>
               <textarea
                 required
@@ -805,36 +805,36 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 placeholder="Detail the posting strategy, why it works, recommended dimensions, text hooks, audio pairings, and guidelines for dealership marketing teams..."
                 value={newDescription}
                 onChange={(e) => setNewDescription(e.target.value)}
-                className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y font-normal"
+                className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm p-4 rounded-xl outline-hidden transition-all text-text-primary leading-relaxed resize-y font-normal"
               />
             </div>
 
             {/* Key Takeaways & Formulas */}
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
+            <div className="bg-bg-page border border-border-default rounded-xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#1867FF]">
+                  <Sparkles className="w-4 h-4 text-warning shrink-0" />
+                  <label className="text-xs font-normal uppercase tracking-wider text-primary">
                     Key Takeaways & Formulas
                   </label>
                 </div>
                 <button
                   type="button"
                   onClick={() => setNewTakeaways(prev => [...prev, ''])}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0] hover:border-[#1867FF] text-[#1867FF] text-[11.5px] font-bold transition-colors cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-bg-surface border border-border-default hover:border-primary text-primary text-[12px] font-normal transition-colors cursor-pointer shadow-2xs"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Takeaway</span>
                 </button>
               </div>
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-text-secondary">
                 Add concise bullet points highlighting the key takeaways readers should remember.
               </p>
               <div className="space-y-2.5">
                 {newTakeaways.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2.5">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2.5]" />
+                    <div className="w-6 h-6 rounded-lg bg-success-container border border-success/25 flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 text-success-dark stroke-[2.5]" />
                     </div>
                     <input
                       type="text"
@@ -845,13 +845,13 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                         setNewTakeaways(updated);
                       }}
                       placeholder={`Key takeaway #${idx + 1} (e.g. Hook viewers within 1.5 seconds using motion)`}
-                      className="flex-1 bg-white border border-[#E2E8F0] focus:border-[#1867FF] text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-[#0F172A] placeholder:text-[#94A3B8]"
+                      className="flex-1 bg-bg-surface border border-border-default focus:border-primary text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden transition-all text-text-primary placeholder:text-text-tertiary"
                     />
                     {newTakeaways.length > 1 && (
                       <button
                         type="button"
                         onClick={() => setNewTakeaways(prev => prev.filter((_, i) => i !== idx))}
-                        className="p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#64748B] hover:text-red-600 hover:border-red-200 transition-colors cursor-pointer shrink-0"
+                        className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-on-error-container hover:border-error/30 transition-colors cursor-pointer shrink-0"
                         title="Remove takeaway"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -863,35 +863,35 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             </div>
 
             {/* Expert Pro Tip */}
-            <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-5 space-y-2.5">
+            <div className="bg-warning-container/70 border border-warning/80 rounded-xl p-5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
-                  <label className="text-xs font-bold text-amber-900 uppercase tracking-wider">
+                  <Lightbulb className="w-4 h-4 text-on-warning-container shrink-0" />
+                  <label className="text-xs font-normal text-on-warning-container uppercase tracking-wider">
                     Expert Pro Tip
                   </label>
                 </div>
-                <span className="text-[11px] text-amber-700/80 font-medium">Highlighted callout at bottom of lesson</span>
+                <span className="text-[11px] text-on-warning-container/80 font-normal">Highlighted callout at bottom of lesson</span>
               </div>
               <textarea
                 rows={3}
                 value={newProTip}
                 onChange={(e) => setNewProTip(e.target.value)}
                 placeholder="e.g. Never start a Reel with a slow logo animation. Jump straight into the visual hook in the first frame..."
-                className="w-full bg-white border border-amber-200/90 focus:border-amber-500 text-xs md:text-sm p-3.5 rounded-xl outline-hidden transition-all text-[#0F172A] leading-relaxed resize-y placeholder:text-amber-700/45"
+                className="w-full bg-bg-surface border border-warning/90 focus:border-amber-500 text-xs md:text-sm p-3.5 rounded-xl outline-hidden transition-all text-text-primary leading-relaxed resize-y placeholder:text-on-warning-container/45"
               />
             </div>
 
             {/* Level & Read Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Experience Level
                 </label>
                 <select
                   value={newLevel}
                   onChange={(e) => setNewLevel(e.target.value as any)}
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-text-primary"
                 >
                   <option value="Beginner">Beginner (Foundational)</option>
                   <option value="Intermediate">Intermediate (Practitioner)</option>
@@ -900,7 +900,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider">
+                <label className="block text-xs font-normal text-text-primary uppercase tracking-wider">
                   Estimated Read Time
                 </label>
                 <input
@@ -908,23 +908,23 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   value={newReadTime}
                   onChange={(e) => setNewReadTime(e.target.value)}
                   placeholder="e.g. 4 min read"
-                  className="w-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1867FF] focus:bg-white text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-[#0F172A]"
+                  className="w-full bg-bg-page border border-border-default focus:border-primary focus:bg-bg-surface text-xs md:text-sm px-3.5 py-2.5 rounded-xl outline-hidden text-text-primary"
                 />
               </div>
             </div>
 
             {/* Bottom Actions */}
-            <div className="flex items-center justify-end gap-3 pt-6 border-t border-[#F1F5F9]">
+            <div className="flex items-center justify-end gap-3 pt-6 border-t border-border-default">
               <button
                 type="button"
                 onClick={() => setCurrentScreen('hub')}
-                className="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] text-xs font-bold transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl border border-border-default text-text-secondary hover:text-text-primary text-xs font-normal transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-normal shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-2"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Publish Lesson</span>
@@ -937,10 +937,10 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
   }
 
   return (
-    <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-6 md:p-8 font-sans">
+    <div className="flex-1 h-full overflow-y-auto custom-scrollbar bg-bg-page p-6 md:p-8 font-sans">
       {/* Top Banner / Header */}
       <div className="max-w-7xl mx-auto space-y-6 pb-20">
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-6 md:p-8 shadow-xs relative overflow-hidden">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 md:p-8 shadow-xs relative overflow-hidden">
           {/* Subtle background decoration */}
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-linear-to-br from-blue-50 to-indigo-50/50 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-linear-to-tr from-pink-50/40 to-blue-50/30 rounded-full blur-2xl pointer-events-none" />
@@ -948,15 +948,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 text-xs font-bold">
-                  <BookOpen className="w-3.5 h-3.5 text-slate-500" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-surface-secondary border border-border-default/80 text-text-secondary text-xs font-normal">
+                  <BookOpen className="w-3.5 h-3.5 text-text-secondary" />
                   <span>{lessons.length} {lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>
                 </span>
               </div>
-              <h1 className="text-2xl md:text-3xl font-black text-[#0F172A] tracking-tight">
+              <h1 className="text-2xl md:text-[25px] font-normal text-text-primary tracking-tight">
                 Instagram & Facebook Learning Hub
               </h1>
-              <p className="text-sm md:text-[14.5px] text-[#64748B] leading-relaxed">
+              <p className="text-sm md:text-[14px] text-text-secondary leading-relaxed">
                 Empower your dealership and marketing teams with actionable strategies, hook formulas, carousel frameworks, and algorithm insights for maximum reach and conversion.
               </p>
             </div>
@@ -964,17 +964,17 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
             {/* Quick Actions & Academy Progress */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
               {completedCount > 0 && (
-                <div className="h-[46px] flex items-center gap-3 px-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 whitespace-nowrap shrink-0">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <div className="h-[46px] flex items-center gap-3 px-3.5 rounded-xl bg-success-container/70 border border-success/80 whitespace-nowrap shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-success text-white flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-[105px]">
-                    <span className="text-[11px] font-extrabold text-emerald-900 leading-tight">
+                    <span className="text-[11px] font-normal text-emerald-900 leading-tight">
                       {completedCount} of {lessons.length} Finished
                     </span>
                     <div className="w-full h-1.5 bg-emerald-200/80 rounded-full overflow-hidden mt-1">
                       <div
-                        className="h-full bg-emerald-600 rounded-full transition-all duration-300"
+                        className="h-full bg-success-dark rounded-full transition-all duration-300"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -984,7 +984,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
               <button
                 onClick={() => setCurrentScreen('create-lesson')}
-                className="h-[46px] inline-flex items-center gap-2 bg-[#1867FF] hover:bg-[#0E57E8] text-white px-5 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
+                className="h-[46px] inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 rounded-xl font-normal text-sm shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Add Lesson</span>
@@ -994,23 +994,23 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
         </div>
 
         {/* Filter Controls Bar (Canonical Socionix Design) */}
-        <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs">
+        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-4 shadow-2xs">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             {/* Search Input (First) */}
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search strategies, reels, levels..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-[40px] bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#1867FF] text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8]"
+                className="w-full h-[40px] bg-bg-surface border border-border-default/80 hover:border-border-emphasis focus:border-primary text-text-primary text-[13px] font-normal pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-text-tertiary"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A] cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-primary cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1066,7 +1066,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
+                className="h-[40px] px-3.5 rounded-xl border border-error/30 bg-error-container/70 socionix-filter-font text-on-error-container hover:bg-error-container transition-colors cursor-pointer shrink-0"
               >
                 Clear Filters
               </button>
@@ -1076,20 +1076,20 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
         {/* Lesson Cards Grid */}
         {filteredLessons.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-12 text-center shadow-xs space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#1867FF] mx-auto flex items-center justify-center">
+          <div className="bg-bg-surface border border-border-default rounded-[20px] p-12 text-center shadow-xs space-y-4">
+            <div className="w-16 h-16 rounded-xl bg-primary-container text-primary mx-auto flex items-center justify-center">
               <BookOpen className="w-8 h-8" />
             </div>
             <div className="space-y-1 max-w-md mx-auto">
-              <h3 className="text-lg font-bold text-[#0F172A]">No matching lessons found</h3>
-              <p className="text-xs md:text-sm text-[#64748B]">
+              <h3 className="text-[20px] font-normal text-text-primary">No matching lessons found</h3>
+              <p className="text-xs md:text-sm text-text-secondary">
                 We couldn't find any lessons matching your search query or filters. Try adjusting your search or add a new lesson!
               </p>
             </div>
             <div className="pt-2">
               <button
                 onClick={() => setCurrentScreen('create-lesson')}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#1867FF] hover:bg-[#0E57E8] rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-normal text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors cursor-pointer"
               >
                 + Add Lesson
               </button>
@@ -1104,14 +1104,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   setActiveLesson(lesson);
                   setShowCompletionScreen(false);
                 }}
-                className={`bg-white border rounded-[22px] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group cursor-pointer ${
+                className={`bg-bg-surface border rounded-[20px] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col group cursor-pointer ${
                   lesson.isCompleted
-                    ? 'border-emerald-200/90 hover:border-emerald-300'
-                    : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+                    ? 'border-success/90 hover:border-success/40'
+                    : 'border-border-default hover:border-border-emphasis'
                 }`}
               >
                 {/* Lesson Thumbnail */}
-                <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                <div className="relative h-48 w-full overflow-hidden bg-bg-surface-secondary">
                   <img
                     src={lesson.image}
                     alt={lesson.title}
@@ -1124,20 +1124,20 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   {/* Platform Tag Badge */}
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
                     {lesson.platform === 'Instagram' && (
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#E1306C] shadow-sm backdrop-blur-xs flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-normal bg-bg-surface/95 text-[#E1306C] shadow-sm backdrop-blur-xs flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E1306C]" />
                         Instagram
                       </span>
                     )}
                     {lesson.platform === 'Facebook' && (
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#1877F2] shadow-sm backdrop-blur-xs flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-normal bg-bg-surface/95 text-[#1877F2] shadow-sm backdrop-blur-xs flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#1877F2]" />
                         Facebook
                       </span>
                     )}
                     {lesson.platform === 'Both' && (
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#0F172A] shadow-sm backdrop-blur-xs flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-amber-500" />
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-normal bg-bg-surface/95 text-text-primary shadow-sm backdrop-blur-xs flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-warning" />
                         IG & FB
                       </span>
                     )}
@@ -1145,14 +1145,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
                   {/* Level & Read Time */}
                   <div className="absolute top-3 right-3 flex items-center gap-1.5">
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur-xs">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-normal bg-black/60 text-white backdrop-blur-xs">
                       {lesson.readTime}
                     </span>
                   </div>
 
                   {/* Category Pill Over Image Bottom */}
                   <div className="absolute bottom-3 left-3">
-                    <span className="px-2.5 py-1 rounded-md text-[10.5px] font-bold tracking-wide uppercase bg-slate-900/80 text-white backdrop-blur-xs">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-normal tracking-wide uppercase bg-slate-900/80 text-white backdrop-blur-xs">
                       {lesson.category}
                     </span>
                   </div>
@@ -1161,23 +1161,23 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 {/* Card Body */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#1867FF] transition-colors leading-snug line-clamp-2">
+                    <h3 className="text-base font-normal text-text-primary group-hover:text-primary transition-colors leading-snug line-clamp-2">
                       {lesson.title}
                     </h3>
-                    <p className="text-xs text-[#64748B] line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-text-secondary line-clamp-3 leading-relaxed">
                       {lesson.description}
                     </p>
                   </div>
 
                   {/* Footer Meta */}
-                  <div className={`pt-3 border-t border-[#F1F5F9] flex items-center ${lesson.isCompleted ? 'justify-between' : 'justify-end'}`}>
+                  <div className={`pt-3 border-t border-border-default flex items-center ${lesson.isCompleted ? 'justify-between' : 'justify-end'}`}>
                     {lesson.isCompleted && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-success-container text-on-success-container border border-success/80">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Finished
                       </span>
                     )}
-                    <div className="inline-flex items-center gap-1 text-xs font-bold text-[#1867FF] group-hover:translate-x-0.5 transition-transform">
+                    <div className="inline-flex items-center gap-1 text-xs font-normal text-primary group-hover:translate-x-0.5 transition-transform">
                       <span>{lesson.isCompleted ? 'Review' : 'Read'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -1194,20 +1194,20 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
       {/* ===================== LESSON READER MODAL ===================== */}
       {activeLesson && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="bg-white rounded-[24px] max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E2E8F0] p-6 md:p-8 space-y-6">
+          <div className="bg-bg-surface rounded-xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-border-default p-6 md:p-8 space-y-6">
             {showCompletionScreen ? (
               /* ---------- POST-COMPLETION FLOW SCREEN ---------- */
               <div className="space-y-6 animate-in fade-in duration-200">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-success-container border border-success/25 text-success-dark flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-success-container text-on-success-container border border-success/25 uppercase tracking-wider">
                         Lesson Finished
                       </span>
-                      <h3 className="text-lg md:text-xl font-black text-[#0F172A] tracking-tight mt-1">
+                      <h3 className="text-[20px] md:text-xl font-normal text-text-primary tracking-tight mt-1">
                         {activeLesson.title}
                       </h3>
                     </div>
@@ -1218,21 +1218,21 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       setShowCompletionScreen(false);
                       setActiveLesson(null);
                     }}
-                    className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer shrink-0"
+                    className="w-9 h-9 rounded-full bg-bg-surface-secondary hover:bg-[#E2E8F0] flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Academy Progress Card */}
-                <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-[#0F172A] uppercase tracking-wider">Your Learning Progress</span>
-                    <span className="text-emerald-700">
+                <div className="bg-bg-page border border-border-default rounded-xl p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-normal">
+                    <span className="text-text-primary uppercase tracking-wider">Your Learning Progress</span>
+                    <span className="text-on-success-container">
                       {completedCount} / {lessons.length} Lessons Completed ({progressPercent}%)
                     </span>
                   </div>
-                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="w-full h-2.5 bg-border-default rounded-full overflow-hidden">
                     <div
                       className="h-full bg-linear-to-r from-[#1867FF] to-emerald-500 rounded-full transition-all duration-500"
                       style={{ width: `${progressPercent}%` }}
@@ -1242,12 +1242,12 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
                 {/* Up Next Recommendation OR Track Completed */}
                 {nextRecommendedLesson ? (
-                  <div className="border border-slate-200/90 rounded-2xl p-4 md:p-5 bg-white shadow-2xs space-y-3">
+                  <div className="border border-border-default/90 rounded-xl p-4 md:p-5 bg-bg-surface shadow-2xs space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1867FF]">
+                      <span className="text-[11px] font-normal uppercase tracking-wider text-primary">
                         Recommended Next Lesson
                       </span>
-                      <span className="text-[11px] font-semibold text-[#64748B]">
+                      <span className="text-[11px] font-normal text-text-secondary">
                         {nextRecommendedLesson.readTime}
                       </span>
                     </div>
@@ -1256,19 +1256,19 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       <img
                         src={nextRecommendedLesson.image}
                         alt={nextRecommendedLesson.title}
-                        className="w-full sm:w-28 h-24 sm:h-20 rounded-xl object-cover bg-slate-100 shrink-0"
+                        className="w-full sm:w-28 h-24 sm:h-20 rounded-xl object-cover bg-bg-surface-secondary shrink-0"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = PRESET_IMAGES[0].url;
                         }}
                       />
                       <div className="flex-1 min-w-0 space-y-1">
-                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-slate-100 text-slate-700">
+                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-normal uppercase tracking-wide bg-bg-surface-secondary text-text-secondary">
                           {nextRecommendedLesson.category}
                         </span>
-                        <h4 className="text-sm md:text-[15px] font-bold text-[#0F172A] leading-snug line-clamp-1">
+                        <h4 className="text-sm md:text-[14px] font-normal text-text-primary leading-snug line-clamp-1">
                           {nextRecommendedLesson.title}
                         </h4>
-                        <p className="text-xs text-[#64748B] line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
                           {nextRecommendedLesson.description}
                         </p>
                       </div>
@@ -1278,7 +1278,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                           setActiveLesson(nextRecommendedLesson);
                           setShowCompletionScreen(false);
                         }}
-                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-sm transition-all active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0"
+                        className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-normal shadow-sm transition-all active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5 shrink-0"
                       >
                         <span>Start Next</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1286,13 +1286,13 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 flex items-center gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                  <div className="bg-success-container/70 border border-success/25 rounded-xl p-5 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-success text-white flex items-center justify-center shrink-0">
                       <Award className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-black text-emerald-950">All Academy Lessons Completed!</h4>
-                      <p className="text-xs text-emerald-800 mt-0.5">
+                      <h4 className="text-sm font-normal text-emerald-950">All Academy Lessons Completed!</h4>
+                      <p className="text-xs text-on-success-container mt-0.5">
                         You have completed every lesson in the Socionix Learning Hub. Great work!
                       </p>
                     </div>
@@ -1300,11 +1300,11 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 )}
 
                 {/* Completion Flow Footer */}
-                <div className="pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-border-default flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setShowCompletionScreen(false)}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary text-xs font-normal transition-colors cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Review Lesson</span>
@@ -1316,7 +1316,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       setShowCompletionScreen(false);
                       setActiveLesson(null);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-normal shadow-sm transition-all cursor-pointer"
                   >
                     Back to Learning Hub
                   </button>
@@ -1328,15 +1328,15 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 {/* Header / Nav */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1867FF] border border-blue-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-normal bg-primary-container text-primary border border-primary/25">
                       {activeLesson.category}
                     </span>
-                    <span className="text-xs text-[#94A3B8] font-medium">•</span>
-                    <span className="text-xs text-[#64748B] font-semibold">{activeLesson.readTime}</span>
+                    <span className="text-xs text-text-tertiary font-normal">•</span>
+                    <span className="text-xs text-text-secondary font-normal">{activeLesson.readTime}</span>
                     {activeLesson.isCompleted && (
                       <>
-                        <span className="text-xs text-[#94A3B8] font-medium">•</span>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="text-xs text-text-tertiary font-normal">•</span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-success-container text-on-success-container border border-success/25">
                           <CheckCircle2 className="w-3 h-3" />
                           Finished
                         </span>
@@ -1349,14 +1349,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       setShowCompletionScreen(false);
                       setActiveLesson(null);
                     }}
-                    className="w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-bg-surface-secondary hover:bg-[#E2E8F0] flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {/* Cover Image */}
-                <div className="relative h-64 md:h-72 w-full rounded-2xl overflow-hidden bg-slate-100">
+                <div className="relative h-64 md:h-72 w-full rounded-xl overflow-hidden bg-bg-surface-secondary">
                   <img
                     src={activeLesson.image}
                     alt={activeLesson.title}
@@ -1366,48 +1366,48 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   <div className="absolute bottom-4 left-4 right-4 text-white">
                     <div className="flex items-center gap-2 mb-2">
                       {activeLesson.platform === 'Instagram' && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1306C] text-white">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-[#E1306C] text-white">
                           Instagram Focused
                         </span>
                       )}
                       {activeLesson.platform === 'Facebook' && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1877F2] text-white">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-[#1877F2] text-white">
                           Facebook Focused
                         </span>
                       )}
                       {activeLesson.platform === 'Both' && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F172A] text-white">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-[#0F172A] text-white">
                           Meta Cross-Platform
                         </span>
                       )}
                     </div>
-                    <h2 className="text-xl md:text-2xl font-black text-white tracking-tight leading-tight">
+                    <h2 className="text-xl md:text-2xl font-normal text-white tracking-tight leading-tight">
                       {activeLesson.title}
                     </h2>
                   </div>
                 </div>
 
                 {/* Content Body */}
-                <div className="space-y-6 text-[#0F172A]">
+                <div className="space-y-6 text-text-primary">
                   {/* Detailed Description */}
                   <div className="space-y-3">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#64748B]">Strategy Breakdown</h4>
-                    <p className="text-sm md:text-[15px] leading-relaxed text-[#334155] font-normal whitespace-pre-line">
+                    <h4 className="text-sm font-normal uppercase tracking-wider text-text-secondary">Strategy Breakdown</h4>
+                    <p className="text-sm md:text-[14px] leading-relaxed text-text-secondary font-normal whitespace-pre-line">
                       {activeLesson.description}
                     </p>
                   </div>
 
                   {/* Key Takeaways */}
                   {activeLesson.takeaways && activeLesson.takeaways.length > 0 && (
-                    <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#1867FF] flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-amber-500" />
+                    <div className="bg-bg-page border border-border-default rounded-xl p-5 space-y-3">
+                      <h4 className="text-xs font-normal uppercase tracking-wider text-primary flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-warning" />
                         Key Takeaways & Formulas
                       </h4>
                       <ul className="space-y-2">
                         {activeLesson.takeaways.map((takeaway, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-[#334155]">
-                            <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                          <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-text-secondary">
+                            <Check className="w-4 h-4 text-success-dark shrink-0 mt-0.5 stroke-[2.5]" />
                             <span>{takeaway}</span>
                           </li>
                         ))}
@@ -1417,24 +1417,24 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
 
                   {/* Pro Tip Callout */}
                   {activeLesson.proTip && (
-                    <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex items-start gap-3">
-                      <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="bg-warning-container/70 border border-warning/80 rounded-xl p-4 flex items-start gap-3">
+                      <Lightbulb className="w-5 h-5 text-on-warning-container shrink-0 mt-0.5" />
                       <div className="space-y-0.5">
-                        <p className="text-xs font-bold text-amber-900 uppercase tracking-wider">Expert Pro Tip</p>
-                        <p className="text-xs md:text-[13px] text-amber-800 leading-relaxed">{activeLesson.proTip}</p>
+                        <p className="text-xs font-normal text-on-warning-container uppercase tracking-wider">Expert Pro Tip</p>
+                        <p className="text-xs md:text-[13px] text-on-warning-container leading-relaxed">{activeLesson.proTip}</p>
                       </div>
                     </div>
                   )}
                 </div>
 
                 {/* Reader Footer Actions */}
-                <div className="pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-border-default flex flex-wrap items-center justify-between gap-3">
                   {activeLesson.isCompleted ? (
                     <>
                       <button
                         type="button"
                         onClick={() => handleToggleCompleted(activeLesson.id)}
-                        className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary text-xs font-normal transition-colors cursor-pointer"
                       >
                         Mark as Unfinished
                       </button>
@@ -1446,7 +1446,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                               setActiveLesson(nextRecommendedLesson);
                               setShowCompletionScreen(false);
                             }}
-                            className="px-4 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+                            className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-normal shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
                           >
                             <span>Next Lesson</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -1458,7 +1458,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                             setShowCompletionScreen(false);
                             setActiveLesson(null);
                           }}
-                          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+                          className="px-4 py-2.5 rounded-xl bg-success-dark hover:bg-emerald-700 text-white text-xs font-normal shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           <span>Completed</span>
@@ -1469,7 +1469,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                     <button
                       type="button"
                       onClick={() => handleCompleteLesson(activeLesson.id)}
-                      className="ml-auto px-5 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-xs font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5"
+                      className="ml-auto px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-normal shadow-md transition-all active:scale-[0.98] cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Mark as Finished</span>

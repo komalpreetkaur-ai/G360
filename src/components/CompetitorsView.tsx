@@ -800,13 +800,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     const yourPosts = ownBrandRow ? getPostCount(ownBrandRow) : 0;
 
     let standingLabel = 'Similar to others';
-    let standingClass = 'bg-slate-100 text-slate-700 border-slate-200/80';
+    let standingClass = 'bg-bg-surface-secondary text-text-secondary border-border-default/80';
     if (yourPosts >= p75 && p75 > 0) {
       standingLabel = 'Top quartile';
-      standingClass = 'bg-emerald-50 text-emerald-700 border-emerald-200/80';
+      standingClass = 'bg-success-container text-on-success-container border-success/80';
     } else if (yourPosts < p25) {
       standingLabel = 'Below peers';
-      standingClass = 'bg-amber-50 text-amber-700 border-amber-200/80';
+      standingClass = 'bg-warning-container text-on-warning-container border-warning/80';
     }
 
     const bars = [
@@ -958,16 +958,16 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
   };
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC] overflow-hidden font-sans">
+    <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       {/* ─── HEADER (Canonical Socionix Topbar) ──────────────────────────── */}
-      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">
           Competitors
         </h1>
 
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
           {/* Period Switcher */}
-          <div className="flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200 text-[12px] font-semibold">
+          <div className="flex items-center p-0.5 bg-bg-surface-secondary rounded-xl border border-border-default text-[12px] font-normal">
             {(['7d', '30d', '90d'] as const).map(key => (
               <button
                 key={key}
@@ -975,8 +975,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 onClick={() => setPeriod(key)}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   period === key
-                    ? 'bg-white text-[#1867FF] shadow-2xs font-bold'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-bg-surface text-primary shadow-2xs font-normal'
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {key.toUpperCase()}
@@ -987,7 +987,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <button
             type="button"
             onClick={handleExportCSV}
-            className="flex h-10 items-center gap-2 border border-border-default bg-white px-4 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-all active:scale-[0.98]"
+            className="flex h-10 items-center gap-2 border border-border-default bg-bg-surface px-4 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary shadow-sm cursor-pointer transition-all active:scale-[0.98]"
             title="Export Competitor Data (CSV)"
             aria-label="Export Competitor Data"
           >
@@ -998,7 +998,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
+            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-normal text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
           >
             <Plus size={15} strokeWidth={2.5} />
             <span>Track Competitor</span>
@@ -1011,7 +1011,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         <div className="space-y-5 sm:space-y-6 pb-8">
 
         {/* 2. FILTER BAR */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs relative z-30">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-3 px-3.5 sm:px-4 shadow-xs relative z-30">
           <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
             {/* Meta-Style Autocomplete Search */}
             <div
@@ -1024,7 +1024,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 <label htmlFor="competitor-meta-search" className="sr-only">
                   Search competitor, handle, city, or Meta pages
                 </label>
-                <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="competitor-meta-search"
                   type="search"
@@ -1079,10 +1079,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       setActiveSearchIdx(-1);
                     }
                   }}
-                  className={`w-full h-[40px] bg-white border text-[#0F172A] text-[12.5px] font-medium pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-[#94A3B8] [&::-webkit-search-cancel-button]:hidden ${
+                  className={`w-full h-[40px] bg-bg-surface border text-text-primary text-[13px] font-normal pl-10 pr-9 rounded-xl outline-hidden transition-all placeholder:text-text-tertiary [&::-webkit-search-cancel-button]:hidden ${
                     isSearchOpen
-                      ? 'border-[#1867FF] ring-2 ring-[#1867FF]/12'
-                      : 'border-slate-200/80 hover:border-slate-300'
+                      ? 'border-primary ring-2 ring-primary/12'
+                      : 'border-border-default/80 hover:border-border-emphasis'
                   }`}
                 />
                 {searchQuery && (
@@ -1093,7 +1093,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       setSearchQuery('');
                       setActiveSearchIdx(-1);
                     }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#94A3B8] hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-text-tertiary hover:text-text-primary hover:bg-bg-surface-secondary cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1106,19 +1106,19 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   id="competitor-meta-search-listbox"
                   role="listbox"
                   aria-label="Competitor and Meta page suggestions"
-                  className="absolute left-0 top-full mt-2 w-full sm:w-[min(490px,calc(100vw-2rem))] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-2xl overflow-hidden z-50 max-h-[min(460px,70dvh)] overflow-y-auto custom-scrollbar"
+                  className="absolute left-0 top-full mt-2 w-full sm:w-[min(490px,calc(100vw-2rem))] bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/15 rounded-xl overflow-hidden z-50 max-h-[min(460px,70dvh)] overflow-y-auto custom-scrollbar"
                 >
                   {/* Recent Searches (when query is empty) */}
                   {searchQuery.trim() === '' && recentSearches.length > 0 && (
-                    <div className="px-3.5 py-2.5 border-b border-slate-100 bg-slate-50/55">
-                      <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">
+                    <div className="px-3.5 py-2.5 border-b border-border-default bg-bg-page/55">
+                      <div className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider mb-2">
                         Recent Searches
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {recentSearches.map(term => (
                           <span
                             key={term}
-                            className="inline-flex items-center gap-1 rounded-full bg-white border border-slate-200/90 pl-2.5 pr-1.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-blue-300 transition-colors"
+                            className="inline-flex items-center gap-1 rounded-full bg-bg-surface border border-border-default/90 pl-2.5 pr-1.5 py-1 text-[11px] font-normal text-text-secondary hover:border-primary/40 transition-colors"
                           >
                             <button
                               type="button"
@@ -1126,9 +1126,9 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                                 setSearchQuery(term);
                                 setActiveSearchIdx(-1);
                               }}
-                              className="inline-flex items-center gap-1 cursor-pointer hover:text-[#1867FF]"
+                              className="inline-flex items-center gap-1 cursor-pointer hover:text-primary"
                             >
-                              <Clock size={11} className="text-slate-400" />
+                              <Clock size={11} className="text-text-tertiary" />
                               <span>{term}</span>
                             </button>
                             <button
@@ -1138,7 +1138,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                                 e.stopPropagation();
                                 setRecentSearches(prev => prev.filter(r => r !== term));
                               }}
-                              className="w-4 h-4 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                              className="w-4 h-4 rounded-full flex items-center justify-center text-text-tertiary hover:text-text-secondary hover:bg-bg-surface-secondary cursor-pointer"
                             >
                               <X size={10} />
                             </button>
@@ -1150,8 +1150,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
                   {/* Tracked Competitor Matches */}
                   {metaSearchSuggestions.trackedMatches.length > 0 && (
-                    <div className="p-2 border-b border-slate-100">
-                      <div className="px-2.5 py-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                    <div className="p-2 border-b border-border-default">
+                      <div className="px-2.5 py-1 text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
                         Tracked Accounts
                       </div>
                       {metaSearchSuggestions.trackedMatches.map((comp, idx) => {
@@ -1165,27 +1165,27 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                             onMouseEnter={() => setActiveSearchIdx(idx)}
                             onClick={() => handleSelectTrackedSuggestion(comp)}
                             className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl cursor-pointer transition-colors ${
-                              isActive ? 'bg-blue-50/85' : 'hover:bg-slate-50'
+                              isActive ? 'bg-primary-container/85' : 'hover:bg-bg-surface-secondary'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 font-black text-[12px] flex items-center justify-center shrink-0">
+                              <div className="w-8 h-8 rounded-full bg-bg-surface-secondary border border-border-default/80 text-text-secondary font-normal text-[12px] flex items-center justify-center shrink-0">
                                 {comp.name.charAt(0)}
                               </div>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1 min-w-0">
-                                  <span className="text-[12.5px] font-bold text-slate-900 truncate">
+                                  <span className="text-[13px] font-normal text-text-primary truncate">
                                     {comp.name}
                                   </span>
-                                  <BadgeCheck size={13} className="text-[#1867FF] shrink-0" />
+                                  <BadgeCheck size={13} className="text-primary shrink-0" />
                                 </div>
-                                <div className="text-[11px] text-slate-500 font-medium truncate">
+                                <div className="text-[11px] text-text-secondary font-normal truncate">
                                   {comp.handle} • {comp.platform} • {formatCompact(comp.followers)} followers
                                 </div>
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container border border-success/80 text-on-success-container text-[10px] font-normal">
                                 <Check size={10} /> Tracked
                               </span>
                             </div>
@@ -1197,12 +1197,12 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
                   {/* Discover Meta Pages & IG Accounts */}
                   {metaSearchSuggestions.discoverMatches.length > 0 && (
-                    <div className="p-2 border-b border-slate-100 last:border-b-0">
+                    <div className="p-2 border-b border-border-default last:border-b-0">
                       <div className="px-2.5 py-1 flex items-center justify-between">
-                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
+                        <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
                           Meta Pages &amp; IG Accounts
                         </span>
-                        <span className="text-[10px] font-semibold text-slate-400">
+                        <span className="text-[10px] font-normal text-text-tertiary">
                           Click + Track to add
                         </span>
                       </div>
@@ -1218,28 +1218,28 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                             onMouseEnter={() => setActiveSearchIdx(flatIdx)}
                             onClick={() => handleTrackFromSearch(profile)}
                             className={`flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl cursor-pointer transition-colors ${
-                              isActive ? 'bg-blue-50/85' : 'hover:bg-slate-50'
+                              isActive ? 'bg-primary-container/85' : 'hover:bg-bg-surface-secondary'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="relative w-8 h-8 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] font-black text-[12px] flex items-center justify-center shrink-0">
+                              <div className="relative w-8 h-8 rounded-full bg-primary-container border border-primary/80 text-primary font-normal text-[12px] flex items-center justify-center shrink-0">
                                 {profile.name.charAt(0)}
                                 <span
                                   className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white ${
-                                    profile.platform === 'Instagram' ? 'bg-pink-500' : 'bg-blue-600'
+                                    profile.platform === 'Instagram' ? 'bg-pink-500' : 'bg-primary'
                                   }`}
                                 />
                               </div>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1 min-w-0">
-                                  <span className="text-[12.5px] font-bold text-slate-900 truncate">
+                                  <span className="text-[13px] font-normal text-text-primary truncate">
                                     {profile.name}
                                   </span>
                                   {profile.verified && (
-                                    <BadgeCheck size={13} className="text-[#1867FF] shrink-0" />
+                                    <BadgeCheck size={13} className="text-primary shrink-0" />
                                   )}
                                 </div>
-                                <div className="text-[11px] text-slate-500 font-medium truncate">
+                                <div className="text-[11px] text-text-secondary font-normal truncate">
                                   {profile.handle} • {profile.segment} • {formatCompact(profile.followers)} followers
                                 </div>
                               </div>
@@ -1250,7 +1250,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                                 e.stopPropagation();
                                 handleTrackFromSearch(profile);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[11px] font-bold shadow-2xs transition-colors shrink-0 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-dark text-white text-[11px] font-normal shadow-2xs transition-colors shrink-0 cursor-pointer"
                             >
                               <Plus size={12} strokeWidth={2.5} />
                               <span>Track</span>
@@ -1275,17 +1275,17 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       }}
                       className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-[12px] transition-colors cursor-pointer ${
                         activeSearchIdx === flatSearchActions.length - 1
-                          ? 'bg-blue-50/85 text-[#1867FF]'
-                          : 'bg-slate-50/60 hover:bg-slate-100/80 text-slate-700'
+                          ? 'bg-primary-container/85 text-primary'
+                          : 'bg-bg-page/60 hover:bg-bg-surface-secondary/80 text-text-secondary'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2 min-w-0 truncate">
-                        <Search size={13} className="text-[#1867FF] shrink-0" />
+                        <Search size={13} className="text-primary shrink-0" />
                         <span className="truncate">
-                          Search competitor posts for <strong className="text-slate-900">"{searchQuery.trim()}"</strong>
+                          Search competitor posts for <strong className="text-text-primary">"{searchQuery.trim()}"</strong>
                         </span>
                       </span>
-                      <span className="text-[10.5px] font-bold text-slate-400 shrink-0">
+                      <span className="text-[11px] font-normal text-text-tertiary shrink-0">
                         {metaSearchSuggestions.captionMatchCount > 0
                           ? `${metaSearchSuggestions.captionMatchCount} post match${metaSearchSuggestions.captionMatchCount > 1 ? 'es' : ''}`
                           : 'Filter all'}
@@ -1296,7 +1296,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   {searchQuery.trim() !== '' &&
                     metaSearchSuggestions.trackedMatches.length === 0 &&
                     metaSearchSuggestions.discoverMatches.length === 0 && (
-                      <div className="px-4 py-3 text-[11.5px] text-slate-500 font-medium">
+                      <div className="px-4 py-3 text-[12px] text-text-secondary font-normal">
                         No matching Meta pages found for "{searchQuery.trim()}". Use <strong>+ Track Competitor</strong> to add custom handles.
                       </div>
                     )}
@@ -1324,7 +1324,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer shrink-0"
+                className="h-[40px] px-3.5 rounded-xl border border-error/30 bg-error-container/70 socionix-filter-font text-on-error-container hover:bg-error-container transition-colors cursor-pointer shrink-0"
               >
                 Clear
               </button>
@@ -1345,13 +1345,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               label: 'Avg. Competitor Reach',
               value: formatCompact(summaryStats.avgReach),
               icon: Eye,
-              iconClass: 'bg-blue-50 text-blue-600'
+              iconClass: 'bg-primary-container text-primary'
             },
             {
               label: 'Avg. Competitor ER',
               value: `${summaryStats.avgEr}%`,
               icon: TrendingUp,
-              iconClass: 'bg-emerald-50 text-emerald-600'
+              iconClass: 'bg-success-container text-success-dark'
             },
             {
               label: 'Your Share of Reach',
@@ -1366,16 +1366,16 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             return (
               <div
                 key={idx}
-                className="group relative flex items-center gap-3.5 rounded-[20px] bg-white border border-[#E2E8F0] p-4 sm:px-5 shadow-xs transition-all hover:shadow-md hover:border-primary/50 duration-200"
+                className="group relative flex items-center gap-3.5 rounded-[20px] bg-bg-surface border border-border-default p-4 sm:px-5 shadow-xs transition-all hover:shadow-md hover:border-primary/50 duration-200"
               >
                 <div className={`flex items-center justify-center w-10 h-10 rounded-full shrink-0 ${kpi.iconClass}`}>
                   <IconComp size={17} strokeWidth={2.3} />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="text-[11px] font-semibold text-text-tertiary uppercase tracking-wide leading-tight whitespace-nowrap">
+                  <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wide leading-tight whitespace-nowrap">
                     {kpi.label}
                   </span>
-                  <span className="text-[26px] font-bold text-text-primary mt-1 leading-none tracking-tight tabular-nums">
+                  <span className="text-[25px] font-normal text-text-primary mt-1 leading-none tracking-tight tabular-nums">
                     {kpi.value}
                   </span>
                 </div>
@@ -1385,47 +1385,47 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         </div>
 
         {/* 4. VISUAL ANALYTICS: PUBLISHED CONTENT PERCENTILE */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
             <div className="space-y-4">
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] tracking-tight">
+                      <h2 className="text-[16px] sm:text-[16px] font-normal text-text-primary tracking-tight">
                         Published content
                       </h2>
                       <div className="group relative inline-flex items-center">
-                        <Info className="w-3.5 h-3.5 text-slate-400 cursor-help" />
-                        <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-60 rounded-xl bg-slate-900 text-white text-[10.5px] font-medium p-2.5 shadow-xl z-30 leading-snug">
+                        <Info className="w-3.5 h-3.5 text-text-tertiary cursor-help" />
+                        <div className="pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all absolute left-1/2 -translate-x-1/2 top-full mt-1.5 w-60 rounded-xl bg-slate-900 text-white text-[11px] font-normal p-2.5 shadow-xl z-30 leading-snug">
                           Compares your published {publishedPercentileStats.typeLabel} ({publishedPercentileStats.yourPosts}) in {periodCfg.label} against the 25th, 50th, and 75th post percentiles of tracked competitors.
                         </div>
                       </div>
-                      <span className="text-[11.5px] font-bold text-[#1867FF] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200 shrink-0">
+                      <span className="text-[12px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-full border border-primary/25 shrink-0">
                         {periodCfg.label}
                       </span>
                     </div>
 
                     <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
-                      <span className="text-[28px] sm:text-[30px] font-bold text-[#0F172A] tracking-tight leading-none tabular-nums">
+                      <span className="text-[25px] sm:text-[25px] font-normal text-text-primary tracking-tight leading-none tabular-nums">
                         {publishedPercentileStats.yourPosts}
                       </span>
-                      <span className="text-[13px] font-semibold text-slate-500">
+                      <span className="text-[13px] font-normal text-text-secondary">
                         {publishedPercentileStats.typeLabel}
                       </span>
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${publishedPercentileStats.standingClass}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-normal ${publishedPercentileStats.standingClass}`}
                       >
                         {publishedPercentileStats.standingLabel}
                       </span>
                     </div>
 
-                    <p className="text-[12px] text-slate-500 font-medium mt-1.5">
+                    <p className="text-[12px] text-text-secondary font-normal mt-1.5">
                       How your published {publishedPercentileStats.typeLabel} volume compares across competitor posts in this category
                     </p>
                   </div>
 
                   {/* Post Format Switcher */}
-                  <div className="flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200 text-[11.5px] font-semibold shrink-0">
+                  <div className="flex items-center p-0.5 bg-bg-surface-secondary rounded-lg border border-border-default text-[12px] font-normal shrink-0">
                     {([
                       { key: 'all', label: 'All Posts' },
                       { key: 'reels', label: 'Reels' },
@@ -1438,8 +1438,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         onClick={() => setPublishedPostTypeFilter(tab.key)}
                         className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
                           publishedPostTypeFilter === tab.key
-                            ? 'bg-white text-[#1867FF] shadow-2xs font-bold'
-                            : 'text-slate-500 hover:text-slate-800'
+                            ? 'bg-bg-surface text-primary shadow-2xs font-normal'
+                            : 'text-text-secondary hover:text-text-primary'
                         }`}
                       >
                         {tab.label}
@@ -1450,10 +1450,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               </div>
 
               {/* Percentile Column Chart */}
-              <div className="bg-slate-50/65 border border-slate-200/75 rounded-2xl p-3.5 pt-6 pb-3">
+              <div className="bg-bg-page/65 border border-border-default/75 rounded-xl p-3.5 pt-6 pb-3">
                 <div className="flex gap-2.5 items-start">
                   {/* Y-Axis Ticks */}
-                  <div className="h-[186px] flex flex-col justify-between items-end pr-1 text-[10.5px] font-bold text-slate-400 tabular-nums select-none shrink-0">
+                  <div className="h-[186px] flex flex-col justify-between items-end pr-1 text-[11px] font-normal text-text-tertiary tabular-nums select-none shrink-0">
                     {publishedPercentileStats.yTicks.map((tick, i) => (
                       <span
                         key={i}
@@ -1473,8 +1473,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           key={i}
                           className={`w-full border-t ${
                             i === publishedPercentileStats.yTicks.length - 1
-                              ? 'border-slate-300'
-                              : 'border-dashed border-slate-200/90'
+                              ? 'border-border-emphasis'
+                              : 'border-dashed border-border-default/90'
                           }`}
                         />
                       ))}
@@ -1495,8 +1495,8 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                           >
                             <div className="w-full h-[186px] relative flex justify-center">
                               <span
-                                className={`absolute text-[10.5px] font-extrabold tabular-nums leading-none transition-all duration-500 ${
-                                  bar.isOwn ? 'text-[#1867FF]' : 'text-slate-500'
+                                className={`absolute text-[11px] font-normal tabular-nums leading-none transition-all duration-500 ${
+                                  bar.isOwn ? 'text-primary' : 'text-text-secondary'
                                 }`}
                                 style={{ bottom: `calc(${heightPct}% + 5px)` }}
                               >
@@ -1505,7 +1505,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                               <div
                                 className={`absolute bottom-0 w-full max-w-[64px] rounded-t-lg transition-all duration-500 ${
                                   bar.isOwn
-                                    ? 'bg-gradient-to-t from-[#1867FF] to-[#3B82F6] shadow-[0_2px_10px_rgba(24,103,255,0.28)] ring-2 ring-[#1867FF]/25 ring-offset-1 ring-offset-slate-50'
+                                    ? 'bg-gradient-to-t from-[#1867FF] to-[#3B82F6] shadow-[0_2px_10px_rgba(24,103,255,0.28)] ring-2 ring-primary/25 ring-offset-1 ring-offset-slate-50'
                                     : 'bg-sky-300/85 hover:bg-sky-400/90'
                                 }`}
                                 style={{ height: `${heightPct}%` }}
@@ -1514,10 +1514,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
                             <div className="h-[32px] w-full flex items-center justify-center pt-1.5 text-center">
                               <span
-                                className={`text-[10px] leading-[1.15] font-bold ${
+                                className={`text-[10px] leading-[1.15] font-normal ${
                                   bar.isOwn
-                                    ? 'px-1.5 py-0.5 rounded bg-blue-50 text-[#1867FF] border border-blue-200/70'
-                                    : 'text-slate-600'
+                                    ? 'px-1.5 py-0.5 rounded bg-primary-container text-primary border border-primary/70'
+                                    : 'text-text-secondary'
                                 }`}
                               >
                                 {bar.label}
@@ -1532,7 +1532,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
+            <div className="pt-2 border-t border-border-default flex flex-wrap items-center justify-between gap-2 text-[11px] font-normal text-text-tertiary">
               <div className="flex items-center gap-3.5">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2 rounded-full bg-gradient-to-r from-[#1867FF] to-[#3B82F6]" />
@@ -1548,10 +1548,10 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         </div>
 
         {/* 5. COMPETITOR PERFORMANCE TABLE */}
-        <div className="bg-white border border-[#E2E8F0] rounded-[22px] overflow-hidden shadow-xs">
-          <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-bg-surface border border-border-default rounded-[20px] overflow-hidden shadow-xs">
+          <div className="px-5 sm:px-6 py-4 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] tracking-tight">
+              <h2 className="text-[16px] sm:text-[16px] font-normal text-text-primary tracking-tight">
                 Competitor Leaderboard
               </h2>
             </div>
@@ -1565,11 +1565,11 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 ].map(fmt => (
                     <span
                       key={fmt.label}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-[11px] font-bold text-slate-700 tabular-nums"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-border-default/80 bg-bg-page/80 px-2.5 py-1 text-[11px] font-normal text-text-secondary tabular-nums"
                     >
-                      <span className="text-slate-600">{fmt.label}</span>
-                      <span className="text-slate-900 font-extrabold">{fmt.pct}%</span>
-                      <span className="text-slate-400 font-semibold">({fmt.count})</span>
+                      <span className="text-text-secondary">{fmt.label}</span>
+                      <span className="text-text-primary font-normal">{fmt.pct}%</span>
+                      <span className="text-text-tertiary font-normal">({fmt.count})</span>
                     </span>
                   ))}
               </div>
@@ -1579,7 +1579,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10px] font-bold text-slate-500 uppercase tracking-wide whitespace-nowrap">
+                <tr className="bg-bg-page border-b border-border-default text-[10px] font-normal text-text-secondary uppercase tracking-wide whitespace-nowrap">
                   <th className="py-3 pl-3.5 pr-1.5 text-center w-10">Rank</th>
                   <th className="py-3 pl-1.5 pr-2">Competitor & Handle</th>
                   <th className="py-3 px-1.5">Platform</th>
@@ -1587,13 +1587,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <th className="py-3 px-1.5 text-right">Total Posts</th>
                   <th className="py-3 px-1.5 text-right">
                     <span className="inline-flex items-center justify-end gap-1">
-                      <span className="w-2 h-2 rounded-full bg-[#1867FF]" />
+                      <span className="w-2 h-2 rounded-full bg-primary" />
                       Reels
                     </span>
                   </th>
                   <th className="py-3 px-1.5 text-right">
                     <span className="inline-flex items-center justify-end gap-1">
-                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      <span className="w-2 h-2 rounded-full bg-warning" />
                       Carousel
                     </span>
                   </th>
@@ -1608,7 +1608,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <th className="py-3 pl-1.5 pr-3.5 text-right">Avg. ER</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-[12.5px]">
+              <tbody className="divide-y divide-border-default text-[13px]">
                 {filteredCompetitors.length > 0 ? (
                   filteredCompetitors.map((comp, idx) => {
                     const total = Math.max(1, comp.periodPosts);
@@ -1621,38 +1621,38 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                       key={comp.id}
                       className={`transition-colors ${
                         comp.isOwnBrand
-                          ? 'bg-blue-50/35 hover:bg-blue-50/60'
-                          : 'bg-white hover:bg-slate-50/80'
+                          ? 'bg-primary-container/35 hover:bg-primary-container/60'
+                          : 'bg-bg-surface hover:bg-bg-surface-secondary/80'
                       }`}
                     >
-                      <td className="py-3 pl-3.5 pr-1.5 text-center font-mono font-bold text-slate-500 whitespace-nowrap">
+                      <td className="py-3 pl-3.5 pr-1.5 text-center font-mono font-normal text-text-secondary whitespace-nowrap">
                         #{idx + 1}
                       </td>
                       <td className="py-3 pl-1.5 pr-2">
                         <div className="flex items-center gap-2">
-                          <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-[11.5px] font-black shrink-0 ${
+                          <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-[12px] font-normal shrink-0 ${
                             comp.isOwnBrand
-                              ? 'bg-[#1867FF] text-white'
-                              : 'bg-slate-100 text-slate-700 border border-slate-200/80'
+                              ? 'bg-primary text-white'
+                              : 'bg-bg-surface-secondary text-text-secondary border border-border-default/80'
                           }`}>
                             {comp.name.charAt(0)}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-slate-900 leading-snug whitespace-nowrap">{comp.name}</span>
+                              <span className="font-normal text-text-primary leading-snug whitespace-nowrap">{comp.name}</span>
                               {comp.isOwnBrand && (
-                                <span className="px-1.5 py-0.5 rounded bg-blue-100 text-[#1867FF] text-[9px] font-black uppercase leading-none shrink-0">
+                                <span className="px-1.5 py-0.5 rounded bg-primary-container text-primary text-[10px] font-normal uppercase leading-none shrink-0">
                                   You
                                 </span>
                               )}
                             </div>
-                            <span className="block text-[11px] text-slate-400 font-medium truncate max-w-[225px]">
+                            <span className="block text-[11px] text-text-tertiary font-normal truncate max-w-[225px]">
                               {comp.handle} • {comp.city} ({comp.segment})
                             </span>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-1.5 font-semibold text-slate-700 whitespace-nowrap">
+                      <td className="py-3 px-1.5 font-normal text-text-secondary whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5">
                           <span
                             className={`w-2 h-2 rounded-full ${
@@ -1663,31 +1663,31 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                         </span>
                       </td>
                       <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
-                        <div className="font-bold text-slate-800">{formatCompact(comp.followers)}</div>
-                        <div className="text-[10.5px] font-semibold text-emerald-600">+{comp.followerGrowthPct}%</div>
+                        <div className="font-normal text-text-primary">{formatCompact(comp.followers)}</div>
+                        <div className="text-[11px] font-normal text-success-dark">+{comp.followerGrowthPct}%</div>
                       </td>
-                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">
+                      <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums font-normal text-text-primary">
                         {comp.periodPosts}
                       </td>
                       <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
-                        <div className="font-bold text-[#1867FF]">{comp.periodReels}</div>
-                        <div className="text-[10.5px] text-slate-400 font-medium">{reelPct}%</div>
+                        <div className="font-normal text-primary">{comp.periodReels}</div>
+                        <div className="text-[11px] text-text-tertiary font-normal">{reelPct}%</div>
                       </td>
                       <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
-                        <div className="font-bold text-amber-600">{comp.periodCarousels}</div>
-                        <div className="text-[10.5px] text-slate-400 font-medium">{carPct}%</div>
+                        <div className="font-normal text-on-warning-container">{comp.periodCarousels}</div>
+                        <div className="text-[11px] text-text-tertiary font-normal">{carPct}%</div>
                       </td>
                       <td className="py-3 px-1.5 text-right whitespace-nowrap tabular-nums">
-                        <div className="font-bold text-slate-700">{comp.periodImages}</div>
-                        <div className="text-[10.5px] text-slate-400 font-medium">{imgPct}%</div>
+                        <div className="font-normal text-text-secondary">{comp.periodImages}</div>
+                        <div className="text-[11px] text-text-tertiary font-normal">{imgPct}%</div>
                       </td>
-                      <td className="py-3 px-1.5 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right font-normal text-text-primary whitespace-nowrap tabular-nums">
                         {formatCompact(comp.periodReach)}
                       </td>
-                      <td className="py-3 px-1.5 text-right font-semibold text-slate-700 whitespace-nowrap tabular-nums">
+                      <td className="py-3 px-1.5 text-right font-normal text-text-secondary whitespace-nowrap tabular-nums">
                         {formatCompact(comp.avgReachPerPost)}
                       </td>
-                      <td className="py-3 pl-1.5 pr-3.5 text-right font-bold text-slate-800 whitespace-nowrap tabular-nums">
+                      <td className="py-3 pl-1.5 pr-3.5 text-right font-normal text-text-primary whitespace-nowrap tabular-nums">
                         {comp.engagementRate.toFixed(2)}%
                       </td>
                     </tr>
@@ -1695,7 +1695,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   })
                 ) : (
                   <tr>
-                    <td colSpan={11} className="py-10 text-center text-slate-400 text-[13px] font-semibold">
+                    <td colSpan={11} className="py-10 text-center text-text-tertiary text-[13px] font-normal">
                       No competitors match your active filters or search query.
                     </td>
                   </tr>
@@ -1716,14 +1716,14 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <form
             onSubmit={handleAddCompetitor}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-[24px] border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4"
+            className="bg-bg-surface rounded-xl border border-border-default shadow-2xl max-w-md w-full p-6 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-[16px] font-black text-slate-900">Track New Competitor</h3>
+            <div className="flex items-center justify-between border-b border-border-default pb-3">
+              <h3 className="text-[16px] font-normal text-text-primary">Track New Competitor</h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 cursor-pointer"
+                className="w-8 h-8 rounded-full bg-bg-surface-secondary hover:bg-border-default flex items-center justify-center text-text-secondary cursor-pointer"
               >
                 <X size={15} />
               </button>
@@ -1731,7 +1731,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                   Competitor Name *
                 </label>
                 <input
@@ -1739,13 +1739,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   placeholder="e.g. Prime Moto Studio"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF]"
+                  className="w-full h-[38px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                   Social Handle *
                 </label>
                 <input
@@ -1753,20 +1753,20 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   placeholder="e.g. @primemotostudio"
                   value={newHandle}
                   onChange={(e) => setNewHandle(e.target.value)}
-                  className="w-full h-[38px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF]"
+                  className="w-full h-[38px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                     Platform
                   </label>
                   <select
                     value={newPlatform}
                     onChange={(e) => setNewPlatform(e.target.value as 'Instagram' | 'Facebook')}
-                    className="w-full h-[38px] px-3 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF] bg-white"
+                    className="w-full h-[38px] px-3 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary bg-bg-surface"
                   >
                     <option value="Instagram">Instagram</option>
                     <option value="Facebook">Facebook</option>
@@ -1774,13 +1774,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                     Zone
                   </label>
                   <select
                     value={newZone}
                     onChange={(e) => setNewZone(e.target.value as CompetitorProfile['zone'])}
-                    className="w-full h-[38px] px-3 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF] bg-white"
+                    className="w-full h-[38px] px-3 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary bg-bg-surface"
                   >
                     <option value="North">North</option>
                     <option value="South">South</option>
@@ -1792,13 +1792,13 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                     Segment
                   </label>
                   <select
                     value={newSegment}
                     onChange={(e) => setNewSegment(e.target.value as CompetitorProfile['segment'])}
-                    className="w-full h-[38px] px-3 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF] bg-white"
+                    className="w-full h-[38px] px-3 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary bg-bg-surface"
                   >
                     <option value="Two Wheeler Dealer">Two Wheeler Dealer</option>
                     <option value="EV Showroom">EV Showroom</option>
@@ -1807,7 +1807,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1">
                     City
                   </label>
                   <input
@@ -1815,23 +1815,23 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                     placeholder="e.g. Pune"
                     value={newCity}
                     onChange={(e) => setNewCity(e.target.value)}
-                    className="w-full h-[38px] px-3.5 rounded-xl border border-slate-200 text-[12.5px] font-medium outline-none focus:border-[#1867FF]"
+                    className="w-full h-[38px] px-3.5 rounded-xl border border-border-default text-[13px] font-normal outline-none focus:border-primary"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end gap-2.5 border-t border-border-default">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-[12px] font-bold hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-border-default text-text-secondary text-[12px] font-normal hover:bg-bg-surface-secondary cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-bold shadow-sm cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[12px] font-normal shadow-sm cursor-pointer"
               >
                 Add Competitor
               </button>

@@ -131,7 +131,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
           <button 
             key={option} 
             type="button"
-            className={`flex items-center justify-between py-3 cursor-pointer text-[13px] font-semibold transition-all text-left focus:outline-none ${
+            className={`flex items-center justify-between py-3 cursor-pointer text-[13px] font-normal transition-all text-left focus:outline-none ${
               active 
                 ? 'bg-primary-container/70 text-primary border-l-[4px] border-primary pl-3.5 pr-4' 
                 : 'text-text-secondary hover:bg-bg-surface-secondary border-l-[4px] border-transparent pl-4.5 pr-4'
@@ -152,13 +152,13 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         title={labelText}
-        className="flex w-full h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
+        className="flex w-full h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border border-border-default/80 bg-bg-surface text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
       >
         <div className="flex items-center gap-2 min-w-0">
           <Calendar className="w-4 h-4 text-primary shrink-0" />
-          <span className="font-bold socionix-filter-font truncate">{labelText}</span>
+          <span className="font-normal socionix-filter-font truncate">{labelText}</span>
         </div>
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -168,33 +168,33 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`absolute top-full ${align === 'left' ? 'left-0' : 'left-0 sm:left-auto sm:right-0'} mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible ${align === 'left' ? 'origin-top-left' : 'origin-top-left sm:origin-top-right'}`}
+            className={`absolute top-full ${align === 'left' ? 'left-0' : 'left-0 sm:left-auto sm:right-0'} mt-2 bg-bg-surface border border-border-default shadow-lg shadow-slate-900/15 rounded-[20px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border-default w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible ${align === 'left' ? 'origin-top-left' : 'origin-top-left sm:origin-top-right'}`}
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
-              <div className="px-4.5 pb-3.5 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
+              <div className="px-4.5 pb-3.5 text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                 Preset Periods
               </div>
               {renderOptionList()}
             </div>
 
             {/* Right Side: Calendar View */}
-            <div className="p-5 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
+            <div className="p-5 flex flex-col bg-bg-surface flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
               <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
                 <div className="text-left">
-                  <h4 className="text-[13.5px] font-extrabold text-text-primary whitespace-nowrap">Select custom range</h4>
-                  <p className="text-[11px] text-text-tertiary font-medium mt-0.5 whitespace-nowrap">Pick a start and end date</p>
+                  <h4 className="text-[14px] font-normal text-text-primary whitespace-nowrap">Select custom range</h4>
+                  <p className="text-[11px] text-text-tertiary font-normal mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
                 {/* Date Input Boxes */}
                 <div className="flex items-center gap-1.5 justify-start">
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                    <label className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                       Start Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-normal transition-all w-[115px] h-8.5 ${
                       range?.from 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -206,13 +206,13 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                     </div>
                   </div>
                   
-                  <span className="text-slate-300 self-end mb-2.5 font-light text-[12px]">→</span>
+                  <span className="text-text-tertiary self-end mb-2.5 font-normal text-[12px]">→</span>
                   
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                    <label className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                       End Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-normal transition-all w-[115px] h-8.5 ${
                       range?.to 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -248,7 +248,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                   /* Left-align month caption headers */
                   .custom-calendar-wrapper .rdp-month_caption {
                     font-size: 13.5px;
-                    font-weight: 700;
+                    font-weight: 400;
                     color: #334155;
                     text-align: left;
                     margin-left: 10px;
@@ -257,7 +257,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                   }
                   .custom-calendar-wrapper .rdp-weekday {
                     font-size: 10.5px;
-                    font-weight: 700;
+                    font-weight: 400;
                     color: #94a3b8;
                     width: 36px;
                     height: 36px;
@@ -271,7 +271,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                   }
                   .custom-calendar-wrapper .rdp-day_button {
                     font-size: 12px;
-                    font-weight: 500;
+                    font-weight: 400;
                     color: #334155;
                     width: 36px;
                     height: 36px;
@@ -296,20 +296,20 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border: none !important;
                   }
                   .custom-calendar-wrapper .rdp-range_end .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border: none !important;
                   }
                   .custom-calendar-wrapper .rdp-selected .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border-radius: 9999px !important;
                     border: none !important;
                   }
@@ -375,7 +375,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                 <button 
                   type="button"
                   onClick={() => { setRange(undefined); setIsOpen(false); }}
-                  className="px-4.5 py-2 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                  className="px-4.5 py-2 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -383,7 +383,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
                   type="button"
                   onClick={handleApplyCustom}
                   disabled={!range?.from || !range?.to}
-                  className="bg-gradient-to-r from-primary to-primary disabled:from-slate-200 disabled:to-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5.5 py-2 rounded-xl text-[12.5px] font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-primary/10 cursor-pointer"
+                  className="bg-gradient-to-r from-primary to-primary disabled:from-slate-200 disabled:to-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5.5 py-2 rounded-xl text-[13px] font-normal hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-primary/10 cursor-pointer"
                 >
                   Apply Range
                 </button>
@@ -527,10 +527,10 @@ export function UtilityRow({
   };
 
   return (
-    <div className="bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 relative z-30">
-      <div className="bg-white border border-[#E2E8F0] rounded-[22px] p-3 px-3.5 sm:px-4 shadow-xs flex flex-col gap-3">
+    <div className="bg-bg-page px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 relative z-30">
+      <div className="bg-bg-surface border border-border-default rounded-[20px] p-3 px-3.5 sm:px-4 shadow-xs flex flex-col gap-3">
         {/* Top Row: Content & Channel Filters + Date Period */}
-        <div className="pb-3 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
+        <div className="pb-3 border-b border-border-default grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_164px] gap-2.5 items-center w-full">
           <SocionixMultiFilter
             label="Posted By"
             options={['AGL', 'Brands', 'Dealer']}
@@ -615,14 +615,14 @@ export function UtilityRow({
             <button
               type="button"
               onClick={handleApplyFilters}
-              className="h-[40px] flex-1 px-3 bg-[#1867FF] hover:bg-blue-700 active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
+              className="h-[40px] flex-1 px-3 bg-primary hover:bg-primary-dark active:scale-[0.98] text-white socionix-filter-font rounded-xl shadow-2xs transition-all cursor-pointer"
             >
               Apply
             </button>
             <button
               type="button"
               onClick={handleClearFilters}
-              className="h-[40px] flex-1 px-3 bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] text-slate-700 socionix-filter-font rounded-xl transition-all cursor-pointer"
+              className="h-[40px] flex-1 px-3 bg-bg-surface border border-border-default/80 hover:bg-bg-surface-secondary hover:border-border-emphasis active:scale-[0.98] text-text-secondary socionix-filter-font rounded-xl transition-all cursor-pointer"
             >
               Clear
             </button>

@@ -207,38 +207,38 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
       {/* Dropdown Header */}
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-bold leading-[18px] tracking-normal cursor-pointer select-none transition-all ${
+        className={`relative flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border text-[12px] font-normal leading-[18px] tracking-normal cursor-pointer select-none transition-all ${
           isOpen 
-            ? 'border-primary ring-2 ring-primary/20 bg-blue-50/30' 
+            ? 'border-primary ring-2 ring-primary/20 bg-primary-container/30' 
             : hasSelections 
-              ? 'border-blue-300 bg-blue-50/90 text-blue-700 shadow-2xs' 
-              : 'border-slate-200/80 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/80'
+              ? 'border-primary/40 bg-primary-container/90 text-primary shadow-2xs' 
+              : 'border-border-default/80 bg-bg-surface text-text-primary hover:border-border-emphasis hover:bg-bg-surface-secondary/80'
         }`}
       >
         {/* Label */}
-        <span className="text-[12px] font-bold leading-[18px] tracking-normal text-slate-800 truncate pr-2">
+        <span className="text-[12px] font-normal leading-[18px] tracking-normal text-text-primary truncate pr-2">
           {hasSelections ? `${label}: ${selected.join(', ')}` : label}
         </span>
 
         {/* Arrow Icon */}
-        <span className="text-slate-400 shrink-0">
+        <span className="text-text-tertiary shrink-0">
           <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
         </span>
       </div>
 
       {/* Dropdown Options Popover */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50 animate-scale-in">
+        <div className="absolute top-full left-0 right-0 mt-2 min-w-[240px] bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/10 rounded-xl overflow-hidden z-50 animate-scale-in">
           {/* Header */}
-          <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-            <span className="text-[12px] font-semibold uppercase text-[#8E9CB2] tracking-wider block">
+          <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between">
+            <span className="text-[12px] font-normal uppercase text-text-tertiary tracking-wider block">
               {label}
             </span>
             <div className="flex items-center gap-2">
               <button 
                 type="button" 
                 onClick={handleSelectAll}
-                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+                className="text-[11px] font-normal text-primary hover:underline cursor-pointer"
               >
                 All
               </button>
@@ -246,7 +246,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 <button 
                   type="button" 
                   onClick={handleClearAll}
-                  className="text-[11px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                  className="text-[11px] font-normal text-error hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -262,7 +262,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full h-8.5 px-3 border border-slate-200 rounded-xl bg-white text-[12.5px] font-medium placeholder-slate-400 text-slate-700 outline-none focus:border-primary transition-all"
+                className="w-full h-8.5 px-3 border border-border-default rounded-xl bg-bg-surface text-[13px] font-normal placeholder:text-text-tertiary text-text-secondary outline-none focus:border-primary transition-all"
                 onClick={(e) => e.stopPropagation()}
               />
             </div>
@@ -280,13 +280,13 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                       e.stopPropagation();
                       handleToggleOption(option);
                     }}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer select-none transition-colors"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-bg-surface-secondary cursor-pointer select-none transition-colors"
                   >
-                    <span className="text-[14px] font-medium text-slate-800">{option}</span>
-                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                    <span className="text-[14px] font-normal text-text-primary">{option}</span>
+                    <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all shrink-0 ${
                       isChecked 
-                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                        : 'border-slate-300 bg-white hover:border-slate-400'
+                        ? 'bg-primary border-primary text-white shadow-2xs' 
+                        : 'border-border-emphasis bg-bg-surface hover:border-border-emphasis'
                     }`}>
                       {isChecked && <Check size={13} strokeWidth={3} />}
                     </div>
@@ -294,7 +294,7 @@ function FilterDropdown({ label, options, selected, onChange, searchPlaceholder 
                 );
               })
             ) : (
-              <span className="px-3.5 py-3 text-center text-slate-400 text-[12px] font-medium">
+              <span className="px-3.5 py-3 text-center text-text-tertiary text-[12px] font-normal">
                 No results found
               </span>
             )}
@@ -331,17 +331,17 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
         onClick={() => setIsOpen(!isOpen)}
         className={`flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
           selected.length > 0 
-            ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-            : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+            ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs' 
+            : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
         }`}
       >
-        <span className="font-bold socionix-filter-font">{label}</span>
+        <span className="font-normal socionix-filter-font">{label}</span>
         {selected.length > 0 && (
-          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
+          <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary text-white text-[10px] font-normal">
             {selected.length}
           </span>
         )}
-        <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+        <ChevronDown size={14} className={`text-text-tertiary shrink-0 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -351,18 +351,18 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-2 min-w-[220px] bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/10 rounded-[24px] overflow-hidden z-50"
+            className="absolute top-full left-0 mt-2 min-w-[220px] bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/10 rounded-xl overflow-hidden z-50"
           >
             {/* Dropdown Header */}
-            <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
+            <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between">
+              <span className="text-[11px] font-normal uppercase text-text-tertiary tracking-wider block">
                 {label}
               </span>
               {selected.length > 0 && (
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); onChange([]); }}
-                  className="text-[11.5px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                  className="text-[12px] font-normal text-error hover:underline cursor-pointer"
                 >
                   Clear
                 </button>
@@ -377,21 +377,21 @@ function QuickFilter({ label, options, selected = [], onChange = () => {} }: { l
                   <label 
                     key={option} 
                     className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
-                      isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                      isChecked ? 'bg-primary-container/70 hover:bg-primary-container' : 'hover:bg-bg-surface-secondary'
                     }`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="text-[13px] font-medium text-slate-800">{option}</span>
+                    <span className="text-[13px] font-normal text-text-primary">{option}</span>
                     <input
                       type="checkbox"
                       className="sr-only"
                       checked={isChecked}
                       onChange={() => toggleOption(option)}
                     />
-                    <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all ${
+                    <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all ${
                       isChecked 
-                        ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                        : 'border-slate-300 bg-white hover:border-slate-400'
+                        ? 'bg-primary border-primary text-white shadow-2xs' 
+                        : 'border-border-emphasis bg-bg-surface hover:border-border-emphasis'
                     }`}>
                       {isChecked && <Check size={13} strokeWidth={3} />}
                     </div>
@@ -530,7 +530,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
           <button 
             key={option} 
             type="button"
-            className={`flex items-center justify-between py-3 cursor-pointer text-[13px] font-semibold transition-all text-left focus:outline-none ${
+            className={`flex items-center justify-between py-3 cursor-pointer text-[13px] font-normal transition-all text-left focus:outline-none ${
               active 
                 ? 'bg-primary-container/70 text-primary border-l-[4px] border-primary pl-3.5 pr-4' 
                 : 'text-text-secondary hover:bg-bg-surface-secondary border-l-[4px] border-transparent pl-4.5 pr-4'
@@ -550,11 +550,11 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
       <button 
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border border-slate-200/80 bg-white text-slate-800 hover:bg-slate-50/80 hover:border-slate-300 socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
+        className="flex h-[40px] items-center justify-between gap-2.5 px-3.5 rounded-xl border border-border-default/80 bg-bg-surface text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis socionix-filter-font transition-all cursor-pointer select-none focus:outline-none whitespace-nowrap"
       >
         <Calendar className="w-4 h-4 text-primary shrink-0" />
-        <span className="font-bold socionix-filter-font">{labelText}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+        <span className="font-normal socionix-filter-font">{labelText}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-text-tertiary transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -564,33 +564,33 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-white border border-border-default shadow-2xl shadow-slate-900/15 rounded-[18px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
+            className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 bg-bg-surface border border-border-default shadow-lg shadow-slate-900/15 rounded-[20px] z-50 overflow-hidden date-range-popover flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border-default w-[min(340px,calc(100vw-2rem))] md:w-[580px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
           >
             {/* Left Side: Preset List */}
             <div className="w-full md:w-[200px] bg-bg-surface-secondary/70 py-5 flex flex-col shrink-0">
-              <div className="px-4.5 pb-3.5 text-[9px] font-extrabold text-text-tertiary uppercase tracking-widest">
+              <div className="px-4.5 pb-3.5 text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                 Preset Periods
               </div>
               {renderOptionList()}
             </div>
 
             {/* Right Side: Calendar View */}
-            <div className="p-5 flex flex-col bg-white flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
+            <div className="p-5 flex flex-col bg-bg-surface flex-1 relative overflow-visible" onClick={(e) => e.stopPropagation()}>
               
               {/* Header with Title and Inputs */}
               <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
                 <div className="text-left">
-                  <h4 className="text-[13.5px] font-extrabold text-text-primary whitespace-nowrap">Select custom range</h4>
-                  <p className="text-[11px] text-text-tertiary font-medium mt-0.5 whitespace-nowrap">Pick a start and end date</p>
+                  <h4 className="text-[14px] font-normal text-text-primary whitespace-nowrap">Select custom range</h4>
+                  <p className="text-[11px] text-text-tertiary font-normal mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
                 {/* Date Input Boxes */}
                 <div className="flex items-center gap-1.5 justify-start">
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                    <label className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                       Start Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-normal transition-all w-[115px] h-8.5 ${
                       range?.from 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -602,13 +602,13 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     </div>
                   </div>
                   
-                  <span className="text-slate-300 self-end mb-2.5 font-light text-[12px]">→</span>
+                  <span className="text-text-tertiary self-end mb-2.5 font-normal text-[12px]">→</span>
                   
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[8px] font-extrabold text-text-tertiary uppercase tracking-wider pl-0.5">
+                    <label className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                       End Date
                     </label>
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-all w-[115px] h-8.5 ${
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-normal transition-all w-[115px] h-8.5 ${
                       range?.to 
                         ? 'border-primary-light/30 bg-primary-container/20 text-primary-dark shadow-sm' 
                         : 'border-border-default bg-bg-surface-secondary text-text-tertiary'
@@ -644,7 +644,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   /* Left-align month caption headers */
                   .custom-calendar-wrapper .rdp-month_caption {
                     font-size: 13.5px;
-                    font-weight: 700;
+                    font-weight: 400;
                     color: #334155;
                     text-align: left;
                     margin-left: 10px;
@@ -653,7 +653,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   }
                   .custom-calendar-wrapper .rdp-weekday {
                     font-size: 10.5px;
-                    font-weight: 700;
+                    font-weight: 400;
                     color: #94a3b8;
                     width: 36px;
                     height: 36px;
@@ -667,7 +667,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   }
                   .custom-calendar-wrapper .rdp-day_button {
                     font-size: 12px;
-                    font-weight: 500;
+                    font-weight: 400;
                     color: #334155;
                     width: 36px;
                     height: 36px;
@@ -692,20 +692,20 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border: none !important;
                   }
                   .custom-calendar-wrapper .rdp-range_end .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
                     border-radius: 9999px !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border: none !important;
                   }
                   .custom-calendar-wrapper .rdp-selected .rdp-day_button {
                     background-color: #1976D2 !important;
                     color: white !important;
-                    font-weight: 700 !important;
+                    font-weight: 400 !important;
                     border-radius: 9999px !important;
                     border: none !important;
                   }
@@ -771,7 +771,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                 <button 
                   type="button"
                   onClick={() => { setRange(undefined); setIsOpen(false); }}
-                  className="px-4.5 py-2 rounded-xl text-[12.5px] font-semibold text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
+                  className="px-4.5 py-2 rounded-xl text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -779,7 +779,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
                   type="button"
                   onClick={handleApplyCustom}
                   disabled={!range?.from || !range?.to}
-                  className="bg-gradient-to-r from-primary to-primary disabled:from-slate-200 disabled:to-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5.5 py-2 rounded-xl text-[12.5px] font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-primary/10 cursor-pointer"
+                  className="bg-gradient-to-r from-primary to-primary disabled:from-slate-200 disabled:to-slate-200 disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5.5 py-2 rounded-xl text-[13px] font-normal hover:brightness-110 active:scale-[0.98] transition-all shadow-md shadow-primary/10 cursor-pointer"
                 >
                   Apply Range
                 </button>
@@ -811,7 +811,7 @@ function StatusBadge({ status }: { status: StatusVal }) {
   };
   const c = config[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-normal border ${c.bg} ${c.text} leading-none whitespace-nowrap`}>
       <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
       {c.label}
     </span>
@@ -870,10 +870,10 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
   const caption = POST_CAPTIONS[item.sNo] ?? 'No caption available for this post.';
 
   const statusConfig = {
-    Published: { text: 'This post has been published', color: 'text-emerald-600', bg: 'bg-emerald-50' },
-    Pending:   { text: 'This post is pending approval', color: 'text-amber-600',  bg: 'bg-amber-50' },
-    Failed:    { text: 'This post failed to publish', color: 'text-red-600',    bg: 'bg-red-50' },
-    Rejected:  { text: 'This post has been rejected', color: 'text-slate-600',  bg: 'bg-slate-50' },
+    Published: { text: 'This post has been published', color: 'text-success-dark', bg: 'bg-success-container' },
+    Pending:   { text: 'This post is pending approval', color: 'text-on-warning-container',  bg: 'bg-warning-container' },
+    Failed:    { text: 'This post failed to publish', color: 'text-on-error-container',    bg: 'bg-error-container' },
+    Rejected:  { text: 'This post has been rejected', color: 'text-text-secondary',  bg: 'bg-bg-page' },
   };
   const sc = statusConfig[item.status];
 
@@ -899,12 +899,12 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 240 }}
-        className="fixed top-0 right-0 h-full w-full max-w-[520px] bg-white shadow-2xl z-50 flex flex-col font-sans"
+        className="fixed top-0 right-0 h-full w-full max-w-[520px] bg-bg-surface shadow-xl z-50 flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border-default shrink-0">
-          <h2 className="text-[16px] font-bold text-text-primary">Post Preview</h2>
+          <h2 className="text-[16px] font-normal text-text-primary">Post Preview</h2>
           <button
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
@@ -924,12 +924,12 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
                 <Store size={18} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[13.5px] font-bold text-text-primary leading-tight">{item.outletName}</span>
-                <span className="text-[11px] text-text-tertiary font-medium mt-0.5">
+                <span className="text-[14px] font-normal text-text-primary leading-tight">{item.outletName}</span>
+                <span className="text-[11px] text-text-tertiary font-normal mt-0.5">
                   Requested On: {item.requestedDate}
                 </span>
                 {item.publishedDate && (
-                  <span className="text-[11px] text-text-tertiary font-medium">
+                  <span className="text-[11px] text-text-tertiary font-normal">
                     Published On: {item.publishedDate}
                   </span>
                 )}
@@ -964,20 +964,20 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
               <>
                 <button
                   onClick={() => setImgIdx(i => Math.max(0, i - 1))}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer z-20"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg-surface/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-bg-surface transition cursor-pointer z-20"
                 >
                   <ChevronLeft size={16} />
                 </button>
                 <button
                   onClick={() => setImgIdx(i => Math.min(total - 1, i + 1))}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-white transition cursor-pointer z-20"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg-surface/80 backdrop-blur border border-border-default shadow flex items-center justify-center text-text-secondary hover:bg-bg-surface transition cursor-pointer z-20"
                 >
                   <ChevronRight size={16} />
                 </button>
                 {/* Dots */}
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-20">
                   {images.map((_, i) => (
-                    <button key={i} onClick={() => setImgIdx(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${ i === imgIdx ? 'bg-primary w-2.5' : 'bg-white/60' }`} />
+                    <button key={i} onClick={() => setImgIdx(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${ i === imgIdx ? 'bg-primary w-2.5' : 'bg-bg-surface/60' }`} />
                   ))}
                 </div>
               </>
@@ -985,13 +985,13 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
           </div>
 
           {/* Post Activity (fills the remaining vertical space cleanly) */}
-          <div className="px-6 py-5 flex-1 bg-white flex flex-col">
+          <div className="px-6 py-5 flex-1 bg-bg-surface flex flex-col">
             <div className="flex items-center gap-2 mb-3 shrink-0">
               <Activity size={14} className="text-text-secondary" />
-              <h3 className="text-[13px] font-bold text-text-primary">Post Activity</h3>
+              <h3 className="text-[13px] font-normal text-text-primary">Post Activity</h3>
             </div>
             <div className="border border-border-default rounded-xl p-4 bg-bg-surface-secondary/40 text-center flex-1 flex flex-col justify-center items-center min-h-[120px]">
-              <p className="text-[12.5px] text-text-tertiary font-semibold">No activity logs found for this post</p>
+              <p className="text-[13px] text-text-tertiary font-normal">No activity logs found for this post</p>
               <p className="text-[11px] text-text-tertiary mt-0.5">Approval logs and tracking updates will appear here once actions are triggered.</p>
             </div>
           </div>
@@ -1001,8 +1001,8 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         {/* Sticky Status Footer (anchors the bottom of the drawer panel) */}
         <div className={`px-6 py-4 ${sc.bg} border-t border-border-default/80 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.02)]`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Approval Status</span>
-            <span className={`text-[13px] font-bold ${sc.color}`}>{sc.text}</span>
+            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Approval Status</span>
+            <span className={`text-[13px] font-normal ${sc.color}`}>{sc.text}</span>
           </div>
         </div>
       </motion.div>
@@ -1028,7 +1028,7 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
   ] as const;
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-[22px] p-3 px-4 shadow-2xs mb-6">
+    <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-4 shadow-2xs mb-6">
       <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
         {filterConfigs.map(({ key, label, options }, idx) => {
           const selectedArr = filters[key] || [];
@@ -1052,18 +1052,18 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                 }}
                 className={`w-full flex h-[40px] items-center justify-between gap-2 px-3.5 rounded-xl border socionix-filter-font transition-all cursor-pointer select-none ${
                   selectedCount > 0 
-                    ? 'bg-blue-50/90 border-blue-300 text-blue-700 shadow-2xs' 
-                    : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50/80 hover:border-slate-300'
+                    ? 'bg-primary-container/90 border-primary/40 text-primary shadow-2xs' 
+                    : 'bg-bg-surface border-border-default/80 text-text-primary hover:bg-bg-surface-secondary/80 hover:border-border-emphasis'
                 }`}
               >
-                <span className="truncate font-bold socionix-filter-font">{label}</span>
+                <span className="truncate font-normal socionix-filter-font">{label}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {selectedCount > 0 && (
-                    <span className="flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[9.5px] font-bold">
+                    <span className="flex items-center justify-center w-4 h-4 rounded-full bg-primary text-white text-[10px] font-normal">
                       {selectedCount}
                     </span>
                   )}
-                  <ChevronDown size={14} className={`text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600' : ''}`} />
+                  <ChevronDown size={14} className={`text-text-tertiary shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`} />
                 </div>
               </button>
 
@@ -1071,11 +1071,11 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
               {isOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => { setOpenDropdown(null); setDropdownSearch(''); }} />
-                  <div className={`absolute top-full mt-2 ${isRightAligned ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[280px] max-w-[340px] w-max bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] overflow-hidden z-50 animate-scale-in flex flex-col`}>
+                  <div className={`absolute top-full mt-2 ${isRightAligned ? 'right-0 left-auto' : 'left-0 right-auto'} min-w-[280px] max-w-[340px] w-max bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/15 rounded-xl overflow-hidden z-50 animate-scale-in flex flex-col`}>
                     
                     {/* Header */}
-                    <div className="px-5 pt-4 pb-3 border-b border-slate-100/90 flex items-center justify-between bg-white shrink-0">
-                      <span className="text-[11px] font-extrabold uppercase text-[#8E9CB2] tracking-wider block">
+                    <div className="px-5 pt-4 pb-3 border-b border-border-default/90 flex items-center justify-between bg-bg-surface shrink-0">
+                      <span className="text-[11px] font-normal uppercase text-text-tertiary tracking-wider block">
                         {label}
                       </span>
                       {selectedCount > 0 && (
@@ -1085,7 +1085,7 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                             e.stopPropagation();
                             setFilters(prev => ({ ...prev, [key]: [] }));
                           }}
-                          className="text-[11.5px] font-semibold text-rose-500 hover:underline cursor-pointer"
+                          className="text-[12px] font-normal text-error hover:underline cursor-pointer"
                         >
                           Clear ({selectedCount})
                         </button>
@@ -1094,7 +1094,7 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
 
                     {/* Search Input for dropdowns with multiple options */}
                     {options.length > 4 && (
-                      <div className="p-2.5 pb-1 border-b border-slate-100/80 bg-slate-50/50 shrink-0">
+                      <div className="p-2.5 pb-1 border-b border-border-default/80 bg-bg-page/50 shrink-0">
                         <div className="relative">
                           <input
                             type="text"
@@ -1102,9 +1102,9 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                             value={dropdownSearch}
                             onChange={(e) => setDropdownSearch(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
-                            className="w-full h-8 pl-8 pr-3 bg-white border border-slate-200 rounded-lg text-[12px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                            className="w-full h-8 pl-8 pr-3 bg-bg-surface border border-border-default rounded-lg text-[12px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary transition-all"
                           />
-                          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                          <Search className="w-3.5 h-3.5 text-text-tertiary absolute left-2.5 top-1/2 -translate-y-1/2" />
                         </div>
                       </div>
                     )}
@@ -1118,11 +1118,11 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                             <label
                               key={opt}
                               className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl cursor-pointer select-none transition-colors ${
-                                isChecked ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-slate-50'
+                                isChecked ? 'bg-primary-container/70 hover:bg-primary-container' : 'hover:bg-bg-surface-secondary'
                               }`}
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <span className="text-[13px] font-medium text-slate-800 leading-snug break-words flex-1 pr-1">
+                              <span className="text-[13px] font-normal text-text-primary leading-snug break-words flex-1 pr-1">
                                 {opt}
                               </span>
                               <input
@@ -1139,10 +1139,10 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                                   });
                                 }}
                               />
-                              <div className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-all shrink-0 ${
+                              <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all shrink-0 ${
                                 isChecked 
-                                  ? 'bg-[#1867FF] border-[#1867FF] text-white shadow-2xs' 
-                                  : 'border-slate-300 bg-white hover:border-slate-400'
+                                  ? 'bg-primary border-primary text-white shadow-2xs' 
+                                  : 'border-border-emphasis bg-bg-surface hover:border-border-emphasis'
                               }`}>
                                 {isChecked && <Check size={13} strokeWidth={3} />}
                               </div>
@@ -1150,7 +1150,7 @@ function SocionixFilterBar({ filters, setFilters }: SocionixFilterBarProps) {
                           );
                         })
                       ) : (
-                        <div className="py-4 text-center text-[12.5px] text-slate-400 font-medium">
+                        <div className="py-4 text-center text-[13px] text-text-tertiary font-normal">
                           No matching options found
                         </div>
                       )}
@@ -1385,14 +1385,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
     switch (platform) {
       case 'instagram':
         return (
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-[#FFF0F6] text-[#D0176F] border border-[#FFD6E8]/40 rounded-full w-fit text-[11px] font-semibold select-none whitespace-nowrap">
+          <div className="flex items-center gap-1 px-2 py-0.5 bg-[#FFF0F6] text-[#D0176F] border border-[#FFD6E8]/40 rounded-full w-fit text-[11px] font-normal select-none whitespace-nowrap">
             <PlatformIcon platform="instagram" size={13} />
             <span>Instagram</span>
           </div>
         );
       case 'facebook':
         return (
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-primary-container text-primary border border-[#BAE0FF]/40 rounded-full w-fit text-[11px] font-semibold select-none whitespace-nowrap">
+          <div className="flex items-center gap-1 px-2 py-0.5 bg-primary-container text-primary border border-[#BAE0FF]/40 rounded-full w-fit text-[11px] font-normal select-none whitespace-nowrap">
             <PlatformIcon platform="facebook" size={13} />
             <span>Facebook</span>
           </div>
@@ -1405,10 +1405,10 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden text-text-primary">
       {/* Title Header - matching Topbar styling */}
-      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight">Approvals</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
+        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight">Approvals</h1>
         <button 
-          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
+          className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-normal text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
           onClick={() => onCreatePost && onCreatePost('create-image-post')}
         >
           <span>+ New Post</span>
@@ -1417,7 +1417,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* Horizontal 5-Filter Card Bar (Categories, Zone, Regions, Dealers, Outlets) — TOP POSITION */}
-      <div className="bg-white px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none">
+      <div className="bg-bg-surface px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 shrink-0 select-none">
         <SocionixFilterBar 
           filters={activeAppliedFilters}
           setFilters={setActiveAppliedFilters}
@@ -1425,17 +1425,17 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
       </div>
 
       {/* Metrics Row Container - white background matching StatsStrip style */}
-      <div className="bg-white px-4 sm:px-6 lg:px-8 py-4 shrink-0 border-b border-border-default/50">
+      <div className="bg-bg-surface px-4 sm:px-6 lg:px-8 py-4 shrink-0 border-b border-border-default/50">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 select-none">
           {/* Approved & Published */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Approved & Published</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">3</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approved & Published</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">3</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-on-success-container border border-success-container/40 shrink-0">
@@ -1444,14 +1444,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
           </div>
 
           {/* Total Pending */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Approval Pending</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">0</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approval Pending</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-warning-container text-on-warning-container border border-warning-container/40 shrink-0">
@@ -1460,14 +1460,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
           </div>
 
           {/* Total Rejected */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Rejected Posts</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">0</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Rejected Posts</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container border border-error-container/40 shrink-0">
@@ -1476,14 +1476,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
           </div>
 
           {/* Total Failed */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Failed Posts</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">1</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Failed Posts</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">1</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container border border-error-container/40 shrink-0">
@@ -1493,8 +1493,8 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
         </div>
       </div>
 
-      {/* Utilities/Filters bar - moved out, bg-white, full-width, styled like dashboard */}
-      <div className="bg-white px-4 sm:px-6 lg:px-8 py-3 shrink-0 border-b border-border-default/50 select-none z-30 relative">
+      {/* Utilities/Filters bar - moved out, bg-bg-surface, full-width, styled like dashboard */}
+      <div className="bg-bg-surface px-4 sm:px-6 lg:px-8 py-3 shrink-0 border-b border-border-default/50 select-none z-30 relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Left Side: Search + Quick Filters */}
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full xl:w-auto">
@@ -1505,7 +1505,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 placeholder="Search approvals..."
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                className="w-full sm:w-[240px] md:w-[280px] h-[38px] pl-10 pr-4 rounded-xl border border-border-default bg-white text-[13px] text-text-secondary placeholder-slate-400 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all shadow-sm"
+                className="w-full sm:w-[240px] md:w-[280px] h-[38px] pl-10 pr-4 rounded-xl border border-border-default bg-bg-surface text-[13px] text-text-secondary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all shadow-sm"
               />
             </div>
             
@@ -1536,9 +1536,9 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 type="button"
                 onClick={() => setViewMode('table')}
                 title="Table View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-white text-primary shadow-sm border border-border-default'
+                    ? 'bg-bg-surface text-primary shadow-sm border border-border-default'
                     : 'text-text-tertiary hover:text-text-secondary'
                 }`}
               >
@@ -1549,9 +1549,9 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 type="button"
                 onClick={() => setViewMode('card')}
                 title="Card View"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                   viewMode === 'card'
-                    ? 'bg-white text-primary shadow-sm border border-border-default'
+                    ? 'bg-bg-surface text-primary shadow-sm border border-border-default'
                     : 'text-text-tertiary hover:text-text-secondary'
                 }`}
               >
@@ -1583,7 +1583,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.22, ease: 'easeOut' }}
-                    className="group relative bg-white border border-border-default rounded-[18px] shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                    className="group relative bg-bg-surface border border-border-default rounded-[20px] shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
                   >
                     {/* Image */}
                     <div className="relative w-full aspect-[4/3] overflow-hidden bg-bg-surface-secondary">
@@ -1605,7 +1605,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       </div>
                       {/* Type tag — bottom right */}
                       <div className="absolute bottom-3 right-3">
-                        <span className="text-[10px] font-bold text-white bg-black/40 backdrop-blur-sm border border-white/20 rounded-full px-2.5 py-0.5">
+                        <span className="text-[10px] font-normal text-white bg-black/40 backdrop-blur-sm border border-white/20 rounded-full px-2.5 py-0.5">
                           {item.type}
                         </span>
                       </div>
@@ -1613,11 +1613,11 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
                     {/* Body */}
                     <div className="flex flex-col gap-2.5 p-4 flex-1">
-                      <p className="text-[13px] font-semibold text-text-primary leading-snug line-clamp-2">
+                      <p className="text-[13px] font-normal text-text-primary leading-snug line-clamp-2">
                         {item.outletName}
                       </p>
 
-                      <div className="flex flex-col gap-1 text-[11.5px] text-text-tertiary font-medium">
+                      <div className="flex flex-col gap-1 text-[12px] text-text-tertiary font-normal">
                         <div className="truncate">
                           Requested On: {item.requestedDate}
                         </div>
@@ -1634,19 +1634,19 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       </div>
 
                       <div className="flex flex-wrap gap-1.5 mt-0.5">
-                        <span className="text-[10.5px] font-semibold text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.zone}</span>
-                        <span className="text-[10.5px] font-semibold text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.region}</span>
-                        <span className="text-[10.5px] font-semibold text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.category}</span>
+                        <span className="text-[11px] font-normal text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.zone}</span>
+                        <span className="text-[11px] font-normal text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.region}</span>
+                        <span className="text-[11px] font-normal text-text-secondary bg-bg-surface-secondary border border-border-default rounded-full px-2.5 py-0.5">{item.category}</span>
                       </div>
                     </div>
 
                     {/* Footer */}
                     <div className="flex items-center justify-between px-4 py-3 border-t border-border-default bg-bg-surface-secondary/60">
-                      <span className="text-[11.5px] font-medium text-text-tertiary truncate max-w-[130px]">{item.requestedBy}</span>
+                      <span className="text-[12px] font-normal text-text-tertiary truncate max-w-[130px]">{item.requestedBy}</span>
                       <button
                         type="button"
                         onClick={() => openPreview(item)}
-                        className="flex items-center gap-1.5 text-[11.5px] font-semibold text-primary hover:text-primary-dark transition-colors cursor-pointer"
+                        className="flex items-center gap-1.5 text-[12px] font-normal text-primary hover:text-primary-dark transition-colors cursor-pointer"
                       >
                         <Eye size={13} />
                         View
@@ -1657,10 +1657,10 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               </div>
 
               {/* Card View Pagination Footer (wrapped inside white rounded card for styling consistency) */}
-              <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col mt-4">
-                <div className="min-h-16 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 select-none bg-white text-[13px] font-medium text-text-secondary">
+              <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col mt-4">
+                <div className="min-h-16 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 select-none bg-bg-surface text-[13px] font-normal text-text-secondary">
                   {/* Left side: counter */}
-                  <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+                  <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
                     Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
                   </span>
 
@@ -1672,14 +1672,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       type="button" 
                       onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                       disabled={currentPage === 1}
-                      className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                      className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                       title="Previous Page"
                     >
                       <ChevronLeft size={16} />
                     </button>
 
                     {/* Active page number */}
-                    <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm">
+                    <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[13px] font-normal bg-primary/5 shadow-sm">
                       {currentPage}
                     </span>
 
@@ -1688,7 +1688,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       type="button" 
                       onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                       disabled={currentPage === totalPages || totalPages === 0}
-                      className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                      className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                       title="Next Page"
                     >
                       <ChevronRight size={16} />
@@ -1699,7 +1699,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                       <button 
                         type="button"
                         onClick={() => setIsPageDropdownOpen(!isPageDropdownOpen)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
+                        className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-normal text-text-secondary bg-bg-surface hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
                       >
                         <span>{pageSize} / page</span>
                         <ChevronDown size={14} className="text-text-tertiary" />
@@ -1707,7 +1707,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
                       {/* Dropdown Menu */}
                       {isPageDropdownOpen && (
-                        <div className="absolute bottom-full right-0 mb-1 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
+                        <div className="absolute bottom-full right-0 mb-1 w-28 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
                           {[10, 25, 50].map(size => (
                             <button
                               key={size}
@@ -1717,7 +1717,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                                 setCurrentPage(1);
                                 setIsPageDropdownOpen(false);
                               }}
-                              className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                              className={`px-3 py-1.5 text-left text-[12px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-normal' : 'text-text-secondary'}`}
                             >
                               {size} / page
                             </button>
@@ -1732,11 +1732,11 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-24 text-text-tertiary">
-              <div className="w-16 h-16 rounded-2xl bg-bg-surface-secondary border border-border-default flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-xl bg-bg-surface-secondary border border-border-default flex items-center justify-center mb-4">
                 <Eye size={24} className="opacity-30" />
               </div>
-              <p className="text-[14px] font-semibold text-text-secondary">No approvals found</p>
-              <p className="text-[12.5px] font-medium text-text-tertiary mt-1">Try adjusting your filters or search query</p>
+              <p className="text-[14px] font-normal text-text-secondary">No approvals found</p>
+              <p className="text-[13px] font-normal text-text-tertiary mt-1">Try adjusting your filters or search query</p>
             </div>
           )}
           </>
@@ -1744,11 +1744,11 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
         {/* ══ TABLE VIEW ══ */}
         {viewMode === 'table' && (
-          <div className="bg-white border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
+          <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
             <div className="overflow-x-auto" ref={tableContainerRef} tabIndex={0} role="region" aria-label="Approvals table">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
-                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[10.5px] font-bold text-text-tertiary uppercase tracking-widest">
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
                     <th className="px-4 py-3 w-12 text-center">S.No</th>
                     <th className="px-4 py-3 w-[220px]">Date & Time ↓</th>
                     <th className="px-4 py-3 w-18 min-w-[72px]">Preview</th>
@@ -1770,11 +1770,11 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                     visibleApprovals.map((item) => (
                       <tr
                         key={item.sNo}
-                        className="group border-b border-border-default bg-white transition-colors hover:bg-bg-surface-secondary"
+                        className="group border-b border-border-default bg-bg-surface transition-colors hover:bg-bg-surface-secondary"
                       >
-                        <td className="px-4 py-3 text-center font-medium text-text-tertiary text-[12.5px] align-middle">{item.sNo}</td>
+                        <td className="px-4 py-3 text-center font-normal text-text-tertiary text-[13px] align-middle">{item.sNo}</td>
                         <td className="px-4 py-3 align-middle">
-                          <div className="flex flex-col gap-0.5 text-text-secondary text-[11.5px] font-medium">
+                          <div className="flex flex-col gap-0.5 text-text-secondary text-[12px] font-normal">
                             <div className="whitespace-nowrap">
                               Requested On: {item.requestedDate}
                             </div>
@@ -1795,23 +1795,23 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                             <img src={item.previewImage} alt="Thumbnail" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=200'; }} />
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.type}</td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle">
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.type}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle">
                           <div className="flex items-center gap-2">
                             <PlatformIcon platform={item.platform} size={18} />
                             <span className="capitalize">{item.platform}</span>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.category}</td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.zone}</td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.region}</td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary max-w-[180px] truncate align-middle">{item.outletName}</td>
-                        <td className="px-4 py-3 text-[12.5px] font-medium text-text-secondary align-middle whitespace-nowrap">{item.requestedBy}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.category}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.zone}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.region}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary max-w-[180px] truncate align-middle">{item.outletName}</td>
+                        <td className="px-4 py-3 text-[13px] font-normal text-text-secondary align-middle whitespace-nowrap">{item.requestedBy}</td>
                         <td className="px-4 py-3 align-middle">
                           <StatusBadge status={item.status} />
                         </td>
-                        <td className={`px-4 py-3 text-center align-middle sticky right-0 z-10 border-l bg-white transition-all duration-200 group-hover:bg-bg-surface-secondary ${showTableShadow ? 'border-border-emphasis shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.15)]' : 'border-transparent shadow-none'}`}>
-                          <button type="button" onClick={() => openPreview(item)} className="w-8 h-8 rounded-lg border border-border-default bg-white hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors" title="View Details">
+                        <td className={`px-4 py-3 text-center align-middle sticky right-0 z-10 border-l bg-bg-surface transition-all duration-200 group-hover:bg-bg-surface-secondary ${showTableShadow ? 'border-border-emphasis shadow-[-8px_0_12px_-4px_rgba(0,0,0,0.15)]' : 'border-transparent shadow-none'}`}>
+                          <button type="button" onClick={() => openPreview(item)} className="w-8 h-8 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-tertiary hover:text-text-primary flex items-center justify-center shadow-sm cursor-pointer transition-colors" title="View Details">
                             <Eye size={14} />
                           </button>
                         </td>
@@ -1819,7 +1819,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={12} className="px-4 py-12 text-center text-text-tertiary text-[13px] font-medium">
+                      <td colSpan={12} className="px-4 py-12 text-center text-text-tertiary text-[13px] font-normal">
                         No approvals match your current filters.
                       </td>
                     </tr>
@@ -1829,9 +1829,9 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             </div>
 
             {/* Table Footer: Interactive Pagination */}
-            <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-white text-[13px] font-medium text-text-secondary">
+            <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-bg-surface text-[13px] font-normal text-text-secondary">
               {/* Left side: counter */}
-              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">
+              <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
                 Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
               </span>
 
@@ -1843,14 +1843,14 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                   title="Previous Page"
                 >
                   <ChevronLeft size={16} />
                 </button>
 
                 {/* Active page number */}
-                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[12.5px] font-semibold bg-primary/5 shadow-sm">
+                <span className="w-8 h-8 flex items-center justify-center border border-primary rounded-lg text-primary text-[13px] font-normal bg-primary/5 shadow-sm">
                   {currentPage}
                 </span>
 
@@ -1859,7 +1859,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                   type="button" 
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-white shadow-sm"
+                  className="w-8 h-8 flex items-center justify-center border border-border-default rounded-lg text-text-tertiary hover:bg-bg-surface-secondary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors bg-bg-surface shadow-sm"
                   title="Next Page"
                 >
                   <ChevronRight size={16} />
@@ -1870,7 +1870,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                   <button 
                     type="button"
                     onClick={() => setIsPageDropdownOpen(!isPageDropdownOpen)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-medium text-text-secondary bg-white hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
+                    className="flex items-center gap-1.5 px-3 py-1.5 border border-border-default rounded-lg text-[12px] font-normal text-text-secondary bg-bg-surface hover:bg-bg-surface-secondary cursor-pointer transition-colors shadow-sm"
                   >
                     <span>{pageSize} / page</span>
                     <ChevronDown size={14} className="text-text-tertiary" />
@@ -1878,7 +1878,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
 
                   {/* Dropdown Menu */}
                   {isPageDropdownOpen && (
-                    <div className="absolute bottom-full right-0 mb-1 w-28 bg-white border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
+                    <div className="absolute bottom-full right-0 mb-1 w-28 bg-bg-surface border border-border-default shadow-lg rounded-xl py-1 z-30 flex flex-col">
                       {[10, 25, 50].map(size => (
                         <button
                           key={size}
@@ -1888,7 +1888,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                             setCurrentPage(1);
                             setIsPageDropdownOpen(false);
                           }}
-                          className={`px-3 py-1.5 text-left text-[12px] font-medium hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-semibold' : 'text-text-secondary'}`}
+                          className={`px-3 py-1.5 text-left text-[12px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer ${pageSize === size ? 'text-primary bg-primary-container/20 font-normal' : 'text-text-secondary'}`}
                         >
                           {size} / page
                         </button>
@@ -1926,10 +1926,10 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-              className="absolute top-0 right-0 h-full w-[360px] bg-white shadow-2xl flex flex-col z-50 border-l border-border-default font-sans"
+              className="absolute top-0 right-0 h-full w-[360px] bg-bg-surface shadow-2xl flex flex-col z-50 border-l border-border-default font-sans"
             >
               <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0">
-                <h3 className="text-[17px] font-bold text-text-primary">Filters</h3>
+                <h3 className="text-[16px] font-normal text-text-primary">Filters</h3>
                 <button
                   onClick={() => setIsFilterDrawerOpen(false)}
                   className="p-1 rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-secondary transition-colors cursor-pointer"
@@ -1988,18 +1988,18 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 />
               </div>
 
-              <div className="p-6 border-t border-border-default bg-white shrink-0 flex gap-4">
+              <div className="p-6 border-t border-border-default bg-bg-surface shrink-0 flex gap-4">
                 <button
                   type="button"
                   onClick={handleApply}
-                  className="bg-primary hover:bg-primary-dark text-white font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide shadow-md shadow-primary/10 cursor-pointer active:scale-[0.98] transition-all"
+                  className="bg-primary hover:bg-primary-dark text-white font-normal px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide shadow-md shadow-primary/10 cursor-pointer active:scale-[0.98] transition-all"
                 >
                   APPLY
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="border border-primary text-primary hover:bg-primary-container/50 font-bold px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide cursor-pointer active:scale-[0.98] transition-all"
+                  className="border border-primary text-primary hover:bg-primary-container/50 font-normal px-6 py-3 rounded-lg text-[13px] flex-1 tracking-wide cursor-pointer active:scale-[0.98] transition-all"
                 >
                   CLEAR
                 </button>

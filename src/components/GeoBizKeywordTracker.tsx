@@ -204,7 +204,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 14.8,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '86%',
         top: '42%',
         sizePx: 54
@@ -217,7 +217,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 4.2,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '68%',
         top: '62%',
         sizePx: 84
@@ -243,7 +243,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 6.8,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '78%',
         top: '88%',
         sizePx: 88
@@ -270,7 +270,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 1.2,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '18%',
         top: '94%',
         sizePx: 36
@@ -354,7 +354,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 16.5,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '72%',
         top: '35%',
         sizePx: 68
@@ -380,7 +380,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 8.8,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '76%',
         top: '70%',
         sizePx: 56
@@ -393,7 +393,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 6.2,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '60%',
         top: '80%',
         sizePx: 50
@@ -406,7 +406,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 1.8,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '22%',
         top: '93%',
         sizePx: 38
@@ -489,7 +489,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 15.2,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '64%',
         top: '39%',
         sizePx: 64
@@ -502,7 +502,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 12.0,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '72%',
         top: '56%',
         sizePx: 56
@@ -528,7 +528,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 5.8,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '58%',
         top: '85%',
         sizePx: 46
@@ -541,7 +541,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 1.5,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '26%',
         top: '94%',
         sizePx: 36
@@ -637,7 +637,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 4.2,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '68%',
         top: '62%',
         sizePx: 78
@@ -650,7 +650,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 2.5,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '52%',
         top: '87%',
         sizePx: 44
@@ -663,7 +663,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 8.5,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '88%',
         top: '78%',
         sizePx: 56
@@ -676,7 +676,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 1.2,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '18%',
         top: '94%',
         sizePx: 36
@@ -758,7 +758,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 22.4,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '76%',
         top: '48%',
         sizePx: 64
@@ -784,7 +784,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 12.5,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '65%',
         top: '70%',
         sizePx: 52
@@ -797,7 +797,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 7.2,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '72%',
         top: '86%',
         sizePx: 48
@@ -810,7 +810,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 2.0,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '32%',
         top: '92%',
         sizePx: 38
@@ -892,7 +892,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 21.0,
         color: 'rgba(253, 186, 116, 0.55)',
         borderColor: 'rgba(249, 115, 22, 0.8)',
-        textColor: 'text-orange-700',
+        textColor: 'text-on-warning-container',
         left: '65%',
         top: '71%',
         sizePx: 62
@@ -918,7 +918,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 11.2,
         color: 'rgba(167, 243, 208, 0.55)',
         borderColor: 'rgba(52, 211, 153, 0.7)',
-        textColor: 'text-emerald-800',
+        textColor: 'text-on-success-container',
         left: '74%',
         top: '88%',
         sizePx: 48
@@ -931,7 +931,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 7.5,
         color: 'rgba(254, 215, 170, 0.65)',
         borderColor: 'rgba(251, 146, 60, 0.8)',
-        textColor: 'text-orange-800',
+        textColor: 'text-on-warning-container',
         left: '54%',
         top: '91%',
         sizePx: 44
@@ -944,7 +944,7 @@ export const LISTING_PROFILES: Record<string, ListingProfile> = {
         shareOfVoice: 2.8,
         color: 'rgba(147, 197, 253, 0.6)',
         borderColor: 'rgba(59, 130, 246, 0.8)',
-        textColor: 'text-blue-800',
+        textColor: 'text-primary-dark',
         left: '25%',
         top: '95%',
         sizePx: 36
@@ -2526,8 +2526,8 @@ export function GeoBizKeywordTracker() {
     <div className="flex flex-col gap-6 animate-fade-in select-none pb-12">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-[13px] font-semibold border border-slate-700/80 animate-slide-up">
-          <Sparkles className="w-4 h-4 text-amber-400" />
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-[13px] font-normal border border-slate-700/80 animate-slide-up">
+          <Sparkles className="w-4 h-4 text-warning" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -2535,14 +2535,14 @@ export function GeoBizKeywordTracker() {
       {/* ==================================================================== */}
       {/* 1. TOP HEADER & STRUCTURED CONTROL CENTER (OUTLET & PINCODE SEARCH)  */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
+      <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 shadow-xs flex flex-col gap-5">
         {/* Top Row: Title, Eyebrow & Status Badge */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[21px] font-black text-slate-900 tracking-tight">
+            <h1 className="text-[20px] font-normal text-text-primary tracking-tight">
               Keyword Tracker &amp; Local Rankings
             </h1>
-            <p className="text-[12.5px] text-slate-500 font-medium">
+            <p className="text-[13px] text-text-secondary font-normal">
               Select your dealership outlet and target pincode to analyze local Google 3-pack visibility and competitor rankings.
             </p>
           </div>
@@ -2552,7 +2552,7 @@ export function GeoBizKeywordTracker() {
         {/* GLOBAL SEARCH: SEARCH ANY OUTLET OR PINCODE                          */}
         {/* ==================================================================== */}
         <div className="relative w-full" ref={globalSearchRef}>
-          <div className="relative flex items-center bg-slate-50/90 hover:bg-white focus-within:bg-white border-2 border-slate-200/90 hover:border-[#6366f1] focus-within:border-[#6366f1] focus-within:ring-4 focus-within:ring-[#6366f1]/15 rounded-2xl px-4 py-3 shadow-2xs transition-all">
+          <div className="relative flex items-center bg-bg-page/90 hover:bg-bg-surface focus-within:bg-bg-surface border-2 border-border-default/90 hover:border-[#6366f1] focus-within:border-[#6366f1] focus-within:ring-4 focus-within:ring-[#6366f1]/15 rounded-xl px-4 py-3 shadow-2xs transition-all">
             <Search className="w-5 h-5 text-[#6366f1] mr-3 shrink-0" />
             <input
               type="text"
@@ -2571,7 +2571,7 @@ export function GeoBizKeywordTracker() {
                 setIsListingDropdownOpen(false);
               }}
               placeholder="Global Search: Search dealership outlet, brand, area, city or pincode..."
-              className="w-full text-[13.5px] text-slate-900 bg-transparent outline-none placeholder:text-slate-400 font-semibold"
+              className="w-full text-[14px] text-text-primary bg-transparent outline-none placeholder:text-text-tertiary font-normal"
             />
             {globalSearchQuery && (
               <button
@@ -2580,7 +2580,7 @@ export function GeoBizKeywordTracker() {
                   setGlobalSearchQuery('');
                   setIsGlobalSearchOpen(false);
                 }}
-                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors ml-2 cursor-pointer"
+                className="text-text-tertiary hover:text-text-secondary p-1.5 rounded-full hover:bg-bg-surface-secondary transition-colors ml-2 cursor-pointer"
                 title="Clear global search"
               >
                 <X className="w-4 h-4" />
@@ -2590,11 +2590,11 @@ export function GeoBizKeywordTracker() {
 
           {/* GLOBAL SEARCH RESULTS POPOVER */}
           {isGlobalSearchOpen && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-[60] p-3 max-h-96 overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95">
+            <div className="absolute left-0 right-0 top-full mt-2 bg-bg-surface border border-border-default rounded-xl shadow-lg z-[60] p-3 max-h-96 overflow-y-auto custom-scrollbar animate-in fade-in zoom-in-95">
               {/* Matching Outlets Section */}
               {globalSearchResults.matchingOutlets.length > 0 && (
                 <div className="mb-3">
-                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
+                  <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary px-3 py-1 flex items-center justify-between border-b border-border-default mb-1.5">
                     <span className="flex items-center gap-1.5 text-[#6366f1]">
                       <Store className="w-3.5 h-3.5" />
                       <span>Dealership Outlets ({globalSearchResults.matchingOutlets.length}) — Click to Select & Load Pincodes</span>
@@ -2613,39 +2613,39 @@ export function GeoBizKeywordTracker() {
                           className={`w-full text-left p-3 rounded-xl transition-all border flex flex-col gap-2 cursor-pointer ${
                             isSelected 
                               ? 'bg-indigo-50/70 border-indigo-200 text-[#6366f1] shadow-2xs' 
-                              : 'bg-white hover:bg-slate-50/80 border-slate-100 hover:border-slate-200 text-slate-800'
+                              : 'bg-bg-surface hover:bg-bg-surface-secondary/80 border-border-default hover:border-border-default text-text-primary'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-8 h-8 rounded-lg bg-indigo-100/70 text-[#6366f1] font-black text-[13px] flex items-center justify-center shrink-0">
+                              <div className="w-8 h-8 rounded-lg bg-indigo-100/70 text-[#6366f1] font-normal text-[13px] flex items-center justify-center shrink-0">
                                 G
                               </div>
                               <div className="flex flex-col min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="font-extrabold text-[13.5px] text-slate-900 truncate">
+                                  <span className="font-normal text-[14px] text-text-primary truncate">
                                     {profile.displayName}
                                   </span>
-                                  <span className="text-[11px] text-slate-500 font-semibold">
+                                  <span className="text-[11px] text-text-secondary font-normal">
                                     ({profile.brand})
                                   </span>
                                   {isSelected && (
-                                    <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800">
+                                    <span className="text-[10px] font-normal px-1.5 py-0.2 rounded-full bg-success-container text-on-success-container">
                                       Active
                                     </span>
                                   )}
                                 </div>
-                                <span className="text-[11.5px] text-slate-500 truncate">
+                                <span className="text-[12px] text-text-secondary truncate">
                                   {profile.outletName} • {profile.city}
                                 </span>
                               </div>
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
-                              <span className="text-[11px] font-bold text-amber-600">
+                              <span className="text-[11px] font-normal text-on-warning-container">
                                 ★ {profile.rating}
                               </span>
-                              <div className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#6366f1] text-white flex items-center gap-1 shadow-2xs">
+                              <div className="text-[11px] font-normal px-2.5 py-1 rounded-lg bg-[#6366f1] text-white flex items-center gap-1 shadow-2xs">
                                 <span>Select Outlet</span>
                                 <ChevronRight className="w-3.5 h-3.5" />
                               </div>
@@ -2653,17 +2653,17 @@ export function GeoBizKeywordTracker() {
                           </div>
 
                           {/* Preview of Associated Pincodes for this Outlet */}
-                          <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-100/80 text-[11px]">
-                            <span className="text-slate-400 font-medium">
+                          <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-border-default/80 text-[11px]">
+                            <span className="text-text-tertiary font-normal">
                               Associated Pincodes ({profile.assignedPincodes.length}):
                             </span>
                             {profile.assignedPincodes.map(pin => (
                               <span
                                 key={pin}
-                                className={`px-2 py-0.5 rounded font-mono text-[10.5px] font-bold ${
+                                className={`px-2 py-0.5 rounded font-mono text-[11px] font-normal ${
                                   pin === profile.pincode
-                                    ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                                    : 'bg-slate-100 text-slate-700'
+                                    ? 'bg-warning-container text-on-warning-container border border-warning/30'
+                                    : 'bg-bg-surface-secondary text-text-secondary'
                                 }`}
                               >
                                 {pin} {pin === profile.pincode && '★ Base'}
@@ -2680,8 +2680,8 @@ export function GeoBizKeywordTracker() {
               {/* Matching Pincodes Section */}
               {globalSearchResults.matchingPincodes.length > 0 && (
                 <div>
-                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 px-3 py-1 flex items-center justify-between border-b border-slate-100 mb-1.5">
-                    <span className="flex items-center gap-1.5 text-emerald-600">
+                  <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary px-3 py-1 flex items-center justify-between border-b border-border-default mb-1.5">
+                    <span className="flex items-center gap-1.5 text-success-dark">
                       <MapPin className="w-3.5 h-3.5" />
                       <span>Matching Pincodes & Associated Outlets</span>
                     </span>
@@ -2694,15 +2694,15 @@ export function GeoBizKeywordTracker() {
                       return (
                         <div
                           key={p.pincode}
-                          className="p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-white hover:bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px]"
+                          className="p-2.5 rounded-xl border border-border-default hover:border-border-default bg-bg-surface hover:bg-bg-surface-secondary/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px]"
                         >
                           <div className="flex items-center gap-2">
                             <MapPin className="w-4 h-4 text-[#6366f1] shrink-0" />
                             <div className="flex flex-col">
-                              <span className="font-bold text-slate-900 font-mono text-[13px]">
-                                {p.pincode} <span className="font-sans font-medium text-slate-600 text-[12px]">({p.area}, {p.city})</span>
+                              <span className="font-normal text-text-primary font-mono text-[13px]">
+                                {p.pincode} <span className="font-sans font-normal text-text-secondary text-[12px]">({p.area}, {p.city})</span>
                               </span>
-                              <span className="text-[11px] text-slate-400">
+                              <span className="text-[11px] text-text-tertiary">
                                 {p.associatedOutlets.length > 0 
                                   ? `Associated Outlets: ${p.associatedOutlets.map(o => o.profile.displayName).join(', ')}`
                                   : 'General Pincode'}
@@ -2714,7 +2714,7 @@ export function GeoBizKeywordTracker() {
                             <button
                               type="button"
                               onClick={() => handleSelectListing(firstAssociated.key, p.pincode)}
-                              className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-[#6366f1] text-[#6366f1] hover:text-white font-bold text-[11px] transition-colors border border-indigo-200 hover:border-[#6366f1] shrink-0 cursor-pointer text-center"
+                              className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-[#6366f1] text-[#6366f1] hover:text-white font-normal text-[11px] transition-colors border border-indigo-200 hover:border-[#6366f1] shrink-0 cursor-pointer text-center"
                             >
                               Select {firstAssociated.profile.displayName} & Show Pincodes →
                             </button>
@@ -2727,9 +2727,9 @@ export function GeoBizKeywordTracker() {
               )}
 
               {globalSearchResults.matchingOutlets.length === 0 && globalSearchResults.matchingPincodes.length === 0 && (
-                <div className="p-6 text-center text-slate-400 text-[13px] font-medium">
+                <div className="p-6 text-center text-text-tertiary text-[13px] font-normal">
                   No outlets or pincodes matching "{globalSearchQuery}".
-                  <div className="mt-1 text-[11.5px] text-slate-400">
+                  <div className="mt-1 text-[12px] text-text-tertiary">
                     Try searching: <strong>RDB Suzuki</strong>, <strong>Triumph</strong>, <strong>Bajaj</strong>, <strong>110028</strong>, or <strong>110018</strong>.
                   </div>
                 </div>
@@ -2741,21 +2741,21 @@ export function GeoBizKeywordTracker() {
         {/* ==================================================================== */}
         {/* TIER 2: DEALERSHIP OUTLET SECTION (FULL WIDTH)                       */}
         {/* ==================================================================== */}
-        <div className="bg-slate-50/75 border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 relative" ref={listingDropdownRef}>
+        <div className="bg-bg-page/75 border border-border-default/80 rounded-xl p-4 sm:p-5 flex flex-col gap-3.5 relative" ref={listingDropdownRef}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <span className="text-[11px] font-normal uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
                 <Store className="w-3.5 h-3.5 text-[#6366f1]" />
                 <span>Dealership Outlet</span>
               </span>
-              <span className="text-[10.5px] font-bold bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-normal bg-bg-surface text-text-secondary border border-border-default px-2 py-0.5 rounded-full">
                 {Object.keys(LISTING_PROFILES).length} Outlets Available
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11.5px] text-slate-500 font-medium">
+            <div className="flex items-center gap-2 text-[12px] text-text-secondary font-normal">
               <span>Base Pincode:</span>
-              <span className="font-bold text-slate-800 font-mono">{activeListing.pincode}</span>
+              <span className="font-normal text-text-primary font-mono">{activeListing.pincode}</span>
             </div>
           </div>
 
@@ -2768,52 +2768,52 @@ export function GeoBizKeywordTracker() {
                   setIsListingDropdownOpen(!isListingDropdownOpen);
                   setIsGlobalSearchOpen(false);
                 }}
-                className="w-full bg-white border border-slate-200 hover:border-[#6366f1] focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/20 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-all shadow-2xs group cursor-pointer"
+                className="w-full bg-bg-surface border border-border-default hover:border-[#6366f1] focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/20 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-all shadow-2xs group cursor-pointer"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center font-black text-[15px] shrink-0 text-[#6366f1] shadow-2xs group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center font-normal text-[14px] shrink-0 text-[#6366f1] shadow-2xs group-hover:scale-105 transition-transform">
                     G
                   </div>
                   <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[15px] font-black text-slate-900 group-hover:text-[#6366f1] transition-colors truncate">
+                      <span className="text-[14px] font-normal text-text-primary group-hover:text-[#6366f1] transition-colors truncate">
                         {activeListing.displayName}
                       </span>
-                      <span className="text-[11.5px] text-slate-500 font-semibold">
+                      <span className="text-[12px] text-text-secondary font-normal">
                         ({activeListing.brand})
                       </span>
                     </div>
-                    <span className="text-[12px] text-slate-500 truncate mt-0.5">
+                    <span className="text-[12px] text-text-secondary truncate mt-0.5">
                       {activeListing.outletName} • {activeListing.area}, {activeListing.city}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <span className="hidden sm:inline text-[11px] font-semibold text-slate-400 group-hover:text-[#6366f1] transition-colors">
+                  <span className="hidden sm:inline text-[11px] font-normal text-text-tertiary group-hover:text-[#6366f1] transition-colors">
                     Switch Outlet
                   </span>
-                  <ChevronDown className={`w-4 h-4 text-slate-400 group-hover:text-[#6366f1] transition-transform ${isListingDropdownOpen ? 'rotate-180 text-[#6366f1]' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-text-tertiary group-hover:text-[#6366f1] transition-transform ${isListingDropdownOpen ? 'rotate-180 text-[#6366f1]' : ''}`} />
                 </div>
               </button>
 
               {/* Outlet Dropdown Popover */}
               {isListingDropdownOpen && (
-                <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 p-2.5 animate-in fade-in zoom-in-95">
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5 flex items-center justify-between border-b border-slate-100 mb-1.5">
+                <div className="absolute left-0 right-0 top-full mt-2 bg-bg-surface border border-border-default rounded-xl shadow-lg z-50 p-2.5 animate-in fade-in zoom-in-95">
+                  <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary px-3 py-1.5 flex items-center justify-between border-b border-border-default mb-1.5">
                     <span>Choose Dealership Outlet</span>
                     <span>{filteredStep1Outlets.length} Locations</span>
                   </div>
 
                   {/* Filter input inside outlet dropdown */}
                   <div className="px-1 pb-2">
-                    <div className="flex items-center bg-slate-50 border border-slate-200 focus-within:border-[#6366f1] rounded-xl px-2.5 py-1.5">
-                      <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                    <div className="flex items-center bg-bg-page border border-border-default focus-within:border-[#6366f1] rounded-xl px-2.5 py-1.5">
+                      <Search className="w-3.5 h-3.5 text-text-tertiary mr-2 shrink-0" />
                       <input
                         type="text"
                         value={outletSearchQuery}
                         onChange={(e) => setOutletSearchQuery(e.target.value)}
                         placeholder="Filter dealership outlets..."
-                        className="w-full text-[12px] bg-transparent outline-none placeholder:text-slate-400 font-medium"
+                        className="w-full text-[12px] bg-transparent outline-none placeholder:text-text-tertiary font-normal"
                         onClick={(e) => e.stopPropagation()}
                       />
                       {outletSearchQuery && (
@@ -2823,7 +2823,7 @@ export function GeoBizKeywordTracker() {
                             e.stopPropagation();
                             setOutletSearchQuery('');
                           }}
-                          className="text-slate-400 hover:text-slate-600 p-0.5"
+                          className="text-text-tertiary hover:text-text-secondary p-0.5"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -2842,17 +2842,17 @@ export function GeoBizKeywordTracker() {
                           onClick={() => handleSelectListing(brandKey)}
                           className={`w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] flex items-center justify-between transition-all cursor-pointer ${
                             isSelected 
-                              ? 'bg-[#6366f1]/10 text-[#6366f1] font-bold border border-[#6366f1]/25' 
-                              : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                              ? 'bg-[#6366f1]/10 text-[#6366f1] font-normal border border-[#6366f1]/25' 
+                              : 'text-text-secondary hover:bg-bg-surface-secondary border border-transparent'
                           }`}
                         >
                           <div className="flex flex-col">
-                            <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                            <span className="font-normal text-text-primary flex items-center gap-1.5">
                               <span>{prof.displayName}</span>
-                              <span className="text-[11px] text-slate-400 font-normal">({prof.brand})</span>
+                              <span className="text-[11px] text-text-tertiary font-normal">({prof.brand})</span>
                             </span>
-                            <span className="text-[11px] text-slate-500">{prof.area}, {prof.city} • Base {prof.pincode}</span>
-                            <span className="text-[10.5px] text-indigo-600 font-semibold mt-0.5">
+                            <span className="text-[11px] text-text-secondary">{prof.area}, {prof.city} • Base {prof.pincode}</span>
+                            <span className="text-[11px] text-indigo-600 font-normal mt-0.5">
                               {prof.assignedPincodes.length} Associated Pincodes
                             </span>
                           </div>
@@ -2861,7 +2861,7 @@ export function GeoBizKeywordTracker() {
                       );
                     })}
                     {filteredStep1Outlets.length === 0 && (
-                      <div className="py-4 text-center text-slate-400 text-[12px]">
+                      <div className="py-4 text-center text-text-tertiary text-[12px]">
                         No outlets match "{outletSearchQuery}"
                       </div>
                     )}
@@ -2873,26 +2873,26 @@ export function GeoBizKeywordTracker() {
         </div>
 
         {/* Structured Metadata & Context Strip (Bottom) - WITHOUT Subscription Status */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] text-slate-600 font-medium pt-3.5 border-t border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] text-text-secondary font-normal pt-3.5 border-t border-border-default">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
+            <div className="flex items-center gap-1.5 bg-bg-page border border-border-default/80 px-2.5 py-1 rounded-lg">
               <MapPin className="w-3.5 h-3.5 text-[#6366f1]" />
               <span>Location:</span>
-              <strong className="text-slate-900">{currentPincodeObj.area}, {currentPincodeObj.city}</strong>
-              <span className="text-slate-400 font-mono text-[11px]">({currentPincodeObj.pincode})</span>
+              <strong className="text-text-primary">{currentPincodeObj.area}, {currentPincodeObj.city}</strong>
+              <span className="text-text-tertiary font-mono text-[11px]">({currentPincodeObj.pincode})</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <div className="flex items-center gap-1.5 bg-bg-page border border-border-default/80 px-2.5 py-1 rounded-lg">
+              <Sparkles className="w-3.5 h-3.5 text-warning" />
               <span>Tracked Keywords:</span>
-              <strong className="text-slate-900">{currentPincodeObj.keywords.length}</strong>
+              <strong className="text-text-primary">{currentPincodeObj.keywords.length}</strong>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg">
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+            <div className="flex items-center gap-1.5 bg-bg-page border border-border-default/80 px-2.5 py-1 rounded-lg">
+              <Star className="w-3.5 h-3.5 text-warning fill-amber-500" />
               <span>Rating:</span>
-              <strong className="text-amber-600">★ {activeListing.rating}</strong>
-              <span className="text-slate-400">({activeListing.reviews} reviews)</span>
+              <strong className="text-on-warning-container">★ {activeListing.rating}</strong>
+              <span className="text-text-tertiary">({activeListing.reviews} reviews)</span>
             </div>
           </div>
         </div>
@@ -2901,11 +2901,11 @@ export function GeoBizKeywordTracker() {
       {/* ==================================================================== */}
       {/* 2. SORT BY KEYWORDS CHIPS                                            */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-4">
+      <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 shadow-xs flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <div className="text-[13px] font-bold text-text-secondary flex items-center gap-2">
+          <div className="text-[13px] font-normal text-text-secondary flex items-center gap-2">
             <span>Sort by Keywords :</span>
-            <span className="text-[11.5px] font-normal text-text-tertiary">
+            <span className="text-[12px] font-normal text-text-tertiary">
               Click a keyword to view ranked outlets using that keyword in Pincode {currentPincodeObj.pincode}
             </span>
           </div>
@@ -2913,7 +2913,7 @@ export function GeoBizKeywordTracker() {
           <button
             type="button"
             onClick={() => setShowAllKeywords(!showAllKeywords)}
-            className="text-[12px] font-bold text-[#1867FF] hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+            className="text-[12px] font-normal text-primary hover:text-primary flex items-center gap-1 cursor-pointer"
           >
             <span>{showAllKeywords ? 'See Less' : `See All (${currentPincodeObj.keywords.length})`}</span>
             {showAllKeywords ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -2934,8 +2934,8 @@ export function GeoBizKeywordTracker() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-[12px] transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-[#1867FF] text-white font-bold border border-[#1867FF] shadow-sm ring-2 ring-[#1867FF]/20'
-                    : 'bg-slate-50 text-slate-600 font-medium border border-slate-200 hover:bg-slate-100 hover:border-slate-300 hover:text-slate-900'
+                    ? 'bg-primary text-white font-normal border border-primary shadow-sm ring-2 ring-primary/20'
+                    : 'bg-bg-page text-text-secondary font-normal border border-border-default hover:bg-bg-surface-secondary hover:border-border-emphasis hover:text-text-primary'
                 }`}
               >
                 <span>{kw}</span>
@@ -2948,23 +2948,23 @@ export function GeoBizKeywordTracker() {
       {/* ==================================================================== */}
       {/* 3. COMPETITORS RANKING ANALYSIS & GOOGLE VIEW                        */}
       {/* ==================================================================== */}
-      <div className="bg-white border border-border-default rounded-[22px] p-6 shadow-xs flex flex-col gap-5">
+      <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 shadow-xs flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-[19px] font-black text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
+            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
             <p className="text-[12px] text-text-secondary mt-0.5">
-              Showing <strong className="text-slate-900 font-bold">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-bold text-[#1867FF]">{currentPincodeObj.pincode}</span> using keyword: <span className="font-bold text-[#1867FF] bg-blue-50 px-2 py-0.5 rounded border border-blue-200">"{selectedKeyword}"</span>
+              Showing <strong className="text-text-primary font-normal">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-normal text-primary">{currentPincodeObj.pincode}</span> using keyword: <span className="font-normal text-primary bg-primary-container px-2 py-0.5 rounded border border-primary/25">"{selectedKeyword}"</span>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* View Switcher: Table View vs Google Search View */}
-            <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <div className="flex items-center p-1 bg-bg-surface-secondary rounded-xl border border-border-default">
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                  viewMode === 'table' ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
+                  viewMode === 'table' ? 'bg-bg-surface text-text-primary shadow-2xs' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 Ranking Table
@@ -2972,18 +2972,18 @@ export function GeoBizKeywordTracker() {
               <button
                 type="button"
                 onClick={() => setViewMode('google')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer ${
-                  viewMode === 'google' ? 'bg-white text-[#1a73e8] shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
+                  viewMode === 'google' ? 'bg-bg-surface text-[#1a73e8] shadow-2xs' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
-                <span className="w-3.5 h-3.5 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[9px] font-bold">G</span>
+                <span className="w-3.5 h-3.5 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-normal">G</span>
                 <span>Google View</span>
               </button>
             </div>
 
             {/* Sort By Pills */}
             <div className="flex items-center gap-1 text-[12px] text-text-secondary">
-              <span className="font-bold mr-1">Sort By :</span>
+              <span className="font-normal mr-1">Sort By :</span>
               {(['Top 5', 'Top 10', 'Top 15', 'Top 20'] as const).map((tier) => (
                 <button
                   key={tier}
@@ -2992,10 +2992,10 @@ export function GeoBizKeywordTracker() {
                     setTopSort(tier);
                     triggerToast(`Filtering to ${tier} competitors for "${selectedKeyword}"`);
                   }}
-                  className={`px-3 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-[12px] font-normal transition-all cursor-pointer ${
                     topSort === tier 
-                      ? 'bg-[#1867FF] text-white font-bold border border-[#1867FF] shadow-2xs' 
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                      ? 'bg-primary text-white font-normal border border-primary shadow-2xs' 
+                      : 'bg-bg-surface border border-border-default text-text-secondary hover:bg-bg-surface-secondary'
                   }`}
                 >
                   {tier}
@@ -3009,9 +3009,9 @@ export function GeoBizKeywordTracker() {
         {/* VIEW A: COMPETITORS RANKING TABLE                                  */}
         {/* ------------------------------------------------------------------ */}
         {viewMode === 'table' ? (
-          <div className="overflow-x-auto rounded-[16px] border border-border-default">
-            <table className="w-full text-left text-[12.5px] border-collapse select-none">
-              <thead className="bg-[#f8fafc] text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-border-default">
+          <div className="overflow-x-auto rounded-xl border border-border-default">
+            <table className="w-full text-left text-[13px] border-collapse select-none">
+              <thead className="bg-bg-page text-[11px] font-normal text-text-secondary uppercase tracking-wider border-b border-border-default">
                 <tr>
                   <th className="px-4 py-3.5 w-16 text-center">
                     <div className="flex items-center justify-center gap-1">
@@ -3021,19 +3021,19 @@ export function GeoBizKeywordTracker() {
                   <th className="px-4 py-3.5">
                     <div className="flex items-center gap-1.5">
                       <span>Competitor</span>
-                      <Info className="w-3 h-3 text-slate-400" />
+                      <Info className="w-3 h-3 text-text-tertiary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 w-44">
                     <div className="flex items-center gap-1.5">
                       <span>Rating</span>
-                      <Info className="w-3 h-3 text-slate-400" />
+                      <Info className="w-3 h-3 text-text-tertiary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 text-center w-28">
                     <div className="flex items-center justify-center gap-1.5">
                       <span>Distance</span>
-                      <Info className="w-3 h-3 text-slate-400" />
+                      <Info className="w-3 h-3 text-text-tertiary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 w-32 text-center">
@@ -3048,12 +3048,12 @@ export function GeoBizKeywordTracker() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-border-default">
+              <tbody className="bg-bg-surface divide-y divide-border-default">
                 {keywordFilteredOutlets.map((outlet, idx) => (
-                  <tr key={outlet.id} className={`hover:bg-slate-50/70 transition-colors ${outlet.isYou ? 'bg-indigo-50/20' : ''}`}>
+                  <tr key={outlet.id} className={`hover:bg-bg-surface-secondary/70 transition-colors ${outlet.isYou ? 'bg-indigo-50/20' : ''}`}>
                     {/* S.No. Serial Number */}
                     <td className="px-4 py-3.5 align-middle text-center">
-                      <span className="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-[12px] flex items-center justify-center font-mono border border-slate-200/80 mx-auto">
+                      <span className="w-7 h-7 rounded-lg bg-bg-surface-secondary text-text-secondary font-normal text-[12px] flex items-center justify-center font-mono border border-border-default/80 mx-auto">
                         {idx + 1}
                       </span>
                     </td>
@@ -3062,21 +3062,21 @@ export function GeoBizKeywordTracker() {
                     <td className="px-4 py-3.5 align-middle">
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-black text-slate-900 text-[13.5px]">{outlet.name}</span>
+                          <span className="font-normal text-text-primary text-[14px]">{outlet.name}</span>
                           {outlet.isYou && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase tracking-wider shadow-2xs">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-normal text-white bg-[#5b21b6] uppercase tracking-wider shadow-2xs">
                               You
                             </span>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-3 text-[11.5px] text-slate-500">
-                          <span className="text-slate-600 font-medium">{outlet.category}</span>
+                        <div className="flex items-center gap-3 text-[12px] text-text-secondary">
+                          <span className="text-text-secondary font-normal">{outlet.category}</span>
                           <span>•</span>
                           <button
                             type="button"
                             onClick={() => setInspectedOutlet(outlet)}
-                            className="text-[#1867FF] hover:text-blue-700 hover:underline font-bold text-[11px] cursor-pointer"
+                            className="text-primary hover:text-primary hover:underline font-normal text-[11px] cursor-pointer"
                           >
                             View Details
                           </button>
@@ -3087,23 +3087,23 @@ export function GeoBizKeywordTracker() {
                     {/* Rating & Reviews */}
                     <td className="px-4 py-3.5 align-middle">
                       <div className="flex flex-col gap-0.5">
-                        <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                          <span className="text-[13px] font-black">{outlet.rating.toFixed(1)}</span>
-                          <div className="flex text-amber-400">
+                        <div className="flex items-center gap-1.5 font-normal text-text-primary">
+                          <span className="text-[13px] font-normal">{outlet.rating.toFixed(1)}</span>
+                          <div className="flex text-warning">
                             {[...Array(5)].map((_, i) => (
                               <Star 
                                 key={i} 
-                                className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} 
+                                className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-warning' : 'text-border-default'}`} 
                               />
                             ))}
                           </div>
                         </div>
-                        <span className="text-[11px] text-slate-400 font-medium">({outlet.reviews.toLocaleString()} reviews)</span>
+                        <span className="text-[11px] text-text-tertiary font-normal">({outlet.reviews.toLocaleString()} reviews)</span>
                       </div>
                     </td>
 
                     {/* Distance */}
-                    <td className="px-4 py-3.5 align-middle text-center font-bold text-slate-700 font-mono">
+                    <td className="px-4 py-3.5 align-middle text-center font-normal text-text-secondary font-mono">
                       {outlet.distance}
                     </td>
 
@@ -3113,12 +3113,12 @@ export function GeoBizKeywordTracker() {
                         href={outlet.websiteUrl || `https://www.google.com/search?q=${encodeURIComponent(outlet.name + ' ' + currentPincodeObj.city)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50/70 hover:border-blue-300 text-slate-700 hover:text-[#1a73e8] text-[11.5px] font-bold shadow-2xs transition-all cursor-pointer group whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface hover:bg-primary-container/70 hover:border-primary/40 text-text-secondary hover:text-[#1a73e8] text-[12px] font-normal shadow-2xs transition-all cursor-pointer group whitespace-nowrap"
                         title={`Visit website of ${outlet.name}`}
                       >
                         <Globe className="w-3.5 h-3.5 text-[#1a73e8] group-hover:scale-110 transition-transform" />
                         <span>Website</span>
-                        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#1a73e8]" />
+                        <ExternalLink className="w-3 h-3 text-text-tertiary group-hover:text-[#1a73e8]" />
                       </a>
                     </td>
 
@@ -3128,12 +3128,12 @@ export function GeoBizKeywordTracker() {
                         href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(outlet.name + ', ' + (outlet.address || currentPincodeObj.area + ', ' + currentPincodeObj.city))}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-emerald-50/70 hover:border-emerald-300 text-slate-700 hover:text-emerald-700 text-[11.5px] font-bold shadow-2xs transition-all cursor-pointer group whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface hover:bg-success-container/70 hover:border-success/40 text-text-secondary hover:text-on-success-container text-[12px] font-normal shadow-2xs transition-all cursor-pointer group whitespace-nowrap"
                         title={`Get directions to ${outlet.name}`}
                       >
-                        <Navigation className="w-3.5 h-3.5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                        <Navigation className="w-3.5 h-3.5 text-success-dark group-hover:scale-110 transition-transform" />
                         <span>Direction</span>
-                        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-emerald-700" />
+                        <ExternalLink className="w-3 h-3 text-text-tertiary group-hover:text-on-success-container" />
                       </a>
                     </td>
                   </tr>
@@ -3146,30 +3146,30 @@ export function GeoBizKeywordTracker() {
           /* VIEW B: GOOGLE LOCAL 3-PACK / SEARCH VIEW                          */
           /* ------------------------------------------------------------------ */
           <div className="flex flex-col gap-4">
-            <div className="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3 flex items-center justify-between text-[12px] text-slate-600">
+            <div className="bg-[#f8f9fa] border border-border-default rounded-xl p-3 flex items-center justify-between text-[12px] text-text-secondary">
               <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-bold">G</span>
-                <span>Google Maps & Search Local Results Preview for: <strong className="text-slate-900">"{selectedKeyword} in {currentPincodeObj.pincode}"</strong></span>
+                <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-normal">G</span>
+                <span>Google Maps & Search Local Results Preview for: <strong className="text-text-primary">"{selectedKeyword} in {currentPincodeObj.pincode}"</strong></span>
               </div>
-              <span className="text-[11px] text-slate-400">About {keywordFilteredOutlets.length} local results</span>
+              <span className="text-[11px] text-text-tertiary">About {keywordFilteredOutlets.length} local results</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {keywordFilteredOutlets.map((outlet, idx) => (
                 <div 
                   key={outlet.id}
-                  className={`bg-white border rounded-2xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative ${
-                    outlet.isYou ? 'border-[#6366f1]/40 ring-1 ring-[#6366f1]/20' : 'border-slate-200'
+                  className={`bg-bg-surface border rounded-xl p-4 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-3 relative ${
+                    outlet.isYou ? 'border-[#6366f1]/40 ring-1 ring-[#6366f1]/20' : 'border-border-default'
                   }`}
                 >
                   {/* Google rank badge #1, #2, etc. */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <div className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">
                         Rank #{idx + 1} on Google
                       </div>
                       <h3 
-                        className="text-[15px] font-black text-[#1a0dab] hover:underline cursor-pointer leading-tight mt-0.5"
+                        className="text-[14px] font-normal text-[#1a0dab] hover:underline cursor-pointer leading-tight mt-0.5"
                         onClick={() => setInspectedOutlet(outlet)}
                       >
                         {outlet.name}
@@ -3177,54 +3177,54 @@ export function GeoBizKeywordTracker() {
                     </div>
 
                     {outlet.isYou && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase shrink-0">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-normal text-white bg-[#5b21b6] uppercase shrink-0">
                         You
                       </span>
                     )}
                   </div>
 
                   {/* Rating & Reviews */}
-                  <div className="flex items-center gap-1.5 text-[12px] text-slate-600">
-                    <span className="font-bold text-slate-900">{outlet.rating.toFixed(1)}</span>
-                    <div className="flex text-amber-500">
+                  <div className="flex items-center gap-1.5 text-[12px] text-text-secondary">
+                    <span className="font-normal text-text-primary">{outlet.rating.toFixed(1)}</span>
+                    <div className="flex text-warning">
                       {[...Array(5)].map((_, i) => (
                         <Star 
                           key={i} 
-                          className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} 
+                          className={`w-3.5 h-3.5 ${i < Math.floor(outlet.rating) ? 'fill-amber-400 text-warning' : 'text-border-default'}`} 
                         />
                       ))}
                     </div>
                     <span>({outlet.reviews})</span>
                     <span>•</span>
-                    <span className="text-slate-500">{outlet.category}</span>
+                    <span className="text-text-secondary">{outlet.category}</span>
                   </div>
 
                   {/* Matched keyword snippet */}
-                  <div className="text-[11.5px] text-[#059669] bg-[#ecfdf5] p-2 rounded-lg border border-emerald-200/80 font-medium flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <div className="text-[12px] text-[#059669] bg-[#ecfdf5] p-2 rounded-lg border border-success/80 font-normal flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success-dark shrink-0" />
                     <span>Keyword Match: <strong>"{selectedKeyword}"</strong></span>
                   </div>
 
                   {/* Address & Hours */}
-                  <div className="text-[11.5px] text-slate-600 flex flex-col gap-1">
+                  <div className="text-[12px] text-text-secondary flex flex-col gap-1">
                     <div className="flex items-start gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                      <MapPin className="w-3.5 h-3.5 text-text-tertiary shrink-0 mt-0.5" />
                       <span className="line-clamp-2">{outlet.address}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-emerald-700 font-semibold ml-5">
+                    <div className="flex items-center gap-1.5 text-on-success-container font-normal ml-5">
                       <span>{outlet.openStatus}</span>
                       <span>•</span>
-                      <span className="text-slate-500">{outlet.distance} away</span>
+                      <span className="text-text-secondary">{outlet.distance} away</span>
                     </div>
                   </div>
 
                   {/* Google Action Buttons */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-2 border-t border-border-default flex items-center justify-between gap-2">
                     <a
                       href={outlet.websiteUrl || '#'}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                      className="flex-1 py-1.5 rounded-lg border border-border-default text-text-secondary hover:bg-bg-surface-secondary text-[11px] font-normal flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <Globe className="w-3 h-3 text-[#1a73e8]" />
                       <span>Website</span>
@@ -3233,7 +3233,7 @@ export function GeoBizKeywordTracker() {
                     <button
                       type="button"
                       onClick={() => triggerToast(`Opening Google Maps directions to ${outlet.name}...`)}
-                      className="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                      className="flex-1 py-1.5 rounded-lg border border-border-default text-text-secondary hover:bg-bg-surface-secondary text-[11px] font-normal flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <Navigation className="w-3 h-3 text-[#1a73e8]" />
                       <span>Directions</span>
@@ -3242,7 +3242,7 @@ export function GeoBizKeywordTracker() {
                     <button
                       type="button"
                       onClick={() => triggerToast(`Calling ${outlet.phone}...`)}
-                      className="py-1.5 px-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center cursor-pointer"
+                      className="py-1.5 px-2.5 rounded-lg border border-border-default text-text-secondary hover:bg-bg-surface-secondary text-[11px] font-normal flex items-center justify-center cursor-pointer"
                       title={outlet.phone}
                     >
                       <Phone className="w-3 h-3 text-[#1a73e8]" />
@@ -3260,17 +3260,17 @@ export function GeoBizKeywordTracker() {
       {/* ==================================================================== */}
       {inspectedOutlet && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col gap-4 animate-in zoom-in-95">
+          <div className="bg-bg-surface rounded-xl max-w-xl w-full p-6 shadow-2xl border border-border-default flex flex-col gap-4 animate-in zoom-in-95">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-bold">G</span>
+                <div className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="w-4 h-4 rounded-full bg-[#1a73e8] text-white flex items-center justify-center text-[10px] font-normal">G</span>
                   <span>Google Business Profile Detail</span>
                 </div>
                 <div className="flex items-center gap-2 mt-1">
-                  <h2 className="text-[20px] font-black text-slate-900">{inspectedOutlet.name}</h2>
+                  <h2 className="text-[20px] font-normal text-text-primary">{inspectedOutlet.name}</h2>
                   {inspectedOutlet.isYou && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-black text-white bg-[#5b21b6] uppercase">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-normal text-white bg-[#5b21b6] uppercase">
                       You
                     </span>
                   )}
@@ -3279,53 +3279,53 @@ export function GeoBizKeywordTracker() {
               <button
                 type="button"
                 onClick={() => setInspectedOutlet(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                className="p-1 rounded-lg text-text-tertiary hover:text-text-secondary hover:bg-bg-surface-secondary"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Google Rating & Category */}
-            <div className="flex items-center gap-2 text-[13px] text-slate-600">
-              <span className="font-bold text-slate-900">{inspectedOutlet.rating}</span>
-              <div className="flex text-amber-500">
+            <div className="flex items-center gap-2 text-[13px] text-text-secondary">
+              <span className="font-normal text-text-primary">{inspectedOutlet.rating}</span>
+              <div className="flex text-warning">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(inspectedOutlet.rating) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}`} />
+                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(inspectedOutlet.rating) ? 'fill-amber-400 text-warning' : 'text-border-default'}`} />
                 ))}
               </div>
               <span>({inspectedOutlet.reviews} Google reviews)</span>
               <span>•</span>
-              <span className="font-semibold text-slate-700">{inspectedOutlet.category}</span>
+              <span className="font-normal text-text-secondary">{inspectedOutlet.category}</span>
             </div>
 
             {/* Address, Hours, Phone */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2.5 text-[12.5px] text-slate-700">
+            <div className="p-4 rounded-xl bg-bg-page border border-border-default flex flex-col gap-2.5 text-[13px] text-text-secondary">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-text-tertiary shrink-0 mt-0.5" />
                 <span>{inspectedOutlet.address}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-emerald-700 font-bold ml-6">{inspectedOutlet.openStatus}</span>
+                <span className="text-on-success-container font-normal ml-6">{inspectedOutlet.openStatus}</span>
                 <span>•</span>
-                <span className="text-slate-500">{inspectedOutlet.distance} from location</span>
+                <span className="text-text-secondary">{inspectedOutlet.distance} from location</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                <span className="font-mono font-medium">{inspectedOutlet.phone}</span>
+                <Phone className="w-4 h-4 text-text-tertiary shrink-0" />
+                <span className="font-mono font-normal">{inspectedOutlet.phone}</span>
               </div>
             </div>
 
             {/* Keywords this outlet is ranking for */}
             <div>
-              <div className="text-[12px] font-bold text-slate-800 mb-2">Keywords Used by this Outlet in {currentPincodeObj.pincode}:</div>
+              <div className="text-[12px] font-normal text-text-primary mb-2">Keywords Used by this Outlet in {currentPincodeObj.pincode}:</div>
               <div className="flex flex-wrap gap-1.5">
                 {inspectedOutlet.keywords.map((kw, i) => (
                   <span
                     key={i}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-normal border ${
                       kw.toLowerCase() === selectedKeyword.toLowerCase()
-                        ? 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold'
-                        : 'bg-slate-100 text-slate-600 border-slate-200'
+                        ? 'bg-success-container text-on-success-container border-success/40 font-normal'
+                        : 'bg-bg-surface-secondary text-text-secondary border-border-default'
                     }`}
                   >
                     {kw}
@@ -3335,14 +3335,14 @@ export function GeoBizKeywordTracker() {
             </div>
 
             {/* Performance Metrics */}
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] font-bold text-slate-500">Google Local Rank</div>
-                <div className="text-[20px] font-black text-rose-600 mt-0.5 font-mono">#{inspectedOutlet.rank.toFixed(2)}</div>
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border-default">
+              <div className="p-3 rounded-xl bg-bg-page border border-border-default/80">
+                <div className="text-[11px] font-normal text-text-secondary">Google Local Rank</div>
+                <div className="text-[20px] font-normal text-on-error-container mt-0.5 font-mono">#{inspectedOutlet.rank.toFixed(2)}</div>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="text-[11px] font-bold text-slate-500">Share of Voice</div>
-                <div className="text-[20px] font-black text-[#6366f1] mt-0.5 font-mono">{inspectedOutlet.shareOfVoice}%</div>
+              <div className="p-3 rounded-xl bg-bg-page border border-border-default/80">
+                <div className="text-[11px] font-normal text-text-secondary">Share of Voice</div>
+                <div className="text-[20px] font-normal text-[#6366f1] mt-0.5 font-mono">{inspectedOutlet.shareOfVoice}%</div>
               </div>
             </div>
 
@@ -3351,7 +3351,7 @@ export function GeoBizKeywordTracker() {
               <button
                 type="button"
                 onClick={() => setInspectedOutlet(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-[12px] font-bold hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-border-emphasis text-text-secondary text-[12px] font-normal hover:bg-bg-surface-secondary cursor-pointer"
               >
                 Close
               </button>
@@ -3361,7 +3361,7 @@ export function GeoBizKeywordTracker() {
                   triggerToast(`Exporting competitor intelligence report for ${inspectedOutlet.name}...`);
                   setInspectedOutlet(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#6366f1] text-white text-[12px] font-bold hover:bg-[#4f46e5] shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#6366f1] text-white text-[12px] font-normal hover:bg-[#4f46e5] shadow-xs cursor-pointer"
               >
                 Export Report
               </button>

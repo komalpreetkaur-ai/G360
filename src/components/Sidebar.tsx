@@ -111,7 +111,7 @@ const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: n
     style={{ transform: `scale(${scale})`, transformOrigin: 'left center' }}
   >
     {!collapsed && (
-      <span className="text-[20px] font-black bg-gradient-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent tracking-tight leading-none mr-[1.5px]">
+      <span className="text-[20px] font-normal bg-gradient-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent tracking-tight leading-none mr-[1.5px]">
         S
       </span>
     )}
@@ -139,7 +139,7 @@ const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: n
       </svg>
     </div>
     {!collapsed && (
-      <span className="text-[20px] font-black bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent tracking-[-0.02em] leading-none">
+      <span className="text-[20px] font-normal bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent tracking-[-0.02em] leading-none">
         CIONIX
       </span>
     )}
@@ -149,13 +149,13 @@ const SocionixLogo = ({ collapsed, scale = 1 }: { collapsed?: boolean, scale?: n
 const BamLogo = ({ collapsed }: { collapsed?: boolean }) => (
   <div className={`flex items-center transition-all ${collapsed ? 'w-fit mx-auto' : 'justify-start'}`}>
     <div className="flex items-center gap-1.5 font-sans">
-      <div className="relative font-black text-[22px] tracking-tight leading-none select-none flex items-center">
+      <div className="relative font-normal text-[20px] tracking-tight leading-none select-none flex items-center">
         {/* The B has a small left vertical bar in orange */}
-        <span className="relative text-slate-900 pl-1.5">
+        <span className="relative text-text-primary pl-1.5">
           <span className="absolute left-0 top-0.5 bottom-0.5 w-[3px] bg-[#FF5A1F] rounded-full" />
           B
         </span>
-        {!collapsed && <span className="text-slate-900 ml-0.5">AM</span>}
+        {!collapsed && <span className="text-text-primary ml-0.5">AM</span>}
       </div>
     </div>
   </div>
@@ -171,8 +171,8 @@ const Mint360Logo = ({ collapsed }: { collapsed?: boolean }) => (
         </svg>
       </div>
       {!collapsed && (
-        <span className="text-[22px] font-black text-slate-900 tracking-tight leading-none">
-          MINT<span className="text-primary font-bold">360</span>
+        <span className="text-[20px] font-normal text-text-primary tracking-tight leading-none">
+          MINT<span className="text-primary font-normal">360</span>
         </span>
       )}
     </div>
@@ -205,7 +205,7 @@ const GlocalLogo = ({ collapsed }: { collapsed?: boolean }) => (
             strokeLinecap="round"
           />
         </svg>
-        <span className="text-[22px] font-black tracking-tight text-slate-900 leading-none">
+        <span className="text-[20px] font-normal tracking-tight text-text-primary leading-none">
           Glocal
         </span>
       </div>
@@ -231,8 +231,8 @@ export const PlatformBrandLogo = ({ workspace, collapsed }: { workspace: string;
           <Icon className="w-7 h-7 shrink-0" />
         </div>
         {!collapsed && (
-          <span className="text-[20px] font-black tracking-tight leading-none">
-            <span className="text-slate-900">{first}</span>
+          <span className="text-[20px] font-normal tracking-tight leading-none">
+            <span className="text-text-primary">{first}</span>
             <span className={`text-[#FF5A1F] ${spaced ? 'ml-1.5' : 'ml-0.5'}`}>{accent}</span>
           </span>
         )}
@@ -434,7 +434,7 @@ export function Sidebar({
           type="button"
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-border-default bg-white text-text-tertiary hover:text-text-secondary shadow-md hover:bg-bg-surface-secondary z-10 transition-all hover:scale-110 cursor-pointer"
+          className="absolute -right-3.5 top-9 flex h-7 w-7 items-center justify-center rounded-full border border-border-default bg-bg-surface text-text-tertiary hover:text-text-secondary shadow-md hover:bg-bg-surface-secondary z-10 transition-all hover:scale-110 cursor-pointer"
         >
           {isCollapsed ? <ChevronRight size={14} strokeWidth={2.5} /> : <ChevronLeft size={14} strokeWidth={2.5} />}
         </button>
@@ -455,7 +455,7 @@ export function Sidebar({
             autoFocus
             aria-label="Close navigation menu"
             onClick={() => onCloseMobile?.()}
-            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer shrink-0"
           >
             <X size={20} />
           </button>
@@ -471,8 +471,8 @@ export function Sidebar({
             className={`flex items-center ${
               isCollapsed
                 ? 'justify-center w-12 h-12 mx-auto rounded-full'
-                : 'justify-between w-full h-[50px] px-4 rounded-[16px]'
-            } bg-white border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
+                : 'justify-between w-full h-[50px] px-4 rounded-xl'
+            } bg-bg-surface border border-border-default hover:border-border-emphasis hover:bg-bg-surface-secondary/40 outline-none transition-all shadow-sm group cursor-pointer`}
           >
             {isCollapsed ? (
               <SelectedIcon />
@@ -480,7 +480,7 @@ export function Sidebar({
               <>
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="scale-95 inline-block shrink-0"><SelectedIcon /></span>
-                  <span className="text-[13.5px] font-extrabold text-text-primary leading-tight truncate">
+                  <span className="text-[14px] font-normal text-text-primary leading-tight truncate">
                     {selectedWorkspace}
                   </span>
                 </div>
@@ -496,7 +496,7 @@ export function Sidebar({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
-                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-1 z-50 overflow-hidden flex flex-col ${
+                className={`absolute bg-bg-surface border border-border-default shadow-2xl rounded-xl py-1 z-50 overflow-hidden flex flex-col ${
                   isCollapsed
                     ? 'left-full top-0 ml-3.5 w-56'
                     : 'top-full left-3 right-3 mt-1.5'
@@ -511,7 +511,7 @@ export function Sidebar({
                         <button
                           type="button"
                           onClick={() => handleSelectWorkspace(platform.name)}
-                          className={`flex items-center gap-3 px-4 py-2.5 w-full text-[13px] font-bold transition-all text-left cursor-pointer ${
+                          className={`flex items-center gap-3 px-4 py-2.5 w-full text-[13px] font-normal transition-all text-left cursor-pointer ${
                             isSelected
                               ? 'bg-primary-container/60 text-primary'
                               : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
@@ -577,8 +577,8 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                        isActive ? 'font-semibold' : 'font-medium'
+                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
                       {item.label}
@@ -587,7 +587,7 @@ export function Sidebar({
                 </AnimatePresence>
 
                 {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                     {item.label}
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                   </div>
@@ -638,8 +638,8 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                        isActive ? 'font-semibold' : 'font-medium'
+                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
                       {item.label}
@@ -648,7 +648,7 @@ export function Sidebar({
                 </AnimatePresence>
 
                 {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                     {item.label}
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                   </div>
@@ -704,8 +704,8 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                        isActive ? 'font-semibold' : 'font-medium'
+                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
                       {item.label}
@@ -714,7 +714,7 @@ export function Sidebar({
                 </AnimatePresence>
 
                 {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                     {item.label}
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                   </div>
@@ -762,7 +762,7 @@ export function Sidebar({
                         }`} 
                       />
                       {!isCollapsed && (
-                        <span className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${isParentActive ? 'font-semibold' : 'font-medium'}`}>
+                        <span className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${isParentActive ? 'font-normal' : 'font-normal'}`}>
                           {item.label}
                         </span>
                       )}
@@ -780,10 +780,10 @@ export function Sidebar({
                           setActiveMint360Tab && setActiveMint360Tab('lead-listing');
                           onCloseMobile?.();
                         }}
-                        className={`w-full py-2.5 px-4 rounded-[12px] text-[13px] transition-all cursor-pointer text-left flex items-center justify-between ${
+                        className={`w-full py-2.5 px-4 rounded-xl text-[13px] transition-all cursor-pointer text-left flex items-center justify-between ${
                           activeMint360Tab === 'lead-listing'
-                            ? 'bg-primary-container/60 text-primary font-bold border border-primary/20 shadow-2xs'
-                            : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary font-medium'
+                            ? 'bg-primary-container/60 text-primary font-normal border border-primary/20 shadow-2xs'
+                            : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary font-normal'
                         }`}
                       >
                         <span>Lead Listing</span>
@@ -831,8 +831,8 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                        isActive ? 'font-semibold' : 'font-medium'
+                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
                       {item.label}
@@ -841,7 +841,7 @@ export function Sidebar({
                 </AnimatePresence>
 
                 {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                     {item.label}
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                   </div>
@@ -898,7 +898,7 @@ export function Sidebar({
                         size={20}
                         strokeWidth={isParentHighlighted ? 2.2 : 2}
                         className={`transition-transform duration-200 group-hover:scale-110 shrink-0 ${
-                          isParentHighlighted ? 'text-slate-800' : 'text-text-tertiary group-hover:text-text-secondary'
+                          isParentHighlighted ? 'text-text-primary' : 'text-text-tertiary group-hover:text-text-secondary'
                         }`}
                       />
 
@@ -908,8 +908,8 @@ export function Sidebar({
                             initial={{ opacity: 0, width: 0 }}
                             animate={{ opacity: 1, width: 'auto' }}
                             exit={{ opacity: 0, width: 0 }}
-                            className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                              isParentHighlighted ? 'font-semibold text-[#1885F2]' : 'font-medium'
+                            className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                              isParentHighlighted ? 'font-normal text-[#1885F2]' : 'font-normal'
                             }`}
                           >
                             {item.label}
@@ -923,13 +923,13 @@ export function Sidebar({
                         size={15}
                         strokeWidth={2.2}
                         className={`shrink-0 transition-transform duration-200 ${
-                          isGlocalMasterOpen ? 'text-slate-800 rotate-0' : 'text-text-tertiary rotate-180'
+                          isGlocalMasterOpen ? 'text-text-primary rotate-0' : 'text-text-tertiary rotate-180'
                         }`}
                       />
                     )}
 
                     {isCollapsed && (
-                      <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                      <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                         {item.label}
                         <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                       </div>
@@ -951,10 +951,10 @@ export function Sidebar({
                               setActiveGlocalTab?.(sub.id);
                               onCloseMobile?.();
                             }}
-                            className={`relative w-full pl-[54px] pr-5 h-11 rounded-[12px] text-[13.5px] text-left transition-all duration-150 cursor-pointer flex items-center ${
+                            className={`relative w-full pl-[54px] pr-5 h-11 rounded-xl text-[14px] text-left transition-all duration-150 cursor-pointer flex items-center ${
                               isSubActive
-                                ? 'bg-[#E6F4FF] text-[#1885F2] font-semibold'
-                                : 'text-slate-900 hover:bg-bg-surface-secondary font-medium'
+                                ? 'bg-[#E6F4FF] text-[#1885F2] font-normal'
+                                : 'text-text-primary hover:bg-bg-surface-secondary font-normal'
                             }`}
                           >
                             <span>{sub.label}</span>
@@ -1009,8 +1009,8 @@ export function Sidebar({
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: 'auto' }}
                         exit={{ opacity: 0, width: 0 }}
-                        className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                          isActive ? 'font-semibold' : 'font-medium'
+                        className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                          isActive ? 'font-normal' : 'font-normal'
                         }`}
                       >
                         {item.label}
@@ -1020,7 +1020,7 @@ export function Sidebar({
                 </div>
 
                 {isCollapsed && (
-                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                     {item.label}
                     <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                   </div>
@@ -1032,7 +1032,7 @@ export function Sidebar({
           <div className="flex flex-col gap-1.5 w-full">
             {!isCollapsed && (
               <div className="px-4 pb-1 pt-0.5">
-                <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                   Main Menu
                 </span>
               </div>
@@ -1077,8 +1077,8 @@ export function Sidebar({
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: 'auto' }}
                         exit={{ opacity: 0, width: 0 }}
-                        className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                          isActive ? 'font-semibold' : 'font-medium'
+                        className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                          isActive ? 'font-normal' : 'font-normal'
                         }`}
                       >
                         {item.label}
@@ -1087,7 +1087,7 @@ export function Sidebar({
                   </AnimatePresence>
 
                   {isCollapsed && (
-                    <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                       {item.label}
                       <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                     </div>
@@ -1103,7 +1103,7 @@ export function Sidebar({
                   <div className="h-[1px] bg-border-default/80 mx-2 mb-2" />
                   {!isCollapsed && (
                     <div className="px-4 py-1 flex items-center justify-between">
-                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest">
+                      <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                         Learning & Academy
                       </span>
                     </div>
@@ -1145,8 +1145,8 @@ export function Sidebar({
                           initial={{ opacity: 0, width: 0 }}
                           animate={{ opacity: 1, width: 'auto' }}
                           exit={{ opacity: 0, width: 0 }}
-                          className={`text-[13.5px] whitespace-nowrap overflow-hidden tracking-wide ${
-                            activeId === 'learning' ? 'font-semibold' : 'font-medium'
+                          className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                            activeId === 'learning' ? 'font-normal' : 'font-normal'
                           }`}
                         >
                           Learning
@@ -1156,7 +1156,7 @@ export function Sidebar({
                   </AnimatePresence>
 
                   {isCollapsed && (
-                    <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-bold px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
                       Learning Hub
                       <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
                     </div>
@@ -1178,23 +1178,23 @@ export function Sidebar({
             className={`flex items-center text-left shrink-0 ${
               isCollapsed 
                 ? 'justify-center w-12 h-12 mx-auto rounded-full bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary cursor-pointer transition-all' 
-                : 'w-full p-2 h-[60px] rounded-[16px] gap-2.5 bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary/60 cursor-pointer transition-colors'
+                : 'w-full p-2 h-[60px] rounded-xl gap-2.5 bg-bg-surface-secondary border border-border-default/60 hover:bg-bg-surface-secondary/60 cursor-pointer transition-colors'
             } outline-none mt-1`}
           >
             <div className="relative shrink-0">
-              <div className={`flex items-center justify-center w-9.5 h-9.5 rounded-full bg-gradient-to-tr ${profileDetails[userProfile].avatarColor} text-white font-extrabold text-[14px] shadow-sm select-none`}>
+              <div className={`flex items-center justify-center w-9.5 h-9.5 rounded-full bg-gradient-to-tr ${profileDetails[userProfile].avatarColor} text-white font-normal text-[14px] shadow-sm select-none`}>
                 {profileDetails[userProfile].initials}
               </div>
-              <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+              <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-success ring-2 ring-white" />
             </div>
 
             {!isCollapsed && (
               <>
                 <div className="flex flex-col items-start overflow-hidden whitespace-nowrap">
-                  <span className="text-[12.5px] font-bold text-text-primary leading-tight">
+                  <span className="text-[13px] font-normal text-text-primary leading-tight">
                     {profileDetails[userProfile].name}
                   </span>
-                  <span className="text-[9px] font-bold text-text-secondary bg-white border border-border-default px-1.5 py-0.5 rounded mt-0.5 uppercase tracking-wider">
+                  <span className="text-[10px] font-normal text-text-secondary bg-bg-surface border border-border-default px-1.5 py-0.5 rounded mt-0.5 uppercase tracking-wider">
                     {profileDetails[userProfile].role}
                   </span>
                 </div>
@@ -1212,7 +1212,7 @@ export function Sidebar({
                 animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
                 exit={{ opacity: 0, y: isCollapsed ? 0 : 8, x: isCollapsed ? -8 : 0, scale: 0.96 }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
-                className={`absolute bg-white border border-border-default shadow-2xl rounded-2xl py-2.5 z-50 flex flex-col font-sans max-h-[420px] overflow-y-auto custom-scrollbar ${
+                className={`absolute bg-bg-surface border border-border-default shadow-2xl rounded-xl py-2.5 z-50 flex flex-col font-sans max-h-[420px] overflow-y-auto custom-scrollbar ${
                   isCollapsed 
                     ? 'left-full bottom-2 ml-3.5 w-60' 
                     : 'bottom-full left-3 right-3 mb-2 w-[calc(100%-24px)]'
@@ -1220,7 +1220,7 @@ export function Sidebar({
               >
                 {/* Platforms Switcher Section */}
                 <div className="px-4 pb-1.5 pt-0.5 border-b border-border-default mb-1">
-                  <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
+                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest block">
                     Platforms
                   </span>
                 </div>
@@ -1233,8 +1233,8 @@ export function Sidebar({
                         key={platform.id}
                         type="button"
                         onClick={() => handleSelectWorkspace(platform.name)}
-                        className={`flex items-center gap-2.5 px-4 py-2 w-full text-left text-[12.5px] transition-all hover:bg-bg-surface-secondary/80 cursor-pointer ${
-                          isCurrent ? 'bg-blue-50/80 text-primary font-bold' : 'text-text-secondary font-semibold hover:text-text-primary'
+                        className={`flex items-center gap-2.5 px-4 py-2 w-full text-left text-[13px] transition-all hover:bg-bg-surface-secondary/80 cursor-pointer ${
+                          isCurrent ? 'bg-primary-container/80 text-primary font-normal' : 'text-text-secondary font-normal hover:text-text-primary'
                         }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
@@ -1249,7 +1249,7 @@ export function Sidebar({
                 {selectedWorkspace.toLowerCase() === 'socionix' && (
                   <>
                     <div className="px-4 pb-1.5 pt-1.5 border-t border-b border-border-default mb-1">
-                      <span className="text-[10px] font-extrabold text-text-tertiary uppercase tracking-widest block">
+                      <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest block">
                         Switch Profile
                       </span>
                     </div>
@@ -1267,14 +1267,14 @@ export function Sidebar({
                               onCloseMobile?.();
                             }}
                             className={`flex items-center gap-3 px-4 py-2 w-full text-left transition-all hover:bg-bg-surface-secondary/80 group cursor-pointer ${
-                              isSelected ? 'text-primary font-bold' : 'text-text-secondary hover:text-text-primary'
+                              isSelected ? 'text-primary font-normal' : 'text-text-secondary hover:text-text-primary'
                             }`}
                           >
-                            <div className={`flex items-center justify-center w-6.5 h-6.5 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-extrabold text-[11px] shrink-0`}>
+                            <div className={`flex items-center justify-center w-6.5 h-6.5 rounded-full bg-gradient-to-tr ${details.avatarColor} text-white font-normal text-[11px] shrink-0`}>
                               {details.initials}
                             </div>
                             <div className="flex flex-col flex-1 min-w-0">
-                              <span className={`text-[12px] leading-tight ${isSelected ? 'font-bold' : 'font-semibold'}`}>
+                              <span className={`text-[12px] leading-tight ${isSelected ? 'font-normal' : 'font-normal'}`}>
                                 {details.role}
                               </span>
                             </div>
@@ -1301,7 +1301,7 @@ export function Sidebar({
         initial={false}
         animate={{ width: isCollapsed ? 80 : 270 }}
         aria-label="Primary navigation"
-        className="z-40 flex flex-col border-r border-border-default/80 bg-white py-5 shrink-0 h-dvh relative shadow-[4px_0_20px_rgba(0,0,0,0.03)] text-text-secondary font-sans"
+        className="z-40 flex flex-col border-r border-border-default/80 bg-bg-surface py-5 shrink-0 h-dvh relative shadow-[4px_0_20px_rgba(0,0,0,0.03)] text-text-secondary font-sans"
       >
         {sidebarContent}
       </motion.aside>
@@ -1337,7 +1337,7 @@ export function Sidebar({
           }
           touchStartX.current = null;
         }}
-        className="nav-drawer-sheet flex flex-col w-[min(290px,84dvw)] h-dvh bg-white py-5 border-r border-border-default/80 shadow-2xl text-text-secondary font-sans relative"
+        className="nav-drawer-sheet flex flex-col w-[min(290px,84dvw)] h-dvh bg-bg-surface py-5 border-r border-border-default/80 shadow-2xl text-text-secondary font-sans relative"
       >
         {sidebarContent}
       </div>

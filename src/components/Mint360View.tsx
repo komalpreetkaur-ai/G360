@@ -66,8 +66,8 @@ const Mint360Logo = () => (
         <path d="M12 6L14 10.5L18 12L14 13.5L12 18L10 13.5L6 12L10 10.5L12 6Z" fill="#3B82F6" />
       </svg>
     </div>
-    <span className="text-[22px] font-black text-slate-900 tracking-tight leading-none">
-      MINT<span className="text-[#1867FF] font-bold">360</span>
+    <span className="text-[20px] font-normal text-text-primary tracking-tight leading-none">
+      MINT<span className="text-primary font-normal">360</span>
     </span>
   </div>
 );
@@ -251,7 +251,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       name: 'Closed',
       isDefault: false,
       statuses: 'Qualified & Assigned, Junk, Duplicate',
-      colorBg: 'bg-slate-100 border border-slate-200',
+      colorBg: 'bg-bg-surface-secondary border border-border-default',
       colorName: 'Gray',
       hasMenu: false
     }
@@ -474,7 +474,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
   });
 
   return (
-    <div className="flex-1 flex min-w-0 bg-[#F8FAFC] font-sans h-screen overflow-hidden text-slate-800 select-none relative">
+    <div className="flex-1 flex min-w-0 bg-bg-page font-sans h-screen overflow-hidden text-text-primary select-none relative">
       
       {/* Toast Notification */}
       <AnimatePresence>
@@ -483,7 +483,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4.5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 text-[13px] font-bold"
+            className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4.5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700 text-[13px] font-normal"
           >
             <CheckCircle2 size={16} className="text-emerald-400" />
             <span>{toastMessage}</span>
@@ -499,17 +499,17 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         
         {/* TOP HEADER TOOLBAR */}
-        <header className="h-[64px] bg-white border-b border-slate-200/80 px-8 flex items-center justify-end gap-5 shrink-0 z-10">
+        <header className="h-[64px] bg-bg-surface border-b border-border-default/80 px-8 flex items-center justify-end gap-5 shrink-0 z-10">
           <button 
             onClick={() => showToast('No new notifications')} 
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer relative"
+            className="p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer relative"
           >
             <Bell size={18} />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#1867FF] rounded-full" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full" />
           </button>
           <button 
             onClick={() => showToast('User profile settings')}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
           >
             <User size={19} />
           </button>
@@ -519,30 +519,30 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
         <div className="flex-1 overflow-y-auto custom-scrollbar p-8">
           
           {selectedLead ? (
-            <div className="max-w-[1440px] mx-auto w-full flex flex-col gap-6 pb-16 animate-fade-in text-slate-800">
+            <div className="max-w-[1440px] mx-auto w-full flex flex-col gap-6 pb-16 animate-fade-in text-text-primary">
               
               {/* Back Navigation Bar */}
               <div className="flex items-center justify-between">
                 <button 
                   onClick={() => setSelectedLead(null)}
-                  className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-extrabold text-[13.5px] cursor-pointer py-1.5 px-3 rounded-xl hover:bg-slate-200/60 transition-all"
+                  className="flex items-center gap-2 text-text-secondary hover:text-text-primary font-normal text-[14px] cursor-pointer py-1.5 px-3 rounded-xl hover:bg-border-default/60 transition-all"
                 >
                   <ArrowLeft size={16} />
                   <span>Back to Leads</span>
                 </button>
-                <span className="text-[12px] font-bold text-slate-400">Lead Record • ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
+                <span className="text-[12px] font-normal text-text-tertiary">Lead Record • ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
               </div>
 
               {/* 1. TOP BANNER CARD */}
-              <div className="bg-white border border-slate-200/90 rounded-[22px] p-6 shadow-2xs flex flex-wrap items-center justify-between gap-6">
+              <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-6 shadow-2xs flex flex-wrap items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                  <div className="w-14 h-14 rounded-full bg-bg-surface-secondary border border-border-default flex items-center justify-center text-text-tertiary shrink-0">
                     <User size={28} />
                   </div>
 
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3">
-                      <h1 className="text-[22px] font-black text-slate-900 tracking-tight">{selectedLead.name}</h1>
+                      <h1 className="text-[20px] font-normal text-text-primary tracking-tight">{selectedLead.name}</h1>
                       
                       <div className="relative">
                         <select 
@@ -551,25 +551,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             setPriority(e.target.value);
                             showToast(`Priority set to ${e.target.value}`);
                           }}
-                          className="h-7 px-3 pr-7 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-full text-[12px] font-extrabold text-slate-700 outline-none cursor-pointer appearance-none transition-all"
+                          className="h-7 px-3 pr-7 bg-bg-surface-secondary hover:bg-border-default/80 border border-border-default rounded-full text-[12px] font-normal text-text-secondary outline-none cursor-pointer appearance-none transition-all"
                         >
                           <option value="Set Priority">Set Priority</option>
                           <option value="High">High Priority</option>
                           <option value="Medium">Medium Priority</option>
                           <option value="Low">Low Priority</option>
                         </select>
-                        <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                        <ChevronDown size={13} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" />
                       </div>
                     </div>
 
-                    <div className="text-[12.5px] font-semibold text-slate-500 flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold text-slate-700">ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
+                    <div className="text-[13px] font-normal text-text-secondary flex flex-wrap items-center gap-2">
+                      <span className="font-normal text-text-secondary">ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
                       <span>•</span>
-                      <span className="font-bold text-slate-700">{selectedLead.phone}</span>
+                      <span className="font-normal text-text-secondary">{selectedLead.phone}</span>
                     </div>
                     
-                    <div className="text-[11.5px] font-semibold text-slate-400">
-                      Creation Date: <span className="font-bold text-slate-600">30 Sep 2026, 12:39 PM</span>
+                    <div className="text-[12px] font-normal text-text-tertiary">
+                      Creation Date: <span className="font-normal text-text-secondary">30 Sep 2026, 12:39 PM</span>
                     </div>
                   </div>
                 </div>
@@ -578,7 +578,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button 
                     onClick={() => showToast(`Email composer opened for ${selectedLead.name}`)}
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                    className="w-9 h-9 rounded-full border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                     title="Send Email"
                   >
                     <Mail size={16} />
@@ -586,7 +586,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                   <button 
                     onClick={() => showToast(`Initiating call with ${selectedLead.phone}...`)}
-                    className="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                    className="w-9 h-9 rounded-full border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                     title="Call Customer"
                   >
                     <Phone size={16} />
@@ -594,15 +594,15 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                   <button 
                     onClick={() => setShowAssignModal(true)}
-                    className="h-9 px-4 rounded-full border border-slate-200 bg-white text-[12.5px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                    className="h-9 px-4 rounded-full border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                   >
                     <span>Assign To</span>
-                    <ChevronRight size={14} className="text-slate-400" />
+                    <ChevronRight size={14} className="text-text-tertiary" />
                   </button>
 
                   <button 
                     onClick={() => setShowMoveToPopover(!showMoveToPopover)}
-                    className="h-9 px-5 rounded-full bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 cursor-pointer transition-all"
+                    className="h-9 px-5 rounded-full bg-primary hover:bg-primary-dark text-white text-[13px] font-normal flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 cursor-pointer transition-all"
                   >
                     <span>Move To</span>
                     <ArrowRight size={14} />
@@ -610,7 +610,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                   <button 
                     onClick={() => setShowQualifyModal(true)}
-                    className="h-9 px-5 rounded-full border border-[#1867FF] text-[#1867FF] hover:bg-blue-50 text-[12.5px] font-extrabold flex items-center gap-1 cursor-pointer transition-all"
+                    className="h-9 px-5 rounded-full border border-primary text-primary hover:bg-primary-container text-[13px] font-normal flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <span>Qualify</span>
                   </button>
@@ -618,65 +618,65 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               </div>
 
               {/* 2. LEVEL PROCESS INDICATOR (NON-CLICKABLE STAGE STATUS) */}
-              <div className="grid grid-cols-3 gap-2.5 bg-slate-100/70 p-1.5 rounded-[22px] border border-slate-200/50 select-none">
+              <div className="grid grid-cols-3 gap-2.5 bg-bg-surface-secondary/70 p-1.5 rounded-[20px] border border-border-default/50 select-none">
                 <div 
-                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-2xl ${
+                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-xl ${
                     selectedLead?.status === 'New' || activeStage === 'new-open' 
-                      ? 'bg-[#1867FF] text-white shadow-md shadow-[#1867FF]/25 font-bold' 
-                      : 'bg-white text-slate-700 border border-slate-200/60 font-semibold shadow-2xs'
+                      ? 'bg-primary text-white shadow-md shadow-[#1867FF]/25 font-normal' 
+                      : 'bg-bg-surface text-text-secondary border border-border-default/60 font-normal shadow-2xs'
                   }`}
                 >
                   <div className="flex flex-col items-center leading-tight">
-                    <span className="text-[9.5px] uppercase opacity-90 font-extrabold tracking-wider mb-0.5">New</span>
-                    <span className="text-[13.5px] font-black">Open</span>
+                    <span className="text-[10px] uppercase opacity-90 font-normal tracking-wider mb-0.5">New</span>
+                    <span className="text-[14px] font-normal">Open</span>
                   </div>
                 </div>
 
                 <div 
-                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-2xl ${
+                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-xl ${
                     selectedLead?.status === 'In Progress' || activeStage === 'in-discussion' 
-                      ? 'bg-[#1867FF] text-white shadow-md shadow-[#1867FF]/25 font-bold' 
-                      : 'bg-white text-slate-700 border border-slate-200/60 font-semibold shadow-2xs'
+                      ? 'bg-primary text-white shadow-md shadow-[#1867FF]/25 font-normal' 
+                      : 'bg-bg-surface text-text-secondary border border-border-default/60 font-normal shadow-2xs'
                   }`}
                 >
-                  <span className="text-[13px] font-bold">In-discussion</span>
+                  <span className="text-[13px] font-normal">In-discussion</span>
                 </div>
 
                 <div 
-                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-2xl ${
+                  className={`h-12 px-6 transition-all flex items-center justify-center rounded-xl ${
                     selectedLead?.status === 'Closed' || activeStage === 'closed' 
-                      ? 'bg-[#1867FF] text-white shadow-md shadow-[#1867FF]/25 font-bold' 
-                      : 'bg-white text-slate-700 border border-slate-200/60 font-semibold shadow-2xs'
+                      ? 'bg-primary text-white shadow-md shadow-[#1867FF]/25 font-normal' 
+                      : 'bg-bg-surface text-text-secondary border border-border-default/60 font-normal shadow-2xs'
                   }`}
                 >
-                  <span className="text-[13px] font-bold">Closed</span>
+                  <span className="text-[13px] font-normal">Closed</span>
                 </div>
               </div>
 
               {/* 3. MAIN TABS CARD */}
-              <div className="bg-white border border-slate-200/90 rounded-[22px] overflow-hidden shadow-2xs">
-                <div className="flex items-center gap-8 border-b border-slate-100 px-6 pt-3 select-none">
+              <div className="bg-bg-surface border border-border-default/90 rounded-[20px] overflow-hidden shadow-2xs">
+                <div className="flex items-center gap-8 border-b border-border-default px-6 pt-3 select-none">
                   <button 
                     onClick={() => setDetailsTab('general')}
-                    className={`pb-3 text-[14px] font-extrabold transition-all cursor-pointer relative ${
-                      detailsTab === 'general' ? 'text-[#1867FF]' : 'text-slate-500 hover:text-slate-800'
+                    className={`pb-3 text-[14px] font-normal transition-all cursor-pointer relative ${
+                      detailsTab === 'general' ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
                     <span>General</span>
                     {detailsTab === 'general' && (
-                      <motion.div layoutId="subTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1867FF] rounded-full" />
+                      <motion.div layoutId="subTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
                     )}
                   </button>
 
                   <button 
                     onClick={() => setDetailsTab('history')}
-                    className={`pb-3 text-[14px] font-extrabold transition-all cursor-pointer relative ${
-                      detailsTab === 'history' ? 'text-[#1867FF]' : 'text-slate-500 hover:text-slate-800'
+                    className={`pb-3 text-[14px] font-normal transition-all cursor-pointer relative ${
+                      detailsTab === 'history' ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
                     <span>History</span>
                     {detailsTab === 'history' && (
-                      <motion.div layoutId="subTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1867FF] rounded-full" />
+                      <motion.div layoutId="subTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
                     )}
                   </button>
                 </div>
@@ -690,97 +690,97 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <div className="lg:col-span-4 flex flex-col gap-3">
                         
                         {/* BASIC DETAILS ACCORDION */}
-                        <div className="bg-white border border-slate-200/90 rounded-[20px] shadow-2xs overflow-hidden">
+                        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] shadow-2xs overflow-hidden">
                           <button 
                             onClick={() => setBasicDetailsOpen(!basicDetailsOpen)}
-                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/60 transition-colors cursor-pointer"
+                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg-surface-secondary/60 transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-[13px] font-black text-slate-900 tracking-wider uppercase">BASIC DETAILS</span>
-                              <Edit3 size={13} className="text-slate-400 hover:text-slate-600" />
+                              <span className="text-[13px] font-normal text-text-primary tracking-wider uppercase">BASIC DETAILS</span>
+                              <Edit3 size={13} className="text-text-tertiary hover:text-text-secondary" />
                             </div>
-                            {basicDetailsOpen ? <ChevronUp size={16} className="text-slate-500" /> : <ChevronDown size={16} className="text-slate-500" />}
+                            {basicDetailsOpen ? <ChevronUp size={16} className="text-text-secondary" /> : <ChevronDown size={16} className="text-text-secondary" />}
                           </button>
 
                           {basicDetailsOpen && (
-                            <div className="px-5 pb-5 pt-1 border-t border-slate-100 flex flex-col gap-3 text-[12.5px]">
+                            <div className="px-5 pb-5 pt-1 border-t border-border-default flex flex-col gap-3 text-[13px]">
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Title</span>
-                                <span className="font-extrabold text-slate-800">N/A</span>
+                                <span className="text-text-secondary font-normal">Title</span>
+                                <span className="font-normal text-text-primary">N/A</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Comment</span>
-                                <span className="font-bold text-slate-700">1.call back by hyperlocal</span>
+                                <span className="text-text-secondary font-normal">Comment</span>
+                                <span className="font-normal text-text-secondary">1.call back by hyperlocal</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Middle Name</span>
-                                <span className="font-extrabold text-slate-800">N/A</span>
+                                <span className="text-text-secondary font-normal">Middle Name</span>
+                                <span className="font-normal text-text-primary">N/A</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Phone</span>
-                                <span className="font-extrabold text-slate-900">{selectedLead.phone}</span>
+                                <span className="text-text-secondary font-normal">Phone</span>
+                                <span className="font-normal text-text-primary">{selectedLead.phone}</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Email</span>
-                                <span className="font-bold text-slate-800 break-all">{selectedLead.name.toLowerCase().replace(/\s+/g, '')}@smith.co.in</span>
+                                <span className="text-text-secondary font-normal">Email</span>
+                                <span className="font-normal text-text-primary break-all">{selectedLead.name.toLowerCase().replace(/\s+/g, '')}@smith.co.in</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">First Name</span>
-                                <span className="font-extrabold text-slate-900">{selectedLead.name}</span>
+                                <span className="text-text-secondary font-normal">First Name</span>
+                                <span className="font-normal text-text-primary">{selectedLead.name}</span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Lead Source</span>
-                                <span className="font-bold text-[#1867FF]">{selectedLead.businessType || 'Hyperlocal'}</span>
+                                <span className="text-text-secondary font-normal">Lead Source</span>
+                                <span className="font-normal text-primary">{selectedLead.businessType || 'Hyperlocal'}</span>
                               </div>
                             </div>
                           )}
                         </div>
 
                         {/* ADDITIONAL DETAILS ACCORDION */}
-                        <div className="bg-white border border-slate-200/90 rounded-[20px] shadow-2xs overflow-hidden">
+                        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] shadow-2xs overflow-hidden">
                           <button 
                             onClick={() => setAdditionalDetailsOpen(!additionalDetailsOpen)}
-                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/60 transition-colors cursor-pointer"
+                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg-surface-secondary/60 transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-[13px] font-black text-slate-900 tracking-wider uppercase">ADDITIONAL DETAILS</span>
-                              <Edit3 size={13} className="text-slate-400 hover:text-slate-600" />
+                              <span className="text-[13px] font-normal text-text-primary tracking-wider uppercase">ADDITIONAL DETAILS</span>
+                              <Edit3 size={13} className="text-text-tertiary hover:text-text-secondary" />
                             </div>
-                            {additionalDetailsOpen ? <ChevronUp size={16} className="text-slate-500" /> : <ChevronDown size={16} className="text-slate-500" />}
+                            {additionalDetailsOpen ? <ChevronUp size={16} className="text-text-secondary" /> : <ChevronDown size={16} className="text-text-secondary" />}
                           </button>
 
                           {additionalDetailsOpen && (
-                            <div className="px-5 pb-5 pt-1 border-t border-slate-100 flex flex-col gap-2.5 text-[12.5px]">
+                            <div className="px-5 pb-5 pt-1 border-t border-border-default flex flex-col gap-2.5 text-[13px]">
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">City</span>
-                                <span className="font-extrabold text-slate-800">{selectedLead.city || 'Houston'}</span>
+                                <span className="text-text-secondary font-normal">City</span>
+                                <span className="font-normal text-text-primary">{selectedLead.city || 'Houston'}</span>
                               </div>
                               <div className="grid grid-cols-2 gap-1 py-1">
-                                <span className="text-slate-500 font-semibold">Product Name</span>
-                                <span className="font-extrabold text-slate-800">{selectedLead.productName || '-'}</span>
+                                <span className="text-text-secondary font-normal">Product Name</span>
+                                <span className="font-normal text-text-primary">{selectedLead.productName || '-'}</span>
                               </div>
                             </div>
                           )}
                         </div>
 
                         {/* EXTRA DETAILS ACCORDION */}
-                        <div className="bg-white border border-slate-200/90 rounded-[20px] shadow-2xs overflow-hidden">
+                        <div className="bg-bg-surface border border-border-default/90 rounded-[20px] shadow-2xs overflow-hidden">
                           <button 
                             onClick={() => setExtraDetailsOpen(!extraDetailsOpen)}
-                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50/60 transition-colors cursor-pointer"
+                            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-bg-surface-secondary/60 transition-colors cursor-pointer"
                           >
-                            <span className="text-[13px] font-black text-slate-900 tracking-wider uppercase">EXTRA DETAILS</span>
-                            {extraDetailsOpen ? <ChevronUp size={16} className="text-slate-500" /> : <ChevronDown size={16} className="text-slate-500" />}
+                            <span className="text-[13px] font-normal text-text-primary tracking-wider uppercase">EXTRA DETAILS</span>
+                            {extraDetailsOpen ? <ChevronUp size={16} className="text-text-secondary" /> : <ChevronDown size={16} className="text-text-secondary" />}
                           </button>
 
                           {extraDetailsOpen && (
-                            <div className="px-5 pb-5 pt-1 border-t border-slate-100 text-[12.5px] text-slate-500 font-semibold">
+                            <div className="px-5 pb-5 pt-1 border-t border-border-default text-[13px] text-text-secondary font-normal">
                               No extra metadata specified for this lead record.
                             </div>
                           )}
@@ -794,18 +794,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                         {!showAddActivityForm ? (
                           <div className="flex flex-col gap-4">
                             <div className="flex items-center justify-between">
-                              <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Customer History</h3>
+                              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customer History</h3>
                               <div className="flex items-center gap-2">
                                 <button 
                                   onClick={() => showToast('Filter history')}
-                                  className="w-8 h-8 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs"
+                                  className="w-8 h-8 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs"
                                   title="Filter history"
                                 >
                                   <Filter size={14} />
                                 </button>
                                 <button 
                                   onClick={() => setShowAddActivityForm(true)}
-                                  className="h-9 px-4.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 cursor-pointer active:scale-95 transition-all"
+                                  className="h-9 px-4.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 cursor-pointer active:scale-95 transition-all"
                                 >
                                   <Plus size={14} />
                                   <span>Add New Activity</span>
@@ -816,13 +816,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             {/* Activity List or Empty Box */}
                             {activitiesList.length === 0 ? (
                               <div className="flex items-start gap-3 bg-sky-50/80 border border-sky-200/90 rounded-[20px] p-4 text-sky-950">
-                                <div className="w-8 h-8 rounded-full bg-white text-sky-500 flex items-center justify-center shrink-0 border border-sky-100 shadow-2xs mt-0.5">
+                                <div className="w-8 h-8 rounded-full bg-bg-surface text-sky-500 flex items-center justify-center shrink-0 border border-sky-100 shadow-2xs mt-0.5">
                                   <Settings size={16} />
                                 </div>
                                 <div className="flex-1 flex items-center justify-between">
                                   <div>
-                                    <div className="font-extrabold text-[13.5px] text-sky-900">No Activity</div>
-                                    <div className="text-[12.5px] font-semibold text-sky-700/80 mt-0.5">No activity found</div>
+                                    <div className="font-normal text-[14px] text-sky-900">No Activity</div>
+                                    <div className="text-[13px] font-normal text-sky-700/80 mt-0.5">No activity found</div>
                                   </div>
                                   <div className="flex items-center gap-2 text-sky-400">
                                     <Anchor size={15} />
@@ -833,49 +833,49 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             ) : (
                               <div className="flex flex-col gap-3">
                                 {activitiesList.map((act, index) => (
-                                  <div key={index} className="bg-white border border-slate-200/90 rounded-[20px] p-4 shadow-2xs flex flex-col gap-2">
+                                  <div key={index} className="bg-bg-surface border border-border-default/90 rounded-[20px] p-4 shadow-2xs flex flex-col gap-2">
                                     <div className="flex items-center justify-between">
-                                      <span className="font-black text-[#1867FF] text-[13px]">{act.stage}</span>
-                                      <span className="text-[11.5px] font-bold text-slate-400">{act.followUpDate} • {act.medium}</span>
+                                      <span className="font-normal text-primary text-[13px]">{act.stage}</span>
+                                      <span className="text-[12px] font-normal text-text-tertiary">{act.followUpDate} • {act.medium}</span>
                                     </div>
-                                    <p className="text-[12.5px] font-semibold text-slate-700">{act.comment}</p>
+                                    <p className="text-[13px] font-normal text-text-secondary">{act.comment}</p>
                                   </div>
                                 ))}
                               </div>
                             )}
                           </div>
                         ) : (
-                          <div className="bg-white border border-slate-200/90 rounded-[22px] p-6 shadow-2xs flex flex-col gap-5">
-                            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                          <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-6 shadow-2xs flex flex-col gap-5">
+                            <div className="flex items-center justify-between border-b border-border-default pb-3">
                               <div className="flex items-center gap-6">
                                 <button 
                                   onClick={() => setActivitySubTab('follow-up')}
-                                  className={`pb-2 text-[14px] font-extrabold transition-all cursor-pointer relative ${
-                                    activitySubTab === 'follow-up' ? 'text-[#1867FF]' : 'text-slate-500 hover:text-slate-800'
+                                  className={`pb-2 text-[14px] font-normal transition-all cursor-pointer relative ${
+                                    activitySubTab === 'follow-up' ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
                                   }`}
                                 >
                                   <span>Follow Up</span>
                                   {activitySubTab === 'follow-up' && (
-                                    <motion.div layoutId="activityTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1867FF] rounded-full" />
+                                    <motion.div layoutId="activityTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
                                   )}
                                 </button>
 
                                 <button 
                                   onClick={() => setActivitySubTab('comment')}
-                                  className={`pb-2 text-[14px] font-extrabold transition-all cursor-pointer relative ${
-                                    activitySubTab === 'comment' ? 'text-[#1867FF]' : 'text-slate-500 hover:text-slate-800'
+                                  className={`pb-2 text-[14px] font-normal transition-all cursor-pointer relative ${
+                                    activitySubTab === 'comment' ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
                                   }`}
                                 >
                                   <span>Comment</span>
                                   {activitySubTab === 'comment' && (
-                                    <motion.div layoutId="activityTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1867FF] rounded-full" />
+                                    <motion.div layoutId="activityTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
                                   )}
                                 </button>
                               </div>
 
                               <button 
                                 onClick={() => setShowAddActivityForm(false)}
-                                className="text-slate-400 hover:text-slate-600 text-[12px] font-bold cursor-pointer"
+                                className="text-text-tertiary hover:text-text-secondary text-[12px] font-normal cursor-pointer"
                               >
                                 Close Form
                               </button>
@@ -884,12 +884,12 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             <div className="flex flex-col gap-4 text-[13px]">
                               {/* Stage Select */}
                               <div className="flex flex-col gap-1.5">
-                                <label className="font-extrabold text-slate-700">Stage <span className="text-rose-500">*</span></label>
+                                <label className="font-normal text-text-secondary">Stage <span className="text-error">*</span></label>
                                 <div className="relative">
                                   <select 
                                     value={activityForm.stage}
                                     onChange={(e) => setActivityForm({ ...activityForm, stage: e.target.value })}
-                                    className="w-full h-10 px-3 pr-8 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none"
+                                    className="w-full h-10 px-3 pr-8 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none"
                                   >
                                     <option value="Enter Stage">Enter Stage</option>
                                     <option value="New / Open">New / Open</option>
@@ -897,27 +897,27 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                                     <option value="Followup Scheduled">Followup Scheduled</option>
                                     <option value="Closed / Won">Closed / Won</option>
                                   </select>
-                                  <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                  <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                                 </div>
                               </div>
 
                               {/* Follow Up Date */}
                               <div className="flex flex-col gap-1.5">
-                                <label className="font-extrabold text-slate-700">Follow Up Date <span className="text-rose-500">*</span></label>
+                                <label className="font-normal text-text-secondary">Follow Up Date <span className="text-error">*</span></label>
                                 <input 
                                   type="date" 
                                   value={activityForm.followUpDate}
                                   onChange={(e) => setActivityForm({ ...activityForm, followUpDate: e.target.value })}
-                                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                                  className="w-full h-10 px-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                                 />
                               </div>
 
                               {/* Communication Medium Radio Group */}
                               <div className="flex flex-col gap-2">
-                                <label className="font-extrabold text-slate-700">Communication Medium</label>
+                                <label className="font-normal text-text-secondary">Communication Medium</label>
                                 <div className="flex flex-wrap items-center gap-5 pt-1">
                                   {['Whatsapp', 'Email', 'Sms', 'Phone'].map((medium) => (
-                                    <label key={medium} className="flex items-center gap-2 cursor-pointer text-slate-700 font-bold">
+                                    <label key={medium} className="flex items-center gap-2 cursor-pointer text-text-secondary font-normal">
                                       <input 
                                         type="radio" 
                                         name="medium" 
@@ -934,21 +934,21 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                               {/* Comment Textarea */}
                               <div className="flex flex-col gap-1.5">
-                                <label className="font-extrabold text-slate-700">Comment <span className="text-rose-500">*</span></label>
+                                <label className="font-normal text-text-secondary">Comment <span className="text-error">*</span></label>
                                 <textarea 
                                   rows={4}
                                   placeholder="Enter Comment"
                                   value={activityForm.comment}
                                   onChange={(e) => setActivityForm({ ...activityForm, comment: e.target.value })}
-                                  className="w-full p-3 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] resize-none"
+                                  className="w-full p-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
                                 />
                               </div>
 
                               {/* Action Buttons (Cancel / Save) */}
-                              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                              <div className="flex items-center justify-end gap-3 pt-3 border-t border-border-default">
                                 <button 
                                   onClick={() => setShowAddActivityForm(false)}
-                                  className="px-5 py-2 rounded-xl border border-slate-200 text-slate-700 font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                                  className="px-5 py-2 rounded-xl border border-border-default text-text-secondary font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -963,7 +963,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                                     setShowAddActivityForm(false);
                                     showToast('Activity saved successfully!');
                                   }}
-                                  className="px-6 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white font-black shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
+                                  className="px-6 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
                                 >
                                   Save
                                 </button>
@@ -977,42 +977,42 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   ) : (
                     <div className="flex flex-col gap-4">
-                      <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Lead History</h3>
+                      <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Lead History</h3>
 
-                      <div className="bg-white border border-slate-200/90 rounded-[20px] p-5 shadow-2xs flex items-start gap-4 hover:border-slate-300 transition-all">
-                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex items-start gap-4 hover:border-border-emphasis transition-all">
+                        <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 mt-0.5">
                           <MessageSquare size={17} />
                         </div>
 
-                        <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-[12.5px]">
+                        <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-[13px]">
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Lead ID</span>
-                            <span className="font-extrabold text-slate-900">ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Lead ID</span>
+                            <span className="font-normal text-text-primary">ENQ0000{selectedLead.id ? selectedLead.id.replace('L-', '') : '6776'}</span>
                           </div>
 
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Phone Number</span>
-                            <span className="font-extrabold text-slate-900">{selectedLead.phone.replace(/[^0-9]/g, '') || '6775689797'}</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Phone Number</span>
+                            <span className="font-normal text-text-primary">{selectedLead.phone.replace(/[^0-9]/g, '') || '6775689797'}</span>
                           </div>
 
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Lead Source</span>
-                            <span className="font-bold text-[#1867FF]">{selectedLead.businessType || 'Hyperlocal'}</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Lead Source</span>
+                            <span className="font-normal text-primary">{selectedLead.businessType || 'Hyperlocal'}</span>
                           </div>
 
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Lead Platform</span>
-                            <span className="font-bold text-slate-800">Website</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Lead Platform</span>
+                            <span className="font-normal text-text-primary">Website</span>
                           </div>
 
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Lead Created</span>
-                            <span className="font-bold text-slate-800">{selectedLead.date || '30 Sep 2026'}</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Lead Created</span>
+                            <span className="font-normal text-text-primary">{selectedLead.date || '30 Sep 2026'}</span>
                           </div>
 
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-slate-400 font-semibold text-[11px] uppercase tracking-wider">Remarks</span>
-                            <span className="font-bold text-slate-800">Call back by hyperlocal</span>
+                            <span className="text-text-tertiary font-normal text-[11px] uppercase tracking-wider">Remarks</span>
+                            <span className="font-normal text-text-primary">Call back by hyperlocal</span>
                           </div>
                         </div>
                       </div>
@@ -1028,33 +1028,33 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 1. HEADER BAR (SOCIONIX BRANDED TOOLBAR) */}
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#1867FF] to-blue-400 flex items-center justify-center text-white shadow-md shadow-blue-500/15">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#1867FF] to-blue-400 flex items-center justify-center text-white shadow-md shadow-blue-500/15">
                     <Zap size={22} className="animate-pulse" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[22px] font-black text-slate-900 leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
-                      <span className="bg-blue-50 text-[#1867FF] border border-blue-200 text-[10.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
+                      <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Live Analytics
                       </span>
                     </div>
-                    <p className="text-[12px] text-slate-500 font-semibold mt-0.5">Real-time dealership lead pipeline, acquisition channels, and conversion analytics.</p>
+                    <p className="text-[12px] text-text-secondary font-normal mt-0.5">Real-time dealership lead pipeline, acquisition channels, and conversion analytics.</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowDateModal(true)}
-                    className="flex h-[40px] items-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 text-[13px] font-medium text-slate-800 hover:border-[#1867FF] hover:bg-blue-50/20 transition-all shadow-2xs cursor-pointer"
+                    className="flex h-[40px] items-center gap-2.5 rounded-full border border-border-default bg-bg-surface px-5 text-[13px] font-normal text-text-primary hover:border-primary hover:bg-primary-container/20 transition-all shadow-2xs cursor-pointer"
                   >
-                    <CalendarIcon size={15} className="text-slate-400" />
+                    <CalendarIcon size={15} className="text-text-tertiary" />
                     <span>{dateRange}</span>
-                    <ChevronDown size={14} className="text-slate-400 ml-1" />
+                    <ChevronDown size={14} className="text-text-tertiary ml-1" />
                   </button>
 
                   <button
                     onClick={() => showToast('Exporting complete Mint360 Performance Report (CSV)...')}
-                    className="flex h-[40px] items-center gap-2 rounded-full bg-[#1867FF] hover:bg-[#0E57E8] px-6 text-[13.5px] font-semibold text-white transition-all shadow-md shadow-[#1867FF]/20 active:scale-95 cursor-pointer"
+                    className="flex h-[40px] items-center gap-2 rounded-full bg-primary hover:bg-primary-dark px-6 text-[14px] font-normal text-white transition-all shadow-md shadow-[#1867FF]/20 active:scale-95 cursor-pointer"
                   >
                     <Download size={16} />
                     <span>Export Report</span>
@@ -1068,92 +1068,92 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 
                 {/* Hero 1: Total Leads */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-slate-500 uppercase tracking-wider">Total Leads</span>
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] flex items-center justify-center border border-blue-100 group-hover:scale-110 transition-transform">
+                    <span className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">Total Leads</span>
+                    <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container group-hover:scale-110 transition-transform">
                       <Users size={18} />
                     </div>
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2,778</span>
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2,778</span>
                     </div>
-                    <div className="text-[12px] font-semibold text-slate-500 mt-2 flex items-center gap-3">
-                      <span>Web: <strong className="text-slate-800">1,504</strong> (54%)</span>
+                    <div className="text-[12px] font-normal text-text-secondary mt-2 flex items-center gap-3">
+                      <span>Web: <strong className="text-text-primary">1,504</strong> (54%)</span>
                       <span>•</span>
-                      <span>Call: <strong className="text-slate-800">1,274</strong> (46%)</span>
+                      <span>Call: <strong className="text-text-primary">1,274</strong> (46%)</span>
                     </div>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden flex">
-                    <div className="h-full bg-[#1867FF]" style={{ width: '54.1%' }} title="Web: 1,504" />
+                  <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden flex">
+                    <div className="h-full bg-primary" style={{ width: '54.1%' }} title="Web: 1,504" />
                     <div className="h-full bg-sky-500" style={{ width: '45.9%' }} title="Call: 1,274" />
                   </div>
                 </div>
 
                 {/* Hero 2: Follow Ups Due */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-slate-500 uppercase tracking-wider">Follow Ups</span>
-                    <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 group-hover:scale-110 transition-transform">
+                    <span className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">Follow Ups</span>
+                    <div className="w-9 h-9 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container group-hover:scale-110 transition-transform">
                       <Clock size={18} />
                     </div>
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2</span>
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2</span>
                     </div>
-                    <div className="text-[12px] font-semibold text-slate-500 mt-2">
-                      <span>Followup Due Today: <strong className="text-slate-800">2</strong> • Pending: <strong className="text-slate-800">0</strong></span>
+                    <div className="text-[12px] font-normal text-text-secondary mt-2">
+                      <span>Followup Due Today: <strong className="text-text-primary">2</strong> • Pending: <strong className="text-text-primary">0</strong></span>
                     </div>
                   </div>
                   <button
                     onClick={() => showToast('Opening today follow-ups queue...')}
-                    className="w-full py-2 rounded-full bg-[#EFF6FF] text-[#1867FF] text-[12px] font-bold hover:bg-[#DBEAFE] border border-[#1867FF]/20 transition-colors text-center cursor-pointer shadow-2xs"
+                    className="w-full py-2 rounded-full bg-primary-container text-primary text-[12px] font-normal hover:bg-[#DBEAFE] border border-primary/20 transition-colors text-center cursor-pointer shadow-2xs"
                   >
                     View 2 Actionable Followups
                   </button>
                 </div>
 
                 {/* Hero 3: Qualified & Closed */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-slate-500 uppercase tracking-wider">Qualified & Closed</span>
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform">
+                    <span className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">Qualified & Closed</span>
+                    <div className="w-9 h-9 rounded-xl bg-success-container text-success-dark flex items-center justify-center border border-success-container group-hover:scale-110 transition-transform">
                       <ShieldCheck size={18} />
                     </div>
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">2,579</span>
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2,579</span>
                     </div>
-                    <div className="text-[12px] font-semibold text-slate-500 mt-2">
-                      <span>Assigned: <strong className="text-slate-800">2,435</strong> • Lost: <strong className="text-slate-800">140</strong></span>
+                    <div className="text-[12px] font-normal text-text-secondary mt-2">
+                      <span>Assigned: <strong className="text-text-primary">2,435</strong> • Lost: <strong className="text-text-primary">140</strong></span>
                     </div>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: '92.8%' }} />
+                  <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden">
+                    <div className="h-full bg-success rounded-full" style={{ width: '92.8%' }} />
                   </div>
                 </div>
 
                 {/* Hero 4: Call Center Analytics */}
-                <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all group">
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-bold text-slate-500 uppercase tracking-wider">Call Response Rate</span>
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 group-hover:scale-110 transition-transform">
+                    <span className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">Call Response Rate</span>
+                    <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container group-hover:scale-110 transition-transform">
                       <PhoneCall size={18} />
                     </div>
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[34px] font-black text-slate-900 leading-none tracking-tight">875</span>
+                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">875</span>
                     </div>
-                    <div className="text-[12px] font-semibold text-slate-500 mt-2">
-                      <span>Missed Calls: <strong className="text-rose-600 font-bold">395</strong> • IVR Drop: <strong className="text-slate-800">2</strong></span>
+                    <div className="text-[12px] font-normal text-text-secondary mt-2">
+                      <span>Missed Calls: <strong className="text-on-error-container font-normal">395</strong> • IVR Drop: <strong className="text-text-primary">2</strong></span>
                     </div>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden flex">
-                    <div className="h-full bg-blue-500" style={{ width: '68.9%' }} title="Answered: 875" />
+                  <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden flex">
+                    <div className="h-full bg-primary" style={{ width: '68.9%' }} title="Answered: 875" />
                     <div className="h-full bg-rose-400" style={{ width: '31.1%' }} title="Missed: 395" />
                   </div>
                 </div>
@@ -1161,54 +1161,54 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               </div>
 
               {/* 4. SECTION 1: LEAD OVERVIEW & LEAD TYPE BREAKDOWN */}
-              <div className="bg-[#F8FAFC] border border-slate-200/80 rounded-[26px] p-6 shadow-2xs flex flex-col gap-5">
-                <div className="flex items-center justify-between border-b border-slate-200/80 pb-3.5">
+              <div className="bg-bg-page border border-border-default/80 rounded-[20px] p-6 shadow-2xs flex flex-col gap-5">
+                <div className="flex items-center justify-between border-b border-border-default/80 pb-3.5">
                   <div className="flex items-center gap-2.5">
-                    <Layers className="w-5 h-5 text-[#1867FF]" />
-                    <h2 className="text-[17px] font-black text-slate-900 tracking-tight">Lead Overview & Requirement Type</h2>
+                    <Layers className="w-5 h-5 text-primary" />
+                    <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Lead Overview & Requirement Type</h2>
                   </div>
-                  <span className="text-[12px] font-bold text-slate-500">Breakdown across customer inquiry categories</span>
+                  <span className="text-[12px] font-normal text-text-secondary">Breakdown across customer inquiry categories</span>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                   
                   {/* Lead Overview Card */}
-                  <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[15px] font-extrabold text-slate-900">Lead Overview</h3>
-                        <span className="bg-slate-100 text-slate-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                        <h3 className="text-[14px] font-normal text-text-primary">Lead Overview</h3>
+                        <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2,778 Total
                         </span>
                       </div>
 
                       <div className="flex flex-col gap-4 text-[13px]">
                         <div>
-                          <div className="flex items-center justify-between mb-1.5 font-bold">
-                            <span className="text-slate-700">Total Leads</span>
-                            <span className="text-[#1867FF] font-black text-[15px]">2,778</span>
+                          <div className="flex items-center justify-between mb-1.5 font-normal">
+                            <span className="text-text-secondary">Total Leads</span>
+                            <span className="text-primary font-normal text-[14px]">2,778</span>
                           </div>
-                          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-[#1867FF]" style={{ width: '100%' }} />
-                          </div>
-                        </div>
-
-                        <div>
-                          <div className="flex items-center justify-between mb-1.5 font-bold">
-                            <span className="text-slate-700">Web Inquiries</span>
-                            <span className="text-blue-600 font-black text-[15px]">1,504</span>
-                          </div>
-                          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-blue-500" style={{ width: '54.1%' }} />
+                          <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden">
+                            <div className="h-full bg-primary" style={{ width: '100%' }} />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1.5 font-bold">
-                            <span className="text-slate-700">Call Inquiries</span>
-                            <span className="text-sky-600 font-black text-[15px]">1,274</span>
+                          <div className="flex items-center justify-between mb-1.5 font-normal">
+                            <span className="text-text-secondary">Web Inquiries</span>
+                            <span className="text-primary font-normal text-[14px]">1,504</span>
                           </div>
-                          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden">
+                            <div className="h-full bg-primary" style={{ width: '54.1%' }} />
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="flex items-center justify-between mb-1.5 font-normal">
+                            <span className="text-text-secondary">Call Inquiries</span>
+                            <span className="text-sky-600 font-normal text-[14px]">1,274</span>
+                          </div>
+                          <div className="w-full h-2 bg-bg-surface-secondary rounded-full overflow-hidden">
                             <div className="h-full bg-sky-500" style={{ width: '45.9%' }} />
                           </div>
                         </div>
@@ -1217,90 +1217,90 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
 
                   {/* Followups Card */}
-                  <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[15px] font-extrabold text-slate-900">Follow Ups Summary</h3>
-                        <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                        <h3 className="text-[14px] font-normal text-text-primary">Follow Ups Summary</h3>
+                        <span className="bg-warning-container text-on-warning-container border border-warning/30 text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2 Actionable
                         </span>
                       </div>
 
                       <div className="flex flex-col gap-4 text-[13px]">
-                        <div className="p-3.5 bg-amber-50/60 border border-amber-200/80 rounded-xl flex items-center justify-between">
+                        <div className="p-3.5 bg-warning-container/60 border border-warning/80 rounded-xl flex items-center justify-between">
                           <div>
-                            <span className="text-[12px] font-bold text-slate-500 block">Followup Due</span>
-                            <span className="text-[24px] font-black text-amber-700 leading-none">2</span>
+                            <span className="text-[12px] font-normal text-text-secondary block">Followup Due</span>
+                            <span className="text-[24px] font-normal text-on-warning-container leading-none">2</span>
                           </div>
-                          <Clock className="w-8 h-8 text-amber-500 opacity-80" />
+                          <Clock className="w-8 h-8 text-warning opacity-80" />
                         </div>
 
-                        <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between">
+                        <div className="p-3.5 bg-bg-page border border-border-default/80 rounded-xl flex items-center justify-between">
                           <div>
-                            <span className="text-[12px] font-bold text-slate-500 block">Followup Today</span>
-                            <span className="text-[24px] font-black text-slate-700 leading-none">0</span>
+                            <span className="text-[12px] font-normal text-text-secondary block">Followup Today</span>
+                            <span className="text-[24px] font-normal text-text-secondary leading-none">0</span>
                           </div>
-                          <CheckCircle2 className="w-8 h-8 text-slate-400 opacity-60" />
+                          <CheckCircle2 className="w-8 h-8 text-text-tertiary opacity-60" />
                         </div>
                       </div>
                     </div>
 
                     <button
                       onClick={() => showToast('Opening followups scheduler modal...')}
-                      className="mt-4 w-full py-2.5 rounded-full bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-semibold transition-all cursor-pointer text-center shadow-sm shadow-[#1867FF]/20"
+                      className="mt-4 w-full py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white text-[13px] font-normal transition-all cursor-pointer text-center shadow-sm shadow-[#1867FF]/20"
                     >
                       Manage Action Items
                     </button>
                   </div>
 
                   {/* Lead Type Card */}
-                  <div className="bg-white border border-slate-200/90 rounded-[22px] p-5 shadow-2xs flex flex-col justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[15px] font-extrabold text-slate-900">Lead Type Distribution</h3>
-                        <span className="bg-slate-100 text-slate-700 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                        <h3 className="text-[14px] font-normal text-text-primary">Lead Type Distribution</h3>
+                        <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           4 Categories
                         </span>
                       </div>
 
-                      <div className="flex flex-col gap-3.5 text-[12.5px]">
+                      <div className="flex flex-col gap-3.5 text-[13px]">
                         <div>
-                          <div className="flex items-center justify-between mb-1 font-bold">
-                            <span className="text-slate-700">Shop pre owned</span>
-                            <span className="text-[#1867FF] font-black">1,660 <span className="text-[11px] text-slate-400 font-semibold">(59.7%)</span></span>
+                          <div className="flex items-center justify-between mb-1 font-normal">
+                            <span className="text-text-secondary">Shop pre owned</span>
+                            <span className="text-primary font-normal">1,660 <span className="text-[11px] text-text-tertiary font-normal">(59.7%)</span></span>
                           </div>
-                          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-[#1867FF]" style={{ width: '59.7%' }} />
+                          <div className="w-full h-1.5 bg-bg-surface-secondary rounded-full overflow-hidden">
+                            <div className="h-full bg-primary" style={{ width: '59.7%' }} />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1 font-bold">
-                            <span className="text-slate-700">Sell pre owned</span>
-                            <span className="text-blue-600 font-black">391 <span className="text-[11px] text-slate-400 font-semibold">(14.1%)</span></span>
+                          <div className="flex items-center justify-between mb-1 font-normal">
+                            <span className="text-text-secondary">Sell pre owned</span>
+                            <span className="text-primary font-normal">391 <span className="text-[11px] text-text-tertiary font-normal">(14.1%)</span></span>
                           </div>
-                          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-blue-500" style={{ width: '14.1%' }} />
+                          <div className="w-full h-1.5 bg-bg-surface-secondary rounded-full overflow-hidden">
+                            <div className="h-full bg-primary" style={{ width: '14.1%' }} />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1 font-bold">
-                            <span className="text-slate-700">Finance</span>
-                            <span className="text-indigo-600 font-black">373 <span className="text-[11px] text-slate-400 font-semibold">(13.4%)</span></span>
+                          <div className="flex items-center justify-between mb-1 font-normal">
+                            <span className="text-text-secondary">Finance</span>
+                            <span className="text-indigo-600 font-normal">373 <span className="text-[11px] text-text-tertiary font-normal">(13.4%)</span></span>
                           </div>
-                          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="w-full h-1.5 bg-bg-surface-secondary rounded-full overflow-hidden">
                             <div className="h-full bg-indigo-500" style={{ width: '13.4%' }} />
                           </div>
                         </div>
 
                         <div>
-                          <div className="flex items-center justify-between mb-1 font-bold">
-                            <span className="text-slate-700">Service</span>
-                            <span className="text-emerald-600 font-black">352 <span className="text-[11px] text-slate-400 font-semibold">(12.7%)</span></span>
+                          <div className="flex items-center justify-between mb-1 font-normal">
+                            <span className="text-text-secondary">Service</span>
+                            <span className="text-success-dark font-normal">352 <span className="text-[11px] text-text-tertiary font-normal">(12.7%)</span></span>
                           </div>
-                          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="h-full bg-emerald-500" style={{ width: '12.7%' }} />
+                          <div className="w-full h-1.5 bg-bg-surface-secondary rounded-full overflow-hidden">
+                            <div className="h-full bg-success" style={{ width: '12.7%' }} />
                           </div>
                         </div>
                       </div>
@@ -1313,153 +1313,153 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 5. SECTION: DISTRIBUTION BY SOURCES */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[17px] font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-[#1867FF]" />
+                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-primary" />
                     Distribution By Sources
                   </h2>
-                  <span className="text-[12px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">6 Primary Channels</span>
+                  <span className="text-[12px] font-normal text-text-secondary bg-bg-surface-secondary px-2.5 py-1 rounded-full">6 Primary Channels</span>
                 </div>
 
                 {/* 3x2 Unified Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   
                   {/* Card 1: Hyperlocal */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] flex items-center justify-center text-[#1867FF]">
+                          <div className="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-primary">
                             <MapPin className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Hyperlocal</span>
+                          <span className="text-text-primary font-normal text-[14px]">Hyperlocal</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">1,775</span>
+                        <span className="text-[16px] font-normal text-primary">1,775</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Value Appraisal</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">17</span>
+                          <span className="text-text-secondary font-normal">Value Appraisal</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">17</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Sell Pre Owned Car</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">20</span>
+                          <span className="text-text-secondary font-normal">Sell Pre Owned Car</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">20</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Enquire Now</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">67</span>
+                          <span className="text-text-secondary font-normal">Enquire Now</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">67</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Pre Call</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">2</span>
+                          <span className="text-text-secondary font-normal">Pre Call</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">2</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Facebook */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
+                          <div className="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-primary">
                             <Share2 className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Facebook</span>
+                          <span className="text-text-primary font-normal text-[14px]">Facebook</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">337</span>
+                        <span className="text-[16px] font-normal text-primary">337</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Facebook Leadgen</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">337</span>
+                          <span className="text-text-secondary font-normal">Facebook Leadgen</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">337</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 3: Walk In */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
                             <Users className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Walk In</span>
+                          <span className="text-text-primary font-normal text-[14px]">Walk In</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">7</span>
+                        <span className="text-[16px] font-normal text-primary">7</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Uncategorized</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">6</span>
+                          <span className="text-text-secondary font-normal">Uncategorized</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">6</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Direct Customer</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">1</span>
+                          <span className="text-text-secondary font-normal">Direct Customer</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">1</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 4: Website */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                          <div className="w-8 h-8 rounded-xl bg-success-container flex items-center justify-center text-success-dark">
                             <Globe className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Website</span>
+                          <span className="text-text-primary font-normal text-[14px]">Website</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">336</span>
+                        <span className="text-[16px] font-normal text-primary">336</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Enquire Now</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">336</span>
+                          <span className="text-text-secondary font-normal">Enquire Now</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">336</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 5: Google */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600">
                             <Search className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Google</span>
+                          <span className="text-text-primary font-normal text-[14px]">Google</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">324</span>
+                        <span className="text-[16px] font-normal text-primary">324</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Search</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">324</span>
+                          <span className="text-text-secondary font-normal">Search</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">324</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 6: Online Booking */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between min-h-[220px]">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+                          <div className="w-8 h-8 rounded-xl bg-warning-container flex items-center justify-center text-on-warning-container">
                             <CalendarIcon className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Online Booking</span>
+                          <span className="text-text-primary font-normal text-[14px]">Online Booking</span>
                         </div>
-                        <span className="text-[17px] font-black text-[#1867FF]">1</span>
+                        <span className="text-[16px] font-normal text-primary">1</span>
                       </div>
                       <div className="flex flex-col gap-2 text-[13px]">
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Aggregators</span>
-                          <span className="text-[13px] font-extrabold text-slate-800 bg-slate-50 px-2 py-0.5 rounded-md">1</span>
+                          <span className="text-text-secondary font-normal">Aggregators</span>
+                          <span className="text-[13px] font-normal text-text-primary bg-bg-page px-2 py-0.5 rounded-md">1</span>
                         </div>
                       </div>
                     </div>
@@ -1471,81 +1471,81 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 6. SECTION: DISTRIBUTION BY STAGES */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[17px] font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-[#1867FF]" />
+                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-primary" />
                     Distribution By Stages
                   </h2>
-                  <span className="text-[12px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Pipeline Overview</span>
+                  <span className="text-[12px] font-normal text-text-secondary bg-bg-surface-secondary px-2.5 py-1 rounded-full">Pipeline Overview</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   
                   {/* Card 1: Completed & Processed Stages */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                          <div className="w-8 h-8 rounded-xl bg-success-container flex items-center justify-center text-success-dark">
                             <CheckCircle2 className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Processed Stages</span>
+                          <span className="text-text-primary font-normal text-[14px]">Processed Stages</span>
                         </div>
-                        <span className="text-[12px] font-extrabold text-slate-400">5 Statuses</span>
+                        <span className="text-[12px] font-normal text-text-tertiary">5 Statuses</span>
                       </div>
 
                       <div className="flex flex-col gap-2.5 text-[13px]">
-                        <div className="flex items-center justify-between py-1 border-b border-slate-50">
-                          <span className="text-slate-700 font-bold">Closed</span>
-                          <span className="text-[15px] font-black text-[#1867FF] bg-[#EFF6FF] px-2.5 py-0.5 rounded-lg border border-[#1867FF]/20">2,579</span>
+                        <div className="flex items-center justify-between py-1 border-b border-border-default">
+                          <span className="text-text-secondary font-normal">Closed</span>
+                          <span className="text-[14px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-lg border border-primary/20">2,579</span>
                         </div>
-                        <div className="flex items-center justify-between py-1 border-b border-slate-50">
-                          <span className="text-slate-600 font-medium">Lost</span>
-                          <span className="text-[13.5px] font-extrabold text-slate-800 bg-slate-50 px-2.5 py-0.5 rounded-md">140</span>
+                        <div className="flex items-center justify-between py-1 border-b border-border-default">
+                          <span className="text-text-secondary font-normal">Lost</span>
+                          <span className="text-[14px] font-normal text-text-primary bg-bg-page px-2.5 py-0.5 rounded-md">140</span>
                         </div>
-                        <div className="flex items-center justify-between py-1 border-b border-slate-50">
-                          <span className="text-slate-600 font-medium">Duplicate</span>
-                          <span className="text-[13.5px] font-extrabold text-slate-800 bg-slate-50 px-2.5 py-0.5 rounded-md">2</span>
+                        <div className="flex items-center justify-between py-1 border-b border-border-default">
+                          <span className="text-text-secondary font-normal">Duplicate</span>
+                          <span className="text-[14px] font-normal text-text-primary bg-bg-page px-2.5 py-0.5 rounded-md">2</span>
                         </div>
-                        <div className="flex items-center justify-between py-1 border-b border-slate-50">
-                          <span className="text-slate-600 font-medium">Qualified & Assigned</span>
-                          <span className="text-[13.5px] font-extrabold text-slate-800 bg-slate-50 px-2.5 py-0.5 rounded-md">2,435</span>
+                        <div className="flex items-center justify-between py-1 border-b border-border-default">
+                          <span className="text-text-secondary font-normal">Qualified & Assigned</span>
+                          <span className="text-[14px] font-normal text-text-primary bg-bg-page px-2.5 py-0.5 rounded-md">2,435</span>
                         </div>
                         <div className="flex items-center justify-between py-1">
-                          <span className="text-slate-600 font-medium">Junk</span>
-                          <span className="text-[13.5px] font-extrabold text-slate-800 bg-slate-50 px-2.5 py-0.5 rounded-md">2</span>
+                          <span className="text-text-secondary font-normal">Junk</span>
+                          <span className="text-[14px] font-normal text-text-primary bg-bg-page px-2.5 py-0.5 rounded-md">2</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Active Pipeline Stages */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-default">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+                          <div className="w-8 h-8 rounded-xl bg-warning-container flex items-center justify-center text-on-warning-container">
                             <Sparkles className="w-4 h-4" />
                           </div>
-                          <span className="text-slate-800 font-bold text-[14px]">Active Pipeline</span>
+                          <span className="text-text-primary font-normal text-[14px]">Active Pipeline</span>
                         </div>
-                        <span className="text-[12px] font-extrabold text-slate-400">2 Statuses</span>
+                        <span className="text-[12px] font-normal text-text-tertiary">2 Statuses</span>
                       </div>
 
                       <div className="flex flex-col gap-2.5 text-[13px]">
-                        <div className="flex items-center justify-between py-1.5 border-b border-slate-50">
-                          <span className="text-slate-700 font-bold">New</span>
-                          <span className="text-[15px] font-black text-[#1867FF] bg-[#EFF6FF] px-2.5 py-0.5 rounded-lg border border-[#1867FF]/20">201</span>
+                        <div className="flex items-center justify-between py-1.5 border-b border-border-default">
+                          <span className="text-text-secondary font-normal">New</span>
+                          <span className="text-[14px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-lg border border-primary/20">201</span>
                         </div>
                         <div className="flex items-center justify-between py-1.5">
-                          <span className="text-slate-700 font-bold">Open</span>
-                          <span className="text-[15px] font-black text-[#1867FF] bg-[#EFF6FF] px-2.5 py-0.5 rounded-lg border border-[#1867FF]/20">201</span>
+                          <span className="text-text-secondary font-normal">Open</span>
+                          <span className="text-[14px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-lg border border-primary/20">201</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-slate-100 bg-slate-50/50 p-3 rounded-xl flex items-center justify-between text-[12px]">
-                      <span className="text-slate-500 font-semibold">Total Active Pipeline Leads</span>
-                      <span className="font-extrabold text-slate-900">402 Leads</span>
+                    <div className="mt-6 pt-4 border-t border-border-default bg-bg-page/50 p-3 rounded-xl flex items-center justify-between text-[12px]">
+                      <span className="text-text-secondary font-normal">Total Active Pipeline Leads</span>
+                      <span className="font-normal text-text-primary">402 Leads</span>
                     </div>
                   </div>
 
@@ -1555,57 +1555,57 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 7. SECTION: DISTRIBUTION BY LEAD AGE */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[17px] font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-[#1867FF]" />
+                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-primary" />
                     Distribution By Lead Age
                   </h2>
-                  <span className="text-[12px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Age Brackets</span>
+                  <span className="text-[12px] font-normal text-text-secondary bg-bg-surface-secondary px-2.5 py-1 rounded-full">Age Brackets</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   
                   {/* Card 1: 1 day old */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
+                      <div className="w-9 h-9 rounded-xl bg-bg-surface-secondary flex items-center justify-center text-text-secondary">
                         <Clock className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">1 day old</span>
+                      <span className="text-[14px] font-normal text-text-primary">1 day old</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">0</span>
+                    <span className="text-[20px] font-normal text-primary">0</span>
                   </div>
 
                   {/* Card 2: 3 day old */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
+                      <div className="w-9 h-9 rounded-xl bg-bg-surface-secondary flex items-center justify-center text-text-secondary">
                         <Clock className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">3 day old</span>
+                      <span className="text-[14px] font-normal text-text-primary">3 day old</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">0</span>
+                    <span className="text-[20px] font-normal text-primary">0</span>
                   </div>
 
                   {/* Card 3: 5 day old */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
+                      <div className="w-9 h-9 rounded-xl bg-bg-surface-secondary flex items-center justify-center text-text-secondary">
                         <Clock className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">5 day old</span>
+                      <span className="text-[14px] font-normal text-text-primary">5 day old</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">0</span>
+                    <span className="text-[20px] font-normal text-primary">0</span>
                   </div>
 
                   {/* Card 4: More than 7 days */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] flex items-center justify-center text-[#1867FF]">
+                      <div className="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-primary">
                         <Clock className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">More than 7 days</span>
+                      <span className="text-[14px] font-normal text-text-primary">More than 7 days</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">788</span>
+                    <span className="text-[20px] font-normal text-primary">788</span>
                   </div>
 
                 </div>
@@ -1614,57 +1614,57 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 8. SECTION: CALL STATUS */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[17px] font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <PhoneCall className="w-5 h-5 text-[#1867FF]" />
+                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                    <PhoneCall className="w-5 h-5 text-primary" />
                     Call Status
                   </h2>
-                  <span className="text-[12px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Telephony Metrics</span>
+                  <span className="text-[12px] font-normal text-text-secondary bg-bg-surface-secondary px-2.5 py-1 rounded-full">Telephony Metrics</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   
                   {/* Card 1: IVR drop */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+                      <div className="w-9 h-9 rounded-xl bg-bg-surface-secondary flex items-center justify-center text-text-secondary">
                         <PhoneOff className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">Ivr drop</span>
+                      <span className="text-[14px] font-normal text-text-primary">Ivr drop</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">2</span>
+                    <span className="text-[20px] font-normal text-primary">2</span>
                   </div>
 
                   {/* Card 2: Uncategorized */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+                      <div className="w-9 h-9 rounded-xl bg-warning-container flex items-center justify-center text-on-warning-container">
                         <HelpCircle className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">Uncategorized</span>
+                      <span className="text-[14px] font-normal text-text-primary">Uncategorized</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">2</span>
+                    <span className="text-[20px] font-normal text-primary">2</span>
                   </div>
 
                   {/* Card 3: Missed */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600">
+                      <div className="w-9 h-9 rounded-xl bg-error-container flex items-center justify-center text-on-error-container">
                         <PhoneMissed className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">Missed</span>
+                      <span className="text-[14px] font-normal text-text-primary">Missed</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">395</span>
+                    <span className="text-[20px] font-normal text-primary">395</span>
                   </div>
 
                   {/* Card 4: Answered */}
-                  <div className="bg-white border border-slate-200/90 hover:border-[#1867FF]/30 rounded-[22px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
+                  <div className="bg-bg-surface border border-border-default/90 hover:border-primary/30 rounded-[20px] p-4.5 shadow-2xs hover:shadow-md transition-all flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                      <div className="w-9 h-9 rounded-xl bg-success-container flex items-center justify-center text-success-dark">
                         <PhoneIncoming className="w-4 h-4" />
                       </div>
-                      <span className="text-[13.5px] font-bold text-slate-800">Answered</span>
+                      <span className="text-[14px] font-normal text-text-primary">Answered</span>
                     </div>
-                    <span className="text-[20px] font-black text-[#1867FF]">875</span>
+                    <span className="text-[20px] font-normal text-primary">875</span>
                   </div>
 
                 </div>
@@ -1682,26 +1682,26 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       setCardStatusFilter('all');
                       showToast('Showing all leads');
                     }}
-                    className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                    className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                       cardStatusFilter === 'all'
-                        ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                        : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                        ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                        : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Total Leads</span>
-                      <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#1867FF] flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Total Leads</span>
+                      <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
                         <Users size={19} />
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[26px] font-black text-slate-900 tracking-tight">1,284</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                      <span className="text-[25px] font-normal text-text-primary tracking-tight">1,284</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-normal text-success-dark bg-success-container px-2 py-0.5 rounded-md">
                         <TrendingUp size={12} />
                         +12.4%
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                    <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                       <span>All Channels</span>
                     </div>
                   </div>
@@ -1712,25 +1712,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       setCardStatusFilter(cardStatusFilter === 'open' ? 'all' : 'open');
                       showToast(cardStatusFilter === 'open' ? 'Showing all leads' : 'Filtering by Open leads');
                     }}
-                    className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                    className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                       cardStatusFilter === 'open'
-                        ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                        : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                        ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                        : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Open Leads</span>
-                      <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Open Leads</span>
+                      <div className="w-10 h-10 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center group-hover:scale-105 transition-transform">
                         <Clock size={19} />
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[26px] font-black text-slate-900 tracking-tight">542</span>
-                      <span className="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
+                      <span className="text-[25px] font-normal text-text-primary tracking-tight">542</span>
+                      <span className="text-[11px] font-normal text-on-warning-container bg-warning-container px-2 py-0.5 rounded-md">
                         New
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                    <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                       <span>Action Required</span>
                     </div>
                   </div>
@@ -1741,25 +1741,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       setCardStatusFilter(cardStatusFilter === 'in-discussion' ? 'all' : 'in-discussion');
                       showToast(cardStatusFilter === 'in-discussion' ? 'Showing all leads' : 'Filtering by In-discussion leads');
                     }}
-                    className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                    className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                       cardStatusFilter === 'in-discussion'
-                        ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                        : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                        ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                        : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">In-discussion</span>
-                      <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">In-discussion</span>
+                      <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                         <MessageSquare size={19} />
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[26px] font-black text-slate-900 tracking-tight">318</span>
-                      <span className="text-[11px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
+                      <span className="text-[25px] font-normal text-text-primary tracking-tight">318</span>
+                      <span className="text-[11px] font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                         In Progress
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                    <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                       <span>Negotiations</span>
                     </div>
                   </div>
@@ -1770,46 +1770,46 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       setCardStatusFilter(cardStatusFilter === 'closed' ? 'all' : 'closed');
                       showToast(cardStatusFilter === 'closed' ? 'Showing all leads' : 'Filtering by Closed leads');
                     }}
-                    className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                    className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                       cardStatusFilter === 'closed'
-                        ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                        : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                        ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                        : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Closed Leads</span>
-                      <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Closed Leads</span>
+                      <div className="w-10 h-10 rounded-xl bg-success-container text-success-dark flex items-center justify-center group-hover:scale-105 transition-transform">
                         <CheckCircle2 size={19} />
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[26px] font-black text-slate-900 tracking-tight">424</span>
-                      <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                      <span className="text-[25px] font-normal text-text-primary tracking-tight">424</span>
+                      <span className="text-[11px] font-normal text-on-success-container bg-success-container px-2 py-0.5 rounded-md">
                         Converted
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                    <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                       <span>Finalized</span>
                     </div>
                   </div>
 
                 </div>
 
-                <div className="bg-white border border-slate-200/90 rounded-[26px] p-6 shadow-2xs flex flex-col gap-5">
+                <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-6 shadow-2xs flex flex-col gap-5">
                 
                 {/* Top Control Bar Header (Redesigned 2-Row Layout - No Whitespace Gaps) */}
                 <div className="flex flex-col gap-4 pb-2">
                   {/* Row 1: Title & Subtitle on left, Primary Add Lead CTA on right */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-default">
                     <div>
-                      <h3 className="text-[18px] font-black text-slate-900 tracking-tight">Leads Overview</h3>
-                      <p className="text-[12px] text-slate-500 font-semibold mt-0.5">Manage and track incoming dealership inquiries and lead allocations.</p>
+                      <h3 className="text-[20px] font-normal text-text-primary tracking-tight">Leads Overview</h3>
+                      <p className="text-[12px] text-text-secondary font-normal mt-0.5">Manage and track incoming dealership inquiries and lead allocations.</p>
                     </div>
 
                     {/* Add Lead CTA Button (Socionix Blue Theme) */}
                     <button 
                       onClick={() => setShowAddLeadModal(true)}
-                      className="h-[38px] px-4.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+                      className="h-[38px] px-4.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
                     >
                       <Plus size={15} />
                       <span>Add Lead</span>
@@ -1820,13 +1820,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     {/* Search Input */}
                     <div className="relative flex-1 min-w-[200px] max-w-[300px]">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-tertiary" />
                       <input
                         type="text"
                         placeholder="Search leads..."
                         value={tableSearch}
                         onChange={(e) => setTableSearch(e.target.value)}
-                        className="w-full h-[36px] pl-8.5 pr-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] transition-all"
+                        className="w-full h-[36px] pl-8.5 pr-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                       />
                     </div>
 
@@ -1834,25 +1834,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Date Selector */}
                       <button 
                         onClick={() => setShowDateModal(true)}
-                        className="h-[36px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
                       >
                         <span>01 Sep 2026 - 30 Sep 2026</span>
-                        <CalendarIcon size={14} className="text-slate-400" />
+                        <CalendarIcon size={14} className="text-text-tertiary" />
                       </button>
 
                       {/* Export Dropdown */}
                       <button 
                         onClick={() => showToast('Exported lead dataset (CSV)')}
-                        className="h-[36px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                       >
                         <span>Export</span>
-                        <ChevronDown size={14} className="text-slate-500" />
+                        <ChevronDown size={14} className="text-text-secondary" />
                       </button>
 
                       {/* Bulk Upload Button */}
                       <button 
                         onClick={() => setShowBulkUploadModal(true)}
-                        className="h-[36px] px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                       >
                         <Plus size={14} />
                         <span>Bulk Upload</span>
@@ -1861,7 +1861,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Settings Icon */}
                       <button 
                         onClick={() => showToast('Table view settings')}
-                        className="w-[36px] h-[36px] rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                        className="w-[36px] h-[36px] rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                         title="Settings"
                       >
                         <Settings size={15} />
@@ -1870,7 +1870,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Filter Icon */}
                       <button 
                         onClick={() => showToast('Filter criteria open')}
-                        className="w-[36px] h-[36px] rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                        className="w-[36px] h-[36px] rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                         title="Filter"
                       >
                         <Filter size={15} />
@@ -1880,71 +1880,71 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 </div>
 
                 {/* Socionix Standard Table Container */}
-                <div className="overflow-x-auto custom-scrollbar border border-slate-200/90 rounded-[20px] bg-white shadow-2xs">
-                  <table className="w-full border-collapse text-left text-[12.5px] min-w-[1000px]">
+                <div className="overflow-x-auto custom-scrollbar border border-border-default/90 rounded-[20px] bg-bg-surface shadow-2xs">
+                  <table className="w-full border-collapse text-left text-[13px] min-w-[1000px]">
                     <thead>
-                      <tr className="bg-slate-50/90 border-b border-slate-200 text-[10.5px] font-black text-slate-500 uppercase tracking-widest select-none">
+                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-widest select-none">
                         <th className="py-3.5 px-4 w-12 text-center">
-                          <input type="checkbox" className="rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" />
+                          <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                         </th>
-                        <th className="py-3.5 px-4 font-black">Created On</th>
-                        <th className="py-3.5 px-4 font-black text-slate-800">Name</th>
-                        <th className="py-3.5 px-4 font-black">Phone</th>
-                        <th className="py-3.5 px-4 font-black">Business Type</th>
-                        <th className="py-3.5 px-4 font-black">Qualified</th>
-                        <th className="py-3.5 px-4 font-black">City</th>
-                        <th className="py-3.5 px-4 font-black">Product Name</th>
-                        <th className="py-3.5 px-4 font-black text-right">Actions</th>
+                        <th className="py-3.5 px-4 font-normal">Created On</th>
+                        <th className="py-3.5 px-4 font-normal text-text-primary">Name</th>
+                        <th className="py-3.5 px-4 font-normal">Phone</th>
+                        <th className="py-3.5 px-4 font-normal">Business Type</th>
+                        <th className="py-3.5 px-4 font-normal">Qualified</th>
+                        <th className="py-3.5 px-4 font-normal">City</th>
+                        <th className="py-3.5 px-4 font-normal">Product Name</th>
+                        <th className="py-3.5 px-4 font-normal text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                    <tbody className="divide-y divide-border-default font-normal text-text-secondary">
                       {filteredLeads.map((lead) => (
                         <tr 
                           key={lead.id}
                           onClick={() => setSelectedLead(lead)}
                           className={`group transition-colors cursor-pointer ${
                             lead.hasAlert 
-                              ? 'bg-rose-50/80 hover:bg-rose-100/70 text-rose-950' 
-                              : 'hover:bg-slate-50/80 bg-white text-slate-700'
+                              ? 'bg-error-container/80 hover:bg-error-container/70 text-rose-950' 
+                              : 'hover:bg-bg-surface-secondary/80 bg-bg-surface text-text-secondary'
                           }`}
                         >
                           <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
-                            <input type="checkbox" className="rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" />
+                            <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-slate-600 text-[12px]">{lead.date}</td>
-                          <td className="py-3.5 px-4 font-extrabold text-slate-900 text-[13px] group-hover:text-[#1867FF] transition-colors">{lead.name}</td>
-                          <td className="py-3.5 px-4 font-medium">
+                          <td className="py-3.5 px-4 font-normal text-text-secondary text-[12px]">{lead.date}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary text-[13px] group-hover:text-primary transition-colors">{lead.name}</td>
+                          <td className="py-3.5 px-4 font-normal">
                             <div className="flex items-center gap-1.5">
                               {lead.hasAlert && (
-                                <AlertCircle size={15} className="text-rose-600 shrink-0" />
+                                <AlertCircle size={15} className="text-on-error-container shrink-0" />
                               )}
-                              <span className={lead.hasAlert ? 'font-black text-rose-700' : 'text-slate-700'}>{lead.phone}</span>
+                              <span className={lead.hasAlert ? 'font-normal text-on-error-container' : 'text-text-secondary'}>{lead.phone}</span>
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-slate-800">{lead.businessType}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary">{lead.businessType}</td>
                           <td className="py-3.5 px-4">
-                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-normal border ${
                               lead.qualified === 'Yes' 
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                                ? 'bg-success-container text-on-success-container border-success/25' 
+                                : 'bg-bg-surface-secondary text-text-secondary border-border-default'
                             }`}>
                               {lead.qualified}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 font-medium text-slate-700">{lead.city}</td>
-                          <td className="py-3.5 px-4 font-bold text-slate-800">{lead.productName}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-secondary">{lead.city}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary">{lead.productName}</td>
                           <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                             <div className="flex items-center justify-end gap-2">
                               <button 
                                 onClick={() => showToast(`View lead insights for ${lead.name}`)}
-                                className="text-blue-500 hover:text-blue-700 cursor-pointer p-1.5 rounded-lg hover:bg-blue-50 transition-colors" 
+                                className="text-primary-light hover:text-primary cursor-pointer p-1.5 rounded-lg hover:bg-primary-container transition-colors" 
                                 title="Analytics / Pulse"
                               >
                                 <TrendingUp size={16} />
                               </button>
                               <button 
                                 onClick={() => showToast(`Lead options for ${lead.name}`)}
-                                className="text-slate-400 hover:text-slate-700 cursor-pointer p-1.5 rounded-lg hover:bg-slate-100 transition-colors" 
+                                className="text-text-tertiary hover:text-text-secondary cursor-pointer p-1.5 rounded-lg hover:bg-bg-surface-secondary transition-colors" 
                                 title="More options"
                               >
                                 <MoreHorizontal size={16} />
@@ -1964,31 +1964,31 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
           </div>
         ) : activeNav === 'settings' || activeNav === 'lead-listing' ? (
           settingsSubView === 'customize-fields' ? (
-            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-slate-800">
+            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-text-primary">
               
               {/* Back Header Bar matching media_1791200348661.png */}
-              <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
+              <div className="flex items-center gap-3 pb-3 border-b border-border-default/80">
                 <button 
                   onClick={() => setSettingsSubView('main')}
-                  className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-bg-surface-secondary text-text-secondary transition-colors cursor-pointer"
                   title="Back"
                 >
                   <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[16px] font-extrabold text-slate-800 tracking-tight uppercase">
+                <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
                   CUSTOMIZE LISTING FIELDS
                 </h1>
               </div>
 
               {/* 1. BASIC FIELDS SECTION */}
               <div className="flex flex-col gap-3">
-                <h2 className="text-[13px] font-extrabold text-slate-600 uppercase tracking-wider">
+                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
                   BASIC FIELDS
                 </h2>
 
-                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/90 rounded-xl overflow-hidden shadow-2xs">
                   {/* Header Row */}
-                  <div className="bg-slate-50/70 border-b border-slate-200/80 px-6 py-3.5 flex items-center justify-between font-bold text-[13px] text-slate-700 select-none">
+                  <div className="bg-bg-page/70 border-b border-border-default/80 px-6 py-3.5 flex items-center justify-between font-normal text-[13px] text-text-secondary select-none">
                     <div className="flex items-center gap-4">
                       <input 
                         type="checkbox" 
@@ -1996,25 +1996,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                           const val = e.target.checked;
                           setBasicFields(basicFields.map(f => ({ ...f, checked: val })));
                         }}
-                        className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                        className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                       />
-                      <span className="font-extrabold text-slate-800">Services</span>
+                      <span className="font-normal text-text-primary">Services</span>
                     </div>
-                    <span className="font-extrabold text-slate-800">Email Template</span>
+                    <span className="font-normal text-text-primary">Email Template</span>
                   </div>
 
                   {/* Rows */}
-                  <div className="divide-y divide-slate-100 font-semibold text-slate-800">
+                  <div className="divide-y divide-border-default font-normal text-text-primary">
                     {basicFields.map((field) => (
-                      <div key={field.id} className="px-6 py-3.5 flex items-center justify-between hover:bg-slate-50/40 transition-colors">
+                      <div key={field.id} className="px-6 py-3.5 flex items-center justify-between hover:bg-bg-surface-secondary/40 transition-colors">
                         <div className="flex items-center gap-4">
                           <input 
                             type="checkbox" 
                             checked={field.checked}
                             onChange={(e) => setBasicFields(basicFields.map(f => f.id === field.id ? { ...f, checked: e.target.checked } : f))}
-                            className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                            className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                           />
-                          <span className="text-[13.5px] font-bold text-slate-800">{field.name}</span>
+                          <span className="text-[14px] font-normal text-text-primary">{field.name}</span>
                         </div>
 
                         {/* Email Template Green Toggle Switch matching images */}
@@ -2026,10 +2026,10 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             showToast(`${field.name} Email Template ${!field.emailTemplate ? 'enabled' : 'disabled'}`);
                           }}
                           className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 ease-in-out cursor-pointer relative shrink-0 ${
-                            field.emailTemplate ? 'bg-emerald-500' : 'bg-slate-200'
+                            field.emailTemplate ? 'bg-success' : 'bg-border-default'
                           }`}
                         >
-                          <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ease-in-out ${
+                          <div className={`w-5 h-5 rounded-full bg-bg-surface shadow-md transform transition-transform duration-200 ease-in-out ${
                             field.emailTemplate ? 'translate-x-5' : 'translate-x-0'
                           }`} />
                         </button>
@@ -2041,13 +2041,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* 2. ADVANCED FIELDS SECTION */}
               <div className="flex flex-col gap-3 mt-2">
-                <h2 className="text-[13px] font-extrabold text-slate-600 uppercase tracking-wider">
+                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
                   ADVANCED FIELDS
                 </h2>
 
-                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/90 rounded-xl overflow-hidden shadow-2xs">
                   {/* Header Row */}
-                  <div className="bg-slate-50/70 border-b border-slate-200/80 px-6 py-3.5 flex items-center justify-between font-bold text-[13px] text-slate-700 select-none">
+                  <div className="bg-bg-page/70 border-b border-border-default/80 px-6 py-3.5 flex items-center justify-between font-normal text-[13px] text-text-secondary select-none">
                     <div className="flex items-center gap-4">
                       <input 
                         type="checkbox" 
@@ -2055,25 +2055,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                           const val = e.target.checked;
                           setAdvancedFields(advancedFields.map(f => ({ ...f, checked: val })));
                         }}
-                        className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                        className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                       />
-                      <span className="font-extrabold text-slate-800">Services</span>
+                      <span className="font-normal text-text-primary">Services</span>
                     </div>
-                    <span className="font-extrabold text-slate-800">Email Template</span>
+                    <span className="font-normal text-text-primary">Email Template</span>
                   </div>
 
                   {/* Rows */}
-                  <div className="divide-y divide-slate-100 font-semibold text-slate-800">
+                  <div className="divide-y divide-border-default font-normal text-text-primary">
                     {advancedFields.map((field) => (
-                      <div key={field.id} className="px-6 py-3.5 flex items-center justify-between hover:bg-slate-50/40 transition-colors">
+                      <div key={field.id} className="px-6 py-3.5 flex items-center justify-between hover:bg-bg-surface-secondary/40 transition-colors">
                         <div className="flex items-center gap-4">
                           <input 
                             type="checkbox" 
                             checked={field.checked}
                             onChange={(e) => setAdvancedFields(advancedFields.map(f => f.id === field.id ? { ...f, checked: e.target.checked } : f))}
-                            className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                            className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                           />
-                          <span className="text-[13.5px] font-bold text-slate-800">{field.name}</span>
+                          <span className="text-[14px] font-normal text-text-primary">{field.name}</span>
                         </div>
 
                         {/* Email Template Green Toggle Switch */}
@@ -2085,10 +2085,10 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             showToast(`${field.name} Email Template ${!field.emailTemplate ? 'enabled' : 'disabled'}`);
                           }}
                           className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 ease-in-out cursor-pointer relative shrink-0 ${
-                            field.emailTemplate ? 'bg-emerald-500' : 'bg-slate-200'
+                            field.emailTemplate ? 'bg-success' : 'bg-border-default'
                           }`}
                         >
-                          <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ease-in-out ${
+                          <div className={`w-5 h-5 rounded-full bg-bg-surface shadow-md transform transition-transform duration-200 ease-in-out ${
                             field.emailTemplate ? 'translate-x-5' : 'translate-x-0'
                           }`} />
                         </button>
@@ -2100,13 +2100,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* 3. EXTRA FIELDS SECTION */}
               <div className="flex flex-col gap-3 mt-2">
-                <h2 className="text-[13px] font-extrabold text-slate-600 uppercase tracking-wider">
+                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
                   EXTRA FIELDS
                 </h2>
 
-                <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-2xs">
+                <div className="bg-bg-surface border border-border-default/90 rounded-xl overflow-hidden shadow-2xs">
                   {/* Header Row: Services, Visible, Email Template */}
-                  <div className="bg-slate-50/70 border-b border-slate-200/80 px-6 py-3.5 grid grid-cols-12 items-center font-bold text-[13px] text-slate-700 select-none">
+                  <div className="bg-bg-page/70 border-b border-border-default/80 px-6 py-3.5 grid grid-cols-12 items-center font-normal text-[13px] text-text-secondary select-none">
                     <div className="col-span-5 flex items-center gap-4">
                       <input 
                         type="checkbox" 
@@ -2114,18 +2114,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                           const val = e.target.checked;
                           setExtraFields(extraFields.map(f => ({ ...f, checked: val })));
                         }}
-                        className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                        className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                       />
-                      <span className="font-extrabold text-slate-800">Services</span>
+                      <span className="font-normal text-text-primary">Services</span>
                     </div>
-                    <div className="col-span-4 font-extrabold text-slate-800">Visible</div>
-                    <div className="col-span-3 font-extrabold text-slate-800 text-right">Email Template</div>
+                    <div className="col-span-4 font-normal text-text-primary">Visible</div>
+                    <div className="col-span-3 font-normal text-text-primary text-right">Email Template</div>
                   </div>
 
                   {/* Rows */}
-                  <div className="divide-y divide-slate-100 font-semibold text-slate-800">
+                  <div className="divide-y divide-border-default font-normal text-text-primary">
                     {extraFields.map((field) => (
-                      <div key={field.id} className="px-6 py-3.5 grid grid-cols-12 items-center hover:bg-slate-50/40 transition-colors">
+                      <div key={field.id} className="px-6 py-3.5 grid grid-cols-12 items-center hover:bg-bg-surface-secondary/40 transition-colors">
                         
                         {/* Col 1: Checkbox & Name */}
                         <div className="col-span-5 flex items-center gap-4">
@@ -2133,9 +2133,9 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             type="checkbox" 
                             checked={field.checked}
                             onChange={(e) => setExtraFields(extraFields.map(f => f.id === field.id ? { ...f, checked: e.target.checked } : f))}
-                            className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" 
+                            className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" 
                           />
-                          <span className="text-[13.5px] font-bold text-slate-800">{field.name}</span>
+                          <span className="text-[14px] font-normal text-text-primary">{field.name}</span>
                         </div>
 
                         {/* Col 2: Visible Blue Toggle + Label matching media_1791200398429.png */}
@@ -2148,14 +2148,14 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                               showToast(`${field.name} visibility ${!field.visible ? 'Activated' : 'Disabled'}`);
                             }}
                             className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 ease-in-out cursor-pointer relative shrink-0 ${
-                              field.visible ? 'bg-[#1867FF]' : 'bg-slate-300'
+                              field.visible ? 'bg-primary' : 'bg-border-emphasis'
                             }`}
                           >
-                            <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ease-in-out ${
+                            <div className={`w-5 h-5 rounded-full bg-bg-surface shadow-md transform transition-transform duration-200 ease-in-out ${
                               field.visible ? 'translate-x-5' : 'translate-x-0'
                             }`} />
                           </button>
-                          <span className={`text-[12.5px] ${field.visible ? 'font-extrabold text-slate-800' : 'font-semibold text-slate-500'}`}>
+                          <span className={`text-[13px] ${field.visible ? 'font-normal text-text-primary' : 'font-normal text-text-secondary'}`}>
                             {field.visible ? 'Active' : 'Disabled'}
                           </span>
                         </div>
@@ -2170,10 +2170,10 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                               showToast(`${field.name} Email Template ${!field.emailTemplate ? 'enabled' : 'disabled'}`);
                             }}
                             className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 ease-in-out cursor-pointer relative shrink-0 ${
-                              field.emailTemplate ? 'bg-emerald-500' : 'bg-slate-200'
+                              field.emailTemplate ? 'bg-success' : 'bg-border-default'
                             }`}
                           >
-                            <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform duration-200 ease-in-out ${
+                            <div className={`w-5 h-5 rounded-full bg-bg-surface shadow-md transform transition-transform duration-200 ease-in-out ${
                               field.emailTemplate ? 'translate-x-5' : 'translate-x-0'
                             }`} />
                           </button>
@@ -2187,19 +2187,19 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
             </div>
           ) : settingsSubView === 'lead-stages' ? (
-            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-slate-800">
+            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-text-primary">
               
               {/* Header Bar matching media_1791200755243.png */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-200/80">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-border-default/80">
                 <div className="flex items-center gap-3">
                   <button 
                     onClick={() => setSettingsSubView('main')}
-                    className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-xl hover:bg-bg-surface-secondary text-text-secondary transition-colors cursor-pointer"
                     title="Back"
                   >
                     <ArrowLeft size={20} />
                   </button>
-                  <h1 className="text-[16px] font-extrabold text-slate-800 tracking-tight uppercase">
+                  <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
                     LEAD STAGES
                   </h1>
                 </div>
@@ -2208,21 +2208,21 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => showToast('Downloaded Lead Stages sequence (CSV)')}
-                    className="h-[38px] px-5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
+                    className="h-[38px] px-5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
                   >
                     Download
                   </button>
 
                   <button
                     onClick={() => setShowAddCustomStageModal(true)}
-                    className="h-[38px] px-4.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 text-[12.5px] font-bold shadow-2xs transition-colors cursor-pointer"
+                    className="h-[38px] px-4.5 rounded-xl border border-border-default bg-bg-surface text-text-primary hover:bg-bg-surface-secondary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
                   >
                     Add Custom Stage
                   </button>
 
                   <button
                     onClick={() => showToast('Saved Lead Stages sequence successfully!')}
-                    className="h-[38px] px-4.5 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 text-[12.5px] font-bold shadow-2xs transition-colors cursor-pointer"
+                    className="h-[38px] px-4.5 rounded-xl border border-border-default bg-bg-surface text-text-primary hover:bg-bg-surface-secondary text-[13px] font-normal shadow-2xs transition-colors cursor-pointer"
                   >
                     Save Sequence
                   </button>
@@ -2230,15 +2230,15 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               </div>
 
               {/* Main White Card Container */}
-              <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs flex flex-col gap-3.5">
+              <div className="bg-bg-surface border border-border-default/90 rounded-xl p-6 shadow-2xs flex flex-col gap-3.5">
                 {leadStages.map((stage) => (
                   <div 
                     key={stage.id}
-                    className="border border-slate-200/90 rounded-xl px-5 py-4 flex items-center justify-between hover:border-[#1867FF]/30 transition-all bg-white shadow-2xs group"
+                    className="border border-border-default/90 rounded-xl px-5 py-4 flex items-center justify-between hover:border-primary/30 transition-all bg-bg-surface shadow-2xs group"
                   >
                     {/* Left: Drag Grip + Name + Default Badge */}
                     <div className="flex items-center gap-4 min-w-[200px]">
-                      <div className="text-slate-300 group-hover:text-slate-400 cursor-grab active:cursor-grabbing">
+                      <div className="text-text-tertiary group-hover:text-text-tertiary cursor-grab active:cursor-grabbing">
                         <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor">
                           <circle cx="4" cy="3" r="1.5" />
                           <circle cx="8" cy="3" r="1.5" />
@@ -2250,9 +2250,9 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[14.5px] font-extrabold text-slate-900">{stage.name}</span>
+                        <span className="text-[14px] font-normal text-text-primary">{stage.name}</span>
                         {stage.isDefault && (
-                          <span className="bg-blue-50 text-[#1867FF] border border-blue-100 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                          <span className="bg-primary-container text-primary border border-primary-container text-[11px] font-normal px-2 py-0.5 rounded-full">
                             Default
                           </span>
                         )}
@@ -2260,7 +2260,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
 
                     {/* Middle: Sub-statuses */}
-                    <div className="flex-1 px-6 text-[13.5px] font-medium text-slate-700">
+                    <div className="flex-1 px-6 text-[14px] font-normal text-text-secondary">
                       {stage.statuses}
                     </div>
 
@@ -2268,13 +2268,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="flex items-center gap-2.5">
                         <div className={`w-5 h-5 rounded-md ${stage.colorBg}`} />
-                        <span className="text-[13.5px] font-semibold text-slate-800">{stage.colorName}</span>
+                        <span className="text-[14px] font-normal text-text-primary">{stage.colorName}</span>
                       </div>
 
                       {stage.hasMenu && (
                         <button 
                           onClick={() => showToast(`Stage options for ${stage.name}`)}
-                          className="ml-4 text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                          className="ml-4 text-text-secondary hover:text-text-primary p-1 rounded-lg hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                         >
                           <MoreVertical size={16} />
                         </button>
@@ -2286,18 +2286,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
             </div>
           ) : settingsSubView === 'masters' ? (
-            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-slate-800">
+            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-text-primary">
               
               {/* Back Header Bar matching media_1791200900719.png */}
-              <div className="flex items-center gap-3 pb-3 border-b border-slate-200/80">
+              <div className="flex items-center gap-3 pb-3 border-b border-border-default/80">
                 <button 
                   onClick={() => setSettingsSubView('main')}
-                  className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-bg-surface-secondary text-text-secondary transition-colors cursor-pointer"
                   title="Back"
                 >
                   <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[16px] font-extrabold text-slate-800 tracking-tight uppercase">
+                <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
                   MASTER DATA MANAGEMENT
                 </h1>
               </div>
@@ -2306,24 +2306,24 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               <div className="relative max-w-full">
                 <div 
                   onClick={() => setIsMasterDropdownOpen(!isMasterDropdownOpen)}
-                  className="w-full h-[44px] px-4 rounded-xl border border-slate-200/90 bg-white text-[13.5px] font-bold text-slate-700 flex items-center justify-between shadow-2xs cursor-pointer hover:border-[#1867FF]/40 transition-all select-none"
+                  className="w-full h-[44px] px-4 rounded-xl border border-border-default/90 bg-bg-surface text-[14px] font-normal text-text-secondary flex items-center justify-between shadow-2xs cursor-pointer hover:border-primary/40 transition-all select-none"
                 >
-                  <span className={selectedMasterCollection ? 'text-slate-900 font-bold' : 'text-slate-400 font-medium'}>
+                  <span className={selectedMasterCollection ? 'text-text-primary font-normal' : 'text-text-tertiary font-normal'}>
                     {selectedMasterCollection || 'Select Master Collection'}
                   </span>
-                  <ChevronDown size={16} className={`text-slate-400 transition-transform duration-200 ${isMasterDropdownOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={16} className={`text-text-tertiary transition-transform duration-200 ${isMasterDropdownOpen ? 'rotate-180' : ''}`} />
                 </div>
 
                 {/* Dropdown Options Box matching media_1791200907476.png */}
                 {isMasterDropdownOpen && (
-                  <div className="absolute top-[50px] left-0 right-0 z-30 bg-white border border-slate-200/90 rounded-xl shadow-xl overflow-hidden flex flex-col animate-fade-in divide-y divide-slate-100">
+                  <div className="absolute top-[50px] left-0 right-0 z-30 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl overflow-hidden flex flex-col animate-fade-in divide-y divide-border-default">
                     <div 
                       onClick={() => {
                         setSelectedMasterCollection('');
                         setIsMasterDropdownOpen(false);
                       }}
-                      className={`px-5 py-3 text-[13px] font-semibold transition-colors cursor-pointer ${
-                        selectedMasterCollection === '' ? 'bg-sky-50/80 text-sky-900 font-bold' : 'hover:bg-slate-50 text-slate-700'
+                      className={`px-5 py-3 text-[13px] font-normal transition-colors cursor-pointer ${
+                        selectedMasterCollection === '' ? 'bg-sky-50/80 text-sky-900 font-normal' : 'hover:bg-bg-surface-secondary text-text-secondary'
                       }`}
                     >
                       - - Select - -
@@ -2337,8 +2337,8 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                           setIsMasterDropdownOpen(false);
                           showToast(`Loaded ${collection} master dataset`);
                         }}
-                        className={`px-5 py-3 text-[13px] font-semibold transition-colors cursor-pointer ${
-                          selectedMasterCollection === collection ? 'bg-sky-50/80 text-[#1867FF] font-bold' : 'hover:bg-slate-50 text-slate-800'
+                        className={`px-5 py-3 text-[13px] font-normal transition-colors cursor-pointer ${
+                          selectedMasterCollection === collection ? 'bg-sky-50/80 text-primary font-normal' : 'hover:bg-bg-surface-secondary text-text-primary'
                         }`}
                       >
                         {collection}
@@ -2356,18 +2356,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div>
                     <button
                       onClick={() => showToast(`Downloaded ${selectedMasterCollection} master data (CSV)`)}
-                      className="h-[36px] px-4 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
+                      className="h-[36px] px-4 rounded-lg bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
                     >
                       Download
                     </button>
                   </div>
 
                   {/* Main White Card Container */}
-                  <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs flex flex-col gap-4">
+                  <div className="bg-bg-surface border border-border-default/90 rounded-xl p-6 shadow-2xs flex flex-col gap-4">
                     
                     {/* Header inside Card */}
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                      <h2 className="text-[16px] font-extrabold text-slate-900 tracking-tight">
+                    <div className="flex items-center justify-between border-b border-border-default pb-3.5">
+                      <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
                         {selectedMasterCollection}
                       </h2>
 
@@ -2379,7 +2379,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             setMasterItemsData({ ...masterItemsData, [selectedMasterCollection]: newArr });
                             showToast(`Added new item to ${selectedMasterCollection}`);
                           }}
-                          className="h-[32px] px-3.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold transition-colors cursor-pointer shadow-2xs"
+                          className="h-[32px] px-3.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-[12px] font-normal transition-colors cursor-pointer shadow-2xs"
                         >
                           Add New
                         </button>
@@ -2387,7 +2387,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                         {(selectedMasterCollection === 'Communication Mediums' || selectedMasterCollection === 'Engagement Types') && (
                           <button
                             onClick={() => showToast(`Bulk Add dialog for ${selectedMasterCollection}`)}
-                            className="h-[32px] px-3.5 rounded-lg border border-blue-300 bg-white text-[#1867FF] hover:bg-blue-50/60 text-[12px] font-extrabold transition-colors cursor-pointer"
+                            className="h-[32px] px-3.5 rounded-lg border border-primary/40 bg-bg-surface text-primary hover:bg-primary-container/60 text-[12px] font-normal transition-colors cursor-pointer"
                           >
                             Bulk Add
                           </button>
@@ -2400,7 +2400,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {(masterItemsData[selectedMasterCollection] || []).map((item, idx) => (
                         <div 
                           key={idx}
-                          className="border border-slate-200/90 rounded-xl p-4 flex items-center justify-between gap-3.5 bg-white shadow-2xs hover:border-[#1867FF]/30 transition-all"
+                          className="border border-border-default/90 rounded-xl p-4 flex items-center justify-between gap-3.5 bg-bg-surface shadow-2xs hover:border-primary/30 transition-all"
                         >
                           {/* Item Input Box */}
                           <div className="flex-1">
@@ -2412,7 +2412,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                                 newArr[idx] = { ...newArr[idx], name: e.target.value };
                                 setMasterItemsData({ ...masterItemsData, [selectedMasterCollection]: newArr });
                               }}
-                              className="w-full h-[40px] px-4 rounded-xl border border-slate-200 bg-white text-[13.5px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] transition-all"
+                              className="w-full h-[40px] px-4 rounded-xl border border-border-default bg-bg-surface text-[14px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                             />
                           </div>
 
@@ -2421,7 +2421,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                             <div className="flex items-center gap-2.5">
                               {/* Color Swatch Preview */}
                               <div 
-                                className="w-5 h-5 rounded-md shrink-0 border border-slate-200/80 shadow-2xs"
+                                className="w-5 h-5 rounded-md shrink-0 border border-border-default/80 shadow-2xs"
                                 style={{ backgroundColor: item.hex }}
                               />
                               {/* Hex Input */}
@@ -2433,7 +2433,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                                   newArr[idx] = { ...newArr[idx], hex: e.target.value };
                                   setMasterItemsData({ ...masterItemsData, [selectedMasterCollection]: newArr });
                                 }}
-                                className="w-[110px] h-[40px] px-3 rounded-xl border border-slate-200 bg-white text-[13px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] uppercase transition-all"
+                                className="w-[110px] h-[40px] px-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary uppercase transition-all"
                               />
                             </div>
                           )}
@@ -2442,7 +2442,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                           <div className="flex items-center gap-2 shrink-0">
                             <button
                               onClick={() => showToast(`Saved "${item.name}" in ${selectedMasterCollection}`)}
-                              className="h-[34px] px-3.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-[12px] font-extrabold transition-colors cursor-pointer shadow-2xs"
+                              className="h-[34px] px-3.5 rounded-lg border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary text-[12px] font-normal transition-colors cursor-pointer shadow-2xs"
                             >
                               Save
                             </button>
@@ -2453,7 +2453,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                                 setMasterItemsData({ ...masterItemsData, [selectedMasterCollection]: newArr });
                                 showToast(`Deleted item from ${selectedMasterCollection}`);
                               }}
-                              className="h-[34px] px-3.5 rounded-lg border border-blue-400 text-blue-500 hover:bg-blue-50 text-[12px] font-extrabold transition-colors cursor-pointer"
+                              className="h-[34px] px-3.5 rounded-lg border border-primary text-primary-light hover:bg-primary-container text-[12px] font-normal transition-colors cursor-pointer"
                             >
                               Delete
                             </button>
@@ -2469,22 +2469,22 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
             </div>
           ) : (
-            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-slate-800">
+            <div className="flex flex-col gap-6 animate-fade-in max-w-[1440px] mx-auto pb-16 text-text-primary">
               
               {/* Settings Branded Header */}
-              <div className="flex items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
+              <div className="flex items-center justify-between gap-4 pb-2 border-b border-border-default/80">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#1867FF] to-blue-500 text-white flex items-center justify-center shadow-md shadow-[#1867FF]/20">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#1867FF] to-blue-500 text-white flex items-center justify-center shadow-md shadow-[#1867FF]/20">
                     <Settings size={22} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[22px] font-black text-slate-900 leading-tight tracking-tight">Mint360 Settings</h1>
-                      <span className="bg-blue-50 text-[#1867FF] border border-blue-200 text-[10.5px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Settings</h1>
+                      <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Configuration
                       </span>
                     </div>
-                    <p className="text-[12px] text-slate-500 font-semibold mt-0.5">
+                    <p className="text-[12px] text-text-secondary font-normal mt-0.5">
                       Configure dealership lead listings, pipeline stages, custom fields, and system masters.
                     </p>
                   </div>
@@ -2495,7 +2495,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     if (setActiveNav) setActiveNav('leads');
                     else setInternalActiveNav('leads');
                   }}
-                  className="h-[38px] px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-[12.5px] font-bold flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
+                  className="h-[38px] px-4 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary text-[13px] font-normal flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
                 >
                   <ArrowLeft size={15} />
                   <span>Back to Leads</span>
@@ -2504,7 +2504,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* LEAD LISTING SETTINGS SECTION (MATCHING media_1791200204230.png 100%) */}
               <div className="flex flex-col gap-4 mt-2">
-                <h2 className="text-[13px] font-extrabold text-slate-500 uppercase tracking-wider">
+                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
                   LEAD LISTING
                 </h2>
 
@@ -2514,43 +2514,43 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   {/* Card 1: Customize Listing Field */}
                   <div 
                     onClick={() => setSettingsSubView('customize-fields')}
-                    className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-[#1867FF]/40 transition-all flex items-center justify-between cursor-pointer group"
+                    className="bg-bg-surface border border-border-default/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-primary/40 transition-all flex items-center justify-between cursor-pointer group"
                   >
                     <div className="flex items-center gap-3.5">
-                      <LayoutGrid className="w-6 h-6 text-[#1867FF] shrink-0" strokeWidth={2.2} />
-                      <span className="text-[14.5px] font-bold text-slate-800 group-hover:text-[#1867FF] transition-colors">
+                      <LayoutGrid className="w-6 h-6 text-primary shrink-0" strokeWidth={2.2} />
+                      <span className="text-[14px] font-normal text-text-primary group-hover:text-primary transition-colors">
                         Customize Listing Field
                       </span>
                     </div>
-                    <ChevronRight size={18} className="text-slate-800 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
+                    <ChevronRight size={18} className="text-text-primary group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
                   </div>
 
                   {/* Card 2: Lead Stages */}
                   <div 
                     onClick={() => setSettingsSubView('lead-stages')}
-                    className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-[#1867FF]/40 transition-all flex items-center justify-between cursor-pointer group"
+                    className="bg-bg-surface border border-border-default/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-primary/40 transition-all flex items-center justify-between cursor-pointer group"
                   >
                     <div className="flex items-center gap-3.5">
-                      <FileText className="w-6 h-6 text-[#1867FF] shrink-0" strokeWidth={2.2} />
-                      <span className="text-[14.5px] font-bold text-slate-800 group-hover:text-[#1867FF] transition-colors">
+                      <FileText className="w-6 h-6 text-primary shrink-0" strokeWidth={2.2} />
+                      <span className="text-[14px] font-normal text-text-primary group-hover:text-primary transition-colors">
                         Lead Stages
                       </span>
                     </div>
-                    <ChevronRight size={18} className="text-slate-800 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
+                    <ChevronRight size={18} className="text-text-primary group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
                   </div>
 
                   {/* Card 3: Masters */}
                   <div 
                     onClick={() => setSettingsSubView('masters')}
-                    className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-[#1867FF]/40 transition-all flex items-center justify-between cursor-pointer group"
+                    className="bg-bg-surface border border-border-default/90 rounded-xl p-5 shadow-2xs hover:shadow-md hover:border-primary/40 transition-all flex items-center justify-between cursor-pointer group"
                   >
                     <div className="flex items-center gap-3.5">
-                      <FileText className="w-6 h-6 text-[#1867FF] shrink-0" strokeWidth={2.2} />
-                      <span className="text-[14.5px] font-bold text-slate-800 group-hover:text-[#1867FF] transition-colors">
+                      <FileText className="w-6 h-6 text-primary shrink-0" strokeWidth={2.2} />
+                      <span className="text-[14px] font-normal text-text-primary group-hover:text-primary transition-colors">
                         Masters
                       </span>
                     </div>
-                    <ChevronRight size={18} className="text-slate-800 group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
+                    <ChevronRight size={18} className="text-text-primary group-hover:translate-x-1 transition-transform" strokeWidth={2.5} />
                   </div>
 
                 </div>
@@ -2570,26 +2570,26 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setCardStatusFilter('all');
                     showToast('Showing all leads');
                   }}
-                  className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                  className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                     cardStatusFilter === 'all'
-                      ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                      : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                      ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                      : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Total Leads</span>
-                    <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#1867FF] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Total Leads</span>
+                    <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Users size={19} />
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[26px] font-black text-slate-900 tracking-tight">1,284</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                    <span className="text-[25px] font-normal text-text-primary tracking-tight">1,284</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-normal text-success-dark bg-success-container px-2 py-0.5 rounded-md">
                       <TrendingUp size={12} />
                       +12.4%
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                  <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                     <span>All Channels</span>
                   </div>
                 </div>
@@ -2600,25 +2600,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setCardStatusFilter(cardStatusFilter === 'open' ? 'all' : 'open');
                     showToast(cardStatusFilter === 'open' ? 'Showing all leads' : 'Filtering by Open leads');
                   }}
-                  className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                  className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                     cardStatusFilter === 'open'
-                      ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                      : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                      ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                      : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Open Leads</span>
-                    <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Open Leads</span>
+                    <div className="w-10 h-10 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Clock size={19} />
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[26px] font-black text-slate-900 tracking-tight">542</span>
-                    <span className="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
+                    <span className="text-[25px] font-normal text-text-primary tracking-tight">542</span>
+                    <span className="text-[11px] font-normal text-on-warning-container bg-warning-container px-2 py-0.5 rounded-md">
                       New
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                  <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                     <span>Action Required</span>
                   </div>
                 </div>
@@ -2629,25 +2629,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setCardStatusFilter(cardStatusFilter === 'in-discussion' ? 'all' : 'in-discussion');
                     showToast(cardStatusFilter === 'in-discussion' ? 'Showing all leads' : 'Filtering by In-discussion leads');
                   }}
-                  className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                  className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                     cardStatusFilter === 'in-discussion'
-                      ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                      : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                      ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                      : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">In-discussion</span>
-                    <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">In-discussion</span>
+                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                       <MessageSquare size={19} />
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[26px] font-black text-slate-900 tracking-tight">318</span>
-                    <span className="text-[11px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
+                    <span className="text-[25px] font-normal text-text-primary tracking-tight">318</span>
+                    <span className="text-[11px] font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                       In Progress
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                  <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                     <span>Negotiations</span>
                   </div>
                 </div>
@@ -2658,42 +2658,42 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setCardStatusFilter(cardStatusFilter === 'closed' ? 'all' : 'closed');
                     showToast(cardStatusFilter === 'closed' ? 'Showing all leads' : 'Filtering by Closed leads');
                   }}
-                  className={`rounded-[22px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
+                  className={`rounded-[20px] p-5 transition-all flex flex-col justify-between gap-3 group cursor-pointer ${
                     cardStatusFilter === 'closed'
-                      ? 'bg-blue-50/50 border-2 border-[#1867FF] ring-2 ring-[#1867FF]/20 shadow-md'
-                      : 'bg-white border border-slate-200/90 hover:border-[#1867FF]/40 shadow-2xs hover:shadow-md'
+                      ? 'bg-primary-container/50 border-2 border-primary ring-2 ring-primary/20 shadow-md'
+                      : 'bg-bg-surface border border-border-default/90 hover:border-primary/40 shadow-2xs hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-extrabold text-slate-500 uppercase tracking-wider">Closed Leads</span>
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">Closed Leads</span>
+                    <div className="w-10 h-10 rounded-xl bg-success-container text-success-dark flex items-center justify-center group-hover:scale-105 transition-transform">
                       <CheckCircle2 size={19} />
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[26px] font-black text-slate-900 tracking-tight">424</span>
-                    <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                    <span className="text-[25px] font-normal text-text-primary tracking-tight">424</span>
+                    <span className="text-[11px] font-normal text-on-success-container bg-success-container px-2 py-0.5 rounded-md">
                       Converted
                     </span>
                   </div>
-                  <div className="text-[11.5px] text-slate-400 font-semibold border-t border-slate-100 pt-2.5 flex items-center justify-between">
+                  <div className="text-[12px] text-text-tertiary font-normal border-t border-border-default pt-2.5 flex items-center justify-between">
                     <span>Finalized</span>
                   </div>
                 </div>
 
               </div>
 
-              <div className="bg-white border border-slate-200/90 rounded-[26px] p-6 shadow-2xs flex flex-col gap-5">
+              <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-6 shadow-2xs flex flex-col gap-5">
                 
                 {/* Top Control Bar Header (Redesigned 2-Row Layout - No Whitespace Gaps) */}
                 <div className="flex flex-col gap-4 pb-2">
                   {/* Row 1: Title & Subtitle on left, Primary Add Lead CTA on right */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-default">
                     <div>
-                      <h1 className="text-[22px] font-black text-slate-900 capitalize tracking-tight">
+                      <h1 className="text-[20px] font-normal text-text-primary capitalize tracking-tight">
                         {activeNav === 'lead-listing' ? 'Lead Listing' : activeNav.replace('-', ' ')}
                       </h1>
-                      <p className="text-[12px] text-slate-500 font-semibold mt-0.5">
+                      <p className="text-[12px] text-text-secondary font-normal mt-0.5">
                         Manage and track incoming dealership inquiries and lead allocations.
                       </p>
                     </div>
@@ -2701,7 +2701,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     {/* Add Lead CTA Button (Socionix Blue Theme) */}
                     <button 
                       onClick={() => setShowAddLeadModal(true)}
-                      className="h-[38px] px-4.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+                      className="h-[38px] px-4.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal flex items-center gap-1.5 shadow-md shadow-[#1867FF]/20 active:scale-95 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
                     >
                       <Plus size={15} />
                       <span>Add Lead</span>
@@ -2712,13 +2712,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     {/* Search Input */}
                     <div className="relative flex-1 min-w-[200px] max-w-[300px]">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-tertiary" />
                       <input
                         type="text"
                         placeholder="Search leads..."
                         value={tableSearch}
                         onChange={(e) => setTableSearch(e.target.value)}
-                        className="w-full h-[36px] pl-8.5 pr-3 rounded-xl border border-slate-200 bg-white text-[12.5px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] transition-all"
+                        className="w-full h-[36px] pl-8.5 pr-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                       />
                     </div>
 
@@ -2726,25 +2726,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Date Selector */}
                       <button 
                         onClick={() => setShowDateModal(true)}
-                        className="h-[36px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-2 cursor-pointer shadow-2xs transition-colors"
                       >
                         <span>01 Sep 2026 - 30 Sep 2026</span>
-                        <CalendarIcon size={14} className="text-slate-400" />
+                        <CalendarIcon size={14} className="text-text-tertiary" />
                       </button>
 
                       {/* Export Dropdown */}
                       <button 
                         onClick={() => showToast('Exported lead dataset (CSV)')}
-                        className="h-[36px] px-3 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                       >
                         <span>Export</span>
-                        <ChevronDown size={14} className="text-slate-500" />
+                        <ChevronDown size={14} className="text-text-secondary" />
                       </button>
 
                       {/* Bulk Upload Button */}
                       <button 
                         onClick={() => setShowBulkUploadModal(true)}
-                        className="h-[36px] px-3.5 rounded-xl border border-slate-200 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
+                        className="h-[36px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary flex items-center gap-1.5 cursor-pointer shadow-2xs transition-colors"
                       >
                         <Plus size={14} />
                         <span>Bulk Upload</span>
@@ -2753,7 +2753,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Settings Icon */}
                       <button 
                         onClick={() => showToast('Table view settings')}
-                        className="w-[36px] h-[36px] rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                        className="w-[36px] h-[36px] rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                         title="Settings"
                       >
                         <Settings size={15} />
@@ -2762,7 +2762,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       {/* Filter Icon */}
                       <button 
                         onClick={() => showToast('Filter criteria open')}
-                        className="w-[36px] h-[36px] rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
+                        className="w-[36px] h-[36px] rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:bg-bg-surface-secondary flex items-center justify-center cursor-pointer shadow-2xs transition-colors"
                         title="Filter"
                       >
                         <Filter size={15} />
@@ -2772,71 +2772,71 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 </div>
 
                 {/* Socionix Standard Table Container */}
-                <div className="overflow-x-auto custom-scrollbar border border-slate-200/90 rounded-[20px] bg-white shadow-2xs">
-                  <table className="w-full border-collapse text-left text-[12.5px] min-w-[1000px]">
+                <div className="overflow-x-auto custom-scrollbar border border-border-default/90 rounded-[20px] bg-bg-surface shadow-2xs">
+                  <table className="w-full border-collapse text-left text-[13px] min-w-[1000px]">
                     <thead>
-                      <tr className="bg-slate-50/90 border-b border-slate-200 text-[10.5px] font-black text-slate-500 uppercase tracking-widest select-none">
+                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-widest select-none">
                         <th className="py-3.5 px-4 w-12 text-center">
-                          <input type="checkbox" className="rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" />
+                          <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                         </th>
-                        <th className="py-3.5 px-4 font-black">Created On</th>
-                        <th className="py-3.5 px-4 font-black text-slate-800">Name</th>
-                        <th className="py-3.5 px-4 font-black">Phone</th>
-                        <th className="py-3.5 px-4 font-black">Business Type</th>
-                        <th className="py-3.5 px-4 font-black">Qualified</th>
-                        <th className="py-3.5 px-4 font-black">City</th>
-                        <th className="py-3.5 px-4 font-black">Product Name</th>
-                        <th className="py-3.5 px-4 font-black text-right">Actions</th>
+                        <th className="py-3.5 px-4 font-normal">Created On</th>
+                        <th className="py-3.5 px-4 font-normal text-text-primary">Name</th>
+                        <th className="py-3.5 px-4 font-normal">Phone</th>
+                        <th className="py-3.5 px-4 font-normal">Business Type</th>
+                        <th className="py-3.5 px-4 font-normal">Qualified</th>
+                        <th className="py-3.5 px-4 font-normal">City</th>
+                        <th className="py-3.5 px-4 font-normal">Product Name</th>
+                        <th className="py-3.5 px-4 font-normal text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                    <tbody className="divide-y divide-border-default font-normal text-text-secondary">
                       {filteredLeads.map((lead) => (
                         <tr 
                           key={lead.id}
                           onClick={() => setSelectedLead(lead)}
                           className={`group transition-colors cursor-pointer ${
                             lead.hasAlert 
-                              ? 'bg-rose-50/80 hover:bg-rose-100/70 text-rose-950' 
-                              : 'hover:bg-slate-50/80 bg-white text-slate-700'
+                              ? 'bg-error-container/80 hover:bg-error-container/70 text-rose-950' 
+                              : 'hover:bg-bg-surface-secondary/80 bg-bg-surface text-text-secondary'
                           }`}
                         >
                           <td className="py-3.5 px-4 text-center" onClick={(e) => e.stopPropagation()}>
-                            <input type="checkbox" className="rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer" />
+                            <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-slate-600 text-[12px]">{lead.date}</td>
-                          <td className="py-3.5 px-4 font-extrabold text-slate-900 text-[13px] group-hover:text-[#1867FF] transition-colors">{lead.name}</td>
-                          <td className="py-3.5 px-4 font-medium">
+                          <td className="py-3.5 px-4 font-normal text-text-secondary text-[12px]">{lead.date}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary text-[13px] group-hover:text-primary transition-colors">{lead.name}</td>
+                          <td className="py-3.5 px-4 font-normal">
                             <div className="flex items-center gap-1.5">
                               {lead.hasAlert && (
-                                <AlertCircle size={15} className="text-rose-600 shrink-0" />
+                                <AlertCircle size={15} className="text-on-error-container shrink-0" />
                               )}
-                              <span className={lead.hasAlert ? 'font-black text-rose-700' : 'text-slate-700'}>{lead.phone}</span>
+                              <span className={lead.hasAlert ? 'font-normal text-on-error-container' : 'text-text-secondary'}>{lead.phone}</span>
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-slate-800">{lead.businessType}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary">{lead.businessType}</td>
                           <td className="py-3.5 px-4">
-                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-normal border ${
                               lead.qualified === 'Yes' 
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                                ? 'bg-success-container text-on-success-container border-success/25' 
+                                : 'bg-bg-surface-secondary text-text-secondary border-border-default'
                             }`}>
                               {lead.qualified}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 font-medium text-slate-700">{lead.city}</td>
-                          <td className="py-3.5 px-4 font-bold text-slate-800">{lead.productName}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-secondary">{lead.city}</td>
+                          <td className="py-3.5 px-4 font-normal text-text-primary">{lead.productName}</td>
                           <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                             <div className="flex items-center justify-end gap-2">
                               <button 
                                 onClick={() => showToast(`View lead insights for ${lead.name}`)}
-                                className="text-blue-500 hover:text-blue-700 cursor-pointer p-1.5 rounded-lg hover:bg-blue-50 transition-colors" 
+                                className="text-primary-light hover:text-primary cursor-pointer p-1.5 rounded-lg hover:bg-primary-container transition-colors" 
                                 title="Analytics / Pulse"
                               >
                                 <TrendingUp size={16} />
                               </button>
                               <button 
                                 onClick={() => showToast(`Lead options for ${lead.name}`)}
-                                className="text-slate-400 hover:text-slate-700 cursor-pointer p-1.5 rounded-lg hover:bg-slate-100 transition-colors" 
+                                className="text-text-tertiary hover:text-text-secondary cursor-pointer p-1.5 rounded-lg hover:bg-bg-surface-secondary transition-colors" 
                                 title="More options"
                               >
                                 <MoreHorizontal size={16} />
@@ -2861,27 +2861,27 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* DATE RANGE SELECTION MODAL (MATCHING SOCIONIX & media_1791193126793.png 100%) */}
       {showDateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-2xl overflow-hidden flex flex-col">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-2xl overflow-hidden flex flex-col">
             
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-              <h3 className="text-[16px] font-extrabold text-slate-900 tracking-tight">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Select Date Range
               </h3>
               <button 
                 onClick={() => setShowDateModal(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-100"
+                className="text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer p-1 rounded-lg hover:bg-bg-surface-secondary"
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Modal Body: 2 Columns */}
-            <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white">
+            <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-border-default bg-bg-surface">
               
               {/* Left Column: Presets Sidebar */}
-              <div className="md:col-span-4 p-4 flex flex-col gap-1.5 bg-slate-50/50">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-1">Presets</span>
+              <div className="md:col-span-4 p-4 flex flex-col gap-1.5 bg-bg-page/50">
+                <span className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary px-3 mb-1">Presets</span>
                 {[
                   { id: 'Last 7 Days', label: 'Last 7 Days', from: '25 Sep 2026', to: '01 Oct 2026', range: { start: 25, end: 30 } },
                   { id: 'Last 14 Days', label: 'Last 14 Days', from: '18 Sep 2026', to: '01 Oct 2026', range: { start: 18, end: 30 } },
@@ -2899,10 +2899,10 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                         setSelectedToDate(preset.to);
                         setCalendarRange(preset.range);
                       }}
-                      className={`w-full px-3.5 py-2.5 rounded-xl text-left text-[13px] font-bold transition-all cursor-pointer flex items-center justify-between ${
+                      className={`w-full px-3.5 py-2.5 rounded-xl text-left text-[13px] font-normal transition-all cursor-pointer flex items-center justify-between ${
                         isActive 
-                          ? 'bg-[#1867FF] text-white shadow-md shadow-[#1867FF]/20' 
-                          : 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-900'
+                          ? 'bg-primary text-white shadow-md shadow-[#1867FF]/20' 
+                          : 'text-text-secondary hover:bg-border-default/60 hover:text-text-primary'
                       }`}
                     >
                       <span>{preset.label}</span>
@@ -2916,14 +2916,14 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               <div className="md:col-span-8 p-5 flex flex-col gap-4">
                 
                 {/* Month Navigator Header */}
-                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                  <button className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer">
+                <div className="flex items-center justify-between pb-2 border-b border-border-default">
+                  <button className="p-1.5 rounded-lg hover:bg-bg-surface-secondary text-text-secondary transition-colors cursor-pointer">
                     <ChevronLeft size={18} />
                   </button>
-                  <span className="text-[14px] font-extrabold text-slate-900 tracking-wide">
+                  <span className="text-[14px] font-normal text-text-primary tracking-wide">
                     {calendarMonth}
                   </span>
-                  <button className="p-1.5 rounded-lg hover:bg-slate-100 text-[#1867FF] transition-colors cursor-pointer">
+                  <button className="p-1.5 rounded-lg hover:bg-bg-surface-secondary text-primary transition-colors cursor-pointer">
                     <ChevronRight size={18} />
                   </button>
                 </div>
@@ -2931,7 +2931,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 {/* Days of Week */}
                 <div className="grid grid-cols-7 text-center">
                   {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
-                    <span key={d} className="text-[12px] font-extrabold text-slate-400 py-1">
+                    <span key={d} className="text-[12px] font-normal text-text-tertiary py-1">
                       {d}
                     </span>
                   ))}
@@ -2949,11 +2949,11 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     const isEnd = day === calendarRange.end;
                     const isInRange = day >= calendarRange.start && day <= calendarRange.end;
 
-                    let dayStyle = 'text-slate-700 hover:bg-slate-100 font-semibold rounded-lg';
+                    let dayStyle = 'text-text-secondary hover:bg-bg-surface-secondary font-normal rounded-lg';
                     if (isStart || isEnd) {
-                      dayStyle = 'bg-[#1867FF] text-white font-extrabold rounded-lg shadow-sm shadow-[#1867FF]/30';
+                      dayStyle = 'bg-primary text-white font-normal rounded-lg shadow-sm shadow-[#1867FF]/30';
                     } else if (isInRange) {
-                      dayStyle = 'bg-blue-50 text-[#1867FF] font-extrabold rounded-md';
+                      dayStyle = 'bg-primary-container text-primary font-normal rounded-md';
                     }
 
                     return (
@@ -2977,16 +2977,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 </div>
 
                 {/* From / To Selected Date Indicator */}
-                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 mt-2">
+                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border-default mt-2">
                   <div className="flex flex-col gap-1">
-                    <span className="text-[11px] font-bold text-slate-500 uppercase">From</span>
-                    <div className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[12px] font-bold text-slate-800">
+                    <span className="text-[11px] font-normal text-text-secondary uppercase">From</span>
+                    <div className="px-3 py-1.5 bg-bg-page border border-border-default rounded-xl text-[12px] font-normal text-text-primary">
                       {selectedFromDate}
                     </div>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[11px] font-bold text-slate-500 uppercase">To</span>
-                    <div className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[12px] font-bold text-slate-800">
+                    <span className="text-[11px] font-normal text-text-secondary uppercase">To</span>
+                    <div className="px-3 py-1.5 bg-bg-page border border-border-default rounded-xl text-[12px] font-normal text-text-primary">
                       {selectedToDate}
                     </div>
                   </div>
@@ -2997,15 +2997,15 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
-              <span className="text-[12px] font-semibold text-slate-500">
-                Selected: <strong className="text-slate-800">{selectedFromDate}</strong> to <strong className="text-slate-800">{selectedToDate}</strong>
+            <div className="px-6 py-3.5 bg-bg-page border-t border-border-default flex items-center justify-between shrink-0">
+              <span className="text-[12px] font-normal text-text-secondary">
+                Selected: <strong className="text-text-primary">{selectedFromDate}</strong> to <strong className="text-text-primary">{selectedToDate}</strong>
               </span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setShowDateModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-[13px] font-bold hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -3016,7 +3016,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setShowDateModal(false);
                     showToast(`Applied date filter: ${selectedFromDate} - ${selectedToDate}`);
                   }}
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
                 >
                   Apply
                 </button>
@@ -3030,16 +3030,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* CREATE A NEW LEAD MODAL (MATCHING IMAGE 100%) */}
       {showAddLeadModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-              <h3 className="text-[15px] font-bold text-slate-900 tracking-wide">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
+              <h3 className="text-[14px] font-normal text-text-primary tracking-wide">
                 CREATE A NEW LEAD
               </h3>
               <button 
                 onClick={() => setShowAddLeadModal(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-100"
+                className="text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer p-1 rounded-lg hover:bg-bg-surface-secondary"
               >
                 <X size={18} />
               </button>
@@ -3050,34 +3050,34 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               
               {/* Business Type * */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  Business Type <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  Business Type <span className="text-error">*</span>
                 </label>
                 <div className="relative">
                   <select
                     value={newLeadForm.businessType}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, businessType: e.target.value })}
-                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer"
+                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer"
                   >
                     <option value="Sales">Sales</option>
                     <option value="Pre-Owned">Pre-Owned</option>
                     <option value="Service">Service</option>
                     <option value="Finance">Finance</option>
                   </select>
-                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                 </div>
               </div>
 
               {/* Dealer * */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  Dealer <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  Dealer <span className="text-error">*</span>
                 </label>
                 <div className="relative">
                   <select
                     value={newLeadForm.dealer}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, dealer: e.target.value })}
-                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer"
+                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer"
                   >
                     <option value="" disabled>Enter Dealer</option>
                     <option value="Sai Service">Sai Service</option>
@@ -3086,28 +3086,28 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     <option value="Malpani Bajaj">Malpani Bajaj</option>
                     <option value="Apex Motors">Apex Motors</option>
                   </select>
-                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                 </div>
               </div>
 
               {/* First Name * */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  First Name <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  First Name <span className="text-error">*</span>
                 </label>
                 <input
                   type="text"
                   placeholder="Enter First Name"
                   value={newLeadForm.firstName}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, firstName: e.target.value })}
-                  className="w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-medium outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                  className="w-full h-[42px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary placeholder:font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                   required
                 />
               </div>
 
               {/* Middle Name */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
+                <label className="text-[13px] font-normal text-text-primary">
                   Middle Name
                 </label>
                 <input
@@ -3115,13 +3115,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   placeholder="Enter Middle Name"
                   value={newLeadForm.middleName}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, middleName: e.target.value })}
-                  className="w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-medium outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                  className="w-full h-[42px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary placeholder:font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
 
               {/* Last Name */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
+                <label className="text-[13px] font-normal text-text-primary">
                   Last Name
                 </label>
                 <input
@@ -3129,13 +3129,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   placeholder="Enter Last Name"
                   value={newLeadForm.lastName}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, lastName: e.target.value })}
-                  className="w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-medium outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                  className="w-full h-[42px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary placeholder:font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
 
               {/* Email */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
+                <label className="text-[13px] font-normal text-text-primary">
                   Email
                 </label>
                 <input
@@ -3143,35 +3143,35 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   placeholder="Enter Email"
                   value={newLeadForm.email}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, email: e.target.value })}
-                  className="w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-medium outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                  className="w-full h-[42px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary placeholder:font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
 
               {/* Phone * */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  Phone <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  Phone <span className="text-error">*</span>
                 </label>
                 <input
                   type="tel"
                   placeholder="Enter Phone"
                   value={newLeadForm.phone}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, phone: e.target.value })}
-                  className="w-full h-[42px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-medium outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF]"
+                  className="w-full h-[42px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary placeholder:font-normal outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                   required
                 />
               </div>
 
               {/* Lead Source * */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  Lead Source <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  Lead Source <span className="text-error">*</span>
                 </label>
                 <div className="relative">
                   <select
                     value={newLeadForm.leadSource}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, leadSource: e.target.value })}
-                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer"
+                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer"
                   >
                     <option value="Walk In">Walk In</option>
                     <option value="Website">Website</option>
@@ -3180,23 +3180,23 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     <option value="Hyperlocal">Hyperlocal</option>
                     <option value="Online Booking">Online Booking</option>
                   </select>
-                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                 </div>
               </div>
 
               {/* Modal Footer / Actions */}
-              <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0">
+              <div className="pt-4 mt-2 border-t border-border-default flex items-center justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowAddLeadModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-[13px] font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-extrabold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
                 >
                   Create Lead
                 </button>
@@ -3211,16 +3211,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* BULK UPLOAD MODAL (MATCHING SOCIONIX & media_1791193150833.png 100%) */}
       {showBulkUploadModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-              <h3 className="text-[16px] font-extrabold text-slate-900 tracking-tight">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Bulk Upload
               </h3>
               <button 
                 onClick={() => setShowBulkUploadModal(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-100"
+                className="text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer p-1 rounded-lg hover:bg-bg-surface-secondary"
               >
                 <X size={18} />
               </button>
@@ -3234,14 +3234,14 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 
                 {/* Lead Platform */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Lead Platform <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Lead Platform <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={bulkUploadForm.platform}
                       onChange={(e) => setBulkUploadForm({ ...bulkUploadForm, platform: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="">Select Platform</option>
                       <option value="Meta Ads">Meta Ads</option>
@@ -3249,20 +3249,20 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="Offline">Offline</option>
                       <option value="Partner Portal">Partner Portal</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Lead Source */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Lead Source <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Lead Source <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={bulkUploadForm.source}
                       onChange={(e) => setBulkUploadForm({ ...bulkUploadForm, source: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="">Select Source</option>
                       <option value="Walk In">Walk In</option>
@@ -3271,20 +3271,20 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="Hyperlocal">Hyperlocal</option>
                       <option value="Online Booking">Online Booking</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Lead Sub Source */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Lead Sub Source <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Lead Sub Source <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={bulkUploadForm.subSource}
                       onChange={(e) => setBulkUploadForm({ ...bulkUploadForm, subSource: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="">Select Sub Source</option>
                       <option value="Campaign Oct 2026">Campaign Oct 2026</option>
@@ -3292,7 +3292,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="Direct Referral">Direct Referral</option>
                       <option value="In-Store Banner">In-Store Banner</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
@@ -3303,7 +3303,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <button 
                   type="button"
                   onClick={() => showToast('Sample bulk upload Excel template downloaded')}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#1867FF] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[12px] font-normal text-primary hover:underline cursor-pointer"
                 >
                   <Download size={14} />
                   <span>Download sample file</span>
@@ -3311,7 +3311,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               </div>
 
               {/* Drag & Drop File Container */}
-              <div className="relative border-2 border-dashed border-blue-200 bg-blue-50/40 hover:bg-blue-50/70 transition-all rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer group">
+              <div className="relative border-2 border-dashed border-primary/25 bg-primary-container/40 hover:bg-primary-container/70 transition-all rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer group">
                 <input 
                   type="file" 
                   accept=".xlsx,.xls,.csv"
@@ -3323,31 +3323,31 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   }}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
                 />
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-md border border-blue-100 flex items-center justify-center text-[#1867FF] mb-3 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-bg-surface shadow-md border border-primary-container flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
                   <Upload size={22} />
                 </div>
                 {bulkFile ? (
-                  <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-xl border border-blue-200 shadow-2xs">
-                    <FileText size={16} className="text-[#1867FF]" />
-                    <span className="text-[13px] font-bold text-slate-800">{bulkFile.name}</span>
-                    <span className="text-[11px] font-semibold text-slate-400">({(bulkFile.size / 1024).toFixed(1)} KB)</span>
+                  <div className="flex items-center gap-2 bg-bg-surface px-4 py-2 rounded-xl border border-primary/25 shadow-2xs">
+                    <FileText size={16} className="text-primary" />
+                    <span className="text-[13px] font-normal text-text-primary">{bulkFile.name}</span>
+                    <span className="text-[11px] font-normal text-text-tertiary">({(bulkFile.size / 1024).toFixed(1)} KB)</span>
                     <button 
                       type="button" 
                       onClick={(e) => {
                         e.stopPropagation();
                         setBulkFile(null);
                       }} 
-                      className="text-slate-400 hover:text-rose-500 ml-1 cursor-pointer"
+                      className="text-text-tertiary hover:text-error ml-1 cursor-pointer"
                     >
                       <X size={14} />
                     </button>
                   </div>
                 ) : (
                   <>
-                    <p className="text-[14px] font-extrabold text-slate-800">
-                      Drag & drop files here or <span className="text-[#1867FF] underline">browse</span>
+                    <p className="text-[14px] font-normal text-text-primary">
+                      Drag & drop files here or <span className="text-primary underline">browse</span>
                     </p>
-                    <p className="text-[12px] font-medium text-slate-500 mt-1">
+                    <p className="text-[12px] font-normal text-text-secondary mt-1">
                       Supported file format: .xlsx Upto 5MB
                     </p>
                   </>
@@ -3375,7 +3375,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setBulkFile(null);
                     showToast('Bulk lead dataset uploaded successfully!');
                   }}
-                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-extrabold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
                 >
                   <Upload size={15} />
                   <span>Upload</span>
@@ -3383,15 +3383,15 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               </div>
 
               {/* Upload History Section */}
-              <div className="pt-4 border-t border-slate-200">
+              <div className="pt-4 border-t border-border-default">
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-[14px] font-extrabold text-slate-900 tracking-tight">
+                  <h4 className="text-[14px] font-normal text-text-primary tracking-tight">
                     Upload History
                   </h4>
                   <button 
                     type="button"
                     onClick={() => showToast('Upload history refreshed')}
-                    className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer flex items-center gap-1 text-[12px] font-bold"
+                    className="p-1.5 rounded-lg border border-border-default hover:bg-bg-surface-secondary text-text-secondary transition-colors cursor-pointer flex items-center gap-1 text-[12px] font-normal"
                     title="Refresh history"
                   >
                     <RotateCw size={14} />
@@ -3400,10 +3400,10 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 </div>
 
                 {/* History Table */}
-                <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                <div className="border border-border-default rounded-xl overflow-hidden shadow-2xs">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+                      <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
                         <th className="py-2.5 px-4">User Date & Time</th>
                         <th className="py-2.5 px-4">Status</th>
                         <th className="py-2.5 px-4">File</th>
@@ -3411,29 +3411,29 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                         <th className="py-2.5 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-[12px] font-semibold text-slate-700">
+                    <tbody className="divide-y divide-border-default text-[12px] font-normal text-text-secondary">
                       {bulkHistoryList.map((item) => (
-                        <tr key={item.id} className="hover:bg-slate-50/60 transition-colors">
+                        <tr key={item.id} className="hover:bg-bg-surface-secondary/60 transition-colors">
                           <td className="py-3 px-4">
-                            <div className="font-bold text-slate-800">{item.user}</div>
-                            <div className="text-[11px] text-slate-400 font-normal">{item.date}</div>
+                            <div className="font-normal text-text-primary">{item.user}</div>
+                            <div className="text-[11px] text-text-tertiary font-normal">{item.date}</div>
                           </td>
                           <td className="py-3 px-4">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-success-container text-on-success-container border border-success/60">
                               <CheckCircle2 size={12} />
                               <span className="capitalize">{item.status}</span>
                             </span>
                           </td>
-                          <td className="py-3 px-4 max-w-[200px] truncate font-medium text-slate-600" title={item.file}>
+                          <td className="py-3 px-4 max-w-[200px] truncate font-normal text-text-secondary" title={item.file}>
                             {item.file}
                           </td>
-                          <td className="py-3 px-4 font-bold text-slate-700">
+                          <td className="py-3 px-4 font-normal text-text-secondary">
                             {item.results}
                           </td>
                           <td className="py-3 px-4 text-right">
                             <button 
                               onClick={() => showToast(`Downloaded result log for ${item.file}`)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-[#1867FF] hover:bg-blue-50 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-text-tertiary hover:text-primary hover:bg-primary-container transition-colors cursor-pointer"
                               title="Download log"
                             >
                               <Download size={15} />
@@ -3456,16 +3456,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* ASSIGN TO MODAL (MATCHING media_1791195426996.png 100%) */}
       {showAssignModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-lg overflow-hidden flex flex-col">
             
             {/* Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-              <h3 className="text-[16px] font-extrabold text-slate-900 tracking-tight">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Assign
               </h3>
               <button 
                 onClick={() => setShowAssignModal(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-100"
+                className="text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer p-1 rounded-lg hover:bg-bg-surface-secondary"
               >
                 <X size={18} />
               </button>
@@ -3474,31 +3474,31 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             {/* Body */}
             <div className="p-6 space-y-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-extrabold text-slate-800">
-                  Business Type <span className="text-rose-500">*</span>
+                <label className="text-[13px] font-normal text-text-primary">
+                  Business Type <span className="text-error">*</span>
                 </label>
                 <div className="relative">
                   <select
                     value={assignForm.businessType}
                     onChange={(e) => setAssignForm({ ...assignForm, businessType: e.target.value })}
-                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                    className="w-full h-[42px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                   >
                     <option value="Shop pre owned">Shop pre owned</option>
                     <option value="Sales">Sales</option>
                     <option value="Service">Service</option>
                     <option value="Commercial Vehicles">Commercial Vehicles</option>
                   </select>
-                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                 </div>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div className="px-6 py-4 bg-bg-page/50 border-t border-border-default flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setShowAssignModal(false)}
-                className="px-5 py-2 rounded-xl border border-[#1867FF] text-[#1867FF] hover:bg-blue-50 text-[13px] font-bold transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-xl border border-primary text-primary hover:bg-primary-container text-[13px] font-normal transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -3508,7 +3508,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   setShowAssignModal(false);
                   showToast(`Lead assigned to ${assignForm.businessType} department`);
                 }}
-                className="px-6 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
+                className="px-6 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
               >
                 Next
               </button>
@@ -3523,29 +3523,29 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-xs p-4 animate-fade-in" onClick={() => setShowMoveToPopover(false)}>
           <div 
             onClick={(e) => e.stopPropagation()} 
-            className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-xs overflow-hidden flex flex-col p-4 gap-4 animate-scale-up"
+            className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-xs overflow-hidden flex flex-col p-4 gap-4 animate-scale-up"
           >
             {/* Header */}
-            <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <div className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary">
               STAGES AND STATUS
             </div>
 
             {/* Stages List */}
-            <div className="flex flex-col gap-1 text-[13px] font-semibold text-slate-700">
+            <div className="flex flex-col gap-1 text-[13px] font-normal text-text-secondary">
               {/* New Stage */}
               <button
                 onClick={() => setMoveToStage('New')}
                 className={`py-2.5 px-3.5 rounded-xl transition-all cursor-pointer flex items-center justify-between ${
                   moveToStage === 'New' 
-                    ? 'bg-sky-100/70 text-[#1867FF] font-bold' 
-                    : 'hover:bg-slate-50 text-slate-700'
+                    ? 'bg-sky-100/70 text-primary font-normal' 
+                    : 'hover:bg-bg-surface-secondary text-text-secondary'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span>New</span>
-                  {moveToStage === 'New' && <Check size={16} className="text-[#1867FF]" />}
+                  {moveToStage === 'New' && <Check size={16} className="text-primary" />}
                 </div>
-                <ChevronRight size={16} className={moveToStage === 'New' ? 'text-[#1867FF]' : 'text-slate-400'} />
+                <ChevronRight size={16} className={moveToStage === 'New' ? 'text-primary' : 'text-text-tertiary'} />
               </button>
 
               {/* In-discussion Stage */}
@@ -3553,12 +3553,12 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 onClick={() => setMoveToStage('In-discussion')}
                 className={`py-2.5 px-3.5 rounded-xl transition-all cursor-pointer flex items-center justify-between ${
                   moveToStage === 'In-discussion' 
-                    ? 'bg-sky-100/70 text-[#1867FF] font-bold' 
-                    : 'hover:bg-slate-50 text-slate-700'
+                    ? 'bg-sky-100/70 text-primary font-normal' 
+                    : 'hover:bg-bg-surface-secondary text-text-secondary'
                 }`}
               >
                 <span>In-discussion</span>
-                {moveToStage === 'In-discussion' && <Check size={16} className="text-[#1867FF]" />}
+                {moveToStage === 'In-discussion' && <Check size={16} className="text-primary" />}
               </button>
 
               {/* Closed Stage */}
@@ -3566,21 +3566,21 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 onClick={() => setMoveToStage('Closed')}
                 className={`py-2.5 px-3.5 rounded-xl transition-all cursor-pointer flex items-center justify-between ${
                   moveToStage === 'Closed' 
-                    ? 'bg-sky-100/70 text-[#1867FF] font-bold' 
-                    : 'hover:bg-slate-50 text-slate-700'
+                    ? 'bg-sky-100/70 text-primary font-normal' 
+                    : 'hover:bg-bg-surface-secondary text-text-secondary'
                 }`}
               >
                 <span>Closed</span>
-                {moveToStage === 'Closed' && <Check size={16} className="text-[#1867FF]" />}
+                {moveToStage === 'Closed' && <Check size={16} className="text-primary" />}
               </button>
             </div>
 
             {/* Footer Buttons */}
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div className="pt-3 border-t border-border-default flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setShowMoveToPopover(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-[12.5px] font-bold hover:bg-slate-50 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -3592,7 +3592,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   setActiveStage(moveToStage === 'New' ? 'new-open' : moveToStage === 'In-discussion' ? 'in-discussion' : 'closed');
                   showToast(`Lead moved to stage: ${moveToStage}`);
                 }}
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer"
               >
                 Save
               </button>
@@ -3605,16 +3605,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* QUALIFY LEAD MODAL (MATCHING media_1791195446107.png 100%) */}
       {showQualifyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
             
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-              <h3 className="text-[16px] font-extrabold text-slate-900 tracking-tight">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Qualify Lead
               </h3>
               <button 
                 onClick={() => setShowQualifyModal(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-100"
+                className="text-text-tertiary hover:text-text-secondary transition-colors cursor-pointer p-1 rounded-lg hover:bg-bg-surface-secondary"
               >
                 <X size={18} />
               </button>
@@ -3633,26 +3633,26 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 
                 {/* Business Type * */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Business Type <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Business Type <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.businessType}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, businessType: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="Shop pre owned">Shop pre owned</option>
                       <option value="Sales">Sales</option>
                       <option value="Service">Service</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* First Name */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     First Name
                   </label>
                   <input
@@ -3660,13 +3660,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter First Name"
                     value={qualifyForm.firstName}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, firstName: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs"
                   />
                 </div>
 
                 {/* Middle Name */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Middle Name
                   </label>
                   <input
@@ -3674,13 +3674,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter Middle Name"
                     value={qualifyForm.middleName}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, middleName: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs"
                   />
                 </div>
 
                 {/* Last Name */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Last Name
                   </label>
                   <input
@@ -3688,13 +3688,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter Last Name"
                     value={qualifyForm.lastName}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, lastName: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs"
                   />
                 </div>
 
                 {/* Email */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Email
                   </label>
                   <input
@@ -3702,13 +3702,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter Email"
                     value={qualifyForm.email}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, email: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs"
                   />
                 </div>
 
                 {/* Phone */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Phone
                   </label>
                   <input
@@ -3716,60 +3716,60 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter Phone"
                     value={qualifyForm.phone}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, phone: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs"
                   />
                 </div>
 
                 {/* Make * */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Make <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Make <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.make}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, make: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="Nissan">Nissan</option>
                       <option value="Toyota">Toyota</option>
                       <option value="Honda">Honda</option>
                       <option value="Hyundai">Hyundai</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Product ID */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Product ID
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.productId}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, productId: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="Nissan Altima">Nissan Altima</option>
                       <option value="Nissan Rogue">Nissan Rogue</option>
                       <option value="Toyota Camry">Toyota Camry</option>
                       <option value="Honda Civic">Honda Civic</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Trim Id */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Trim Id
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.trimId}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, trimId: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="">Enter Trim Id</option>
                       <option value="Base">Base</option>
@@ -3777,39 +3777,39 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="SL">SL</option>
                       <option value="Platinum">Platinum</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Dealer * */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Dealer <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Dealer <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.dealer}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, dealer: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="Vegas Motor Midtown | C1004">Vegas Motor Midtown | C1...</option>
                       <option value="Downtown Auto | C1001">Downtown Auto | C1001</option>
                       <option value="Eastside Motors | C1002">Eastside Motors | C1002</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Year Of Manufacturing * */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[12px] font-extrabold text-slate-700">
-                    Year Of Manufacturing <span className="text-rose-500">*</span>
+                  <label className="text-[12px] font-normal text-text-secondary">
+                    Year Of Manufacturing <span className="text-error">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={qualifyForm.yearOfManufacturing}
                       onChange={(e) => setQualifyForm({ ...qualifyForm, yearOfManufacturing: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="">Enter Year Of Manufacturing</option>
                       <option value="2026">2026</option>
@@ -3817,13 +3817,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="2024">2024</option>
                       <option value="2023">2023</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* Comment */}
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-[12px] font-extrabold text-slate-700">
+                  <label className="text-[12px] font-normal text-text-secondary">
                     Comment
                   </label>
                   <textarea
@@ -3831,25 +3831,25 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     placeholder="Enter Comment"
                     value={qualifyForm.comment}
                     onChange={(e) => setQualifyForm({ ...qualifyForm, comment: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] shadow-2xs resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-2xs resize-none"
                   />
                 </div>
 
               </div>
 
               {/* Modal Footer / Actions */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0">
+              <div className="pt-4 border-t border-border-default flex items-center justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowQualifyModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-[13px] font-extrabold hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-extrabold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
                 >
                   Qualify Lead
                 </button>
@@ -3864,21 +3864,21 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* CUSTOMIZE LISTING FIELD MODAL */}
       {showCustomizeFieldsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-lg overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
-                <LayoutGrid size={20} className="text-[#1867FF]" />
-                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Customize Listing Fields</h3>
+                <LayoutGrid size={20} className="text-primary" />
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customize Listing Fields</h3>
               </div>
               <button 
                 onClick={() => setShowCustomizeFieldsModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 cursor-pointer"
+                className="text-text-tertiary hover:text-text-secondary p-1 rounded-lg hover:bg-bg-surface-secondary cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
             <div className="p-6 flex flex-col gap-4">
-              <p className="text-[12.5px] text-slate-500 font-semibold">
+              <p className="text-[13px] text-text-secondary font-normal">
                 Toggle column visibility for the Lead Directory table.
               </p>
               <div className="grid grid-cols-2 gap-3 pt-1">
@@ -3894,23 +3894,23 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 ].map((col) => (
                   <label 
                     key={col.key}
-                    className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition-colors cursor-pointer select-none"
+                    className="flex items-center gap-3 p-3 rounded-xl border border-border-default bg-bg-page/50 hover:bg-bg-surface transition-colors cursor-pointer select-none"
                   >
                     <input 
                       type="checkbox" 
                       checked={(listingColumns as any)[col.key]}
                       onChange={(e) => setListingColumns({ ...listingColumns, [col.key]: e.target.checked })}
-                      className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                      className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                     />
-                    <span className="text-[13px] font-bold text-slate-800">{col.label}</span>
+                    <span className="text-[13px] font-normal text-text-primary">{col.label}</span>
                   </label>
                 ))}
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 bg-slate-50/50">
+            <div className="px-6 py-4 border-t border-border-default flex items-center justify-end gap-3 bg-bg-page/50">
               <button
                 onClick={() => setShowCustomizeFieldsModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-[12.5px] font-extrabold hover:bg-white cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface cursor-pointer"
               >
                 Cancel
               </button>
@@ -3919,7 +3919,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   setShowCustomizeFieldsModal(false);
                   showToast('Lead Listing field layout saved successfully!');
                 }}
-                className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-md shadow-[#1867FF]/20 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 cursor-pointer"
               >
                 Save Layout
               </button>
@@ -3931,47 +3931,47 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* LEAD STAGES CONFIGURATION MODAL */}
       {showLeadStagesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-lg overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
-                <FileText size={20} className="text-[#1867FF]" />
-                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">Lead Stages Workflow</h3>
+                <FileText size={20} className="text-primary" />
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Lead Stages Workflow</h3>
               </div>
               <button 
                 onClick={() => setShowLeadStagesModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 cursor-pointer"
+                className="text-text-tertiary hover:text-text-secondary p-1 rounded-lg hover:bg-bg-surface-secondary cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
             <div className="p-6 flex flex-col gap-4">
-              <p className="text-[12.5px] text-slate-500 font-semibold">
+              <p className="text-[13px] text-text-secondary font-normal">
                 Active pipeline progression levels for dealership inquiries.
               </p>
               <div className="flex flex-col gap-2.5">
                 {[
-                  { stage: '1. New Lead Received', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
-                  { stage: '2. Contacted & Screened', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+                  { stage: '1. New Lead Received', badge: 'bg-warning-container text-on-warning-container border-warning/30' },
+                  { stage: '2. Contacted & Screened', badge: 'bg-primary-container text-primary border-primary/25' },
                   { stage: '3. In Discussion / Negotiation', badge: 'bg-sky-50 text-sky-700 border-sky-200' },
-                  { stage: '4. Qualified Lead', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-                  { stage: '5. Deal Closed', badge: 'bg-slate-100 text-slate-700 border-slate-200' }
+                  { stage: '4. Qualified Lead', badge: 'bg-success-container text-on-success-container border-success/25' },
+                  { stage: '5. Deal Closed', badge: 'bg-bg-surface-secondary text-text-secondary border-border-default' }
                 ].map((item, idx) => (
                   <div 
                     key={idx}
-                    className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs"
+                    className="flex items-center justify-between p-3.5 rounded-xl border border-border-default bg-bg-surface shadow-2xs"
                   >
-                    <span className="text-[13px] font-bold text-slate-800">{item.stage}</span>
-                    <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${item.badge}`}>
+                    <span className="text-[13px] font-normal text-text-primary">{item.stage}</span>
+                    <span className={`text-[11px] font-normal px-2.5 py-0.5 rounded-full border ${item.badge}`}>
                       Active
                     </span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="px-6 py-4 border-t border-border-default flex items-center justify-between bg-bg-page/50">
               <button
                 onClick={() => showToast('Added new custom lead stage')}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-[#1867FF] text-[12.5px] font-extrabold flex items-center gap-1.5 hover:bg-blue-50/50 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-border-default bg-bg-surface text-primary text-[13px] font-normal flex items-center gap-1.5 hover:bg-primary-container/50 cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Stage</span>
@@ -3979,7 +3979,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowLeadStagesModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-[12.5px] font-extrabold hover:bg-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface cursor-pointer"
                 >
                   Close
                 </button>
@@ -3988,7 +3988,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setShowLeadStagesModal(false);
                     showToast('Lead stages configuration saved!');
                   }}
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-md shadow-[#1867FF]/20 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 cursor-pointer"
                 >
                   Save Workflow
                 </button>
@@ -4001,41 +4001,41 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* MASTERS CONFIGURATION MODAL */}
       {showMastersModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-lg overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
-                <FileText size={20} className="text-[#1867FF]" />
-                <h3 className="text-[16px] font-black text-slate-900 tracking-tight">System Masters</h3>
+                <FileText size={20} className="text-primary" />
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">System Masters</h3>
               </div>
               <button 
                 onClick={() => setShowMastersModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 cursor-pointer"
+                className="text-text-tertiary hover:text-text-secondary p-1 rounded-lg hover:bg-bg-surface-secondary cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
             <div className="p-6 flex flex-col gap-4">
-              <p className="text-[12.5px] text-slate-500 font-semibold">
+              <p className="text-[13px] text-text-secondary font-normal">
                 Manage master datasets for Business Types, Outlets, and Lead Sources.
               </p>
-              <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
-                <span className="px-3 py-1 bg-[#1867FF] text-white text-[11.5px] font-bold rounded-lg cursor-pointer">Business Types</span>
-                <span className="px-3 py-1 bg-slate-100 text-slate-600 text-[11.5px] font-bold rounded-lg hover:bg-slate-200 cursor-pointer" onClick={() => showToast('Switched to Outlets Master')}>Dealership Outlets</span>
-                <span className="px-3 py-1 bg-slate-100 text-slate-600 text-[11.5px] font-bold rounded-lg hover:bg-slate-200 cursor-pointer" onClick={() => showToast('Switched to Lead Sources Master')}>Lead Sources</span>
+              <div className="flex items-center gap-2 border-b border-border-default pb-2">
+                <span className="px-3 py-1 bg-primary text-white text-[12px] font-normal rounded-lg cursor-pointer">Business Types</span>
+                <span className="px-3 py-1 bg-bg-surface-secondary text-text-secondary text-[12px] font-normal rounded-lg hover:bg-border-default cursor-pointer" onClick={() => showToast('Switched to Outlets Master')}>Dealership Outlets</span>
+                <span className="px-3 py-1 bg-bg-surface-secondary text-text-secondary text-[12px] font-normal rounded-lg hover:bg-border-default cursor-pointer" onClick={() => showToast('Switched to Lead Sources Master')}>Lead Sources</span>
               </div>
               <div className="flex flex-col gap-2">
                 {['Shop Pre Owned', 'Sell Pre Owned', 'New Vehicle Purchase', 'Dealership Franchise'].map((masterItem, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50/50">
-                    <span className="text-[13px] font-bold text-slate-800">{masterItem}</span>
-                    <button onClick={() => showToast(`Edit master item: ${masterItem}`)} className="text-[11.5px] font-bold text-[#1867FF] hover:underline cursor-pointer">Edit</button>
+                  <div key={idx} className="flex items-center justify-between p-3 rounded-xl border border-border-default bg-bg-page/50">
+                    <span className="text-[13px] font-normal text-text-primary">{masterItem}</span>
+                    <button onClick={() => showToast(`Edit master item: ${masterItem}`)} className="text-[12px] font-normal text-primary hover:underline cursor-pointer">Edit</button>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="px-6 py-4 border-t border-border-default flex items-center justify-between bg-bg-page/50">
               <button
                 onClick={() => showToast('Add new Master Record modal')}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-[#1867FF] text-[12.5px] font-extrabold flex items-center gap-1.5 hover:bg-blue-50/50 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-border-default bg-bg-surface text-primary text-[13px] font-normal flex items-center gap-1.5 hover:bg-primary-container/50 cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Master</span>
@@ -4043,7 +4043,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setShowMastersModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-[12.5px] font-extrabold hover:bg-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-border-default text-text-secondary text-[13px] font-normal hover:bg-bg-surface cursor-pointer"
                 >
                   Close
                 </button>
@@ -4052,7 +4052,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     setShowMastersModal(false);
                     showToast('Master dataset updated successfully!');
                   }}
-                  className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-md shadow-[#1867FF]/20 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 cursor-pointer"
                 >
                   Save Master
                 </button>
@@ -4065,16 +4065,16 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
       {/* ADD CUSTOM STAGE MODAL (MATCHING media_1791201531409.png 100%) */}
       {showAddCustomStageModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200/90 shadow-2xl rounded-2xl w-full max-w-2xl overflow-hidden flex flex-col">
+          <div className="bg-bg-surface border border-border-default/90 shadow-2xl rounded-xl w-full max-w-2xl overflow-hidden flex flex-col">
             
             {/* Modal Header Bar with Light Background */}
-            <div className="px-6 py-4 bg-slate-100/70 border-b border-slate-200/80 flex items-center justify-between shrink-0">
-              <h3 className="text-[15px] font-bold text-slate-900 tracking-tight">
+            <div className="px-6 py-4 bg-bg-surface-secondary/70 border-b border-border-default/80 flex items-center justify-between shrink-0">
+              <h3 className="text-[14px] font-normal text-text-primary tracking-tight">
                 Add Custom Stage
               </h3>
               <button 
                 onClick={() => setShowAddCustomStageModal(false)}
-                className="text-slate-700 hover:text-slate-950 transition-colors cursor-pointer p-1 rounded-lg hover:bg-slate-200/60"
+                className="text-text-secondary hover:text-slate-950 transition-colors cursor-pointer p-1 rounded-lg hover:bg-border-default/60"
               >
                 <X size={18} strokeWidth={2.5} />
               </button>
@@ -4094,13 +4094,13 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 }
 
                 // Color badge helper
-                let bgStyle = 'bg-[#1867FF]';
+                let bgStyle = 'bg-primary';
                 let cName = customStageForm.stageColor;
                 if (cName === 'Green') bgStyle = 'bg-[#00FF00]';
                 else if (cName === 'Blue') bgStyle = 'bg-[#0000FF]';
                 else if (cName === 'Red') bgStyle = 'bg-[#FF0000]';
                 else if (cName === 'Yellow') bgStyle = 'bg-[#FFFF00]';
-                else if (cName === 'Gray') bgStyle = 'bg-slate-200 border border-slate-300';
+                else if (cName === 'Gray') bgStyle = 'bg-border-default border border-border-emphasis';
 
                 const newStage = {
                   id: `custom-${Date.now()}`,
@@ -4125,28 +4125,28 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 
                 {/* 1. Stage Name* */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-[13px] font-bold text-slate-800">
-                    Stage Name<span className="text-slate-900">*</span>
+                  <label className="text-[13px] font-normal text-text-primary">
+                    Stage Name<span className="text-text-primary">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Stage Name*"
                     value={customStageForm.stageName}
                     onChange={(e) => setCustomStageForm({ ...customStageForm, stageName: e.target.value })}
-                    className="w-full h-[40px] px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] transition-all shadow-2xs"
+                    className="w-full h-[40px] px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-2xs"
                   />
                 </div>
 
                 {/* 2. Stage Color* */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-[13px] font-bold text-slate-800">
-                    Stage Color<span className="text-slate-900">*</span>
+                  <label className="text-[13px] font-normal text-text-primary">
+                    Stage Color<span className="text-text-primary">*</span>
                   </label>
                   <div className="relative">
                     <select
                       value={customStageForm.stageColor}
                       onChange={(e) => setCustomStageForm({ ...customStageForm, stageColor: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="" disabled hidden>Stage Color*</option>
                       <option value="Green">Green</option>
@@ -4155,26 +4155,26 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       <option value="Red">Red</option>
                       <option value="Gray">Gray</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
                 {/* 3. Manual */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-[13px] font-bold text-slate-800">
+                  <label className="text-[13px] font-normal text-text-primary">
                     Manual
                   </label>
                   <div className="relative">
                     <select
                       value={customStageForm.manual}
                       onChange={(e) => setCustomStageForm({ ...customStageForm, manual: e.target.value })}
-                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-[#1867FF]/20 focus:border-[#1867FF] appearance-none cursor-pointer shadow-2xs"
+                      className="w-full h-[40px] px-3.5 pr-9 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none cursor-pointer shadow-2xs"
                     >
                       <option value="" disabled hidden>Select Manual</option>
                       <option value="Yes">Yes</option>
                       <option value="No">No</option>
                     </select>
-                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
                   </div>
                 </div>
 
@@ -4185,14 +4185,14 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <button
                   type="button"
                   onClick={() => setShowAddCustomStageModal(false)}
-                  className="h-[38px] px-5 rounded-xl border border-slate-200 bg-white text-slate-800 text-[13px] font-bold hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="h-[38px] px-5 rounded-xl border border-border-default bg-bg-surface text-text-primary text-[13px] font-normal hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="h-[38px] px-6 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[13px] font-bold shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
+                  className="h-[38px] px-6 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-md shadow-[#1867FF]/20 transition-all cursor-pointer active:scale-95"
                 >
                   Add
                 </button>

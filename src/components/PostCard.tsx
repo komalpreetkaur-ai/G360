@@ -87,16 +87,16 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
   const cardBorderClass = post.isClone
     ? 'border-dashed border-sky-400 bg-sky-50/15 shadow-sm hover:border-primary'
     : post.status === 'Draft'
-    ? 'border-dashed border-amber-300 bg-amber-50/20 shadow-sm hover:border-amber-400'
+    ? 'border-dashed border-warning/40 bg-warning-container/20 shadow-sm hover:border-warning'
     : post.status === 'Rejected'
-    ? 'border-red-200 bg-red-50/5 shadow-sm hover:border-red-400'
+    ? 'border-error/30 bg-error-container/5 shadow-sm hover:border-error'
     : post.postedBy === 'Editor' && post.status === 'Pending'
-    ? 'border-amber-250 bg-amber-50/5 shadow-sm hover:border-amber-400'
-    : 'border-border-default bg-white shadow-sm hover:border-primary';
+    ? 'border-warning/35 bg-warning-container/5 shadow-sm hover:border-warning'
+    : 'border-border-default bg-bg-surface shadow-sm hover:border-primary';
 
   return (
     <div 
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-full ${cardBorderClass}`}
+      className={`group relative flex flex-col overflow-hidden rounded-xl border transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer h-full ${cardBorderClass}`}
       onClick={onClick}
       tabIndex={0}
       role="button"
@@ -108,13 +108,13 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
              {getPlatformIcon(post.platform)}
           </div>
           <div>
-            <div className="text-[13px] font-medium text-text-primary leading-tight">{post.accountName}</div>
+            <div className="text-[13px] font-normal text-text-primary leading-tight">{post.accountName}</div>
             <div className="text-[11px] text-text-tertiary mt-0.5 leading-none">{post.date}</div>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 rounded-[6px] bg-bg-page px-2 py-1 text-text-secondary shrink-0">
+        <div className="flex items-center gap-1.5 rounded-md bg-bg-page px-2 py-1 text-text-secondary shrink-0">
           {getTypeIcon(post.type)}
-          <span className="text-[11px] font-medium uppercase tracking-wider">{post.type.replace('_', ' ').toLowerCase()}</span>
+          <span className="text-[11px] font-normal uppercase tracking-wider">{post.type.replace('_', ' ').toLowerCase()}</span>
         </div>
       </div>
 
@@ -122,26 +122,26 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
       <div className="relative w-full aspect-square overflow-hidden bg-bg-surface-secondary shrink-0">
         <div className="absolute top-2 left-2 z-10 flex gap-1.5 select-none">
           {post.isClone ? (
-            <div className="px-2 py-0.5 rounded-[6px] bg-[#E0F2FE]/95 backdrop-blur-sm text-[#0369A1] border border-[#BAE6FD] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center select-none">
+            <div className="px-2 py-0.5 rounded-md bg-[#E0F2FE]/95 backdrop-blur-sm text-[#0369A1] border border-[#BAE6FD] text-[10px] font-normal uppercase tracking-wider shadow-sm flex items-center select-none">
               Duplicate
             </div>
           ) : (
             post.status === 'Draft' && (
-              <div className="px-2 py-0.5 rounded-[6px] bg-amber-100/95 backdrop-blur-sm text-amber-700 border border-amber-200 text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
+              <div className="px-2 py-0.5 rounded-md bg-warning-container/95 backdrop-blur-sm text-on-warning-container border border-warning/30 text-[10px] font-normal uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
                 <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 Draft
               </div>
             )
           )}
           {post.postedBy === 'Editor' && post.status === 'Pending' && (
-            <div className="px-2.5 py-1 rounded-[6px] bg-amber-500/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-amber-400 select-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <div className="px-2.5 py-1 rounded-md bg-warning/95 backdrop-blur-sm text-white text-[10px] font-normal uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-warning select-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-bg-surface animate-pulse" />
               Pending Approval
             </div>
           )}
           {post.status === 'Rejected' && (
-            <div className="px-2.5 py-1 rounded-[6px] bg-red-600/95 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-red-500 select-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <div className="px-2.5 py-1 rounded-md bg-error-strong/95 backdrop-blur-sm text-white text-[10px] font-normal uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-error select-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-bg-surface" />
               Rejected
             </div>
           )}
@@ -149,8 +149,8 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
         {imageError ? (
           <div className="w-full h-full flex flex-col items-center justify-center bg-bg-surface-secondary text-text-tertiary gap-1.5 select-none border-b border-border-default">
-            <ImageIcon className="w-8 h-8 text-slate-300" strokeWidth={1.5} />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary">Preview not available</span>
+            <ImageIcon className="w-8 h-8 text-text-tertiary" strokeWidth={1.5} />
+            <span className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">Preview not available</span>
           </div>
         ) : (
           <img 
@@ -170,7 +170,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
         {(post.type === 'REEL' || post.type === 'STORY' || post.type === 'COVER_IMAGE') && (
           <div className="absolute inset-x-0 bottom-0 top-auto h-16 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none z-10">
-            <div className="absolute bottom-2.5 right-2.5 text-white flex items-center gap-1.5 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-semibold tracking-wide drop-shadow-md select-none">
+            <div className="absolute bottom-2.5 right-2.5 text-white flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm border border-white/10 text-[11px] font-normal tracking-wide drop-shadow-md select-none">
                {post.type !== 'COVER_IMAGE' && <Play className="w-3.5 h-3.5" fill="currentColor" />}
                <span>
                  {post.type === 'REEL' ? 'Reel' : post.type === 'STORY' ? 'Story' : 'Cover'}
@@ -199,7 +199,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
               {imagesList.map((_, idx) => (
                 <div 
                   key={idx} 
-                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${idx === currentImageIndex ? 'bg-white scale-110' : 'bg-white/50'}`} 
+                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${idx === currentImageIndex ? 'bg-bg-surface scale-110' : 'bg-bg-surface/50'}`} 
                 />
               ))}
             </div>
@@ -207,7 +207,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
         )}
 
         {/* Quick action pill on hover */}
-        <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-white/95 backdrop-blur-sm p-1 rounded-full border border-border-default/50 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-out shadow-sm delay-75 transform translate-y-1 group-hover:translate-y-0 z-30">
+        <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-bg-surface/95 backdrop-blur-sm p-1 rounded-full border border-border-default/50 opacity-0 group-hover:opacity-100 transition-opacity duration-150 ease-out shadow-sm delay-75 transform translate-y-1 group-hover:translate-y-0 z-30">
           <button 
             onClick={(e) => {
               e.stopPropagation();
@@ -233,7 +233,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
               e.stopPropagation();
               onDelete?.(post);
             }}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-red-50 hover:text-red-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-text-secondary hover:bg-error-container hover:text-on-error-container transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
             title="Delete post"
           >
             <Trash2 className="w-4 h-4" />
@@ -248,11 +248,11 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
         </p>
 
         <div className="flex gap-2">
-          <div className="flex items-center gap-1.5 rounded-[6px] border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
+          <div className="flex items-center gap-1.5 rounded-md border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
             <Send className="w-3.5 h-3.5" />
             <span>{post.outletsCount} Outlets</span>
           </div>
-          <div className="flex items-center gap-1.5 rounded-[6px] border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
+          <div className="flex items-center gap-1.5 rounded-md border border-border-default px-2 py-1 text-[11px] text-text-tertiary">
             <Tag className="w-3.5 h-3.5" />
             <span>{post.category}</span>
           </div>
@@ -262,22 +262,22 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
         {(displayReach || displayER) && (
           <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-border-default/60 select-none">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Post Reach</span>
-              <span className="text-[13.5px] font-bold text-text-primary leading-tight">{displayReach || '15.1K'}</span>
+              <span className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">Post Reach</span>
+              <span className="text-[14px] font-normal text-text-primary leading-tight">{displayReach || '15.1K'}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
-              <span className="text-[13.5px] font-bold text-emerald-600 leading-tight">{displayER || '3.6%'}</span>
+              <span className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
+              <span className="text-[14px] font-normal text-success-dark leading-tight">{displayER || '3.6%'}</span>
             </div>
           </div>
         )}
       </div>
 
       {/* FOOTER ZONE */}
-      <div className="flex items-center justify-between border-t border-border-default px-3 py-2.5 bg-white shrink-0 mt-auto select-none">
+      <div className="flex items-center justify-between border-t border-border-default px-3 py-2.5 bg-bg-surface shrink-0 mt-auto select-none">
         <div className="flex items-center gap-1.5 text-[11px] text-text-tertiary">
           <User className="w-3 h-3" />
-          <span className="font-medium truncate max-w-[100px]">{post.postedBy}</span>
+          <span className="font-normal truncate max-w-[100px]">{post.postedBy}</span>
         </div>
         
         <div className="flex items-center">
@@ -289,7 +289,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
                   e.stopPropagation();
                   onApprove?.(post);
                 }}
-                className="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 border border-emerald-200 text-[10px] font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+                className="px-3 py-1.5 rounded-full bg-success-container text-on-success-container hover:bg-success-container hover:text-on-success-container border border-success/25 text-[10px] font-normal transition-all cursor-pointer shadow-xs active:scale-95"
               >
                 Approve
               </button>
@@ -299,7 +299,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
                   e.stopPropagation();
                   onReject?.(post);
                 }}
-                className="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 text-[10px] font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+                className="px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error-container hover:text-on-error-container border border-error/30 text-[10px] font-normal transition-all cursor-pointer shadow-xs active:scale-95"
               >
                 Reject
               </button>
@@ -307,19 +307,19 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
           ) : (
             <>
               {hasMixedStatuses ? (
-                <div className="flex items-center gap-1.5 bg-[#E3F0FC] border border-[#BAE0FF]/45 rounded-full p-0.5 pr-2.5 shadow-xs text-[#1976D2]">
-                  <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden flex shrink-0 ml-1.5">
+                <div className="flex items-center gap-1.5 bg-[#E3F0FC] border border-[#BAE0FF]/45 rounded-full p-0.5 pr-2.5 shadow-xs text-primary">
+                  <div className="w-12 h-1.5 bg-bg-surface-secondary rounded-full overflow-hidden flex shrink-0 ml-1.5">
                     {cardApproved > 0 && (
-                      <div style={{ width: `${(cardApproved / postOutlets.length) * 100}%` }} className="bg-emerald-500 h-full" />
+                      <div style={{ width: `${(cardApproved / postOutlets.length) * 100}%` }} className="bg-success h-full" />
                     )}
                     {cardPending > 0 && (
-                      <div style={{ width: `${(cardPending / postOutlets.length) * 100}%` }} className="bg-amber-400 h-full" />
+                      <div style={{ width: `${(cardPending / postOutlets.length) * 100}%` }} className="bg-warning h-full" />
                     )}
                     {cardRejected > 0 && (
-                      <div style={{ width: `${(cardRejected / postOutlets.length) * 100}%` }} className="bg-rose-500 h-full" />
+                      <div style={{ width: `${(cardRejected / postOutlets.length) * 100}%` }} className="bg-error h-full" />
                     )}
                   </div>
-                  <span className="text-[10px] font-bold leading-none shrink-0 ml-0.5 select-none whitespace-nowrap">
+                  <span className="text-[10px] font-normal leading-none shrink-0 ml-0.5 select-none whitespace-nowrap">
                     Publishing ({cardApproved}/{postOutlets.length})
                   </span>
                 </div>
@@ -327,38 +327,38 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
                 <>
                   {post.status === 'Published' && (
                     post.publishedCount === post.totalCount ? (
-                      <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-medium text-on-success-container flex items-center gap-1.5">
+                      <div className="rounded-full bg-success-container px-2.5 py-1 text-[11px] font-normal text-on-success-container flex items-center gap-1.5">
                         Published ({post.publishedCount}/{post.totalCount})
                       </div>
                     ) : (
-                      <div className="rounded-full bg-[#E3F0FC] px-2.5 py-1 text-[11px] font-medium text-[#1976D2] border border-[#BAE0FF]/45 flex items-center gap-1.5">
+                      <div className="rounded-full bg-[#E3F0FC] px-2.5 py-1 text-[11px] font-normal text-primary border border-[#BAE0FF]/45 flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#1976D2] animate-pulse" />
                         Publishing ({post.publishedCount}/{post.totalCount})
                       </div>
                     )
                   )}
                   {post.postedBy === 'Editor' && post.status === 'Pending' && (
-                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-normal text-on-warning-container flex items-center gap-1.5">
                       Pending Approval ({post.totalCount})
                     </div>
                   )}
                   {!(post.postedBy === 'Editor') && post.status === 'Pending' && (
-                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-medium text-on-warning-container flex items-center gap-1.5">
+                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-normal text-on-warning-container flex items-center gap-1.5">
                       Pending ({post.totalCount})
                     </div>
                   )}
                   {post.status === 'Failed' && (
-                    <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-medium text-on-error-container flex items-center gap-1.5">
+                    <div className="rounded-full bg-error-container px-2.5 py-1 text-[11px] font-normal text-on-error-container flex items-center gap-1.5">
                       Failed ({post.totalCount})
                     </div>
                   )}
                   {post.status === 'Draft' && (
-                    <div className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-700 flex items-center gap-1.5">
+                    <div className="rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-normal text-on-warning-container flex items-center gap-1.5">
                       Draft — unsaved
                     </div>
                   )}
                   {post.status === 'Rejected' && (
-                    <div className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700 flex items-center gap-1.5 border border-slate-200/50">
+                    <div className="rounded-full bg-bg-surface-secondary px-2.5 py-1 text-[11px] font-normal text-text-secondary flex items-center gap-1.5 border border-border-default/50">
                       Rejected ({post.totalCount})
                     </div>
                   )}

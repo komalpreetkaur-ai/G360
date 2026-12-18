@@ -50,14 +50,14 @@ function CompletionPill({
 }) {
   const cls =
     value >= 80
-      ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+      ? 'bg-success-container text-on-success-container border-success/80'
       : value === 0
-      ? 'bg-red-50 text-red-700 border-red-200/80'
-      : 'bg-amber-50 text-amber-700 border-amber-200/80';
+      ? 'bg-error-container text-on-error-container border-error/80'
+      : 'bg-warning-container text-on-warning-container border-warning/80';
   return (
     <span
       className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] ${
-        regular ? 'font-normal' : 'font-extrabold'
+        regular ? 'font-normal' : 'font-normal'
       } border ${cls}`}
     >
       {value}%
@@ -69,8 +69,8 @@ function StatusMark({ done, regular = false }: { done: boolean; regular?: boolea
   return done ? (
     <span
       className={`inline-flex items-center gap-1 text-[12px] ${
-        regular ? 'font-normal' : 'font-bold'
-      } text-emerald-700`}
+        regular ? 'font-normal' : 'font-normal'
+      } text-on-success-container`}
     >
       <CheckCircle2 size={13} />
       <span>Done</span>
@@ -78,8 +78,8 @@ function StatusMark({ done, regular = false }: { done: boolean; regular?: boolea
   ) : (
     <span
       className={`inline-flex items-center gap-1 text-[12px] ${
-        regular ? 'font-normal' : 'font-semibold'
-      } text-slate-400`}
+        regular ? 'font-normal' : 'font-normal'
+      } text-text-tertiary`}
     >
       <Clock size={12} />
       <span>Pending</span>
@@ -364,19 +364,19 @@ export function AccountOnboardingTab({
             setFilterMenuSearch('');
             setOpenFilterMenu((prev) => (prev === label ? null : label));
           }}
-          className={`relative z-40 w-full h-9 px-3 rounded-lg border bg-white text-[12.5px] font-medium flex items-center justify-between gap-2 outline-none transition-all cursor-pointer ${
+          className={`relative z-40 w-full h-9 px-3 rounded-lg border bg-bg-surface text-[13px] font-normal flex items-center justify-between gap-2 outline-none transition-all cursor-pointer ${
             isOpen
-              ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-slate-900'
+              ? 'border-primary ring-2 ring-primary/15 text-text-primary'
               : value
-              ? 'border-[#1867FF]/50 bg-blue-50/30 text-slate-900 font-semibold'
-              : 'border-slate-200 hover:border-slate-300 text-slate-600'
+              ? 'border-primary/50 bg-primary-container/30 text-text-primary font-normal'
+              : 'border-border-default hover:border-border-emphasis text-text-secondary'
           }`}
         >
           <span className="truncate text-left">{value || label}</span>
           <ChevronDown
             size={13}
             className={`shrink-0 transition-transform duration-150 ${
-              isOpen ? 'rotate-180 text-[#1867FF]' : 'text-slate-500'
+              isOpen ? 'rotate-180 text-primary' : 'text-text-secondary'
             }`}
           />
         </button>
@@ -385,14 +385,14 @@ export function AccountOnboardingTab({
           <div
             role="listbox"
             aria-label={`${label} options`}
-            className="absolute left-0 top-full mt-1.5 min-w-full w-56 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 overflow-hidden"
+            className="absolute left-0 top-full mt-1.5 min-w-full w-56 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1.5 z-40 overflow-hidden"
           >
             {showSearch && (
-              <div className="px-2 pb-1.5 mb-1 border-b border-slate-100">
+              <div className="px-2 pb-1.5 mb-1 border-b border-border-default">
                 <div className="relative">
                   <Search
                     size={12.5}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-tertiary"
                   />
                   <input
                     type="text"
@@ -400,7 +400,7 @@ export function AccountOnboardingTab({
                     onChange={(e) => setFilterMenuSearch(e.target.value)}
                     placeholder={`Search ${label.toLowerCase()}...`}
                     autoFocus
-                    className="w-full h-8 pl-7 pr-2 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                    className="w-full h-8 pl-7 pr-2 rounded-lg border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[12px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
                   />
                 </div>
               </div>
@@ -416,18 +416,18 @@ export function AccountOnboardingTab({
                   setOpenFilterMenu(null);
                   setFilterMenuSearch('');
                 }}
-                className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between transition-colors cursor-pointer ${
+                className={`w-full px-2.5 py-2 rounded-lg text-left text-[13px] flex items-center justify-between transition-colors cursor-pointer ${
                   value === ''
-                    ? 'bg-blue-50 text-[#1867FF] font-bold'
-                    : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-primary-container text-primary font-normal'
+                    : 'text-text-secondary font-normal hover:bg-bg-surface-secondary hover:text-text-primary'
                 }`}
               >
                 <span className="truncate">All {label}</span>
-                {value === '' && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                {value === '' && <Check size={13} className="text-primary shrink-0" />}
               </button>
 
               {visibleOptions.length === 0 ? (
-                <div className="px-3 py-2 text-[12px] text-slate-400 text-center">
+                <div className="px-3 py-2 text-[12px] text-text-tertiary text-center">
                   No matches
                 </div>
               ) : (
@@ -444,14 +444,14 @@ export function AccountOnboardingTab({
                         setOpenFilterMenu(null);
                         setFilterMenuSearch('');
                       }}
-                      className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                      className={`w-full px-2.5 py-2 rounded-lg text-left text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-blue-50 text-[#1867FF] font-bold'
-                          : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                          ? 'bg-primary-container text-primary font-normal'
+                          : 'text-text-secondary font-normal hover:bg-bg-surface-secondary hover:text-text-primary'
                       }`}
                     >
                       <span className="truncate">{opt}</span>
-                      {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                      {active && <Check size={13} className="text-primary shrink-0" />}
                     </button>
                   );
                 })
@@ -466,10 +466,10 @@ export function AccountOnboardingTab({
   return (
     <div className="space-y-4">
       {/* Scope Header */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-[16px] font-black text-slate-900 tracking-tight">
+            <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
               Onboarding Dashboard
             </h3>
           </div>
@@ -498,7 +498,7 @@ export function AccountOnboardingTab({
           <button
             type="button"
             onClick={handleApplyFilters}
-            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-[#1867FF] text-white text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
+            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-primary text-white text-[13px] font-normal transition-colors cursor-pointer shrink-0"
           >
             Apply
           </button>
@@ -506,12 +506,12 @@ export function AccountOnboardingTab({
           <button
             type="button"
             onClick={handleClearFilters}
-            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-[#1867FF] text-white text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
+            className="h-9 px-3.5 rounded-lg bg-[#2D7FF9] hover:bg-primary text-white text-[13px] font-normal transition-colors cursor-pointer shrink-0"
           >
             Clear
           </button>
 
-          <span className="h-6 w-px bg-slate-200 hidden sm:inline-block shrink-0" />
+          <span className="h-6 w-px bg-border-default hidden sm:inline-block shrink-0" />
 
           {/* Date Range Picker Pill */}
           <div className="relative shrink-0">
@@ -519,14 +519,14 @@ export function AccountOnboardingTab({
               type="button"
               aria-label="Onboarding date filter"
               onClick={() => setIsDateMenuOpen((v) => !v)}
-              className={`h-9 px-3.5 rounded-full border bg-white hover:bg-blue-50/40 text-slate-800 text-[12.5px] font-normal inline-flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
+              className={`h-9 px-3.5 rounded-full border bg-bg-surface hover:bg-primary-container/40 text-text-primary text-[13px] font-normal inline-flex items-center gap-2 cursor-pointer transition-all whitespace-nowrap ${
                 isDateMenuOpen
-                  ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                  ? 'border-primary ring-2 ring-primary/15 text-primary'
                   : 'border-[#2D7FF9]'
               }`}
             >
               <span>{dateRange}</span>
-              <Calendar size={14} className={isDateMenuOpen ? 'text-[#1867FF]' : 'text-slate-600'} />
+              <Calendar size={14} className={isDateMenuOpen ? 'text-primary' : 'text-text-secondary'} />
             </button>
 
             {isDateMenuOpen && (
@@ -538,11 +538,11 @@ export function AccountOnboardingTab({
                 <div
                   role="dialog"
                   aria-label="Onboarding date range picker"
-                  className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-white border border-slate-200/90 shadow-2xl shadow-slate-900/15 rounded-[24px] z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 w-[min(340px,calc(100vw-2rem))] md:w-[630px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
+                  className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 bg-bg-surface border border-border-default/90 shadow-lg shadow-slate-900/15 rounded-xl z-50 overflow-hidden flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border-default w-[min(340px,calc(100vw-2rem))] md:w-[630px] max-h-[80dvh] overflow-y-auto md:max-h-none md:overflow-visible"
                 >
                   {/* Left Side: PRESET PERIODS */}
-                  <div className="w-full md:w-[230px] bg-slate-50/70 py-4.5 px-3 flex flex-col shrink-0">
-                    <div className="px-3 pb-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                  <div className="w-full md:w-[230px] bg-bg-page/70 py-4.5 px-3 flex flex-col shrink-0">
+                    <div className="px-3 pb-3 text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
                       PRESET PERIODS
                     </div>
                     <div className="flex flex-col gap-1 w-full">
@@ -567,13 +567,13 @@ export function AccountOnboardingTab({
                             }}
                             className={`flex items-center justify-between py-2.5 px-3.5 rounded-xl cursor-pointer text-[12px] whitespace-nowrap transition-all text-left focus:outline-none ${
                               isActive
-                                ? 'bg-blue-50/90 text-[#1867FF] font-black border border-blue-100/80 shadow-2xs'
-                                : 'text-slate-700 hover:bg-slate-100/70 font-bold border border-transparent hover:text-slate-900'
+                                ? 'bg-primary-container/90 text-primary font-normal border border-primary-container/80 shadow-2xs'
+                                : 'text-text-secondary hover:bg-bg-surface-secondary/70 font-normal border border-transparent hover:text-text-primary'
                             }`}
                           >
                             <span>{preset}</span>
                             {isActive && (
-                              <Check className="w-4 h-4 text-[#1867FF] shrink-0" strokeWidth={2.5} />
+                              <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} />
                             )}
                           </button>
                         );
@@ -583,14 +583,14 @@ export function AccountOnboardingTab({
 
                   {/* Right Side: Custom Range Calendar */}
                   <div
-                    className="p-5 flex flex-col bg-white flex-1 relative"
+                    className="p-5 flex flex-col bg-bg-surface flex-1 relative"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="flex flex-col mb-3">
-                      <h4 className="text-[15px] font-black text-slate-800 tracking-tight">
+                      <h4 className="text-[14px] font-normal text-text-primary tracking-tight">
                         Select custom range
                       </h4>
-                      <p className="text-[12px] text-slate-400 font-medium mt-0.5">
+                      <p className="text-[12px] text-text-tertiary font-normal mt-0.5">
                         Pick custom start and end dates
                       </p>
                     </div>
@@ -598,27 +598,27 @@ export function AccountOnboardingTab({
                     {/* Start Date & End Date Input Boxes */}
                     <div className="flex items-center gap-2 mb-4">
                       <div className="flex flex-col gap-1 flex-1 min-w-0">
-                        <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">
+                        <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                           START DATE
                         </span>
-                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
-                          <Calendar className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
+                          <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
                           <span className="truncate">
                             {customRange?.from ? format(customRange.from, 'yyyy-MM-dd') : 'Select'}
                           </span>
                         </div>
                       </div>
 
-                      <span className="text-slate-300 self-end mb-2.5 font-light text-[13px] px-1">
+                      <span className="text-text-tertiary self-end mb-2.5 font-normal text-[13px] px-1">
                         →
                       </span>
 
                       <div className="flex flex-col gap-1 flex-1 min-w-0">
-                        <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider pl-0.5">
+                        <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">
                           END DATE
                         </span>
-                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/40 text-[#1867FF] font-extrabold text-[12px]">
-                          <Calendar className="w-3.5 h-3.5 text-[#1867FF] shrink-0" />
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
+                          <Calendar className="w-3.5 h-3.5 text-primary shrink-0" />
                           <span className="truncate">
                             {customRange?.to ? format(customRange.to, 'yyyy-MM-dd') : 'Select'}
                           </span>
@@ -626,7 +626,7 @@ export function AccountOnboardingTab({
                       </div>
                     </div>
 
-                    <div className="border-t border-slate-100 my-1" />
+                    <div className="border-t border-border-default my-1" />
 
                     <div className="onboarding-calendar-wrapper relative pt-1">
                       <style>{`
@@ -643,7 +643,7 @@ export function AccountOnboardingTab({
                         }
                         .onboarding-calendar-wrapper .rdp-month_caption {
                           font-size: 14.5px;
-                          font-weight: 800;
+                          font-weight: 400;
                           color: #1e293b;
                           text-align: left;
                           margin-left: 6px;
@@ -652,7 +652,7 @@ export function AccountOnboardingTab({
                         }
                         .onboarding-calendar-wrapper .rdp-weekday {
                           font-size: 11px;
-                          font-weight: 800;
+                          font-weight: 400;
                           color: #94a3b8;
                           width: 40px;
                           height: 32px;
@@ -665,7 +665,7 @@ export function AccountOnboardingTab({
                         }
                         .onboarding-calendar-wrapper .rdp-day_button {
                           font-size: 12.5px;
-                          font-weight: 700;
+                          font-weight: 400;
                           color: #334155;
                           width: 36px;
                           height: 34px;
@@ -684,14 +684,14 @@ export function AccountOnboardingTab({
                         .onboarding-calendar-wrapper .rdp-range_end .rdp-day_button {
                           background-color: #1867FF !important;
                           color: #ffffff !important;
-                          font-weight: 800 !important;
+                          font-weight: 400 !important;
                           border-radius: 10px !important;
                         }
                         .onboarding-calendar-wrapper .rdp-range_middle .rdp-day_button {
                           background-color: #eff6ff !important;
                           color: #1867FF !important;
                           border-radius: 8px !important;
-                          font-weight: 700 !important;
+                          font-weight: 400 !important;
                         }
                         .onboarding-calendar-wrapper .rdp-selected {
                           background-color: transparent !important;
@@ -750,11 +750,11 @@ export function AccountOnboardingTab({
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 pt-3.5 mt-2 border-t border-border-default">
                       <button
                         type="button"
                         onClick={() => setIsDateMenuOpen(false)}
-                        className="px-4 py-2 rounded-xl text-[12.5px] font-extrabold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-xl text-[13px] font-normal text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -771,7 +771,7 @@ export function AccountOnboardingTab({
                           setIsDateMenuOpen(false);
                           onShowToast?.(`Date range filtered for ${label}`, 'info');
                         }}
-                        className="bg-[#1867FF] hover:bg-[#0E57E8] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white px-5 py-2 rounded-2xl text-[12.5px] font-black shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+                        className="bg-primary hover:bg-primary-dark disabled:bg-border-default disabled:text-text-tertiary disabled:cursor-not-allowed text-white px-5 py-2 rounded-xl text-[13px] font-normal shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
                       >
                         Apply Range
                       </button>
@@ -785,7 +785,7 @@ export function AccountOnboardingTab({
       </div>
 
       {/* Onboarding Sub-Tabs */}
-      <div className="bg-white border border-slate-200/85 rounded-2xl px-5 flex items-center gap-5 overflow-x-auto shadow-2xs">
+      <div className="bg-bg-surface border border-border-default/85 rounded-xl px-5 flex items-center gap-5 overflow-x-auto shadow-2xs">
         {[
           { id: 'overview' as const, label: 'Overview' },
           { id: 'regional' as const, label: 'Regional Performance' },
@@ -797,10 +797,10 @@ export function AccountOnboardingTab({
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id)}
-              className={`py-3 text-[12.5px] font-bold border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
+              className={`py-3 text-[13px] font-normal border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                 active
-                  ? 'border-[#1867FF] text-[#1867FF]'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               {t.label}
@@ -819,16 +819,16 @@ export function AccountOnboardingTab({
               return (
                 <div
                   key={f.key}
-                  className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs"
+                  className="bg-bg-surface border border-border-default/85 rounded-xl p-4 shadow-2xs"
                 >
-                  <div className="text-[12px] font-medium text-slate-500">{f.label}</div>
-                  <div className="text-[26px] font-medium text-slate-900 mt-1 tabular-nums">{count}</div>
-                  <div className="text-[11.5px] font-medium text-slate-400">
+                  <div className="text-[12px] font-normal text-text-secondary">{f.label}</div>
+                  <div className="text-[25px] font-normal text-text-primary mt-1 tabular-nums">{count}</div>
+                  <div className="text-[12px] font-normal text-text-tertiary">
                     {ratio}% of {totalOutlets} outlets
                   </div>
-                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+                  <div className="h-2 bg-bg-surface-secondary rounded-full overflow-hidden mt-3">
                     <div
-                      className="h-full bg-emerald-500 rounded-full"
+                      className="h-full bg-success rounded-full"
                       style={{ width: `${ratio}%` }}
                     />
                   </div>
@@ -839,18 +839,18 @@ export function AccountOnboardingTab({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
             {/* Left Card: Zone comparison */}
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl p-5 shadow-2xs flex flex-col justify-between gap-4">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                    <h4 className="text-[14px] font-normal text-text-primary">
                       Zone comparison
                     </h4>
-                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                    <p className="text-[12px] font-normal text-text-tertiary mt-0.5">
                       Meta Business Access Received ÷ Total Outlets
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-extrabold shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-primary-container border border-primary/80 text-primary text-[11px] font-normal shrink-0">
                     Meta access received
                   </span>
                 </div>
@@ -866,40 +866,40 @@ export function AccountOnboardingTab({
                     const ratio = pct(zoneMeta, zoneTotal);
                     const barColor =
                       ratio >= 50
-                        ? 'bg-emerald-500'
+                        ? 'bg-success'
                         : ratio >= 20
-                        ? 'bg-[#1867FF]'
-                        : 'bg-amber-500';
+                        ? 'bg-primary'
+                        : 'bg-warning';
                     return (
                       <div
                         key={z}
-                        className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 space-y-2.5"
+                        className="p-3.5 rounded-xl border border-border-default/80 bg-bg-page/60 space-y-2.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-[13.5px] font-normal text-slate-900">{z}</span>
-                            <span className="text-[11px] font-normal text-slate-400">
+                            <span className="text-[14px] font-normal text-text-primary">{z}</span>
+                            <span className="text-[11px] font-normal text-text-tertiary">
                               · {rows.length} {rows.length === 1 ? 'region' : 'regions'}
                             </span>
                           </div>
                           <div className="flex items-baseline gap-2">
-                            <span className="text-[11.5px] font-normal text-slate-500 tabular-nums">
+                            <span className="text-[12px] font-normal text-text-secondary tabular-nums">
                               {zoneMeta} / {zoneTotal}
                             </span>
-                            <span className="text-[20px] font-normal text-slate-900 tracking-tight leading-none tabular-nums">
+                            <span className="text-[20px] font-normal text-text-primary tracking-tight leading-none tabular-nums">
                               {ratio}%
                             </span>
                           </div>
                         </div>
 
-                        <div className="h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                        <div className="h-2 bg-border-default/80 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${barColor}`}
                             style={{ width: `${ratio}%` }}
                           />
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] font-normal text-slate-500">
+                        <div className="flex items-center justify-between text-[11px] font-normal text-text-secondary">
                           <span>Details: {pct(zoneDetails, zoneTotal)}%</span>
                           <span>Ad Accounts: {pct(zoneAd, zoneTotal)}%</span>
                           <span>GMB: {pct(zoneGmb, zoneTotal)}%</span>
@@ -910,34 +910,34 @@ export function AccountOnboardingTab({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px] font-medium text-slate-400">
+              <div className="pt-3 border-t border-border-default flex items-center justify-between text-[12px] font-normal text-text-tertiary">
                 <span>Completion = Meta Business Access Received ÷ Total Outlets</span>
-                <span className="font-bold text-slate-600 tabular-nums">
+                <span className="font-normal text-text-secondary tabular-nums">
                   {totalOutlets.toLocaleString()} outlets
                 </span>
               </div>
             </div>
 
             {/* Right Card: Attention required */}
-            <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs flex flex-col justify-between gap-4">
+            <div className="bg-bg-surface border border-border-default/85 rounded-xl p-5 shadow-2xs flex flex-col justify-between gap-4">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                    <h4 className="text-[14px] font-normal text-text-primary">
                       Attention required
                     </h4>
-                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                    <p className="text-[12px] font-normal text-text-tertiary mt-0.5">
                       Regions below 20% Meta access · Click to inspect
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-extrabold shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-warning-container border border-warning/80 text-on-warning-container text-[11px] font-normal shrink-0">
                     Needs follow-up
                   </span>
                 </div>
 
                 {attentionRegions.length === 0 ? (
-                  <div className="p-6 rounded-xl border border-emerald-200/70 bg-emerald-50/50 text-center">
-                    <p className="text-[13px] font-bold text-emerald-700">
+                  <div className="p-6 rounded-xl border border-success/70 bg-success-container/50 text-center">
+                    <p className="text-[13px] font-normal text-on-success-container">
                       No low-completion regions in this selection.
                     </p>
                   </div>
@@ -946,7 +946,7 @@ export function AccountOnboardingTab({
                     {attentionRegions.map((r) => {
                       const awaiting = r.total - r.metaReceived;
                       const barCls =
-                        r.completion === 0 ? 'bg-red-400' : 'bg-amber-500';
+                        r.completion === 0 ? 'bg-red-400' : 'bg-warning';
                       return (
                         <button
                           key={r.region}
@@ -956,19 +956,19 @@ export function AccountOnboardingTab({
                             setDrawerFilter('awaiting');
                             setDrawerSearch('');
                           }}
-                          className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/60 hover:border-[#1867FF]/45 hover:bg-blue-50/30 transition-all text-left cursor-pointer flex flex-col justify-between gap-2"
+                          className="p-3 rounded-xl border border-border-default/80 bg-bg-page/60 hover:border-primary/45 hover:bg-primary-container/30 transition-all text-left cursor-pointer flex flex-col justify-between gap-2"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[13px] font-normal text-slate-900 truncate">
+                            <span className="text-[13px] font-normal text-text-primary truncate">
                               {r.region}
                             </span>
                             <CompletionPill value={r.completion} regular />
                           </div>
                           <div>
-                            <div className="text-[11.5px] font-normal text-slate-500">
+                            <div className="text-[12px] font-normal text-text-secondary">
                               {awaiting} awaiting Meta access
                             </div>
-                            <div className="h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-1.5">
+                            <div className="h-1.5 bg-border-default/80 rounded-full overflow-hidden mt-1.5">
                               <div
                                 className={`h-full rounded-full ${barCls}`}
                                 style={{ width: `${Math.max(r.completion, 3)}%` }}
@@ -982,12 +982,12 @@ export function AccountOnboardingTab({
                 )}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11.5px] font-medium text-slate-400">
+              <div className="pt-3 border-t border-border-default flex items-center justify-between text-[12px] font-normal text-text-tertiary">
                 <span>Sorted by highest pending outlets</span>
                 <button
                   type="button"
                   onClick={() => setSubTab('regional')}
-                  className="font-bold text-[#1867FF] hover:underline cursor-pointer"
+                  className="font-normal text-primary hover:underline cursor-pointer"
                 >
                   View all regions →
                 </button>
@@ -1077,24 +1077,24 @@ export function AccountOnboardingTab({
               plotBottom - Math.min(1, Math.max(0, val / yMax)) * plotHeight;
 
             return (
-              <div className="bg-white border border-slate-200/85 rounded-2xl p-5 shadow-2xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div className="bg-bg-surface border border-border-default/85 rounded-xl p-5 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-3.5">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                      <h4 className="text-[14px] font-normal text-text-primary">
                         Onboarding progress
                       </h4>
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-extrabold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/80 text-primary text-[11px] font-normal">
                         Monthly
                       </span>
                     </div>
-                    <p className="text-[11.5px] font-medium text-slate-400 mt-0.5">
+                    <p className="text-[12px] font-normal text-text-tertiary mt-0.5">
                       Cumulative monthly onboarding milestones across {totalOutlets.toLocaleString()}{' '}
                       outlets
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-[11.5px] font-normal text-slate-600">
+                  <div className="flex flex-wrap items-center gap-3 text-[12px] font-normal text-text-secondary">
                     {monthlySeries.map((s) => (
                       <span key={s.id} className="inline-flex items-center gap-1.5">
                         <span
@@ -1258,7 +1258,7 @@ export function AccountOnboardingTab({
 
                   {hoveredMonthIdx !== null && (
                     <div
-                      className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-xl rounded-xl p-3 text-[11px] font-semibold pointer-events-none min-w-[195px]"
+                      className="absolute z-30 bg-slate-900/95 text-white border border-slate-700 shadow-xl rounded-xl p-3 text-[11px] font-normal pointer-events-none min-w-[195px]"
                       style={{
                         left: `${Math.min(
                           82,
@@ -1268,7 +1268,7 @@ export function AccountOnboardingTab({
                         transform: 'translateX(-50%)',
                       }}
                     >
-                      <div className="text-slate-400 text-[10px] font-extrabold uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
+                      <div className="text-text-tertiary text-[10px] font-normal uppercase tracking-wider mb-1.5 border-b border-slate-700/80 pb-1">
                         {months[hoveredMonthIdx]} (Monthly)
                       </div>
                       <div className="space-y-1">
@@ -1279,14 +1279,14 @@ export function AccountOnboardingTab({
                               key={s.id}
                               className="flex items-center justify-between gap-4"
                             >
-                              <span className="inline-flex items-center gap-1.5 text-slate-200">
+                              <span className="inline-flex items-center gap-1.5 text-border-default">
                                 <span
                                   className="w-2 h-2 rounded-full"
                                   style={{ backgroundColor: s.color }}
                                 />
                                 <span>{s.label}</span>
                               </span>
-                              <span className="font-black text-white tabular-nums">
+                              <span className="font-normal text-white tabular-nums">
                                 {val} ({pct(val, totalOutlets)}%)
                               </span>
                             </div>
@@ -1297,13 +1297,13 @@ export function AccountOnboardingTab({
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-[11.5px] font-normal text-slate-500">
+                <div className="pt-3 border-t border-border-default flex flex-wrap items-center justify-between gap-3 text-[12px] font-normal text-text-secondary">
                   <span>Showing 6-month progression (Jul 2026 – Dec 2026)</span>
                   <div className="flex flex-wrap items-center gap-4">
                     {monthlySeries.map((s) => (
                       <span key={s.id}>
                         {s.label}:{' '}
-                        <span className="font-normal text-slate-900 tabular-nums">
+                        <span className="font-normal text-text-primary tabular-nums">
                           {s.current} ({pct(s.current, totalOutlets)}%)
                         </span>
                       </span>
@@ -1320,13 +1320,13 @@ export function AccountOnboardingTab({
       {subTab === 'regional' && (
         <div className="space-y-4">
           {/* Compact Activity Completion by Region Grid */}
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">
+                <h4 className="text-[14px] font-normal text-text-primary">
                   Activity completion by region
                 </h4>
-                <span className="text-[11.5px] font-medium text-slate-400">
+                <span className="text-[12px] font-normal text-text-tertiary">
                   Compact regional breakdown · Click any region card to filter the table below
                 </span>
               </div>
@@ -1335,7 +1335,7 @@ export function AccountOnboardingTab({
                   <button
                     type="button"
                     onClick={() => setSelectedRegionCard(null)}
-                    className="h-9 px-3 rounded-xl border border-[#1867FF]/30 bg-blue-50 text-[#1867FF] hover:bg-blue-100/70 text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-9 px-3 rounded-xl border border-primary/30 bg-primary-container text-primary hover:bg-primary-container/70 text-[12px] font-normal inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Region: {selectedRegionCard}</span>
                     <X size={13} />
@@ -1358,10 +1358,10 @@ export function AccountOnboardingTab({
                         prev === 'activityMetric' ? null : 'activityMetric'
                       )
                     }
-                    className={`relative z-40 h-9 px-3.5 rounded-xl border bg-white text-[12.5px] font-normal inline-flex items-center justify-between gap-2.5 outline-none transition-all cursor-pointer whitespace-nowrap ${
+                    className={`relative z-40 h-9 px-3.5 rounded-xl border bg-bg-surface text-[13px] font-normal inline-flex items-center justify-between gap-2.5 outline-none transition-all cursor-pointer whitespace-nowrap ${
                       openFilterMenu === 'activityMetric'
-                        ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
-                        : 'border-slate-200 hover:border-slate-300 text-slate-800'
+                        ? 'border-primary ring-2 ring-primary/15 text-primary'
+                        : 'border-border-default hover:border-border-emphasis text-text-primary'
                     }`}
                   >
                     <span>
@@ -1372,8 +1372,8 @@ export function AccountOnboardingTab({
                       size={13}
                       className={`shrink-0 transition-transform duration-150 ${
                         openFilterMenu === 'activityMetric'
-                          ? 'rotate-180 text-[#1867FF]'
-                          : 'text-slate-500'
+                          ? 'rotate-180 text-primary'
+                          : 'text-text-secondary'
                       }`}
                     />
                   </button>
@@ -1382,7 +1382,7 @@ export function AccountOnboardingTab({
                     <div
                       role="listbox"
                       aria-label="Platform tracking metric options"
-                      className="absolute right-0 top-full mt-1.5 w-60 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
+                      className="absolute right-0 top-full mt-1.5 w-60 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
                     >
                       {ACTIVITY_FIELDS.map((f) => {
                         const active = selectedActivityMetric === f.key;
@@ -1396,14 +1396,14 @@ export function AccountOnboardingTab({
                               setSelectedActivityMetric(f.key);
                               setOpenFilterMenu(null);
                             }}
-                            className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] font-normal flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                            className={`w-full px-2.5 py-2 rounded-lg text-left text-[13px] font-normal flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                               active
-                                ? 'bg-blue-50 text-[#1867FF]'
-                                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                                ? 'bg-primary-container text-primary'
+                                : 'text-text-secondary hover:bg-bg-surface-secondary hover:text-text-primary'
                             }`}
                           >
                             <span>{f.label}</span>
-                            {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                            {active && <Check size={13} className="text-primary shrink-0" />}
                           </button>
                         );
                       })}
@@ -1414,7 +1414,7 @@ export function AccountOnboardingTab({
             </div>
 
             {filteredRegions.length === 0 ? (
-              <p className="text-[12.5px] text-slate-400 py-2">No regions in this selection.</p>
+              <p className="text-[13px] text-text-tertiary py-2">No regions in this selection.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {[...filteredRegions]
@@ -1429,20 +1429,20 @@ export function AccountOnboardingTab({
                     const isSelected = selectedRegionCard === r.region;
                     const barColor =
                       ratio >= 80
-                        ? 'bg-emerald-500'
+                        ? 'bg-success'
                         : ratio >= 20
-                        ? 'bg-[#1867FF]'
+                        ? 'bg-primary'
                         : ratio > 0
-                        ? 'bg-amber-500'
-                        : 'bg-slate-300';
+                        ? 'bg-warning'
+                        : 'bg-border-emphasis';
                     const badgeCls =
                       ratio >= 80
-                        ? 'text-emerald-700 bg-emerald-50 border-emerald-200/80'
+                        ? 'text-on-success-container bg-success-container border-success/80'
                         : ratio >= 20
-                        ? 'text-[#1867FF] bg-blue-50 border-blue-200/80'
+                        ? 'text-primary bg-primary-container border-primary/80'
                         : ratio > 0
-                        ? 'text-amber-700 bg-amber-50 border-amber-200/80'
-                        : 'text-slate-500 bg-slate-100 border-slate-200';
+                        ? 'text-on-warning-container bg-warning-container border-warning/80'
+                        : 'text-text-secondary bg-bg-surface-secondary border-border-default';
                     return (
                       <button
                         key={r.region}
@@ -1462,28 +1462,28 @@ export function AccountOnboardingTab({
                         }}
                         className={`p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
                           isSelected
-                            ? 'border-[#1867FF] bg-blue-50/70 ring-2 ring-[#1867FF]/20 shadow-2xs'
-                            : 'border-slate-200/80 bg-slate-50/50 hover:border-[#1867FF]/50 hover:bg-blue-50/30'
+                            ? 'border-primary bg-primary-container/70 ring-2 ring-primary/20 shadow-2xs'
+                            : 'border-border-default/80 bg-bg-page/50 hover:border-primary/50 hover:bg-primary-container/30'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-normal text-slate-800 truncate">
+                          <span className="text-[13px] font-normal text-text-primary truncate">
                             {r.region}
                           </span>
                           <span
-                            className={`px-1.5 py-0.5 rounded-md border text-[10.5px] font-normal tabular-nums shrink-0 ${badgeCls}`}
+                            className={`px-1.5 py-0.5 rounded-md border text-[11px] font-normal tabular-nums shrink-0 ${badgeCls}`}
                           >
                             {ratio}%
                           </span>
                         </div>
                         <div className="mt-1.5 flex items-center gap-2">
-                          <div className="flex-1 h-1.5 bg-slate-200/80 rounded-full overflow-hidden">
+                          <div className="flex-1 h-1.5 bg-border-default/80 rounded-full overflow-hidden">
                             <div
                               className={`h-full rounded-full transition-all duration-300 ${barColor}`}
                               style={{ width: `${ratio}%` }}
                             />
                           </div>
-                          <span className="text-[11px] font-normal text-slate-500 tabular-nums shrink-0">
+                          <span className="text-[11px] font-normal text-text-secondary tabular-nums shrink-0">
                             {done}/{r.total}
                           </span>
                         </div>
@@ -1496,16 +1496,16 @@ export function AccountOnboardingTab({
 
           <div
             ref={regionalTableRef}
-            className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden"
+            className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">Regional performance</h4>
+                <h4 className="text-[14px] font-normal text-text-primary">Regional performance</h4>
                 {selectedRegionCard && (
                   <button
                     type="button"
                     onClick={() => setSelectedRegionCard(null)}
-                    className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#1867FF]/25 text-[11.5px] font-bold text-[#1867FF] hover:bg-blue-100/70 inline-flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/25 text-[12px] font-normal text-primary hover:bg-primary-container/70 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{selectedRegionCard}</span>
                     <X size={12} />
@@ -1557,15 +1557,15 @@ export function AccountOnboardingTab({
                     'success'
                   );
                 }}
-                className="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary hover:border-border-emphasis text-text-secondary flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
                 <Download size={15} />
               </button>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-[12.5px]">
+              <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
-                  <tr className="bg-slate-50/90 border-b border-slate-200/80 font-bold text-slate-700">
+                  <tr className="bg-bg-page/90 border-b border-border-default/80 font-normal text-text-secondary">
                     <th className="py-3 px-3.5">Zone</th>
                     <th className="py-3 px-3.5">Circle</th>
                     <th className="py-3 px-3.5">Region</th>
@@ -1579,7 +1579,7 @@ export function AccountOnboardingTab({
                     <th className="py-3 px-3 text-right">Virtual no.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-normal">
+                <tbody className="divide-y divide-border-default font-normal">
                   {(selectedRegionCard
                     ? filteredRegions.filter((r) => r.region === selectedRegionCard)
                     : filteredRegions
@@ -1587,27 +1587,27 @@ export function AccountOnboardingTab({
                     <tr
                       key={r.region}
                       onClick={() => handleSelectRegionRow(r.region)}
-                      className="hover:bg-blue-50/40 cursor-pointer transition-colors"
+                      className="hover:bg-primary-container/40 cursor-pointer transition-colors"
                     >
-                      <td className="py-3 px-3.5 text-slate-600">{r.zone}</td>
-                      <td className="py-3 px-3.5 text-slate-600">{r.circle}</td>
-                      <td className="py-3 px-3.5 font-normal text-[#1867FF]">{r.region}</td>
-                      <td className="py-3 px-3 text-right font-normal text-slate-800 tabular-nums">
+                      <td className="py-3 px-3.5 text-text-secondary">{r.zone}</td>
+                      <td className="py-3 px-3.5 text-text-secondary">{r.circle}</td>
+                      <td className="py-3 px-3.5 font-normal text-primary">{r.region}</td>
+                      <td className="py-3 px-3 text-right font-normal text-text-primary tabular-nums">
                         {r.total}
                       </td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">{r.details}</td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">{r.ad}</td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">{r.details}</td>
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">{r.ad}</td>
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">
                         {r.metaSent}
                       </td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">
                         {r.metaReceived}
                       </td>
                       <td className="py-3 px-3.5">
                         <CompletionPill value={r.completion} regular />
                       </td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">{r.gmb}</td>
-                      <td className="py-3 px-3 text-right text-slate-700 tabular-nums">
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">{r.gmb}</td>
+                      <td className="py-3 px-3 text-right text-text-secondary tabular-nums">
                         {r.virtual}
                       </td>
                     </tr>
@@ -1622,15 +1622,15 @@ export function AccountOnboardingTab({
       {/* SUB-TAB 4: OUTLET DETAILS */}
       {subTab === 'outlets' && (
         <div className="space-y-3">
-          <div className="bg-white border border-slate-200/85 rounded-2xl p-4 shadow-2xs space-y-3">
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 shadow-2xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <h4 className="text-[14.5px] font-extrabold text-slate-900">Outlet-level details</h4>
+                <h4 className="text-[14px] font-normal text-text-primary">Outlet-level details</h4>
                 {selectedRegionCard && (
                   <button
                     type="button"
                     onClick={() => setSelectedRegionCard(null)}
-                    className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-[#1867FF]/25 text-[11.5px] font-bold text-[#1867FF] hover:bg-blue-100/70 inline-flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/25 text-[12px] font-normal text-primary hover:bg-primary-container/70 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Region: {selectedRegionCard}</span>
                     <X size={12} />
@@ -1643,14 +1643,14 @@ export function AccountOnboardingTab({
               <div className="relative flex-1 min-w-[220px]">
                 <Search
                   size={14}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
                 />
                 <input
                   type="text"
                   value={outletSearch}
                   onChange={(e) => setOutletSearch(e.target.value)}
                   placeholder="Search outlet name or ID"
-                  className="w-full h-10 pl-8 pr-3 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                  className="w-full h-10 pl-8 pr-3 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
                 />
               </div>
 
@@ -1686,19 +1686,19 @@ export function AccountOnboardingTab({
                           prev === 'outletStatus' ? null : 'outletStatus'
                         )
                       }
-                      className={`relative z-40 h-10 px-3.5 rounded-xl border bg-white text-[13px] font-medium inline-flex items-center justify-between gap-2.5 min-w-[215px] outline-none transition-all cursor-pointer ${
+                      className={`relative z-40 h-10 px-3.5 rounded-xl border bg-bg-surface text-[13px] font-normal inline-flex items-center justify-between gap-2.5 min-w-[215px] outline-none transition-all cursor-pointer ${
                         isStatusOpen
-                          ? 'border-[#1867FF] ring-2 ring-[#1867FF]/15 text-[#1867FF]'
+                          ? 'border-primary ring-2 ring-primary/15 text-primary'
                           : outletStatus
-                          ? 'border-[#1867FF]/50 bg-blue-50/30 text-slate-900 font-semibold'
-                          : 'border-slate-200 hover:border-slate-300 text-slate-800'
+                          ? 'border-primary/50 bg-primary-container/30 text-text-primary font-normal'
+                          : 'border-border-default hover:border-border-emphasis text-text-primary'
                       }`}
                     >
                       <span className="truncate">{activeStatusLabel}</span>
                       <ChevronDown
                         size={14}
                         className={`shrink-0 transition-transform duration-150 ${
-                          isStatusOpen ? 'rotate-180 text-[#1867FF]' : 'text-slate-500'
+                          isStatusOpen ? 'rotate-180 text-primary' : 'text-text-secondary'
                         }`}
                       />
                     </button>
@@ -1707,7 +1707,7 @@ export function AccountOnboardingTab({
                       <div
                         role="listbox"
                         aria-label="Onboarding status options"
-                        className="absolute left-0 top-full mt-1.5 w-60 bg-white border border-slate-200/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
+                        className="absolute left-0 top-full mt-1.5 w-60 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl py-1.5 z-40 px-1 space-y-0.5"
                       >
                         {statusOptions.map((opt) => {
                           const active = outletStatus === opt.id;
@@ -1721,14 +1721,14 @@ export function AccountOnboardingTab({
                                 setOutletStatus(opt.id);
                                 setOpenFilterMenu(null);
                               }}
-                              className={`w-full px-2.5 py-2 rounded-lg text-left text-[12.5px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              className={`w-full px-2.5 py-2 rounded-lg text-left text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                                 active
-                                  ? 'bg-blue-50 text-[#1867FF] font-bold'
-                                  : 'text-slate-700 font-medium hover:bg-slate-50 hover:text-slate-900'
+                                  ? 'bg-primary-container text-primary font-normal'
+                                  : 'text-text-secondary font-normal hover:bg-bg-surface-secondary hover:text-text-primary'
                               }`}
                             >
                               <span>{opt.label}</span>
-                              {active && <Check size={13} className="text-[#1867FF] shrink-0" />}
+                              {active && <Check size={13} className="text-primary shrink-0" />}
                             </button>
                           );
                         })}
@@ -1744,7 +1744,7 @@ export function AccountOnboardingTab({
                   setOutletSearch('');
                   setOutletStatus('');
                 }}
-                className="h-10 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12.5px] font-bold cursor-pointer"
+                className="h-10 px-4 rounded-xl border border-border-default bg-bg-page hover:bg-bg-surface-secondary text-text-secondary text-[13px] font-normal cursor-pointer"
               >
                 Clear search
               </button>
@@ -1791,18 +1791,18 @@ export function AccountOnboardingTab({
                     'success'
                   );
                 }}
-                className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-10 h-10 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary hover:border-border-emphasis text-text-secondary flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
                 <Download size={15} />
               </button>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200/85 rounded-2xl shadow-2xs overflow-hidden">
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
             <div className="overflow-x-auto max-h-[540px]">
-              <table className="w-full text-left border-collapse text-[12.5px] whitespace-nowrap">
+              <table className="w-full text-left border-collapse text-[13px] whitespace-nowrap">
                 <thead className="sticky top-0 z-10">
-                  <tr className="bg-slate-50 border-b border-slate-200/80 font-bold text-slate-700">
+                  <tr className="bg-bg-page border-b border-border-default/80 font-normal text-text-secondary">
                     <th className="py-3 px-3.5">Outlet ID</th>
                     <th className="py-3 px-3.5">Outlet name</th>
                     <th className="py-3 px-3.5">Zone</th>
@@ -1816,14 +1816,14 @@ export function AccountOnboardingTab({
                     <th className="py-3 px-3.5">Virtual no.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-normal">
+                <tbody className="divide-y divide-border-default font-normal">
                   {filteredOutlets.slice(0, 250).map((o) => (
-                    <tr key={`${o.region}-${o.outletId}`} className="hover:bg-slate-50/80">
-                      <td className="py-2.5 px-3.5 font-normal text-[#1867FF]">{o.outletId}</td>
-                      <td className="py-2.5 px-3.5 font-normal text-slate-800">{o.outlet}</td>
-                      <td className="py-2.5 px-3.5 font-normal text-slate-600">{o.zone}</td>
-                      <td className="py-2.5 px-3.5 font-normal text-slate-600">{o.circle}</td>
-                      <td className="py-2.5 px-3.5 font-normal text-slate-700">{o.region}</td>
+                    <tr key={`${o.region}-${o.outletId}`} className="hover:bg-bg-surface-secondary/80">
+                      <td className="py-2.5 px-3.5 font-normal text-primary">{o.outletId}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-text-primary">{o.outlet}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-text-secondary">{o.zone}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-text-secondary">{o.circle}</td>
+                      <td className="py-2.5 px-3.5 font-normal text-text-secondary">{o.region}</td>
                       <td className="py-2.5 px-3.5">
                         <StatusMark done={o.details} regular />
                       </td>
@@ -1889,19 +1889,19 @@ export function AccountOnboardingTab({
                 onClick={() => setAttentionDrawerRegion(null)}
               />
               <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-                <div className="w-screen max-w-[880px] bg-white shadow-2xl border-l border-slate-200/85 flex flex-col h-full">
+                <div className="w-screen max-w-[880px] bg-bg-surface shadow-2xl border-l border-border-default/85 flex flex-col h-full">
                   {/* Drawer Header */}
-                  <div className="px-6 py-4 border-b border-slate-200/80 flex items-start justify-between gap-4 bg-white">
+                  <div className="px-6 py-4 border-b border-border-default/80 flex items-start justify-between gap-4 bg-bg-surface">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h3 className="text-[17px] font-black text-slate-900 tracking-tight truncate">
+                        <h3 className="text-[16px] font-normal text-text-primary tracking-tight truncate">
                           {attentionDrawerRegion.region}
                         </h3>
                         <CompletionPill
                           value={attentionDrawerRegion.completion}
                         />
                       </div>
-                      <p className="text-[12.5px] font-medium text-slate-500 mt-0.5">
+                      <p className="text-[13px] font-normal text-text-secondary mt-0.5">
                         {attentionDrawerRegion.zone} ·{' '}
                         {attentionDrawerRegion.circle} Circle ·{' '}
                         {attentionDrawerRegion.total -
@@ -1913,52 +1913,52 @@ export function AccountOnboardingTab({
                       type="button"
                       onClick={() => setAttentionDrawerRegion(null)}
                       aria-label="Close drawer"
-                      className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      className="w-8 h-8 rounded-full border border-border-default bg-bg-page hover:bg-bg-surface-secondary text-text-secondary hover:text-text-secondary flex items-center justify-center transition-colors cursor-pointer shrink-0"
                     >
                       <X size={16} />
                     </button>
                   </div>
 
                   {/* Region KPI Strip */}
-                  <div className="px-6 py-3.5 bg-slate-50/70 border-b border-slate-200/75 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
-                      <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="px-6 py-3.5 bg-bg-page/70 border-b border-border-default/75 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div className="bg-bg-surface border border-border-default/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-normal text-text-secondary">
                         Total Outlets
                       </div>
-                      <div className="text-[16px] font-black text-slate-900 tabular-nums mt-0.5">
+                      <div className="text-[16px] font-normal text-text-primary tabular-nums mt-0.5">
                         {attentionDrawerRegion.total}
                       </div>
                     </div>
-                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
-                      <div className="text-[11px] font-semibold text-slate-500">
+                    <div className="bg-bg-surface border border-border-default/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-normal text-text-secondary">
                         Meta Received
                       </div>
-                      <div className="text-[16px] font-black text-emerald-600 tabular-nums mt-0.5">
+                      <div className="text-[16px] font-normal text-success-dark tabular-nums mt-0.5">
                         {attentionDrawerRegion.metaReceived}
                       </div>
                     </div>
-                    <div className="bg-white border border-amber-200/80 rounded-xl px-3 py-2">
-                      <div className="text-[11px] font-semibold text-amber-700">
+                    <div className="bg-bg-surface border border-warning/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-normal text-on-warning-container">
                         Awaiting Meta
                       </div>
-                      <div className="text-[16px] font-black text-amber-700 tabular-nums mt-0.5">
+                      <div className="text-[16px] font-normal text-on-warning-container tabular-nums mt-0.5">
                         {attentionDrawerRegion.total -
                           attentionDrawerRegion.metaReceived}
                       </div>
                     </div>
-                    <div className="bg-white border border-slate-200/80 rounded-xl px-3 py-2">
-                      <div className="text-[11px] font-semibold text-slate-500">
+                    <div className="bg-bg-surface border border-border-default/80 rounded-xl px-3 py-2">
+                      <div className="text-[11px] font-normal text-text-secondary">
                         Details Received
                       </div>
-                      <div className="text-[16px] font-black text-[#1867FF] tabular-nums mt-0.5">
+                      <div className="text-[16px] font-normal text-primary tabular-nums mt-0.5">
                         {attentionDrawerRegion.details}
                       </div>
                     </div>
                   </div>
 
                   {/* Filter Tabs + Search */}
-                  <div className="px-6 py-3 border-b border-slate-200/75 flex flex-wrap items-center justify-between gap-2.5 bg-white">
-                    <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200/70">
+                  <div className="px-6 py-3 border-b border-border-default/75 flex flex-wrap items-center justify-between gap-2.5 bg-bg-surface">
+                    <div className="inline-flex items-center p-0.5 rounded-lg bg-bg-surface-secondary border border-border-default/70">
                       {(
                         [
                           {
@@ -1981,10 +1981,10 @@ export function AccountOnboardingTab({
                             key={tab.id}
                             type="button"
                             onClick={() => setDrawerFilter(tab.id)}
-                            className={`px-2.5 py-1 rounded-md text-[12px] font-bold transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-md text-[12px] font-normal transition-all cursor-pointer ${
                               active
-                                ? 'bg-white text-[#1867FF] shadow-2xs'
-                                : 'text-slate-600 hover:text-slate-900'
+                                ? 'bg-bg-surface text-primary shadow-2xs'
+                                : 'text-text-secondary hover:text-text-primary'
                             }`}
                           >
                             {tab.label}
@@ -1996,14 +1996,14 @@ export function AccountOnboardingTab({
                     <div className="relative flex-1 min-w-[180px] max-w-[260px]">
                       <Search
                         size={14}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary"
                       />
                       <input
                         type="text"
                         value={drawerSearch}
                         onChange={(e) => setDrawerSearch(e.target.value)}
                         placeholder="Search outlet name or ID..."
-                        className="w-full h-8.5 pl-8 pr-3 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12.5px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                        className="w-full h-8.5 pl-8 pr-3 rounded-lg border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
                       />
                     </div>
                   </div>
@@ -2011,14 +2011,14 @@ export function AccountOnboardingTab({
                   {/* Outlet List Table */}
                   <div className="flex-1 overflow-y-auto overflow-x-auto">
                     {displayedOutlets.length === 0 ? (
-                      <div className="p-10 text-center text-[13px] font-medium text-slate-500">
+                      <div className="p-10 text-center text-[13px] font-normal text-text-secondary">
                         No outlets match the selected filter in{' '}
                         {attentionDrawerRegion.region}.
                       </div>
                     ) : (
                       <table className="w-full text-left border-collapse text-[12px] whitespace-nowrap">
                         <thead className="sticky top-0 z-10">
-                          <tr className="bg-slate-50 border-b border-slate-200/80 font-bold text-slate-700">
+                          <tr className="bg-bg-page border-b border-border-default/80 font-normal text-text-secondary">
                             <th className="py-2.5 px-3">Outlet ID</th>
                             <th className="py-2.5 px-3">Outlet name</th>
                             <th className="py-2.5 px-2 text-center">Details</th>
@@ -2037,16 +2037,16 @@ export function AccountOnboardingTab({
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-border-default">
                           {displayedOutlets.map((o) => (
                             <tr
                               key={`${o.region}-${o.outletId}`}
-                              className="hover:bg-slate-50/80"
+                              className="hover:bg-bg-surface-secondary/80"
                             >
-                              <td className="py-2.5 px-3 font-semibold text-[#1867FF]">
+                              <td className="py-2.5 px-3 font-normal text-primary">
                                 {o.outletId}
                               </td>
-                              <td className="py-2.5 px-3 font-bold text-slate-800 max-w-[200px] truncate">
+                              <td className="py-2.5 px-3 font-normal text-text-primary max-w-[200px] truncate">
                                 {o.outlet}
                               </td>
                               <td className="py-2.5 px-2 text-center">
@@ -2075,10 +2075,10 @@ export function AccountOnboardingTab({
                   </div>
 
                   {/* Drawer Footer */}
-                  <div className="px-6 py-3.5 border-t border-slate-200/80 bg-slate-50/80 flex items-center justify-between gap-3">
-                    <span className="text-[12px] font-medium text-slate-500">
+                  <div className="px-6 py-3.5 border-t border-border-default/80 bg-bg-page/80 flex items-center justify-between gap-3">
+                    <span className="text-[12px] font-normal text-text-secondary">
                       Showing{' '}
-                      <strong className="text-slate-800">
+                      <strong className="text-text-primary">
                         {displayedOutlets.length}
                       </strong>{' '}
                       of {regionOutlets.length} outlets
@@ -2087,7 +2087,7 @@ export function AccountOnboardingTab({
                       <button
                         type="button"
                         onClick={() => setAttentionDrawerRegion(null)}
-                        className="h-9 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[12.5px] font-bold transition-colors cursor-pointer"
+                        className="h-9 px-4 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-text-secondary text-[13px] font-normal transition-colors cursor-pointer"
                       >
                         Close
                       </button>
@@ -2098,7 +2098,7 @@ export function AccountOnboardingTab({
                           setAttentionDrawerRegion(null);
                           handleSelectRegionRow(regionName);
                         }}
-                        className="h-9 px-4 rounded-xl bg-[#1867FF] hover:bg-[#1559dc] text-white text-[12.5px] font-bold transition-colors cursor-pointer"
+                        className="h-9 px-4 rounded-xl bg-primary hover:bg-[#1559dc] text-white text-[13px] font-normal transition-colors cursor-pointer"
                       >
                         Open in Outlet Details →
                       </button>

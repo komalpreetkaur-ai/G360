@@ -97,16 +97,16 @@ export function BulkUploadModal({
         role="dialog"
         aria-modal="true"
         aria-label="Bulk Upload"
-        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-bg-surface rounded-xl border border-border-default shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
-          <h3 className="text-[16px] font-extrabold text-slate-900">Bulk Upload</h3>
+        <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between gap-3 shrink-0">
+          <h3 className="text-[16px] font-normal text-text-primary">Bulk Upload</h3>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handleDownloadSample}
-              className="text-[13px] font-bold text-[#1867FF] underline hover:text-[#0E57E8] cursor-pointer"
+              className="text-[13px] font-normal text-primary underline hover:text-primary-dark cursor-pointer"
             >
               Download Sample File
             </button>
@@ -114,7 +114,7 @@ export function BulkUploadModal({
               type="button"
               onClick={onClose}
               aria-label="Close Bulk Upload"
-              className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 cursor-pointer"
+              className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -122,7 +122,7 @@ export function BulkUploadModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5 bg-white">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5 bg-bg-surface">
           {/* Dashed Dropzone */}
           <div
             onDragOver={(e) => {
@@ -138,8 +138,8 @@ export function BulkUploadModal({
             }}
             className={`rounded-xl border-2 border-dashed px-6 py-7 text-center transition-colors ${
               isDragging
-                ? 'border-[#1867FF] bg-blue-50/70'
-                : 'border-sky-300/80 bg-slate-50/30'
+                ? 'border-primary bg-primary-container/70'
+                : 'border-sky-300/80 bg-bg-page/30'
             }`}
           >
             <input
@@ -152,26 +152,26 @@ export function BulkUploadModal({
                 if (f) setSelectedFileName(f.name);
               }}
             />
-            <div className="text-[13.5px] font-medium text-slate-700">
+            <div className="text-[14px] font-normal text-text-secondary">
               Drag &amp; Drop File or{' '}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-[#1867FF] font-bold underline hover:text-[#0E57E8] cursor-pointer"
+                className="text-primary font-normal underline hover:text-primary-dark cursor-pointer"
               >
                 Browse
               </button>
             </div>
-            <div className="text-[14.5px] font-extrabold text-slate-900 mt-1.5">
+            <div className="text-[14px] font-normal text-text-primary mt-1.5">
               {selectedFileName ? selectedFileName : 'Upload Bulk File'}
             </div>
-            <div className="text-[11.5px] font-medium text-slate-400 mt-1">
+            <div className="text-[12px] font-normal text-text-tertiary mt-1">
               .csv or .xlsx Upto 5MB
             </div>
             <button
               type="button"
               onClick={handleUpload}
-              className="mt-4 px-5 py-2 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="mt-4 px-5 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Upload
             </button>
@@ -182,7 +182,7 @@ export function BulkUploadModal({
             <button
               type="button"
               onClick={() => onShowToast?.('Refreshed bulk upload statuses', 'info')}
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1867FF] hover:text-[#0E57E8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[13px] font-normal text-primary hover:text-primary-dark cursor-pointer"
             >
               <RefreshCw size={14} />
               <span>Refresh</span>
@@ -191,23 +191,23 @@ export function BulkUploadModal({
             <div className="relative">
               <Search
                 size={14}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
               />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search Files or Users"
-                className="h-9 w-64 pl-9 pr-3.5 rounded-xl border border-slate-200 bg-white text-[12.5px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF]"
+                className="h-9 w-64 pl-9 pr-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary"
               />
             </div>
           </div>
 
           {/* History Table */}
-          <div className="border border-slate-200/85 rounded-xl overflow-hidden">
+          <div className="border border-border-default/85 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-[12.5px]">
-                <thead className="bg-slate-50/80 border-b border-slate-200/80 text-[12px] font-bold text-slate-700">
+              <table className="w-full text-left border-collapse text-[13px]">
+                <thead className="bg-bg-page/80 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
                   <tr>
                     <th className="px-4 py-3">User Date &amp; Time</th>
                     <th className="px-4 py-3">Status</th>
@@ -216,31 +216,31 @@ export function BulkUploadModal({
                     <th className="px-4 py-3 text-right pr-5">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border-default">
                   {visibleRows.map((row) => (
-                    <tr key={row.id} className="hover:bg-slate-50/60">
+                    <tr key={row.id} className="hover:bg-bg-surface-secondary/60">
                       <td className="px-4 py-3">
-                        <div className="font-bold text-slate-800">{row.user}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{row.dateTime}</div>
+                        <div className="font-normal text-text-primary">{row.user}</div>
+                        <div className="text-[11px] text-text-secondary mt-0.5">{row.dateTime}</div>
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                          className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-normal ${
                             row.status === 'Pending'
-                              ? 'bg-amber-50 text-amber-600'
-                              : 'bg-emerald-50 text-emerald-700'
+                              ? 'bg-warning-container text-on-warning-container'
+                              : 'bg-success-container text-on-success-container'
                           }`}
                         >
                           {row.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 font-medium text-slate-700">{row.file}</td>
+                      <td className="px-4 py-3 font-normal text-text-secondary">{row.file}</td>
                       <td className="px-4 py-3">
-                        <div className="inline-flex items-center gap-1.5 text-slate-700 font-medium">
+                        <div className="inline-flex items-center gap-1.5 text-text-secondary font-normal">
                           {row.hasWarning ? (
-                            <AlertTriangle size={14} className="text-amber-500 shrink-0" />
+                            <AlertTriangle size={14} className="text-warning shrink-0" />
                           ) : (
-                            <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                            <CheckCircle2 size={14} className="text-success-dark shrink-0" />
                           )}
                           <span>{row.results}</span>
                         </div>
@@ -249,7 +249,7 @@ export function BulkUploadModal({
                         <button
                           type="button"
                           onClick={() => onShowToast?.(`File: ${row.file} (${row.results})`, 'info')}
-                          className="w-7 h-7 rounded-lg hover:bg-slate-100 inline-flex items-center justify-center text-slate-500 cursor-pointer"
+                          className="w-7 h-7 rounded-lg hover:bg-bg-surface-secondary inline-flex items-center justify-center text-text-secondary cursor-pointer"
                         >
                           <MoreVertical size={14} />
                         </button>
@@ -378,10 +378,10 @@ export function AddNewUserModal({
   };
 
   const inputClass =
-    'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+    'w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all';
   const selectClass = (val: string) =>
-    `w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer ${
-      val ? 'text-slate-800' : 'text-slate-400'
+    `w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer ${
+      val ? 'text-text-primary' : 'text-text-tertiary'
     }`;
 
   return (
@@ -391,30 +391,30 @@ export function AddNewUserModal({
         role="dialog"
         aria-modal="true"
         aria-label="Add New User"
-        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-bg-surface rounded-xl border border-border-default shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-extrabold text-slate-900">Add New User</h3>
+        <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
+          <h3 className="text-[16px] font-normal text-text-primary">Add New User</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Add New User"
-            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Folder Tabs */}
-        <div className="px-6 pt-4 border-b border-slate-200 bg-white flex items-end gap-1.5 shrink-0">
+        <div className="px-6 pt-4 border-b border-border-default bg-bg-surface flex items-end gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('basic')}
-            className={`px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
+            className={`px-4 py-2.5 text-[13px] font-normal rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
               activeTab === 'basic'
-                ? 'bg-white text-[#1867FF] border-slate-200'
-                : 'bg-slate-50/70 text-slate-600 border-transparent hover:text-slate-900'
+                ? 'bg-bg-surface text-primary border-border-default'
+                : 'bg-bg-page/70 text-text-secondary border-transparent hover:text-text-primary'
             }`}
           >
             Basic Information
@@ -422,10 +422,10 @@ export function AddNewUserModal({
           <button
             type="button"
             onClick={() => setActiveTab('applications')}
-            className={`px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
+            className={`px-4 py-2.5 text-[13px] font-normal rounded-t-xl border border-b-0 transition-colors cursor-pointer -mb-px ${
               activeTab === 'applications'
-                ? 'bg-white text-[#1867FF] border-slate-200'
-                : 'bg-slate-50/70 text-slate-600 border-transparent hover:text-slate-900'
+                ? 'bg-bg-surface text-primary border-border-default'
+                : 'bg-bg-page/70 text-text-secondary border-transparent hover:text-text-primary'
             }`}
           >
             Applications
@@ -433,11 +433,11 @@ export function AddNewUserModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-white">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-bg-surface">
           {activeTab === 'basic' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3.5">
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Full Name
                 </label>
                 <input
@@ -449,7 +449,7 @@ export function AddNewUserModal({
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -462,7 +462,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   CC Email Address
                 </label>
                 <input
@@ -474,7 +474,7 @@ export function AddNewUserModal({
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   BCC Email Address
                 </label>
                 <input
@@ -487,7 +487,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Designation
                 </label>
                 <input
@@ -499,7 +499,7 @@ export function AddNewUserModal({
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Employee ID
                 </label>
                 <input
@@ -513,10 +513,10 @@ export function AddNewUserModal({
 
               <div className="relative">
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[12.5px] font-bold text-slate-800">
+                  <label className="text-[13px] font-normal text-text-primary">
                     Reporting Manager
                     {appliedManagerLevels.length > 0 && (
-                      <span className="ml-2 text-[11px] font-bold text-[#1867FF]">
+                      <span className="ml-2 text-[11px] font-normal text-primary">
                         ({appliedManagerLevels.join(', ')})
                       </span>
                     )}
@@ -528,7 +528,7 @@ export function AddNewUserModal({
                       setShowManagerFilters((v) => !v);
                       setShowManagerSuggestions(false);
                     }}
-                    className="text-[12px] font-bold text-[#1867FF] underline hover:text-[#0E57E8] cursor-pointer"
+                    className="text-[12px] font-normal text-primary underline hover:text-primary-dark cursor-pointer"
                   >
                     Filters
                   </button>
@@ -553,7 +553,7 @@ export function AddNewUserModal({
                       className="fixed inset-0 z-10"
                       onClick={() => setShowManagerSuggestions(false)}
                     />
-                    <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-20 max-h-48 overflow-y-auto custom-scrollbar">
+                    <div className="absolute left-0 right-0 top-full mt-1 bg-bg-surface border border-border-default rounded-xl shadow-lg p-1.5 z-20 max-h-48 overflow-y-auto custom-scrollbar">
                       {MANAGERS_DIRECTORY.filter(
                         (m) =>
                           (appliedManagerLevels.length === 0 ||
@@ -567,10 +567,10 @@ export function AddNewUserModal({
                             setReportingManager(mgr.name);
                             setShowManagerSuggestions(false);
                           }}
-                          className="w-full px-3 py-2 rounded-lg text-left text-[12.5px] font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1867FF] flex items-center justify-between cursor-pointer"
+                          className="w-full px-3 py-2 rounded-lg text-left text-[13px] font-normal text-text-secondary hover:bg-primary-container hover:text-primary flex items-center justify-between cursor-pointer"
                         >
                           <span>{mgr.name}</span>
-                          <span className="text-[11px] font-bold text-slate-400">{mgr.level}</span>
+                          <span className="text-[11px] font-normal text-text-tertiary">{mgr.level}</span>
                         </button>
                       ))}
                     </div>
@@ -583,10 +583,10 @@ export function AddNewUserModal({
                       className="fixed inset-0 z-20"
                       onClick={() => setShowManagerFilters(false)}
                     />
-                    <div className="absolute right-0 top-full mt-1.5 w-80 bg-white border border-slate-200 rounded-2xl shadow-2xl z-30 overflow-hidden">
+                    <div className="absolute right-0 top-full mt-1.5 w-80 bg-bg-surface border border-border-default rounded-xl shadow-lg z-30 overflow-hidden">
                       {/* Header: Filters | Cancel | Apply */}
-                      <div className="px-4 py-3 border-b border-slate-200/80 flex items-center justify-between gap-3 bg-white">
-                        <span className="text-[14px] font-extrabold text-slate-900">Filters</span>
+                      <div className="px-4 py-3 border-b border-border-default/80 flex items-center justify-between gap-3 bg-bg-surface">
+                        <span className="text-[14px] font-normal text-text-primary">Filters</span>
                         <div className="flex items-center gap-3.5">
                           <button
                             type="button"
@@ -594,7 +594,7 @@ export function AddNewUserModal({
                               setStagedManagerLevels([]);
                               setShowManagerFilters(false);
                             }}
-                            className="text-[12.5px] font-bold text-slate-800 underline hover:text-slate-950 cursor-pointer"
+                            className="text-[13px] font-normal text-text-primary underline hover:text-slate-950 cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -604,7 +604,7 @@ export function AddNewUserModal({
                               setAppliedManagerLevels(stagedManagerLevels);
                               setShowManagerFilters(false);
                             }}
-                            className="px-4 py-1.5 rounded-lg bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12px] font-extrabold cursor-pointer"
+                            className="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-dark text-white text-[12px] font-normal cursor-pointer"
                           >
                             Apply
                           </button>
@@ -612,13 +612,13 @@ export function AddNewUserModal({
                       </div>
 
                       {/* Hierarchy Level Checkboxes */}
-                      <div className="divide-y divide-slate-100">
+                      <div className="divide-y divide-border-default">
                         {REPORTING_MANAGER_LEVELS.map((level) => {
                           const checked = stagedManagerLevels.includes(level);
                           return (
                             <label
                               key={level}
-                              className="px-4 py-3 flex items-center gap-3 hover:bg-slate-50 cursor-pointer transition-colors"
+                              className="px-4 py-3 flex items-center gap-3 hover:bg-bg-surface-secondary cursor-pointer transition-colors"
                             >
                               <input
                                 type="checkbox"
@@ -630,9 +630,9 @@ export function AddNewUserModal({
                                       : [...prev, level]
                                   )
                                 }
-                                className="w-4 h-4 rounded border-slate-300 text-[#1867FF] focus:ring-[#1867FF] cursor-pointer"
+                                className="w-4 h-4 rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer"
                               />
-                              <span className="text-[13px] font-medium text-slate-800">{level}</span>
+                              <span className="text-[13px] font-normal text-text-primary">{level}</span>
                             </label>
                           );
                         })}
@@ -642,7 +642,7 @@ export function AddNewUserModal({
                 )}
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Username
                 </label>
                 <input
@@ -655,7 +655,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Password
                 </label>
                 <input
@@ -667,7 +667,7 @@ export function AddNewUserModal({
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Country
                 </label>
                 <select
@@ -685,11 +685,11 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Contact Number
                 </label>
-                <div className="flex h-10 rounded-xl border border-slate-200 overflow-hidden focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15 transition-all">
-                  <span className="px-3.5 bg-slate-50 border-r border-slate-200 text-[13px] font-semibold text-slate-700 flex items-center shrink-0">
+                <div className="flex h-10 rounded-xl border border-border-default overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+                  <span className="px-3.5 bg-bg-page border-r border-border-default text-[13px] font-normal text-text-secondary flex items-center shrink-0">
                     +91
                   </span>
                   <input
@@ -697,12 +697,12 @@ export function AddNewUserModal({
                     value={contactNumber}
                     onChange={(e) => setContactNumber(e.target.value)}
                     placeholder="Enter Contact Number"
-                    className="flex-1 px-3.5 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none"
+                    className="flex-1 px-3.5 bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Preferred Language
                 </label>
                 <select
@@ -720,7 +720,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   User Level
                 </label>
                 <select
@@ -737,7 +737,7 @@ export function AddNewUserModal({
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Product Category
                 </label>
                 <select
@@ -755,7 +755,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Product Sub Category
                 </label>
                 <select
@@ -772,7 +772,7 @@ export function AddNewUserModal({
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Service Type
                 </label>
                 <input
@@ -785,7 +785,7 @@ export function AddNewUserModal({
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Channel
                 </label>
                 <select
@@ -802,7 +802,7 @@ export function AddNewUserModal({
                 </select>
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                   Business Unit
                 </label>
                 <select
@@ -820,14 +820,14 @@ export function AddNewUserModal({
               </div>
             </div>
           ) : (
-            <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+            <div className="divide-y divide-border-default/80 border-t border-b border-border-default/80">
               {USER_APPLICATIONS.map((app) => {
                 const cfg = appAccess[app];
                 return (
                   <div
                     key={app}
                     className={`px-4 py-3.5 flex items-center justify-between gap-4 transition-colors ${
-                      cfg.enabled ? 'bg-sky-50/80' : 'bg-white'
+                      cfg.enabled ? 'bg-sky-50/80' : 'bg-bg-surface'
                     }`}
                   >
                     <div className="flex items-center gap-4 min-w-0">
@@ -838,26 +838,26 @@ export function AddNewUserModal({
                         aria-label={`Enable ${app}`}
                         onClick={() => handleToggleApp(app)}
                         className={`w-11 h-6 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0 ${
-                          cfg.enabled ? 'bg-[#1867FF]' : 'bg-slate-300'
+                          cfg.enabled ? 'bg-primary' : 'bg-border-emphasis'
                         }`}
                       >
                         <span
-                          className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                          className={`w-5 h-5 rounded-full bg-bg-surface shadow-xs transition-transform ${
                             cfg.enabled ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
-                      <span className="text-[13.5px] font-bold text-slate-800">{app}</span>
+                      <span className="text-[14px] font-normal text-text-primary">{app}</span>
                     </div>
 
                     <select
                       value={cfg.role}
                       disabled={!cfg.enabled}
                       onChange={(e) => handleRoleChange(app, e.target.value)}
-                      className={`h-9 w-44 px-3 rounded-xl border text-[12.5px] font-medium outline-none transition-all ${
+                      className={`h-9 w-44 px-3 rounded-xl border text-[13px] font-normal outline-none transition-all ${
                         cfg.enabled
-                          ? 'border-slate-300 bg-white text-slate-800 focus:border-[#1867FF] cursor-pointer'
-                          : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
+                          ? 'border-border-emphasis bg-bg-surface text-text-primary focus:border-primary cursor-pointer'
+                          : 'border-border-default bg-bg-page text-text-tertiary cursor-not-allowed'
                       }`}
                     >
                       <option value="">Assign Role....</option>
@@ -872,11 +872,11 @@ export function AddNewUserModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
+        <div className="px-6 py-4 border-t border-border-default bg-bg-surface flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -884,7 +884,7 @@ export function AddNewUserModal({
             <button
               type="button"
               onClick={() => setActiveTab('applications')}
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Next
             </button>
@@ -892,7 +892,7 @@ export function AddNewUserModal({
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               Save
             </button>
@@ -934,10 +934,10 @@ export function AddAgencyUserModal({
   const [businessUnit, setBusinessUnit] = useState('');
 
   const inputClass =
-    'w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all';
+    'w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all';
   const selectClass = (val: string) =>
-    `w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-white text-[13px] font-medium outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all cursor-pointer ${
-      val ? 'text-slate-800' : 'text-slate-400'
+    `w-full h-10 px-3.5 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all cursor-pointer ${
+      val ? 'text-text-primary' : 'text-text-tertiary'
     }`;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -957,33 +957,33 @@ export function AddAgencyUserModal({
         role="dialog"
         aria-modal="true"
         aria-label="Add New Agency User"
-        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+        className="relative z-10 w-full max-w-[920px] max-h-[88dvh] bg-bg-surface rounded-xl border border-border-default shadow-2xl flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-extrabold text-slate-900">Add New User</h3>
+        <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
+          <h3 className="text-[16px] font-normal text-text-primary">Add New User</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Add New User"
-            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 cursor-pointer"
+            className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Single Active Tab: Basic Information */}
-        <div className="px-6 pt-4 border-b border-slate-200 bg-white flex items-end shrink-0">
-          <span className="px-4 py-2.5 text-[13px] font-bold rounded-t-xl border border-b-0 bg-white text-[#1867FF] border-slate-200 -mb-px">
+        <div className="px-6 pt-4 border-b border-border-default bg-bg-surface flex items-end shrink-0">
+          <span className="px-4 py-2.5 text-[13px] font-normal rounded-t-xl border border-b-0 bg-bg-surface text-primary border-border-default -mb-px">
             Basic Information
           </span>
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-white">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-bg-surface">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-3.5">
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Full Name
               </label>
               <input
@@ -995,7 +995,7 @@ export function AddAgencyUserModal({
               />
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Email Address
               </label>
               <input
@@ -1008,7 +1008,7 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Designation
               </label>
               <input
@@ -1020,7 +1020,7 @@ export function AddAgencyUserModal({
               />
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Employee ID
               </label>
               <input
@@ -1033,7 +1033,7 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Reporting Manager
               </label>
               <input
@@ -1045,7 +1045,7 @@ export function AddAgencyUserModal({
               />
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Username
               </label>
               <input
@@ -1058,7 +1058,7 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Password
               </label>
               <input
@@ -1070,7 +1070,7 @@ export function AddAgencyUserModal({
               />
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Country
               </label>
               <select
@@ -1092,7 +1092,7 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 State
               </label>
               <select
@@ -1112,7 +1112,7 @@ export function AddAgencyUserModal({
               </select>
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 City
               </label>
               <select
@@ -1130,11 +1130,11 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Contact Number
               </label>
-              <div className="flex h-10 rounded-xl border border-slate-200 overflow-hidden focus-within:border-[#1867FF] focus-within:ring-2 focus-within:ring-[#1867FF]/15 transition-all">
-                <span className="px-3.5 bg-slate-50 border-r border-slate-200 text-[13px] font-semibold text-slate-700 flex items-center shrink-0">
+              <div className="flex h-10 rounded-xl border border-border-default overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+                <span className="px-3.5 bg-bg-page border-r border-border-default text-[13px] font-normal text-text-secondary flex items-center shrink-0">
                   +91
                 </span>
                 <input
@@ -1142,12 +1142,12 @@ export function AddAgencyUserModal({
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
                   placeholder="Enter Contact Number"
-                  className="flex-1 px-3.5 bg-white text-[13px] font-medium text-slate-800 placeholder:text-slate-400 outline-none"
+                  className="flex-1 px-3.5 bg-bg-surface text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 User Role
               </label>
               <select
@@ -1165,7 +1165,7 @@ export function AddAgencyUserModal({
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-slate-800 mb-1.5">
+              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
                 Business Unit
               </label>
               <select
@@ -1185,17 +1185,17 @@ export function AddAgencyUserModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-200 bg-white flex items-center justify-end gap-2.5 shrink-0">
+        <div className="px-6 py-4 border-t border-border-default bg-bg-surface flex items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-bold text-slate-700 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[13px] font-normal text-text-secondary transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-5 py-2 rounded-xl bg-[#1867FF] hover:bg-[#0E57E8] text-white text-[12.5px] font-extrabold shadow-xs active:scale-95 transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
           >
             Save
           </button>

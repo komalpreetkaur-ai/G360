@@ -34,13 +34,13 @@ import { WorkspaceAccountBar } from './components/WorkspaceAccountBar';
 
 const ACCOUNTS_LIST = ['NADA', 'Bajaj', 'Suzuki', 'Triumph India', 'Chetak EV'] as const;
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
-  <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#F3F4F6] text-center font-sans">
-    <div className="w-20 h-20 bg-white border border-gray-200 rounded-2xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
+  <div className="flex-1 flex flex-col items-center justify-center p-8 bg-bg-page text-center font-sans">
+    <div className="w-20 h-20 bg-bg-surface border border-border-default rounded-xl flex items-center justify-center shadow-md mb-6 hover:scale-105 transition-transform duration-300">
       <Icon className="w-10 h-10 text-primary" />
     </div>
-    <h2 className="text-[20px] font-extrabold text-gray-800 tracking-tight mb-2">{title}</h2>
-    <p className="text-[13.5px] text-gray-500 max-w-md leading-relaxed">{description}</p>
-    <button className="h-10 px-6 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold rounded-lg transition-colors shadow-md mt-6 active:scale-[0.98] cursor-pointer">
+    <h2 className="text-[20px] font-normal text-text-primary tracking-tight mb-2">{title}</h2>
+    <p className="text-[14px] text-text-secondary max-w-md leading-relaxed">{description}</p>
+    <button className="h-10 px-6 bg-primary hover:bg-primary-dark text-white text-[13px] font-normal rounded-lg transition-colors shadow-md mt-6 active:scale-[0.98] cursor-pointer">
       Get Started
     </button>
   </div>
@@ -392,7 +392,7 @@ export default function App() {
       )}
 
       {currentView !== 'create-image-post' && (
-        <div className="lg:hidden h-14 px-4 bg-white border-b border-border-default flex items-center justify-between shrink-0 z-30">
+        <div className="lg:hidden h-14 px-4 bg-bg-surface border-b border-border-default flex items-center justify-between shrink-0 z-30">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -400,13 +400,13 @@ export default function App() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="app-nav-drawer"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="w-11 h-11 -ml-2 flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="w-11 h-11 -ml-2 flex items-center justify-center rounded-xl text-text-secondary hover:bg-bg-surface-secondary active:scale-95 transition-all cursor-pointer shrink-0"
             >
               <Menu size={22} />
             </button>
             <PlatformBrandLogo workspace={selectedWorkspace} />
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-[10.5px] font-bold text-slate-600 uppercase tracking-wider shrink-0">
+          <span className="px-2.5 py-1 rounded-full bg-bg-surface-secondary border border-border-default/80 text-[11px] font-normal text-text-secondary uppercase tracking-wider shrink-0">
             {selectedWorkspace.toLowerCase() === 'socionix' ? userProfile : selectedWorkspace}
           </span>
         </div>
@@ -524,7 +524,7 @@ export default function App() {
         ) : (
           <>
             <Topbar onCreatePost={setCurrentView} />
-            <div className="flex-1 overflow-y-auto bg-[#F8FAFC]">
+            <div className="flex-1 overflow-y-auto bg-bg-page">
               <UtilityRow filters={filters} onFilterChange={setFilters} posts={posts} />
               <StatsStrip posts={posts} />
               <TabBar activeTab={dashboardTab} onTabChange={setDashboardTab} draftsCount={draftsCount} pendingCount={pendingCount} />
@@ -557,13 +557,13 @@ export default function App() {
                     <div className="w-20 h-20 bg-bg-surface-secondary rounded-full flex items-center justify-center mb-5 outline outline-[8px] outline-slate-50">
                       <FileHeart className="w-10 h-10 text-text-tertiary" />
                     </div>
-                    <h3 className="text-[18px] font-medium text-text-primary mb-1.5">No posts yet</h3>
+                    <h3 className="text-[20px] font-normal text-text-primary mb-1.5">No posts yet</h3>
                     <p className="text-[13px] text-text-secondary mb-6 max-w-sm">
                       You haven't created any posts. Why not start now and engage your audience?
                     </p>
                     <button 
                       onClick={() => setCurrentView('create-image-post')}
-                      className="h-10 px-8 bg-primary text-white text-[14px] font-medium rounded-full hover:brightness-110 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
+                      className="h-10 px-8 bg-primary text-white text-[14px] font-normal rounded-full hover:brightness-110 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
                     >
                       Create First Post
                     </button>

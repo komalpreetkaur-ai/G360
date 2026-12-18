@@ -81,22 +81,22 @@ const TIER_META: Record<
 > = {
   '1_2': {
     badge: '1–2',
-    badgeClass: 'bg-rose-50 text-rose-600 border-rose-200/80',
-    starColor: 'text-rose-500 fill-rose-500',
+    badgeClass: 'bg-error-container text-on-error-container border-error/80',
+    starColor: 'text-error fill-rose-500',
     sampleAuthor: 'Rahul Sharma',
     sampleReview: '"Waiting time at billing took over 40 minutes and nobody gave an update."',
   },
   '3': {
     badge: '3',
-    badgeClass: 'bg-amber-50 text-amber-600 border-amber-200/80',
-    starColor: 'text-amber-500 fill-amber-500',
+    badgeClass: 'bg-warning-container text-on-warning-container border-warning/80',
+    starColor: 'text-warning fill-amber-500',
     sampleAuthor: 'Priya Nair',
     sampleReview: '"Workshop service quality was decent, though weekend rush delayed handover."',
   },
   '4_5': {
     badge: '4–5',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-    starColor: 'text-emerald-600 fill-emerald-600',
+    badgeClass: 'bg-success-container text-on-success-container border-success/80',
+    starColor: 'text-success-dark fill-emerald-600',
     sampleAuthor: 'Arjun Verma',
     sampleReview: '"Smooth delivery process and very friendly staff explaining every feature!"',
   },
@@ -201,7 +201,7 @@ function renderHighlightedPreview(
       return (
         <span
           key={idx}
-          className="inline px-1 rounded bg-blue-50 text-[#1867FF] font-bold border border-blue-100"
+          className="inline px-1 rounded bg-primary-container text-primary font-normal border border-primary-container"
         >
           {values.dealer_name || 'Dealer Name'}
         </span>
@@ -211,7 +211,7 @@ function renderHighlightedPreview(
       return (
         <span
           key={idx}
-          className="inline px-1 rounded bg-emerald-50 text-emerald-700 font-bold border border-emerald-100"
+          className="inline px-1 rounded bg-success-container text-on-success-container font-normal border border-success-container"
         >
           {values.contact_number || 'Contact Number'}
         </span>
@@ -221,7 +221,7 @@ function renderHighlightedPreview(
       return (
         <span
           key={idx}
-          className="inline px-1 rounded bg-violet-50 text-violet-700 font-bold border border-violet-100"
+          className="inline px-1 rounded bg-violet-50 text-violet-700 font-normal border border-violet-100"
         >
           {values.customer_name}
         </span>
@@ -346,24 +346,24 @@ export function AutoResponderDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={`Auto Responder - ${storeCode}`}
-        className="relative z-10 w-full max-w-[530px] h-full bg-white shadow-2xl border-l border-border-default flex flex-col font-sans"
+        className="relative z-10 w-full max-w-[530px] h-full bg-bg-surface shadow-2xl border-l border-border-default flex flex-col font-sans"
       >
         {/* Product Header */}
-        <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-4 bg-bg-page/80 border-b border-border-default flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#1867FF] border border-blue-100 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-primary-container text-primary border border-primary-container flex items-center justify-center shrink-0">
               <MessageSquareText size={17} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-[15.5px] font-black text-slate-900 tracking-tight truncate">
+                <h2 className="text-[16px] font-normal text-text-primary tracking-tight truncate">
                   Auto Responder
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#1867FF] text-[11px] font-black shrink-0">
+                <span className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/80 text-primary text-[11px] font-normal shrink-0">
                   {storeCode}
                 </span>
               </div>
-              <p className="text-[11.5px] font-medium text-slate-500 mt-0.5 truncate">
+              <p className="text-[12px] font-normal text-text-secondary mt-0.5 truncate">
                 Use AI Auto-Reply or Manual templates per star rating
               </p>
             </div>
@@ -372,7 +372,7 @@ export function AutoResponderDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-500 transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full hover:bg-border-default/70 flex items-center justify-center text-text-secondary transition-colors cursor-pointer shrink-0"
             aria-label="Close Auto Responder"
           >
             <X size={17} />
@@ -380,36 +380,36 @@ export function AutoResponderDrawer({
         </div>
 
         {/* Store Placeholder Profile Bar */}
-        <div className="px-5 py-2.5 bg-white border-b border-slate-200/80 shrink-0">
+        <div className="px-5 py-2.5 bg-bg-surface border-b border-border-default/80 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0 flex-wrap">
-              <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-normal uppercase tracking-wider text-text-tertiary">
                 Placeholder Values:
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50/80 border border-blue-100 text-[11px] font-bold text-slate-700 truncate max-w-[175px]">
-                <Store size={11} className="text-[#1867FF] shrink-0" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary-container/80 border border-primary-container text-[11px] font-normal text-text-secondary truncate max-w-[175px]">
+                <Store size={11} className="text-primary shrink-0" />
                 <span className="truncate">{dealerPlaceholderVal || 'Not set'}</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50/80 border border-emerald-100 text-[11px] font-bold text-slate-700">
-                <Phone size={11} className="text-emerald-600 shrink-0" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-success-container/80 border border-success-container text-[11px] font-normal text-text-secondary">
+                <Phone size={11} className="text-success-dark shrink-0" />
                 <span>{contactPlaceholderVal || 'Not set'}</span>
               </span>
             </div>
             <button
               type="button"
               onClick={() => setEditingPlaceholderDefaults((v) => !v)}
-              className="text-[11px] font-extrabold text-[#1867FF] hover:text-[#0E57E8] transition-colors cursor-pointer shrink-0"
+              className="text-[11px] font-normal text-primary hover:text-primary-dark transition-colors cursor-pointer shrink-0"
             >
               {editingPlaceholderDefaults ? 'Done' : 'Edit'}
             </button>
           </div>
 
           {editingPlaceholderDefaults && (
-            <div className="grid grid-cols-2 gap-2.5 mt-2.5 pt-2.5 border-t border-slate-100">
+            <div className="grid grid-cols-2 gap-2.5 mt-2.5 pt-2.5 border-t border-border-default">
               <div>
-                <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">
+                <label className="block text-[10px] font-normal uppercase tracking-wider text-text-secondary mb-1 whitespace-nowrap">
                   Dealer Name{' '}
-                  <span className="normal-case font-semibold text-slate-400">
+                  <span className="normal-case font-normal text-text-tertiary">
                     ({'{{dealer_name}}'})
                   </span>
                 </label>
@@ -418,13 +418,13 @@ export function AutoResponderDrawer({
                   value={dealerPlaceholderVal}
                   onChange={(e) => setDealerPlaceholderVal(e.target.value)}
                   placeholder="Enter dealer name"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[12px] font-normal text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1 whitespace-nowrap">
+                <label className="block text-[10px] font-normal uppercase tracking-wider text-text-secondary mb-1 whitespace-nowrap">
                   Contact Number{' '}
-                  <span className="normal-case font-semibold text-slate-400">
+                  <span className="normal-case font-normal text-text-tertiary">
                     ({'{{contact_number}}'})
                   </span>
                 </label>
@@ -433,7 +433,7 @@ export function AutoResponderDrawer({
                   value={contactPlaceholderVal}
                   onChange={(e) => setContactPlaceholderVal(e.target.value)}
                   placeholder="Enter contact number"
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white text-[12px] font-semibold text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-border-default bg-bg-page/70 focus:bg-bg-surface text-[12px] font-normal text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               </div>
             </div>
@@ -441,7 +441,7 @@ export function AutoResponderDrawer({
         </div>
 
         {/* Scrollable Card Stack */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar bg-[#F8FAFC] p-5 flex flex-col gap-3.5">
+        <div className="flex-1 overflow-y-auto custom-scrollbar bg-bg-page p-5 flex flex-col gap-3.5">
           {draftTiers.map((tier) => {
             const isExpanded = expandedId === tier.id;
             const meta = TIER_META[tier.id];
@@ -455,10 +455,10 @@ export function AutoResponderDrawer({
             return (
               <div
                 key={tier.id}
-                className={`shrink-0 rounded-2xl border bg-white transition-all overflow-hidden ${
+                className={`shrink-0 rounded-xl border bg-bg-surface transition-all overflow-hidden ${
                   isExpanded
-                    ? 'border-blue-300 shadow-sm ring-2 ring-blue-500/10'
-                    : 'border-slate-200/90 shadow-2xs hover:border-slate-300'
+                    ? 'border-primary/40 shadow-sm ring-2 ring-primary/10'
+                    : 'border-border-default/90 shadow-2xs hover:border-border-emphasis'
                 }`}
               >
                 {/* Accordion Card Header */}
@@ -475,24 +475,24 @@ export function AutoResponderDrawer({
                       aria-label={`Toggle ${tier.title}`}
                       onClick={(e) => handleToggleTier(tier.id, e)}
                       className={`w-10 h-5 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0 ${
-                        tier.enabled ? 'bg-[#1867FF]' : 'bg-slate-200'
+                        tier.enabled ? 'bg-primary' : 'bg-border-default'
                       }`}
                     >
                       <span
-                        className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+                        className={`w-4 h-4 rounded-full bg-bg-surface shadow-xs transition-transform ${
                           tier.enabled ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
                     </button>
 
                     <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-black shrink-0 ${meta.badgeClass}`}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-normal shrink-0 ${meta.badgeClass}`}
                     >
                       <Star size={10} className={meta.starColor} />
                       {meta.badge}
                     </span>
 
-                    <span className="text-[13px] font-extrabold text-slate-800 truncate">
+                    <span className="text-[13px] font-normal text-text-primary truncate">
                       {tier.title}
                     </span>
                   </div>
@@ -500,10 +500,10 @@ export function AutoResponderDrawer({
                   <div className="flex items-center gap-2 shrink-0">
                     {/* Mode Status Badge */}
                     <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-extrabold border ${
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-normal border ${
                         tier.mode === 'ai'
                           ? 'bg-indigo-50 text-indigo-700 border-indigo-200/80'
-                          : 'bg-slate-100 text-slate-600 border-slate-200/80'
+                          : 'bg-bg-surface-secondary text-text-secondary border-border-default/80'
                       }`}
                     >
                       {tier.mode === 'ai' ? (
@@ -522,8 +522,8 @@ export function AutoResponderDrawer({
                     <span
                       className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
                         isExpanded
-                          ? 'bg-blue-50 text-[#1867FF]'
-                          : 'bg-slate-50 text-slate-400'
+                          ? 'bg-primary-container text-primary'
+                          : 'bg-bg-page text-text-tertiary'
                       }`}
                     >
                       {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -533,20 +533,20 @@ export function AutoResponderDrawer({
 
                 {/* Expanded Body */}
                 {isExpanded && (
-                  <div className="px-4 pb-4 pt-3 border-t border-slate-100 animate-fade-in">
+                  <div className="px-4 pb-4 pt-3 border-t border-border-default animate-fade-in">
                     {/* Reply Mode Segmented Switcher (AI vs Manual on same screen) */}
                     <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                      <span className="text-[11px] font-normal uppercase tracking-wider text-text-secondary">
                         Reply Mode
                       </span>
-                      <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                      <div className="inline-flex items-center p-1 rounded-xl bg-bg-surface-secondary border border-border-default/80">
                         <button
                           type="button"
                           onClick={() => updateTierField(tier.id, 'mode', 'ai')}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-extrabold transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                             tier.mode === 'ai'
-                              ? 'bg-white text-[#1867FF] shadow-xs ring-1 ring-blue-500/15'
-                              : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-bg-surface text-primary shadow-xs ring-1 ring-primary/15'
+                              : 'text-text-secondary hover:text-text-primary'
                           }`}
                         >
                           <Sparkles size={12} />
@@ -555,10 +555,10 @@ export function AutoResponderDrawer({
                         <button
                           type="button"
                           onClick={() => updateTierField(tier.id, 'mode', 'manual')}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-extrabold transition-all cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                             tier.mode === 'manual'
-                              ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-300/60'
-                              : 'text-slate-600 hover:text-slate-900'
+                              ? 'bg-bg-surface text-text-primary shadow-xs ring-1 ring-slate-300/60'
+                              : 'text-text-secondary hover:text-text-primary'
                           }`}
                         >
                           <PenLine size={12} />
@@ -568,12 +568,12 @@ export function AutoResponderDrawer({
                     </div>
 
                     {/* Dynamic Placeholder Insert Chips */}
-                    <div className="mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div className="mb-3 p-2.5 rounded-xl bg-bg-page border border-border-default/70">
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">
+                        <span className="text-[11px] font-normal uppercase tracking-wider text-text-secondary">
                           Insert Placeholders
                         </span>
-                        <span className="text-[10.5px] font-medium text-slate-400">
+                        <span className="text-[11px] font-normal text-text-tertiary">
                           Click to insert at cursor
                         </span>
                       </div>
@@ -596,10 +596,10 @@ export function AutoResponderDrawer({
                                   tier.mode === 'ai' ? 'aiPrompt' : 'content'
                                 )
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-300 hover:bg-blue-50/70 text-[11px] font-bold text-slate-700 hover:text-[#1867FF] transition-all cursor-pointer shadow-2xs"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-bg-surface border border-border-default hover:border-primary/40 hover:bg-primary-container/70 text-[11px] font-normal text-text-secondary hover:text-primary transition-all cursor-pointer shadow-2xs"
                             >
-                              <Plus size={11} className="text-[#1867FF]" />
-                              <Icon size={11} className="text-slate-400" />
+                              <Plus size={11} className="text-primary" />
+                              <Icon size={11} className="text-text-tertiary" />
                               <span>{chip.label}</span>
                             </button>
                           );
@@ -611,7 +611,7 @@ export function AutoResponderDrawer({
                       <div className="space-y-3">
                         {/* AI Tone Selector */}
                         <div>
-                          <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                          <label className="block text-[11px] font-normal uppercase tracking-wider text-text-secondary mb-1.5">
                             AI Response Tone
                           </label>
                           <div className="flex flex-wrap gap-1.5">
@@ -622,10 +622,10 @@ export function AutoResponderDrawer({
                                   key={tone.id}
                                   type="button"
                                   onClick={() => updateTierField(tier.id, 'aiTone', tone.id)}
-                                  className={`px-3 py-1 rounded-full text-[11.5px] font-bold border transition-all cursor-pointer ${
+                                  className={`px-3 py-1 rounded-full text-[12px] font-normal border transition-all cursor-pointer ${
                                     selected
-                                      ? 'bg-blue-50 text-[#1867FF] border-[#1867FF]'
-                                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                                      ? 'bg-primary-container text-primary border-primary'
+                                      : 'bg-bg-surface text-text-secondary border-border-default hover:border-border-emphasis'
                                   }`}
                                 >
                                   {tone.label}
@@ -638,10 +638,10 @@ export function AutoResponderDrawer({
                         {/* AI Instructions / Prompt */}
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                            <label className="text-[11px] font-normal uppercase tracking-wider text-text-secondary">
                               AI Instructions & Prompt
                             </label>
-                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10.5px] font-bold tabular-nums">
+                            <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[11px] font-normal tabular-nums">
                               {tier.aiPrompt.length}/300 Characters
                             </span>
                           </div>
@@ -656,14 +656,14 @@ export function AutoResponderDrawer({
                               updateTierField(tier.id, 'aiPrompt', e.target.value.slice(0, 300))
                             }
                             placeholder="Guide how AI replies, e.g. Thank {{customer_name}}, mention {{dealer_name}}, and share {{contact_number}}..."
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-[12px] font-medium leading-relaxed text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-bg-page/60 focus:bg-bg-surface text-[12px] font-normal leading-relaxed text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-y"
                           />
                         </div>
 
                         {/* Live AI Sample Preview */}
                         <div className="rounded-xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/60 via-white to-blue-50/50 p-3">
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-700">
+                            <div className="flex items-center gap-1.5 text-[11px] font-normal text-indigo-700">
                               <Bot size={13} />
                               <span>Live AI Reply Preview</span>
                             </div>
@@ -676,7 +676,7 @@ export function AutoResponderDrawer({
                                     [tier.id]: prev[tier.id] + 1,
                                   }))
                                 }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-indigo-200/80 text-[10.5px] font-bold text-indigo-700 hover:bg-indigo-50 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-bg-surface border border-indigo-200/80 text-[11px] font-normal text-indigo-700 hover:bg-indigo-50 transition-colors cursor-pointer"
                               >
                                 <RefreshCw size={10} />
                                 Regenerate
@@ -687,7 +687,7 @@ export function AutoResponderDrawer({
                                   updateTierField(tier.id, 'content', aiPreviewTemplate);
                                   updateTierField(tier.id, 'mode', 'manual');
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[10.5px] font-bold text-slate-700 hover:border-blue-300 hover:text-[#1867FF] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-bg-surface border border-border-default text-[11px] font-normal text-text-secondary hover:border-primary/40 hover:text-primary transition-colors cursor-pointer"
                               >
                                 <Copy size={10} />
                                 Edit in Manual
@@ -695,10 +695,10 @@ export function AutoResponderDrawer({
                             </div>
                           </div>
 
-                          <div className="text-[11px] text-slate-500 mb-2 italic">
+                          <div className="text-[11px] text-text-secondary mb-2 italic">
                             Sample {meta.sampleAuthor}: {meta.sampleReview}
                           </div>
-                          <div className="text-[12px] leading-relaxed text-slate-800 bg-white/90 rounded-lg border border-slate-200/70 px-3 py-2">
+                          <div className="text-[12px] leading-relaxed text-text-primary bg-bg-surface/90 rounded-lg border border-border-default/70 px-3 py-2">
                             {renderHighlightedPreview(aiPreviewTemplate, {
                               dealer_name: dealerPlaceholderVal,
                               contact_number: contactPlaceholderVal,
@@ -711,10 +711,10 @@ export function AutoResponderDrawer({
                       <div className="space-y-3">
                         {/* Manual Content Header */}
                         <div className="flex items-center justify-between gap-2">
-                          <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                          <label className="text-[11px] font-normal uppercase tracking-wider text-text-secondary">
                             Auto Responder Content
                           </label>
-                          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold tabular-nums">
+                          <span className="px-2.5 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[11px] font-normal tabular-nums">
                             {tier.content.length}/500 Characters
                           </span>
                         </div>
@@ -730,7 +730,7 @@ export function AutoResponderDrawer({
                             updateTierField(tier.id, 'content', e.target.value.slice(0, 500))
                           }
                           placeholder="Write your reply template. Click a placeholder above to insert {{dealer_name}} or {{contact_number}}..."
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-[12.5px] font-medium leading-relaxed text-slate-800 outline-none focus:border-[#1867FF] focus:ring-2 focus:ring-[#1867FF]/15 transition-all resize-y"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-bg-page/60 focus:bg-bg-surface text-[13px] font-normal leading-relaxed text-text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-y"
                         />
                       </div>
                     )}
@@ -740,14 +740,14 @@ export function AutoResponderDrawer({
                       <button
                         type="button"
                         onClick={() => handleCancelTier(tier.id)}
-                        className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-[12px] font-extrabold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSaveTier(tier)}
-                        className="px-5 py-2 rounded-xl bg-[#1867FF] text-white text-[12px] font-extrabold hover:bg-[#0E57E8] active:scale-95 transition-all cursor-pointer shadow-xs"
+                        className="px-5 py-2 rounded-xl bg-primary text-white text-[12px] font-normal hover:bg-primary-dark active:scale-95 transition-all cursor-pointer shadow-xs"
                       >
                         Save
                       </button>
@@ -760,17 +760,17 @@ export function AutoResponderDrawer({
         </div>
 
         {/* Footer Status Strip */}
-        <div className="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between shrink-0">
+        <div className="px-6 py-3.5 bg-bg-surface border-t border-border-default flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <span
               className={`w-2 h-2 rounded-full ${
-                activeCount > 0 ? 'bg-emerald-500' : 'bg-slate-300'
+                activeCount > 0 ? 'bg-success' : 'bg-border-emphasis'
               }`}
             />
-            <span className="text-[12px] font-bold text-slate-600">
+            <span className="text-[12px] font-normal text-text-secondary">
               {activeCount} of {draftTiers.length} responders active
               {activeCount > 0 && (
-                <span className="text-slate-400 font-semibold ml-1.5">
+                <span className="text-text-tertiary font-normal ml-1.5">
                   ({aiCount} AI, {manualCount} Manual)
                 </span>
               )}
@@ -779,7 +779,7 @@ export function AutoResponderDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[12px] font-extrabold text-slate-700 transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl border border-border-default bg-bg-page hover:bg-bg-surface-secondary text-[12px] font-normal text-text-secondary transition-colors cursor-pointer"
           >
             Done
           </button>

@@ -16,7 +16,14 @@ import {
   Trash2,
   Eye,
   CalendarDays,
-  Filter
+  Filter,
+  Image as ImageIcon,
+  Video,
+  Play,
+  Layers,
+  LayoutGrid,
+  Instagram,
+  Facebook
 } from 'lucide-react';
 import { Post, PostStatus, Platform } from '../types';
 import { DateFilter } from './UtilityRow';
@@ -118,21 +125,31 @@ const getStatusStyles = (status: PostStatus) => {
   return statusStyles.Pending;
 };
 
-const getPostTypeIconClass = (type: string) => {
+/** Renders the matching Lucide icon for a post media type. */
+const PostTypeIcon = ({
+  type,
+  size = 12,
+  className = '',
+  style,
+}: {
+  type: string;
+  size?: number;
+  className?: string;
+  style?: React.CSSProperties;
+}) => {
   switch (type) {
+    case 'CAROUSEL':
+      return <Layers size={size} className={className} style={style} />;
+    case 'VIDEO':
+      return <Video size={size} className={className} style={style} />;
+    case 'REEL':
+      return <Play size={size} className={className} style={style} />;
+    case 'STORY':
+      return <LayoutGrid size={size} className={className} style={style} />;
     case 'IMAGE':
     case 'COVER_IMAGE':
-      return 'ti ti-photo';
-    case 'CAROUSEL':
-      return 'ti ti-carousel-horizontal';
-    case 'VIDEO':
-      return 'ti ti-video';
-    case 'REEL':
-      return 'ti ti-player-play';
-    case 'STORY':
-      return 'ti ti-layout-grid';
     default:
-      return 'ti ti-photo';
+      return <ImageIcon size={size} className={className} style={style} />;
   }
 };
 
@@ -374,23 +391,23 @@ export function CalendarView({
   };
 
   return (
-    <div className="flex-grow flex flex-col bg-[#F5F5F5] overflow-hidden select-none font-sans h-full relative">
+    <div className="flex-grow flex flex-col bg-bg-page overflow-hidden select-none font-sans h-full relative">
       
       {/* ─── 1. TOPBAR ────────────────────────────────────────────────── */}
-      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-white border-b border-border-default shrink-0 z-20 relative select-none">
-        <h1 className="text-[18px] sm:text-[20px] font-medium tracking-tight text-text-primary">Calendar</h1>
+      <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface border-b border-border-default shrink-0 z-20 relative select-none">
+        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">Calendar</h1>
 
         {/* Right: View Switcher, Platform Filter, + New Post */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full xl:w-auto justify-between sm:justify-start">
           {/* View Mode Toggle Switcher */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+          <div className="flex items-center bg-bg-surface-secondary p-1 rounded-xl border border-border-default/80">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-white text-primary shadow-xs font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-bg-surface text-primary shadow-xs font-normal'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               <CalendarIcon size={14} />
@@ -399,10 +416,10 @@ export function CalendarView({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-white text-primary shadow-xs font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-bg-surface text-primary shadow-xs font-normal'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               <List size={14} />
@@ -411,14 +428,14 @@ export function CalendarView({
           </div>
 
           {/* Platform filter toggle buttons */}
-          <div className="flex items-center gap-1 border border-border-default rounded-full p-0.5 bg-white select-none overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 border border-border-default rounded-full p-0.5 bg-bg-surface select-none overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => setSelectedPlatforms([])}
-              className={`px-3 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-[12px] font-normal transition-all cursor-pointer ${
                 selectedPlatforms.length === 0 || selectedPlatforms.length === 2
                   ? 'bg-[#E3F0FC] border-[0.5px] border-[#1976D2] text-[#1565C0]'
-                  : 'bg-transparent border-[0.5px] border-transparent text-[#4A4A4A] hover:text-[#1D1D1D]'
+                  : 'bg-transparent border-[0.5px] border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               All
@@ -426,10 +443,10 @@ export function CalendarView({
             <button
               type="button"
               onClick={() => setSelectedPlatforms(prev => prev.length === 1 && prev[0] === 'instagram' ? [] : ['instagram'])}
-              className={`px-3 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-[12px] font-normal transition-all cursor-pointer ${
                 selectedPlatforms.length === 1 && selectedPlatforms[0] === 'instagram'
                   ? 'bg-[#FBEAF0] border-[0.5px] border-[#D4537E] text-[#993556]'
-                  : 'bg-transparent border-[0.5px] border-transparent text-[#4A4A4A] hover:text-[#1D1D1D]'
+                  : 'bg-transparent border-[0.5px] border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               Instagram
@@ -437,10 +454,10 @@ export function CalendarView({
             <button
               type="button"
               onClick={() => setSelectedPlatforms(prev => prev.length === 1 && prev[0] === 'facebook' ? [] : ['facebook'])}
-              className={`px-3 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-[12px] font-normal transition-all cursor-pointer ${
                 selectedPlatforms.length === 1 && selectedPlatforms[0] === 'facebook'
                   ? 'bg-[#E6F1FB] border-[0.5px] border-[#185FA5] text-[#0C447C]'
-                  : 'bg-transparent border-[0.5px] border-transparent text-[#4A4A4A] hover:text-[#1D1D1D]'
+                  : 'bg-transparent border-[0.5px] border-transparent text-text-secondary hover:text-text-primary'
               }`}
             >
               Facebook
@@ -448,7 +465,7 @@ export function CalendarView({
           </div>
 
           <button 
-            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-medium text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
+            className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-normal text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
             onClick={() => onCreatePost && onCreatePost('create-image-post')}
           >
             <span>+ New Post</span>
@@ -458,43 +475,43 @@ export function CalendarView({
 
       <div className="flex-1 overflow-y-auto flex flex-col min-h-0">
       {/* ─── METRICS STRIP (Stats Cards) ───────────────────────────────────────── */}
-      <div className="bg-white px-4 sm:px-6 lg:px-8 py-4 sm:py-5 shrink-0 border-b border-border-default/50">
+      <div className="bg-bg-surface px-4 sm:px-6 lg:px-8 py-4 sm:py-5 shrink-0 border-b border-border-default/50">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 select-none">
           {/* Total Posts */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Total Posts</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">{stats.total}</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Total Posts</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">{stats.total}</span>
               </div>
             </div>
           </div>
 
           {/* Static Posts */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
-              <div className="flex items-center justify-center w-11 h-11 rounded-full bg-blue-50 shrink-0">
-                <i className="ti ti-photo text-blue-600 text-[18px]" />
+              <div className="flex items-center justify-center w-11 h-11 rounded-full bg-primary-container shrink-0">
+                <ImageIcon size={18} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Static Posts</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">{stats.staticPosts}</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Static Posts</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">{stats.staticPosts}</span>
               </div>
             </div>
           </div>
 
           {/* Video Posts */}
-          <div className="group relative flex items-center justify-between rounded-[20px] bg-white border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
+          <div className="group relative flex items-center justify-between rounded-[20px] bg-bg-surface border border-border-default p-5 shadow-sm transition-all hover:shadow-md hover:border-primary duration-200">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-11 h-11 rounded-full bg-purple-50 shrink-0">
-                <i className="ti ti-video text-purple-600 text-[18px]" />
+                <Video size={18} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[11.5px] font-semibold text-text-tertiary uppercase tracking-wider">Video & Reel Posts</span>
-                <span className="text-[26px] font-bold text-text-primary mt-0.5 leading-none">{stats.videoPosts}</span>
+                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Video & Reel Posts</span>
+                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">{stats.videoPosts}</span>
               </div>
             </div>
           </div>
@@ -502,10 +519,10 @@ export function CalendarView({
       </div>
 
       {/* ─── Calendar Outer Card Container ───────────────────────────────────── */}
-      <div className="flex-grow flex flex-col m-3 sm:m-6 lg:m-8 bg-white border border-border-default rounded-[20px] overflow-hidden shadow-sm min-h-[480px]">
+      <div className="flex-grow flex flex-col m-3 sm:m-6 lg:m-8 bg-bg-surface border border-border-default rounded-[20px] overflow-hidden shadow-sm min-h-[480px]">
         
         {/* ─── QUICK FILTERS & DATE FILTER BAR ────────────────────────────────────── */}
-        <div className="px-4 sm:px-6 py-3 border-b border-border-default flex flex-wrap items-center justify-between gap-3 bg-white shrink-0 select-none">
+        <div className="px-4 sm:px-6 py-3 border-b border-border-default flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 select-none">
           <div className="flex flex-wrap items-center gap-3">
             {/* Product Standard Date Filter Component */}
             <DateFilter 
@@ -558,18 +575,18 @@ export function CalendarView({
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             {/* Instant Search Bar */}
             <div className="relative flex-1 sm:flex-initial min-w-0">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-text-tertiary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input 
                 type="text" 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search posts or captions..."
-                className="h-[40px] pl-10 pr-8 bg-slate-50 border border-slate-200/80 rounded-xl text-[12px] font-medium text-slate-800 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all w-full sm:w-56"
+                className="h-[40px] pl-10 pr-8 bg-bg-page border border-border-default/80 rounded-xl text-[12px] font-normal text-text-primary focus:bg-bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all w-full sm:w-56"
               />
               {searchQuery && (
                 <button 
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-secondary"
                 >
                   <X size={12} />
                 </button>
@@ -580,7 +597,7 @@ export function CalendarView({
               <button 
                 type="button" 
                 onClick={handleClearFilters}
-                className="h-[40px] px-3.5 rounded-xl border border-rose-200 bg-rose-50/70 socionix-filter-font text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
+                className="h-[40px] px-3.5 rounded-xl border border-error/30 bg-error-container/70 socionix-filter-font text-on-error-container hover:bg-error-container transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -593,7 +610,7 @@ export function CalendarView({
           <div className="flex-1 overflow-x-auto flex flex-col min-h-0" tabIndex={0} role="region" aria-label="Weekly schedule grid">
             <div className="min-w-[680px] flex-1 flex flex-col min-h-0">
             {/* DAY HEADER STRIP */}
-            <div className="grid grid-cols-[52px_repeat(7,1fr)] border-b border-border-default h-[64px] bg-white items-center select-none shrink-0 z-10 relative">
+            <div className="grid grid-cols-[52px_repeat(7,1fr)] border-b border-border-default h-[64px] bg-bg-surface items-center select-none shrink-0 z-10 relative">
               <div className="w-[52px] h-full" />
               
               {weekDays.map((day, idx) => {
@@ -609,13 +626,13 @@ export function CalendarView({
                       isToday ? 'bg-[#E3F0FC]' : ''
                     }`}
                   >
-                    <span className={`text-[9px] uppercase font-bold tracking-wider leading-none ${
-                      isToday ? 'text-[#1976D2]' : 'text-[#9E9E9E]'
+                    <span className={`text-[10px] uppercase font-normal tracking-wider leading-none ${
+                      isToday ? 'text-primary' : 'text-text-tertiary'
                     }`}>
                       {dayLabel}
                     </span>
-                    <span className={`text-[18px] font-bold mt-1 leading-none ${
-                      isToday ? 'text-[#1976D2]' : 'text-[#1D1D1D]'
+                    <span className={`text-[20px] font-normal mt-1 leading-none ${
+                      isToday ? 'text-primary' : 'text-text-primary'
                     }`}>
                       {dateLabel}
                     </span>
@@ -641,15 +658,15 @@ export function CalendarView({
             </div>
 
             {/* TIME GRID (Scrollable) */}
-            <div className="flex-1 overflow-y-auto bg-white relative">
+            <div className="flex-1 overflow-y-auto bg-bg-surface relative">
               <div className="grid grid-cols-[52px_repeat(7,1fr)] min-w-0 relative">
                 
                 {/* Time Labels Column */}
-                <div className="flex flex-col select-none border-r border-border-default/70 bg-white">
+                <div className="flex flex-col select-none border-r border-border-default/70 bg-bg-surface">
                   {timeLabels.map((time, idx) => (
                     <div 
                       key={idx} 
-                      className="h-[52px] flex items-center justify-end pr-2 text-[9px] text-[#9E9E9E] font-medium leading-none border-b border-border-default/30 last:border-b-0"
+                      className="h-[52px] flex items-center justify-end pr-2 text-[10px] text-text-tertiary font-normal leading-none border-b border-border-default/30 last:border-b-0"
                     >
                       {time}
                     </div>
@@ -670,7 +687,7 @@ export function CalendarView({
                       {Array.from({ length: 11 }).map((_, slotIdx) => {
                         const bgClass = isToday 
                           ? (slotIdx % 2 === 0 ? 'bg-[#E3F0FC]' : 'bg-[#dbeeff]')
-                          : (slotIdx % 2 === 0 ? 'bg-white' : 'bg-[#F0F0F0]/30');
+                          : (slotIdx % 2 === 0 ? 'bg-bg-surface' : 'bg-bg-surface-secondary/30');
                         
                         return (
                           <div 
@@ -707,7 +724,6 @@ export function CalendarView({
 
                         const platformName = post.platform.charAt(0).toUpperCase() + post.platform.slice(1);
                         const postTypeLabel = getPostTypeLabel(post.type);
-                        const postTypeIconClass = getPostTypeIconClass(post.type);
 
                         return (
                           <React.Fragment key={post.id}>
@@ -718,7 +734,7 @@ export function CalendarView({
                               }}
                               onMouseEnter={() => setHoveredPostId(post.id)}
                               onMouseLeave={() => setHoveredPostId(null)}
-                              className="absolute left-[3px] right-[3px] rounded-[6px] border p-1.5 flex flex-col justify-center cursor-pointer hover:opacity-90 transition-all overflow-hidden select-none z-10 shadow-2xs"
+                              className="absolute left-[3px] right-[3px] rounded-md border p-1.5 flex flex-col justify-center cursor-pointer hover:opacity-90 transition-all overflow-hidden select-none z-10 shadow-2xs"
                               style={{
                                 top: `${top}px`,
                                 height: `${height}px`,
@@ -732,15 +748,15 @@ export function CalendarView({
                                     className="w-[13px] h-[13px] rounded-[2px] flex items-center justify-center shrink-0"
                                     style={{ background: 'linear-gradient(135deg, #f09433, #bc1888)' }}
                                   >
-                                    <i className="ti ti-brand-instagram text-white text-[8px] leading-none" />
+                                    <Instagram size={8} className="text-white" />
                                   </div>
                                 ) : (
                                   <div className="w-[13px] h-[13px] rounded-[2px] bg-[#185FA5] flex items-center justify-center shrink-0">
-                                    <i className="ti ti-brand-facebook text-white text-[8px] leading-none" />
+                                    <Facebook size={8} className="text-white" />
                                   </div>
                                 )}
                                 <span 
-                                  className="text-[9px] font-bold truncate block leading-none flex-1 min-w-0" 
+                                  className="text-[10px] font-normal truncate block leading-none flex-1 min-w-0" 
                                   style={{ color: styles.text800 }}
                                 >
                                   {post.accountName}
@@ -748,12 +764,13 @@ export function CalendarView({
                               </div>
 
                               <div className="flex items-center gap-1 mt-0.5 leading-none select-none">
-                                <i 
-                                  className={`${postTypeIconClass} text-[10px] leading-none`}
+                                <PostTypeIcon
+                                  type={post.type}
+                                  size={10}
                                   style={{ color: styles.text600 }}
                                 />
                                 <span 
-                                  className="text-[9px] font-semibold leading-none"
+                                  className="text-[10px] font-normal leading-none"
                                   style={{ color: styles.text600 }}
                                 >
                                   {postTypeLabel} &middot; {postTimeStr}
@@ -764,7 +781,7 @@ export function CalendarView({
                             {/* Tooltip Preview Card */}
                             {hoveredPostId === post.id && (
                               <div
-                                className="absolute z-50 w-56 bg-white border border-[#D0D0D0] rounded-[12px] p-3.5 flex flex-col gap-2.5 select-none pointer-events-none shadow-xl animate-fade-in"
+                                className="absolute z-50 w-56 bg-bg-surface border border-border-emphasis rounded-xl p-3.5 flex flex-col gap-2.5 select-none pointer-events-none shadow-xl animate-fade-in"
                                 style={{
                                   top: `${top}px`,
                                   left: idx < 4 ? 'calc(100% + 6px)' : 'auto',
@@ -773,27 +790,27 @@ export function CalendarView({
                                   borderLeftColor: styles.border
                                 }}
                               >
-                                <div className="flex items-center justify-between text-[10px] font-semibold text-[#4A4A4A] leading-none">
+                                <div className="flex items-center justify-between text-[10px] font-normal text-text-secondary leading-none">
                                   <div className="flex items-center gap-1.5 min-w-0">
                                     {post.platform === 'instagram' ? (
                                       <div 
                                         className="w-[13px] h-[13px] rounded-[2px] flex items-center justify-center shrink-0"
                                         style={{ background: 'linear-gradient(135deg, #f09433, #bc1888)' }}
                                       >
-                                        <i className="ti ti-brand-instagram text-white text-[8px] leading-none" />
+                                        <Instagram size={8} className="text-white" />
                                       </div>
                                     ) : (
                                       <div className="w-[13px] h-[13px] rounded-[2px] bg-[#185FA5] flex items-center justify-center shrink-0">
-                                        <i className="ti ti-brand-facebook text-white text-[8px] leading-none" />
+                                        <Facebook size={8} className="text-white" />
                                       </div>
                                     )}
-                                    <span className="truncate block font-bold">{platformName}</span>
+                                    <span className="truncate block font-normal">{platformName}</span>
                                   </div>
-                                  <span className="text-[#9E9E9E] shrink-0 font-medium">{postTimeStr}</span>
+                                  <span className="text-text-tertiary shrink-0 font-normal">{postTimeStr}</span>
                                 </div>
 
                                 {post.image && (
-                                  <div className="w-full h-24 rounded-[6px] overflow-hidden border border-[#E8E8E8] shrink-0 bg-[#F0F0F0]">
+                                  <div className="w-full h-24 rounded-md overflow-hidden border border-border-default shrink-0 bg-bg-surface-secondary">
                                     <img 
                                       src={post.image} 
                                       alt="Preview" 
@@ -804,25 +821,25 @@ export function CalendarView({
                                 )}
 
                                 {post.caption && (
-                                  <p className="text-[11px] text-[#1D1D1D] leading-snug font-medium line-clamp-3 select-none">
+                                  <p className="text-[11px] text-text-primary leading-snug font-normal line-clamp-3 select-none">
                                     {post.caption}
                                   </p>
                                 )}
 
                                 {(post.reach || post.status === 'Published') && (
-                                  <div className="flex items-center justify-between text-[9.5px] pt-1.5 border-t border-[#E8E8E8]/70 select-none">
-                                    <span className="font-bold text-[#1D1D1D]">{post.reach || '15.1K'} <span className="font-normal text-[#9E9E9E]">reach</span></span>
-                                    <span className="font-bold text-emerald-600">{post.er || '3.6%'} <span className="font-normal text-[#9E9E9E]">ER</span></span>
+                                  <div className="flex items-center justify-between text-[10px] pt-1.5 border-t border-border-default/70 select-none">
+                                    <span className="font-normal text-text-primary">{post.reach || '15.1K'} <span className="font-normal text-text-tertiary">reach</span></span>
+                                    <span className="font-normal text-success-dark">{post.er || '3.6%'} <span className="font-normal text-text-tertiary">ER</span></span>
                                   </div>
                                 )}
 
-                                <div className="flex flex-col gap-0.5 border-t border-[#E8E8E8] pt-2 mt-0.5 text-[9.5px] text-[#9E9E9E] font-bold uppercase tracking-wider leading-none">
+                                <div className="flex flex-col gap-0.5 border-t border-border-default pt-2 mt-0.5 text-[10px] text-text-tertiary font-normal uppercase tracking-wider leading-none">
                                   <div className="flex items-center gap-1 select-none">
-                                    <i className="ti ti-user text-[10px] text-[#9E9E9E]" />
-                                    <span className="truncate text-[#4A4A4A]">@{post.accountName}</span>
+                                    <User size={10} className="text-text-tertiary shrink-0" />
+                                    <span className="truncate text-text-secondary">@{post.accountName}</span>
                                   </div>
                                   <div className="flex items-center gap-1 mt-0.5 select-none">
-                                    <i className="ti ti-map-pin text-[10px] text-[#9E9E9E]" />
+                                    <MapPin size={10} className="text-text-tertiary shrink-0" />
                                     <span className="truncate">{post.outlets[0]?.city || 'GLOBAL'} {post.outletsCount > 0 ? `• ${post.outletsCount} outlets` : ''}</span>
                                   </div>
                                 </div>
@@ -840,19 +857,19 @@ export function CalendarView({
           </div>
         ) : (
           /* ─── VIEW MODE 2: DATE-WISE LIST / TIMELINE VIEW ──────────────────── */
-          <div className="flex-1 overflow-y-auto p-6 pb-24 bg-slate-50/50">
+          <div className="flex-1 overflow-y-auto p-6 pb-24 bg-bg-page/50">
             {dateWiseGroups.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+                <div className="w-16 h-16 rounded-full bg-bg-surface-secondary flex items-center justify-center text-text-tertiary mb-4">
                   <CalendarDays size={32} />
                 </div>
-                <h3 className="text-base font-bold text-slate-800">No Published Posts Found</h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-sm">
+                <h3 className="text-base font-normal text-text-primary">No Published Posts Found</h3>
+                <p className="text-xs text-text-secondary mt-1 max-w-sm">
                   There are no posts matching your selected date filter and search criteria. Try adjusting your filters.
                 </p>
                 <button
                   onClick={handleClearFilters}
-                  className="mt-4 px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-primary-dark transition-colors cursor-pointer"
+                  className="mt-4 px-4 py-2 bg-primary text-white text-xs font-normal rounded-xl hover:bg-primary-dark transition-colors cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -862,14 +879,14 @@ export function CalendarView({
                 {dateWiseGroups.map((group) => (
                   <div key={group.dateKey} className="flex flex-col gap-3">
                     {/* Date Section Header - Solid Background to prevent overlap */}
-                    <div className="sticky top-0 z-20 flex items-center gap-3 bg-white py-2.5 px-4 rounded-xl border border-slate-200/90 shadow-xs mb-1">
-                      <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary font-bold">
+                    <div className="sticky top-0 z-20 flex items-center gap-3 bg-bg-surface py-2.5 px-4 rounded-xl border border-border-default/90 shadow-xs mb-1">
+                      <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary font-normal">
                         <CalendarIcon size={15} />
                       </div>
-                      <span className="text-sm font-bold text-slate-800">
+                      <span className="text-sm font-normal text-text-primary">
                         {group.formattedDate}
                       </span>
-                      <span className="ml-auto text-xs font-bold px-2.5 py-0.5 bg-slate-200/80 text-slate-700 rounded-full">
+                      <span className="ml-auto text-xs font-normal px-2.5 py-0.5 bg-border-default/80 text-text-secondary rounded-full">
                         {group.posts.length} {group.posts.length === 1 ? 'Post' : 'Posts'}
                       </span>
                     </div>
@@ -885,12 +902,12 @@ export function CalendarView({
                         return (
                           <div 
                             key={post.id}
-                            className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                            className="bg-bg-surface rounded-xl border border-border-default p-4 shadow-2xs hover:shadow-md hover:border-border-emphasis transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                           >
                             {/* Left Column: Post Thumbnail + Main Details */}
                             <div className="flex items-start gap-4 flex-1 min-w-0">
                               {/* Media Thumbnail */}
-                              <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                              <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-bg-surface-secondary border border-border-default shrink-0">
                                 {post.image ? (
                                   <img 
                                     src={post.image} 
@@ -899,8 +916,8 @@ export function CalendarView({
                                     onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=200'; }}
                                   />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                    <i className={`${getPostTypeIconClass(post.type)} text-2xl`} />
+                                  <div className="w-full h-full flex items-center justify-center text-text-tertiary">
+                                    <PostTypeIcon type={post.type} size={20} />
                                   </div>
                                 )}
                                 
@@ -908,11 +925,11 @@ export function CalendarView({
                                 <div className="absolute top-1 left-1">
                                   {post.platform === 'instagram' ? (
                                     <div className="w-5 h-5 rounded-md flex items-center justify-center shadow-xs" style={{ background: 'linear-gradient(135deg, #f09433, #bc1888)' }}>
-                                      <i className="ti ti-brand-instagram text-white text-xs" />
+                                      <Instagram size={12} className="text-white" />
                                     </div>
                                   ) : (
                                     <div className="w-5 h-5 rounded-md bg-[#185FA5] flex items-center justify-center shadow-xs">
-                                      <i className="ti ti-brand-facebook text-white text-xs" />
+                                      <Facebook size={12} className="text-white" />
                                     </div>
                                   )}
                                 </div>
@@ -921,45 +938,45 @@ export function CalendarView({
                               {/* Title, Caption & Meta Details */}
                               <div className="flex flex-col gap-1 min-w-0 flex-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-xs font-bold text-slate-900 truncate">
+                                  <span className="text-xs font-normal text-text-primary truncate">
                                     {post.accountName}
                                   </span>
-                                  <span className="text-slate-300">•</span>
-                                  <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                                    <Clock size={12} className="text-slate-400" />
+                                  <span className="text-text-tertiary">•</span>
+                                  <span className="text-xs font-normal text-text-secondary flex items-center gap-1">
+                                    <Clock size={12} className="text-text-tertiary" />
                                     {postTimeStr}
                                   </span>
-                                  <span className="text-slate-300">•</span>
-                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 flex items-center gap-1">
-                                    <i className={`${getPostTypeIconClass(post.type)} text-xs`} />
+                                  <span className="text-text-tertiary">•</span>
+                                  <span className="text-[11px] font-normal px-2 py-0.5 rounded-md bg-bg-surface-secondary text-text-secondary flex items-center gap-1">
+                                    <PostTypeIcon type={post.type} size={12} />
                                     {getPostTypeLabel(post.type)}
                                   </span>
                                 </div>
 
                                 {post.caption && (
-                                  <p className="text-xs text-slate-600 line-clamp-2 font-normal mt-0.5">
+                                  <p className="text-xs text-text-secondary line-clamp-2 font-normal mt-0.5">
                                     {post.caption}
                                   </p>
                                 )}
 
                                 {(post.reach || post.status === 'Published') && (
                                   <div className="flex items-center gap-4 mt-1.5 text-[11px] select-none">
-                                    <span className="flex items-center gap-1 font-bold text-slate-800">
-                                      {post.reach || '15.1K'} <span className="font-normal text-slate-400">reach</span>
+                                    <span className="flex items-center gap-1 font-normal text-text-primary">
+                                      {post.reach || '15.1K'} <span className="font-normal text-text-tertiary">reach</span>
                                     </span>
-                                    <span className="flex items-center gap-1 font-bold text-emerald-600">
-                                      {post.er || '3.6%'} <span className="font-normal text-slate-400">ER</span>
+                                    <span className="flex items-center gap-1 font-normal text-success-dark">
+                                      {post.er || '3.6%'} <span className="font-normal text-text-tertiary">ER</span>
                                     </span>
                                   </div>
                                 )}
 
-                                <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-500 font-medium">
+                                <div className="flex items-center gap-3 mt-1.5 text-[11px] text-text-secondary font-normal">
                                   <span className="flex items-center gap-1">
-                                    <MapPin size={12} className="text-slate-400" />
+                                    <MapPin size={12} className="text-text-tertiary" />
                                     {post.outlets?.[0]?.city || 'Global Outlet'} {post.outletsCount > 0 ? `(${post.outletsCount} outlets)` : ''}
                                   </span>
                                   <span className="flex items-center gap-1">
-                                    <User size={12} className="text-slate-400" />
+                                    <User size={12} className="text-text-tertiary" />
                                     {post.postedBy}
                                   </span>
                                 </div>
@@ -967,15 +984,15 @@ export function CalendarView({
                             </div>
 
                             {/* Right Column: Status Pills & Quick Actions */}
-                            <div className="flex items-center gap-3 border-t md:border-t-0 pt-2 md:pt-0 border-slate-100 w-full md:w-auto justify-between md:justify-end shrink-0">
+                            <div className="flex items-center gap-3 border-t md:border-t-0 pt-2 md:pt-0 border-border-default w-full md:w-auto justify-between md:justify-end shrink-0">
                               {/* Role Badge */}
-                              <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider">
+                              <span className="px-2.5 py-1 rounded-lg bg-bg-surface-secondary text-text-secondary text-[11px] font-normal uppercase tracking-wider">
                                 {postRole}
                               </span>
 
                               {/* Status Badge Pill */}
                               <span 
-                                className="px-3 py-1 rounded-full text-xs font-bold border leading-none"
+                                className="px-3 py-1 rounded-full text-xs font-normal border leading-none"
                                 style={{
                                   backgroundColor: styles.bg,
                                   borderColor: styles.border,
@@ -990,7 +1007,7 @@ export function CalendarView({
                                 {onSelectPost && (
                                   <button
                                     onClick={() => onSelectPost(post)}
-                                    className="p-2 rounded-xl text-slate-500 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                                    className="p-2 rounded-xl text-text-secondary hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
                                     title="View Post Details"
                                   >
                                     <Eye size={16} />
@@ -999,7 +1016,7 @@ export function CalendarView({
                                 {onEditPost && (
                                   <button
                                     onClick={() => onEditPost(post)}
-                                    className="p-2 rounded-xl text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
+                                    className="p-2 rounded-xl text-text-secondary hover:text-on-warning-container hover:bg-warning-container transition-colors cursor-pointer"
                                     title="Edit Post"
                                   >
                                     <Edit2 size={16} />
@@ -1008,7 +1025,7 @@ export function CalendarView({
                                 {onDeletePost && (
                                   <button
                                     onClick={() => onDeletePost(post)}
-                                    className="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                    className="p-2 rounded-xl text-text-secondary hover:text-on-error-container hover:bg-error-container transition-colors cursor-pointer"
                                     title="Delete Post"
                                   >
                                     <Trash2 size={16} />
@@ -1028,7 +1045,7 @@ export function CalendarView({
         )}
 
         {/* ─── 4. FOOTER SUMMARY BAR ────────────────────────────────────── */}
-        <footer className="min-h-[44px] px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 bg-[#F0F0F0] border-t border-border-default shrink-0 select-none text-[11px] font-bold text-[#4A4A4A] z-10 relative">
+        <footer className="min-h-[44px] px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2 bg-bg-surface-secondary border-t border-border-default shrink-0 select-none text-[11px] font-normal text-text-secondary z-10 relative">
           {/* Left: Color Legend */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4.5">
             <div className="flex items-center gap-1.5">

@@ -590,7 +590,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               <Store className="w-5 h-5" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Total Outlet</span>
+              <span className="text-[12px] font-normal text-text-secondaryr leading-none whitespace-nowrap">Total Outlet</span>
               <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.totalOutlets}</span>
             </div>
           </div>
@@ -601,7 +601,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               <Facebook className="w-5 h-5" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Facebook Connection</span>
+              <span className="text-[12px] font-normal text-text-secondaryr leading-none whitespace-nowrap">Facebook Connection</span>
               <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.facebookConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
@@ -612,7 +612,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               <Instagram className="w-5 h-5" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Instagram Connection</span>
+              <span className="text-[12px] font-normal text-text-secondaryr leading-none whitespace-nowrap">Instagram Connection</span>
               <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.instagramConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
@@ -623,7 +623,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               <Activity className="w-5 h-5" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Inactive Connection</span>
+              <span className="text-[12px] font-normal text-text-secondaryr leading-none whitespace-nowrap">Inactive Connection</span>
               <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.inactiveConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
@@ -779,7 +779,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               
               {/* Table Header matching Reports & Competitors */}
               <thead className="select-none sticky top-0 z-10 bg-bg-page border-b border-border-default">
-                <tr className="text-[10px] font-bold text-text-secondary uppercase tracking-wide whitespace-nowrap">
+                <tr className="text-[12.5px] font-bold text-text-secondary whitespace-nowrap">
                   {[
                     { key: 'sNo', label: 'S.No', align: 'center', pad: 'pl-3 pr-1.5 w-12' },
                     { key: 'outletName', label: 'Outlet Name', align: 'left', pad: 'px-2' },
@@ -918,7 +918,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
           <div className="min-h-14 px-4 sm:px-6 py-3 border-t border-border-default flex flex-wrap items-center justify-between gap-3 select-none shrink-0 bg-bg-page/60 text-[13px] font-normal text-text-secondary">
             
             {/* Left side: Item counter */}
-            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
+            <span className="text-[12px] font-normal text-text-secondaryr">
               Showing {processedAccounts.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, processedAccounts.length)} of {processedAccounts.length} outlets
             </span>
 

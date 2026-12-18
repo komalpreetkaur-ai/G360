@@ -1678,7 +1678,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-primary/25 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Total Posts
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container group-hover:scale-110 transition-transform">
@@ -1705,7 +1705,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-warning/30 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Post Reach
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container group-hover:scale-110 transition-transform">
@@ -1732,7 +1732,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-purple-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Total Engagements
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 group-hover:scale-110 transition-transform">
@@ -1759,7 +1759,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-cyan-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Total Followers
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center border border-cyan-100 group-hover:scale-110 transition-transform">
@@ -1791,7 +1791,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-error/30 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Post Likes & Reactions
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-error-container text-error flex items-center justify-center border border-error-container group-hover:scale-110 transition-transform">
@@ -1818,7 +1818,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-success/25 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Post Comments
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-success-container text-success-dark flex items-center justify-center border border-success-container group-hover:scale-110 transition-transform">
@@ -1845,7 +1845,7 @@ export function ReportsView() {
             <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-indigo-200 transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-normal text-text-secondary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Post Shares
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 group-hover:scale-110 transition-transform">
@@ -1990,7 +1990,7 @@ export function ReportsView() {
                               <ArrowDown className="w-3.5 h-3.5 text-primary shrink-0" />
                             )
                           ) : (
-                            <ArrowUpDown className="w-3 h-3 text-text-tertiary/80 group-hover/th:text-text-secondary shrink-0 transition-colors" />
+                            <ArrowUpDown className="w-3 h-3 text-text-secondary/80 group-hover/th:text-text-secondary shrink-0 transition-colors" />
                           )}
                         </div>
                       </th>

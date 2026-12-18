@@ -175,7 +175,7 @@ export function GeoBizReviewsCharts({
           {/* Reviews Summary Card */}
           <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] flex items-center justify-between gap-6">
             <div className="flex flex-col">
-              <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">
+              <span className="text-[12px] font-normal text-text-secondaryr">
                 Reviews
               </span>
               <span className="text-[26px] font-normal text-primary leading-none mt-1 tabular-nums">
@@ -443,7 +443,7 @@ export function GeoBizReviewsCharts({
           {/* Bottom Metric Summary Footer */}
           <div className="grid grid-cols-3 gap-3 pt-3 border-t border-border-default text-[12px]">
             <div className="rounded-xl bg-bg-page/80 border border-border-default px-3 py-2">
-              <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
+              <span className="block text-[12px] font-normal text-text-secondaryr">
                 Period Avg
               </span>
               <span className="text-[13px] font-normal text-text-primary tabular-nums">
@@ -453,7 +453,7 @@ export function GeoBizReviewsCharts({
               </span>
             </div>
             <div className="rounded-xl bg-bg-page/80 border border-border-default px-3 py-2">
-              <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
+              <span className="block text-[12px] font-normal text-text-secondaryr">
                 Peak High
               </span>
               <span className="text-[13px] font-normal text-primary tabular-nums">

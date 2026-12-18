@@ -3011,7 +3011,7 @@ export function GeoBizKeywordTracker() {
         {viewMode === 'table' ? (
           <div className="overflow-x-auto rounded-xl border border-border-default">
             <table className="w-full text-left text-[13px] border-collapse select-none">
-              <thead className="bg-bg-page text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-border-default">
+              <thead className="bg-bg-page text-[12.5px] font-bold text-text-secondary border-b border-border-default">
                 <tr>
                   <th className="px-4 py-3.5 w-16 text-center">
                     <div className="flex items-center justify-center gap-1">
@@ -3021,19 +3021,19 @@ export function GeoBizKeywordTracker() {
                   <th className="px-4 py-3.5">
                     <div className="flex items-center gap-1.5">
                       <span>Competitor</span>
-                      <Info className="w-3 h-3 text-text-tertiary" />
+                      <Info className="w-3 h-3 text-text-secondary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 w-44">
                     <div className="flex items-center gap-1.5">
                       <span>Rating</span>
-                      <Info className="w-3 h-3 text-text-tertiary" />
+                      <Info className="w-3 h-3 text-text-secondary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 text-center w-28">
                     <div className="flex items-center justify-center gap-1.5">
                       <span>Distance</span>
-                      <Info className="w-3 h-3 text-text-tertiary" />
+                      <Info className="w-3 h-3 text-text-secondary" />
                     </div>
                   </th>
                   <th className="px-4 py-3.5 w-32 text-center">

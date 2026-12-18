@@ -730,7 +730,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               
               {/* Table Header */}
               <thead className="sticky top-0 z-10 border-b border-border-default select-none">
-                <tr className="bg-bg-surface-secondary border-b border-border-default text-[11px] font-bold text-text-tertiary uppercase tracking-widest">
+                <tr className="bg-bg-surface-secondary border-b border-border-default text-[12.5px] font-bold text-text-secondary">
                   {[
                     { key: 'sNo', label: 'S.No', width: 'w-16 text-center' },
                     { key: 'dateTime', label: 'Date & Time', width: 'w-44' },
@@ -850,7 +850,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
           <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-bg-surface text-[13px] font-normal text-text-secondary">
             
             {/* Counter */}
-            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
+            <span className="text-[12px] font-normal text-text-secondaryr">
               Showing {processedLogs.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, processedLogs.length)} of {processedLogs.length} logs
             </span>
 
@@ -975,36 +975,36 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                 {/* Audit Meta Grid */}
                 <div className="grid grid-cols-2 gap-4 border-b border-border-default/50 pb-5">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Log S.No</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">Log S.No</span>
                     <span className="text-[14px] font-normal text-text-primary mt-1">#{previewLog.sNo}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Status</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">Status</span>
                     <div className="mt-1">
                       <ActionTypeBadge status={previewLog.actionType} />
                     </div>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">User Account</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">User Account</span>
                     <span className="text-[13px] font-normal text-text-secondary mt-1 truncate">{previewLog.user}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Timestamp</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">Timestamp</span>
                     <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.dateTime}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Post Type</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">Post Type</span>
                     <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.postType}</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Post Count</span>
+                    <span className="text-[12px] font-normal text-text-secondaryr">Post Count</span>
                     <span className="text-[13px] font-normal text-text-secondary mt-1">{previewLog.postCount}</span>
                   </div>
                 </div>
 
                 {/* Caption Details */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">Caption Text</span>
+                  <span className="text-[12px] font-normal text-text-secondaryr">Caption Text</span>
                   <div className="bg-bg-surface-secondary/70 p-4 rounded-xl border border-border-default/80 text-[13px] text-text-secondary font-normal leading-relaxed italic">
                     "{previewLog.caption}"
                   </div>

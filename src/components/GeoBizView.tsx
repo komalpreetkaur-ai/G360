@@ -595,7 +595,7 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
               {/* Start Date & End Date Input Boxes */}
               <div className="flex items-center gap-2 mb-4">
                 <div className="flex flex-col gap-1 flex-1 min-w-0">
-                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">START DATE</span>
+                  <span className="text-[12px] font-normal text-text-secondaryr pl-0.5">START DATE</span>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
                     <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span className="truncate">{startDate}</span>
@@ -605,7 +605,7 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
                 <span className="text-text-tertiary self-end mb-2.5 font-normal text-[13px] px-1">→</span>
 
                 <div className="flex flex-col gap-1 flex-1 min-w-0">
-                  <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider pl-0.5">END DATE</span>
+                  <span className="text-[12px] font-normal text-text-secondaryr pl-0.5">END DATE</span>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-primary/25 bg-primary-container/40 text-primary font-normal text-[12px]">
                     <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
                     <span className="truncate">{endDate}</span>
@@ -2156,7 +2156,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="overflow-x-auto custom-scrollbar mt-4">
                   <table className="w-full text-left text-[13px] border-collapse">
                     <thead>
-                      <tr className="bg-bg-page border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
+                      <tr className="bg-bg-page border-b border-border-default text-[12.5px] font-bold text-text-secondary">
                         <th className="py-3 px-4">Report Name</th>
                         <th className="py-3 px-4">Template Type</th>
                         <th className="py-3 px-4">Generated Date</th>
@@ -2394,7 +2394,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="overflow-x-auto custom-scrollbar border border-border-default/80 rounded-xl mt-2">
               <table className="w-full border-collapse text-left text-[12px]">
                 <thead>
-                  <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
+                  <tr className="bg-bg-page/80 border-b border-border-default text-[12.5px] font-bold text-text-secondary">
                     <th className="py-3.5 px-4 w-10">
                       <input 
                         type="checkbox" 
@@ -2788,7 +2788,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       {/* Reviews Summary Card */}
                       <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex items-center justify-between gap-6">
                         <div className="flex flex-col">
-                          <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Reviews</span>
+                          <span className="text-[12px] font-normal text-text-secondaryr">Reviews</span>
                           <span className="text-[26px] font-normal text-primary leading-none mt-1">
                             {reviewsFeedList.length}
                           </span>
@@ -3246,7 +3246,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
-                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        <span className="text-[12px] font-normal text-text-secondaryr">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
@@ -3520,7 +3520,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
-                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        <span className="text-[12px] font-normal text-text-secondaryr">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
@@ -3868,7 +3868,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {/* APPLIED FILTERS TAGS STRIP */}
                     {activeUpdatesFilterTags.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border-default mt-1 animate-fade-in">
-                        <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Applied Filters ({activeUpdatesFilterTags.length}):</span>
+                        <span className="text-[12px] font-normal text-text-secondaryr">Applied Filters ({activeUpdatesFilterTags.length}):</span>
                         {activeUpdatesFilterTags.map(tag => (
                           <span 
                             key={`${tag.key}-${tag.val}`}
@@ -4300,7 +4300,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           {/* Parallel Label + Value Stack */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1.5">
-                              <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider leading-tight whitespace-nowrap">
+                              <span className="text-[12px] font-normal text-text-secondaryr leading-tight whitespace-nowrap">
                                 {card.label}
                               </span>
                               {isSelected ? (
@@ -4397,7 +4397,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[1650px]">
                       <thead>
-                        <tr className="bg-bg-page border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider whitespace-nowrap">
+                        <tr className="bg-bg-page border-b border-border-default text-[12.5px] font-bold text-text-secondary whitespace-nowrap">
                           <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-bg-page w-12">S.No.</th>
                           <th className="py-3.5 px-4 sticky left-12 z-20 bg-bg-page min-w-[230px] border-r border-border-default/80">Outlet Name & Code</th>
                           <th className="py-3.5 px-3 text-center">Grade</th>
@@ -4544,7 +4544,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse min-w-[1100px]">
                       <thead>
-                        <tr className="bg-bg-page border-b border-border-default text-[12px] font-bold text-text-primary tracking-wide">
+                        <tr className="bg-bg-page border-b border-border-default text-[12.5px] font-bold text-text-primary">
                           <th className="p-3.5">Master Store Code</th>
                           <th className="p-3.5">Master Name</th>
                           <th className="p-3.5">Crawled Name</th>
@@ -4786,7 +4786,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <span className="block text-[20px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                           4.24M
                         </span>
-                        <span className="block text-[10px] font-normal text-text-tertiary uppercase tracking-wider mt-1">
+                        <span className="block text-[12px] font-normal text-text-secondaryr mt-1">
                           Total Views
                         </span>
                       </div>
@@ -5560,7 +5560,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
+                    <tr className="bg-bg-page/80 border-b border-border-default text-[12.5px] font-bold text-text-secondary">
                       {visibleColumns.business && (
                         <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('business')}>
                           <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>

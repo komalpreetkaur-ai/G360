@@ -1001,7 +1001,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
         {/* Sticky Status Footer (anchors the bottom of the drawer panel) */}
         <div className={`px-6 py-4 ${sc.bg} border-t border-border-default/80 shrink-0 shadow-[0_-4px_12px_rgba(0,0,0,0.02)]`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">Approval Status</span>
+            <span className="text-[12px] font-normal text-text-secondaryr">Approval Status</span>
             <span className={`text-[13px] font-normal ${sc.color}`}>{sc.text}</span>
           </div>
         </div>
@@ -1434,7 +1434,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approved & Published</span>
+                <span className="text-[12px] font-normal text-text-secondaryr">Approved & Published</span>
                 <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">3</span>
               </div>
             </div>
@@ -1450,7 +1450,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approval Pending</span>
+                <span className="text-[12px] font-normal text-text-secondaryr">Approval Pending</span>
                 <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
@@ -1466,7 +1466,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Rejected Posts</span>
+                <span className="text-[12px] font-normal text-text-secondaryr">Rejected Posts</span>
                 <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
@@ -1482,7 +1482,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
                 <BarChart3 size={18} strokeWidth={2.5} className="text-primary" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Failed Posts</span>
+                <span className="text-[12px] font-normal text-text-secondaryr">Failed Posts</span>
                 <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">1</span>
               </div>
             </div>
@@ -1660,7 +1660,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col mt-4">
                 <div className="min-h-16 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 select-none bg-bg-surface text-[13px] font-normal text-text-secondary">
                   {/* Left side: counter */}
-                  <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
+                  <span className="text-[12px] font-normal text-text-secondaryr">
                     Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
                   </span>
 
@@ -1748,7 +1748,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             <div className="overflow-x-auto" ref={tableContainerRef} tabIndex={0} role="region" aria-label="Approvals table">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
-                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-bold text-text-tertiary uppercase tracking-widest">
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[12.5px] font-bold text-text-secondary">
                     <th className="px-4 py-3 w-12 text-center">S.No</th>
                     <th className="px-4 py-3 w-[220px]">Date & Time ↓</th>
                     <th className="px-4 py-3 w-18 min-w-[72px]">Preview</th>
@@ -1831,7 +1831,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             {/* Table Footer: Interactive Pagination */}
             <div className="h-16 px-6 border-t border-border-default flex items-center justify-between select-none shrink-0 bg-bg-surface text-[13px] font-normal text-text-secondary">
               {/* Left side: counter */}
-              <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wider">
+              <span className="text-[12px] font-normal text-text-secondaryr">
                 Showing {filteredApprovals.length > 0 ? (currentPage - 1) * pageSize + 1 : 0} – {Math.min(currentPage * pageSize, filteredApprovals.length)} of {filteredApprovals.length} approvals
               </span>
 

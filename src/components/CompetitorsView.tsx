@@ -1199,7 +1199,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   {metaSearchSuggestions.discoverMatches.length > 0 && (
                     <div className="p-2 border-b border-border-default last:border-b-0">
                       <div className="px-2.5 py-1 flex items-center justify-between">
-                        <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-wider">
+                        <span className="text-[12px] font-normal text-text-secondaryr">
                           Meta Pages &amp; IG Accounts
                         </span>
                         <span className="text-[10px] font-normal text-text-tertiary">
@@ -1372,7 +1372,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <IconComp size={17} strokeWidth={2.3} />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wide leading-tight whitespace-nowrap">
+                  <span className="text-[12px] font-normal text-text-secondary leading-tight whitespace-nowrap">
                     {kpi.label}
                   </span>
                   <span className="text-[26px] font-normal text-text-primary mt-1 leading-none tracking-tight tabular-nums">
@@ -1579,7 +1579,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-bg-page border-b border-border-default text-[10px] font-bold text-text-secondary uppercase tracking-wide whitespace-nowrap">
+                <tr className="bg-bg-page border-b border-border-default text-[12.5px] font-bold text-text-secondary whitespace-nowrap">
                   <th className="py-3 pl-3.5 pr-1.5 text-center w-10">Rank</th>
                   <th className="py-3 pl-1.5 pr-2">Competitor & Handle</th>
                   <th className="py-3 px-1.5">Platform</th>

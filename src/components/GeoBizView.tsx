@@ -4708,7 +4708,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           <IconComp size={18} strokeWidth={2.5} />
                         </div>
                         <div>
-                          <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block">{m.label}</span>
+                          <span className="text-[12px] font-normal text-text-secondary block">{m.label}</span>
                           <h3 className="text-[26px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
                         </div>
                       </div>

@@ -1101,8 +1101,8 @@ export default function BamRepositoryView({
             {/* Quick folder stats */}
             <div className="bg-bg-surface border border-border-default rounded-xl p-5 shadow-sm flex items-center justify-between gap-5 text-left">
               <div>
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider block mb-1">Total Folders</span>
-                <h3 className="text-[24px] font-normal text-text-primary tracking-tight leading-none">{folders.length}</h3>
+                <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block mb-1.5">Total Folders</span>
+                <h3 className="text-[25px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{folders.length}</h3>
                 <p className="text-[12px] text-text-tertiary font-normal mt-2.5">Organized campaigns directories</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-success-container flex items-center justify-center text-success-dark">
@@ -1113,8 +1113,8 @@ export default function BamRepositoryView({
             {/* Total assets counter */}
             <div className="bg-bg-surface border border-border-default rounded-xl p-5 shadow-sm flex items-center justify-between gap-5 text-left">
               <div>
-                <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider block mb-1">Total Assets</span>
-                <h3 className="text-[24px] font-normal text-text-primary tracking-tight leading-none">{totalAssetsCount}</h3>
+                <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block mb-1.5">Total Assets</span>
+                <h3 className="text-[25px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{totalAssetsCount}</h3>
                 <p className="text-[12px] text-text-tertiary font-normal mt-2.5">Creatives, Guidelines, & Resources</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">

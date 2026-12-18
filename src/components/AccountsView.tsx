@@ -465,7 +465,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight">Accounts</h1>
+        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight">Accounts</h1>
         
         <div className="flex items-center gap-2.5 sm:gap-3">
           <button

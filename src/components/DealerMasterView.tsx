@@ -506,7 +506,7 @@ export function DealerMasterView({
 
           {/* Working Hours Section */}
           <div className="pt-2 space-y-3">
-            <h3 className="text-[14px] font-normal text-text-primary">Working Hours</h3>
+            <h3 className="text-[16px] font-normal text-text-primary">Working Hours</h3>
             <p className="text-[13px] font-normal text-text-primary">Set Business Hours</p>
             <div className="space-y-3">
               <label className="flex items-start gap-3 cursor-pointer">
@@ -573,7 +573,7 @@ export function DealerMasterView({
           {/* Custom Fields Section */}
           <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[14px] font-normal text-text-primary">Custom Fields</h3>
+              <h3 className="text-[16px] font-normal text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>

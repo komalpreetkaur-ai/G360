@@ -451,7 +451,7 @@ export function ProductMasterView({
           {/* Custom Fields Section */}
           <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[14px] font-normal text-text-primary">Custom Fields</h3>
+              <h3 className="text-[16px] font-normal text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>

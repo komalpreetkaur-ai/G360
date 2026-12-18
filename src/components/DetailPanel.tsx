@@ -770,7 +770,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
           >
             {/* Header */}
             <div className="h-[64px] px-4 sm:px-6 flex items-center justify-between border-b border-border-default shrink-0 bg-bg-surface select-none">
-              <h2 className="text-[14px] font-normal text-text-primary">Post Details</h2>
+              <h2 className="text-[16px] font-normal text-text-primary">Post Details</h2>
               <button 
                 onClick={onClose}
                 className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-bg-surface-secondary transition-all focus:outline-none cursor-pointer text-text-secondary"

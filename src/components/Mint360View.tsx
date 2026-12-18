@@ -542,7 +542,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3">
-                      <h1 className="text-[20px] font-normal text-text-primary tracking-tight">{selectedLead.name}</h1>
+                      <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">{selectedLead.name}</h1>
                       
                       <div className="relative">
                         <select 
@@ -1033,7 +1033,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
+                      <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
                       <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Live Analytics
                       </span>
@@ -1176,7 +1176,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[14px] font-normal text-text-primary">Lead Overview</h3>
+                        <h3 className="text-[16px] font-normal text-text-primary">Lead Overview</h3>
                         <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2,778 Total
                         </span>
@@ -1220,7 +1220,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[14px] font-normal text-text-primary">Follow Ups Summary</h3>
+                        <h3 className="text-[16px] font-normal text-text-primary">Follow Ups Summary</h3>
                         <span className="bg-warning-container text-on-warning-container border border-warning/30 text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2 Actionable
                         </span>
@@ -1257,7 +1257,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[14px] font-normal text-text-primary">Lead Type Distribution</h3>
+                        <h3 className="text-[16px] font-normal text-text-primary">Lead Type Distribution</h3>
                         <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           4 Categories
                         </span>
@@ -2479,7 +2479,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[20px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Settings</h1>
+                      <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Settings</h1>
                       <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Configuration
                       </span>
@@ -2690,7 +2690,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   {/* Row 1: Title & Subtitle on left, Primary Add Lead CTA on right */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-default">
                     <div>
-                      <h1 className="text-[20px] font-normal text-text-primary capitalize tracking-tight">
+                      <h1 className="text-[24px] leading-[30px] font-normal text-text-primary capitalize tracking-tight">
                         {activeNav === 'lead-listing' ? 'Lead Listing' : activeNav.replace('-', ' ')}
                       </h1>
                       <p className="text-[12px] text-text-secondary font-normal mt-0.5">
@@ -3034,7 +3034,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[14px] font-normal text-text-primary tracking-wide">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-wide">
                 CREATE A NEW LEAD
               </h3>
               <button 
@@ -4069,7 +4069,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header Bar with Light Background */}
             <div className="px-6 py-4 bg-bg-surface-secondary/70 border-b border-border-default/80 flex items-center justify-between shrink-0">
-              <h3 className="text-[14px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Add Custom Stage
               </h3>
               <button 

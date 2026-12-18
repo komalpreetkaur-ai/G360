@@ -577,7 +577,7 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                      className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                         isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
@@ -638,7 +638,7 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                      className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                         isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
@@ -704,7 +704,7 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                      className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                         isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
@@ -762,7 +762,7 @@ export function Sidebar({
                         }`} 
                       />
                       {!isCollapsed && (
-                        <span className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${isParentActive ? 'font-normal' : 'font-normal'}`}>
+                        <span className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${isParentActive ? 'font-normal' : 'font-normal'}`}>
                           {item.label}
                         </span>
                       )}
@@ -831,7 +831,7 @@ export function Sidebar({
                       initial={{ opacity: 0, width: 0 }}
                       animate={{ opacity: 1, width: 'auto' }}
                       exit={{ opacity: 0, width: 0 }}
-                      className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                      className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                         isActive ? 'font-normal' : 'font-normal'
                       }`}
                     >
@@ -889,7 +889,7 @@ export function Sidebar({
                         : 'w-full px-5 h-12 rounded-[14px] gap-3.5 justify-between'
                     } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
                       isParentHighlighted
-                        ? 'bg-[#E6F4FF] text-[#1885F2]'
+                        ? 'bg-primary-container text-primary'
                         : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
                     }`}
                   >
@@ -908,8 +908,8 @@ export function Sidebar({
                             initial={{ opacity: 0, width: 0 }}
                             animate={{ opacity: 1, width: 'auto' }}
                             exit={{ opacity: 0, width: 0 }}
-                            className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
-                              isParentHighlighted ? 'font-normal text-[#1885F2]' : 'font-normal'
+                            className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
+                              isParentHighlighted ? 'font-normal text-primary' : 'font-normal'
                             }`}
                           >
                             {item.label}
@@ -951,15 +951,15 @@ export function Sidebar({
                               setActiveGlocalTab?.(sub.id);
                               onCloseMobile?.();
                             }}
-                            className={`relative w-full pl-[54px] pr-5 h-11 rounded-xl text-[14px] text-left transition-all duration-150 cursor-pointer flex items-center ${
+                            className={`relative w-full pl-[54px] pr-5 h-11 rounded-xl text-[13px] text-left transition-all duration-150 cursor-pointer flex items-center ${
                               isSubActive
-                                ? 'bg-[#E6F4FF] text-[#1885F2] font-normal'
+                                ? 'bg-primary-container text-primary font-normal'
                                 : 'text-text-primary hover:bg-bg-surface-secondary font-normal'
                             }`}
                           >
                             <span>{sub.label}</span>
                             {isSubActive && (
-                              <span className="absolute right-0 top-0.5 bottom-0.5 w-[6px] bg-[#0D8BFF] rounded-full" />
+                              <span className="absolute right-0 top-0.5 bottom-0.5 w-[6px] bg-primary rounded-full" />
                             )}
                           </button>
                         );
@@ -1009,7 +1009,7 @@ export function Sidebar({
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: 'auto' }}
                         exit={{ opacity: 0, width: 0 }}
-                        className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                           isActive ? 'font-normal' : 'font-normal'
                         }`}
                       >
@@ -1032,7 +1032,7 @@ export function Sidebar({
           <div className="flex flex-col gap-1.5 w-full">
             {!isCollapsed && (
               <div className="px-4 pb-1 pt-0.5">
-                <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
+                <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">
                   Main Menu
                 </span>
               </div>
@@ -1077,7 +1077,7 @@ export function Sidebar({
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: 'auto' }}
                         exit={{ opacity: 0, width: 0 }}
-                        className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                        className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                           isActive ? 'font-normal' : 'font-normal'
                         }`}
                       >
@@ -1103,7 +1103,7 @@ export function Sidebar({
                   <div className="h-[1px] bg-border-default/80 mx-2 mb-2" />
                   {!isCollapsed && (
                     <div className="px-4 py-1 flex items-center justify-between">
-                      <span className="text-[10px] font-normal text-text-tertiary uppercase tracking-widest">
+                      <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">
                         Learning & Academy
                       </span>
                     </div>
@@ -1145,7 +1145,7 @@ export function Sidebar({
                           initial={{ opacity: 0, width: 0 }}
                           animate={{ opacity: 1, width: 'auto' }}
                           exit={{ opacity: 0, width: 0 }}
-                          className={`text-[14px] whitespace-nowrap overflow-hidden tracking-wide ${
+                          className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                             activeId === 'learning' ? 'font-normal' : 'font-normal'
                           }`}
                         >

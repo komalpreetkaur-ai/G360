@@ -1385,7 +1385,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary leading-none">
+            <h1 className="text-[24px] sm:text-[24px] font-normal tracking-tight text-text-primary leading-none">
               {postToEdit ? 'Edit Content' : 'Create Content'}
             </h1>
             <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>

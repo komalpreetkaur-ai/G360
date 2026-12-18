@@ -680,7 +680,7 @@ export function GlocalHomeView({
         {activeNav === 'my-applications' && (
           <div className="max-w-[1320px] mx-auto">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h1 className="text-[12px] font-normal uppercase tracking-wider text-text-primary">
+              <h1 className="text-[11px] leading-[14px] font-normal uppercase tracking-[0.05em] text-text-secondary">
                 Your Active Applications
               </h1>
               <span className="text-[12px] font-normal text-text-tertiary">
@@ -775,7 +775,7 @@ export function GlocalHomeView({
               <>
                 {/* Title + Search + Add New Account */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+                  <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
                     Account List
                   </h2>
                   <div className="flex flex-wrap items-center gap-3">
@@ -915,7 +915,7 @@ export function GlocalHomeView({
               <>
                 {/* Request List View */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+                  <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
                     Request List
                   </h2>
                   <div className="relative">
@@ -985,7 +985,7 @@ export function GlocalHomeView({
 
             {/* Header Row: Title + Search + Export Data + Add User */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+              <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
                 Agency Users
               </h2>
 
@@ -1223,7 +1223,7 @@ export function GlocalHomeView({
 
             {/* Title + Search + Filter + Add New Master */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Masters</h2>
+              <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">Masters</h2>
               <div className="flex flex-wrap items-center gap-2.5 relative">
                 <div className="relative">
                   <Search

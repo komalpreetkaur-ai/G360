@@ -1469,7 +1469,7 @@ export function ReportsView() {
       {/* Top Header */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-bg-surface justify-between gap-3 shrink-0 border-b border-border-default z-20 relative">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">Reports</h1>
+          <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">Reports</h1>
         </div>
         <button 
           onClick={handleDownloadCSV}

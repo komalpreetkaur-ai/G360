@@ -108,7 +108,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
              {getPlatformIcon(post.platform)}
           </div>
           <div>
-            <div className="text-[13px] font-normal text-text-primary leading-tight">{post.accountName}</div>
+            <div className="text-[14px] font-normal text-text-primary leading-tight">{post.accountName}</div>
             <div className="text-[11px] text-text-tertiary mt-0.5 leading-none">{post.date}</div>
           </div>
         </div>
@@ -243,7 +243,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
       {/* BODY ZONE */}
       <div className="flex flex-col gap-3 p-3 select-none">
-        <p className="text-[12px] leading-relaxed text-text-secondary line-clamp-2">
+        <p className="text-[13px] leading-[20px] text-text-secondary line-clamp-2">
           {post.caption}
         </p>
 
@@ -262,11 +262,11 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
         {(displayReach || displayER) && (
           <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-border-default/60 select-none">
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">Post Reach</span>
+              <span className="text-[11px] font-normal uppercase tracking-[0.05em] text-text-tertiary">Post Reach</span>
               <span className="text-[14px] font-normal text-text-primary leading-tight">{displayReach || '15.1K'}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-[10px] font-normal uppercase tracking-wider text-text-tertiary">Engagement Rate (ER)</span>
+              <span className="text-[11px] font-normal uppercase tracking-[0.05em] text-text-tertiary">Engagement Rate (ER)</span>
               <span className="text-[14px] font-normal text-success-dark leading-tight">{displayER || '3.6%'}</span>
             </div>
           </div>

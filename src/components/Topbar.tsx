@@ -7,7 +7,7 @@ interface TopbarProps {
 export function Topbar({ onCreatePost }: TopbarProps) {
   return (
     <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative">
-      <h1 className="text-[20px] font-normal tracking-[-0.01em] text-text-primary shrink-0">Dashboard</h1>
+      <h1 className="text-[24px] leading-[30px] font-normal tracking-[-0.01em] text-text-primary shrink-0">Dashboard</h1>
       
       <div className="flex items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
         <div className="relative group flex-1 sm:flex-initial min-w-0">

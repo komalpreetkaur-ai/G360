@@ -2539,7 +2539,7 @@ export function GeoBizKeywordTracker() {
         {/* Top Row: Title, Eyebrow & Status Badge */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[20px] font-normal text-text-primary tracking-tight">
+            <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">
               Keyword Tracker &amp; Local Rankings
             </h1>
             <p className="text-[13px] text-text-secondary font-normal">

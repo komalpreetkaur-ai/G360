@@ -144,7 +144,7 @@ export function GeoBizReviewsCharts({
     <div className="flex flex-col gap-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[14px] font-normal text-text-primary tracking-tight">
+        <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
           Graphical Analysis
         </h2>
         <div className="flex items-center gap-1 bg-bg-surface border border-border-default/80 rounded-xl p-1 shadow-2xs">

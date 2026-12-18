@@ -961,7 +961,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       {/* ─── HEADER (Canonical Socionix Topbar) ──────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[20px] sm:text-[20px] font-normal tracking-tight text-text-primary">
+        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">
           Competitors
         </h1>
 

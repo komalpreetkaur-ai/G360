@@ -199,7 +199,7 @@ export function GeoBizSentimentAnalysis({
               <Sparkles size={16} />
             </div>
             <div>
-              <h2 className="text-[14px] font-normal text-text-primary tracking-tight">
+              <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
                 AI Sentiment Analysis Overview
               </h2>
               <p className="text-[12px] font-normal text-text-secondary">
@@ -314,7 +314,7 @@ export function GeoBizSentimentAnalysis({
       <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-[14px] font-normal text-text-primary tracking-tight">
+            <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
               Sentiment Trend Over Time
             </h3>
             <p className="text-[12px] font-normal text-text-secondary">
@@ -448,7 +448,7 @@ export function GeoBizSentimentAnalysis({
         <div className="lg:col-span-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border-default">
             <div>
-              <h3 className="text-[14px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                 Topic Sentiment Breakdown
               </h3>
               <p className="text-[12px] font-normal text-text-secondary mt-0.5">
@@ -565,7 +565,7 @@ export function GeoBizSentimentAnalysis({
                 <Cloud size={16} />
               </div>
               <div>
-                <h3 className="text-[14px] font-normal text-text-primary tracking-tight">
+                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
                   Review Word Cloud
                 </h3>
                 <p className="text-[12px] font-normal text-text-secondary">

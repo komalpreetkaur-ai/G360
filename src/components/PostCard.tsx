@@ -108,7 +108,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
              {getPlatformIcon(post.platform)}
           </div>
           <div>
-            <div className="text-[14px] font-bold text-text-primary leading-tight">{post.accountName}</div>
+            <div className="text-[14px] font-normal text-text-primary leading-tight">{post.accountName}</div>
             <div className="text-[11.5px] font-normal text-text-tertiary mt-0.5 leading-none">{post.date}</div>
           </div>
         </div>

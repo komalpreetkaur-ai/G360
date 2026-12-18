@@ -1095,8 +1095,8 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 {/* Outlet Horizontal Scrolling Table */}
                 <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
                   <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Post outlets table">
-                    <table className="w-full text-left text-[12px] border-collapse select-none whitespace-nowrap">
-                      <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
+                    <table className="w-full text-left text-[12.5px] border-collapse select-none whitespace-nowrap">
+                      <thead className="bg-bg-surface-secondary select-none text-[12.5px] font-normal text-text-secondary border-b border-border-default">
                         <tr>
                           {!isFullyPublished && (
                             <th className="w-10 px-2.5 py-2.5 text-center">

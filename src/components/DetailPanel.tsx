@@ -1099,7 +1099,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                       <thead className="bg-bg-surface-secondary select-none text-[12.5px] font-normal text-text-secondary border-b border-border-default">
                         <tr>
                           {!isFullyPublished && (
-                            <th className="w-10 px-2.5 py-2.5 text-center">
+                            <th className="w-10 px-2.5 py-2.5 text-center font-normal">
                               <input 
                                 type="checkbox" 
                                 disabled={selectableOutlets.length === 0}
@@ -1109,16 +1109,16 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                               />
                             </th>
                           )}
-                          <th className="px-2.5 py-2.5">Outlet Name</th>
-                          <th className="px-2.5 py-2.5">Time of posting</th>
-                          <th className="px-2.5 py-2.5">Outlet Code</th>
-                          <th className="px-2.5 py-2.5">Zone</th>
-                          <th className="px-2.5 py-2.5">Region</th>
-                          <th className="px-2.5 py-2.5">City</th>
-                          <th className="px-2.5 py-2.5">ER</th>
-                          <th className="px-2.5 py-2.5">Reach</th>
-                          <th className="px-2.5 py-2.5 text-center">Platform</th>
-                          <th className="px-2.5 py-2.5">Status</th>
+                          <th className="px-2.5 py-2.5 font-normal">Outlet Name</th>
+                          <th className="px-2.5 py-2.5 font-normal">Time of posting</th>
+                          <th className="px-2.5 py-2.5 font-normal">Outlet Code</th>
+                          <th className="px-2.5 py-2.5 font-normal">Zone</th>
+                          <th className="px-2.5 py-2.5 font-normal">Region</th>
+                          <th className="px-2.5 py-2.5 font-normal">City</th>
+                          <th className="px-2.5 py-2.5 font-normal">ER</th>
+                          <th className="px-2.5 py-2.5 font-normal">Reach</th>
+                          <th className="px-2.5 py-2.5 text-center font-normal">Platform</th>
+                          <th className="px-2.5 py-2.5 font-normal">Status</th>
                         </tr>
                       </thead>
                       <tbody className="bg-bg-surface">

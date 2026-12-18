@@ -347,7 +347,7 @@ export function DealerMasterView({
         >
           {/* Card Header */}
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+            <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">
               {formMode === 'edit' ? 'Edit Dealer' : 'Add New Dealer'}
             </h2>
             <StatusToggle
@@ -506,7 +506,7 @@ export function DealerMasterView({
 
           {/* Working Hours Section */}
           <div className="pt-2 space-y-3">
-            <h3 className="text-[16px] font-normal text-text-primary">Working Hours</h3>
+            <h3 className="text-[16px] font-bold text-text-primary">Working Hours</h3>
             <p className="text-[13px] font-normal text-text-primary">Set Business Hours</p>
             <div className="space-y-3">
               <label className="flex items-start gap-3 cursor-pointer">
@@ -573,7 +573,7 @@ export function DealerMasterView({
           {/* Custom Fields Section */}
           <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[16px] font-normal text-text-primary">Custom Fields</h3>
+              <h3 className="text-[16px] font-bold text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>
@@ -680,7 +680,7 @@ export function DealerMasterView({
 
       {/* Header Row: Title + Search + Filter + Export Data + Bulk Upload + Add Dealer */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+        <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">
           Dealer Master
         </h2>
 
@@ -789,7 +789,7 @@ export function DealerMasterView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-bold text-text-primary">
                 <th className="py-3.5 px-3 w-10">
                   <input
                     type="checkbox"

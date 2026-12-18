@@ -553,7 +553,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">Activity log</h1>
+        <h1 className="text-[16px] text-[16px] font-bold tracking-tight text-text-primary">Activity log</h1>
         
         {/* Right side controls: Download CSV */}
         <div className="flex items-center gap-3">
@@ -645,7 +645,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
 
                     {/* Calendar Widget */}
                     <div className="p-4 flex flex-col bg-bg-surface flex-1" onClick={(e) => e.stopPropagation()}>
-                      <h4 className="text-[14px] font-normal text-text-primary mb-1">Custom range</h4>
+                      <h4 className="text-[14.5px] font-bold text-text-primary mb-1">Custom range</h4>
                       <p className="text-[11px] text-text-tertiary mb-3">Select start and end dates</p>
                       
                       <div className="flex justify-center border border-border-default/50 rounded-xl p-2 bg-bg-surface-secondary/30">
@@ -730,7 +730,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
               
               {/* Table Header */}
               <thead className="sticky top-0 z-10 border-b border-border-default select-none">
-                <tr className="bg-bg-surface-secondary border-b border-border-default text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
+                <tr className="bg-bg-surface-secondary border-b border-border-default text-[11px] font-bold text-text-tertiary uppercase tracking-widest">
                   {[
                     { key: 'sNo', label: 'S.No', width: 'w-16 text-center' },
                     { key: 'dateTime', label: 'Date & Time', width: 'w-44' },
@@ -835,7 +835,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
                         <div className="w-16 h-16 rounded-xl bg-bg-surface-secondary flex items-center justify-center mb-4">
                           <FileCheck className="w-7 h-7 text-text-tertiary" />
                         </div>
-                        <h3 className="text-[14px] font-normal text-text-primary">No activity logs found</h3>
+                        <h3 className="text-[14.5px] font-bold text-text-primary">No activity logs found</h3>
                         <p className="text-[12px] text-text-tertiary mt-1">Try resetting the date range or checking your search query.</p>
                       </div>
                     </td>
@@ -948,7 +948,7 @@ export function ActivityLogView({ setToast }: ActivityLogViewProps) {
             >
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-border-default shrink-0">
-                <h2 className="text-[16px] font-normal text-text-primary">Post Activity Audit</h2>
+                <h2 className="text-[16px] font-bold text-text-primary">Post Activity Audit</h2>
                 <button
                   onClick={() => setPreviewLog(null)}
                   className="w-8 h-8 flex items-center justify-center rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"

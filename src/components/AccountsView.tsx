@@ -465,7 +465,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
       
       {/* ─── Header ───────────────────────────────────────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight">Accounts</h1>
+        <h1 className="text-[16px] text-[16px] font-bold tracking-tight">Accounts</h1>
         
         <div className="flex items-center gap-2.5 sm:gap-3">
           <button
@@ -591,7 +591,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Total Outlet</span>
-              <span className="text-[25px] font-normal text-text-primary mt-1.5 leading-none">{stats.totalOutlets}</span>
+              <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.totalOutlets}</span>
             </div>
           </div>
 
@@ -602,7 +602,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Facebook Connection</span>
-              <span className="text-[25px] font-normal text-text-primary mt-1.5 leading-none">{stats.facebookConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
+              <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.facebookConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
 
@@ -613,7 +613,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Instagram Connection</span>
-              <span className="text-[25px] font-normal text-text-primary mt-1.5 leading-none">{stats.instagramConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
+              <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.instagramConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
 
@@ -624,7 +624,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="text-[11px] font-normal text-text-secondary uppercase tracking-wider leading-none whitespace-nowrap">Inactive Connection</span>
-              <span className="text-[25px] font-normal text-text-primary mt-1.5 leading-none">{stats.inactiveConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
+              <span className="text-[26px] font-normal text-text-primary mt-1.5 leading-none">{stats.inactiveConnections} <span className="text-xs font-normal text-text-tertiary">/ {stats.totalOutlets}</span></span>
             </div>
           </div>
 
@@ -676,7 +676,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                 
                 {/* Drawer Header matching screenshot */}
                 <div className="px-6 py-5 border-b border-border-default/80 flex items-center justify-between bg-bg-surface">
-                  <h3 className="text-[20px] font-normal text-text-primary tracking-tight">Filters</h3>
+                  <h3 className="text-[14.5px] font-bold text-text-primary tracking-tight">Filters</h3>
                   <button 
                     type="button"
                     onClick={() => setIsFilterDrawerOpen(false)}
@@ -779,7 +779,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
               
               {/* Table Header matching Reports & Competitors */}
               <thead className="select-none sticky top-0 z-10 bg-bg-page border-b border-border-default">
-                <tr className="text-[10px] font-normal text-text-secondary uppercase tracking-wide whitespace-nowrap">
+                <tr className="text-[10px] font-bold text-text-secondary uppercase tracking-wide whitespace-nowrap">
                   {[
                     { key: 'sNo', label: 'S.No', align: 'center', pad: 'pl-3 pr-1.5 w-12' },
                     { key: 'outletName', label: 'Outlet Name', align: 'left', pad: 'px-2' },
@@ -903,7 +903,7 @@ export function AccountsView({ setToast }: AccountsViewProps) {
                         <div className="w-16 h-16 rounded-xl bg-bg-surface-secondary flex items-center justify-center mb-4">
                           <FileCheck className="w-7 h-7 text-text-tertiary" />
                         </div>
-                        <h3 className="text-[14px] font-normal text-text-primary">No matching accounts</h3>
+                        <h3 className="text-[14.5px] font-bold text-text-primary">No matching accounts</h3>
                         <p className="text-[12px] text-text-secondary mt-1">Try refining your search terms or clearing filters.</p>
                       </div>
                     </td>

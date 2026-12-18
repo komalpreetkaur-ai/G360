@@ -469,7 +469,7 @@ export function AccountOnboardingTab({
       <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
+            <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
               Onboarding Dashboard
             </h2>
           </div>
@@ -821,9 +821,9 @@ export function AccountOnboardingTab({
                   key={f.key}
                   className="bg-bg-surface border border-border-default/85 rounded-xl p-4 shadow-2xs"
                 >
-                  <div className="text-[11px] leading-[14px] tracking-[0.05em] uppercase font-normal text-text-secondary">{f.label}</div>
-                  <div className="text-[25px] leading-none tracking-[-0.02em] font-normal text-text-primary mt-2 tabular-nums">{count}</div>
-                  <div className="text-[12px] font-normal text-text-tertiary">
+                  <div className="text-[12px] font-normal text-text-secondary">{f.label}</div>
+                  <div className="text-[26px] leading-none font-normal text-text-primary mt-1.5 tabular-nums">{count}</div>
+                  <div className="text-[11.5px] font-normal text-text-tertiary">
                     {ratio}% of {totalOutlets} outlets
                   </div>
                   <div className="h-2 bg-bg-surface-secondary rounded-full overflow-hidden mt-3">
@@ -843,7 +843,7 @@ export function AccountOnboardingTab({
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">
+                    <h4 className="text-[14.5px] font-bold text-text-primary">
                       Zone comparison
                     </h4>
                     <p className="text-[12px] font-normal text-text-tertiary mt-0.5">
@@ -923,7 +923,7 @@ export function AccountOnboardingTab({
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">
+                    <h4 className="text-[14.5px] font-bold text-text-primary">
                       Attention required
                     </h4>
                     <p className="text-[12px] font-normal text-text-tertiary mt-0.5">
@@ -1081,7 +1081,7 @@ export function AccountOnboardingTab({
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-3.5">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">
+                      <h4 className="text-[14.5px] font-bold text-text-primary">
                         Onboarding progress
                       </h4>
                       <span className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/80 text-primary text-[11px] font-normal">
@@ -1323,7 +1323,7 @@ export function AccountOnboardingTab({
           <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">
+                <h4 className="text-[14.5px] font-bold text-text-primary">
                   Activity completion by region
                 </h4>
                 <span className="text-[12px] font-normal text-text-tertiary">
@@ -1500,7 +1500,7 @@ export function AccountOnboardingTab({
           >
             <div className="px-5 py-3.5 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">Regional performance</h4>
+                <h4 className="text-[14.5px] font-bold text-text-primary">Regional performance</h4>
                 {selectedRegionCard && (
                   <button
                     type="button"
@@ -1565,7 +1565,7 @@ export function AccountOnboardingTab({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
-                  <tr className="bg-bg-page/90 border-b border-border-default/80 font-normal text-text-secondary">
+                  <tr className="bg-bg-page/90 border-b border-border-default/80 font-bold text-text-secondary">
                     <th className="py-3 px-3.5">Zone</th>
                     <th className="py-3 px-3.5">Circle</th>
                     <th className="py-3 px-3.5">Region</th>
@@ -1625,7 +1625,7 @@ export function AccountOnboardingTab({
           <div className="bg-bg-surface border border-border-default/85 rounded-xl p-4 shadow-2xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <h4 className="text-[16px] leading-[22px] font-normal text-text-primary">Outlet-level details</h4>
+                <h4 className="text-[14.5px] font-bold text-text-primary">Outlet-level details</h4>
                 {selectedRegionCard && (
                   <button
                     type="button"
@@ -1802,7 +1802,7 @@ export function AccountOnboardingTab({
             <div className="overflow-x-auto max-h-[540px]">
               <table className="w-full text-left border-collapse text-[13px] whitespace-nowrap">
                 <thead className="sticky top-0 z-10">
-                  <tr className="bg-bg-page border-b border-border-default/80 font-normal text-text-secondary">
+                  <tr className="bg-bg-page border-b border-border-default/80 font-bold text-text-secondary">
                     <th className="py-3 px-3.5">Outlet ID</th>
                     <th className="py-3 px-3.5">Outlet name</th>
                     <th className="py-3 px-3.5">Zone</th>
@@ -1894,7 +1894,7 @@ export function AccountOnboardingTab({
                   <div className="px-6 py-4 border-b border-border-default/80 flex items-start justify-between gap-4 bg-bg-surface">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h3 className="text-[20px] leading-[26px] font-normal text-text-primary tracking-[-0.01em] truncate">
+                        <h3 className="text-[16px] font-bold text-text-primary tracking-tight truncate">
                           {attentionDrawerRegion.region}
                         </h3>
                         <CompletionPill
@@ -2018,7 +2018,7 @@ export function AccountOnboardingTab({
                     ) : (
                       <table className="w-full text-left border-collapse text-[12px] whitespace-nowrap">
                         <thead className="sticky top-0 z-10">
-                          <tr className="bg-bg-page border-b border-border-default/80 font-normal text-text-secondary">
+                          <tr className="bg-bg-page border-b border-border-default/80 font-bold text-text-secondary">
                             <th className="py-2.5 px-3">Outlet ID</th>
                             <th className="py-2.5 px-3">Outlet name</th>
                             <th className="py-2.5 px-2 text-center">Details</th>

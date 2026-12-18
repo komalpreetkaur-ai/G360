@@ -184,7 +184,7 @@ export function DateFilter({ selected, onChange, align = 'right', className = ''
               {/* Header with Title and Inputs */}
               <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
                 <div className="text-left">
-                  <h4 className="text-[14px] font-normal text-text-primary whitespace-nowrap">Select custom range</h4>
+                  <h4 className="text-[14.5px] font-bold text-text-primary whitespace-nowrap">Select custom range</h4>
                   <p className="text-[11px] text-text-tertiary font-normal mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 

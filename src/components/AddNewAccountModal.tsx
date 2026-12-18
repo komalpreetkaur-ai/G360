@@ -207,7 +207,7 @@ export function AddNewAccountModal({ onClose, onConfirm }: AddNewAccountModalPro
       >
         {/* Header */}
         <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-normal text-text-primary">Add New Account</h3>
+          <h3 className="text-[16px] font-bold text-text-primary">Add New Account</h3>
           <button
             type="button"
             aria-label="Close Add New Account"

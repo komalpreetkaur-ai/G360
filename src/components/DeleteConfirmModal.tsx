@@ -37,7 +37,7 @@ export function DeleteConfirmModal({ post, isOpen, onClose, onConfirm }: DeleteC
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-[16px] font-normal text-text-primary mb-2">Delete post?</h3>
+            <h3 className="text-[16px] font-bold text-text-primary mb-2">Delete post?</h3>
             <p className="text-[13px] font-normal text-text-secondary mb-6 leading-[1.5]">
               Are you sure you want to delete the post from <span className="font-normal text-text-primary">"{post.accountName}"</span>? This action cannot be undone.
             </p>

@@ -63,7 +63,7 @@ export function RejectReasonModal({ post, isOpen, onClose, onConfirm }: RejectRe
                 <FileX className="w-6 h-6" />
               </div>
 
-              <h3 className="text-[16px] font-normal text-text-primary mb-2">Reject post?</h3>
+              <h3 className="text-[16px] font-bold text-text-primary mb-2">Reject post?</h3>
               <p className="text-[13px] font-normal text-text-secondary mb-4 leading-[1.5]">
                 Please enter a reason for rejecting the post from <span className="font-normal text-text-primary">"{post.accountName}"</span>.
               </p>

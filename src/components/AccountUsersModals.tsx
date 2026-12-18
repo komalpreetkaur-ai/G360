@@ -101,7 +101,7 @@ export function BulkUploadModal({
       >
         {/* Header */}
         <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between gap-3 shrink-0">
-          <h3 className="text-[16px] font-normal text-text-primary">Bulk Upload</h3>
+          <h3 className="text-[16px] font-bold text-text-primary">Bulk Upload</h3>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -207,7 +207,7 @@ export function BulkUploadModal({
           <div className="border border-border-default/85 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[13px]">
-                <thead className="bg-bg-page/80 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                <thead className="bg-bg-page/80 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                   <tr>
                     <th className="px-4 py-3">User Date &amp; Time</th>
                     <th className="px-4 py-3">Status</th>
@@ -395,7 +395,7 @@ export function AddNewUserModal({
       >
         {/* Header */}
         <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-normal text-text-primary">Add New User</h3>
+          <h3 className="text-[16px] font-bold text-text-primary">Add New User</h3>
           <button
             type="button"
             onClick={onClose}
@@ -961,7 +961,7 @@ export function AddAgencyUserModal({
       >
         {/* Header */}
         <div className="px-6 py-4 bg-bg-surface-secondary/80 border-b border-border-default flex items-center justify-between shrink-0">
-          <h3 className="text-[16px] font-normal text-text-primary">Add New User</h3>
+          <h3 className="text-[16px] font-bold text-text-primary">Add New User</h3>
           <button
             type="button"
             onClick={onClose}

@@ -2539,7 +2539,7 @@ export function GeoBizKeywordTracker() {
         {/* Top Row: Title, Eyebrow & Status Badge */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">
+            <h1 className="text-[16px] font-bold text-text-primary tracking-tight">
               Keyword Tracker &amp; Local Rankings
             </h1>
             <p className="text-[13px] text-text-secondary font-normal">
@@ -2951,7 +2951,7 @@ export function GeoBizKeywordTracker() {
       <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 shadow-xs flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
+            <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">Competitors Ranking Analysis</h2>
             <p className="text-[12px] text-text-secondary mt-0.5">
               Showing <strong className="text-text-primary font-normal">{keywordFilteredOutlets.length} competitors ({topSort})</strong> in Pincode <span className="font-normal text-primary">{currentPincodeObj.pincode}</span> using keyword: <span className="font-normal text-primary bg-primary-container px-2 py-0.5 rounded border border-primary/25">"{selectedKeyword}"</span>
             </p>
@@ -3011,7 +3011,7 @@ export function GeoBizKeywordTracker() {
         {viewMode === 'table' ? (
           <div className="overflow-x-auto rounded-xl border border-border-default">
             <table className="w-full text-left text-[13px] border-collapse select-none">
-              <thead className="bg-bg-page text-[11px] font-normal text-text-secondary uppercase tracking-wider border-b border-border-default">
+              <thead className="bg-bg-page text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-border-default">
                 <tr>
                   <th className="px-4 py-3.5 w-16 text-center">
                     <div className="flex items-center justify-center gap-1">
@@ -3268,7 +3268,7 @@ export function GeoBizKeywordTracker() {
                   <span>Google Business Profile Detail</span>
                 </div>
                 <div className="flex items-center gap-2 mt-1">
-                  <h2 className="text-[20px] font-normal text-text-primary">{inspectedOutlet.name}</h2>
+                  <h2 className="text-[14.5px] font-bold text-text-primary">{inspectedOutlet.name}</h2>
                   {inspectedOutlet.isYou && (
                     <span className="px-2 py-0.5 rounded text-[10px] font-normal text-white bg-[#5b21b6] uppercase">
                       You

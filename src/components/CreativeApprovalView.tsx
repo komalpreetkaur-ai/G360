@@ -644,16 +644,16 @@ export function CreativeApprovalView() {
             <div className="overflow-auto flex-1">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
-                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
-                    <th className="px-4 py-3 w-16 text-center bg-bg-surface-secondary font-normal">S.No</th>
-                    <th className="px-4 py-3 w-[220px] bg-bg-surface-secondary font-normal">Date & Time</th>
-                    <th className="px-4 py-3 w-18 bg-bg-surface-secondary font-normal">Preview</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Type</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Platform</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Request Name</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Requested By</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal">Status</th>
-                    <th className="px-4 py-3 bg-bg-surface-secondary font-normal text-center w-16">Action</th>
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-bold text-text-tertiary uppercase tracking-widest">
+                    <th className="px-4 py-3 w-16 text-center bg-bg-surface-secondary font-bold">S.No</th>
+                    <th className="px-4 py-3 w-[220px] bg-bg-surface-secondary font-bold">Date & Time</th>
+                    <th className="px-4 py-3 w-18 bg-bg-surface-secondary font-bold">Preview</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Type</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Platform</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Request Name</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Requested By</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold">Status</th>
+                    <th className="px-4 py-3 bg-bg-surface-secondary font-bold text-center w-16">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -852,7 +852,7 @@ export function CreativeApprovalView() {
                     {/* Details Area */}
                     <div className="p-4 flex flex-col gap-2 flex-1 min-w-0">
                       <div className="flex justify-between items-start gap-2">
-                        <h3 className="text-[14px] font-normal text-text-primary truncate">{item.requestName}</h3>
+                        <h3 className="text-[14.5px] font-bold text-text-primary truncate">{item.requestName}</h3>
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-normal bg-bg-surface-secondary text-text-secondary border border-border-default/60">
                           {item.type}
                         </span>
@@ -988,7 +988,7 @@ export function CreativeApprovalView() {
                 >
                   <X size={20} />
                 </button>
-                <h3 className="text-[16px] font-normal text-text-primary">{selectedItem.requestName}</h3>
+                <h3 className="text-[16px] font-bold text-text-primary">{selectedItem.requestName}</h3>
               </div>
 
               {/* Scrollable Body */}

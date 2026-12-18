@@ -453,7 +453,7 @@ export function TrendVizorView() {
         <div className="p-4 flex-1 flex flex-col justify-between">
           <div>
             {/* Creative Title */}
-            <h4 className="text-[13px] font-normal text-text-primary leading-snug tracking-tight mb-2 truncate-2-lines" title={creative.name}>
+            <h4 className="text-[14.5px] font-bold text-text-primary leading-snug tracking-tight mb-2 truncate-2-lines" title={creative.name}>
               {creative.name}
             </h4>
 
@@ -525,7 +525,7 @@ export function TrendVizorView() {
             <SlidersHorizontal size={20} className="animate-pulse" />
           </div>
           <div>
-            <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Live Creatives</h1>
+            <h1 className="text-[16px] font-bold text-text-primary leading-tight tracking-tight">Live Creatives</h1>
             <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Dashboard of all active social media campaign creative segments.</p>
           </div>
         </div>
@@ -612,7 +612,7 @@ export function TrendVizorView() {
         <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
             <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Total Clicks</span>
-            <h3 className="text-[25px] leading-none font-normal text-text-primary mt-1.5 tracking-[-0.02em] tabular-nums">{stats.clicks}</h3>
+            <h3 className="text-[26px] leading-none font-normal text-text-primary mt-1.5 tracking-[-0.02em] tabular-nums">{stats.clicks}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center border border-primary/5">
             <TrendingUp size={18} strokeWidth={2.5} />
@@ -623,7 +623,7 @@ export function TrendVizorView() {
         <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
             <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Total Spend</span>
-            <h3 className="text-[25px] leading-none font-normal text-text-primary mt-1.5 tracking-[-0.02em] tabular-nums">{stats.spend}</h3>
+            <h3 className="text-[26px] leading-none font-normal text-text-primary mt-1.5 tracking-[-0.02em] tabular-nums">{stats.spend}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container/50">
             <Clock size={18} strokeWidth={2.5} />
@@ -634,7 +634,7 @@ export function TrendVizorView() {
         <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
             <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Avg. CTR</span>
-            <h3 className="text-[25px] leading-none font-normal text-on-success-container mt-1.5 tracking-[-0.02em] tabular-nums">{stats.ctr}</h3>
+            <h3 className="text-[26px] leading-none font-normal text-on-success-container mt-1.5 tracking-[-0.02em] tabular-nums">{stats.ctr}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-[#E8F5E9] text-on-success-container flex items-center justify-center border border-success-container/50">
             <CheckCircle2 size={18} strokeWidth={2.5} />
@@ -645,7 +645,7 @@ export function TrendVizorView() {
         <div className="bg-bg-surface p-5 rounded-[20px] border border-border-default/80 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.03)] flex items-center justify-between">
           <div>
             <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Total Leads</span>
-            <h3 className="text-[25px] leading-none font-normal text-indigo-700 mt-1.5 tracking-[-0.02em] tabular-nums">{stats.leads}</h3>
+            <h3 className="text-[26px] leading-none font-normal text-indigo-700 mt-1.5 tracking-[-0.02em] tabular-nums">{stats.leads}</h3>
           </div>
           <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100/50">
             <ShieldAlert size={18} strokeWidth={2.5} />
@@ -680,7 +680,7 @@ export function TrendVizorView() {
             <Layers size={15} />
           </div>
           <div>
-            <h2 className="text-[14px] font-normal text-text-primary tracking-tight">1:1 Ratio Creatives (Square Layouts)</h2>
+            <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">1:1 Ratio Creatives (Square Layouts)</h2>
             <p className="text-[12px] text-text-tertiary font-normal">Standard square post creatives live across active feeds.</p>
           </div>
           <span className="ml-auto bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">
@@ -707,7 +707,7 @@ export function TrendVizorView() {
             <Play size={14} className="fill-primary" />
           </div>
           <div>
-            <h2 className="text-[14px] font-normal text-text-primary tracking-tight">9:16 Ratio Creatives (Portrait Layouts)</h2>
+            <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">9:16 Ratio Creatives (Portrait Layouts)</h2>
             <p className="text-[12px] text-text-tertiary font-normal">Vertical Reels, Stories, and Shorts creatives active across platforms.</p>
           </div>
           <span className="ml-auto bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">

@@ -591,7 +591,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
           {/* Screen Title Banner */}
           <div className="bg-bg-surface border border-border-default rounded-[20px] p-6 md:p-8 shadow-xs relative overflow-hidden">
             <div className="space-y-1.5 max-w-2xl">
-              <h1 className="text-2xl md:text-[25px] font-normal text-text-primary tracking-tight">
+              <h1 className="text-2xl md:text-[26px] font-normal text-text-primary tracking-tight">
                 Add New Learning Lesson
               </h1>
               <p className="text-xs md:text-sm text-text-secondary leading-relaxed">
@@ -953,7 +953,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   <span>{lessons.length} {lessons.length === 1 ? 'Lesson' : 'Lessons'}</span>
                 </span>
               </div>
-              <h1 className="text-2xl md:text-[25px] font-normal text-text-primary tracking-tight">
+              <h1 className="text-2xl md:text-[26px] font-normal text-text-primary tracking-tight">
                 Instagram & Facebook Learning Hub
               </h1>
               <p className="text-sm md:text-[14px] text-text-secondary leading-relaxed">
@@ -1081,7 +1081,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
               <BookOpen className="w-8 h-8" />
             </div>
             <div className="space-y-1 max-w-md mx-auto">
-              <h3 className="text-[20px] font-normal text-text-primary">No matching lessons found</h3>
+              <h3 className="text-[14.5px] font-bold text-text-primary">No matching lessons found</h3>
               <p className="text-xs md:text-sm text-text-secondary">
                 We couldn't find any lessons matching your search query or filters. Try adjusting your search or add a new lesson!
               </p>
@@ -1161,7 +1161,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 {/* Card Body */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <h3 className="text-base font-normal text-text-primary group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                    <h3 className="text-[14.5px] font-bold text-text-primary group-hover:text-primary transition-colors leading-snug line-clamp-2">
                       {lesson.title}
                     </h3>
                     <p className="text-xs text-text-secondary line-clamp-3 leading-relaxed">
@@ -1207,7 +1207,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-success-container text-on-success-container border border-success/25 uppercase tracking-wider">
                         Lesson Finished
                       </span>
-                      <h3 className="text-[20px] md:text-xl font-normal text-text-primary tracking-tight mt-1">
+                      <h3 className="text-[14.5px] text-[14.5px] font-bold text-text-primary tracking-tight mt-1">
                         {activeLesson.title}
                       </h3>
                     </div>
@@ -1265,7 +1265,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                         <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-normal uppercase tracking-wide bg-bg-surface-secondary text-text-secondary">
                           {nextRecommendedLesson.category}
                         </span>
-                        <h4 className="text-sm md:text-[14px] font-normal text-text-primary leading-snug line-clamp-1">
+                        <h4 className="text-[14.5px] md:text-[14.5px] font-bold text-text-primary leading-snug line-clamp-1">
                           {nextRecommendedLesson.title}
                         </h4>
                         <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
@@ -1291,7 +1291,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                       <Award className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-normal text-emerald-950">All Academy Lessons Completed!</h4>
+                      <h4 className="text-[14.5px] font-bold text-emerald-950">All Academy Lessons Completed!</h4>
                       <p className="text-xs text-on-success-container mt-0.5">
                         You have completed every lesson in the Socionix Learning Hub. Great work!
                       </p>
@@ -1381,7 +1381,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                         </span>
                       )}
                     </div>
-                    <h2 className="text-xl md:text-2xl font-normal text-white tracking-tight leading-tight">
+                    <h2 className="text-[14.5px] text-[14.5px] font-bold text-white tracking-tight leading-tight">
                       {activeLesson.title}
                     </h2>
                   </div>
@@ -1391,7 +1391,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                 <div className="space-y-6 text-text-primary">
                   {/* Detailed Description */}
                   <div className="space-y-3">
-                    <h4 className="text-sm font-normal uppercase tracking-wider text-text-secondary">Strategy Breakdown</h4>
+                    <h4 className="text-[14.5px] font-bold uppercase tracking-wider text-text-secondary">Strategy Breakdown</h4>
                     <p className="text-sm md:text-[14px] leading-relaxed text-text-secondary font-normal whitespace-pre-line">
                       {activeLesson.description}
                     </p>
@@ -1400,7 +1400,7 @@ export const LearningView: React.FC<LearningViewProps> = ({ setToast }) => {
                   {/* Key Takeaways */}
                   {activeLesson.takeaways && activeLesson.takeaways.length > 0 && (
                     <div className="bg-bg-page border border-border-default rounded-xl p-5 space-y-3">
-                      <h4 className="text-xs font-normal uppercase tracking-wider text-primary flex items-center gap-1.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4 text-warning" />
                         Key Takeaways & Formulas
                       </h4>

@@ -356,7 +356,7 @@ export function AutoResponderDrawer({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-[16px] font-normal text-text-primary tracking-tight truncate">
+                <h2 className="text-[16px] font-bold text-text-primary tracking-tight truncate">
                   Auto Responder
                 </h2>
                 <span className="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/80 text-primary text-[11px] font-normal shrink-0">

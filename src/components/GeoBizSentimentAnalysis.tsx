@@ -199,7 +199,7 @@ export function GeoBizSentimentAnalysis({
               <Sparkles size={16} />
             </div>
             <div>
-              <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                 AI Sentiment Analysis Overview
               </h2>
               <p className="text-[12px] font-normal text-text-secondary">
@@ -223,7 +223,7 @@ export function GeoBizSentimentAnalysis({
               </span>
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
-              <span className="text-[25px] font-normal text-primary tabular-nums">
+              <span className="text-[26px] font-normal text-primary tabular-nums">
                 {summary.score}
               </span>
               <span className="text-[12px] font-normal text-text-tertiary">/ 100</span>
@@ -251,7 +251,7 @@ export function GeoBizSentimentAnalysis({
                 {summary.positivePct}%
               </span>
             </div>
-            <span className="text-[25px] font-normal text-success-dark tabular-nums mt-1">
+            <span className="text-[26px] font-normal text-success-dark tabular-nums mt-1">
               {summary.positiveCount.toLocaleString()}
             </span>
           </button>
@@ -277,7 +277,7 @@ export function GeoBizSentimentAnalysis({
                 {summary.neutralPct}%
               </span>
             </div>
-            <span className="text-[25px] font-normal text-warning tabular-nums mt-1">
+            <span className="text-[26px] font-normal text-warning tabular-nums mt-1">
               {summary.neutralCount.toLocaleString()}
             </span>
           </button>
@@ -303,7 +303,7 @@ export function GeoBizSentimentAnalysis({
                 {summary.negativePct}%
               </span>
             </div>
-            <span className="text-[25px] font-normal text-error tabular-nums mt-1">
+            <span className="text-[26px] font-normal text-error tabular-nums mt-1">
               {summary.negativeCount.toLocaleString()}
             </span>
           </button>
@@ -314,7 +314,7 @@ export function GeoBizSentimentAnalysis({
       <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+            <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
               Sentiment Trend Over Time
             </h3>
             <p className="text-[12px] font-normal text-text-secondary">
@@ -448,7 +448,7 @@ export function GeoBizSentimentAnalysis({
         <div className="lg:col-span-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col justify-between gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-border-default">
             <div>
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Topic Sentiment Breakdown
               </h3>
               <p className="text-[12px] font-normal text-text-secondary mt-0.5">
@@ -565,7 +565,7 @@ export function GeoBizSentimentAnalysis({
                 <Cloud size={16} />
               </div>
               <div>
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                   Review Word Cloud
                 </h3>
                 <p className="text-[12px] font-normal text-text-secondary">

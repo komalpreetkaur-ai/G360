@@ -190,7 +190,7 @@ export function ProductMasterView({
           onSubmit={handleSave}
           className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-6 sm:p-7 space-y-5"
         >
-          <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+          <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">
             {formMode === 'edit' ? 'Edit Product' : 'Add New Product'}
           </h2>
 
@@ -451,7 +451,7 @@ export function ProductMasterView({
           {/* Custom Fields Section */}
           <div className="pt-4 border-t border-border-default/80 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[16px] font-normal text-text-primary">Custom Fields</h3>
+              <h3 className="text-[16px] font-bold text-text-primary">Custom Fields</h3>
               <button
                 type="button"
                 onClick={() =>
@@ -564,7 +564,7 @@ export function ProductMasterView({
 
       {/* Header Row: Title + Search + Filter + Export Data + Bulk Upload + Add Product */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+        <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">
           Product Master
         </h2>
 
@@ -673,7 +673,7 @@ export function ProductMasterView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-bold text-text-primary">
                 <th className="py-3.5 px-3 w-10">
                   <input
                     type="checkbox"

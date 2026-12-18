@@ -588,7 +588,7 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
               
               {/* Header: Title and Subtitle */}
               <div className="flex flex-col mb-3">
-                <h4 className="text-[14px] font-normal text-text-primary tracking-tight">Select custom range</h4>
+                <h4 className="text-[14.5px] font-bold text-text-primary tracking-tight">Select custom range</h4>
                 <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Pick custom start and end dates</p>
               </div>
 
@@ -1959,7 +1959,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 2. SUGGESTED REPORTS SECTION */}
             <div>
               <div className="flex items-center justify-between mb-3.5">
-                <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Suggested Reports</h2>
+                <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Suggested Reports</h2>
                 <span className="text-[12px] font-normal text-text-tertiary">Pick a pre-configured template or build a custom report</span>
               </div>
 
@@ -1971,7 +1971,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     <div className="w-10 h-10 rounded-xl bg-bg-surface/20 backdrop-blur-md flex items-center justify-center text-white mb-3">
                       <SlidersHorizontal size={20} />
                     </div>
-                    <h3 className="text-[16px] font-normal leading-snug">Create custom Report</h3>
+                    <h3 className="text-[16px] font-bold leading-snug">Create custom Report</h3>
                     <p className="text-[12px] text-blue-100 font-normal mt-1 leading-relaxed">
                       Configure custom metric parameters, date ranges, and brand locations.
                     </p>
@@ -1993,7 +1993,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal uppercase">PDF / CSV</span>
                     </div>
-                    <h3 className="text-[16px] font-normal text-text-primary leading-snug">Performance Report</h3>
+                    <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Report</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Complete overview of search views, map traffic, calls, and direction clicks.
                     </p>
@@ -2024,7 +2024,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[10px] font-normal uppercase">PDF / CSV</span>
                     </div>
-                    <h3 className="text-[16px] font-normal text-text-primary leading-snug">Review Report</h3>
+                    <h3 className="text-[16px] font-bold text-text-primary leading-snug">Review Report</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Rating distribution, review counts, customer sentiment & reply speeds.
                     </p>
@@ -2055,7 +2055,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-normal uppercase">PDF</span>
                     </div>
-                    <h3 className="text-[16px] font-normal text-text-primary leading-snug">Performance Desktop</h3>
+                    <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Desktop</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Desktop search queries and desktop Google Maps impressions.
                     </p>
@@ -2086,7 +2086,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-normal uppercase">PDF</span>
                     </div>
-                    <h3 className="text-[16px] font-normal text-text-primary leading-snug">Performance Mobile</h3>
+                    <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Mobile</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
                       Mobile search impressions and mobile map navigation requests.
                     </p>
@@ -2113,7 +2113,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 3. REPORT LOGS & HISTORY SECTION */}
             <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-default">
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Report Logs</h3>
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Report Logs</h3>
 
                 <div className="flex items-center gap-6 border-b border-border-default">
                   <button
@@ -2143,7 +2143,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="w-14 h-14 rounded-xl bg-bg-page border border-border-default flex items-center justify-center text-text-tertiary mb-3">
                     <Clock size={24} />
                   </div>
-                  <h4 className="text-[14px] font-normal text-text-secondary">No scheduled reports found.</h4>
+                  <h4 className="text-[14.5px] font-bold text-text-secondary">No scheduled reports found.</h4>
                   <p className="text-[12px] text-text-tertiary max-w-sm mt-1 mb-4">Set up recurring weekly or monthly automated report delivery to your email inbox.</p>
                   <button
                     onClick={() => handleOpenReportModal('Scheduled Automated')}
@@ -2156,7 +2156,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="overflow-x-auto custom-scrollbar mt-4">
                   <table className="w-full text-left text-[13px] border-collapse">
                     <thead>
-                      <tr className="bg-bg-page border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
+                      <tr className="bg-bg-page border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
                         <th className="py-3 px-4">Report Name</th>
                         <th className="py-3 px-4">Template Type</th>
                         <th className="py-3 px-4">Generated Date</th>
@@ -2200,7 +2200,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             
             {/* Header Title */}
             <div className="flex items-center justify-between">
-              <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">Status</h1>
+              <h1 className="text-[16px] font-bold text-text-primary tracking-tight">Status</h1>
             </div>
 
             {/* ⚡ QUICK FILTERS BAR MATCHING SHARED DESIGN */}
@@ -2394,7 +2394,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="overflow-x-auto custom-scrollbar border border-border-default/80 rounded-xl mt-2">
               <table className="w-full border-collapse text-left text-[12px]">
                 <thead>
-                  <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
+                  <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
                     <th className="py-3.5 px-4 w-10">
                       <input 
                         type="checkbox" 
@@ -2406,15 +2406,15 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         className="rounded border-border-emphasis text-primary focus:ring-primary/20 cursor-pointer"
                       />
                     </th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Business Name</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Store code</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary min-w-[280px]">Business (Address)</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Status</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Match Status</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Category</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Phone Number</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary">Opening Hours</th>
-                    <th className="py-3.5 px-4 font-normal text-text-primary min-w-[220px]">website URL</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Business Name</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Store code</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary min-w-[280px]">Business (Address)</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Status</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Match Status</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Category</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Phone Number</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary">Opening Hours</th>
+                    <th className="py-3.5 px-4 font-bold text-text-primary min-w-[220px]">website URL</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-default/60 font-normal text-text-secondary">
@@ -2479,7 +2479,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* Header bar with aligned title and control actions */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">Reviews</h1>
+                <h1 className="text-[16px] font-bold text-text-primary tracking-tight">Reviews</h1>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -2632,7 +2632,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="flex flex-col gap-6 animate-fade-in">
                     <div className="flex flex-wrap items-center justify-between gap-4 bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs">
                       <div>
-                        <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
+                        <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                           All Business Locations ({filteredStoresList.length})
                         </h2>
                         <p className="text-[12px] font-normal text-text-secondary mt-0.5">
@@ -2676,7 +2676,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                                       {initial}
                                     </div>
                                     <div className="flex flex-col min-w-0">
-                                      <h3 className="text-[14px] font-normal text-text-primary group-hover:text-primary transition-colors truncate">
+                                      <h3 className="text-[14.5px] font-bold text-text-primary group-hover:text-primary transition-colors truncate">
                                         {store.business}
                                       </h3>
                                       <span className="text-[11px] font-normal text-text-tertiary">
@@ -2735,7 +2735,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <div className="w-14 h-14 rounded-full bg-bg-surface-secondary text-text-tertiary flex items-center justify-center">
                           <Search size={24} />
                         </div>
-                        <h3 className="text-[16px] font-normal text-text-primary">
+                        <h3 className="text-[16px] font-bold text-text-primary">
                           No business locations found
                         </h3>
                         <p className="text-[13px] font-normal text-text-secondary max-w-md">
@@ -2789,7 +2789,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex items-center justify-between gap-6">
                         <div className="flex flex-col">
                           <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Reviews</span>
-                          <span className="text-[25px] font-normal text-primary leading-none mt-1">
+                          <span className="text-[26px] font-normal text-primary leading-none mt-1">
                             {reviewsFeedList.length}
                           </span>
                           <span className="text-[11px] font-normal text-text-tertiary mt-1">Total Reviews</span>
@@ -2852,7 +2852,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </div>
 
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[25px] font-normal text-text-primary leading-none">
+                          <span className="text-[26px] font-normal text-text-primary leading-none">
                             {(
                               reviewsFeedList.reduce((sum, r) => sum + r.stars, 0) /
                               Math.max(1, reviewsFeedList.length)
@@ -2895,7 +2895,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       
                       {/* Header bar within feed card */}
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
+                        <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                           Reviews ({filteredSortedReviews.length})
                         </h2>
                         
@@ -3067,7 +3067,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         4.5
                       </span>
                       <span className="text-[11px] font-normal text-on-warning-container bg-warning-container border border-warning-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
@@ -3087,7 +3087,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         9,067
                       </span>
                       <span className="text-[11px] font-normal text-primary bg-primary-container border border-primary-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
@@ -3107,7 +3107,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         2,425
                       </span>
                       <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
@@ -3127,7 +3127,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       </div>
                     </div>
                     <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
                         6,642
                       </span>
                       <span className="text-[11px] font-normal text-on-error-container bg-error-container border border-error-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
@@ -3162,7 +3162,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             
             {/* Header Title & Bulk Uploads Action */}
             <div className="flex items-center justify-between border-b border-border-default/80 pb-4">
-              <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">Uploads</h1>
+              <h1 className="text-[16px] font-bold text-text-primary tracking-tight">Uploads</h1>
               <button 
                 type="button"
                 onClick={() => showToast('Opening Bulk Uploads Manager...')}
@@ -3277,7 +3277,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {showInlineUpdatesFilter && (
                       <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
                         <div className="flex items-center justify-between border-b border-border-default pb-2">
-                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <h3 className="text-[14.5px] font-bold text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
@@ -3424,7 +3424,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 {/* Right Column: Live Google Business Profile Preview */}
                 <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Post Mock Preview Card */}
                   <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
@@ -3476,7 +3476,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 
                 {/* Left Column: Offer Form Controls */}
                 <div className="lg:col-span-5 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-6">
-                  <h2 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Add Offer</h2>
+                  <h2 className="text-[16px] font-bold text-text-primary border-b border-border-default pb-3">Add Offer</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
                   <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
@@ -3550,7 +3550,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {showInlineUpdatesFilter && (
                       <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
                         <div className="flex items-center justify-between border-b border-border-default pb-2">
-                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <h3 className="text-[14.5px] font-bold text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
@@ -3754,7 +3754,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 {/* Right Column: Live Offer Preview Panel */}
                 <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Offer Preview Card */}
                   <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
@@ -3785,7 +3785,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <span>Special Offer</span>
                       </div>
 
-                      <h4 className="text-[14px] font-normal text-text-primary leading-snug">
+                      <h4 className="text-[14.5px] font-bold text-text-primary leading-snug">
                         {offerTitle || 'Your Offer Title Preview'}
                       </h4>
 
@@ -3824,7 +3824,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 
                 {/* Left Column: Event Form Controls */}
                 <div className="lg:col-span-5 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-6">
-                  <h2 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Add Event</h2>
+                  <h2 className="text-[16px] font-bold text-text-primary border-b border-border-default pb-3">Add Event</h2>
 
                   {/* Post to * Field with Inline Filters and Applied Tags */}
                   <div className="bg-bg-surface border border-border-default/80 rounded-[20px] p-5 shadow-xs flex flex-col gap-3.5 relative">
@@ -3899,7 +3899,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {showInlineUpdatesFilter && (
                       <div className="mt-2 p-4 bg-bg-surface border border-border-default/90 rounded-xl shadow-xl flex flex-col gap-3 animate-scale-in z-30">
                         <div className="flex items-center justify-between border-b border-border-default pb-2">
-                          <h3 className="text-[13px] font-normal text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
+                          <h3 className="text-[14.5px] font-bold text-text-primary tracking-wide uppercase">FILTERS (MULTI-SELECT)</h3>
                           <button
                             type="button"
                             onClick={() => setShowInlineUpdatesFilter(false)}
@@ -4105,7 +4105,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
 
                 {/* Right Column: Live Event Preview Panel */}
                 <div className="lg:col-span-7 lg:sticky lg:top-6 bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-xs flex flex-col gap-5 min-h-[560px]">
-                  <h3 className="text-[16px] font-normal text-text-primary border-b border-border-default pb-3">Preview</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary border-b border-border-default pb-3">Preview</h3>
                   
                   {/* Google Business Event Preview Card */}
                   <div className="border border-border-default rounded-xl overflow-hidden bg-bg-surface shadow-xs flex flex-col">
@@ -4136,7 +4136,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         <span>Event</span>
                       </div>
 
-                      <h4 className="text-[14px] font-normal text-text-primary leading-snug">
+                      <h4 className="text-[14.5px] font-bold text-text-primary leading-snug">
                         {eventTitle || 'Your Event Title Preview'}
                       </h4>
 
@@ -4180,7 +4180,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <FileCheck size={20} />
                 </div>
                 <div>
-                  <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Audit Report</h1>
+                  <h1 className="text-[16px] font-bold text-text-primary leading-tight tracking-tight">Audit Report</h1>
                   <p className="text-[12px] text-text-tertiary font-normal mt-0.5">
                     Monitor Google Business Profile completeness scores and profile change logs across all outlets.
                   </p>
@@ -4252,7 +4252,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   {/* Section Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Content Dashboard</h2>
+                      <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Content Dashboard</h2>
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-normal bg-bg-surface-secondary text-text-secondary border border-border-default/80">
                         {filteredAuditStores.length} {filteredAuditStores.length === 1 ? 'Listing' : 'Listings'}
                       </span>
@@ -4397,7 +4397,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="overflow-x-auto custom-scrollbar">
                   <table className="w-full text-left border-collapse min-w-[1650px]">
                       <thead>
-                        <tr className="bg-bg-page border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider whitespace-nowrap">
+                        <tr className="bg-bg-page border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider whitespace-nowrap">
                           <th className="py-3.5 px-3 text-center sticky left-0 z-20 bg-bg-page w-12">S.No.</th>
                           <th className="py-3.5 px-4 sticky left-12 z-20 bg-bg-page min-w-[230px] border-r border-border-default/80">Outlet Name & Code</th>
                           <th className="py-3.5 px-3 text-center">Grade</th>
@@ -4544,7 +4544,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <div className="overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left border-collapse min-w-[1100px]">
                       <thead>
-                        <tr className="bg-bg-page border-b border-border-default text-[12px] font-normal text-text-primary tracking-wide">
+                        <tr className="bg-bg-page border-b border-border-default text-[12px] font-bold text-text-primary tracking-wide">
                           <th className="p-3.5">Master Store Code</th>
                           <th className="p-3.5">Master Name</th>
                           <th className="p-3.5">Crawled Name</th>
@@ -4637,7 +4637,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                   <MapPin size={20} strokeWidth={2} />
                 </div>
                 <div>
-                  <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
+                  <h1 className="text-[16px] font-bold text-text-primary leading-tight tracking-tight">GeoBiz Insights</h1>
                   <p className="text-[12px] text-text-tertiary font-normal mt-0.5">Google Business Profile metrics and GMB location analytics.</p>
                 </div>
               </div>
@@ -4666,7 +4666,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {/* 3. INSIGHTS 8-METRIC CARDS GRID (MULTI-SELECT) */}
             <div className="mb-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Insights</h2>
+                <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Insights</h2>
                 {selectedMetrics.length > 0 && (
                   <div className="flex items-center gap-3">
                     <button
@@ -4709,7 +4709,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </div>
                         <div>
                           <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block">{m.label}</span>
-                          <h3 className="text-[25px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
+                          <h3 className="text-[26px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
                         </div>
                       </div>
                     </div>
@@ -4775,7 +4775,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {/* Card Header + Total Views Hero Stat */}
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+                        <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                           Platform and device breakdown
                         </h3>
                         <p className="text-[12px] text-text-tertiary font-normal mt-1">
@@ -5056,7 +5056,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     {/* Header Row: Title + Granularity + Export */}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-3.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+                        <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                           Graphical Analysis
                         </h3>
                         <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-[11px] font-normal text-text-secondary">
@@ -5404,7 +5404,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             <div className="bg-bg-surface border border-border-default/80 rounded-xl p-6 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.03)] select-none">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4 mb-5">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Location Store Directory</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Location Store Directory</h3>
                   <span className="bg-bg-surface-secondary text-text-secondary px-2.5 py-0.5 rounded-full text-[11px] font-normal">
                     {sortedStores.length} Verified Stores
                   </span>
@@ -5560,7 +5560,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               <div className="overflow-x-auto custom-scrollbar border border-border-default/60 rounded-xl">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
+                    <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
                       {visibleColumns.business && (
                         <th className="py-3 px-4 cursor-pointer hover:bg-bg-surface-secondary transition-colors" onClick={() => handleSort('business')}>
                           <span className="flex items-center gap-1">Business <ArrowUpDown size={12} /></span>
@@ -5665,7 +5665,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="bg-bg-surface border border-border-default shadow-2xl rounded-xl w-full max-w-md overflow-hidden flex flex-col p-6 gap-5">
             <div className="flex items-center justify-between border-b border-border-default pb-3">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Review QR Code</h3>
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Review QR Code</h3>
               <button 
                 onClick={() => setShowQrModal(false)}
                 className="w-8 h-8 rounded-full hover:bg-bg-surface-secondary flex items-center justify-center text-text-secondary cursor-pointer transition-colors text-[16px] font-normal"
@@ -5760,7 +5760,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             
             {/* Modal Header matching screenshots with close button */}
             <div className="bg-bg-surface-secondary/80 px-6 py-4 border-b border-border-default flex items-center justify-between">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 {reportModalType === 'Custom' ? 'Create Custom Report' : `${reportModalType} Report`}
               </h3>
               <button 
@@ -5953,7 +5953,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             
             {/* HEADER */}
             <div className="flex items-center justify-between pb-2 mb-3">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customize Columns</h3>
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Customize Columns</h3>
             </div>
 
             {/* 2-COLUMN CONTENT */}
@@ -6161,7 +6161,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <div className="w-8 h-8 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container">
                   <Upload size={16} />
                 </div>
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Bulk Import (max. 50)</h3>
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Bulk Import (max. 50)</h3>
               </div>
               <button 
                 onClick={() => setShowBulkImportModal(false)}

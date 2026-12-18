@@ -580,7 +580,7 @@ function DateFilter({ selected, onChange }: { selected: string, onChange: (selec
               {/* Header with Title and Inputs */}
               <div className="flex flex-col gap-3 mb-4 pb-3.5 border-b border-border-default shrink-0">
                 <div className="text-left">
-                  <h4 className="text-[14px] font-normal text-text-primary whitespace-nowrap">Select custom range</h4>
+                  <h4 className="text-[14.5px] font-bold text-text-primary whitespace-nowrap">Select custom range</h4>
                   <p className="text-[11px] text-text-tertiary font-normal mt-0.5 whitespace-nowrap">Pick a start and end date</p>
                 </div>
 
@@ -904,7 +904,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border-default shrink-0">
-          <h2 className="text-[16px] font-normal text-text-primary">Post Preview</h2>
+          <h2 className="text-[16px] font-bold text-text-primary">Post Preview</h2>
           <button
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-primary transition-colors cursor-pointer"
@@ -988,7 +988,7 @@ function PostPreviewModal({ item, onClose }: { item: ApprovalItem; onClose: () =
           <div className="px-6 py-5 flex-1 bg-bg-surface flex flex-col">
             <div className="flex items-center gap-2 mb-3 shrink-0">
               <Activity size={14} className="text-text-secondary" />
-              <h3 className="text-[13px] font-normal text-text-primary">Post Activity</h3>
+              <h3 className="text-[14.5px] font-bold text-text-primary">Post Activity</h3>
             </div>
             <div className="border border-border-default rounded-xl p-4 bg-bg-surface-secondary/40 text-center flex-1 flex flex-col justify-center items-center min-h-[120px]">
               <p className="text-[13px] text-text-tertiary font-normal">No activity logs found for this post</p>
@@ -1406,7 +1406,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden text-text-primary">
       {/* Title Header - matching Topbar styling */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight">Approvals</h1>
+        <h1 className="text-[16px] text-[16px] font-bold tracking-tight">Approvals</h1>
         <button 
           className="flex h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[13px] sm:text-[14px] font-normal text-white transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm shadow-primary/10 hover:shadow-md shrink-0 whitespace-nowrap"
           onClick={() => onCreatePost && onCreatePost('create-image-post')}
@@ -1435,7 +1435,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               </div>
               <div className="flex flex-col">
                 <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approved & Published</span>
-                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">3</span>
+                <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">3</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-on-success-container border border-success-container/40 shrink-0">
@@ -1451,7 +1451,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               </div>
               <div className="flex flex-col">
                 <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Approval Pending</span>
-                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">0</span>
+                <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-warning-container text-on-warning-container border border-warning-container/40 shrink-0">
@@ -1467,7 +1467,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               </div>
               <div className="flex flex-col">
                 <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Rejected Posts</span>
-                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">0</span>
+                <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">0</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container border border-error-container/40 shrink-0">
@@ -1483,7 +1483,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               </div>
               <div className="flex flex-col">
                 <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">Failed Posts</span>
-                <span className="text-[25px] font-normal text-text-primary mt-0.5 leading-none">1</span>
+                <span className="text-[26px] font-normal text-text-primary mt-0.5 leading-none">1</span>
               </div>
             </div>
             <div className="flex items-center justify-center w-7 h-7 rounded-full bg-error-container text-on-error-container border border-error-container/40 shrink-0">
@@ -1748,7 +1748,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
             <div className="overflow-x-auto" ref={tableContainerRef} tabIndex={0} role="region" aria-label="Approvals table">
               <table className="w-full text-left border-collapse min-w-[1000px]">
                 <thead>
-                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-normal text-text-tertiary uppercase tracking-widest">
+                  <tr className="bg-bg-surface-secondary border-b border-border-default select-none text-[11px] font-bold text-text-tertiary uppercase tracking-widest">
                     <th className="px-4 py-3 w-12 text-center">S.No</th>
                     <th className="px-4 py-3 w-[220px]">Date & Time ↓</th>
                     <th className="px-4 py-3 w-18 min-w-[72px]">Preview</th>
@@ -1929,7 +1929,7 @@ export function ApprovalsView({ onCreatePost }: ApprovalsViewProps) {
               className="absolute top-0 right-0 h-full w-[360px] bg-bg-surface shadow-2xl flex flex-col z-50 border-l border-border-default font-sans"
             >
               <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0">
-                <h3 className="text-[16px] font-normal text-text-primary">Filters</h3>
+                <h3 className="text-[16px] font-bold text-text-primary">Filters</h3>
                 <button
                   onClick={() => setIsFilterDrawerOpen(false)}
                   className="p-1 rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-secondary transition-colors cursor-pointer"

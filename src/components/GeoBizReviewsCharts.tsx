@@ -144,7 +144,7 @@ export function GeoBizReviewsCharts({
     <div className="flex flex-col gap-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
+        <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
           Graphical Analysis
         </h2>
         <div className="flex items-center gap-1 bg-bg-surface border border-border-default/80 rounded-xl p-1 shadow-2xs">
@@ -178,7 +178,7 @@ export function GeoBizReviewsCharts({
               <span className="text-[12px] font-normal text-text-tertiary uppercase tracking-wider">
                 Reviews
               </span>
-              <span className="text-[25px] font-normal text-primary leading-none mt-1 tabular-nums">
+              <span className="text-[26px] font-normal text-primary leading-none mt-1 tabular-nums">
                 212,190
               </span>
               <span className="text-[11px] font-normal text-text-tertiary mt-1.5">Total Reviews</span>
@@ -231,7 +231,7 @@ export function GeoBizReviewsCharts({
             </div>
 
             <div className="flex items-baseline gap-2">
-              <span className="text-[25px] font-normal text-text-primary leading-none tabular-nums">
+              <span className="text-[26px] font-normal text-text-primary leading-none tabular-nums">
                 4.08
               </span>
               <span className="text-[12px] font-normal text-text-tertiary">
@@ -275,7 +275,7 @@ export function GeoBizReviewsCharts({
             <div className="flex items-center gap-2.5">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+                  <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                     Review Trends
                   </h3>
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container border border-primary-container text-primary text-[11px] font-normal">

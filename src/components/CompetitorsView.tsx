@@ -961,7 +961,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
     <div className="flex-1 flex flex-col min-w-0 bg-bg-page overflow-hidden font-sans">
       {/* ─── HEADER (Canonical Socionix Topbar) ──────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative select-none">
-        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">
+        <h1 className="text-[16px] text-[16px] font-bold tracking-tight text-text-primary">
           Competitors
         </h1>
 
@@ -1375,7 +1375,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                   <span className="text-[11px] font-normal text-text-tertiary uppercase tracking-wide leading-tight whitespace-nowrap">
                     {kpi.label}
                   </span>
-                  <span className="text-[25px] font-normal text-text-primary mt-1 leading-none tracking-tight tabular-nums">
+                  <span className="text-[26px] font-normal text-text-primary mt-1 leading-none tracking-tight tabular-nums">
                     {kpi.value}
                   </span>
                 </div>
@@ -1391,7 +1391,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-[16px] sm:text-[16px] font-normal text-text-primary tracking-tight">
+                      <h2 className="text-[16px] sm:text-[16px] font-bold text-text-primary tracking-tight">
                         Published content
                       </h2>
                       <div className="group relative inline-flex items-center">
@@ -1406,7 +1406,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
                     </div>
 
                     <div className="flex flex-wrap items-baseline gap-2.5 mt-2">
-                      <span className="text-[25px] sm:text-[25px] font-normal text-text-primary tracking-tight leading-none tabular-nums">
+                      <span className="text-[26px] sm:text-[26px] font-normal text-text-primary tracking-tight leading-none tabular-nums">
                         {publishedPercentileStats.yourPosts}
                       </span>
                       <span className="text-[13px] font-normal text-text-secondary">
@@ -1551,7 +1551,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
         <div className="bg-bg-surface border border-border-default rounded-[20px] overflow-hidden shadow-xs">
           <div className="px-5 sm:px-6 py-4 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-[16px] sm:text-[16px] font-normal text-text-primary tracking-tight">
+              <h2 className="text-[16px] sm:text-[16px] font-bold text-text-primary tracking-tight">
                 Competitor Leaderboard
               </h2>
             </div>
@@ -1579,7 +1579,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-bg-page border-b border-border-default text-[10px] font-normal text-text-secondary uppercase tracking-wide whitespace-nowrap">
+                <tr className="bg-bg-page border-b border-border-default text-[10px] font-bold text-text-secondary uppercase tracking-wide whitespace-nowrap">
                   <th className="py-3 pl-3.5 pr-1.5 text-center w-10">Rank</th>
                   <th className="py-3 pl-1.5 pr-2">Competitor & Handle</th>
                   <th className="py-3 px-1.5">Platform</th>
@@ -1719,7 +1719,7 @@ export const CompetitorsView: React.FC<CompetitorsViewProps> = ({ setToast }) =>
             className="bg-bg-surface rounded-xl border border-border-default shadow-2xl max-w-md w-full p-6 space-y-4"
           >
             <div className="flex items-center justify-between border-b border-border-default pb-3">
-              <h3 className="text-[16px] font-normal text-text-primary">Track New Competitor</h3>
+              <h3 className="text-[16px] font-bold text-text-primary">Track New Competitor</h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}

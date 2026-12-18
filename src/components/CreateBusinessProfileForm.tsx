@@ -369,7 +369,7 @@ export function CreateBusinessProfileForm({
             Step {stepNum}
           </span>
           <div className="min-w-0">
-            <h3 className="text-[14px] font-normal text-text-primary truncate">{title}</h3>
+            <h3 className="text-[14.5px] font-bold text-text-primary truncate">{title}</h3>
             <p className="text-[12px] font-normal text-text-secondary mt-0.5 truncate">
               {getStepSummary(stepNum)}
             </p>
@@ -429,7 +429,7 @@ export function CreateBusinessProfileForm({
             <Building2 size={18} />
           </div>
           <div className="min-w-0">
-            <h1 className="text-[16px] font-normal text-text-primary tracking-tight truncate">
+            <h1 className="text-[16px] font-bold text-text-primary tracking-tight truncate">
               Create Business Profile
             </h1>
             <p className="text-[12px] font-normal text-text-secondary truncate">

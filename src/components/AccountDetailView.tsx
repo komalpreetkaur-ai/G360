@@ -343,7 +343,7 @@ export function AccountDetailView({
       {activeTab === 'info' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
+            <h2 className="text-[14.5px] font-bold uppercase tracking-wide text-text-primary">
               Account Information
             </h2>
             <button
@@ -480,13 +480,13 @@ export function AccountDetailView({
         <div className="space-y-6">
           {/* ACTIVE SERVICES TABLE */}
           <div className="space-y-3">
-            <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
+            <h2 className="text-[14.5px] font-bold uppercase tracking-wide text-text-primary">
               Active Services
             </h2>
             <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                     <tr>
                       <th className="px-6 py-3.5">Services</th>
                       <th className="px-6 py-3.5">Subscription End Date</th>
@@ -571,13 +571,13 @@ export function AccountDetailView({
           {/* OTHER SERVICES TABLE */}
           {otherServices.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-[14px] font-normal uppercase tracking-wide text-text-primary">
+              <h2 className="text-[14.5px] font-bold uppercase tracking-wide text-text-primary">
                 Other Services
               </h2>
               <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                    <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                       <tr>
                         <th className="px-6 py-3.5">Services</th>
                         <th className="px-6 py-3.5 text-right pr-8">Actions</th>
@@ -611,7 +611,7 @@ export function AccountDetailView({
       {activeTab === 'users' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-[20px] font-normal text-text-primary tracking-tight">Accounts</h2>
+            <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">Accounts</h2>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
@@ -798,7 +798,7 @@ export function AccountDetailView({
           <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                   <tr>
                     <th className="pl-5 pr-2 py-3.5 w-10">
                       <input
@@ -961,7 +961,7 @@ export function AccountDetailView({
               <AlertTriangle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-[16px] font-normal text-text-primary tracking-tight mb-2">
+            <h3 className="text-[16px] font-bold text-text-primary tracking-tight mb-2">
               Cancel {cancelConfirmService} Subscription?
             </h3>
             <p className="text-[13px] font-normal text-text-secondary mb-6 leading-relaxed">

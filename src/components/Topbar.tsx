@@ -7,7 +7,7 @@ interface TopbarProps {
 export function Topbar({ onCreatePost }: TopbarProps) {
   return (
     <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface shrink-0 border-b border-border-default z-20 relative">
-      <h1 className="text-[24px] leading-[30px] font-normal tracking-[-0.01em] text-text-primary shrink-0">Dashboard</h1>
+      <h1 className="text-[16px] font-bold tracking-tight text-text-primary shrink-0">Dashboard</h1>
       
       <div className="flex items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
         <div className="relative group flex-1 sm:flex-initial min-w-0">
@@ -21,7 +21,7 @@ export function Topbar({ onCreatePost }: TopbarProps) {
         
         <button 
           type="button"
-          className="flex h-10 items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[14px] font-normal text-on-primary transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-xs hover:shadow-md shrink-0 whitespace-nowrap"
+          className="flex h-10 items-center gap-1.5 rounded-full bg-primary px-4 sm:px-5 text-[12.5px] font-normal text-on-primary transition-all hover:bg-primary-dark active:scale-95 cursor-pointer shadow-xs hover:shadow-md shrink-0 whitespace-nowrap"
           onClick={() => onCreatePost && onCreatePost('create-image-post')}
         >
           <span>+ New post</span>

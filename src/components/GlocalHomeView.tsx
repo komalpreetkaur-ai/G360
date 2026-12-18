@@ -680,7 +680,7 @@ export function GlocalHomeView({
         {activeNav === 'my-applications' && (
           <div className="max-w-[1320px] mx-auto">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h1 className="text-[11px] leading-[14px] font-normal uppercase tracking-[0.05em] text-text-secondary">
+              <h1 className="text-[14.5px] font-bold text-text-primary">
                 Your Active Applications
               </h1>
               <span className="text-[12px] font-normal text-text-tertiary">
@@ -775,7 +775,7 @@ export function GlocalHomeView({
               <>
                 {/* Title + Search + Add New Account */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                     Account List
                   </h2>
                   <div className="flex flex-wrap items-center gap-3">
@@ -810,7 +810,7 @@ export function GlocalHomeView({
                 <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                         <tr>
                           <th className="px-6 py-3.5">Account Name</th>
                           <th className="px-6 py-3.5">Active Service</th>
@@ -915,7 +915,7 @@ export function GlocalHomeView({
               <>
                 {/* Request List View */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                     Request List
                   </h2>
                   <div className="relative">
@@ -936,7 +936,7 @@ export function GlocalHomeView({
                 <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                      <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                         <tr>
                           <th className="px-6 py-3.5">Account</th>
                           <th className="px-6 py-3.5">Requested Service</th>
@@ -985,7 +985,7 @@ export function GlocalHomeView({
 
             {/* Header Row: Title + Search + Export Data + Add User */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">
+              <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Agency Users
               </h2>
 
@@ -1031,7 +1031,7 @@ export function GlocalHomeView({
             <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-normal text-text-secondary">
+                  <thead className="bg-bg-page/70 border-b border-border-default/80 text-[12px] font-bold text-text-secondary">
                     <tr>
                       <th className="pl-5 pr-2 py-3.5 w-10">
                         <input
@@ -1223,7 +1223,7 @@ export function GlocalHomeView({
 
             {/* Title + Search + Filter + Add New Master */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-[-0.01em]">Masters</h2>
+              <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Masters</h2>
               <div className="flex flex-wrap items-center gap-2.5 relative">
                 <div className="relative">
                   <Search
@@ -1308,7 +1308,7 @@ export function GlocalHomeView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
+                    <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-bold text-text-primary">
                       <th className="py-3.5 px-4 w-24">S.No</th>
                       <th className="py-3.5 px-4">Masters</th>
                       <th className="py-3.5 px-4">Date</th>

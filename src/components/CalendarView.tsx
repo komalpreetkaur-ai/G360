@@ -395,7 +395,7 @@ export function CalendarView({
       
       {/* ─── 1. TOPBAR ────────────────────────────────────────────────── */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center justify-between gap-3 bg-bg-surface border-b border-border-default shrink-0 z-20 relative select-none">
-        <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">Calendar</h1>
+        <h1 className="text-[16px] text-[16px] font-bold tracking-tight text-text-primary">Calendar</h1>
 
         {/* Right: View Switcher, Platform Filter, + New Post */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full xl:w-auto justify-between sm:justify-start">
@@ -485,7 +485,7 @@ export function CalendarView({
               </div>
               <div className="flex flex-col">
                 <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Total Posts</span>
-                <span className="text-[25px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.total}</span>
+                <span className="text-[26px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.total}</span>
               </div>
             </div>
           </div>
@@ -498,7 +498,7 @@ export function CalendarView({
               </div>
               <div className="flex flex-col">
                 <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Static Posts</span>
-                <span className="text-[25px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.staticPosts}</span>
+                <span className="text-[26px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.staticPosts}</span>
               </div>
             </div>
           </div>
@@ -511,7 +511,7 @@ export function CalendarView({
               </div>
               <div className="flex flex-col">
                 <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em]">Video & Reel Posts</span>
-                <span className="text-[25px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.videoPosts}</span>
+                <span className="text-[26px] font-normal text-text-primary mt-1 leading-none tracking-[-0.02em] tabular-nums">{stats.videoPosts}</span>
               </div>
             </div>
           </div>
@@ -863,7 +863,7 @@ export function CalendarView({
                 <div className="w-16 h-16 rounded-full bg-bg-surface-secondary flex items-center justify-center text-text-tertiary mb-4">
                   <CalendarDays size={32} />
                 </div>
-                <h3 className="text-base font-normal text-text-primary">No Published Posts Found</h3>
+                <h3 className="text-[14.5px] font-bold text-text-primary">No Published Posts Found</h3>
                 <p className="text-xs text-text-secondary mt-1 max-w-sm">
                   There are no posts matching your selected date filter and search criteria. Try adjusting your filters.
                 </p>

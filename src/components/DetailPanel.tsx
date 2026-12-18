@@ -770,7 +770,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
           >
             {/* Header */}
             <div className="h-[64px] px-4 sm:px-6 flex items-center justify-between border-b border-border-default shrink-0 bg-bg-surface select-none">
-              <h2 className="text-[16px] font-normal text-text-primary">Post Details</h2>
+              <h2 className="text-[16px] font-bold text-text-primary">Post Details</h2>
               <button 
                 onClick={onClose}
                 className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-bg-surface-secondary transition-all focus:outline-none cursor-pointer text-text-secondary"
@@ -947,7 +947,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 {/* Header Row with Title and collapsible Filter toggle */}
                 <div className="flex items-center justify-between mb-4 select-none">
                   <div className="flex items-center gap-3">
-                    <h3 className="text-[13px] font-normal uppercase tracking-wider text-text-primary">
+                    <h3 className="text-[14.5px] font-bold uppercase tracking-wider text-text-primary">
                       Outlet-wise Posting Details
                     </h3>
                     {selectedOutlets.length > 0 && (
@@ -1096,7 +1096,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                 <div className="bg-bg-surface border border-border-default rounded-[20px] shadow-sm overflow-hidden flex flex-col">
                   <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Post outlets table">
                     <table className="w-full text-left text-[12px] border-collapse select-none whitespace-nowrap">
-                      <thead className="bg-bg-surface-secondary select-none text-[10px] font-normal text-text-tertiary uppercase tracking-widest border-b border-border-default">
+                      <thead className="bg-bg-surface-secondary select-none text-[10px] font-bold text-text-tertiary uppercase tracking-widest border-b border-border-default">
                         <tr>
                           {!isFullyPublished && (
                             <th className="w-10 px-2.5 py-2.5 text-center">
@@ -1260,7 +1260,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <Trash2 className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-[16px] font-normal text-text-primary mb-2">Delete Outlet?</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary mb-2">Delete Outlet?</h3>
                   <p className="text-[13px] text-text-secondary mb-6 leading-relaxed">
                     Are you sure you want to remove <span className="font-normal text-text-secondary">"{outletToDelete.name}"</span> from this post?
                   </p>
@@ -1313,7 +1313,7 @@ export function DetailPanel({ post, isOpen, onClose, onEdit, onDuplicate, onDele
                     <Trash2 className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-[16px] font-normal text-text-primary mb-2">Delete Selected Outlets?</h3>
+                  <h3 className="text-[16px] font-bold text-text-primary mb-2">Delete Selected Outlets?</h3>
                   <p className="text-[13px] text-text-secondary mb-6 leading-relaxed">
                     Are you sure you want to remove the <span className="font-normal text-text-secondary">{selectedOutlets.length} selected outlets</span> from this post?
                   </p>

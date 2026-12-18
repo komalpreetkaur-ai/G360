@@ -24,7 +24,7 @@ export function TabBar({ activeTab, onTabChange, draftsCount = 0, pendingCount =
           key={tab.id}
           type="button"
           onClick={() => onTabChange(tab.id)}
-          className={`relative cursor-pointer py-3 px-1 mr-5 text-[14px] font-normal whitespace-nowrap shrink-0 focus:outline-none transition-colors ${
+          className={`relative cursor-pointer py-3 px-1 mr-5 text-[12.5px] font-normal whitespace-nowrap shrink-0 focus:outline-none transition-colors ${
             activeTab === tab.id ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
           }`}
         >

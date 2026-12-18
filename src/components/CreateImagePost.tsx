@@ -1385,7 +1385,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="text-[24px] sm:text-[24px] font-normal tracking-tight text-text-primary leading-none">
+            <h1 className="text-[16px] text-[16px] font-bold tracking-tight text-text-primary leading-none">
               {postToEdit ? 'Edit Content' : 'Create Content'}
             </h1>
             <span className="text-[12px] text-text-tertiary mt-1 block">Redesigned Post Studio</span>
@@ -1562,7 +1562,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   <div className="flex items-center gap-4">
                     <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 1</span>
                     <div>
-                      <h3 className="font-normal text-text-primary text-[16px]">Destination & Channels</h3>
+                      <h3 className="font-bold text-text-primary text-[16px]">Destination & Channels</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {selectedPlatforms.length > 0 
                           ? `Publishing to: ${selectedPlatforms.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')} • ${postType}` 
@@ -1938,7 +1938,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   <div className="flex items-center gap-4">
                     <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 2</span>
                     <div>
-                      <h3 className="font-normal text-text-primary text-[16px]">Media Studio</h3>
+                      <h3 className="font-bold text-text-primary text-[16px]">Media Studio</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {postType === 'Video' || postType === 'Reel' 
                           ? (uploadedVideo ? 'Video ready' : 'No video uploaded')
@@ -2174,7 +2174,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                                     )}
                                   </div>
                                   <div className="flex flex-col items-start gap-2">
-                                    <h4 className="font-normal text-text-primary text-[14px]">
+                                    <h4 className="font-bold text-text-primary text-[14.5px]">
                                       {uploadedVideo ? 'Video File Uploaded' : 'Image File Uploaded'}
                                     </h4>
                                     <p className="text-[11px] text-text-tertiary">
@@ -2345,7 +2345,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   <div className="flex items-center gap-4">
                     <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 3</span>
                     <div>
-                      <h3 className="font-normal text-text-primary text-[16px]">Content & Copywriter</h3>
+                      <h3 className="font-bold text-text-primary text-[16px]">Content & Copywriter</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {title ? `Title: ${title.substring(0, 30)}${title.length > 30 ? '...' : ''}` : 'Draft post details and customize content'}
                       </p>
@@ -2617,7 +2617,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   <div className="flex items-center gap-4">
                     <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 4</span>
                     <div>
-                      <h3 className="font-normal text-text-primary text-[16px]">Scheduling & Launch</h3>
+                      <h3 className="font-bold text-text-primary text-[16px]">Scheduling & Launch</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
                         {publishType === 'publish-now' ? 'Publish instantly upon review' : `Scheduled for ${scheduleTime.replace('T', ' ')}`}
                       </p>
@@ -3096,7 +3096,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                         {/* Title (Only FB displays Title before body text) */}
                         {title.trim() && (
                           <div className="px-3.5 pb-1.5">
-                            <h3 className="font-normal text-[14px] leading-snug">{title}</h3>
+                            <h3 className="font-bold text-[14.5px] leading-snug">{title}</h3>
                           </div>
                         )}
 
@@ -3325,7 +3325,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                               </div>
                               
                               {title.trim() && (
-                                <h4 className="font-normal text-[13px] text-white drop-shadow-sm line-clamp-1">{title}</h4>
+                                <h4 className="font-bold text-[14.5px] text-white drop-shadow-sm line-clamp-1">{title}</h4>
                               )}
 
                               <p className="text-[12px] text-white/95 leading-normal drop-shadow-md line-clamp-3">
@@ -3582,7 +3582,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
             >
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-5 border-b border-border-default shrink-0 bg-bg-surface">
-                <h3 className="text-[16px] font-normal text-text-primary">Filters</h3>
+                <h3 className="text-[16px] font-bold text-text-primary">Filters</h3>
                 <button 
                   onClick={() => setIsOutletFilterOpen(false)}
                   className="p-1 rounded-full text-text-tertiary hover:bg-bg-surface-secondary hover:text-text-secondary transition-colors cursor-pointer"
@@ -3733,7 +3733,7 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   <FolderOpen className="w-4.5 h-4.5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-normal text-text-primary leading-tight">
+                  <h3 className="text-[14.5px] font-bold text-text-primary leading-tight">
                     Select Creative from BAM
                   </h3>
                   <p className="text-[12px] text-text-tertiary mt-0.5 truncate">

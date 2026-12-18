@@ -1469,7 +1469,7 @@ export function ReportsView() {
       {/* Top Header */}
       <header className="min-h-[64px] lg:h-[72px] px-4 sm:px-6 lg:px-8 py-3 lg:py-0 flex flex-wrap items-center bg-bg-surface justify-between gap-3 shrink-0 border-b border-border-default z-20 relative">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <h1 className="text-[24px] leading-[30px] sm:text-[24px] leading-[30px] font-normal tracking-tight text-text-primary">Reports</h1>
+          <h1 className="text-[16px] text-[16px] font-bold tracking-tight text-text-primary">Reports</h1>
         </div>
         <button 
           onClick={handleDownloadCSV}
@@ -1685,7 +1685,7 @@ export function ReportsView() {
                     <BarChart3 size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalPosts.toLocaleString()}
                 </div>
               </div>
@@ -1712,7 +1712,7 @@ export function ReportsView() {
                     <Eye size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postReach.toLocaleString()}
                 </div>
               </div>
@@ -1739,7 +1739,7 @@ export function ReportsView() {
                     <Activity size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalEngagements.toLocaleString()}
                 </div>
               </div>
@@ -1766,7 +1766,7 @@ export function ReportsView() {
                     <Users size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.totalFollowers.toLocaleString()}
                 </div>
               </div>
@@ -1798,7 +1798,7 @@ export function ReportsView() {
                     <Heart size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postLikes.toLocaleString()}
                 </div>
               </div>
@@ -1825,7 +1825,7 @@ export function ReportsView() {
                     <MessageCircle size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postComments.toLocaleString()}
                 </div>
               </div>
@@ -1852,7 +1852,7 @@ export function ReportsView() {
                     <Share2 size={18} />
                   </div>
                 </div>
-                <div className="text-[25px] font-normal text-text-primary leading-none tracking-tight">
+                <div className="text-[26px] font-normal text-text-primary leading-none tracking-tight">
                   {kpiStats.postShares.toLocaleString()}
                 </div>
               </div>
@@ -1877,7 +1877,7 @@ export function ReportsView() {
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Engagement rate</h2>
+              <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Engagement rate</h2>
               <span className="text-[12px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-full border border-primary/25">
                 {periodBadgeText}
               </span>
@@ -2079,7 +2079,7 @@ export function ReportsView() {
                     <td colSpan={35} className="py-20 text-center text-text-tertiary">
                       <div className="flex flex-col items-center justify-center">
                         <FileSpreadsheet className="w-10 h-10 text-text-tertiary mb-3" />
-                        <h4 className="text-[14px] font-normal text-text-secondary">No matching reports found</h4>
+                        <h4 className="text-[14.5px] font-bold text-text-secondary">No matching reports found</h4>
                         <p className="text-[12px] text-text-tertiary mt-1">Try relaxing your search terms or filter selection.</p>
                         <button
                           onClick={handleClearAllFilters}

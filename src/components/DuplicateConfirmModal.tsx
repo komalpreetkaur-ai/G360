@@ -37,7 +37,7 @@ export function DuplicateConfirmModal({ post, isOpen, onClose, onConfirm }: Dupl
               <Copy className="w-5 h-5" />
             </div>
 
-            <h3 className="text-[16px] font-normal text-text-primary mb-2">Duplicate post?</h3>
+            <h3 className="text-[16px] font-bold text-text-primary mb-2">Duplicate post?</h3>
             <p className="text-[13px] font-normal text-text-secondary mb-6 leading-[1.5]">
               Are you sure you want to duplicate the post from <span className="font-normal text-text-primary">"{post.accountName}"</span>? 
               A new draft copy will be created.

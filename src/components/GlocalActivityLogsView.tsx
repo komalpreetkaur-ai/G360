@@ -84,7 +84,7 @@ export function GlocalActivityLogsView({
 
       {/* Header Row: Title + Search + Date Picker + Filter */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-[20px] font-normal text-text-primary tracking-tight">
+        <h2 className="text-[14.5px] font-bold text-text-primary tracking-tight">
           Activity Logs
         </h2>
 
@@ -237,7 +237,7 @@ export function GlocalActivityLogsView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-normal text-text-primary">
+              <tr className="bg-bg-page/90 border-b border-border-default/80 text-[13px] font-bold text-text-primary">
                 <th className="py-3.5 px-4">Date and Time</th>
                 <th className="py-3.5 px-4">Username</th>
                 <th className="py-3.5 px-4">User Role</th>

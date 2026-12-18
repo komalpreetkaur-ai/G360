@@ -542,7 +542,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3">
-                      <h1 className="text-[24px] leading-[30px] font-normal text-text-primary tracking-tight">{selectedLead.name}</h1>
+                      <h1 className="text-[16px] font-bold text-text-primary tracking-tight">{selectedLead.name}</h1>
                       
                       <div className="relative">
                         <select 
@@ -794,7 +794,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                         {!showAddActivityForm ? (
                           <div className="flex flex-col gap-4">
                             <div className="flex items-center justify-between">
-                              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customer History</h3>
+                              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Customer History</h3>
                               <div className="flex items-center gap-2">
                                 <button 
                                   onClick={() => showToast('Filter history')}
@@ -977,7 +977,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   ) : (
                     <div className="flex flex-col gap-4">
-                      <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Lead History</h3>
+                      <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Lead History</h3>
 
                       <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex items-start gap-4 hover:border-border-emphasis transition-all">
                         <div className="w-9 h-9 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0 mt-0.5">
@@ -1033,7 +1033,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
+                      <h1 className="text-[16px] font-bold text-text-primary leading-tight tracking-tight">Mint360 Performance Dashboard</h1>
                       <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Live Analytics
                       </span>
@@ -1077,7 +1077,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2,778</span>
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight">2,778</span>
                     </div>
                     <div className="text-[12px] font-normal text-text-secondary mt-2 flex items-center gap-3">
                       <span>Web: <strong className="text-text-primary">1,504</strong> (54%)</span>
@@ -1101,7 +1101,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2</span>
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight">2</span>
                     </div>
                     <div className="text-[12px] font-normal text-text-secondary mt-2">
                       <span>Followup Due Today: <strong className="text-text-primary">2</strong> • Pending: <strong className="text-text-primary">0</strong></span>
@@ -1125,7 +1125,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">2,579</span>
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight">2,579</span>
                     </div>
                     <div className="text-[12px] font-normal text-text-secondary mt-2">
                       <span>Assigned: <strong className="text-text-primary">2,435</strong> • Lost: <strong className="text-text-primary">140</strong></span>
@@ -1146,7 +1146,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div className="my-3">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[25px] font-normal text-text-primary leading-none tracking-tight">875</span>
+                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight">875</span>
                     </div>
                     <div className="text-[12px] font-normal text-text-secondary mt-2">
                       <span>Missed Calls: <strong className="text-on-error-container font-normal">395</strong> • IVR Drop: <strong className="text-text-primary">2</strong></span>
@@ -1165,7 +1165,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="flex items-center justify-between border-b border-border-default/80 pb-3.5">
                   <div className="flex items-center gap-2.5">
                     <Layers className="w-5 h-5 text-primary" />
-                    <h2 className="text-[16px] font-normal text-text-primary tracking-tight">Lead Overview & Requirement Type</h2>
+                    <h2 className="text-[16px] font-bold text-text-primary tracking-tight">Lead Overview & Requirement Type</h2>
                   </div>
                   <span className="text-[12px] font-normal text-text-secondary">Breakdown across customer inquiry categories</span>
                 </div>
@@ -1176,7 +1176,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[16px] font-normal text-text-primary">Lead Overview</h3>
+                        <h3 className="text-[16px] font-bold text-text-primary">Lead Overview</h3>
                         <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2,778 Total
                         </span>
@@ -1220,7 +1220,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[16px] font-normal text-text-primary">Follow Ups Summary</h3>
+                        <h3 className="text-[16px] font-bold text-text-primary">Follow Ups Summary</h3>
                         <span className="bg-warning-container text-on-warning-container border border-warning/30 text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           2 Actionable
                         </span>
@@ -1257,7 +1257,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-5 shadow-2xs flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-[16px] font-normal text-text-primary">Lead Type Distribution</h3>
+                        <h3 className="text-[16px] font-bold text-text-primary">Lead Type Distribution</h3>
                         <span className="bg-bg-surface-secondary text-text-secondary text-[11px] font-normal px-2.5 py-0.5 rounded-full">
                           4 Categories
                         </span>
@@ -1313,7 +1313,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 5. SECTION: DISTRIBUTION BY SOURCES */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight flex items-center gap-2">
                     <Layers className="w-5 h-5 text-primary" />
                     Distribution By Sources
                   </h2>
@@ -1471,7 +1471,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 6. SECTION: DISTRIBUTION BY STAGES */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight flex items-center gap-2">
                     <Activity className="w-5 h-5 text-primary" />
                     Distribution By Stages
                   </h2>
@@ -1555,7 +1555,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 7. SECTION: DISTRIBUTION BY LEAD AGE */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight flex items-center gap-2">
                     <Clock className="w-5 h-5 text-primary" />
                     Distribution By Lead Age
                   </h2>
@@ -1614,7 +1614,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* 8. SECTION: CALL STATUS */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[16px] font-normal text-text-primary tracking-tight flex items-center gap-2">
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight flex items-center gap-2">
                     <PhoneCall className="w-5 h-5 text-primary" />
                     Call Status
                   </h2>
@@ -1695,7 +1695,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[25px] font-normal text-text-primary tracking-tight">1,284</span>
+                      <span className="text-[26px] font-normal text-text-primary tracking-tight">1,284</span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-normal text-success-dark bg-success-container px-2 py-0.5 rounded-md">
                         <TrendingUp size={12} />
                         +12.4%
@@ -1725,7 +1725,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[25px] font-normal text-text-primary tracking-tight">542</span>
+                      <span className="text-[26px] font-normal text-text-primary tracking-tight">542</span>
                       <span className="text-[11px] font-normal text-on-warning-container bg-warning-container px-2 py-0.5 rounded-md">
                         New
                       </span>
@@ -1754,7 +1754,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[25px] font-normal text-text-primary tracking-tight">318</span>
+                      <span className="text-[26px] font-normal text-text-primary tracking-tight">318</span>
                       <span className="text-[11px] font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                         In Progress
                       </span>
@@ -1783,7 +1783,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                       </div>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[25px] font-normal text-text-primary tracking-tight">424</span>
+                      <span className="text-[26px] font-normal text-text-primary tracking-tight">424</span>
                       <span className="text-[11px] font-normal text-on-success-container bg-success-container px-2 py-0.5 rounded-md">
                         Converted
                       </span>
@@ -1802,7 +1802,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   {/* Row 1: Title & Subtitle on left, Primary Add Lead CTA on right */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-default">
                     <div>
-                      <h3 className="text-[20px] font-normal text-text-primary tracking-tight">Leads Overview</h3>
+                      <h3 className="text-[14.5px] font-bold text-text-primary tracking-tight">Leads Overview</h3>
                       <p className="text-[12px] text-text-secondary font-normal mt-0.5">Manage and track incoming dealership inquiries and lead allocations.</p>
                     </div>
 
@@ -1883,18 +1883,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="overflow-x-auto custom-scrollbar border border-border-default/90 rounded-[20px] bg-bg-surface shadow-2xs">
                   <table className="w-full border-collapse text-left text-[13px] min-w-[1000px]">
                     <thead>
-                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-widest select-none">
+                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-widest select-none">
                         <th className="py-3.5 px-4 w-12 text-center">
                           <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                         </th>
-                        <th className="py-3.5 px-4 font-normal">Created On</th>
-                        <th className="py-3.5 px-4 font-normal text-text-primary">Name</th>
-                        <th className="py-3.5 px-4 font-normal">Phone</th>
-                        <th className="py-3.5 px-4 font-normal">Business Type</th>
-                        <th className="py-3.5 px-4 font-normal">Qualified</th>
-                        <th className="py-3.5 px-4 font-normal">City</th>
-                        <th className="py-3.5 px-4 font-normal">Product Name</th>
-                        <th className="py-3.5 px-4 font-normal text-right">Actions</th>
+                        <th className="py-3.5 px-4 font-bold">Created On</th>
+                        <th className="py-3.5 px-4 font-bold text-text-primary">Name</th>
+                        <th className="py-3.5 px-4 font-bold">Phone</th>
+                        <th className="py-3.5 px-4 font-bold">Business Type</th>
+                        <th className="py-3.5 px-4 font-bold">Qualified</th>
+                        <th className="py-3.5 px-4 font-bold">City</th>
+                        <th className="py-3.5 px-4 font-bold">Product Name</th>
+                        <th className="py-3.5 px-4 font-bold text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border-default font-normal text-text-secondary">
@@ -1975,14 +1975,14 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 >
                   <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
+                <h1 className="text-[16px] font-bold text-text-primary tracking-tight uppercase">
                   CUSTOMIZE LISTING FIELDS
                 </h1>
               </div>
 
               {/* 1. BASIC FIELDS SECTION */}
               <div className="flex flex-col gap-3">
-                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
+                <h2 className="text-[14.5px] font-bold text-text-secondary uppercase tracking-wider">
                   BASIC FIELDS
                 </h2>
 
@@ -2041,7 +2041,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* 2. ADVANCED FIELDS SECTION */}
               <div className="flex flex-col gap-3 mt-2">
-                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
+                <h2 className="text-[14.5px] font-bold text-text-secondary uppercase tracking-wider">
                   ADVANCED FIELDS
                 </h2>
 
@@ -2100,7 +2100,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* 3. EXTRA FIELDS SECTION */}
               <div className="flex flex-col gap-3 mt-2">
-                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
+                <h2 className="text-[14.5px] font-bold text-text-secondary uppercase tracking-wider">
                   EXTRA FIELDS
                 </h2>
 
@@ -2199,7 +2199,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   >
                     <ArrowLeft size={20} />
                   </button>
-                  <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
+                  <h1 className="text-[16px] font-bold text-text-primary tracking-tight uppercase">
                     LEAD STAGES
                   </h1>
                 </div>
@@ -2297,7 +2297,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 >
                   <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[16px] font-normal text-text-primary tracking-tight uppercase">
+                <h1 className="text-[16px] font-bold text-text-primary tracking-tight uppercase">
                   MASTER DATA MANAGEMENT
                 </h1>
               </div>
@@ -2367,7 +2367,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     
                     {/* Header inside Card */}
                     <div className="flex items-center justify-between border-b border-border-default pb-3.5">
-                      <h2 className="text-[16px] font-normal text-text-primary tracking-tight">
+                      <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
                         {selectedMasterCollection}
                       </h2>
 
@@ -2479,7 +2479,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h1 className="text-[24px] font-normal text-text-primary leading-tight tracking-tight">Mint360 Settings</h1>
+                      <h1 className="text-[16px] font-bold text-text-primary leading-tight tracking-tight">Mint360 Settings</h1>
                       <span className="bg-primary-container text-primary border border-primary/25 text-[11px] font-normal px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         Configuration
                       </span>
@@ -2504,7 +2504,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
 
               {/* LEAD LISTING SETTINGS SECTION (MATCHING media_1791200204230.png 100%) */}
               <div className="flex flex-col gap-4 mt-2">
-                <h2 className="text-[13px] font-normal text-text-secondary uppercase tracking-wider">
+                <h2 className="text-[14.5px] font-bold text-text-secondary uppercase tracking-wider">
                   LEAD LISTING
                 </h2>
 
@@ -2583,7 +2583,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[25px] font-normal text-text-primary tracking-tight">1,284</span>
+                    <span className="text-[26px] font-normal text-text-primary tracking-tight">1,284</span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-normal text-success-dark bg-success-container px-2 py-0.5 rounded-md">
                       <TrendingUp size={12} />
                       +12.4%
@@ -2613,7 +2613,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[25px] font-normal text-text-primary tracking-tight">542</span>
+                    <span className="text-[26px] font-normal text-text-primary tracking-tight">542</span>
                     <span className="text-[11px] font-normal text-on-warning-container bg-warning-container px-2 py-0.5 rounded-md">
                       New
                     </span>
@@ -2642,7 +2642,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[25px] font-normal text-text-primary tracking-tight">318</span>
+                    <span className="text-[26px] font-normal text-text-primary tracking-tight">318</span>
                     <span className="text-[11px] font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                       In Progress
                     </span>
@@ -2671,7 +2671,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-[25px] font-normal text-text-primary tracking-tight">424</span>
+                    <span className="text-[26px] font-normal text-text-primary tracking-tight">424</span>
                     <span className="text-[11px] font-normal text-on-success-container bg-success-container px-2 py-0.5 rounded-md">
                       Converted
                     </span>
@@ -2690,7 +2690,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                   {/* Row 1: Title & Subtitle on left, Primary Add Lead CTA on right */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-default">
                     <div>
-                      <h1 className="text-[24px] leading-[30px] font-normal text-text-primary capitalize tracking-tight">
+                      <h1 className="text-[16px] font-bold text-text-primary capitalize tracking-tight">
                         {activeNav === 'lead-listing' ? 'Lead Listing' : activeNav.replace('-', ' ')}
                       </h1>
                       <p className="text-[12px] text-text-secondary font-normal mt-0.5">
@@ -2775,18 +2775,18 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="overflow-x-auto custom-scrollbar border border-border-default/90 rounded-[20px] bg-bg-surface shadow-2xs">
                   <table className="w-full border-collapse text-left text-[13px] min-w-[1000px]">
                     <thead>
-                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-widest select-none">
+                      <tr className="bg-bg-page/90 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-widest select-none">
                         <th className="py-3.5 px-4 w-12 text-center">
                           <input type="checkbox" className="rounded border-border-emphasis text-primary focus:ring-primary cursor-pointer" />
                         </th>
-                        <th className="py-3.5 px-4 font-normal">Created On</th>
-                        <th className="py-3.5 px-4 font-normal text-text-primary">Name</th>
-                        <th className="py-3.5 px-4 font-normal">Phone</th>
-                        <th className="py-3.5 px-4 font-normal">Business Type</th>
-                        <th className="py-3.5 px-4 font-normal">Qualified</th>
-                        <th className="py-3.5 px-4 font-normal">City</th>
-                        <th className="py-3.5 px-4 font-normal">Product Name</th>
-                        <th className="py-3.5 px-4 font-normal text-right">Actions</th>
+                        <th className="py-3.5 px-4 font-bold">Created On</th>
+                        <th className="py-3.5 px-4 font-bold text-text-primary">Name</th>
+                        <th className="py-3.5 px-4 font-bold">Phone</th>
+                        <th className="py-3.5 px-4 font-bold">Business Type</th>
+                        <th className="py-3.5 px-4 font-bold">Qualified</th>
+                        <th className="py-3.5 px-4 font-bold">City</th>
+                        <th className="py-3.5 px-4 font-bold">Product Name</th>
+                        <th className="py-3.5 px-4 font-bold text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border-default font-normal text-text-secondary">
@@ -2865,7 +2865,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Select Date Range
               </h3>
               <button 
@@ -3034,7 +3034,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-wide">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-wide">
                 CREATE A NEW LEAD
               </h3>
               <button 
@@ -3215,7 +3215,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Bulk Upload
               </h3>
               <button 
@@ -3385,7 +3385,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
               {/* Upload History Section */}
               <div className="pt-4 border-t border-border-default">
                 <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-[14px] font-normal text-text-primary tracking-tight">
+                  <h4 className="text-[14.5px] font-bold text-text-primary tracking-tight">
                     Upload History
                   </h4>
                   <button 
@@ -3403,7 +3403,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
                 <div className="border border-border-default rounded-xl overflow-hidden shadow-2xs">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-normal text-text-secondary uppercase tracking-wider">
+                      <tr className="bg-bg-page/80 border-b border-border-default text-[11px] font-bold text-text-secondary uppercase tracking-wider">
                         <th className="py-2.5 px-4">User Date & Time</th>
                         <th className="py-2.5 px-4">Status</th>
                         <th className="py-2.5 px-4">File</th>
@@ -3460,7 +3460,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Assign
               </h3>
               <button 
@@ -3609,7 +3609,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between shrink-0 bg-bg-surface">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Qualify Lead
               </h3>
               <button 
@@ -3868,7 +3868,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
                 <LayoutGrid size={20} className="text-primary" />
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Customize Listing Fields</h3>
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Customize Listing Fields</h3>
               </div>
               <button 
                 onClick={() => setShowCustomizeFieldsModal(false)}
@@ -3935,7 +3935,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
                 <FileText size={20} className="text-primary" />
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">Lead Stages Workflow</h3>
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">Lead Stages Workflow</h3>
               </div>
               <button 
                 onClick={() => setShowLeadStagesModal(false)}
@@ -4005,7 +4005,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             <div className="px-6 py-4 border-b border-border-default flex items-center justify-between bg-bg-surface">
               <div className="flex items-center gap-2.5">
                 <FileText size={20} className="text-primary" />
-                <h3 className="text-[16px] font-normal text-text-primary tracking-tight">System Masters</h3>
+                <h3 className="text-[16px] font-bold text-text-primary tracking-tight">System Masters</h3>
               </div>
               <button 
                 onClick={() => setShowMastersModal(false)}
@@ -4069,7 +4069,7 @@ export function Mint360View({ onSwitchWorkspace, activeNav: externalActiveNav, s
             
             {/* Modal Header Bar with Light Background */}
             <div className="px-6 py-4 bg-bg-surface-secondary/70 border-b border-border-default/80 flex items-center justify-between shrink-0">
-              <h3 className="text-[16px] font-normal text-text-primary tracking-tight">
+              <h3 className="text-[16px] font-bold text-text-primary tracking-tight">
                 Add Custom Stage
               </h3>
               <button 

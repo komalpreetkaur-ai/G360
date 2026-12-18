@@ -108,8 +108,8 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
              {getPlatformIcon(post.platform)}
           </div>
           <div>
-            <div className="text-[14px] font-normal text-text-primary leading-tight">{post.accountName}</div>
-            <div className="text-[11px] text-text-tertiary mt-0.5 leading-none">{post.date}</div>
+            <div className="text-[14px] font-bold text-text-primary leading-tight">{post.accountName}</div>
+            <div className="text-[11.5px] font-normal text-text-tertiary mt-0.5 leading-none">{post.date}</div>
           </div>
         </div>
         <div className="flex items-center gap-1.5 rounded-md bg-bg-page px-2 py-1 text-text-secondary shrink-0">
@@ -243,7 +243,7 @@ export function PostCard({ post, onClick, onEdit, onDuplicate, onDelete, onAppro
 
       {/* BODY ZONE */}
       <div className="flex flex-col gap-3 p-3 select-none">
-        <p className="text-[13px] leading-[20px] text-text-secondary line-clamp-2">
+        <p className="text-[12.5px] leading-relaxed font-normal text-text-secondary line-clamp-2">
           {post.caption}
         </p>
 

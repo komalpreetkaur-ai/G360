@@ -609,47 +609,47 @@ export function TrendVizorView() {
       {/* 3. DYNAMIC STATS ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {/* Total Clicks */}
-        <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-normal text-text-secondary leading-tight">Total clicks</span>
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
-              <TrendingUp size={18} strokeWidth={2} />
-            </div>
+        <div className="bg-bg-surface border border-border-default rounded-2xl px-4 py-3.5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between gap-3 group">
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">Total clicks</span>
+            <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.clicks}</h3>
           </div>
-          <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.clicks}</h3>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+            <TrendingUp size={18} strokeWidth={2} />
+          </div>
         </div>
 
         {/* Total Spend */}
-        <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-normal text-text-secondary leading-tight">Total spend</span>
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
-              <Clock size={18} strokeWidth={2} />
-            </div>
+        <div className="bg-bg-surface border border-border-default rounded-2xl px-4 py-3.5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between gap-3 group">
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">Total spend</span>
+            <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.spend}</h3>
           </div>
-          <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.spend}</h3>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+            <Clock size={18} strokeWidth={2} />
+          </div>
         </div>
 
         {/* Average CTR */}
-        <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-normal text-text-secondary leading-tight">Avg. CTR</span>
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
-              <CheckCircle2 size={18} strokeWidth={2} />
-            </div>
+        <div className="bg-bg-surface border border-border-default rounded-2xl px-4 py-3.5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between gap-3 group">
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">Avg. CTR</span>
+            <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.ctr}</h3>
           </div>
-          <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.ctr}</h3>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+            <CheckCircle2 size={18} strokeWidth={2} />
+          </div>
         </div>
 
         {/* Total Leads */}
-        <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-normal text-text-secondary leading-tight">Total leads</span>
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
-              <ShieldAlert size={18} strokeWidth={2} />
-            </div>
+        <div className="bg-bg-surface border border-border-default rounded-2xl px-4 py-3.5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between gap-3 group">
+          <div className="min-w-0 flex flex-col gap-1.5">
+            <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">Total leads</span>
+            <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.leads}</h3>
           </div>
-          <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{stats.leads}</h3>
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+            <ShieldAlert size={18} strokeWidth={2} />
+          </div>
         </div>
       </div>
 

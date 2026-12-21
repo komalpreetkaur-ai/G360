@@ -4697,19 +4697,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           }
                         });
                       }}
-                      className={`relative bg-bg-surface rounded-[20px] p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 select-none group ${
+                      className={`relative bg-bg-surface rounded-2xl px-4 py-3.5 border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none group ${
                         isSelected 
                           ? 'border-primary ring-2 ring-primary/20 shadow-md bg-primary-container/20' 
                           : 'border-border-default shadow-2xs hover:shadow-md hover:border-primary/30'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-normal text-text-secondary leading-tight">{m.label}</span>
-                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
-                          <IconComp size={18} strokeWidth={2} />
-                        </div>
+                      <div className="min-w-0 flex flex-col gap-1.5">
+                        <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">{m.label}</span>
+                        <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{m.value}</h3>
                       </div>
-                      <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{m.value}</h3>
+                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+                        <IconComp size={18} strokeWidth={2} />
+                      </div>
                     </div>
                   );
                 })}

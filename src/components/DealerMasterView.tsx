@@ -137,13 +137,10 @@ const STEP_5_DIGITAL_FIELDS: readonly FieldSpec[] = [
 ];
 
 const DEALER_STEP_DEFINITIONS = [
-  { num: 1, shortLabel: 'Dealer Info', title: 'Dealer Identity & Classification' },
-  { num: 2, shortLabel: 'Location', title: 'Location & Address Details' },
-  { num: 3, shortLabel: 'Contact', title: 'Contact & Notification Details' },
-  { num: 4, shortLabel: 'Virtual Numbers', title: 'Virtual Numbers & Forwarding' },
-  { num: 5, shortLabel: 'Digital & Ads', title: 'Website, Social & Ad Accounts' },
-  { num: 6, shortLabel: 'Working Hours', title: 'Working Hours' },
-  { num: 7, shortLabel: 'Custom Fields', title: 'Custom Fields' },
+  { num: 1, shortLabel: 'Dealer & Location', title: 'Dealer Identity & Location' },
+  { num: 2, shortLabel: 'Contact & VN', title: 'Contact Details & Virtual Numbers' },
+  { num: 3, shortLabel: 'Digital & Ads', title: 'Website, Social & Ad Accounts' },
+  { num: 4, shortLabel: 'Hours & Custom', title: 'Working Hours & Custom Fields' },
 ] as const;
 
 const VN_TYPE_OPTIONS = ['Website', 'GBP', 'Meta', 'WhatsApp', 'Other'] as const;
@@ -380,62 +377,45 @@ export function DealerMasterView({
         case 1: {
           const code = (fieldValues.dealerCode || '').trim();
           const name = (fieldValues.outletName || '').trim();
-          const cat = (fieldValues.category || '').trim();
-          return code || name
-            ? [code || 'No Code', name || 'Unnamed Outlet', cat].filter(Boolean).join(' • ')
-            : 'Dealer code, outlet name, parent hierarchy & category';
+          const city = (fieldValues.city || fieldValues.region || '').trim();
+          return code || name || city
+            ? [code || 'No Code', name || 'Unnamed Outlet', city].filter(Boolean).join(' • ')
+            : 'Dealer code, outlet name, category & location details';
         }
         case 2: {
           const parts = [
-            fieldValues.zone,
-            fieldValues.region,
-            fieldValues.city,
-            fieldValues.dealerAddress,
-          ]
-            .map((v) => (v || '').trim())
-            .filter(Boolean);
-          return parts.length > 0
-            ? parts.join(', ')
-            : 'Zone, region, city, address & map coordinates';
-        }
-        case 3: {
-          const parts = [
             fieldValues.dealerEmail || fieldValues.primaryEmail,
             fieldValues.salesPhoneNumber || fieldValues.primaryPhoneNumber,
-            fieldValues.servicePhoneNumber,
           ]
             .map((v) => (v || '').trim())
             .filter(Boolean);
-          return parts.length > 0
-            ? parts.join(' • ')
-            : 'Dealer emails, sales, service & notification numbers';
-        }
-        case 4: {
-          const filledCount = virtualNumbers.filter(
+          const vnCount = virtualNumbers.filter(
             (vn) =>
               vn.virtualNumber.trim() ||
               vn.salesForwardingNumber.trim() ||
               vn.serviceForwardingNumber.trim()
           ).length;
-          return filledCount > 0
-            ? `${filledCount} virtual number mapping${filledCount > 1 ? 's' : ''} configured`
-            : `${virtualNumbers.length} virtual number slot${virtualNumbers.length > 1 ? 's' : ''} ready`;
+          if (parts.length > 0 || vnCount > 0) {
+            return [
+              ...parts,
+              `${vnCount > 0 ? vnCount : virtualNumbers.length} VN row${virtualNumbers.length > 1 ? 's' : ''}`,
+            ].join(' • ');
+          }
+          return 'Emails, phone numbers & virtual number forwarding';
         }
-        case 5: {
+        case 3: {
           const filled = STEP_5_DIGITAL_FIELDS.filter((f) => (fieldValues[f.key] || '').trim()).length;
           return filled > 0
             ? `${filled} digital/ad account field${filled > 1 ? 's' : ''} entered`
             : 'Domain, Google Business Profile, social URLs & ad accounts';
         }
-        case 6:
-          return workingHoursMode === '24x7'
-            ? '24 hours x 7 days — Round the clock support'
-            : `Custom Business Hours (${customHoursStart} - ${customHoursEnd})`;
-        case 7: {
+        case 4: {
+          const hoursText =
+            workingHoursMode === '24x7'
+              ? '24x7 Hours'
+              : `Custom (${customHoursStart} - ${customHoursEnd})`;
           const filledCustom = customFields.filter((cf) => cf.value.trim()).length;
-          return filledCustom > 0
-            ? `${filledCustom} custom field value${filledCustom > 1 ? 's' : ''} entered (${customFields.length} total)`
-            : `${customFields.length} custom metadata fields`;
+          return `${hoursText} • ${filledCustom > 0 ? `${filledCustom} custom values` : `${customFields.length} custom fields`}`;
         }
         default:
           return '';
@@ -508,7 +488,7 @@ export function DealerMasterView({
     const renderStepFooter = (stepNum: number, options?: { canAdvance?: boolean; showSkip?: boolean; nextLabel?: string; onNext?: () => void }) => {
       const canAdvance = options?.canAdvance ?? true;
       const showSkip = options?.showSkip ?? stepNum > 1;
-      const nextStep = stepNum < 7 ? stepNum + 1 : 0;
+      const nextStep = stepNum < 4 ? stepNum + 1 : 0;
       return (
         <div className="flex justify-end gap-2.5 pt-4 mt-2 border-t border-border-default/80">
           {stepNum > 1 && (
@@ -618,9 +598,9 @@ export function DealerMasterView({
           </div>
         </div>
 
-        {/* Horizontal 7-Step Pill Bar */}
+        {/* Horizontal 4-Step Pill Bar */}
         <div className="bg-bg-surface rounded-xl border border-border-default/80 px-5 py-4 shadow-2xs overflow-x-auto custom-scrollbar">
-          <div className="flex items-center min-w-[700px] justify-between gap-1">
+          <div className="flex items-center min-w-[480px] justify-between gap-2">
             {DEALER_STEP_DEFINITIONS.map((step, idx) => {
               const isCurrent = activeStep === step.num;
               const isDone = completedSteps.includes(step.num) && !isCurrent;
@@ -665,9 +645,9 @@ export function DealerMasterView({
           </div>
         </div>
 
-        {/* Stepper Accordion Cards */}
+        {/* Stepper Accordion Cards (4 Steps) */}
         <div className="flex flex-col gap-3.5">
-          {/* STEP 1: Dealer Identity & Classification */}
+          {/* STEP 1: Dealer Identity & Location */}
           <div className={cardShellClass(1)}>
             {renderStepCardHeader(1, DEALER_STEP_DEFINITIONS[0].title)}
             <AnimatePresence initial={false}>
@@ -679,13 +659,23 @@ export function DealerMasterView({
                   transition={{ duration: 0.2 }}
                   className="border-t border-border-default overflow-hidden"
                 >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <p className="text-[13px] font-normal text-text-secondary">
-                      Enter the required dealer identifiers and hierarchy details to register this outlet.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-                      {STEP_1_DEALER_FIELDS.map(renderField)}
+                  <div className="p-6 bg-bg-surface flex flex-col gap-5 rounded-b-xl">
+                    <div className="space-y-4">
+                      <p className="text-[13px] font-normal text-text-secondary">
+                        Enter the required dealer identifiers, hierarchy, and outlet location details.
+                      </p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+                        {STEP_1_DEALER_FIELDS.map(renderField)}
+                      </div>
                     </div>
+
+                    <div className="pt-4 border-t border-border-default/80 space-y-4">
+                      <h4 className="text-[13.5px] font-bold text-text-primary">Location &amp; Address</h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+                        {STEP_2_LOCATION_FIELDS.map(renderField)}
+                      </div>
+                    </div>
+
                     {renderStepFooter(1, {
                       canAdvance: isStep1Valid,
                       showSkip: false,
@@ -703,7 +693,7 @@ export function DealerMasterView({
             </AnimatePresence>
           </div>
 
-          {/* STEP 2: Location & Address Details */}
+          {/* STEP 2: Contact Details & Virtual Numbers */}
           <div className={cardShellClass(2)}>
             {renderStepCardHeader(2, DEALER_STEP_DEFINITIONS[1].title)}
             <AnimatePresence initial={false}>
@@ -715,13 +705,160 @@ export function DealerMasterView({
                   transition={{ duration: 0.2 }}
                   className="border-t border-border-default overflow-hidden"
                 >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <p className="text-[13px] font-normal text-text-secondary">
-                      Specify territory hierarchy, full street address, and GPS coordinates.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-                      {STEP_2_LOCATION_FIELDS.map(renderField)}
+                  <div className="p-6 bg-bg-surface flex flex-col gap-5 rounded-b-xl">
+                    <div className="space-y-4">
+                      <p className="text-[13px] font-normal text-text-secondary">
+                        Provide customer-facing emails, phone numbers, and virtual forwarding numbers.
+                      </p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+                        {STEP_3_CONTACT_FIELDS.map(renderField)}
+                      </div>
                     </div>
+
+                    <div className="pt-4 border-t border-border-default/80 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h4 className="text-[13.5px] font-bold text-text-primary">
+                          Virtual Numbers &amp; Forwarding
+                        </h4>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setVirtualNumbers((prev) => [
+                              ...prev,
+                              {
+                                id: `vn-${Date.now()}`,
+                                type: 'Website',
+                                virtualNumber: '',
+                                salesForwardingNumber: '',
+                                serviceForwardingNumber: '',
+                              },
+                            ])
+                          }
+                          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
+                        >
+                          <Plus size={15} strokeWidth={2.4} />
+                          <span>Add New VN</span>
+                        </button>
+                      </div>
+
+                      <div className="space-y-3">
+                        {virtualNumbers.map((vn) => (
+                          <div
+                            key={vn.id}
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
+                          >
+                            <div>
+                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                Type
+                              </label>
+                              <div className="relative">
+                                <select
+                                  value={vn.type}
+                                  onChange={(e) =>
+                                    setVirtualNumbers((prev) =>
+                                      prev.map((item) =>
+                                        item.id === vn.id ? { ...item, type: e.target.value } : item
+                                      )
+                                    )
+                                  }
+                                  className={`${inputBaseClass} appearance-none pr-9`}
+                                >
+                                  {VN_TYPE_OPTIONS.map((t) => (
+                                    <option key={t} value={t}>
+                                      {t}
+                                    </option>
+                                  ))}
+                                </select>
+                                <ChevronDown
+                                  size={15}
+                                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
+                                />
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                Virtual Number
+                              </label>
+                              <input
+                                type="text"
+                                value={vn.virtualNumber}
+                                onChange={(e) =>
+                                  setVirtualNumbers((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vn.id
+                                        ? { ...item, virtualNumber: e.target.value }
+                                        : item
+                                    )
+                                  )
+                                }
+                                placeholder="Enter Virtual Number"
+                                className={inputBaseClass}
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                Sales Forwarding Number
+                              </label>
+                              <input
+                                type="text"
+                                value={vn.salesForwardingNumber}
+                                onChange={(e) =>
+                                  setVirtualNumbers((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vn.id
+                                        ? { ...item, salesForwardingNumber: e.target.value }
+                                        : item
+                                    )
+                                  )
+                                }
+                                placeholder="Sales Forwarding Number"
+                                className={inputBaseClass}
+                              />
+                            </div>
+
+                            <div className="flex items-end gap-2">
+                              <div className="flex-1 min-w-0">
+                                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                  Service Forwarding Number
+                                </label>
+                                <input
+                                  type="text"
+                                  value={vn.serviceForwardingNumber}
+                                  onChange={(e) =>
+                                    setVirtualNumbers((prev) =>
+                                      prev.map((item) =>
+                                        item.id === vn.id
+                                          ? { ...item, serviceForwardingNumber: e.target.value }
+                                          : item
+                                      )
+                                    )
+                                  }
+                                  placeholder="Service Forwarding Number"
+                                  className={inputBaseClass}
+                                />
+                              </div>
+                              {virtualNumbers.length > 1 && (
+                                <button
+                                  type="button"
+                                  aria-label="Remove Virtual Number row"
+                                  onClick={() =>
+                                    setVirtualNumbers((prev) =>
+                                      prev.filter((item) => item.id !== vn.id)
+                                    )
+                                  }
+                                  className="h-10 w-10 rounded-xl border border-border-default text-text-secondary hover:text-on-error-container hover:bg-error-container flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
                     {renderStepFooter(2)}
                   </div>
                 </motion.div>
@@ -729,195 +866,11 @@ export function DealerMasterView({
             </AnimatePresence>
           </div>
 
-          {/* STEP 3: Contact & Notification Details */}
+          {/* STEP 3: Website, Social & Ad Accounts */}
           <div className={cardShellClass(3)}>
             {renderStepCardHeader(3, DEALER_STEP_DEFINITIONS[2].title)}
             <AnimatePresence initial={false}>
               {activeStep === 3 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="border-t border-border-default overflow-hidden"
-                >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <p className="text-[13px] font-normal text-text-secondary">
-                      Provide customer-facing emails and sales, service, and notification phone numbers.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-                      {STEP_3_CONTACT_FIELDS.map(renderField)}
-                    </div>
-                    {renderStepFooter(3)}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* STEP 4: Virtual Numbers & Forwarding */}
-          <div className={cardShellClass(4)}>
-            {renderStepCardHeader(4, DEALER_STEP_DEFINITIONS[3].title)}
-            <AnimatePresence initial={false}>
-              {activeStep === 4 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="border-t border-border-default overflow-hidden"
-                >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-[13px] font-normal text-text-secondary">
-                        Map virtual tracking numbers by channel and assign sales/service forwarding lines.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setVirtualNumbers((prev) => [
-                            ...prev,
-                            {
-                              id: `vn-${Date.now()}`,
-                              type: 'Website',
-                              virtualNumber: '',
-                              salesForwardingNumber: '',
-                              serviceForwardingNumber: '',
-                            },
-                          ])
-                        }
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
-                      >
-                        <Plus size={15} strokeWidth={2.4} />
-                        <span>Add New VN</span>
-                      </button>
-                    </div>
-
-                    <div className="space-y-3">
-                      {virtualNumbers.map((vn) => (
-                        <div
-                          key={vn.id}
-                          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
-                        >
-                          <div>
-                            <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                              Type
-                            </label>
-                            <div className="relative">
-                              <select
-                                value={vn.type}
-                                onChange={(e) =>
-                                  setVirtualNumbers((prev) =>
-                                    prev.map((item) =>
-                                      item.id === vn.id ? { ...item, type: e.target.value } : item
-                                    )
-                                  )
-                                }
-                                className={`${inputBaseClass} appearance-none pr-9`}
-                              >
-                                {VN_TYPE_OPTIONS.map((t) => (
-                                  <option key={t} value={t}>
-                                    {t}
-                                  </option>
-                                ))}
-                              </select>
-                              <ChevronDown
-                                size={15}
-                                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
-                              />
-                            </div>
-                          </div>
-
-                          <div>
-                            <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                              Virtual Number
-                            </label>
-                            <input
-                              type="text"
-                              value={vn.virtualNumber}
-                              onChange={(e) =>
-                                setVirtualNumbers((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vn.id ? { ...item, virtualNumber: e.target.value } : item
-                                  )
-                                )
-                              }
-                              placeholder="Enter Virtual Number"
-                              className={inputBaseClass}
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                              Sales Forwarding Number
-                            </label>
-                            <input
-                              type="text"
-                              value={vn.salesForwardingNumber}
-                              onChange={(e) =>
-                                setVirtualNumbers((prev) =>
-                                  prev.map((item) =>
-                                    item.id === vn.id
-                                      ? { ...item, salesForwardingNumber: e.target.value }
-                                      : item
-                                  )
-                                )
-                              }
-                              placeholder="Sales Forwarding Number"
-                              className={inputBaseClass}
-                            />
-                          </div>
-
-                          <div className="flex items-end gap-2">
-                            <div className="flex-1 min-w-0">
-                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                                Service Forwarding Number
-                              </label>
-                              <input
-                                type="text"
-                                value={vn.serviceForwardingNumber}
-                                onChange={(e) =>
-                                  setVirtualNumbers((prev) =>
-                                    prev.map((item) =>
-                                      item.id === vn.id
-                                        ? { ...item, serviceForwardingNumber: e.target.value }
-                                        : item
-                                    )
-                                  )
-                                }
-                                placeholder="Service Forwarding Number"
-                                className={inputBaseClass}
-                              />
-                            </div>
-                            {virtualNumbers.length > 1 && (
-                              <button
-                                type="button"
-                                aria-label="Remove Virtual Number row"
-                                onClick={() =>
-                                  setVirtualNumbers((prev) => prev.filter((item) => item.id !== vn.id))
-                                }
-                                className="h-10 w-10 rounded-xl border border-border-default text-text-secondary hover:text-on-error-container hover:bg-error-container flex items-center justify-center shrink-0 cursor-pointer transition-colors"
-                              >
-                                <Trash2 size={15} />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {renderStepFooter(4)}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* STEP 5: Website, Social & Ad Accounts */}
-          <div className={cardShellClass(5)}>
-            {renderStepCardHeader(5, DEALER_STEP_DEFINITIONS[4].title)}
-            <AnimatePresence initial={false}>
-              {activeStep === 5 && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
@@ -932,18 +885,18 @@ export function DealerMasterView({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
                       {STEP_5_DIGITAL_FIELDS.map(renderField)}
                     </div>
-                    {renderStepFooter(5)}
+                    {renderStepFooter(3)}
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* STEP 6: Working Hours */}
-          <div className={cardShellClass(6)}>
-            {renderStepCardHeader(6, DEALER_STEP_DEFINITIONS[5].title)}
+          {/* STEP 4: Working Hours & Custom Fields */}
+          <div className={cardShellClass(4)}>
+            {renderStepCardHeader(4, DEALER_STEP_DEFINITIONS[3].title)}
             <AnimatePresence initial={false}>
-              {activeStep === 6 && (
+              {activeStep === 4 && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
@@ -951,169 +904,157 @@ export function DealerMasterView({
                   transition={{ duration: 0.2 }}
                   className="border-t border-border-default overflow-hidden"
                 >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <p className="text-[13px] font-normal text-text-secondary">
-                      Set Business Hours for this dealer outlet.
-                    </p>
+                  <div className="p-6 bg-bg-surface flex flex-col gap-5 rounded-b-xl">
                     <div className="space-y-3">
-                      <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
-                        <input
-                          type="radio"
-                          name="workingHoursMode"
-                          checked={workingHoursMode === '24x7'}
-                          onChange={() => setWorkingHoursMode('24x7')}
-                          className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
-                        />
-                        <div>
-                          <span className="block text-[13px] font-normal text-text-primary">
-                            24 hours x 7 days
-                          </span>
-                          <span className="block text-[12px] text-text-secondary">
-                            Round the clock support
-                          </span>
-                        </div>
-                      </label>
-
-                      <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
-                        <input
-                          type="radio"
-                          name="workingHoursMode"
-                          checked={workingHoursMode === 'custom'}
-                          onChange={() => setWorkingHoursMode('custom')}
-                          className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
-                        />
-                        <div className="flex-1">
-                          <span className="block text-[13px] font-normal text-text-primary">
-                            Custom Business Hours
-                          </span>
-                          <span className="block text-[12px] text-text-secondary">
-                            Setup custom Business Hours for your team
-                          </span>
-                        </div>
-                      </label>
-
-                      {workingHoursMode === 'custom' && (
-                        <div className="ml-7 p-3.5 rounded-xl bg-bg-page border border-border-default/80 flex flex-wrap items-center gap-3 max-w-md">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[12px] font-normal text-text-secondary">Open:</span>
-                            <input
-                              type="time"
-                              value={customHoursStart}
-                              onChange={(e) => setCustomHoursStart(e.target.value)}
-                              className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
-                            />
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[12px] font-normal text-text-secondary">Close:</span>
-                            <input
-                              type="time"
-                              value={customHoursEnd}
-                              onChange={(e) => setCustomHoursEnd(e.target.value)}
-                              className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {renderStepFooter(6)}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* STEP 7: Custom Fields */}
-          <div className={cardShellClass(7)}>
-            {renderStepCardHeader(7, DEALER_STEP_DEFINITIONS[6].title)}
-            <AnimatePresence initial={false}>
-              {activeStep === 7 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="border-t border-border-default overflow-hidden"
-                >
-                  <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h4 className="text-[13.5px] font-bold text-text-primary">Working Hours</h4>
                       <p className="text-[13px] font-normal text-text-secondary">
-                        Configure additional dealer metadata attributes or add custom key-value fields.
+                        Set Business Hours for this dealer outlet.
                       </p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCustomFields((prev) => [
-                            ...prev,
-                            { id: `cf-${Date.now()}`, fieldName: '', value: '' },
-                          ])
-                        }
-                        className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
-                      >
-                        <Plus size={15} strokeWidth={2.4} />
-                        <span>Add New Field</span>
-                      </button>
+                      <div className="space-y-3">
+                        <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
+                          <input
+                            type="radio"
+                            name="workingHoursMode"
+                            checked={workingHoursMode === '24x7'}
+                            onChange={() => setWorkingHoursMode('24x7')}
+                            className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
+                          />
+                          <div>
+                            <span className="block text-[13px] font-normal text-text-primary">
+                              24 hours x 7 days
+                            </span>
+                            <span className="block text-[12px] text-text-secondary">
+                              Round the clock support
+                            </span>
+                          </div>
+                        </label>
+
+                        <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
+                          <input
+                            type="radio"
+                            name="workingHoursMode"
+                            checked={workingHoursMode === 'custom'}
+                            onChange={() => setWorkingHoursMode('custom')}
+                            className="mt-0.5 w-4 h-4 accent-[#1867FF] cursor-pointer"
+                          />
+                          <div className="flex-1">
+                            <span className="block text-[13px] font-normal text-text-primary">
+                              Custom Business Hours
+                            </span>
+                            <span className="block text-[12px] text-text-secondary">
+                              Setup custom Business Hours for your team
+                            </span>
+                          </div>
+                        </label>
+
+                        {workingHoursMode === 'custom' && (
+                          <div className="ml-7 p-3.5 rounded-xl bg-bg-page border border-border-default/80 flex flex-wrap items-center gap-3 max-w-md">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[12px] font-normal text-text-secondary">Open:</span>
+                              <input
+                                type="time"
+                                value={customHoursStart}
+                                onChange={(e) => setCustomHoursStart(e.target.value)}
+                                className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
+                              />
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[12px] font-normal text-text-secondary">Close:</span>
+                              <input
+                                type="time"
+                                value={customHoursEnd}
+                                onChange={(e) => setCustomHoursEnd(e.target.value)}
+                                className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="space-y-3">
-                      {customFields.map((cf) => (
-                        <div
-                          key={cf.id}
-                          className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3 items-end"
-                        >
-                          <div>
-                            <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                              Field Name
-                            </label>
-                            <input
-                              type="text"
-                              value={cf.fieldName}
-                              onChange={(e) =>
-                                setCustomFields((prev) =>
-                                  prev.map((item) =>
-                                    item.id === cf.id ? { ...item, fieldName: e.target.value } : item
-                                  )
-                                )
-                              }
-                              placeholder="Field Name"
-                              className={inputBaseClass}
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                              Value
-                            </label>
-                            <input
-                              type="text"
-                              value={cf.value}
-                              onChange={(e) =>
-                                setCustomFields((prev) =>
-                                  prev.map((item) =>
-                                    item.id === cf.id ? { ...item, value: e.target.value } : item
-                                  )
-                                )
-                              }
-                              placeholder="Enter Value"
-                              className={inputBaseClass}
-                            />
-                          </div>
-
-                          <button
-                            type="button"
-                            aria-label={`Remove ${cf.fieldName || 'custom field'}`}
-                            onClick={() =>
-                              setCustomFields((prev) => prev.filter((item) => item.id !== cf.id))
-                            }
-                            className="h-10 w-10 rounded-xl hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer transition-colors"
-                          >
-                            <X size={16} />
-                          </button>
+                    <div className="pt-4 border-t border-border-default/80 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <h4 className="text-[13.5px] font-bold text-text-primary">Custom Fields</h4>
+                          <p className="text-[13px] font-normal text-text-secondary">
+                            Configure additional dealer metadata attributes or add custom key-value fields.
+                          </p>
                         </div>
-                      ))}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCustomFields((prev) => [
+                              ...prev,
+                              { id: `cf-${Date.now()}`, fieldName: '', value: '' },
+                            ])
+                          }
+                          className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-[13px] font-normal shadow-xs active:scale-95 transition-all cursor-pointer"
+                        >
+                          <Plus size={15} strokeWidth={2.4} />
+                          <span>Add New Field</span>
+                        </button>
+                      </div>
+
+                      <div className="space-y-3">
+                        {customFields.map((cf) => (
+                          <div
+                            key={cf.id}
+                            className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3 items-end"
+                          >
+                            <div>
+                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                Field Name
+                              </label>
+                              <input
+                                type="text"
+                                value={cf.fieldName}
+                                onChange={(e) =>
+                                  setCustomFields((prev) =>
+                                    prev.map((item) =>
+                                      item.id === cf.id ? { ...item, fieldName: e.target.value } : item
+                                    )
+                                  )
+                                }
+                                placeholder="Field Name"
+                                className={inputBaseClass}
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-[13px] font-normal text-text-primary mb-1.5">
+                                Value
+                              </label>
+                              <input
+                                type="text"
+                                value={cf.value}
+                                onChange={(e) =>
+                                  setCustomFields((prev) =>
+                                    prev.map((item) =>
+                                      item.id === cf.id ? { ...item, value: e.target.value } : item
+                                    )
+                                  )
+                                }
+                                placeholder="Enter Value"
+                                className={inputBaseClass}
+                              />
+                            </div>
+
+                            <button
+                              type="button"
+                              aria-label={`Remove ${cf.fieldName || 'custom field'}`}
+                              onClick={() =>
+                                setCustomFields((prev) => prev.filter((item) => item.id !== cf.id))
+                              }
+                              className="h-10 w-10 rounded-xl hover:bg-bg-surface-secondary text-text-secondary flex items-center justify-center cursor-pointer transition-colors"
+                            >
+                              <X size={16} />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    {renderStepFooter(7, { nextLabel: 'FINISH' })}
+                    {renderStepFooter(4, { nextLabel: 'FINISH' })}
                   </div>
                 </motion.div>
               )}

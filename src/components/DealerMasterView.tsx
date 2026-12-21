@@ -286,9 +286,11 @@ export function DealerMasterView({
     (fieldValues.dealerCode || '').trim().length > 0 &&
     (fieldValues.outletName || '').trim().length > 0;
 
-  const markCompletedAndAdvance = (current: number, next: number) => {
-    setCompletedSteps((prev) => (prev.includes(current) ? prev : [...prev, current]));
-    setActiveStep(next);
+  const handleSelectStep = (targetStep: number) => {
+    if (targetStep !== activeStep) {
+      setCompletedSteps((prev) => (prev.includes(activeStep) ? prev : [...prev, activeStep]));
+      setActiveStep(targetStep);
+    }
   };
 
   const handleSaveForm = () => {
@@ -421,16 +423,6 @@ export function DealerMasterView({
       }
     };
 
-    const nextBtnClass = (enabled: boolean) =>
-      `px-5 py-2 rounded-xl text-[12px] font-normal uppercase tracking-wide transition-all ${
-        enabled
-          ? 'bg-primary text-white hover:bg-primary-dark active:scale-95 cursor-pointer shadow-xs'
-          : 'bg-bg-surface-secondary text-text-tertiary border border-border-default cursor-not-allowed'
-      }`;
-
-    const prevBtnClass =
-      'px-4 py-2 rounded-xl border border-border-default bg-bg-surface text-[12px] font-normal uppercase tracking-wide text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer';
-
     const cardShellClass = () =>
       'bg-bg-surface rounded-xl border border-primary/90 shadow-md ring-2 ring-primary/10 overflow-visible';
 
@@ -457,47 +449,6 @@ export function DealerMasterView({
               </p>
             </div>
           </div>
-        </div>
-      );
-    };
-
-    const renderStepFooter = (stepNum: number, options?: { canAdvance?: boolean; showSkip?: boolean; nextLabel?: string; onNext?: () => void }) => {
-      const canAdvance = options?.canAdvance ?? true;
-      const showSkip = options?.showSkip ?? (stepNum > 1 && stepNum < 4);
-      const nextStep = stepNum < 4 ? stepNum + 1 : 4;
-      return (
-        <div className="flex justify-end gap-2.5 pt-4 mt-2 border-t border-border-default/80">
-          {stepNum > 1 && (
-            <button
-              type="button"
-              onClick={() => setActiveStep(stepNum - 1)}
-              className={prevBtnClass}
-            >
-              PREVIOUS
-            </button>
-          )}
-          {showSkip && (
-            <button
-              type="button"
-              onClick={() => markCompletedAndAdvance(stepNum, nextStep)}
-              className={prevBtnClass}
-            >
-              SKIP
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              if (options?.onNext) {
-                options.onNext();
-              } else {
-                markCompletedAndAdvance(stepNum, nextStep);
-              }
-            }}
-            className={nextBtnClass(canAdvance)}
-          >
-            {options?.nextLabel || 'NEXT'}
-          </button>
         </div>
       );
     };
@@ -581,7 +532,7 @@ export function DealerMasterView({
                 <React.Fragment key={step.num}>
                   <button
                     type="button"
-                    onClick={() => setActiveStep(step.num)}
+                    onClick={() => handleSelectStep(step.num)}
                     className="flex flex-col items-center gap-1.5 group cursor-pointer shrink-0 px-1"
                   >
                     <span
@@ -640,18 +591,6 @@ export function DealerMasterView({
                     {STEP_2_LOCATION_FIELDS.map(renderField)}
                   </div>
                 </div>
-
-                {renderStepFooter(1, {
-                  canAdvance: isStep1Valid,
-                  showSkip: false,
-                  onNext: () => {
-                    if (!isStep1Valid) {
-                      onShowToast?.('Please enter both Dealer Code and Outlet Name before continuing.', 'error');
-                      return;
-                    }
-                    markCompletedAndAdvance(1, 2);
-                  },
-                })}
               </div>
             </div>
           )}
@@ -813,8 +752,6 @@ export function DealerMasterView({
                     ))}
                   </div>
                 </div>
-
-                {renderStepFooter(2)}
               </div>
             </div>
           )}
@@ -830,7 +767,6 @@ export function DealerMasterView({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
                   {STEP_5_DIGITAL_FIELDS.map(renderField)}
                 </div>
-                {renderStepFooter(3)}
               </div>
             </div>
           )}
@@ -988,16 +924,6 @@ export function DealerMasterView({
                     ))}
                   </div>
                 </div>
-
-                {renderStepFooter(4, {
-                  canAdvance: isStep1Valid,
-                  showSkip: false,
-                  nextLabel: formMode === 'edit' ? 'UPDATE DEALER' : 'SAVE DEALER',
-                  onNext: () => {
-                    setCompletedSteps((prev) => (prev.includes(4) ? prev : [...prev, 4]));
-                    handleSaveForm();
-                  },
-                })}
               </div>
             </div>
           )}

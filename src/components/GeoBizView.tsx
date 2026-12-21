@@ -4709,7 +4709,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                         </div>
                         <div>
                           <span className="text-[12px] font-normal text-text-secondary block">{m.label}</span>
-                          <h3 className="text-[26px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
+                          <h3 className="text-[25px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
                         </div>
                       </div>
                     </div>

@@ -22,7 +22,7 @@ export function StatsStrip({ posts }: StatsStripProps) {
           </div>
         </div>
         <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5">
-          <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">{total}</span>
+          <span className="text-[20px] font-normal text-text-primary leading-none tracking-[-0.02em] tabular-nums">{total}</span>
           <span className="inline-flex items-center gap-1.5 h-[22px] text-[11px] font-normal text-primary bg-primary-container px-2.5 py-0.5 rounded-full select-none whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
             All posts
@@ -39,7 +39,7 @@ export function StatsStrip({ posts }: StatsStripProps) {
           </div>
         </div>
         <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5">
-          <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">{published}</span>
+          <span className="text-[20px] font-normal text-text-primary leading-none tracking-[-0.02em] tabular-nums">{published}</span>
           <span className="inline-flex items-center gap-1.5 h-[22px] text-[11px] font-normal text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full select-none whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
             All clear
@@ -56,7 +56,7 @@ export function StatsStrip({ posts }: StatsStripProps) {
           </div>
         </div>
         <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5">
-          <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">{scheduled}</span>
+          <span className="text-[20px] font-normal text-text-primary leading-none tracking-[-0.02em] tabular-nums">{scheduled}</span>
           <span className="inline-flex items-center gap-1.5 h-[22px] text-[11px] font-normal text-on-warning-container bg-warning-container px-2.5 py-0.5 rounded-full select-none whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-warning shrink-0" />
             In queue

@@ -1096,29 +1096,33 @@ export default function BamRepositoryView({
         <div className="flex-1 flex flex-col overflow-y-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 custom-scrollbar">
 
           {/* 3. New UX: Overview Stats Panel */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
 
             {/* Quick folder stats */}
-            <div className="bg-bg-surface border border-border-default rounded-xl p-5 shadow-sm flex items-center justify-between gap-5 text-left">
-              <div>
-                <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block mb-1.5">Total Folders</span>
-                <h3 className="text-[26px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{folders.length}</h3>
-                <p className="text-[12px] text-text-tertiary font-normal mt-2.5">Organized campaigns directories</p>
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group text-left">
+              <div className="flex items-center justify-between">
+                <span className="text-[12px] font-normal text-text-secondary leading-tight">Total folders</span>
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+                  <Folder size={18} strokeWidth={2} />
+                </div>
               </div>
-              <div className="w-12 h-12 rounded-xl bg-success-container flex items-center justify-center text-success-dark">
-                <Folder size={22} />
+              <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5">
+                <h3 className="text-[20px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{folders.length}</h3>
+                <span className="text-[11.5px] text-text-tertiary font-normal">Organized campaigns directories</span>
               </div>
             </div>
 
             {/* Total assets counter */}
-            <div className="bg-bg-surface border border-border-default rounded-xl p-5 shadow-sm flex items-center justify-between gap-5 text-left">
-              <div>
-                <span className="text-[11px] leading-[14px] font-normal text-text-tertiary uppercase tracking-[0.05em] block mb-1.5">Total Assets</span>
-                <h3 className="text-[26px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{totalAssetsCount}</h3>
-                <p className="text-[12px] text-text-tertiary font-normal mt-2.5">Creatives, Guidelines, & Resources</p>
+            <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex flex-col justify-between gap-3 group text-left">
+              <div className="flex items-center justify-between">
+                <span className="text-[12px] font-normal text-text-secondary leading-tight">Total assets</span>
+                <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+                  <Sparkles size={18} strokeWidth={2} />
+                </div>
               </div>
-              <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600">
-                <Sparkles size={22} />
+              <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5">
+                <h3 className="text-[20px] font-normal text-text-primary tracking-[-0.02em] leading-none tabular-nums">{totalAssetsCount}</h3>
+                <span className="text-[11.5px] text-text-tertiary font-normal">Creatives, Guidelines, & Resources</span>
               </div>
             </div>
           </div>

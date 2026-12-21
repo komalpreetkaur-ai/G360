@@ -4697,21 +4697,19 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                           }
                         });
                       }}
-                      className={`relative bg-bg-surface p-4.5 px-5 rounded-[20px] border transition-all duration-300 cursor-pointer flex items-center justify-between select-none group ${
+                      className={`relative bg-bg-surface rounded-[20px] p-5 border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 select-none group ${
                         isSelected 
-                          ? 'border-primary ring-2 ring-primary/20 shadow-md transform -translate-y-0.5 bg-primary-container/20' 
-                          : 'border-border-default/90 hover:border-border-emphasis shadow-2xs hover:shadow-xs'
+                          ? 'border-primary ring-2 ring-primary/20 shadow-md bg-primary-container/20' 
+                          : 'border-border-default shadow-2xs hover:shadow-md hover:border-primary/30'
                       }`}
                     >
-                      <div className="flex items-center gap-3.5">
-                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${m.color}`}>
-                          <IconComp size={18} strokeWidth={2.5} />
-                        </div>
-                        <div>
-                          <span className="text-[12px] font-normal text-text-secondary block">{m.label}</span>
-                          <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums mt-1.5">{m.value}</h3>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[12px] font-normal text-text-secondary leading-tight">{m.label}</span>
+                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+                          <IconComp size={18} strokeWidth={2} />
                         </div>
                       </div>
+                      <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">{m.value}</h3>
                     </div>
                   );
                 })}

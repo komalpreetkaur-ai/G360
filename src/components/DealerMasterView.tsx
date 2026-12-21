@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Building2,
   Check,
-  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -11,7 +10,6 @@ import {
   Download,
   Filter,
   Plus,
-  RotateCcw,
   Search,
   Trash2,
   X,
@@ -267,21 +265,6 @@ export function DealerMasterView({
     setCustomFields(createInitialCustomFields(dealer.customFields));
   };
 
-  const handleResetForm = () => {
-    setActiveStep(1);
-    setCompletedSteps([]);
-    setFormStatus('Inactive');
-    setFieldValues({});
-    setVirtualNumbers([
-      { id: `vn-${Date.now()}`, type: 'Website', virtualNumber: '', salesForwardingNumber: '', serviceForwardingNumber: '' },
-    ]);
-    setWorkingHoursMode('24x7');
-    setCustomHoursStart('09:00');
-    setCustomHoursEnd('19:00');
-    setCustomFields(createInitialCustomFields());
-    onShowToast?.('Form reset to default.', 'info');
-  };
-
   const isStep1Valid =
     (fieldValues.dealerCode || '').trim().length > 0 &&
     (fieldValues.outletName || '').trim().length > 0;
@@ -498,27 +481,6 @@ export function DealerMasterView({
               status={formStatus}
               onToggle={() => setFormStatus((s) => (s === 'Active' ? 'Inactive' : 'Active'))}
             />
-            <button
-              type="button"
-              onClick={handleResetForm}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
-            >
-              <RotateCcw size={14} />
-              Reset
-            </button>
-            <button
-              type="button"
-              disabled={!isStep1Valid}
-              onClick={handleSaveForm}
-              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-[13px] font-normal transition-all ${
-                isStep1Valid
-                  ? 'bg-primary text-white shadow-sm shadow-blue-500/20 hover:bg-primary-dark active:scale-95 cursor-pointer'
-                  : 'bg-bg-surface-secondary text-text-tertiary border border-border-default cursor-not-allowed'
-              }`}
-            >
-              <CheckCircle2 size={15} />
-              Save Dealer
-            </button>
           </div>
         </div>
 
@@ -959,21 +921,21 @@ export function DealerMasterView({
             <button
               type="button"
               onClick={() => setFormMode('list')}
-              className="px-5 py-2 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal uppercase tracking-wide text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
             >
-              CANCEL
+              Cancel
             </button>
             <button
               type="button"
               disabled={!isStep1Valid}
               onClick={handleSaveForm}
-              className={`px-6 py-2 rounded-xl text-[13px] font-normal uppercase tracking-wide transition-all ${
+              className={`px-6 py-2 rounded-xl text-[13px] font-normal transition-all ${
                 isStep1Valid
                   ? 'bg-primary text-white hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm'
                   : 'bg-bg-surface-secondary text-text-tertiary border border-border-default cursor-not-allowed'
               }`}
             >
-              {formMode === 'edit' ? 'UPDATE' : 'SAVE'}
+              Submit
             </button>
           </div>
         </div>

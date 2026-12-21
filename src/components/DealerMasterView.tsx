@@ -436,6 +436,49 @@ export function DealerMasterView({
       );
     };
 
+    const renderFormActionsFooter = () => (
+      <div className="pt-4 mt-1 border-t border-border-default/80 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <div
+            className={`w-8 h-8 rounded-xl flex items-center justify-center border ${
+              isStep1Valid
+                ? 'bg-success-container text-success-dark border-success/25'
+                : 'bg-bg-surface-secondary text-text-tertiary border-border-default'
+            }`}
+          >
+            <Clock size={15} />
+          </div>
+          <p className="text-[12px] font-normal text-text-secondary">
+            {isStep1Valid
+              ? 'Ready to save this dealer record to Dealer Master.'
+              : 'Fill in Dealer Code and Outlet Name in Step 1 to enable Submit.'}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setFormMode('list')}
+            className="px-5 py-2 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={!isStep1Valid}
+            onClick={handleSaveForm}
+            className={`px-6 py-2 rounded-xl text-[13px] font-normal transition-all ${
+              isStep1Valid
+                ? 'bg-primary text-white hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm'
+                : 'bg-bg-surface-secondary text-text-tertiary border border-border-default cursor-not-allowed'
+            }`}
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    );
+
     return (
       <div className="max-w-[1320px] mx-auto space-y-5">
         {/* Breadcrumb */}
@@ -553,6 +596,7 @@ export function DealerMasterView({
                     {STEP_2_LOCATION_FIELDS.map(renderField)}
                   </div>
                 </div>
+                {renderFormActionsFooter()}
               </div>
             </div>
           )}
@@ -714,6 +758,7 @@ export function DealerMasterView({
                     ))}
                   </div>
                 </div>
+                {renderFormActionsFooter()}
               </div>
             </div>
           )}
@@ -729,6 +774,7 @@ export function DealerMasterView({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
                   {STEP_5_DIGITAL_FIELDS.map(renderField)}
                 </div>
+                {renderFormActionsFooter()}
               </div>
             </div>
           )}
@@ -886,58 +932,10 @@ export function DealerMasterView({
                     ))}
                   </div>
                 </div>
+                {renderFormActionsFooter()}
               </div>
             </div>
           )}
-        </div>
-
-        {/* Bottom Completion & Save Card */}
-        <div className="bg-bg-surface rounded-xl border border-border-default/80 shadow-2xs px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                isStep1Valid
-                  ? 'bg-success-container text-success-dark border-success/25'
-                  : 'bg-bg-surface-secondary text-text-tertiary border-border-default'
-              }`}
-            >
-              <Clock size={17} />
-            </div>
-            <div>
-              <p className="text-[14px] font-normal text-text-primary">
-                {completedSteps.length === DEALER_STEP_DEFINITIONS.length
-                  ? "All steps completed - you're finished"
-                  : `${completedSteps.length} of ${DEALER_STEP_DEFINITIONS.length} steps reviewed`}
-              </p>
-              <p className="text-[12px] font-normal text-text-secondary">
-                {isStep1Valid
-                  ? 'Ready to save this dealer record to Dealer Master.'
-                  : 'Fill in Dealer Code and Outlet Name in Step 1 to enable saving.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setFormMode('list')}
-              className="px-5 py-2 rounded-xl border border-border-default bg-bg-surface text-[13px] font-normal text-text-secondary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              disabled={!isStep1Valid}
-              onClick={handleSaveForm}
-              className={`px-6 py-2 rounded-xl text-[13px] font-normal transition-all ${
-                isStep1Valid
-                  ? 'bg-primary text-white hover:bg-primary-dark active:scale-95 cursor-pointer shadow-sm'
-                  : 'bg-bg-surface-secondary text-text-tertiary border border-border-default cursor-not-allowed'
-              }`}
-            >
-              Submit
-            </button>
-          </div>
         </div>
       </div>
     );

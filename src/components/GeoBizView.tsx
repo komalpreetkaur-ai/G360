@@ -316,7 +316,7 @@ function GeoBizFilterBar({
     <div className="bg-bg-surface border border-border-default/90 rounded-[20px] p-3 px-4 shadow-2xs mb-4">
       {/* FILTER PILLS FLEX CONTAINER - EXPANDS TO FILL FULL WIDTH */}
       <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 w-full">
-        {Object.keys(filterOptions).map((key) => {
+        {Object.keys(filterOptions).map((key, idx, arr) => {
           const filterKey = key as keyof typeof filterOptions;
           const label = filterLabels[filterKey] || key;
           const selectedArr = filters[filterKey] || [];
@@ -358,7 +358,7 @@ function GeoBizFilterBar({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setOpenDropdown(null)} />
                   <div
-                    className="absolute left-0 top-full mt-2 bg-bg-surface border border-border-default shadow-lg rounded-xl p-2.5 z-50 w-64 animate-scale-in"
+                    className={`absolute ${idx >= arr.length - 2 ? 'right-0' : 'left-0'} top-full mt-2 bg-bg-surface border border-border-default shadow-lg rounded-xl p-2.5 z-50 w-64 max-w-[calc(100vw-2rem)] animate-scale-in`}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="px-2 py-1.5 border-b border-border-default mb-2 flex items-center justify-between">

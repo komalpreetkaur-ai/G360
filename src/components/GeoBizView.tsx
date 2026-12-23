@@ -2353,6 +2353,41 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                               <div className="inline-flex items-center gap-1.5">
                                 <button
                                   type="button"
+                                  title="Download report"
+                                  aria-label={`Download ${log.name}`}
+                                  onClick={() => {
+                                    const header = ['Report Name', 'Frequency', 'Report Type', 'Status', 'Recipient List', 'Outlet', 'Store Code', 'City', 'Views', 'Calls', 'Directions'];
+                                    const rows = mockStores.map((s) => [
+                                      `"${log.name.replace(/"/g, '""')}"`,
+                                      log.frequency,
+                                      `"${log.type}"`,
+                                      log.active ? 'Active' : 'Inactive',
+                                      `"${log.recipients}"`,
+                                      `"${s.business.replace(/"/g, '""')}"`,
+                                      s.storeCode,
+                                      `"${s.city || ''}"`,
+                                      s.views,
+                                      s.calls,
+                                      s.directions,
+                                    ].join(','));
+                                    const csv = [header.join(','), ...rows].join('\n');
+                                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                                    const url = URL.createObjectURL(blob);
+                                    const link = document.createElement('a');
+                                    link.href = url;
+                                    link.download = `${log.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.csv`;
+                                    document.body.appendChild(link);
+                                    link.click();
+                                    document.body.removeChild(link);
+                                    URL.revokeObjectURL(url);
+                                    showToast(`Downloaded "${log.name}" (CSV).`);
+                                  }}
+                                  className="p-1.5 rounded-lg text-text-secondary hover:text-primary hover:bg-bg-surface-secondary transition-colors cursor-pointer"
+                                >
+                                  <Download size={14} />
+                                </button>
+                                <button
+                                  type="button"
                                   title="Edit scheduled report"
                                   onClick={() => handleOpenReportModal(log.type.replace(/ Report$/, ''), log)}
                                   className="p-1.5 rounded-lg text-primary hover:bg-primary-container transition-colors cursor-pointer"

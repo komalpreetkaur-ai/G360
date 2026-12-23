@@ -30,6 +30,12 @@ export interface CustomFieldEntry {
   value: string;
 }
 
+export interface DayHoursEntry {
+  enabled: boolean;
+  openTime: string;
+  closeTime: string;
+}
+
 export interface DealerMasterRecord {
   id: string;
   dealerCode: string;
@@ -40,6 +46,7 @@ export interface DealerMasterRecord {
   fields?: Record<string, string>;
   virtualNumbers?: VirtualNumberEntry[];
   workingHoursMode?: '24x7' | 'custom';
+  businessHours?: Record<string, DayHoursEntry>;
   customHoursNote?: string;
   customFields?: CustomFieldEntry[];
 }
@@ -142,6 +149,31 @@ const DEALER_STEP_DEFINITIONS = [
 
 const VN_TYPE_OPTIONS = ['Website', 'GBP', 'Meta', 'WhatsApp', 'Other'] as const;
 
+const DAYS_OF_WEEK = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+] as const;
+
+const createInitialBusinessHours = (
+  existing?: Record<string, DayHoursEntry>
+): Record<string, DayHoursEntry> => {
+  if (existing) return existing;
+  return {
+    Monday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Tuesday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Wednesday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Thursday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Friday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Saturday: { enabled: true, openTime: '09:00', closeTime: '19:00' },
+    Sunday: { enabled: false, openTime: '', closeTime: '' },
+  };
+};
+
 const createInitialCustomFields = (existing?: CustomFieldEntry[]): CustomFieldEntry[] => {
   if (existing && existing.length > 0) return existing;
   return DEFAULT_CUSTOM_FIELD_NAMES.map((fieldName, idx) => ({
@@ -207,8 +239,9 @@ export function DealerMasterView({
     { id: 'vn-1', type: 'Website', virtualNumber: '', salesForwardingNumber: '', serviceForwardingNumber: '' },
   ]);
   const [workingHoursMode, setWorkingHoursMode] = useState<'24x7' | 'custom'>('24x7');
-  const [customHoursStart, setCustomHoursStart] = useState('09:00');
-  const [customHoursEnd, setCustomHoursEnd] = useState('19:00');
+  const [businessHours, setBusinessHours] = useState<Record<string, DayHoursEntry>>(() =>
+    createInitialBusinessHours()
+  );
   const [customFields, setCustomFields] = useState<CustomFieldEntry[]>(() => createInitialCustomFields());
 
   const filteredDealers = useMemo(() => {
@@ -238,6 +271,7 @@ export function DealerMasterView({
       { id: `vn-${Date.now()}`, type: 'Website', virtualNumber: '', salesForwardingNumber: '', serviceForwardingNumber: '' },
     ]);
     setWorkingHoursMode('24x7');
+    setBusinessHours(createInitialBusinessHours());
     setCustomFields(createInitialCustomFields());
   };
 
@@ -259,6 +293,7 @@ export function DealerMasterView({
         : [{ id: `vn-${Date.now()}`, type: 'Website', virtualNumber: '', salesForwardingNumber: '', serviceForwardingNumber: '' }]
     );
     setWorkingHoursMode(dealer.workingHoursMode || '24x7');
+    setBusinessHours(createInitialBusinessHours(dealer.businessHours));
     setCustomFields(createInitialCustomFields(dealer.customFields));
   };
 
@@ -275,6 +310,7 @@ export function DealerMasterView({
       return;
     }
 
+    const openDaysCount = DAYS_OF_WEEK.filter((d) => businessHours[d].enabled).length;
     const record: DealerMasterRecord = {
       id: editingId || `dm-${Date.now()}`,
       dealerCode,
@@ -285,7 +321,11 @@ export function DealerMasterView({
       fields: { ...fieldValues },
       virtualNumbers: [...virtualNumbers],
       workingHoursMode,
-      customHoursNote: workingHoursMode === 'custom' ? `${customHoursStart} - ${customHoursEnd}` : undefined,
+      businessHours: { ...businessHours },
+      customHoursNote:
+        workingHoursMode === 'custom'
+          ? `${openDaysCount} of 7 days open`
+          : undefined,
       customFields: [...customFields],
     };
 
@@ -379,10 +419,11 @@ export function DealerMasterView({
         }
         case 3: {
           const filled = STEP_5_DIGITAL_FIELDS.filter((f) => (fieldValues[f.key] || '').trim()).length;
+          const openDaysCount = DAYS_OF_WEEK.filter((d) => businessHours[d].enabled).length;
           const hoursText =
             workingHoursMode === '24x7'
               ? '24x7 Hours'
-              : `Custom (${customHoursStart} - ${customHoursEnd})`;
+              : `Custom (${openDaysCount}/7 days open)`;
           return filled > 0
             ? `${filled} digital/ad field${filled > 1 ? 's' : ''} entered • ${hoursText}`
             : `Domain, GBP, social URLs, ad accounts & ${hoursText}`;
@@ -749,12 +790,22 @@ export function DealerMasterView({
                 </div>
 
                 <div className="pt-4 border-t border-border-default/80 space-y-3">
-                  <h4 className="text-[13.5px] font-bold text-text-primary">Working Hours</h4>
-                  <p className="text-[13px] font-normal text-text-secondary">
-                    Set Business Hours for this dealer outlet.
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 className="text-[13.5px] font-bold text-text-primary">Working Hours</h4>
+                      <p className="text-[13px] font-normal text-text-secondary">
+                        Let customers know when this dealer outlet is open for business.
+                      </p>
+                    </div>
+                  </div>
                   <div className="space-y-3">
-                    <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
+                    <label
+                      className={`flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border transition-colors ${
+                        workingHoursMode === '24x7'
+                          ? 'border-primary/80 bg-primary-container/20'
+                          : 'border-border-default/80 hover:border-primary/40'
+                      }`}
+                    >
                       <input
                         type="radio"
                         name="workingHoursMode"
@@ -772,7 +823,13 @@ export function DealerMasterView({
                       </div>
                     </label>
 
-                    <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-border-default/80 hover:border-primary/40 transition-colors">
+                    <label
+                      className={`flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border transition-colors ${
+                        workingHoursMode === 'custom'
+                          ? 'border-primary/80 bg-primary-container/20'
+                          : 'border-border-default/80 hover:border-primary/40'
+                      }`}
+                    >
                       <input
                         type="radio"
                         name="workingHoursMode"
@@ -785,30 +842,159 @@ export function DealerMasterView({
                           Custom Business Hours
                         </span>
                         <span className="block text-[12px] text-text-secondary">
-                          Setup custom Business Hours for your team
+                          Configure day-by-day opening and closing hours
                         </span>
                       </div>
                     </label>
 
                     {workingHoursMode === 'custom' && (
-                      <div className="ml-7 p-3.5 rounded-xl bg-bg-page border border-border-default/80 flex flex-wrap items-center gap-3 max-w-md">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[12px] font-normal text-text-secondary">Open:</span>
-                          <input
-                            type="time"
-                            value={customHoursStart}
-                            onChange={(e) => setCustomHoursStart(e.target.value)}
-                            className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
-                          />
+                      <div className="pt-2 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[12px] font-normal text-text-secondary">
+                            {DAYS_OF_WEEK.filter((d) => businessHours[d].enabled).length} of 7 days configured as Open
+                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const mon = businessHours.Monday;
+                                const openTime = mon.openTime || '09:00';
+                                const closeTime = mon.closeTime || '19:00';
+                                setBusinessHours((prev) => {
+                                  const next = { ...prev };
+                                  DAYS_OF_WEEK.forEach((d) => {
+                                    if (next[d].enabled) {
+                                      next[d] = { ...next[d], openTime, closeTime };
+                                    }
+                                  });
+                                  return next;
+                                });
+                                onShowToast?.('Applied Monday hours to all open days.', 'info');
+                              }}
+                              className="px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[12px] font-normal text-text-secondary transition-colors cursor-pointer"
+                            >
+                              Apply Monday to open days
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const openTime = businessHours.Monday.openTime || '09:00';
+                                const closeTime = businessHours.Monday.closeTime || '19:00';
+                                setBusinessHours(
+                                  DAYS_OF_WEEK.reduce((acc, d) => {
+                                    acc[d] = { enabled: true, openTime, closeTime };
+                                    return acc;
+                                  }, {} as Record<string, DayHoursEntry>)
+                                );
+                              }}
+                              className="px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[12px] font-normal text-primary transition-colors cursor-pointer"
+                            >
+                              Open all 7 days
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[12px] font-normal text-text-secondary">Close:</span>
-                          <input
-                            type="time"
-                            value={customHoursEnd}
-                            onChange={(e) => setCustomHoursEnd(e.target.value)}
-                            className="h-9 px-2.5 rounded-lg border border-border-default bg-bg-surface text-[13px] font-normal text-text-primary"
-                          />
+
+                        <div className="flex flex-col gap-2.5">
+                          {DAYS_OF_WEEK.map((day) => {
+                            const row = businessHours[day];
+                            return (
+                              <div
+                                key={day}
+                                className={`grid grid-cols-1 sm:grid-cols-[140px_100px_1fr_1fr] items-center gap-3 px-4 py-3 rounded-xl border transition-colors ${
+                                  row.enabled
+                                    ? 'bg-bg-surface border-primary/60 shadow-2xs'
+                                    : 'bg-bg-page/70 border-border-default/70'
+                                }`}
+                              >
+                                <span className="text-[13.5px] font-normal text-text-primary">
+                                  {day}
+                                </span>
+
+                                <div className="flex items-center gap-2.5">
+                                  <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={row.enabled}
+                                    aria-label={`Toggle ${day}`}
+                                    onClick={() =>
+                                      setBusinessHours((prev) => ({
+                                        ...prev,
+                                        [day]: {
+                                          enabled: !prev[day].enabled,
+                                          openTime: !prev[day].enabled
+                                            ? prev[day].openTime || '09:00'
+                                            : '',
+                                          closeTime: !prev[day].enabled
+                                            ? prev[day].closeTime || '19:00'
+                                            : '',
+                                        },
+                                      }))
+                                    }
+                                    className={`w-10 h-5 rounded-full p-0.5 transition-colors flex items-center cursor-pointer ${
+                                      row.enabled ? 'bg-primary' : 'bg-border-emphasis'
+                                    }`}
+                                  >
+                                    <span
+                                      className={`w-4 h-4 rounded-full bg-bg-surface shadow-xs transition-transform ${
+                                        row.enabled ? 'translate-x-5' : 'translate-x-0'
+                                      }`}
+                                    />
+                                  </button>
+                                  <span
+                                    className={`text-[11px] font-normal uppercase tracking-wide ${
+                                      row.enabled ? 'text-success-dark' : 'text-text-tertiary'
+                                    }`}
+                                  >
+                                    {row.enabled ? 'Open' : 'Closed'}
+                                  </span>
+                                </div>
+
+                                <div>
+                                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-tertiary mb-1">
+                                    Open Time
+                                  </label>
+                                  <input
+                                    type="time"
+                                    disabled={!row.enabled}
+                                    value={row.openTime}
+                                    onChange={(e) =>
+                                      setBusinessHours((prev) => ({
+                                        ...prev,
+                                        [day]: { ...prev[day], openTime: e.target.value },
+                                      }))
+                                    }
+                                    className={`w-full h-[38px] px-3 rounded-xl border text-[13px] font-normal outline-none transition-all ${
+                                      row.enabled
+                                        ? 'border-border-default text-text-primary bg-bg-surface focus:border-primary focus:ring-2 focus:ring-primary/15'
+                                        : 'border-border-default/70 text-text-tertiary bg-bg-surface-secondary/60 cursor-not-allowed'
+                                    }`}
+                                  />
+                                </div>
+
+                                <div>
+                                  <label className="block text-[11px] font-normal uppercase tracking-wider text-text-tertiary mb-1">
+                                    Close Time
+                                  </label>
+                                  <input
+                                    type="time"
+                                    disabled={!row.enabled}
+                                    value={row.closeTime}
+                                    onChange={(e) =>
+                                      setBusinessHours((prev) => ({
+                                        ...prev,
+                                        [day]: { ...prev[day], closeTime: e.target.value },
+                                      }))
+                                    }
+                                    className={`w-full h-[38px] px-3 rounded-xl border text-[13px] font-normal outline-none transition-all ${
+                                      row.enabled
+                                        ? 'border-border-default text-text-primary bg-bg-surface focus:border-primary focus:ring-2 focus:ring-primary/15'
+                                        : 'border-border-default/70 text-text-tertiary bg-bg-surface-secondary/60 cursor-not-allowed'
+                                    }`}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     )}

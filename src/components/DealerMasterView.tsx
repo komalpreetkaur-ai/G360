@@ -6,7 +6,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Download,
   Filter,
   Plus,
@@ -456,25 +455,7 @@ export function DealerMasterView({
     };
 
     const renderFormActionsFooter = () => (
-      <div className="pt-4 mt-1 border-t border-border-default/80 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <div
-            className={`w-8 h-8 rounded-xl flex items-center justify-center border ${
-              isStep1Valid
-                ? 'bg-success-container text-success-dark border-success/25'
-                : 'bg-bg-surface-secondary text-text-tertiary border-border-default'
-            }`}
-          >
-            <Clock size={15} />
-          </div>
-          <p className="text-[12px] font-normal text-text-secondary">
-            {isStep1Valid
-              ? 'Ready to save this dealer record to Dealer Master.'
-              : 'Fill in Dealer Code and Outlet Name in Step 1 to enable Submit.'}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
+      <div className="pt-4 mt-1 border-t border-border-default/80 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={() => setFormMode('list')}
@@ -494,7 +475,6 @@ export function DealerMasterView({
           >
             Submit
           </button>
-        </div>
       </div>
     );
 

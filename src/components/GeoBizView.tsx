@@ -837,7 +837,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [reportFormName, setReportFormName] = useState('');
   const [reportModalSearch, setReportModalSearch] = useState('');
   const [selectedBrandFilter, setSelectedBrandFilter] = useState('All');
-  const [selectedGmbIds, setSelectedGmbIds] = useState<string[]>(['st-1', 'st-2', 'st-3', 'st-4', 'st-5']);
+  const [selectedGmbIds, setSelectedGmbIds] = useState<string[]>([]);
 
   // Schedule Report & Email Delivery State
   const [reportDeliveryMode, setReportDeliveryMode] = useState<'schedule' | 'send'>('schedule');
@@ -894,10 +894,12 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       setScheduleFrequency(upperFreq === 'DAILY' ? 'Daily' : upperFreq === 'WEEKLY' ? 'Weekly' : 'Monthly');
       setScheduleWhen(upperFreq === 'DAILY' ? 'Every Day at 6:00 AM' : upperFreq === 'WEEKLY' ? 'Monday' : '1st of Every Month');
       setScheduleEmail(existingScheduled.recipients || '');
+      setSelectedGmbIds((prev) => (prev.length > 0 ? prev : ['st-1', 'st-2', 'st-3', 'st-4', 'st-5']));
       setShowReportModal(true);
       return;
     }
     setEditingScheduledId(null);
+    setSelectedGmbIds([]);
     setReportDeliveryMode('schedule');
     setScheduleFrequency('Monthly');
     setScheduleWhen('');

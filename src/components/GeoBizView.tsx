@@ -841,14 +841,29 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [exportFormat, setExportFormat] = useState<'PDF' | 'CSV' | 'EMAIL'>('PDF');
 
   const [reportLogsTab, setReportLogsTab] = useState<'Scheduled' | 'Sent'>('Scheduled');
+  const [editingScheduledId, setEditingScheduledId] = useState<string | null>(null);
+  const [scheduledReportLogs, setScheduledReportLogs] = useState([
+    { id: 'sch-1', name: 'test', frequency: 'DAILY', type: 'Performance Report', createdOn: '21-09-2026', scheduledOn: '22-09-2026, 03:44 pm', active: true, recipients: 'roshan.karn@adglobal360.com' },
+    { id: 'sch-2', name: 'NADA-ReviewMonthly', frequency: 'MONTHLY', type: 'Review Report', createdOn: '24-07-2026', scheduledOn: '25-07-2026, 05:24 pm', active: true, recipients: 'samiksha.bhateja@adglobal360.com' },
+    { id: 'sch-3', name: 'NADA-PerformanceWeekly', frequency: 'WEEKLY', type: 'Performance Report', createdOn: '24-07-2026', scheduledOn: '25-07-2026, 09:30 am', active: true, recipients: 'samiksha.bhateja@adglobal360.com' },
+    { id: 'sch-4', name: 'NADA-Daily', frequency: 'DAILY', type: 'Custom Report', createdOn: '24-07-2026', scheduledOn: '25-07-2026, 09:30 am', active: true, recipients: 'samiksha.bhateja@adglobal360.com' }
+  ]);
   const [sentReportLogs, setSentReportLogs] = useState([
     { id: 'log-1', name: 'Monthly Performance Report - June 2026', type: 'Performance Report', date: '2026-07-01 (10:30 AM)', stores: 683, format: 'PDF', size: '2.4 MB' },
     { id: 'log-2', name: 'Executive Review Summary', type: 'Review Report', date: '2026-06-15 (04:15 PM)', stores: 45, format: 'CSV', size: '420 KB' },
     { id: 'log-3', name: 'South Zone Mobile Traffic Update', type: 'Performance Mobile', date: '2026-06-01 (09:00 AM)', stores: 12, format: 'PDF', size: '1.1 MB' }
   ]);
 
-  const handleOpenReportModal = (type: string) => {
+  const handleOpenReportModal = (type: string, existingScheduled?: typeof scheduledReportLogs[number]) => {
     setReportModalType(type);
+    if (existingScheduled) {
+      setEditingScheduledId(existingScheduled.id);
+      setReportFormName(existingScheduled.name);
+      setExportFormat('EMAIL');
+      setShowReportModal(true);
+      return;
+    }
+    setEditingScheduledId(null);
     const dateStr = 'July 2026';
     if (type === 'Custom') setReportFormName(`Custom GMB Report - ${dateStr}`);
     else if (type === 'Performance') setReportFormName(`Performance Report - ${dateStr}`);
@@ -871,6 +886,37 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       return;
     }
 
+    if (editingScheduledId) {
+      setScheduledReportLogs(prev => prev.map(item => (
+        item.id === editingScheduledId ? { ...item, name: reportFormName.trim() } : item
+      )));
+      setEditingScheduledId(null);
+      setShowReportModal(false);
+      showToast(`Updated scheduled report "${reportFormName.trim()}".`);
+      return;
+    }
+
+    if (exportFormat === 'EMAIL') {
+      const normalizedType = reportModalType.endsWith('Report') ? reportModalType : `${reportModalType} Report`;
+      setScheduledReportLogs(prev => [
+        {
+          id: `sch-${Date.now()}`,
+          name: reportFormName.trim(),
+          frequency: 'WEEKLY',
+          type: normalizedType,
+          createdOn: '23-12-2026',
+          scheduledOn: '24-12-2026, 09:30 am',
+          active: true,
+          recipients: 'samiksha.bhateja@adglobal360.com',
+        },
+        ...prev,
+      ]);
+      setReportLogsTab('Scheduled');
+      setShowReportModal(false);
+      showToast(`Scheduled "${reportFormName.trim()}" for ${selectedGmbIds.length} GMBs.`);
+      return;
+    }
+
     const newLog = {
       id: `log-${Date.now()}`,
       name: reportFormName,
@@ -882,6 +928,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     };
 
     setSentReportLogs(prev => [newLog, ...prev]);
+    setReportLogsTab('Sent');
     setShowReportModal(false);
     showToast(`Successfully generated "${reportFormName}" (${exportFormat}) for ${selectedGmbIds.length} GMBs!`);
   };
@@ -1949,10 +1996,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-[38px] items-center gap-2 rounded-xl border border-border-default bg-bg-surface px-3.5 text-[13px] font-normal text-text-secondary shadow-2xs">
-                  <CalendarIcon size={14} className="text-text-tertiary" />
-                  <span>16 MAY - 15 JUL</span>
-                </div>
+                <ProductDateRangePicker 
+                  value={dateRange} 
+                  onChange={setDateRange} 
+                  onApplyToast={showToast} 
+                />
               </div>
             </div>
 
@@ -2123,7 +2171,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                     }`}
                   >
                     <span>Scheduled</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal">0</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-primary-container text-primary text-[10px] font-normal">{scheduledReportLogs.length}</span>
                   </button>
 
                   <button
@@ -2132,26 +2180,109 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       reportLogsTab === 'Sent' ? 'border-primary text-primary font-normal' : 'border-transparent text-text-tertiary hover:text-text-primary'
                     }`}
                   >
-                    <span>Sent / History</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-primary-container text-primary text-[10px] font-normal">{sentReportLogs.length}</span>
+                    <span>Sent</span>
+                    <span className="px-1.5 py-0.2 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal">{sentReportLogs.length}</span>
                   </button>
                 </div>
               </div>
 
               {reportLogsTab === 'Scheduled' ? (
-                <div className="py-16 flex flex-col items-center justify-center text-center">
-                  <div className="w-14 h-14 rounded-xl bg-bg-page border border-border-default flex items-center justify-center text-text-tertiary mb-3">
-                    <Clock size={24} />
+                scheduledReportLogs.length === 0 ? (
+                  <div className="py-16 flex flex-col items-center justify-center text-center">
+                    <div className="w-14 h-14 rounded-xl bg-bg-page border border-border-default flex items-center justify-center text-text-tertiary mb-3">
+                      <Clock size={24} />
+                    </div>
+                    <h4 className="text-[14.5px] font-bold text-text-secondary">No scheduled reports found.</h4>
+                    <p className="text-[12px] text-text-tertiary max-w-sm mt-1 mb-4">Set up recurring weekly or monthly automated report delivery to your email inbox.</p>
+                    <button
+                      onClick={() => handleOpenReportModal('Scheduled Automated')}
+                      className="px-4 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-normal hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
+                    >
+                      + Schedule Automated Report
+                    </button>
                   </div>
-                  <h4 className="text-[14.5px] font-bold text-text-secondary">No scheduled reports found.</h4>
-                  <p className="text-[12px] text-text-tertiary max-w-sm mt-1 mb-4">Set up recurring weekly or monthly automated report delivery to your email inbox.</p>
-                  <button
-                    onClick={() => handleOpenReportModal('Scheduled Automated')}
-                    className="px-4 py-2 rounded-xl bg-slate-900 text-white text-[12px] font-normal hover:bg-slate-800 transition-all cursor-pointer shadow-xs"
-                  >
-                    + Schedule Automated Report
-                  </button>
-                </div>
+                ) : (
+                  <div className="overflow-x-auto custom-scrollbar mt-4">
+                    <table className="w-full text-left text-[13px] border-collapse">
+                      <thead>
+                        <tr className="bg-bg-page border-b border-border-default text-[11.5px] font-bold uppercase tracking-wider text-text-secondary">
+                          <th className="py-3 px-4">Report Name</th>
+                          <th className="py-3 px-4">Frequency</th>
+                          <th className="py-3 px-4">Report Type</th>
+                          <th className="py-3 px-4">Created On</th>
+                          <th className="py-3 px-4">Scheduled On</th>
+                          <th className="py-3 px-4">Status</th>
+                          <th className="py-3 px-4">Recipient List</th>
+                          <th className="py-3 px-4 text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border-default font-normal text-text-secondary">
+                        {scheduledReportLogs.map((log) => (
+                          <tr key={log.id} className="hover:bg-bg-surface-secondary/80 transition-colors">
+                            <td className="py-3.5 px-4 font-normal text-text-primary">{log.name}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary">{log.frequency}</td>
+                            <td className="py-3.5 px-4 font-normal text-text-secondary">{log.type}</td>
+                            <td className="py-3.5 px-4 text-text-secondary tabular-nums text-[12px]">{log.createdOn}</td>
+                            <td className="py-3.5 px-4 text-text-secondary tabular-nums text-[12px]">{log.scheduledOn}</td>
+                            <td className="py-3.5 px-4">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setScheduledReportLogs((prev) =>
+                                    prev.map((item) =>
+                                      item.id === log.id ? { ...item, active: !item.active } : item
+                                    )
+                                  );
+                                  showToast(`Marked "${log.name}" as ${log.active ? 'Inactive' : 'Active'}.`);
+                                }}
+                                className="inline-flex items-center gap-2 cursor-pointer"
+                              >
+                                <span
+                                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                                    log.active ? 'bg-primary' : 'bg-border-emphasis'
+                                  }`}
+                                >
+                                  <span
+                                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
+                                      log.active ? 'translate-x-4.5' : 'translate-x-1'
+                                    }`}
+                                  />
+                                </span>
+                                <span className={`text-[12px] font-normal ${log.active ? 'text-primary' : 'text-text-tertiary'}`}>
+                                  {log.active ? 'Active' : 'Inactive'}
+                                </span>
+                              </button>
+                            </td>
+                            <td className="py-3.5 px-4 text-[12.5px] font-normal text-text-secondary">{log.recipients}</td>
+                            <td className="py-3.5 px-4 text-right">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  title="Edit scheduled report"
+                                  onClick={() => handleOpenReportModal(log.type.replace(/ Report$/, ''), log)}
+                                  className="p-1.5 rounded-lg text-primary hover:bg-primary-container transition-colors cursor-pointer"
+                                >
+                                  <Edit3 size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  title="Delete scheduled report"
+                                  onClick={() => {
+                                    setScheduledReportLogs((prev) => prev.filter((item) => item.id !== log.id));
+                                    showToast(`Removed scheduled report "${log.name}".`);
+                                  }}
+                                  className="p-1.5 rounded-lg text-error hover:bg-error-container transition-colors cursor-pointer"
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
               ) : (
                 <div className="overflow-x-auto custom-scrollbar mt-4">
                   <table className="w-full text-left text-[13px] border-collapse">
@@ -4642,13 +4773,23 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {/* Product Standard Date Range Filter */}
                 <ProductDateRangePicker 
                   value={dateRange} 
                   onChange={setDateRange} 
                   onApplyToast={showToast} 
                 />
+
+                {/* Create Report Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsCreateReportView(true)}
+                  className="inline-flex h-[40px] items-center gap-2 rounded-full border border-border-default bg-bg-surface px-4.5 text-[13px] font-normal text-text-primary hover:border-primary hover:text-primary transition-all cursor-pointer shadow-2xs focus:outline-none"
+                >
+                  <BarChart2 className="w-4 h-4 text-primary shrink-0" />
+                  <span>Create Report</span>
+                </button>
               </div>
             </div>
 

@@ -29,6 +29,7 @@ import { CreativeApprovalView } from './components/CreativeApprovalView';
 import { TrendVizorView } from './components/TrendVizorView';
 import { GeoBizView } from './components/GeoBizView';
 import { Mint360View } from './components/Mint360View';
+import { CampnexView } from './components/CampnexView';
 import { GlocalHomeView, GlocalNavTab } from './components/GlocalHomeView';
 import { WorkspaceAccountBar } from './components/WorkspaceAccountBar';
 
@@ -480,6 +481,11 @@ export default function App() {
             onSwitchWorkspace={setSelectedWorkspace} 
             activeNav={activeMint360Tab}
             setActiveNav={setActiveMint360Tab}
+          />
+        ) : selectedWorkspace.toLowerCase() === 'campnex' ? (
+          <CampnexView
+            selectedAccount={selectedAccount}
+            onShowToast={(message, type = 'info') => setToast({ message, type })}
           />
         ) : currentView === 'create-image-post' ? (
           <CreateImagePost 

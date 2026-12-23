@@ -358,6 +358,7 @@ const ACTIVE_APPLICATIONS: PlatformAppItem[] = [
     logo: GlocalTopLogoMarks.campnex,
     status: 'Connected',
     category: 'Paid Media Campaigns',
+    workspaceKey: 'campnex',
   },
   {
     id: 'mint360',

@@ -389,7 +389,7 @@ export function Sidebar({
     { id: 'content-x', name: 'contentX', icon: ContentXIcon, launchable: false },
     { id: 'geo-biz', name: 'GeoBiz', icon: GeoBizIcon, launchable: true },
     { id: 'vizorex', name: 'VIZOREX', icon: Image, launchable: false },
-    { id: 'campnex', name: 'campnex', icon: CampnexIcon, launchable: false },
+    { id: 'campnex', name: 'campnex', icon: CampnexIcon, launchable: true },
     { id: 'mint-360', name: 'Mint360', icon: Mint360Icon, launchable: true },
     { id: 'web-scan', name: 'Web - Scan', icon: FileSearch, launchable: false },
   ];
@@ -641,6 +641,55 @@ export function Sidebar({
                       className={`text-[13px] whitespace-nowrap overflow-hidden tracking-wide ${
                         isActive ? 'font-normal' : 'font-normal'
                       }`}
+                    >
+                      {item.label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
+                {isCollapsed && (
+                  <div className="absolute left-[58px] top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[12px] font-normal px-3 py-1.5 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 shadow-lg pointer-events-none z-50 whitespace-nowrap select-none">
+                    {item.label}
+                    <div className="absolute -left-1 top-1/2 -translate-y-1/2 border-r-[4px] border-r-slate-900 border-y-[4px] border-y-transparent" />
+                  </div>
+                )}
+              </button>
+            );
+          })
+        ) : selectedWorkspace.toLowerCase() === 'campnex' ? (
+          [
+            { id: 'recent', label: 'Ad Library', icon: Search }
+          ].map((item) => {
+            const isActive = true;
+            const IconComponent = item.icon;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                title={isCollapsed ? item.label : undefined}
+                className={`w-full flex items-center ${isCollapsed ? 'justify-center px-0' : 'gap-3.5 px-3.5'} py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden ${
+                  isActive
+                    ? 'bg-primary-muted text-primary-light border border-primary/20 shadow-sm'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[4px] bg-primary rounded-r-full" />
+                )}
+
+                <IconComponent 
+                  size={20} 
+                  strokeWidth={2.5} 
+                  className="transition-transform duration-200 group-hover:scale-110 shrink-0 text-primary-light" 
+                />
+                
+                <AnimatePresence mode="wait">
+                  {!isCollapsed && (
+                    <motion.span 
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      className="text-[13px] whitespace-nowrap overflow-hidden tracking-wide font-normal"
                     >
                       {item.label}
                     </motion.span>

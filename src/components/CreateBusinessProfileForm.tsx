@@ -345,7 +345,6 @@ export function CreateBusinessProfileForm({
 
   const renderStepCardHeader = (stepNum: number, title: string) => {
     const isActive = activeStep === stepNum;
-    const isDone = completedSteps.includes(stepNum) && !isActive;
 
     return (
       <button
@@ -355,25 +354,11 @@ export function CreateBusinessProfileForm({
           isActive ? 'rounded-t-3xl' : 'rounded-xl'
         }`}
       >
-        <div className="flex items-center gap-3.5 min-w-0">
-          <span
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-normal uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${
-              isDone
-                ? 'bg-success-container text-on-success-container border border-success/80'
-                : isActive
-                  ? 'bg-primary-container text-primary border border-primary/80'
-                  : 'bg-bg-surface-secondary text-text-secondary border border-border-default/80'
-            }`}
-          >
-            {isDone && <Check size={11} strokeWidth={3} />}
-            Step {stepNum}
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-[14.5px] font-bold text-text-primary truncate">{title}</h3>
-            <p className="text-[12px] font-normal text-text-secondary mt-0.5 truncate">
-              {getStepSummary(stepNum)}
-            </p>
-          </div>
+        <div className="min-w-0">
+          <h3 className="text-[14.5px] font-bold text-text-primary truncate">{title}</h3>
+          <p className="text-[12px] font-normal text-text-secondary mt-0.5 truncate">
+            {getStepSummary(stepNum)}
+          </p>
         </div>
         <span
           className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${

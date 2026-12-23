@@ -1560,7 +1560,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 1</span>
                     <div>
                       <h3 className="font-bold text-text-primary text-[16px]">Destination & Channels</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
@@ -1936,7 +1935,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 2</span>
                     <div>
                       <h3 className="font-bold text-text-primary text-[16px]">Media Studio</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
@@ -2343,7 +2341,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 3</span>
                     <div>
                       <h3 className="font-bold text-text-primary text-[16px]">Content & Copywriter</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">
@@ -2615,7 +2612,6 @@ export function CreateImagePost({ onBack, onSaveDraft, onPublish, onPublishToBam
                   className="w-full px-6 py-5 flex items-center justify-between bg-bg-surface hover:bg-bg-surface-secondary/50 transition-colors text-left outline-none cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <span className="text-[11px] font-normal uppercase tracking-wider text-primary bg-primary-container px-2.5 py-1 rounded-md">Step 4</span>
                     <div>
                       <h3 className="font-bold text-text-primary text-[16px]">Scheduling & Launch</h3>
                       <p className="text-[12px] text-text-tertiary mt-0.5">

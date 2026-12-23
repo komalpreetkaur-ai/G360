@@ -200,7 +200,6 @@ export function DealerMasterView({
   // Add / Edit Dealer step-wise form state
   const [formMode, setFormMode] = useState<'list' | 'add' | 'edit'>('list');
   const [activeStep, setActiveStep] = useState<number>(1);
-  const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formStatus, setFormStatus] = useState<'Active' | 'Inactive'>('Inactive');
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
@@ -232,7 +231,6 @@ export function DealerMasterView({
   const openAddForm = () => {
     setFormMode('add');
     setActiveStep(1);
-    setCompletedSteps([]);
     setEditingId(null);
     setFormStatus('Inactive');
     setFieldValues({});
@@ -246,7 +244,6 @@ export function DealerMasterView({
   const openEditForm = (dealer: DealerMasterRecord) => {
     setFormMode('edit');
     setActiveStep(1);
-    setCompletedSteps([]);
     setEditingId(dealer.id);
     setFormStatus(dealer.status);
     setFieldValues({
@@ -268,13 +265,6 @@ export function DealerMasterView({
   const isStep1Valid =
     (fieldValues.dealerCode || '').trim().length > 0 &&
     (fieldValues.outletName || '').trim().length > 0;
-
-  const handleSelectStep = (targetStep: number) => {
-    if (targetStep !== activeStep) {
-      setCompletedSteps((prev) => (prev.includes(activeStep) ? prev : [...prev, activeStep]));
-      setActiveStep(targetStep);
-    }
-  };
 
   const handleSaveForm = () => {
     const dealerCode = (fieldValues.dealerCode || '').trim();
@@ -518,24 +508,21 @@ export function DealerMasterView({
           <div className="flex items-center min-w-[480px] justify-between gap-2">
             {DEALER_STEP_DEFINITIONS.map((step, idx) => {
               const isCurrent = activeStep === step.num;
-              const isDone = completedSteps.includes(step.num) && !isCurrent;
               return (
                 <React.Fragment key={step.num}>
                   <button
                     type="button"
-                    onClick={() => handleSelectStep(step.num)}
+                    onClick={() => setActiveStep(step.num)}
                     className="flex flex-col items-center gap-1.5 group cursor-pointer shrink-0 px-1"
                   >
                     <span
                       className={`w-7 h-7 rounded-full text-[12px] font-normal flex items-center justify-center transition-all ${
-                        isDone
-                          ? 'bg-success text-white shadow-xs'
-                          : isCurrent
-                            ? 'bg-primary text-white shadow-sm ring-4 ring-blue-100'
-                            : 'bg-bg-surface-secondary text-text-secondary border border-border-default group-hover:border-primary group-hover:text-primary'
+                        isCurrent
+                          ? 'bg-primary text-white shadow-sm ring-4 ring-blue-100'
+                          : 'bg-bg-surface-secondary text-text-secondary border border-border-default group-hover:border-primary group-hover:text-primary'
                       }`}
                     >
-                      {isDone ? <Check size={13} strokeWidth={3} /> : step.num}
+                      {step.num}
                     </span>
                     <span
                       className={`text-[12px] whitespace-nowrap transition-colors ${
@@ -548,11 +535,7 @@ export function DealerMasterView({
                     </span>
                   </button>
                   {idx < DEALER_STEP_DEFINITIONS.length - 1 && (
-                    <div
-                      className={`flex-1 h-[2px] min-w-[18px] -mt-5 rounded-full transition-colors ${
-                        isDone ? 'bg-emerald-400' : 'bg-border-default'
-                      }`}
-                    />
+                    <div className="flex-1 h-[2px] min-w-[18px] -mt-5 rounded-full bg-border-default" />
                   )}
                 </React.Fragment>
               );

@@ -838,7 +838,35 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   const [reportModalSearch, setReportModalSearch] = useState('');
   const [selectedBrandFilter, setSelectedBrandFilter] = useState('All');
   const [selectedGmbIds, setSelectedGmbIds] = useState<string[]>(['st-1', 'st-2', 'st-3', 'st-4', 'st-5']);
-  const [exportFormat, setExportFormat] = useState<'PDF' | 'CSV' | 'EMAIL'>('PDF');
+
+  // Schedule Report & Email Delivery State
+  const [reportDeliveryMode, setReportDeliveryMode] = useState<'schedule' | 'send'>('schedule');
+  const [scheduleFrequency, setScheduleFrequency] = useState<'Daily' | 'Monthly' | 'Weekly'>('Monthly');
+  const [scheduleWhen, setScheduleWhen] = useState<string>('');
+  const [scheduleFormat, setScheduleFormat] = useState<'CSV'>('CSV');
+  const [scheduleEmail, setScheduleEmail] = useState<string>('');
+  const [openScheduleDropdown, setOpenScheduleDropdown] = useState<null | 'frequency' | 'when' | 'format'>(null);
+
+  // Standalone "Enter email to send report" Modal State
+  const [emailSendModalTarget, setEmailSendModalTarget] = useState<{ title: string; type: string; storesCount: number } | null>(null);
+  const [emailSendInput, setEmailSendInput] = useState('');
+
+  const monthlyScheduleOptions = useMemo(() => {
+    const getSuffix = (n: number) => {
+      if (n >= 11 && n <= 13) return 'th';
+      const last = n % 10;
+      if (last === 1) return 'st';
+      if (last === 2) return 'nd';
+      if (last === 3) return 'rd';
+      return 'th';
+    };
+    return Array.from({ length: 31 }, (_, i) => {
+      const day = i + 1;
+      return `${day}${getSuffix(day)} of Every Month`;
+    });
+  }, []);
+
+  const weeklyScheduleOptions = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   const [reportLogsTab, setReportLogsTab] = useState<'Scheduled' | 'Sent'>('Scheduled');
   const [editingScheduledId, setEditingScheduledId] = useState<string | null>(null);
@@ -849,21 +877,31 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
     { id: 'sch-4', name: 'NADA-Daily', frequency: 'DAILY', type: 'Custom Report', createdOn: '24-07-2026', scheduledOn: '25-07-2026, 09:30 am', active: true, recipients: 'samiksha.bhateja@adglobal360.com' }
   ]);
   const [sentReportLogs, setSentReportLogs] = useState([
-    { id: 'log-1', name: 'Monthly Performance Report - June 2026', type: 'Performance Report', date: '2026-07-01 (10:30 AM)', stores: 683, format: 'PDF', size: '2.4 MB' },
+    { id: 'log-1', name: 'Monthly Performance Report - June 2026', type: 'Performance Report', date: '2026-07-01 (10:30 AM)', stores: 683, format: 'CSV', size: '2.4 MB' },
     { id: 'log-2', name: 'Executive Review Summary', type: 'Review Report', date: '2026-06-15 (04:15 PM)', stores: 45, format: 'CSV', size: '420 KB' },
-    { id: 'log-3', name: 'South Zone Mobile Traffic Update', type: 'Performance Mobile', date: '2026-06-01 (09:00 AM)', stores: 12, format: 'PDF', size: '1.1 MB' }
+    { id: 'log-3', name: 'South Zone Mobile Traffic Update', type: 'Performance Mobile', date: '2026-06-01 (09:00 AM)', stores: 12, format: 'CSV', size: '1.1 MB' }
   ]);
 
   const handleOpenReportModal = (type: string, existingScheduled?: typeof scheduledReportLogs[number]) => {
     setReportModalType(type);
+    setOpenScheduleDropdown(null);
+    setScheduleFormat('CSV');
     if (existingScheduled) {
       setEditingScheduledId(existingScheduled.id);
       setReportFormName(existingScheduled.name);
-      setExportFormat('EMAIL');
+      setReportDeliveryMode('schedule');
+      const upperFreq = existingScheduled.frequency.toUpperCase();
+      setScheduleFrequency(upperFreq === 'DAILY' ? 'Daily' : upperFreq === 'WEEKLY' ? 'Weekly' : 'Monthly');
+      setScheduleWhen(upperFreq === 'DAILY' ? 'Every Day at 6:00 AM' : upperFreq === 'WEEKLY' ? 'Monday' : '1st of Every Month');
+      setScheduleEmail(existingScheduled.recipients || '');
       setShowReportModal(true);
       return;
     }
     setEditingScheduledId(null);
+    setReportDeliveryMode('schedule');
+    setScheduleFrequency('Monthly');
+    setScheduleWhen('');
+    setScheduleEmail('');
     const dateStr = 'July 2026';
     if (type === 'Custom') setReportFormName(`Custom GMB Report - ${dateStr}`);
     else if (type === 'Performance') setReportFormName(`Performance Report - ${dateStr}`);
@@ -885,10 +923,28 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       showToast('Please select at least 1 GMB location.');
       return;
     }
+    if (reportDeliveryMode === 'schedule' && scheduleFrequency !== 'Daily' && !scheduleWhen) {
+      showToast(`Please select a ${scheduleFrequency === 'Monthly' ? 'date of every month' : 'day of week'}.`);
+      return;
+    }
+    if (!scheduleEmail.trim() || !scheduleEmail.includes('@')) {
+      showToast('Please enter a valid recipient email address.');
+      return;
+    }
+
+    const normalizedType = reportModalType.endsWith('Report') ? reportModalType : `${reportModalType} Report`;
 
     if (editingScheduledId) {
       setScheduledReportLogs(prev => prev.map(item => (
-        item.id === editingScheduledId ? { ...item, name: reportFormName.trim() } : item
+        item.id === editingScheduledId
+          ? {
+              ...item,
+              name: reportFormName.trim(),
+              frequency: scheduleFrequency.toUpperCase(),
+              scheduledOn: `${scheduleWhen || 'Daily'}, 06:00 am`,
+              recipients: scheduleEmail.trim(),
+            }
+          : item
       )));
       setEditingScheduledId(null);
       setShowReportModal(false);
@@ -896,41 +952,66 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
       return;
     }
 
-    if (exportFormat === 'EMAIL') {
-      const normalizedType = reportModalType.endsWith('Report') ? reportModalType : `${reportModalType} Report`;
+    if (reportDeliveryMode === 'schedule') {
       setScheduledReportLogs(prev => [
         {
           id: `sch-${Date.now()}`,
           name: reportFormName.trim(),
-          frequency: 'WEEKLY',
+          frequency: scheduleFrequency.toUpperCase(),
           type: normalizedType,
           createdOn: '23-12-2026',
-          scheduledOn: '24-12-2026, 09:30 am',
+          scheduledOn: `${scheduleWhen || 'Daily'}, 06:00 am`,
           active: true,
-          recipients: 'samiksha.bhateja@adglobal360.com',
+          recipients: scheduleEmail.trim(),
         },
         ...prev,
       ]);
       setReportLogsTab('Scheduled');
       setShowReportModal(false);
-      showToast(`Scheduled "${reportFormName.trim()}" for ${selectedGmbIds.length} GMBs.`);
+      showToast(`Scheduled "${reportFormName.trim()}" (${scheduleFormat}) to ${scheduleEmail.trim()}.`);
       return;
     }
 
     const newLog = {
       id: `log-${Date.now()}`,
-      name: reportFormName,
-      type: `${reportModalType} Report`,
+      name: reportFormName.trim(),
+      type: normalizedType,
       date: new Date().toISOString().replace('T', ' ').substring(0, 16),
       stores: selectedGmbIds.length,
-      format: exportFormat,
-      size: exportFormat === 'CSV' ? '180 KB' : '1.8 MB'
+      format: scheduleFormat,
+      size: '180 KB',
     };
 
     setSentReportLogs(prev => [newLog, ...prev]);
     setReportLogsTab('Sent');
     setShowReportModal(false);
-    showToast(`Successfully generated "${reportFormName}" (${exportFormat}) for ${selectedGmbIds.length} GMBs!`);
+    showToast(`Report "${reportFormName.trim()}" (${scheduleFormat}) sent to ${scheduleEmail.trim()}!`);
+  };
+
+  const handleConfirmEmailSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailSendModalTarget) return;
+    if (!emailSendInput.trim() || !emailSendInput.includes('@')) {
+      showToast('Please enter a valid email address.');
+      return;
+    }
+    const nowStr = new Date().toISOString().replace('T', ' ').substring(0, 16);
+    setSentReportLogs(prev => [
+      {
+        id: `log-${Date.now()}`,
+        name: emailSendModalTarget.title,
+        type: emailSendModalTarget.type,
+        date: nowStr,
+        stores: emailSendModalTarget.storesCount,
+        format: 'CSV',
+        size: '240 KB',
+      },
+      ...prev,
+    ]);
+    showToast(`Sent "${emailSendModalTarget.title}" (CSV) to ${emailSendInput.trim()}.`);
+    setReportLogsTab('Sent');
+    setEmailSendInput('');
+    setEmailSendModalTarget(null);
   };
 
   // Filter option definitions (Outlet at end)
@@ -2039,7 +2120,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="w-10 h-10 rounded-xl bg-primary-container text-primary flex items-center justify-center border border-primary-container">
                         <TrendingUp size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal uppercase">PDF / CSV</span>
+                      <span className="px-2 py-0.5 rounded-full bg-bg-surface-secondary text-text-secondary text-[10px] font-normal uppercase">CSV</span>
                     </div>
                     <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Report</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
@@ -2054,11 +2135,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       SELECT GMB
                     </button>
                     <button
-                      onClick={() => showToast('Instant export of Performance Report for 683 GMBs generated.')}
+                      onClick={() => {
+                        setEmailSendInput('');
+                        setEmailSendModalTarget({ title: 'Performance Report', type: 'Performance Report', storesCount: 683 });
+                      }}
                       className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-primary hover:bg-bg-surface-secondary transition-all cursor-pointer"
-                      title="Quick Download"
+                      title="Send Report via Email"
                     >
-                      <Download size={14} />
+                      <Send size={14} />
                     </button>
                   </div>
                 </div>
@@ -2070,7 +2154,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="w-10 h-10 rounded-xl bg-warning-container text-on-warning-container flex items-center justify-center border border-warning-container">
                         <Star size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[10px] font-normal uppercase">PDF / CSV</span>
+                      <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-[10px] font-normal uppercase">CSV</span>
                     </div>
                     <h3 className="text-[16px] font-bold text-text-primary leading-snug">Review Report</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
@@ -2085,11 +2169,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       SELECT GMB
                     </button>
                     <button
-                      onClick={() => showToast('Instant export of Review Report generated.')}
+                      onClick={() => {
+                        setEmailSendInput('');
+                        setEmailSendModalTarget({ title: 'Review Report', type: 'Review Report', storesCount: 683 });
+                      }}
                       className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-on-warning-container hover:bg-bg-surface-secondary transition-all cursor-pointer"
-                      title="Quick Download"
+                      title="Send Report via Email"
                     >
-                      <Download size={14} />
+                      <Send size={14} />
                     </button>
                   </div>
                 </div>
@@ -2101,7 +2188,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
                         <Laptop size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-normal uppercase">PDF</span>
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-normal uppercase">CSV</span>
                     </div>
                     <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Desktop</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
@@ -2116,11 +2203,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       SELECT GMB
                     </button>
                     <button
-                      onClick={() => showToast('Desktop performance dataset exported.')}
+                      onClick={() => {
+                        setEmailSendInput('');
+                        setEmailSendModalTarget({ title: 'Performance Desktop Report', type: 'Performance Desktop', storesCount: 683 });
+                      }}
                       className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-indigo-600 hover:bg-bg-surface-secondary transition-all cursor-pointer"
-                      title="Quick Download"
+                      title="Send Report via Email"
                     >
-                      <Download size={14} />
+                      <Send size={14} />
                     </button>
                   </div>
                 </div>
@@ -2132,7 +2222,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
                         <Smartphone size={20} />
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-normal uppercase">PDF</span>
+                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 text-[10px] font-normal uppercase">CSV</span>
                     </div>
                     <h3 className="text-[16px] font-bold text-text-primary leading-snug">Performance Mobile</h3>
                     <p className="text-[12px] text-text-tertiary font-normal mt-1 leading-relaxed">
@@ -2147,11 +2237,14 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                       SELECT GMB
                     </button>
                     <button
-                      onClick={() => showToast('Mobile performance report exported.')}
+                      onClick={() => {
+                        setEmailSendInput('');
+                        setEmailSendModalTarget({ title: 'Performance Mobile Report', type: 'Performance Mobile', storesCount: 683 });
+                      }}
                       className="p-2 rounded-xl border border-border-default bg-bg-surface text-text-secondary hover:text-purple-600 hover:bg-bg-surface-secondary transition-all cursor-pointer"
-                      title="Quick Download"
+                      title="Send Report via Email"
                     >
-                      <Download size={14} />
+                      <Send size={14} />
                     </button>
                   </div>
                 </div>
@@ -5958,7 +6051,7 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
 
                 {/* GMB Selection Box List matching screenshot but styled beautifully */}
-                <div className="border border-border-default rounded-xl max-h-52 overflow-y-auto custom-scrollbar bg-bg-page/50 divide-y divide-border-default">
+                <div className="border border-border-default rounded-xl max-h-36 overflow-y-auto custom-scrollbar bg-bg-page/50 divide-y divide-border-default">
                   <div className="p-3 bg-bg-surface-secondary/80 font-normal text-text-primary text-[12px] flex items-center justify-between sticky top-0 z-10">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
@@ -6010,39 +6103,241 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 </div>
               </div>
 
-              {/* Field 3: Format Choice */}
-              <div>
-                <label className="block text-[13px] font-normal text-text-primary mb-1.5">
-                  Export Format & Channel
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: 'PDF', label: '📄 PDF Report' },
-                    { id: 'CSV', label: '📊 CSV Spreadsheet' },
-                    { id: 'EMAIL', label: '✉️ Email Schedule' },
-                  ].map(fmt => (
+              {/* Field 3: Delivery & Schedule Report Options (replaces removed PDF / CSV Report buttons) */}
+              <div className="space-y-4 border-t border-border-default pt-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-normal text-text-primary">Report Delivery</span>
+                  <div className="inline-flex items-center rounded-xl bg-bg-page p-1 border border-border-default">
                     <button
-                      key={fmt.id}
                       type="button"
-                      onClick={() => setExportFormat(fmt.id as any)}
-                      className={`py-2 px-3 rounded-xl border text-[12px] font-normal transition-all cursor-pointer ${
-                        exportFormat === fmt.id
-                          ? 'bg-primary-container border-primary/40 text-primary shadow-2xs'
-                          : 'bg-bg-surface border-border-default text-text-secondary hover:bg-bg-surface-secondary'
+                      onClick={() => {
+                        setReportDeliveryMode('schedule');
+                        setOpenScheduleDropdown(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
+                        reportDeliveryMode === 'schedule'
+                          ? 'bg-bg-surface text-primary shadow-xs border border-border-default/80'
+                          : 'text-text-secondary hover:text-text-primary'
                       }`}
                     >
-                      {fmt.label}
+                      Schedule Report
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReportDeliveryMode('send');
+                        setOpenScheduleDropdown(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-[12px] font-normal transition-all cursor-pointer ${
+                        reportDeliveryMode === 'send'
+                          ? 'bg-bg-surface text-primary shadow-xs border border-border-default/80'
+                          : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      Send via Email
+                    </button>
+                  </div>
                 </div>
+
+                {reportDeliveryMode === 'schedule' ? (
+                  <div className="space-y-4">
+                    {/* Frequency + Date/Day Selectors matching Schedule Report popup */}
+                    <div>
+                      <div className="grid grid-cols-[150px_1fr] gap-3">
+                        {/* Left: Frequency Dropdown with floating outlined label */}
+                        <div className="relative">
+                          <span className="absolute -top-2 left-2.5 px-1 bg-bg-surface text-[11px] font-normal text-text-secondary z-10">
+                            Frequency
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setOpenScheduleDropdown((prev) => (prev === 'frequency' ? null : 'frequency'))}
+                            className={`w-full h-[42px] px-3 rounded-lg border text-left text-[13px] font-normal flex items-center justify-between transition-all cursor-pointer bg-bg-surface ${
+                              openScheduleDropdown === 'frequency'
+                                ? 'border-primary ring-2 ring-primary/15 text-text-primary'
+                                : 'border-border-emphasis text-text-primary hover:border-primary/60'
+                            }`}
+                          >
+                            <span>{scheduleFrequency}</span>
+                            <ChevronDown
+                              size={14}
+                              className={`text-text-tertiary transition-transform ${openScheduleDropdown === 'frequency' ? 'rotate-180 text-primary' : ''}`}
+                            />
+                          </button>
+
+                          {openScheduleDropdown === 'frequency' && (
+                            <div className="absolute left-0 top-full mt-1 w-full bg-bg-surface border border-border-default rounded-lg shadow-xl py-1 z-30">
+                              {(['Daily', 'Monthly', 'Weekly'] as const).map((freq) => (
+                                <button
+                                  key={freq}
+                                  type="button"
+                                  onClick={() => {
+                                    setScheduleFrequency(freq);
+                                    setScheduleWhen(freq === 'Daily' ? 'Every Day at 6:00 AM' : '');
+                                    setOpenScheduleDropdown(null);
+                                  }}
+                                  className={`w-full px-3.5 py-2 text-left text-[13px] font-normal transition-colors cursor-pointer ${
+                                    scheduleFrequency === freq
+                                      ? 'bg-primary-container/60 text-primary'
+                                      : 'text-text-primary hover:bg-bg-surface-secondary'
+                                  }`}
+                                >
+                                  {freq}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Right: Select Date / Day Dropdown */}
+                        <div className="relative">
+                          <button
+                            type="button"
+                            disabled={scheduleFrequency === 'Daily'}
+                            onClick={() => setOpenScheduleDropdown((prev) => (prev === 'when' ? null : 'when'))}
+                            className={`w-full h-[42px] px-3.5 rounded-lg border text-left text-[13px] font-normal flex items-center justify-between transition-all bg-bg-surface ${
+                              scheduleFrequency === 'Daily'
+                                ? 'border-border-default bg-bg-page text-text-secondary cursor-default'
+                                : openScheduleDropdown === 'when'
+                                ? 'border-primary ring-2 ring-primary/15 text-text-primary cursor-pointer'
+                                : 'border-border-emphasis text-text-primary hover:border-primary/60 cursor-pointer'
+                            }`}
+                          >
+                            <span className={scheduleWhen ? 'text-text-primary' : 'text-text-tertiary'}>
+                              {scheduleFrequency === 'Daily'
+                                ? 'Every Day at 6:00 AM'
+                                : scheduleWhen || 'Select'}
+                            </span>
+                            <ChevronDown
+                              size={14}
+                              className={`text-text-tertiary transition-transform ${openScheduleDropdown === 'when' ? 'rotate-180 text-primary' : ''}`}
+                            />
+                          </button>
+
+                          {openScheduleDropdown === 'when' && scheduleFrequency !== 'Daily' && (
+                            <div className="absolute left-0 top-full mt-1 w-full max-h-56 overflow-y-auto custom-scrollbar bg-bg-surface border border-border-default rounded-lg shadow-xl py-1 z-30">
+                              {(scheduleFrequency === 'Monthly' ? monthlyScheduleOptions : weeklyScheduleOptions).map((opt) => (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  onClick={() => {
+                                    setScheduleWhen(opt);
+                                    setOpenScheduleDropdown(null);
+                                  }}
+                                  className={`w-full px-3.5 py-2 text-left text-[13px] font-normal transition-colors cursor-pointer ${
+                                    scheduleWhen === opt
+                                      ? 'bg-primary-container/60 text-primary'
+                                      : 'text-text-primary hover:bg-bg-surface-secondary'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <p className="mt-1.5 text-[11.5px] font-normal text-text-secondary">
+                        {scheduleFrequency === 'Monthly'
+                          ? 'Note: Report To Be Sent On The Selected Date Of Every Month At 6:00 AM.'
+                          : scheduleFrequency === 'Weekly'
+                          ? 'Note: Report To Be Sent On The Selected Day Of Every Week At 6:00 AM.'
+                          : 'Note: Report To Be Sent Every Day At 6:00 AM.'}
+                      </p>
+                    </div>
+
+                    {/* Format Dropdown (CSV only) with floating outlined label */}
+                    <div className="relative">
+                      <span className="absolute -top-2 left-2.5 px-1 bg-bg-surface text-[11px] font-normal text-text-secondary z-10">
+                        Format
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setOpenScheduleDropdown((prev) => (prev === 'format' ? null : 'format'))}
+                        className={`w-full h-[42px] px-3.5 rounded-lg border text-left text-[13px] font-normal flex items-center justify-between transition-all cursor-pointer bg-bg-surface ${
+                          openScheduleDropdown === 'format'
+                            ? 'border-primary ring-2 ring-primary/15 text-text-primary'
+                            : 'border-border-emphasis text-text-primary hover:border-primary/60'
+                        }`}
+                      >
+                        <span>{scheduleFormat}</span>
+                        <ChevronDown
+                          size={14}
+                          className={`text-text-tertiary transition-transform ${openScheduleDropdown === 'format' ? 'rotate-180 text-primary' : ''}`}
+                        />
+                      </button>
+
+                      {openScheduleDropdown === 'format' && (
+                        <div className="absolute left-0 top-full mt-1 w-full bg-bg-surface border border-border-default rounded-lg shadow-xl py-1 z-30">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setScheduleFormat('CSV');
+                              setOpenScheduleDropdown(null);
+                            }}
+                            className="w-full px-3.5 py-2 text-left text-[13px] font-normal bg-primary-container/60 text-primary cursor-pointer"
+                          >
+                            CSV
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* E-mail Input with floating outlined label */}
+                    <div className="relative">
+                      <label
+                        htmlFor="schedule-report-email"
+                        className="absolute -top-2 left-2.5 px-1 bg-bg-surface text-[11px] font-normal text-text-secondary z-10"
+                      >
+                        E-mail
+                      </label>
+                      <input
+                        id="schedule-report-email"
+                        type="email"
+                        required
+                        placeholder="Enter recipient email address..."
+                        value={scheduleEmail}
+                        onChange={(e) => setScheduleEmail(e.target.value)}
+                        className="w-full h-[42px] px-3.5 rounded-lg border border-border-emphasis bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all placeholder:text-text-tertiary"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3 bg-bg-page/60 rounded-xl p-4 border border-border-default">
+                    <div className="relative">
+                      <label
+                        htmlFor="send-report-email"
+                        className="block text-[13px] font-normal text-text-primary mb-1.5"
+                      >
+                        Enter email to send report <span className="text-error">*</span>
+                      </label>
+                      <input
+                        id="send-report-email"
+                        type="email"
+                        required
+                        placeholder="name@company.com"
+                        value={scheduleEmail}
+                        onChange={(e) => setScheduleEmail(e.target.value)}
+                        className="w-full h-[42px] px-3.5 rounded-lg border border-border-emphasis bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all placeholder:text-text-tertiary"
+                      />
+                    </div>
+                    <p className="text-[11.5px] font-normal text-text-secondary">
+                      Report will be compiled as a CSV file and sent immediately to the email above.
+                    </p>
+                  </div>
+                )}
               </div>
 
-              {/* Modal Actions */}
-              <div className="flex justify-end gap-3 border-t border-border-default pt-4 mt-2">
+              {/* Modal Actions matching CANCEL / CREATE or SEND */}
+              <div className="flex justify-end gap-3 border-t border-border-default pt-4 mt-1">
                 <button
                   type="button"
-                  onClick={() => setShowReportModal(false)}
-                  className="px-5 py-2.5 rounded-xl border border-border-emphasis bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer uppercase tracking-wider"
+                  onClick={() => {
+                    setOpenScheduleDropdown(null);
+                    setShowReportModal(false);
+                  }}
+                  className="px-5 py-2.5 rounded-lg border border-border-emphasis bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer uppercase tracking-wider"
                 >
                   CANCEL
                 </button>
@@ -6050,12 +6345,69 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
                 <button
                   type="submit"
                   disabled={selectedGmbIds.length === 0}
-                  className="px-6 py-2.5 rounded-xl bg-primary text-white text-[13px] font-normal hover:bg-primary-dark active:scale-95 transition-all shadow-md cursor-pointer uppercase tracking-wider disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-lg bg-primary text-white text-[13px] font-normal hover:bg-primary-dark active:scale-95 transition-all shadow-md cursor-pointer uppercase tracking-wider disabled:opacity-50"
                 >
-                  CREATE & EXPORT
+                  {reportDeliveryMode === 'schedule' ? (editingScheduledId ? 'UPDATE' : 'CREATE') : 'SEND'}
                 </button>
               </div>
 
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* STANDALONE "ENTER EMAIL TO SEND REPORT" MODAL */}
+      {emailSendModalTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-bg-surface border border-border-default shadow-2xl rounded-xl w-full max-w-md overflow-hidden flex flex-col animate-scale-in">
+            <div className="bg-bg-surface-secondary/90 px-6 py-4 border-b border-border-default flex items-center justify-between">
+              <h3 className="text-[15px] font-bold text-text-primary tracking-tight">
+                Enter email to send report
+              </h3>
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={() => {
+                  setEmailSendModalTarget(null);
+                  setEmailSendInput('');
+                }}
+                className="w-7 h-7 rounded-full hover:bg-border-default/60 flex items-center justify-center text-text-secondary cursor-pointer transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form onSubmit={handleConfirmEmailSend} className="p-6 space-y-5">
+              <div>
+                <input
+                  type="email"
+                  required
+                  autoFocus
+                  placeholder="Enter recipient email address"
+                  value={emailSendInput}
+                  onChange={(e) => setEmailSendInput(e.target.value)}
+                  className="w-full h-[42px] px-3.5 rounded-lg border border-border-emphasis bg-bg-surface text-[13px] font-normal text-text-primary outline-none focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all placeholder:text-text-tertiary"
+                />
+              </div>
+
+              <div className="flex justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmailSendModalTarget(null);
+                    setEmailSendInput('');
+                  }}
+                  className="px-5 py-2.5 rounded-lg border border-border-default bg-bg-surface text-text-secondary text-[13px] font-normal hover:bg-bg-surface-secondary transition-all cursor-pointer uppercase tracking-wider shadow-2xs"
+                >
+                  CANCEL
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-lg bg-primary text-white text-[13px] font-normal hover:bg-primary-dark active:scale-95 transition-all shadow-sm cursor-pointer uppercase tracking-wider"
+                >
+                  SEND
+                </button>
+              </div>
             </form>
           </div>
         </div>

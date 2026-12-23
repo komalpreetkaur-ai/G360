@@ -665,11 +665,19 @@ export function Sidebar({
             return (
               <button
                 key={item.id}
-                onClick={() => handleNavClick(item.id)}
+                type="button"
+                onClick={() => {
+                  setActiveId(item.id as any);
+                  onCloseMobile?.();
+                }}
                 title={isCollapsed ? item.label : undefined}
-                className={`w-full flex items-center ${isCollapsed ? 'justify-center px-0' : 'gap-3.5 px-3.5'} py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden ${
+                className={`relative flex items-center group ${
+                  isCollapsed
+                    ? 'justify-center w-12 h-12 mx-auto rounded-full'
+                    : 'w-full px-5 h-12 rounded-[14px] gap-3.5'
+                } transition-all duration-200 outline-none shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-primary-muted text-primary-light border border-primary/20 shadow-sm'
+                    ? 'bg-primary-container/70 text-primary border border-primary/20 shadow-sm shadow-primary/5'
                     : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface-secondary border border-transparent'
                 }`}
               >

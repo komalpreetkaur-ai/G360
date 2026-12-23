@@ -1476,7 +1476,9 @@ export function CampnexView({
                               <span>Platforms</span>
                               <div className="flex items-center gap-1">
                                 {ad.platforms.map((plat) => (
-                                  <PlatformBadge key={plat} platform={plat} />
+                                  <React.Fragment key={plat}>
+                                    <PlatformBadge platform={plat} />
+                                  </React.Fragment>
                                 ))}
                               </div>
                             </div>

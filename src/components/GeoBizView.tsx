@@ -3185,87 +3185,63 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
             {reviewsSubTab === 'DASHBOARD_REVIEW' && (
               <div className="flex flex-col gap-6 animate-fade-in">
                 
-                {/* 1. Review & Rating KPI Cards Strip (matching Socionix StatsStrip design) */}
+                {/* 1. Review & Rating KPI Cards Strip (matching GeoBiz Dashboard card design) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 select-none">
-                  {/* Average Rating */}
-                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-warning/30 transition-all flex flex-col justify-between group">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
-                        Average Rating
-                      </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-warning-container text-warning border border-warning-container shrink-0 group-hover:scale-105 transition-transform">
-                        <Star size={17} strokeWidth={2.2} />
+                  {[
+                    {
+                      label: 'Average Rating',
+                      value: '4.5',
+                      badge: 'Out of 5 Star',
+                      badgeClass: 'text-on-warning-container bg-warning-container',
+                      icon: Star,
+                    },
+                    {
+                      label: 'Total Reviews',
+                      value: '9,067',
+                      badge: 'All reviews',
+                      badgeClass: 'text-primary bg-primary-container',
+                      icon: MessageSquare,
+                    },
+                    {
+                      label: 'Responded',
+                      value: '2,425',
+                      badge: '26.7% replied',
+                      badgeClass: 'text-on-success-container bg-success-container',
+                      icon: CheckCircle2,
+                    },
+                    {
+                      label: 'Unresponded',
+                      value: '6,642',
+                      badge: 'Pending reply',
+                      badgeClass: 'text-on-error-container bg-error-container',
+                      icon: Clock,
+                    },
+                  ].map((card) => {
+                    const CardIcon = card.icon;
+                    return (
+                      <div
+                        key={card.label}
+                        className="bg-bg-surface border border-border-default rounded-2xl px-4 py-3.5 shadow-2xs hover:shadow-md hover:border-primary/30 transition-all flex items-center justify-between gap-3 group"
+                      >
+                        <div className="min-w-0 flex flex-col gap-1.5">
+                          <span className="text-[12px] font-normal text-text-secondary leading-tight truncate">
+                            {card.label}
+                          </span>
+                          <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
+                            <h3 className="text-[20px] leading-none font-normal text-text-primary tracking-[-0.02em] tabular-nums">
+                              {card.value}
+                            </h3>
+                            <span className={`inline-flex items-center h-[20px] text-[11px] font-normal px-2 py-0.5 rounded-full select-none whitespace-nowrap ${card.badgeClass}`}>
+                              {card.badge}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary shrink-0 group-hover:scale-105 transition-transform">
+                          <CardIcon size={18} strokeWidth={2} />
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
-                        4.5
-                      </span>
-                      <span className="text-[11px] font-normal text-on-warning-container bg-warning-container border border-warning-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
-                        Out of 5 Star
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Total Reviews */}
-                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-primary/25 transition-all flex flex-col justify-between group">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
-                        Total Reviews
-                      </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-container text-primary border border-primary-container shrink-0 group-hover:scale-105 transition-transform">
-                        <MessageSquare size={17} strokeWidth={2.2} />
-                      </div>
-                    </div>
-                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
-                        9,067
-                      </span>
-                      <span className="text-[11px] font-normal text-primary bg-primary-container border border-primary-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
-                        All reviews
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Responded */}
-                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-success/25 transition-all flex flex-col justify-between group">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
-                        Responded
-                      </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-success-container text-success-dark border border-success-container shrink-0 group-hover:scale-105 transition-transform">
-                        <CheckCircle2 size={17} strokeWidth={2.2} />
-                      </div>
-                    </div>
-                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
-                        2,425
-                      </span>
-                      <span className="text-[11px] font-normal text-on-success-container bg-success-container border border-success-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
-                        26.7% replied
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Unresponded */}
-                  <div className="bg-bg-surface border border-border-default rounded-[20px] p-5 shadow-xs hover:shadow-md hover:border-error/30 transition-all flex flex-col justify-between group">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-[12px] font-normal text-text-secondary tracking-wider uppercase leading-tight">
-                        Unresponded
-                      </span>
-                      <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-error-container text-error border border-error-container shrink-0 group-hover:scale-105 transition-transform">
-                        <Clock size={17} strokeWidth={2.2} />
-                      </div>
-                    </div>
-                    <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1.5">
-                      <span className="text-[26px] font-normal text-text-primary leading-none tracking-tight tabular-nums">
-                        6,642
-                      </span>
-                      <span className="text-[11px] font-normal text-on-error-container bg-error-container border border-error-container px-2 py-0.5 rounded-full select-none whitespace-nowrap">
-                        Pending reply
-                      </span>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
 
                 {/* 2. Graphical Analysis & Trend Charts */}

@@ -857,27 +857,6 @@ export function DealerMasterView({
                             <button
                               type="button"
                               onClick={() => {
-                                const mon = businessHours.Monday;
-                                const openTime = mon.openTime || '09:00';
-                                const closeTime = mon.closeTime || '19:00';
-                                setBusinessHours((prev) => {
-                                  const next = { ...prev };
-                                  DAYS_OF_WEEK.forEach((d) => {
-                                    if (next[d].enabled) {
-                                      next[d] = { ...next[d], openTime, closeTime };
-                                    }
-                                  });
-                                  return next;
-                                });
-                                onShowToast?.('Applied Monday hours to all open days.', 'info');
-                              }}
-                              className="px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface hover:bg-bg-surface-secondary text-[12px] font-normal text-text-secondary transition-colors cursor-pointer"
-                            >
-                              Apply Monday to open days
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
                                 const openTime = businessHours.Monday.openTime || '09:00';
                                 const closeTime = businessHours.Monday.closeTime || '19:00';
                                 setBusinessHours(

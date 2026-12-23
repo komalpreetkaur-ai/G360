@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Copy,
   ExternalLink,
   Filter,
@@ -716,12 +717,32 @@ export function CampnexView({
   selectedAccount?: string;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
 }) {
-  // Top Search Bar states (matches Meta Ad Library Search Ads card)
+  // Top Search Bar states (nothing selected by default until user searches)
   const [selectedLocation, setSelectedLocation] = useState<string>('India');
   const [selectedCategory, setSelectedCategory] = useState<string>('All ads');
-  const [searchQuery, setSearchQuery] = useState<string>('KTM India');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAutocomplete, setShowAutocomplete] = useState<boolean>(false);
-  const [activeAdvertiserId, setActiveAdvertiserId] = useState<string | null>('adv-ktm');
+  const [activeAdvertiserId, setActiveAdvertiserId] = useState<string | null>(null);
+  const [hasSearched, setHasSearched] = useState<boolean>(false);
+  const [searchHistory, setSearchHistory] = useState<
+    Array<{ id: string; query: string; advertiserId?: string; subtitle: string; timeLabel: string }>
+  >(() => {
+    const defaults = [
+      { id: 'hist-ktm', query: 'KTM India', advertiserId: 'adv-ktm', subtitle: 'Motorcycle brand • India', timeLabel: 'Recent search' },
+      { id: 'hist-puma', query: 'PUMA', advertiserId: 'adv-puma', subtitle: 'Clothing (brand) • India', timeLabel: 'Recent search' },
+      { id: 'hist-bajaj', query: 'Bajaj Auto', advertiserId: 'adv-bajaj', subtitle: 'Automotive manufacturer • India', timeLabel: 'Recent search' },
+    ];
+    try {
+      const saved = window.localStorage.getItem('campnex_search_history');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return defaults;
+  });
 
   // Sub-tabs & Secondary Filters (matches Meta Ad Library results toolbar)
   const [librarySubTab, setLibrarySubTab] = useState<'ads' | 'about'>('ads');
@@ -827,17 +848,80 @@ export function CampnexView({
     sortBy,
   ]);
 
+  const recordSearchHistory = (query: string, adv?: CompetitorAdvertiser) => {
+    const clean = query.trim();
+    if (!clean) return;
+    const entry = {
+      id: adv ? `hist-${adv.id}` : `hist-${clean.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      query: adv ? adv.name : clean,
+      advertiserId: adv?.id,
+      subtitle: adv ? `${adv.category} • ${adv.primaryLocation}` : `Keyword search • ${selectedLocation}`,
+      timeLabel: 'Just now',
+    };
+    setSearchHistory((prev) => {
+      const next = [entry, ...prev.filter((item) => item.query.toLowerCase() !== entry.query.toLowerCase())].slice(0, 8);
+      try {
+        window.localStorage.setItem('campnex_search_history', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   const handleSelectAdvertiser = (adv: CompetitorAdvertiser) => {
     setActiveAdvertiserId(adv.id);
     setSearchQuery(adv.name);
+    setHasSearched(true);
     setLibrarySubTab('ads');
     setShowAutocomplete(false);
+    recordSearchHistory(adv.name, adv);
+  };
+
+  const handleRunTextSearch = (rawQuery: string) => {
+    const q = rawQuery.trim();
+    if (!q) return;
+    const exactAdv = ADVERTISERS.find(
+      (a) => a.name.toLowerCase() === q.toLowerCase() || a.handle.toLowerCase() === q.toLowerCase()
+    );
+    if (exactAdv) {
+      handleSelectAdvertiser(exactAdv);
+      return;
+    }
+    setActiveAdvertiserId(null);
+    setSearchQuery(q);
+    setHasSearched(true);
+    setLibrarySubTab('ads');
+    setShowAutocomplete(false);
+    recordSearchHistory(q);
+  };
+
+  const handleRemoveHistoryItem = (id: string) => {
+    setSearchHistory((prev) => {
+      const next = prev.filter((item) => item.id !== id);
+      try {
+        window.localStorage.setItem('campnex_search_history', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const handleClearHistory = () => {
+    setSearchHistory([]);
+    try {
+      window.localStorage.removeItem('campnex_search_history');
+    } catch {
+      // ignore storage errors
+    }
   };
 
   const handleClearTopSearch = () => {
     setSearchQuery('');
     setActiveAdvertiserId(null);
-    setShowAutocomplete(true);
+    setHasSearched(false);
+    setShowAutocomplete(false);
   };
 
   const regionalPages = useMemo(() => {
@@ -872,25 +956,36 @@ export function CampnexView({
                 </button>
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-normal text-text-tertiary mr-1">
-                Quick competitors:
-              </span>
-              {ADVERTISERS.map((adv) => (
-                <button
-                  key={adv.id}
-                  type="button"
-                  onClick={() => handleSelectAdvertiser(adv)}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-normal border transition-all cursor-pointer ${
-                    activeAdvertiserId === adv.id
-                      ? 'bg-primary-container border-primary/40 text-primary'
-                      : 'bg-bg-page border-border-default text-text-secondary hover:border-primary/40 hover:text-text-primary'
-                  }`}
-                >
-                  {adv.name}
-                </button>
-              ))}
-            </div>
+            {searchHistory.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11.5px] font-normal text-text-tertiary mr-1">
+                  Search history:
+                </span>
+                {searchHistory.slice(0, 5).map((item) => {
+                  const isCurrent = hasSearched && searchQuery.trim().toLowerCase() === item.query.toLowerCase();
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        const matchedAdv = item.advertiserId
+                          ? ADVERTISERS.find((a) => a.id === item.advertiserId)
+                          : undefined;
+                        if (matchedAdv) handleSelectAdvertiser(matchedAdv);
+                        else handleRunTextSearch(item.query);
+                      }}
+                      className={`px-2.5 py-1 rounded-full text-[11.5px] font-normal border transition-all cursor-pointer ${
+                        isCurrent
+                          ? 'bg-primary-container border-primary/40 text-primary'
+                          : 'bg-bg-page border-border-default text-text-secondary hover:border-primary/40 hover:text-text-primary'
+                      }`}
+                    >
+                      {item.query}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
@@ -961,8 +1056,8 @@ export function CampnexView({
                   setShowAutocomplete(true);
                 }}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    setShowAutocomplete(false);
+                  if (e.key === 'Enter' && searchQuery.trim()) {
+                    handleRunTextSearch(searchQuery);
                   }
                 }}
                 placeholder="Search by keyword or advertiser"
@@ -1024,10 +1119,7 @@ export function CampnexView({
                     {searchQuery.trim() && (
                       <button
                         type="button"
-                        onClick={() => {
-                          setActiveAdvertiserId(null);
-                          setShowAutocomplete(false);
-                        }}
+                        onClick={() => handleRunTextSearch(searchQuery)}
                         className="w-full mt-1 px-3 py-2 rounded-lg bg-primary-container/50 hover:bg-primary-container text-primary text-[12.5px] font-normal flex items-center gap-2 cursor-pointer transition-colors"
                       >
                         <Search size={13} />
@@ -1041,7 +1133,130 @@ export function CampnexView({
           </div>
         </div>
 
-        {/* 2. ADVERTISER HEADER & TABS (Ads / About) */}
+        {/* 2. INITIAL SEARCH HISTORY VIEW OR ACTIVE ADVERTISER RESULTS */}
+        {!hasSearched ? (
+          <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-5 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-default pb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-primary-container/60 text-primary flex items-center justify-center shrink-0">
+                  <Clock size={17} />
+                </div>
+                <div>
+                  <h2 className="text-[16px] font-bold text-text-primary tracking-tight">
+                    Search history
+                  </h2>
+                  <p className="text-[12.5px] font-normal text-text-secondary">
+                    Select a previous search or search a business above to view active and past ads.
+                  </p>
+                </div>
+              </div>
+              {searchHistory.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearHistory}
+                  className="px-3 py-1.5 rounded-lg border border-border-default bg-bg-page hover:bg-bg-surface-secondary text-[12px] font-normal text-text-secondary hover:text-text-primary cursor-pointer transition-colors"
+                >
+                  Clear history
+                </button>
+              )}
+            </div>
+
+            {searchHistory.length === 0 ? (
+              <div className="py-10 flex flex-col items-center justify-center text-center">
+                <div className="w-12 h-12 rounded-full bg-bg-page border border-border-default flex items-center justify-center text-text-tertiary mb-3">
+                  <Search size={20} />
+                </div>
+                <h3 className="text-[14.5px] font-bold text-text-primary">No recent searches</h3>
+                <p className="text-[12.5px] font-normal text-text-secondary mt-1 max-w-md">
+                  Type a business name (for example KTM India, PUMA, or Bajaj Auto) in the search bar above and press Enter to see their ads.
+                </p>
+              </div>
+            ) : (
+              <div className="divide-y divide-border-default border border-border-default rounded-xl overflow-hidden bg-bg-page/40">
+                {searchHistory.map((item) => {
+                  const matchedAdv = item.advertiserId
+                    ? ADVERTISERS.find((a) => a.id === item.advertiserId)
+                    : undefined;
+                  const adCount = matchedAdv
+                    ? COMPETITOR_ADS.filter((a) => a.advertiserId === matchedAdv.id).length
+                    : COMPETITOR_ADS.filter((a) =>
+                        a.advertiserName.toLowerCase().includes(item.query.toLowerCase()) ||
+                        a.versions.some(
+                          (v) =>
+                            v.body.toLowerCase().includes(item.query.toLowerCase()) ||
+                            v.headline.toLowerCase().includes(item.query.toLowerCase())
+                        )
+                      ).length;
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-bg-surface-secondary/70 transition-colors"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (matchedAdv) handleSelectAdvertiser(matchedAdv);
+                          else handleRunTextSearch(item.query);
+                        }}
+                        className="flex-1 min-w-0 flex items-center gap-3 text-left cursor-pointer"
+                      >
+                        {matchedAdv ? (
+                          <span
+                            className={`w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${matchedAdv.avatarBg}`}
+                          >
+                            {matchedAdv.initials}
+                          </span>
+                        ) : (
+                          <span className="w-9 h-9 rounded-full bg-bg-surface border border-border-default flex items-center justify-center text-text-tertiary shrink-0">
+                            <Clock size={15} />
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[13.5px] font-normal text-text-primary truncate">
+                              {item.query}
+                            </span>
+                            {matchedAdv?.verified && (
+                              <BadgeCheck size={14} className="text-primary shrink-0" />
+                            )}
+                          </div>
+                          <p className="text-[12px] font-normal text-text-secondary truncate">
+                            {item.subtitle} • {adCount} {adCount === 1 ? 'ad' : 'ads'}
+                          </p>
+                        </div>
+                      </button>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="hidden sm:inline text-[11.5px] font-normal text-text-tertiary">
+                          {item.timeLabel}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (matchedAdv) handleSelectAdvertiser(matchedAdv);
+                            else handleRunTextSearch(item.query);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-bg-surface border border-border-default hover:border-primary/40 hover:text-primary text-[12px] font-normal text-text-secondary cursor-pointer transition-colors"
+                        >
+                          View Ads
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Remove ${item.query} from search history`}
+                          onClick={() => handleRemoveHistoryItem(item.id)}
+                          className="w-7 h-7 rounded-full hover:bg-border-default/50 flex items-center justify-center text-text-tertiary hover:text-text-primary cursor-pointer transition-colors"
+                        >
+                          <X size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
         <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-5 sm:p-6 space-y-5">
           {activeAdvertiser ? (
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -1071,10 +1286,11 @@ export function CampnexView({
                 onClick={() => {
                   setActiveAdvertiserId(null);
                   setSearchQuery('');
+                  setHasSearched(false);
                 }}
                 className="px-3.5 py-1.5 rounded-lg border border-border-default bg-bg-page hover:bg-bg-surface-secondary text-[12.5px] font-normal text-text-secondary cursor-pointer transition-colors"
               >
-                Show All Competitors
+                Back to Search History
               </button>
             </div>
           ) : (
@@ -1629,6 +1845,7 @@ export function CampnexView({
             </>
           )}
         </div>
+        )}
       </div>
 
       {/* FILTERS MODAL */}

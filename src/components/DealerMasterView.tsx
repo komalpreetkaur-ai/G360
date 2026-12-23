@@ -136,8 +136,8 @@ const STEP_5_DIGITAL_FIELDS: readonly FieldSpec[] = [
 const DEALER_STEP_DEFINITIONS = [
   { num: 1, shortLabel: 'Dealer & Location', title: 'Dealer Identity & Location' },
   { num: 2, shortLabel: 'Contact & VN', title: 'Contact Details & Virtual Numbers' },
-  { num: 3, shortLabel: 'Digital & Ads', title: 'Website, Social & Ad Accounts' },
-  { num: 4, shortLabel: 'Hours & Custom', title: 'Working Hours & Custom Fields' },
+  { num: 3, shortLabel: 'Digital & Ads', title: 'Digital, Ads & Working Hours' },
+  { num: 4, shortLabel: 'Custom Fields', title: 'Custom Fields' },
 ] as const;
 
 const VN_TYPE_OPTIONS = ['Website', 'GBP', 'Meta', 'WhatsApp', 'Other'] as const;
@@ -379,17 +379,19 @@ export function DealerMasterView({
         }
         case 3: {
           const filled = STEP_5_DIGITAL_FIELDS.filter((f) => (fieldValues[f.key] || '').trim()).length;
-          return filled > 0
-            ? `${filled} digital/ad account field${filled > 1 ? 's' : ''} entered`
-            : 'Domain, Google Business Profile, social URLs & ad accounts';
-        }
-        case 4: {
           const hoursText =
             workingHoursMode === '24x7'
               ? '24x7 Hours'
               : `Custom (${customHoursStart} - ${customHoursEnd})`;
+          return filled > 0
+            ? `${filled} digital/ad field${filled > 1 ? 's' : ''} entered • ${hoursText}`
+            : `Domain, GBP, social URLs, ad accounts & ${hoursText}`;
+        }
+        case 4: {
           const filledCustom = customFields.filter((cf) => cf.value.trim()).length;
-          return `${hoursText} • ${filledCustom > 0 ? `${filledCustom} custom values` : `${customFields.length} custom fields`}`;
+          return filledCustom > 0
+            ? `${filledCustom} custom field value${filledCustom > 1 ? 's' : ''} entered (${customFields.length} total)`
+            : `${customFields.length} custom metadata fields`;
         }
         default:
           return '';
@@ -732,28 +734,21 @@ export function DealerMasterView({
             </div>
           )}
 
-          {/* STEP 3: Website, Social & Ad Accounts */}
+          {/* STEP 3: Digital, Ads & Working Hours */}
           {activeStep === 3 && (
             <div className={cardShellClass()}>
               {renderStepCardHeader(3, DEALER_STEP_DEFINITIONS[2].title)}
-              <div className="p-6 bg-bg-surface flex flex-col gap-4 rounded-b-xl">
-                <p className="text-[13px] font-normal text-text-secondary">
-                  Connect Google Business Profile, Facebook, Instagram, and paid ad account IDs.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-                  {STEP_5_DIGITAL_FIELDS.map(renderField)}
-                </div>
-                {renderFormActionsFooter()}
-              </div>
-            </div>
-          )}
-
-          {/* STEP 4: Working Hours & Custom Fields */}
-          {activeStep === 4 && (
-            <div className={cardShellClass()}>
-              {renderStepCardHeader(4, DEALER_STEP_DEFINITIONS[3].title)}
               <div className="p-6 bg-bg-surface flex flex-col gap-5 rounded-b-xl">
-                <div className="space-y-3">
+                <div className="space-y-4">
+                  <p className="text-[13px] font-normal text-text-secondary">
+                    Connect Google Business Profile, Facebook, Instagram, and paid ad account IDs.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
+                    {STEP_5_DIGITAL_FIELDS.map(renderField)}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-border-default/80 space-y-3">
                   <h4 className="text-[13.5px] font-bold text-text-primary">Working Hours</h4>
                   <p className="text-[13px] font-normal text-text-secondary">
                     Set Business Hours for this dealer outlet.
@@ -820,10 +815,19 @@ export function DealerMasterView({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-border-default/80 space-y-4">
+                {renderFormActionsFooter()}
+              </div>
+            </div>
+          )}
+
+          {/* STEP 4: Custom Fields */}
+          {activeStep === 4 && (
+            <div className={cardShellClass()}>
+              {renderStepCardHeader(4, DEALER_STEP_DEFINITIONS[3].title)}
+              <div className="p-6 bg-bg-surface flex flex-col gap-5 rounded-b-xl">
+                <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-[13.5px] font-bold text-text-primary">Custom Fields</h4>
                       <p className="text-[13px] font-normal text-text-secondary">
                         Configure additional dealer metadata attributes or add custom key-value fields.
                       </p>

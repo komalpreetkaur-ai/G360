@@ -940,52 +940,20 @@ export function CampnexView({
       <div className="max-w-[1320px] mx-auto flex flex-col gap-5">
         {/* 1. SEARCH ADS CARD (Meta Ad Library Search Header) */}
         <div className="bg-bg-surface border border-border-default/85 rounded-xl shadow-2xs p-5 sm:p-6 space-y-3.5 relative z-30">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h1 className="text-[16px] font-bold text-text-primary tracking-tight">
-                Search ads
-              </h1>
-              <p className="text-[13px] font-normal text-text-secondary mt-0.5">
-                Set your location and choose an ad category to start your search.{' '}
-                <button
-                  type="button"
-                  onClick={() => setShowSearchTipsModal(true)}
-                  className="font-bold text-text-primary hover:text-primary hover:underline cursor-pointer"
-                >
-                  View search tips.
-                </button>
-              </p>
-            </div>
-            {searchHistory.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11.5px] font-normal text-text-tertiary mr-1">
-                  Search history:
-                </span>
-                {searchHistory.slice(0, 5).map((item) => {
-                  const isCurrent = hasSearched && searchQuery.trim().toLowerCase() === item.query.toLowerCase();
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        const matchedAdv = item.advertiserId
-                          ? ADVERTISERS.find((a) => a.id === item.advertiserId)
-                          : undefined;
-                        if (matchedAdv) handleSelectAdvertiser(matchedAdv);
-                        else handleRunTextSearch(item.query);
-                      }}
-                      className={`px-2.5 py-1 rounded-full text-[11.5px] font-normal border transition-all cursor-pointer ${
-                        isCurrent
-                          ? 'bg-primary-container border-primary/40 text-primary'
-                          : 'bg-bg-page border-border-default text-text-secondary hover:border-primary/40 hover:text-text-primary'
-                      }`}
-                    >
-                      {item.query}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+          <div>
+            <h1 className="text-[16px] font-bold text-text-primary tracking-tight">
+              Search ads
+            </h1>
+            <p className="text-[13px] font-normal text-text-secondary mt-0.5">
+              Set your location and choose an ad category to start your search.{' '}
+              <button
+                type="button"
+                onClick={() => setShowSearchTipsModal(true)}
+                className="font-bold text-text-primary hover:text-primary hover:underline cursor-pointer"
+              >
+                View search tips.
+              </button>
+            </p>
           </div>
 
           <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">

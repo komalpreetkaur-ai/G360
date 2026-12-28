@@ -1381,7 +1381,7 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
-                  placeholder="Type here"
+                  placeholder="Type your message here..."
                   className="flex-1 h-10 px-3.5 rounded-xl border border-border-default bg-bg-page text-[13px] font-normal text-text-primary placeholder:text-text-tertiary outline-none focus:bg-bg-surface focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
                 />
                 <button

@@ -1250,7 +1250,7 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                     </span>
                   </div>
                   <p className="text-[11px] font-normal text-white/85 truncate mt-0.5">
-                    Account: {selectedAccount} • Click any output to navigate
+                    Account: {selectedAccount}
                   </p>
                 </div>
               </div>

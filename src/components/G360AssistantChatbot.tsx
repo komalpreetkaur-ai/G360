@@ -1301,7 +1301,7 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                           type="button"
                           title={card.subtitle}
                           onClick={() => handleOutputClick(card)}
-                          className="text-left bg-bg-surface border border-border-default hover:border-primary/50 hover:bg-primary-container/25 rounded-xl p-2.5 transition-all shadow-2xs hover:shadow-sm group cursor-pointer flex flex-col justify-between gap-1.5 min-w-0"
+                          className="text-left bg-bg-surface border border-border-default hover:border-primary/50 hover:bg-primary-container/25 rounded-xl p-2.5 transition-all shadow-2xs hover:shadow-sm group cursor-pointer flex flex-col justify-start gap-1.5 min-w-0"
                         >
                           <div className="flex items-center justify-between gap-1.5 min-w-0">
                             <span className="px-1.5 py-0.5 rounded-md bg-primary-container text-primary text-[10px] font-normal truncate">
@@ -1314,11 +1314,6 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                           <div className="text-[12px] font-bold text-text-primary group-hover:text-primary transition-colors leading-snug line-clamp-2">
                             {card.title}
                           </div>
-                          {card.metric && (
-                            <span className="text-[10.5px] font-normal text-text-tertiary tabular-nums truncate">
-                              {card.metric}
-                            </span>
-                          )}
                         </button>
                       ))}
                     </div>

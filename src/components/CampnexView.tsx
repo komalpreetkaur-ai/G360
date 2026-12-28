@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BadgeCheck,
   Calendar,
@@ -713,9 +713,11 @@ function PlatformBadge({ platform }: { platform: AdPlatform }) {
 
 export function CampnexView({
   onShowToast,
+  requestedSearch,
 }: {
   selectedAccount?: string;
   onShowToast?: (message: string, type?: 'success' | 'info' | 'error') => void;
+  requestedSearch?: { query: string; nonce: number } | null;
 }) {
   // Top Search Bar states (nothing selected by default until user searches)
   const [selectedLocation, setSelectedLocation] = useState<string>('India');
@@ -923,6 +925,11 @@ export function CampnexView({
     setHasSearched(false);
     setShowAutocomplete(false);
   };
+
+  useEffect(() => {
+    if (!requestedSearch?.query) return;
+    handleRunTextSearch(requestedSearch.query);
+  }, [requestedSearch?.nonce]);
 
   const regionalPages = useMemo(() => {
     if (activeAdvertiser) return activeAdvertiser.regionalPages;

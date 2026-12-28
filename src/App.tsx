@@ -32,6 +32,7 @@ import { Mint360View } from './components/Mint360View';
 import { CampnexView } from './components/CampnexView';
 import { GlocalHomeView, GlocalNavTab } from './components/GlocalHomeView';
 import { WorkspaceAccountBar } from './components/WorkspaceAccountBar';
+import { G360AssistantChatbot, ChatNavigationTarget } from './components/G360AssistantChatbot';
 
 const ACCOUNTS_LIST = ['NADA', 'Bajaj', 'Suzuki', 'Triumph India', 'Chetak EV'] as const;
 const BamTabPlaceholder = ({ title, description, icon: Icon }: { title: string, description: string, icon: any }) => (
@@ -80,6 +81,45 @@ export default function App() {
   const [isDuplicateModalOpen, setIsDuplicateModalOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [geoBizNavTick, setGeoBizNavTick] = useState(0);
+  const [campnexRequestedSearch, setCampnexRequestedSearch] = useState<{ query: string; nonce: number } | null>(null);
+
+  const handleChatNavigate = (target: ChatNavigationTarget) => {
+    setSelectedPost(null);
+    if (target.account) {
+      setSelectedAccount(target.account);
+    }
+    setSelectedWorkspace(target.workspace);
+
+    const wsLower = target.workspace.toLowerCase();
+    if (wsLower === 'glocal home') {
+      setActiveGlocalTab(target.glocalTab || 'my-applications');
+      setCurrentView('dashboard');
+    } else if (wsLower === 'geobiz') {
+      setActiveTab((target.geoBizTab || 'recent') as any);
+      setGeoBizNavTick((n) => n + 1);
+      setCurrentView('dashboard');
+    } else if (wsLower === 'socionix') {
+      setCurrentView(target.socionixView || 'dashboard');
+      setActiveTab(target.socionixTab || 'recent');
+    } else if (wsLower === 'bam') {
+      setActiveBamTab(target.bamTab || 'repository');
+      setCurrentView('dashboard');
+    } else if (wsLower === 'mint360' || wsLower === 'mint-360') {
+      setActiveMint360Tab(target.mint360Tab || 'dashboard');
+      setCurrentView('dashboard');
+    } else if (wsLower === 'campnex') {
+      if (target.campnexQuery) {
+        setCampnexRequestedSearch({ query: target.campnexQuery, nonce: Date.now() });
+      }
+      setCurrentView('dashboard');
+    } else {
+      setActiveTab('recent');
+      setCurrentView('dashboard');
+    }
+
+    setToast({ message: `Opened ${target.label}`, type: 'info' });
+  };
 
   // Rejection Modal States
   const [postForRejection, setPostForRejection] = useState<Post | null>(null);
@@ -475,7 +515,7 @@ export default function App() {
         ) : selectedWorkspace === 'TrendVizor' ? (
           <TrendVizorView />
         ) : selectedWorkspace === 'GeoBiz' ? (
-          <GeoBizView activeTab={activeTab} />
+          <GeoBizView activeTab={activeTab} navigationTick={geoBizNavTick} />
         ) : selectedWorkspace === 'Mint360' || selectedWorkspace === 'mint-360' ? (
           <Mint360View 
             onSwitchWorkspace={setSelectedWorkspace} 
@@ -485,6 +525,7 @@ export default function App() {
         ) : selectedWorkspace.toLowerCase() === 'campnex' ? (
           <CampnexView
             selectedAccount={selectedAccount}
+            requestedSearch={campnexRequestedSearch}
             onShowToast={(message, type = 'info') => setToast({ message, type })}
           />
         ) : currentView === 'create-image-post' ? (
@@ -628,6 +669,21 @@ export default function App() {
           setPostForRejection(null);
         }}
         onConfirm={handleConfirmReject}
+      />
+
+      {/* Global & Platform-Aware Interactive Assistant Chatbot */}
+      <G360AssistantChatbot
+        selectedWorkspace={selectedWorkspace}
+        selectedAccount={selectedAccount}
+        activeGlocalTab={activeGlocalTab}
+        activeSocionixTab={activeTab}
+        activeBamTab={activeBamTab}
+        activeMint360Tab={activeMint360Tab}
+        postsCount={posts.length}
+        pendingApprovalCount={pendingCount}
+        bamCreativesCount={bamCreatives.length}
+        availableAccounts={ACCOUNTS_LIST}
+        onNavigate={handleChatNavigate}
       />
 
       {/* Toast Notifications */}

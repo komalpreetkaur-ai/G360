@@ -120,6 +120,7 @@ interface StatusRecord {
 
 interface GeoBizViewProps {
   activeTab?: string;
+  navigationTick?: number;
 }
 
 const initialFolders: FolderCategory[] = [
@@ -672,7 +673,7 @@ function ProductDateRangePicker({ value, onChange, onApplyToast }: ProductDateRa
   );
 }
 
-export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
+export function GeoBizView({ activeTab = 'recent', navigationTick = 0 }: GeoBizViewProps) {
   // Folder tree state
   const [folders, setFolders] = useState<FolderCategory[]>(initialFolders);
   const [folderSearch, setFolderSearch] = useState('');
@@ -831,6 +832,11 @@ export function GeoBizView({ activeTab = 'recent' }: GeoBizViewProps) {
   // CREATE REPORT VIEW & MODAL STATE
   const [isCreateReportView, setIsCreateReportView] = useState(false);
   const [isKeywordTrackerView, setIsKeywordTrackerView] = useState(false);
+
+  useEffect(() => {
+    setIsCreateReportView(activeTab === 'geobiz-reports');
+    setIsKeywordTrackerView(activeTab === 'geobiz-keywords');
+  }, [activeTab, navigationTick]);
   const [reportModalType, setReportModalType] = useState<string>('Custom');
   const [showReportModal, setShowReportModal] = useState(false);
 

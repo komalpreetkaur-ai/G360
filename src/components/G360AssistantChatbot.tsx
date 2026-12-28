@@ -3,8 +3,6 @@ import {
   ArrowUpRight,
   Bot,
   Compass,
-  Pin,
-  PinOff,
   RotateCcw,
   Send,
   Sparkles,
@@ -1110,7 +1108,6 @@ function buildAssistantResponse(
 export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
   const { selectedWorkspace, selectedAccount, onNavigate } = props;
   const [isOpen, setIsOpen] = useState(false);
-  const [pinOnNavigate, setPinOnNavigate] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [getContextWelcomeMessage(props)]);
@@ -1181,9 +1178,7 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
 
   const handleOutputClick = (card: ChatOutputCard) => {
     onNavigate(card.target);
-    if (!pinOnNavigate) {
-      setIsOpen(false);
-    }
+    setIsOpen(false);
   };
 
   const handleResetChat = () => {
@@ -1256,17 +1251,6 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setPinOnNavigate((v) => !v)}
-                  title={pinOnNavigate ? 'Unpin on navigate' : 'Keep chat open when navigating'}
-                  aria-label="Toggle keep chat open when navigating"
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
-                    pinOnNavigate ? 'bg-white/25 text-white' : 'hover:bg-white/15 text-white/85'
-                  }`}
-                >
-                  {pinOnNavigate ? <Pin size={14} /> : <PinOff size={14} />}
-                </button>
                 <button
                   type="button"
                   onClick={handleResetChat}

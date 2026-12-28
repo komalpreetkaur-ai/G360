@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Bot,
-  RotateCcw,
   Send,
   Sparkles,
   X,
@@ -1180,12 +1179,6 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
     setIsOpen(false);
   };
 
-  const handleResetChat = () => {
-    setMessages([getContextWelcomeMessage(props)]);
-    setInputValue('');
-    setIsTyping(false);
-  };
-
   return (
     <>
       {/* Floating Chat Launcher Button (Global + All Platforms) */}
@@ -1250,15 +1243,6 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleResetChat}
-                  title="Reset conversation"
-                  aria-label="Reset conversation"
-                  className="w-8 h-8 rounded-lg hover:bg-white/15 text-white/85 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <RotateCcw size={14} />
-                </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}

@@ -1288,37 +1288,37 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                     {msg.text}
                   </div>
 
-                  {/* Interactive Clickable Outputs */}
+                  {/* Interactive Clickable Outputs (Compact Small Cards) */}
                   {msg.role === 'assistant' && msg.outputs && msg.outputs.length > 0 && (
-                    <div className="w-full space-y-2">
+                    <div
+                      className={`w-full grid gap-2 ${
+                        msg.outputs.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                      }`}
+                    >
                       {msg.outputs.map((card) => (
                         <button
                           key={card.id}
                           type="button"
+                          title={card.subtitle}
                           onClick={() => handleOutputClick(card)}
-                          className="w-full text-left bg-bg-surface border border-border-default hover:border-primary/50 hover:bg-primary-container/25 rounded-xl p-3 transition-all shadow-2xs hover:shadow-sm group cursor-pointer flex items-center justify-between gap-3"
+                          className="text-left bg-bg-surface border border-border-default hover:border-primary/50 hover:bg-primary-container/25 rounded-xl p-2.5 transition-all shadow-2xs hover:shadow-sm group cursor-pointer flex flex-col justify-between gap-1.5 min-w-0"
                         >
-                          <div className="min-w-0 space-y-1">
-                            <div className="flex items-center flex-wrap gap-1.5">
-                              <span className="px-2 py-0.5 rounded-full bg-primary-container text-primary text-[10.5px] font-normal">
-                                {card.badge}
-                              </span>
-                              {card.metric && (
-                                <span className="px-2 py-0.5 rounded-full bg-bg-page border border-border-default text-text-secondary text-[10.5px] font-normal tabular-nums">
-                                  {card.metric}
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[13px] font-bold text-text-primary group-hover:text-primary transition-colors truncate">
-                              {card.title}
-                            </div>
-                            <p className="text-[11.5px] font-normal text-text-secondary line-clamp-2 leading-snug">
-                              {card.subtitle}
-                            </p>
+                          <div className="flex items-center justify-between gap-1.5 min-w-0">
+                            <span className="px-1.5 py-0.5 rounded-md bg-primary-container text-primary text-[10px] font-normal truncate">
+                              {card.badge}
+                            </span>
+                            <span className="w-5 h-5 rounded-md bg-bg-page border border-border-default group-hover:bg-primary group-hover:border-primary group-hover:text-white text-text-secondary flex items-center justify-center shrink-0 transition-colors">
+                              <ArrowUpRight size={11} />
+                            </span>
                           </div>
-                          <span className="w-7 h-7 rounded-lg bg-bg-page border border-border-default group-hover:bg-primary group-hover:border-primary group-hover:text-white text-text-secondary flex items-center justify-center shrink-0 transition-colors">
-                            <ArrowUpRight size={14} />
-                          </span>
+                          <div className="text-[12px] font-bold text-text-primary group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                            {card.title}
+                          </div>
+                          {card.metric && (
+                            <span className="text-[10.5px] font-normal text-text-tertiary tabular-nums truncate">
+                              {card.metric}
+                            </span>
+                          )}
                         </button>
                       ))}
                     </div>

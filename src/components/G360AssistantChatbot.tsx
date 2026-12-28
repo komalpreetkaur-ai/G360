@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Bot,
-  Compass,
   RotateCcw,
   Send,
   Sparkles,
@@ -1270,31 +1269,6 @@ export function G360AssistantChatbot(props: G360AssistantChatbotProps) {
                   <X size={16} />
                 </button>
               </div>
-            </div>
-
-            {/* Quick Context Scope Bar */}
-            <div className="px-4 py-2 bg-bg-page border-b border-border-default flex items-center justify-between gap-2 text-[11px] font-normal text-text-secondary shrink-0">
-              <div className="flex items-center gap-1.5 min-w-0 truncate">
-                <Compass size={12} className="text-primary shrink-0" />
-                <span className="truncate">
-                  Scope: <span className="text-text-primary">{getWorkspaceLabel(selectedWorkspace)}</span>
-                </span>
-              </div>
-              {selectedWorkspace.toLowerCase() !== 'glocal home' && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onNavigate({
-                      workspace: 'Glocal Home',
-                      glocalTab: 'my-applications',
-                      label: 'Glocal Home → Main Dashboard',
-                    })
-                  }
-                  className="text-primary hover:underline cursor-pointer shrink-0"
-                >
-                  Main Dashboard
-                </button>
-              )}
             </div>
 
             {/* Message Thread */}
